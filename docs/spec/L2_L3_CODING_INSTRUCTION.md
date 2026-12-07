@@ -336,6 +336,9 @@ live inside such methods. The reason is L3: it has no `c.*`, and it needs the sa
 reserved word: `sys\alignof(T)` gives the alignment of a type, `sys\offsetof(T field)` the offset of a field.
 Their core in L2 is the C operator; in L3 they read the TYPE description. `sizeof` stays a bare operator, as in
 the former code. The author, 7 December 2026: «Вы можете добавлять любые операторы, кладите их в sys\ и хоть миллион сколько вам надо».
+The pass that adds an operator also uses it at every place of the sources that does the same operation by
+other means. The runtime is assembled from the graph, so every operator of the kernel and of the build is
+available in the language. The author, the same day: «так как язык не просто пишется на себе а рантайм собирается из графа, в языке будут доступны все егооператоры ядра и сборки тем или иным способом, поэтому одновременно с внесением операторов старайтесь их же и использовать в исходном коде везде».
 
 **Actuals are separated by spaces.** `f(a b)` and `f(a, b)` give `f` two fields; `f(a; b)` gives it two
 anonymous Structures ([separators](../../html/LMX_grammar.en.md#separators)). That form is correct and works,

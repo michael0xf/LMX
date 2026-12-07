@@ -180,15 +180,24 @@ Post:
             size_t: self Platform\size_t\id()
             if: self = 0U
                 return: status\invalid
+            # the monitor counts nested entries of one thread: the send holds the destination box and accepts into it, which
+            # enters it again (Post\source_arena_source_destination_arena_destination_index\send calls Post\arena_box_target_donor\accept)
             if: Memory\counter\load(fields\monitor_owner) = self
                 \fields\monitor_depth := \fields\monitor_depth + 1U
                 return: status\ok
+            # a box held by another thread is awaited by a short count of attempts, then the processor is yielded once
+            uint: attempts 0U
             int: acquired 0
             while: acquired = 0
                 if: Memory\flag\load(fields\monitor_held) = 0
                     if: Memory\flag_value_to_int\exchange(fields\monitor_held 1) = 0
                         acquired := 1
                     ---
+                ---
+                attempts += 1U
+                if: acquired = 0 && attempts = 64U
+                    Platform\ms\milliseconds(0U)
+                    attempts := 0U
                 ---
             Memory\counter_value\store(fields\monitor_owner self)
             \fields\monitor_depth := 1U

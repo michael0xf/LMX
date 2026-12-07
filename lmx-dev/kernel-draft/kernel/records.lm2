@@ -13,8 +13,6 @@ Records:
             if: arena = 0 || alignment = 0U || (alignment & (alignment - 1U)) != 0U
                 return: 0
             if: arena\ready != 0
-                if: Records\arena_item\valid(arena description) = 0
-                    return: 0
                 @KernelTypeFields: fields (cast: (@KernelTypeFields) description\storage)
                 if: bytes != \fields\bytes || alignment != \fields\alignment
                     return: 0
@@ -70,8 +68,6 @@ Records:
         @: source
         return: @byte
         write:
-            if: Records\arena_item\valid(arena description) = 0
-                return: 0
             @KernelTypeFields: fields (cast: (@KernelTypeFields) description\storage)
             return: arena_description_bytes_alignment_source\write(arena, description, \fields\bytes, \fields\alignment, source)
         ---
@@ -91,8 +87,6 @@ Records:
         size_t: count
         return: @lmx
         create:
-            if: Records\arena_item\valid(arena description) = 0
-                return: 0
             if: Types\item\bytes(description) != sizeof(lmx) || Types\item\alignment(description) != offsetof(lmx_alignment value)
                 return: 0
             @KernelTypeFields: fields (cast: (@KernelTypeFields) description\storage)
@@ -100,8 +94,6 @@ Records:
             size_t: element_alignment offsetof(KernelPointerAlignment value)
             if: fields\family = Types\arena_to_ref_lmx\characters(arena)
                 @lmx: target (cast: (@lmx) \fields\target)
-                if: Records\arena_item\valid(arena target) = 0
-                    return: 0
                 element_size := Types\item\bytes(target)
                 element_alignment := Types\item\alignment(target)
             else:
@@ -147,8 +139,6 @@ Records:
         @lmx: description
         return: @byte
         intern:
-            if: Records\arena_item\valid(arena description) = 0
-                return: 0
             @KernelTypeFields: type_fields (cast: (@KernelTypeFields) description\storage)
             if: type_fields\family != Types\arena_to_ref_lmx\absent_size(arena)
                 return: 0

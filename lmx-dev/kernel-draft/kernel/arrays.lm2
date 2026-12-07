@@ -10,8 +10,6 @@ Arrays:
         read:
             if: description = 0 || product = 0 || unknown = 0
                 return: 1
-            if: Records\arena_item\valid(arena description) = 0
-                return: 1
             @KernelTypeFields: fields (cast: (@KernelTypeFields) description\storage)
             if: fields\family != Types\arena_to_ref_lmx\characters(arena)
                 return: 1

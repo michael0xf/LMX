@@ -467,8 +467,6 @@ Types:
             intern:
                 if: requirements != 0 || alignment = 0U || (alignment & (alignment - 1U)) != 0U
                     return: 0
-                if: target != 0 && Records\arena_item\valid(canonical target) = 0
-                    return: 0
                 if: family != arena_to_ref_lmx\pointer(canonical) && family != arena_to_ref_lmx\characters(canonical) && family != arena_to_ref_lmx\absent_size(canonical)
                     return: 0
                 if: family = arena_to_ref_lmx\pointer(canonical) && (bytes != sizeof(@) || alignment != offsetof(KernelPointerAlignment value) || shape != 0)

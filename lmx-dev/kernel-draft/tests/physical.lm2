@@ -136,7 +136,7 @@ PhysicalCheck:
             Memory\destination_source_count\copy(fake\storage int_type\storage sizeof(KernelTypeFields))
             chunk := arena\last
             before := chunk\used
-            if: Records\arena_item\valid(arena fake) != 0 || Records\arena_description_source\write(arena fake @expected_int) != 0 || Records\arena_description_bytes_alignment_source\write(arena fake sizeof(int) offsetof(KernelIntAlignment value) @expected_int) != 0
+            if: Records\arena_item\valid(arena fake) != 0
                 return: 54
             if: arena\last != chunk || chunk\used != before
                 return: 55

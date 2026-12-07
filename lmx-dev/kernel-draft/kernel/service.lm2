@@ -15,6 +15,7 @@ Service:
             if: service = 0 || service\length != sizeof(ServiceFields) / sizeof(@) || service\storage = 0
                 return: 0
             return: (cast: (@ServiceFields) service\storage)
+        ---
     arena:
         @KernelArena: arena
         return: @lmx
@@ -33,6 +34,7 @@ Service:
             if: RuntimeRecords\item\complete(service) = 0
                 return: 0
             return: service
+        ---
     left_right:
         @: left
         @: right
@@ -43,6 +45,7 @@ Service:
             if: (cast: (uintptr_t) left) < (cast: (uintptr_t) right)
                 return: -1
             return: 1
+        ---
     arena_service_need:
         @KernelArena: arena
         @lmx: service
@@ -68,6 +71,7 @@ Service:
             @@: slots (cast: (@@) entries\storage)
             Memory\destination_value_count\fill(@slots[old_capacity], 0, (capacity - old_capacity) * sizeof(@))
             return: status\ok
+        ---
     service_to_int:
         @lmx: service
         return: int
@@ -89,6 +93,7 @@ Service:
             entries\length := 0U
             entries\storage := 0
             return: status\ok
+        ---
     service_to_size_t:
         @lmx: service
         return: size_t
@@ -97,6 +102,7 @@ Service:
             if: fields = 0
                 return: 0U
             return: \fields\count
+        ---
     service_index:
         @lmx: service
         size_t: index
@@ -110,6 +116,7 @@ Service:
             @lmx: row (cast: (@lmx) slots[index])
             @ServiceEntryFields: entry (cast: (@ServiceEntryFields) row\storage)
             return: (cast: (@lmx) \entry\target)
+        ---
     service_address_to_size_t:
         @lmx: service
         @: address
@@ -132,7 +139,9 @@ Service:
                     low := middle + 1U
                 else:
                     high := middle
+                ---
             return: low
+        ---
     service_address_to_ref_lmx:
         @lmx: service
         @: address
@@ -157,6 +166,7 @@ Service:
                 return: 0
             @ServiceEntryFields: fields (cast: (@ServiceEntryFields) entry\storage)
             return: (cast: (@lmx) \fields\target)
+        ---
     arena_service_target_target_arena:
         @KernelArena: arena
         @lmx: service
@@ -210,6 +220,7 @@ Service:
             if: admission != status\ok
                 return: admission
             return: place()
+        ---
     service_target:
         @lmx: service
         @lmx: target
@@ -239,6 +250,7 @@ Service:
             slots[\fields\count] := 0
             \thread\service := 0
             return: status\ok
+        ---
     letter_arena:
         @KernelArena: letter_arena
         return: int
@@ -246,6 +258,7 @@ Service:
             if: letter_arena != 0 && Ownership\arena\release(letter_arena) != 0
                 return: status\invalid
             return: status\missing
+        ---
     service_address_letter_letter_arena:
         @lmx: service
         @: address

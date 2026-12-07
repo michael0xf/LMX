@@ -128,6 +128,7 @@ Arena:
             if: head_address_count\holds(Memory\cell\acquire(@arena\first) address count) != 0
                 return: 1
             return: head_address_count\holds(Memory\cell\acquire(@arena\eternal_first) address count)
+        ---
     head_address_count:
         @KernelChunk: head
         @byte: address
@@ -142,8 +143,10 @@ Arena:
                     size_t: offset (cast: (size_t) (candidate - beginning))
                     if: offset <= chunk\capacity && count <= chunk\capacity - offset
                         return: 1
+                    ---
                 chunk := Memory\cell\acquire(@chunk\next)
             return: 0
+        ---
     arena_address:
         @KernelArena: arena
         @byte: address

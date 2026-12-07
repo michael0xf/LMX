@@ -39,6 +39,7 @@ Ownership:
                 if: schedule != 0
                     @ScheduleFields: slot (cast: (@ScheduleFields) schedule\storage)
                     \slot\arena := 0
+                ---
             if: source\first != 0
                 if: destination\last = 0
                     Memory\cell_value\release(@destination\first source\first)
@@ -66,6 +67,7 @@ Ownership:
             if: admission != status\ok
                 return: admission
             return: splice()
+        ---
     destination_source:
         @@: destination
         @@: source
@@ -102,6 +104,7 @@ Ownership:
                     row := (cast: (@KernelAbsentFields) head\storage)
                 \row\next := \source
             \source := 0
+        ---
     arena:
         @KernelArena: arena
         return: int
@@ -115,6 +118,7 @@ Ownership:
                 fast := fast\next\next
                 if: slow = fast
                     return: 0
+                ---
             @KernelChunk: last 0
             @KernelChunk: chunk arena\first
             while: chunk != 0
@@ -131,6 +135,7 @@ Ownership:
                 sealed_fast := sealed_fast\next\next
                 if: sealed_slow = sealed_fast
                     return: 0
+                ---
             @KernelChunk: sealed_last 0
             @KernelChunk: sealed arena\eternal_first
             while: sealed != 0
@@ -146,6 +151,7 @@ Ownership:
                 @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
                 if: \roots\execution_roots != 0
                     return: status\refused
+                ---
             return: status\ok
         release:
             if: arena = 0

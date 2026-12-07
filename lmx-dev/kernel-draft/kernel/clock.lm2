@@ -3,10 +3,12 @@ Clock:
         return: uint64_t
         now:
             return: Platform\uint64_t\read()
+        ---
     ulong:
         return: ulong
         now:
             return: (cast: (ulong) Platform\uint64_t\read())
+        ---
     size_t:
         return: size_t
         now:
@@ -14,6 +16,7 @@ Clock:
         half:
             size_t: zero 0U
             return: (zero - 1U) / 2U + 1U
+        ---
     start_now:
         uint64_t: start
         uint64_t: now
@@ -22,11 +25,13 @@ Clock:
             if: now < start
                 return: 0U
             return: now - start
+        ---
     start:
         uint64_t: start
         return: uint64_t
         read:
             return: start_now\between(start uint64_t\now())
+        ---
     stamp_now:
         ulong: stamp
         ulong: now
@@ -35,12 +40,14 @@ Clock:
             if: stamp = 1U && now = 0U
                 return: 0U
             return: now - stamp
+        ---
     deadline_now_to_int:
         size_t: deadline
         size_t: now
         return: int
         passed:
             return: now - deadline < size_t\half()
+        ---
     deadline_now_to_size_t:
         size_t: deadline
         size_t: now

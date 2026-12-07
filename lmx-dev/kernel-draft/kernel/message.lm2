@@ -18,6 +18,7 @@ Message:
                 Arena\arena\release(arena)
                 return: 0
             return: arena
+        ---
     canonical_chunk_size:
         @KernelArena: canonical
         size_t: chunk_size
@@ -30,6 +31,7 @@ Message:
                 Arena\arena\release(arena)
                 return: 0
             return: arena
+        ---
     arena_item_view:
         @KernelArena: arena
         @lmx: item
@@ -52,6 +54,7 @@ Message:
             if: fields\family != Types\arena_to_ref_lmx\structure(arena) && fields\family != Types\arena_to_ref_lmx\characters(arena)
                 return: 0
             return: 1
+        ---
     arena_graph:
         @KernelArena: arena
         @lmx: graph
@@ -64,6 +67,7 @@ Message:
             if: arena = 0 || arena\ready = 0
                 return: 0
             return: arena_graph_view_description_count\create(arena, graph, arena, Types\arena_to_ref_lmx\thread(arena), sizeof(ThreadFields) / sizeof(@))
+        ---
     arena_graph_view:
         @KernelArena: arena
         @lmx: graph
@@ -77,6 +81,7 @@ Message:
             if: arena = 0 || arena\ready = 0
                 return: 0
             return: arena_graph_view_description_count\create(arena, graph, view, Types\arena_to_ref_lmx\thread(arena), sizeof(ThreadFields) / sizeof(@))
+        ---
     arena_graph_view_description_count:
         @KernelArena: arena
         @lmx: graph
@@ -125,6 +130,7 @@ Message:
             if: description = Types\arena_to_ref_lmx\thread(arena)
                 \roots\thread := item
             return: item
+        ---
     item_to_int:
         @lmx: item
         return: int
@@ -151,6 +157,7 @@ Message:
             @lmx: description Records\value\type_of((cast: (@byte) item))
             @KernelRootFields: roots (cast: (@KernelRootFields) description\parent\storage)
             return: description = roots\thread_type
+        ---
     item_to_ref_MessageFields:
         @lmx: item
         return: @MessageFields

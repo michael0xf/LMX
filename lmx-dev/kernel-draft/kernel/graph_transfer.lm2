@@ -28,6 +28,7 @@ GraphTransfer:
             if: Arena\arena_address\owns_address(canonical address) != 0 || Arena\arena_address\owns_value(canonical address) != 0
                 return: canonical
             return: 0
+        ---
     scratch_view_eternal_roots:
         @KernelArena: scratch
         @KernelArena: view
@@ -51,6 +52,7 @@ GraphTransfer:
                 into[sets\length - 1U] := records
                 index += 1U
             return: sets
+        ---
     sets_value:
         @lmx: sets
         @byte: value
@@ -65,12 +67,14 @@ GraphTransfer:
                     return: 1
                 index += 1U
             return: 0
+        ---
     owner_value:
         @KernelArena: owner
         @byte: value
         return: @lmx
         description:
             return: Retention\owner_value\read(owner value)
+        ---
     scratch_source_destination_eternal_roots:
         @KernelArena: scratch
         @KernelArena: source
@@ -102,6 +106,7 @@ GraphTransfer:
             if: RuntimeRecords\item\complete(item) = 0
                 return: 0
             return: item
+        ---
     context_source:
         @lmx: context
         @byte: source
@@ -120,6 +125,7 @@ GraphTransfer:
                     return: (cast: (@byte) \pair\value) + (address - start)
                 index += 1U
             return: 0
+        ---
     context_source_value_description_bytes:
         @lmx: context
         @byte: source
@@ -147,6 +153,7 @@ GraphTransfer:
             @@: rows (cast: (@@) pairs\storage)
             rows[index] := row
             return: 0
+        ---
     context_value:
         @lmx: context
         @byte: value
@@ -238,7 +245,11 @@ GraphTransfer:
                                     if: Names\arena_structure_slot\register(destination, (cast: (@lmx) child), @into[index]) != 0
                                         \fields\error := 1
                                         return: 0
+                                    ---
+                                ---
+                            ---
                         index += 1U
+                    ---
                 else:
                     @lmx: element (cast: (@lmx) \type_fields\target)
                     @KernelTypeFields: element_fields (cast: (@KernelTypeFields) element\storage)
@@ -252,6 +263,8 @@ GraphTransfer:
                         while: index < old\length
                             into[index] := context_target\copy(session, (cast: (@byte) from[index]))
                             index += 1U
+                        ---
+                    ---
                 @: body 0
                 if: Tables\arena_key_body\read(owner old @body) != 0
                     \fields\error := 3
@@ -274,6 +287,7 @@ GraphTransfer:
                 @@: after (cast: (@@) copied)
                 \after := context_target\copy(session, (cast: (@byte) \before))
             return: copied
+        ---
     context_copied_body:
         @lmx: context
         @lmx: copied
@@ -292,6 +306,7 @@ GraphTransfer:
             if: entry\body = 0
                 return: 1
             return: Tables\arena_key_value\native(arena copied native)
+        ---
     context_target:
         @lmx: context
         @byte: target
@@ -311,6 +326,7 @@ GraphTransfer:
             if: GraphTransfer\owner_value\description(owner target) != 0
                 return: context_value\copy(context target)
             return: target
+        ---
     context:
         @lmx: context
         return: int
@@ -330,6 +346,7 @@ GraphTransfer:
                     if: family = Types\arena_to_ref_lmx\pointer(source)
                         if: context_source_destination\repair(context, (cast: (@@) \pair\source), (cast: (@@) \pair\value)) != 0
                             return: 1
+                        ---
                     if: family = Types\arena_to_ref_lmx\structure(source) || family = Types\arena_to_ref_lmx\characters(source)
                         @lmx: before (cast: (@lmx) \pair\source)
                         @lmx: after (cast: (@lmx) \pair\value)
@@ -347,8 +364,13 @@ GraphTransfer:
                                     if: context_source_destination\repair(context @from[at] @into[at]) != 0
                                         return: 1
                                     at += 1U
+                                ---
+                            ---
+                        ---
+                    ---
                 index += 1U
             return: \fields\error
+        ---
     context_source_destination:
         @lmx: context
         @@: source
@@ -369,9 +391,11 @@ GraphTransfer:
             if: owner != 0
                 if: \fields\external != 0 || \fields\materialize != 0 || (owner = (cast: (@KernelArena) \fields\source) && sets_value\eternal((cast: (@lmx) \fields\eternal_records) old) = 0)
                     return: 1
+                ---
             else:
                 return: 3
             return: 0
+        ---
     source_destination_graph_eternal_roots:
         @KernelArena: source
         @KernelArena: destination
@@ -393,6 +417,7 @@ GraphTransfer:
                 result := (cast: (@lmx) context_value\copy(context, (cast: (@byte) graph)))
                 if: result = 0 || GraphTransfer\context\pointers(context) != 0
                     result := 0
+                ---
             if: result = 0 && checkpoint != 0
                 Checkpoint\arena_point\revert(destination checkpoint)
             Ownership\arena\release(scratch)

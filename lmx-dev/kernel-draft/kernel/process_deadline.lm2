@@ -42,6 +42,7 @@ ProcessDeadline:
                 return: 0
             \fields\armed := 1
             return: item
+        ---
     item:
         @lmx: item
         return: int
@@ -65,11 +66,13 @@ ProcessDeadline:
             \fields\wait_ms := 0U
             \fields\armed := 0
             return: 0
+        ---
     int:
         return: int
         expire:
             Platform\text\abort("lmx: the overall close deadline expired with the close still running; aborting rather than returning a partially closed runtime\n")
             return: 1
+        ---
     payload:
         @: payload
         return: int
@@ -89,6 +92,7 @@ ProcessDeadline:
                     remaining := 10U
                 if: Platform\ms\milliseconds((cast: (uint) remaining)) != 0
                     break
+                ---
             if: Memory\flag\acquire(fields\signaled) != 0
                 return: 0
             return: int\expire()

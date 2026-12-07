@@ -31,6 +31,7 @@ RunningManager:
                 index += 1U
             \fields\cursor := 0U
             return: Manager\status\ok
+        ---
     item_schedule:
         @lmx: item
         @lmx: schedule
@@ -39,16 +40,19 @@ RunningManager:
             return: Manager\item_schedule\add(item schedule)
         remove:
             return: Manager\item_schedule\remove(item schedule)
+        ---
     item_to_ref_lmx:
         @lmx: item
         return: @lmx
         take:
             return: Manager\item_to_ref_lmx\take(item)
+        ---
     item_to_size_t:
         @lmx: item
         return: size_t
         count:
             return: Manager\item_to_size_t\count(item)
+        ---
     item_now:
         @lmx: item
         ulong: now
@@ -71,6 +75,7 @@ RunningManager:
                     return: Manager\status\invalid
                 index += 1U
             return: Manager\status\ok
+        ---
     item_ticks_now:
         @lmx: item
         uint: ticks

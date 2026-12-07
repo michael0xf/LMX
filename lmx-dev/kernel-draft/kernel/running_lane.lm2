@@ -20,6 +20,7 @@ RunningLane:
                 return: Manager\status\invalid
             \slot\lane := 0
             return: Manager\status\ok
+        ---
     arena_schedule:
         @KernelArena: arena
         @lmx: schedule
@@ -41,6 +42,7 @@ RunningLane:
                 \slot\lane := 0
                 return: Manager\status\invalid
             return: Manager\status\ok
+        ---
     payload:
         @: payload
         return: int

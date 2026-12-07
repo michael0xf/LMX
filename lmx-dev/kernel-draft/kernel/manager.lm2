@@ -24,6 +24,7 @@ Manager:
             if: item = 0 || item\length != sizeof(ManagerFields) / sizeof(@) || item\storage = 0
                 return: 0
             return: (cast: (@ManagerFields) item\storage)
+        ---
     arena_owner:
         @KernelArena: arena
         @lmx: owner
@@ -41,6 +42,7 @@ Manager:
             if: RuntimeRecords\item\complete(item) = 0
                 return: 0
             return: item
+        ---
     item_to_int:
         @lmx: item
         return: int
@@ -51,6 +53,7 @@ Manager:
             \fields\owner := 0
             \fields\cursor := 0U
             return: status\ok
+        ---
     item_owner:
         @lmx: item
         @lmx: owner
@@ -65,6 +68,7 @@ Manager:
             if: \fields\cursor > Thread\item_to_size_t\count(owner)
                 \fields\cursor := 0U
             return: status\ok
+        ---
     item_schedule:
         @lmx: item
         @lmx: schedule
@@ -89,6 +93,7 @@ Manager:
             if: parent = 0 || Thread\item_to_ref_lmx\parent(child) != parent || Thread\parent_child\contains(parent child) = 0
                 return: status\invalid
             return: status\ok
+        ---
     item_to_ref_lmx:
         @lmx: item
         return: @lmx
@@ -108,6 +113,7 @@ Manager:
             if: child = 0
                 return: 0
             return: Thread\item_to_ref_lmx\schedule(child)
+        ---
     item_to_size_t:
         @lmx: item
         return: size_t
@@ -116,6 +122,7 @@ Manager:
             if: fields = 0
                 return: 0U
             return: Thread\item_to_size_t\count((cast: (@lmx) \fields\owner))
+        ---
     item_now:
         @lmx: item
         ulong: now
@@ -142,6 +149,7 @@ Manager:
             if: outcome = Thread\status\invalid
                 return: status\invalid
             return: status\ok
+        ---
     item_ticks_now:
         @lmx: item
         uint: ticks

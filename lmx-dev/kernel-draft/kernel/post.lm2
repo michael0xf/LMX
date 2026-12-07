@@ -27,6 +27,7 @@ Post:
             if: box = 0 || box\length != sizeof(PostFields) / sizeof(@) || box\storage = 0
                 return: 0
             return: (cast: (@PostFields) box\storage)
+        ---
     arena:
         @KernelArena: arena
         return: @lmx
@@ -54,6 +55,7 @@ Post:
             if: RuntimeRecords\item\complete(box) = 0 || arena_box_to_int\open(arena box) != status\ok
                 return: 0
             return: box
+        ---
     arena_box_to_int:
         @KernelArena: arena
         @lmx: box
@@ -143,6 +145,7 @@ Post:
             if: admission != status\ok
                 return: admission
             return: shut()
+        ---
     arena_parent_count:
         @KernelArena: arena
         @lmx: parent
@@ -166,6 +169,7 @@ Post:
                 slots[index] := row
                 index += 1U
             return: ring
+        ---
     box_to_int:
         @lmx: box
         return: int
@@ -184,6 +188,8 @@ Post:
                 if: Memory\flag\load(fields\monitor_held) = 0
                     if: Memory\flag_value_to_int\exchange(fields\monitor_held 1) = 0
                         acquired := 1
+                    ---
+                ---
             Memory\counter_value\store(fields\monitor_owner self)
             \fields\monitor_depth := 1U
             return: status\ok
@@ -269,6 +275,7 @@ Post:
             \fields\staged_tail := 0
             \fields\staged_count := 0U
             return: status\ok
+        ---
     arena_target_to_int:
         @KernelArena: arena
         @lmx: target
@@ -279,6 +286,7 @@ Post:
             if: Message\item_to_int\is_message(target) = 0
                 return: status\refused
             return: status\ok
+        ---
     arena_box_target_donor:
         @KernelArena: arena
         @lmx: box
@@ -319,6 +327,7 @@ Post:
             \fields\inbox_count := \fields\inbox_count + 1U
             box_to_int\leave(box)
             return: status\ok
+        ---
     arena_box_to_ref_lmx:
         @KernelArena: arena
         @lmx: box
@@ -382,6 +391,7 @@ Post:
             if: RuntimeRecords\item\complete(cursor) = 0
                 return: 0
             return: cursor
+        ---
     arena_box_target:
         @KernelArena: arena
         @lmx: box
@@ -408,6 +418,7 @@ Post:
             \fields\staged_tail := row
             \fields\staged_count := \fields\staged_count + 1U
             return: status\ok
+        ---
     arena_target:
         @KernelArena: arena
         @lmx: target
@@ -415,6 +426,8 @@ Post:
             if: arena != 0 && target != 0 && Message\item_to_int\is_message(target) != 0 && Message\item_to_int\is_thread(target) = 0
                 @MessageFields: message Message\item_to_ref_MessageFields\fields(target)
                 Memory\flag_value\store(message\success 1)
+            ---
+        ---
     box_to_ref_lmx:
         @lmx: box
         return: @lmx
@@ -442,6 +455,7 @@ Post:
             if: fields = 0
                 return: 0
             return: (cast: (@lmx) \fields\api)
+        ---
     box_to_size_t:
         @lmx: box
         return: size_t
@@ -462,6 +476,7 @@ Post:
             if: fields = 0
                 return: 0U
             return: \fields\staged_count
+        ---
     arena_box_parent:
         @KernelArena: arena
         @lmx: box
@@ -490,6 +505,7 @@ Post:
                 index += 1U
             box_to_int\leave(box)
             return: copy
+        ---
     cursor_to_ref_lmx:
         @lmx: cursor
         return: @lmx
@@ -516,6 +532,7 @@ Post:
             \current\has_current := 1
             box_to_int\leave(box)
             return: result
+        ---
     arena_cursor:
         @KernelArena: arena
         @lmx: cursor
@@ -571,6 +588,7 @@ Post:
             box_to_int\leave(box)
             arena_target\received(arena result)
             return: result
+        ---
     cursor_to_int:
         @lmx: cursor
         return: int
@@ -583,6 +601,7 @@ Post:
             \fields\has_current := 0
             \fields\open := 0
             return: status\ok
+        ---
     source_destination:
         @lmx: source
         @lmx: destination
@@ -615,6 +634,7 @@ Post:
             if: result != status\ok
                 return: result
             return: other
+        ---
     source_arena_source_destination_arena_destination_index:
         @KernelArena: source_arena
         @lmx: source
@@ -667,6 +687,7 @@ Post:
                 \fields\inbox_tail := (\fields\inbox_head + \fields\inbox_count) % inbox\length
             source_destination\leave(source destination)
             return: status\ok
+        ---
     source_arena_cursor_destination_arena_destination:
         @KernelArena: source_arena
         @lmx: cursor
@@ -683,6 +704,7 @@ Post:
             if: result = status\ok
                 \current\has_current := 0
             return: result
+        ---
     arena_box_target_queue:
         @KernelArena: arena
         @lmx: box
@@ -695,6 +717,7 @@ Post:
             if: queue = lane\outbox
                 return: arena_box_target\stage(arena box target)
             return: status\invalid
+        ---
     box_queue_to_ref_lmx:
         @lmx: box
         int: queue
@@ -705,6 +728,7 @@ Post:
             if: queue = lane\outbox
                 return: box_to_ref_lmx\outbox(box)
             return: 0
+        ---
     box_queue_to_size_t:
         @lmx: box
         int: queue

@@ -19,6 +19,7 @@ Orphan:
             if: RuntimeRecords\item\complete(ledger) = 0
                 return: 0
             return: ledger
+        ---
     ledger_to_ref_OrphanFields:
         @lmx: ledger
         return: @OrphanFields
@@ -26,6 +27,7 @@ Orphan:
             if: ledger = 0 || ledger\length != sizeof(OrphanFields) / sizeof(@) || ledger\storage = 0
                 return: 0
             return: (cast: (@OrphanFields) ledger\storage)
+        ---
     ledger_to_size_t:
         @lmx: ledger
         return: size_t
@@ -48,6 +50,7 @@ Orphan:
             if: fields = 0
                 return: 0U
             return: \fields\reclaimed
+        ---
     ledger_child_registry_now_limit:
         @lmx: ledger
         @lmx: child
@@ -93,6 +96,7 @@ Orphan:
                 if: Service\arena_service_need\reserve(arena, registry, \registry_fields\count + 1U) != Service\status\ok
                     return: status\invalid
             # the changes have no checks and no rollback
+                ---
             Thread\parent_child\remove(previous child)
             Thread\arena_parent_child\append(arena owner child)
             if: placing != 0
@@ -106,6 +110,7 @@ Orphan:
             \thread\orphan_started := now
             \thread\orphan_limit := limit
             return: status\ok
+        ---
     ledger_child:
         @lmx: ledger
         @lmx: child
@@ -134,6 +139,7 @@ Orphan:
             if: \thread\mail != 0
                 if: ThreadMail\arena_item\close(arena child) != 0
                     return: status\invalid
+                ---
             if: registry != 0
                 Service\service_target\unregister(registry child)
             Thread\parent_child\remove(owner child)
@@ -143,6 +149,7 @@ Orphan:
             Arena\arena\release(arena)
             \fields\reclaimed += 1U
             return: status\ok
+        ---
     ledger_now:
         @lmx: ledger
         ulong: now
@@ -167,13 +174,19 @@ Orphan:
                             if: ledger_child\reclaim(ledger child) != 0
                                 return: status\invalid
                             reclaimed := 1
+                        ---
                     else:
                         if: now - \thread\orphan_started >= \thread\orphan_limit
                             if: Thread\item_now_deadline\request(child now 0U) != 0 || Thread\item_now\close(child now) != 0
                                 return: status\invalid
+                            ---
+                        ---
+                    ---
                 if: reclaimed = 0
                     index += 1U
+                ---
             return: status\ok
+        ---
     ledger_to_int:
         @lmx: ledger
         return: int

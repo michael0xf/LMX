@@ -28,6 +28,7 @@ Calls:
             if: fields\body = 0
                 return: 1
             return: Tables\arena_key_value\native(arena graph entry)
+        ---
     arena_graph_result:
         @KernelArena: arena
         @lmx: graph
@@ -44,6 +45,8 @@ Calls:
                 if: owner != 0 && owner != arena
                     if: Tables\arena_key_body\read(owner graph @body_value) != 0
                         return: 1
+                    ---
+                ---
             if: body_value = 0
                 if: graph\length = 0U
                     \result := 0
@@ -62,6 +65,7 @@ Calls:
             int: outcome c.lmx_callback_call(packet)
             c.lmx_callback_release(packet)
             return: outcome
+        ---
     entry_lexical:
         @Host: entry
         @lmx: lexical
@@ -77,6 +81,7 @@ Calls:
             int: outcome c.lmx_callback_call(packet)
             c.lmx_callback_release(packet)
             return: outcome
+        ---
     payload:
         @: payload
         return: int

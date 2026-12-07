@@ -20,36 +20,43 @@ Platform:
             c.fputs(text c.stderr)
             c.fflush(c.NULL)
             c.abort()
+        ---
     text_code:
         @char: text
         int: code
         line:
             c.printf("%s %d\n" text code)
+        ---
     code:
         int: code
         exit:
             c.exit(code)
+        ---
     name:
         @char: name
         return: @char
         environment:
             return: c.getenv(name)
+        ---
     uint:
         return: uint
         maximum:
             return: (cast: (uint) c.UINT_MAX)
+        ---
     path_mode:
         @char: path
         @char: mode
         return: @
         open:
             return: c.fopen(path mode)
+        ---
     stream:
         @: stream
         close:
             c.fclose(stream)
         rewind:
             c.rewind(stream)
+        ---
     stream_bytes_count:
         @: stream
         @: bytes
@@ -59,27 +66,32 @@ Platform:
             return: c.fread(bytes 1U count stream)
         write:
             return: c.fwrite(bytes 1U count stream)
+        ---
     stream_text:
         @: stream
         @char: text
         return: int
         write:
             return: c.fputs(text stream)
+        ---
     os:
         win:
             size_t:
                 return: size_t
                 id:
                     return: (cast: (size_t) c.GetCurrentThreadId())
+                ---
             int:
                 return: int
                 yield:
                     c.Sleep(0U)
                     return: 0
+                ---
             uint64_t:
                 return: uint64_t
                 read:
                     return: (cast: (uint64_t) c.GetTickCount64())
+                ---
             ms:
                 uint: ms
                 return: int
@@ -88,10 +100,12 @@ Platform:
                         return: int\yield()
                     c.Sleep(ms)
                     return: 0
+                ---
             ref:
                 return: @
                 create:
                     return: Memory\count_size\allocate(1U sizeof(c.HANDLE))
+                ---
             carrier_callback:
                 @: carrier
                 @c.LmxCallback: callback
@@ -101,6 +115,7 @@ Platform:
                     \slot := c.CreateThread(c.NULL 0U c.lmx_callback_win32 callback 0U c.NULL)
                     @: created (cast: (@) \slot)
                     return: (cast: (int) (created = 0))
+                ---
             carrier:
                 @: carrier
                 return: int
@@ -113,21 +128,26 @@ Platform:
                     c.CloseHandle(\slot)
                     Memory\destination_value_count\fill(carrier 0 sizeof(c.HANDLE))
                     return: 0
+                ---
             buffer_size:
                 @char: buffer
                 size_t: size
                 return: @char
                 current:
                     return: c._getcwd(buffer, (cast: (int) size))
+                ---
+            ---
         default:
             size_t:
                 return: size_t
                 id:
                     return: (cast: (size_t) c.pthread_self())
+                ---
             int:
                 return: int
                 yield:
                     return: c.sched_yield()
+                ---
             uint64_t:
                 return: uint64_t
                 read:
@@ -135,6 +155,7 @@ Platform:
                     if: c.clock_gettime(c.CLOCK_MONOTONIC @reading) != 0
                         return: 0U
                     return: (cast: (uint64_t) reading\tv_sec) * 1000U + (cast: (uint64_t) reading\tv_nsec) / 1000000U
+                ---
             ms:
                 uint: ms
                 return: int
@@ -146,10 +167,12 @@ Platform:
                     interval\tv_nsec := (cast: (long) ((ms % 1000U) * 1000000U))
                     c.nanosleep(@interval c.NULL)
                     return: 0
+                ---
             ref:
                 return: @
                 create:
                     return: Memory\count_size\allocate(1U sizeof(c.pthread_t))
+                ---
             carrier_callback:
                 @: carrier
                 @c.LmxCallback: callback
@@ -157,12 +180,14 @@ Platform:
                 start:
                     @c.pthread_t: handle (cast: (@c.pthread_t) carrier)
                     return: c.pthread_create(handle c.NULL c.lmx_callback_posix callback)
+                ---
             carrier:
                 @: carrier
                 return: int
                 join:
                     @c.pthread_t: handle (cast: (@c.pthread_t) carrier)
                     return: c.pthread_join(\handle c.NULL)
+                ---
             buffer_size:
                 @char: buffer
                 size_t: size

@@ -11,6 +11,7 @@ Settle:
             if: fields = 0
                 return: 0
             return: Memory\flag\load(fields\running) = 0 && Memory\flag\load(fields\handoff_ready) != 0
+        ---
     item_arena_deadline:
         @lmx: item
         @KernelArena: arena
@@ -51,13 +52,16 @@ Settle:
                 if: manager != 0
                     if: Manager\item_ticks_now\round(manager 1U Clock\ulong\now()) != 0
                         return: status\invalid
+                    ---
                 if: item_arena_now\children(subject owner_arena Clock\ulong\now()) != 0
                     return: status\invalid
                 if: Thread\item_to_size_t\count(subject) != 0U
                     live := 1
                 if: live != 0
                     Platform\ms\milliseconds(1U)
+                ---
             return: status\ok
+        ---
     parent_parent_arena_child_now:
         @lmx: parent
         @KernelArena: parent_arena
@@ -90,6 +94,7 @@ Settle:
                     size_t: deadline Thread\item_to_size_t\read(target)
                     Thread\item_now_deadline\children(target reading deadline)
                     return: status\deferred
+                ---
             int: success Memory\flag\load(fields\success)
             @lmx: registry (cast: (@lmx) \fields\service)
             # checks of every step after the mail close, nothing changes: the registration to remove, the membership to remove,
@@ -101,10 +106,12 @@ Settle:
             if: success != 0
                 if: Ownership\arena\releasable(child_arena) != 0
                     return: status\invalid
+                ---
             else:
                 if: Child\parent_arena_child_arena_message\attachable(into child_arena target) != 0
                     return: status\invalid
             # changes: the mail closes first (it refuses before it changes anything), the rest have no checks and no rollback
+                ---
             if: ThreadMail\arena_item\close(child_arena target) != 0
                 return: status\invalid
             if: registry != 0
@@ -114,9 +121,11 @@ Settle:
                 Arena\arena\release(child_arena)
                 if: result != 0
                     \result := 0
+                ---
             else:
                 Child\parent_arena_child_arena_message\hand(into child_arena target)
             return: status\ok
+        ---
     item_arena_now:
         @lmx: item
         @KernelArena: arena
@@ -146,4 +155,7 @@ Settle:
                     else:
                         if: outcome != status\ok
                             return: outcome
+                        ---
+                    ---
+                ---
             return: status\ok

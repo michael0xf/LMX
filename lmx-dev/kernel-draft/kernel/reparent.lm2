@@ -17,6 +17,7 @@ Reparent:
                     return: 1
                 index += 1U
             return: 0
+        ---
     arena_items_value:
         @KernelArena: arena
         @lmx: items
@@ -31,6 +32,7 @@ Reparent:
             @@: slots (cast: (@@) items\storage)
             slots[index] := value
             return: status\ok
+        ---
     child_proposed:
         @lmx: child
         @lmx: proposed
@@ -54,6 +56,7 @@ Reparent:
         prepare:
             @KernelArena: home Thread\item_to_ref_KernelArena\arena(child)
             return: home_moved_view_proposed_external_prepare\run(home child home proposed 0 1)
+        ---
     owner_subject_moved_proposed:
         @KernelArena: owner
         @lmx: subject
@@ -69,7 +72,9 @@ Reparent:
                     current := proposed
                 else:
                     current := Thread\item_to_ref_lmx\parent(current)
+                ---
             return: 0
+        ---
     scratch_moved_proposed_home_view_external:
         @KernelArena: scratch
         @lmx: moved
@@ -100,6 +105,7 @@ Reparent:
             if: RuntimeRecords\item\complete(context) = 0
                 return: 0
             return: context
+        ---
     context_item:
         @lmx: context
         @lmx: item
@@ -111,6 +117,7 @@ Reparent:
             if: \fields\external != 0 && \fields\moved = item
                 return: (cast: (@KernelArena) \fields\home)
             return: 0
+        ---
     context_item_value:
         @lmx: context
         @lmx: item
@@ -135,6 +142,7 @@ Reparent:
                     return: destination
                 proposed := Thread\item_to_ref_lmx\parent(proposed)
             return: 0
+        ---
     context_owner_branch:
         @lmx: context
         @KernelArena: owner
@@ -163,6 +171,7 @@ Reparent:
             slots := (cast: (@@) branches\storage)
             slots[index] := row
             return: status\ok
+        ---
     context_owner_place_before:
         @lmx: context
         @KernelArena: owner
@@ -200,6 +209,7 @@ Reparent:
             slots := (cast: (@@) edges\storage)
             slots[index] := row
             return: status\ok
+        ---
     context_subject_todo_value_place:
         @lmx: context
         @lmx: subject
@@ -239,6 +249,7 @@ Reparent:
             if: context_owner_branch\append(context owner branch) != 0
                 return: status\invalid
             return: context_owner_place_before\append(context home place value)
+        ---
     context_subject:
         @lmx: context
         @lmx: subject
@@ -265,6 +276,7 @@ Reparent:
                     @@: target (cast: (@@) value)
                     if: context_subject_todo_value_place\follow(context, subject, todo, (cast: (@byte) \target), target) != 0
                         return: status\invalid
+                    ---
                 if: type\family = Types\arena_to_ref_lmx\structure(home) || type\family = Types\arena_to_ref_lmx\characters(home)
                     @lmx: item (cast: (@lmx) value)
                     if: context_subject_todo_value_place\follow(context, subject, todo, (cast: (@byte) item\parent), (cast: (@@) @item\parent)) != 0
@@ -288,11 +300,14 @@ Reparent:
                             if: context_subject_todo_value_place\follow(context, subject, todo, (cast: (@byte) slots[position]), @slots[position]) != 0
                                 return: status\invalid
                             position += 1U
+                        ---
                     @: body 0
                     if: Tables\arena_key_body\read(home item @body) != 0 || (body != 0 && \state\external != 0)
                         return: status\invalid
+                    ---
                 index += 1U
             return: status\ok
+        ---
     context:
         @lmx: context
         return: int
@@ -344,6 +359,7 @@ Reparent:
                 result := context_arena_transfer\publish(context arena transfer)
             Ownership\arena\release(arena)
             return: result
+        ---
     context_arena_transfer:
         @lmx: context
         @KernelArena: arena
@@ -406,6 +422,7 @@ Reparent:
                 Memory\destination_source_count\copy(\edge\place @value sizeof(@))
                 index += 1U
             return: status\ok
+        ---
     home_moved_view_proposed_external_prepare:
         @KernelArena: home
         @lmx: moved
@@ -433,8 +450,10 @@ Reparent:
                     result := Reparent\context\perform(context)
                 else:
                     result := Reparent\context\subjects(context)
+                ---
             Ownership\arena\release(scratch)
             return: result
+        ---
     child:
         @lmx: child
         return: int
@@ -444,6 +463,7 @@ Reparent:
         prepare:
             @KernelArena: home Thread\item_to_ref_KernelArena\arena(child)
             return: home_moved_view_proposed_external_prepare\run(home child home 0 1 1)
+        ---
     arena_item_view:
         @KernelArena: arena
         @lmx: item

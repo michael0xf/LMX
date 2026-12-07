@@ -27,6 +27,7 @@ Child:
                 Checkpoint\arena_point\revert(child_arena checkpoint)
             Ownership\arena\release(scratch)
             return: child
+        ---
     parent_source_arena_child_arena_result_graph_eternal_roots_limit:
         @lmx: parent
         @KernelArena: source_arena
@@ -70,6 +71,7 @@ Child:
                     last := (cast: (@ReservationFields) tail\storage)
                 \last\next := row
             return: child
+        ---
     parent_arena:
         @lmx: parent
         @KernelArena: arena
@@ -113,6 +115,7 @@ Child:
                 @ServiceFields: registry_fields Service\service_to_ref_ServiceFields\fields(registry)
                 if: Service\arena_service_need\reserve(arena, registry, \registry_fields\count + rows) != Service\status\ok
                     return: status\invalid
+                ---
             return: status\ok
         commit:
             @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(parent)
@@ -144,6 +147,7 @@ Child:
             if: provided != status\ok
                 return: provided
             return: commit()
+        ---
     parent:
         @lmx: parent
         return: int
@@ -184,6 +188,7 @@ Child:
             if: admission != status\ok
                 return: admission
             return: discard()
+        ---
     parent_arena_child_arena_message:
         @KernelArena: parent_arena
         @KernelArena: child_arena

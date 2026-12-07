@@ -38,6 +38,7 @@ MailCheck:
                 return: 0
             \result_arena := arena
             return: result
+        ---
     canonical_marker_result_arena:
         @KernelArena: canonical
         int: marker
@@ -59,6 +60,7 @@ MailCheck:
                 return: 0
             \result_arena := arena
             return: result
+        ---
     arena_payload_model_answer:
         @KernelArena: arena
         @lmx: payload
@@ -72,6 +74,7 @@ MailCheck:
             if: payload = model
                 \answer := ThreadMail\decision\yes
             return: Post\status\ok
+        ---
     canonical_arena_thread_box:
         @KernelArena: canonical
         @KernelArena: arena
@@ -287,6 +290,7 @@ MailCheck:
                 index -= 1U
                 if: Service\arena_service_target_target_arena\register(arena, service, (cast: (@lmx) peers[index]), (cast: (@KernelArena) owners[index])) != Service\status\ok
                     return: 66
+                ---
             if: Service\service_to_size_t\count(service) != 7U || Service\service_address_to_ref_lmx\row(service thread) != stable || \fields\service != service
                 return: 67
             @ServiceEntryFields: entry (cast: (@ServiceEntryFields) stable\storage)

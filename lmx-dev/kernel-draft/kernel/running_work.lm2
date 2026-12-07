@@ -39,6 +39,7 @@ RunningWork:
             if: \fields\started != 0
                 if: Platform\carrier\join(handle) != 0
                     return: 1
+                ---
             c.lmx_callback_release(callback)
             Memory\address\free(handle)
             \fields\thread := 0
@@ -52,6 +53,7 @@ RunningWork:
             if: running() != 0 || Memory\flag\acquire(fields\finished) = 0
                 return: 1
             return: \fields\status
+        ---
     arena_entry_argument:
         @KernelArena: arena
         @Call: entry
@@ -87,12 +89,14 @@ RunningWork:
             \fields\thread := handle
             \fields\callback := callback
             return: item
+        ---
     arena_entry:
         @KernelArena: arena
         @Call: entry
         return: @lmx
         start:
             return: arena_entry_argument\start(arena entry 0)
+        ---
     payload:
         @: payload
         return: int

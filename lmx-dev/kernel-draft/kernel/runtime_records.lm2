@@ -23,36 +23,42 @@ RuntimeRecords:
             if: item != 0 && count != 0U
                 Memory\destination_value_count\fill(item\storage, 0, count * sizeof(@))
             return: item
+        ---
     arena_value_to_ref_ref:
         @KernelArena: arena
         @: value
         return: @@
         make:
             return: (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @value))
+        ---
     arena_value_to_ref_size_t:
         @KernelArena: arena
         size_t: value
         return: @size_t
         make:
             return: (cast: (@size_t) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @value))
+        ---
     arena_value_to_ref_int:
         @KernelArena: arena
         int: value
         return: @int
         make:
             return: (cast: (@int) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\integer(arena) @value))
+        ---
     arena_value_to_ref_uint:
         @KernelArena: arena
         uint: value
         return: @uint
         make:
             return: (cast: (@uint) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\unsigned_integer(arena) @value))
+        ---
     arena_value_to_ref_ulong:
         @KernelArena: arena
         ulong: value
         return: @ulong
         make:
             return: (cast: (@ulong) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\long_integer(arena) @value))
+        ---
     item:
         @lmx: item
         return: int

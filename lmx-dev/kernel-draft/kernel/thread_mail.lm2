@@ -28,6 +28,7 @@ ThreadMail:
                     return: Post\status\refused
                 return: Post\arena_box_target\stage(arena box target)
             return: Post\status\invalid
+        ---
     item_queue_to_ref_lmx:
         @lmx: item
         int: queue
@@ -45,6 +46,7 @@ ThreadMail:
             if: queue = Post\lane\outbox
                 return: Post\box_to_ref_lmx\outbox(box)
             return: 0
+        ---
     item_queue_to_size_t:
         @lmx: item
         int: queue
@@ -54,6 +56,7 @@ ThreadMail:
             if: fields = 0 || \fields\mail = 0
                 return: 0U
             return: Post\box_queue_to_size_t\call((cast: (@lmx) \fields\mail) queue)
+        ---
     arena_item:
         @KernelArena: arena
         @lmx: item
@@ -77,6 +80,7 @@ ThreadMail:
             if: admission != Post\status\ok
                 return: admission
             return: shut()
+        ---
     item:
         @lmx: item
         return: @lmx
@@ -86,6 +90,7 @@ ThreadMail:
             if: fields = 0
                 return: 0
             return: (cast: (@lmx) \fields\graph)
+        ---
     admission:
         @KernelArena: arena
         @lmx: payload
@@ -138,7 +143,12 @@ ThreadMail:
                                 letter := Message\item_to_ref_MessageFields\fields(target)
                                 \result := \letter\graph
                                 return: Post\status\ok
+                            ---
+                        ---
+                    ---
+                ---
             return: Post\status\invalid
+        ---
     payload:
         size_t: position 1U
     decision:

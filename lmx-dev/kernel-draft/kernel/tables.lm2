@@ -23,6 +23,7 @@ Tables:
                 return: 1
             \body := \fields\body
             return: 0
+        ---
     arena_key:
         @KernelArena: arena
         @: key
@@ -46,6 +47,8 @@ Tables:
                     return: 0
                 @KernelAssociationFields: fields (cast: (@KernelAssociationFields) row\storage)
                 return: (cast: (@lmx) fields\value)
+            ---
+        ---
     arena_key_value:
         @KernelArena: arena
         @: key
@@ -84,6 +87,8 @@ Tables:
                     return: 1
                 \head := row
                 return: 0
+            ---
+        ---
     head_key:
         @@: head
         @: key

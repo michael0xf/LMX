@@ -33,6 +33,7 @@ Checkpoint:
             if: RuntimeRecords\item\complete(point) = 0
                 return: 0
             return: point
+        ---
     arena_point:
         @KernelArena: arena
         @lmx: point

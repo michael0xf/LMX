@@ -9,6 +9,7 @@ RunningCheck:
             if: argument != 0
                 return: 8
             return: 23
+        ---
     arena_graph_result:
         @KernelArena: arena
         @lmx: graph
@@ -23,6 +24,7 @@ RunningCheck:
             Memory\flag_value\store(fields\success 1)
             Memory\flag_value\store(fields\running 0)
             return: 0
+        ---
     arena_lexical_result:
         @KernelArena: arena
         @lmx: lexical

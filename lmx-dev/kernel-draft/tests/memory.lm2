@@ -47,6 +47,7 @@ MemoryCheck:
             if: Names\arena_slot_bytes_count\bind(arena @slots[0] name count) != 0 || Names\arena_structure_slot\register(arena item @slots[0]) != 0
                 return: 0
             return: item
+        ---
     arena:
         @KernelArena: arena
         return: size_t
@@ -62,7 +63,9 @@ MemoryCheck:
             if: available != 0U
                 if: Arena\arena_count_alignment\allocate(arena available 1U) = 0
                     return: 1U
+                ---
             return: 0U
+        ---
     canonical_arena_scratch_graph:
         @KernelArena: canonical
         @KernelArena: arena

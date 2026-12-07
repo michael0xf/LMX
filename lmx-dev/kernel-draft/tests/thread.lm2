@@ -21,6 +21,7 @@ ThreadCheck:
                 return: 1
             Memory\flag_value\store(fields\success 1)
             return: 19
+        ---
     arena_lexical_result:
         @KernelArena: arena
         @lmx: lexical
@@ -312,6 +313,7 @@ ThreadCheck:
             if: Settle\parent_parent_arena_child_now\one(parent parent_arena child 130U) != Settle\status\ok || Thread\item_to_size_t\count(parent) != 0U
                 return: 107
             return: arena_item\close(parent_arena parent)
+        ---
     canonical_limit_output:
         @KernelArena: canonical
         ulong: limit
@@ -328,6 +330,7 @@ ThreadCheck:
                 return: 0
             \output := arena
             return: item
+        ---
     arena_item:
         @KernelArena: arena
         @lmx: item

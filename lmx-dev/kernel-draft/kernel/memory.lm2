@@ -12,12 +12,14 @@ Memory:
             c.memcpy(destination source count)
         move:
             c.memmove(destination source count)
+        ---
     destination_value_count:
         @: destination
         int: value
         size_t: count
         fill:
             c.memset(destination value count)
+        ---
     left_right_count:
         @: left
         @: right
@@ -25,32 +27,38 @@ Memory:
         return: int
         compare:
             return: c.memcmp(left right count)
+        ---
     left_right:
         @char: left
         @char: right
         return: int
         compare:
             return: c.strcmp(left right)
+        ---
     text:
         @char: text
         return: size_t
         measure:
             return: c.strlen(text)
+        ---
     count_size:
         size_t: count
         size_t: size
         return: @
         allocate:
             return: c.calloc(count size)
+        ---
     bytes:
         size_t: bytes
         return: @
         allocate:
             return: c.malloc(bytes)
+        ---
     address:
         @: address
         free:
             c.free(address)
+        ---
     flag:
         @int: flag
         return: int
@@ -58,6 +66,7 @@ Memory:
             return: c.__atomic_load_n(flag c.__ATOMIC_RELAXED)
         acquire:
             return: c.__atomic_load_n(flag c.__ATOMIC_ACQUIRE)
+        ---
     flag_value:
         @int: flag
         int: value
@@ -65,22 +74,26 @@ Memory:
             c.__atomic_store_n(flag value c.__ATOMIC_RELAXED)
         release:
             c.__atomic_store_n(flag value c.__ATOMIC_RELEASE)
+        ---
     flag_value_to_int:
         @int: flag
         int: value
         return: int
         exchange:
             return: c.__atomic_exchange_n(flag value c.__ATOMIC_ACQUIRE)
+        ---
     counter:
         @size_t: counter
         return: size_t
         load:
             return: c.__atomic_load_n(counter c.__ATOMIC_RELAXED)
+        ---
     counter_value:
         @size_t: counter
         size_t: value
         store:
             c.__atomic_store_n(counter value c.__ATOMIC_RELAXED)
+        ---
     cell:
         @: cell
         return: @
@@ -88,6 +101,7 @@ Memory:
             return: c.__atomic_load_n((cast: (@@) cell) c.__ATOMIC_RELAXED)
         acquire:
             return: c.__atomic_load_n((cast: (@@) cell) c.__ATOMIC_ACQUIRE)
+        ---
     cell_value:
         @: cell
         @: value

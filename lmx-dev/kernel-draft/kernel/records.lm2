@@ -18,6 +18,7 @@ Records:
                 @KernelTypeFields: fields (cast: (@KernelTypeFields) description\storage)
                 if: bytes != \fields\bytes || alignment != \fields\alignment
                     return: 0
+                ---
             size_t: pointer_size sizeof(@)
             size_t: record_alignment alignment
             if: record_alignment < offsetof(KernelPointerAlignment value)
@@ -35,6 +36,7 @@ Records:
             if: bytes != 0U && source != 0
                 Memory\destination_source_count\copy(value source bytes)
             return: value
+        ---
     arena_item:
         @KernelArena: arena
         @lmx: item
@@ -61,6 +63,7 @@ Records:
             if: \fields\alignment = 0U || (\fields\alignment & (\fields\alignment - 1U)) != 0U
                 return: 0
             return: 1
+        ---
     arena_description_source:
         @KernelArena: arena
         @lmx: description
@@ -71,6 +74,7 @@ Records:
                 return: 0
             @KernelTypeFields: fields (cast: (@KernelTypeFields) description\storage)
             return: arena_description_bytes_alignment_source\write(arena, description, \fields\bytes, \fields\alignment, source)
+        ---
     value:
         @byte: value
         return: @lmx
@@ -79,6 +83,7 @@ Records:
                 return: 0
             @@: prefix (cast: (@@) (value - sizeof(@)))
             return: (cast: (@lmx) \prefix)
+        ---
     arena_description_parent_count:
         @KernelArena: arena
         @lmx: description
@@ -104,6 +109,7 @@ Records:
                     return: 0
                 if: fields\family = Types\arena_to_ref_lmx\meta(arena) && count != sizeof(KernelTypeFields) / sizeof(@)
                     return: 0
+                ---
             @byte: backing 0
             if: count != 0U
                 if: element_size = 0U || count > (cast: (size_t) -1) / element_size
@@ -111,6 +117,7 @@ Records:
                 backing := Arena\arena_count_alignment\allocate(arena, count * element_size, element_alignment)
                 if: backing = 0
                     return: 0
+                ---
             @lmx: result (cast: (@lmx) arena_description_source\write(arena description 0))
             if: result = 0
                 return: 0
@@ -118,6 +125,7 @@ Records:
             result\length := count
             result\storage := backing
             return: result
+        ---
     owner_index_to_ref_ref:
         @lmx: owner
         size_t: index
@@ -125,6 +133,7 @@ Records:
         address:
             @@: fields (cast: (@@) owner\storage)
             return: @fields[index]
+        ---
     owner_index_to_ref:
         @lmx: owner
         size_t: index
@@ -132,6 +141,7 @@ Records:
         read:
             @@: fields (cast: (@@) owner\storage)
             return: fields[index]
+        ---
     arena_description:
         @KernelArena: arena
         @lmx: description
@@ -163,8 +173,10 @@ Records:
                 if: values\next != 0
                     \roots\absents := added
                     interned := result
+                ---
             arena\run := held
             return: interned
+        ---
     value_destination_capacity:
         @byte: value
         @: destination

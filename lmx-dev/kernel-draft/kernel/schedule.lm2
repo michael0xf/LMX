@@ -26,6 +26,7 @@ Schedule:
             if: RuntimeRecords\item\complete(result) = 0
                 return: 0
             return: result
+        ---
     item_to_ref_ScheduleFields:
         @lmx: item
         return: @ScheduleFields
@@ -33,6 +34,7 @@ Schedule:
             if: item = 0 || item\storage = 0 || item\length != sizeof(ScheduleFields) / sizeof(@)
                 return: 0
             return: (cast: (@ScheduleFields) item\storage)
+        ---
     item_now:
         @lmx: item
         ulong: now
@@ -51,7 +53,9 @@ Schedule:
             if: \fields\state = state\waiting
                 if: now - \fields\started >= \fields\limit
                     \fields\state := state\overdue
+                ---
             return: \fields\state
+        ---
     item_to_int:
         @lmx: item
         return: int

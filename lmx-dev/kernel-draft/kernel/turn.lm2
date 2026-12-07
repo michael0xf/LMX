@@ -9,6 +9,7 @@ Turn:
             if: Memory\flag\load(fields\running) = 0 && Memory\flag\load(fields\success) = 0
                 return: 0
             return: 1
+        ---
     item_now_body_status:
         @lmx: item
         ulong: now
@@ -32,6 +33,7 @@ Turn:
                 Post\box_to_int\discard(mail)
                 if: Child\parent\discard(item) != 0
                     return: 1
+                ---
             else:
                 # a refused publication changes nothing; the turn then drops the prepared list itself, as the executor does (CORE 7: a failed
                 # turn discards its unpublished work). The reservation of the room is the first change: it comes before the post box moves
@@ -41,6 +43,7 @@ Turn:
                 Post\box_to_int\publish(mail)
                 if: Child\parent_arena\commit(item arena) != 0
                     return: 1
+                ---
             if: \fields\parent != 0
                 size_t: mark Memory\counter\load(fields\alive)
                 if: mark = 0U
@@ -54,11 +57,15 @@ Turn:
                         if: Clock\stamp_now\read((cast: (ulong) mark) now) >= \slot\limit
                             Memory\flag_value\store(fields\running 0)
                             Memory\flag_value\store(fields\handoff_ready 1)
+                        ---
+                    ---
+                ---
             if: Thread\item_now\poll_children(item now) != 0
                 return: 1
             if: Memory\flag\load(fields\running) = 0
                 if: Thread\item_now_deadline\children(item now 0U) != 0
                     return: 1
+                ---
             if: arena = 0
                 return: 0
             return: Collection\arena_thread\collect(arena item)

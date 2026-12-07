@@ -270,6 +270,7 @@ Arrays:
                     return: fields\capacity
                 row := (cast: (@lmx) \fields\next)
             return: 0
+        ---
     arena_item_capacity_count:
         @KernelArena: arena
         @lmx: item

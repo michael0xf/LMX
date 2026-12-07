@@ -41,6 +41,7 @@ Deliver:
             if: down != 0
                 return: down
             return: Thread\item_to_ref_lmx\parent(postman)
+        ---
     postman_destination_to_int:
         @lmx: postman
         @lmx: destination
@@ -53,6 +54,7 @@ Deliver:
             if: postman_destination_to_ref_lmx\child(postman destination) != 0
                 return: status\down
             return: status\up
+        ---
     arena_postman_letter_destination_donor:
         @KernelArena: arena
         @lmx: postman
@@ -69,6 +71,7 @@ Deliver:
             if: ThreadMail\arena_item_target_donor_queue\accept(arena next letter donor Post\lane\inbox) != Post\status\ok
                 return: status\refused
             return: status\ok
+        ---
     arena_destination_payload:
         @KernelArena: arena
         @lmx: destination
@@ -90,6 +93,7 @@ Deliver:
             slots[envelope_fields\address] := address
             slots[envelope_fields\payload] := payload
             return: Message\arena_graph\plain(arena graph)
+        ---
     letter:
         @lmx: letter
         return: @lmx
@@ -115,6 +119,7 @@ Deliver:
             if: Message\item_to_int\is_thread(result) = 0
                 return: 0
             return: result
+        ---
     service_to_ref_DeliverServiceFields:
         @lmx: service
         return: @DeliverServiceFields
@@ -122,6 +127,7 @@ Deliver:
             if: service = 0 || service\length != sizeof(DeliverServiceFields) / sizeof(@) || service\storage = 0
                 return: 0
             return: (cast: (@DeliverServiceFields) service\storage)
+        ---
     arena_postman_registry:
         @KernelArena: arena
         @lmx: postman
@@ -144,6 +150,7 @@ Deliver:
             if: RuntimeRecords\item\complete(item) = 0
                 return: 0
             return: item
+        ---
     service_address:
         @lmx: service
         @: address
@@ -153,6 +160,7 @@ Deliver:
             if: fields = 0
                 return: 0
             return: Service\service_address_to_ref_lmx\find((cast: (@lmx) \fields\registry) address)
+        ---
     service_letter_donor:
         @lmx: service
         @lmx: letter
@@ -169,6 +177,7 @@ Deliver:
             if: ThreadMail\arena_item_target_donor_queue\accept(arena postman letter donor Post\lane\inbox) != Post\status\ok
                 return: status\refused
             return: status\ok
+        ---
     service_to_int:
         @lmx: service
         return: int
@@ -177,6 +186,7 @@ Deliver:
             if: binding = 0
                 return: status\invalid
             return: postman\turn((cast: (@lmx) \binding\postman))
+        ---
     postman:
         @lmx: postman
         return: int
@@ -212,9 +222,11 @@ Deliver:
                     if: sent != Post\status\ok
                         Post\cursor_to_int\close(cursor)
                         return: status\refused
+                    ---
                 remaining := remaining - 1U
             Post\cursor_to_int\close(cursor)
             return: status\ok
+        ---
     arena_limit:
         @KernelArena: arena
         ulong: limit
@@ -232,6 +244,7 @@ Deliver:
                 ThreadMail\arena_item\close(arena item)
                 return: 0
             return: item
+        ---
     arena_lexical_result:
         @KernelArena: arena
         @lmx: lexical

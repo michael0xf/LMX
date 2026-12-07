@@ -22,10 +22,12 @@ Thread:
             if: Message\item_to_int\is_thread(item) = 0
                 return: 0
             return: (cast: (@ThreadFields) item\storage)
+        ---
     ref_lmx:
         return: @lmx
         current:
             return: (cast: (@lmx) c.lmx_thread_current)
+        ---
     item_to_ref_lmx:
         @lmx: item
         return: @lmx
@@ -65,6 +67,7 @@ Thread:
                     return: item_index\at(parent, index + 1U)
                 index += 1U
             return: 0
+        ---
     item_to_ref_KernelArena:
         @lmx: item
         return: @KernelArena
@@ -76,6 +79,7 @@ Thread:
             if: slot = 0
                 return: 0
             return: (cast: (@KernelArena) \slot\arena)
+        ---
     arena_graph_limit:
         @KernelArena: arena
         @lmx: graph
@@ -83,6 +87,7 @@ Thread:
         return: @lmx
         create:
             return: arena_graph_limit_view\create(arena graph limit arena)
+        ---
     arena_graph_limit_view:
         @KernelArena: arena
         @lmx: graph
@@ -112,6 +117,7 @@ Thread:
                 Post\arena_box_to_int\close(arena mail)
                 return: 0
             return: item
+        ---
     arena_item_graph_mail_schedule:
         @KernelArena: arena
         @lmx: item
@@ -121,6 +127,7 @@ Thread:
         return: int
         bind:
             return: arena_item_graph_mail_schedule_view\bind(arena item graph mail schedule arena)
+        ---
     arena_item_graph_mail_schedule_view:
         @KernelArena: arena
         @lmx: item
@@ -150,6 +157,7 @@ Thread:
             \fields\slot := schedule
             \fields\api := @API
             return: status\ok
+        ---
     arena_item:
         @KernelArena: arena
         @lmx: item
@@ -176,6 +184,7 @@ Thread:
                 return: status\invalid
             \fields\manager := manager
             return: status\ok
+        ---
     item_to_size_t:
         @lmx: item
         return: size_t
@@ -189,6 +198,7 @@ Thread:
             if: fields = 0
                 return: 0U
             return: Memory\counter\load(fields\close_deadline)
+        ---
     item_index:
         @lmx: item
         size_t: index
@@ -199,6 +209,7 @@ Thread:
                 return: 0
             @@: values (cast: (@@) children\storage)
             return: (cast: (@lmx) values[index])
+        ---
     parent_child:
         @lmx: parent
         @lmx: child
@@ -232,6 +243,7 @@ Thread:
                     return: status\ok
                 index += 1U
             return: status\invalid
+        ---
     arena_parent_child:
         @KernelArena: arena
         @lmx: parent
@@ -269,6 +281,7 @@ Thread:
             if: admission != status\ok
                 return: admission
             return: append()
+        ---
     child_parent:
         @lmx: child
         @lmx: parent
@@ -294,6 +307,7 @@ Thread:
             if: previous != 0
                 parent_child\remove(previous child)
             return: arena_parent_child\append(arena parent child)
+        ---
     item_to_int:
         @lmx: item
         return: int
@@ -337,6 +351,7 @@ Thread:
             if: fields = 0
                 return: 0
             return: RunningLane\schedule\ended((cast: (@lmx) \fields\slot))
+        ---
     item_deadline:
         @lmx: item
         size_t: deadline
@@ -349,6 +364,7 @@ Thread:
                 return: 0
             Memory\counter_value\store(fields\close_deadline deadline)
             return: 1
+        ---
     item_now_deadline:
         @lmx: item
         ulong: now
@@ -363,6 +379,7 @@ Thread:
                 \fields\stopped := now
                 if: now = 0U
                     \fields\stopped := 1U
+                ---
             item_deadline\publish(item deadline)
             return: status\ok
         children:
@@ -375,6 +392,7 @@ Thread:
                     return: status\invalid
                 index += 1U
             return: status\ok
+        ---
     item_now:
         @lmx: item
         ulong: now
@@ -389,6 +407,7 @@ Thread:
             if: slot != 0 && \slot\limit != 0U
                 if: Clock\stamp_now\read(\fields\stopped now) >= \slot\limit
                     Memory\flag_value\store(fields\handoff_ready 1)
+                ---
             return: status\ok
         poll_children:
             @lmx: owner item
@@ -406,13 +425,16 @@ Thread:
                     if: slot != 0 && \slot\limit != 0U
                         if: Clock\stamp_now\read((cast: (ulong) mark) now) >= \slot\limit
                             overdue := 1
+                        ---
                     if: overdue = 0
                         Memory\counter_value\store(fields\alive 0U)
                     else:
                         item_now_deadline\request(child now 0U)
                         item_now\close(child now)
+                    ---
                 index += 1U
             return: status\ok
+        ---
     int:
         return: int
         escape:
@@ -427,6 +449,7 @@ Thread:
             if: fields = 0
                 return: 0
             return: Memory\flag\load(fields\success) != 0
+        ---
     item_entry_now:
         @lmx: item
         @Calls\Host: entry
@@ -451,6 +474,8 @@ Thread:
                         c.lmx_thread_current := previous
                         if: closed != 0
                             return: status\invalid
+                        ---
+                    ---
                 c.lmx_thread_current := previous
                 return: entered
             int: body item_entry\dispatch(current action)
@@ -461,6 +486,7 @@ Thread:
             if: boundary != 0 || body != 0
                 return: status\invalid
             return: status\ok
+        ---
     item_entry:
         @lmx: item
         @Calls\Host: entry

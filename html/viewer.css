@@ -95,12 +95,12 @@ a:focus-visible { outline: 2px solid cyan; outline-offset: 2px; }
 .doc-page pre.lmx-highlight .line-content { color: lightyellow; }
 .doc-page pre.terminal-source .line-content { color: var(--terminal-green); }
 .lmx-token-name { color: lightyellow; }
-.lmx-token-head { color: #ffcc99; }
+.lmx-token-head { color: #AFE0FF; }
 .lmx-token-call { color: lightgreen; }
 .lmx-token-door { color: cyan; }
 .lmx-token-number { color: #ffddee; }
 .lmx-token-string { color: lightgreen; }
-.lmx-token-comment { color: #72849b; }
+.lmx-token-comment { color: #ffcc99; }
 .lmx-token-operator { color: #ffee99; }
 .lmx-token-punctuation { color: cyan; }
 .doc-page img { max-width: 100%; height: auto; }

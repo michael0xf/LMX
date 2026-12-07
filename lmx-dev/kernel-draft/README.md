@@ -36,7 +36,7 @@
 | `manager`, `manager_running`, `running_lane`, `running_work`, `settle`, `orphan` | Stepped и настоящие OS lanes, завершение прямых детей, orphan retention и освобождение. |
 | `ownership`, `retention`, `graph_transfer`, `reparent` | Attach обеих цепочек арены, вечная цепочка для `independent: immutable`, общий relocation map, циклы/sharing, preflight и подготовка внешних ссылок до изменения надзора. |
 | `checkpoint`, `collection`, `execution_roots` | Откат конструирования, стабильные адреса при GC, weak metadata fixed point, явные native continuation roots. |
-| `platform`, `clock`, `thread_tls`, `calls`, `process_deadline` | Нативные pthread/TLS/atomic/callback двери, монотонное время и ограничение общего закрытия; политика остаётся в LMX. |
+| `platform`, `clock`, `thread_tls`, `calls`, `process_deadline` | Нативные двери платформы в ветвях `os` (`win:` — Win32, `default:` — POSIX), TLS/atomic/callback двери, монотонное время и ограничение общего закрытия; политика остаётся в LMX. |
 | `executor`, `executor_mail` | R0 под обычной структурной заглушкой, стандартное создание ребёнка, host settings через письмо и конечный typed exit consumer. |
 
 Файлы находятся в [kernel/](kernel/). Таблица фиксирует наличие реализаций; результаты
@@ -120,7 +120,11 @@ Message, который создаёт `Message\process\open`, — владел�
 - **Блокировки только у почты** ([Б1](../../design/plan-first-item/CONTRACTS-B.md#b1-gate)). В аренах блокировок нет: между
   аренами читаются только неизменяемые данные — общие описания типов и ветви `independent: immutable`.
   Единственная синхронизация — монитор почтового ящика при доставке письма.
-- **Платформа — ветви `os`, как в прежнем ядре** ([Б2](../../design/plan-first-item/CONTRACTS-B.md#b2-platform)). В работе.
+- **Платформа — ветви `os`, как в прежнем ядре** ([Б2](../../design/plan-first-item/CONTRACTS-B.md#b2-platform)). `platform.lm2`
+  держит ветви `win:` (Win32) и `default:` (POSIX) группы `Platform`; `running_work`, `process_deadline` и
+  `executor_mail` идут через неё. Цель перевода — явный вход: `targetOs` и `data_model` в
+  [bootstrap-check.json](bootstrap-check.json). Проверено на обеих целях
+  ([VERIFICATION](VERIFICATION.md#part-b-native-runs)).
 - **Message канонической арены** ([Б3](../../design/plan-first-item/CONTRACTS-B.md#b3-message)) — раздел выше.
 - **Ветви `independent: immutable`** ([Б4](../../design/plan-first-item/CONTRACTS-B.md#b4-eternal)). Объявление с обоими словами
   строится в прогоне арены: пока прогон открыт, память берётся из вечной цепочки. Сборщик судит

@@ -17,10 +17,12 @@
 | `fa9353eca` | Б1 (затвор убран), Б3, четыре дескриптора, Б4 шаг 1 | PASS 14/14 | 1136 | 819 |
 | `df225b536` | блокировки вне почты убраны, Б4 шаги 2–3, переделка (a) и (b) | FAIL 12/14: `memory` — UBSAN, чтение типа через адрес, который не является записью (`Collection\record\scan`); `ownership` — код 602, утверждение об отказе чужой обычной записи | 1110 | — |
 | `2343638fa` | исправление сборщика: одна проверка членства до любого чтения; тест `fa3c4932b` | PASS 14/14 | 1119 | 815: 814 `-Wtype-limits` от цепочки выбора типа литерала (решение E [затравки](../../design/plan-first-item/GENERAL-FORM-BOOTSTRAP.md)), 1 `-Wint-to-pointer-cast` в намеренной отрицательной проверке `PhysicalCheck` |
+| `30bc8d3e8` | Б2: ветви `os` платформы, цель и модель данных — явный вход перевода; правки затравки E, D2, A1, A2, B1–B2, C1–C3 | PASS 14/14 (цель `linux`, `lp64`) | 1210 | 1: намеренный `-Wint-to-pointer-cast` в `PhysicalCheck`; `-Wtype-limits` — 0 |
 
-Отчёты в клоне WSL: `build2/kernel-draft/verification-20261206-234420-e5408d704333/` (FAIL) и
-`build2/kernel-draft/verification-20261207-004708-864059e0cef9/` (PASS). Во втором прогоне входы до и после
-совпали, `stale=false`.
+Отчёты в клоне WSL: `build2/kernel-draft/verification-20261206-234420-e5408d704333/` (FAIL),
+`build2/kernel-draft/verification-20261207-004708-864059e0cef9/` (PASS) и
+`build2/kernel-draft/verification-20261207-021624-cf0be94084c0/` (PASS, Б2). В обоих прогонах PASS входы до и
+после совпали, `stale=false`.
 
 <a id="part-b2-windows-build"></a>
 ### Короткая проверка Б2 на цели Windows

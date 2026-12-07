@@ -239,7 +239,7 @@
     "path": "tests/parser/current/empty_end_other_target.lmx",
     "exit": 0,
     "stdout_exact": "structure fields=2\n  frame head=\"f\" body=structure fields=0\n  frame head=\"end\" body=structure fields=1\n    atom \"h\"\n",
-    "authority": "H26 (decision 4 of the lead on the H25 review): tree written by hand from grammar 2.6.2 (l.472: in end: head the parser retains an ordinary Frame at the level of that line) and the 6 December rule 4 (work_plan.md l.229: P0 keeps end as an ordinary node). The earlier tree showed a trailer role that rule 4 removes. Earlier authority: M8, author 2026-11-10 (p0-no-unwrap): keep every written sole Structure; a bare head: has an empty body. Existing block attachment, skipped fields and Mix retain their source structure. The tree was reviewed against the input."
+    "authority": "H26 (decision 4 of the lead on the H25 review): tree written by hand from grammar 2.6.2 (l.472: in end: head the parser retains an ordinary Frame at the level of that line) and the 6 December rule 4 (work_plan.md l.229: P0 keeps end as an ordinary node). The earlier tree showed a trailer role that rule 4 removes. Earlier authority: M8, author 2026-11-10 (p0-no-unwrap): keep every written sole Structure; a bare head: has an empty body. Existing block attachment, skipped fields and Mix retain their source structure. The tree was reviewed against the input. Known divergence of the former P0 under the 6 December rule (its trailer role): run 20261207-151247-bb8ceedbc52d printed 'Tail cutter trailer spelling=\"end\"' under f; rule 4 makes end an ordinary node. The record stays grammar-based."
   },
   {
     "path": "tests/parser/current/empty_colon_then_statement.lmx",
@@ -940,7 +940,7 @@
   {
     "path": "tests/parser/current/blank_16_level_jump_without_blank.lmx",
     "exit": 0,
-    "authority": "H26 (decision 1 of the lead on the H25 review): accepted. Grammar 2.4 (l.360: each new, deeper indentation opens one level regardless of the number of spaces; l.384 and l.387: a decrease through several levels completes the intervening blocks and follows an established level) and the 6 December rule 1 (work_plan.md l.223). The check 16 refusal below predates both. Earlier authority: TZ 2026-11-20 blank line closes the whole block (check 16: the old error of a level jump stays)",
+    "authority": "H26 (decision 1 of the lead on the H25 review): accepted. Grammar 2.4 (l.360: each new, deeper indentation opens one level regardless of the number of spaces; l.384 and l.387: a decrease through several levels completes the intervening blocks and follows an established level) and the 6 December rule 1 (work_plan.md l.223). The check 16 refusal below predates both. Earlier authority: TZ 2026-11-20 blank line closes the whole block (check 16: the old error of a level jump stays) Known divergence of the former P0 under the 6 December rule (its closing check): run 20261207-151225-e3cf942533db rejected 13@5:1 with 'source level decrease must be one step unless a tail cutter is used'. The record stays grammar-based (exit 0). The lead notes that the author allows these unclosed-level errors of the former P0 to be skipped.",
     "stdout_exact": "structure fields=2\n  frame head=\"A\" body=structure fields=1\n    frame head=\"b\" body=structure fields=1\n      frame head=\"c\" body=structure fields=1\n        frame head=\"d\" body=structure fields=1\n          atom \"1\"\n  frame head=\"E\" body=structure fields=1\n    atom \"2\"\n"
   },
   {
@@ -3567,5 +3567,11 @@
     "exit": 1,
     "authority": "H26 (decision 3 of the lead on the H25 review): whole-file refusal. The file has no blank line; the bracket ( opened at line 2 column 5 is still open at the end of input: grammar 2.6 l.443 (end of input: forms that need a closing bracket are not completed) and 7.2 l.999 (open brackets must still be closed at the document end). Code 5 is placed at the first opening bracket left without its pair, per the Slice 1a rule recorded in call_line_inner_unclosed_bracket_refused.lmx (5 at the first opening bracket left without its pair), as in call_line_unclosed_refused.lmx (5@1:5). The two graph records above are partial readings (need-more) and are kept.",
     "diagnostic": "5@2:5"
+  },
+  {
+    "path": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_str_fence.lmx",
+    "exit": 1,
+    "authority": "H27 (decision 2 of the lead on the H26 flags): refused at line 91, column 5. `end: main` at column 4 follows a line at column 8 (line 90), and no open block has column 4: the fence at line 34 closed main, so the open blocks are at columns 0 and 8 (G 2.4 l.360: a dedent returns to one of the established levels; the fence rule is G 2.6.1 l.441). The same shape as group_shallow_line_refused.lmx (case 32). The former P0 refused it at 17@91:5 (run 20261207-151326-bc73623821cf). The set defines no code for a vertical dedent to a column no open block has (code 13 covers a two-level drop without a tail cutter and a line outside a bounded form), so no code is assigned.",
+    "diagnostic": "no code assigned@91:5"
   }
 ]

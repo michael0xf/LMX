@@ -310,6 +310,11 @@ def closing(tokens: list[Token], start: int) -> int:
     raise BootstrapError("unfinished source region", tokens[start])
 
 
+def _touches(left: Token, right: Token) -> bool:
+    """Nothing is written between the two tokens: `right` is attached to `left`."""
+    return left.line == right.line and left.column + len(left.text) == right.column
+
+
 def head_end(tokens: list[Token], start: int) -> int:
     """The end of the head that starts at `start` (grammar 4.1: its attached prefixes and base); `start`
     where no head starts."""
@@ -332,7 +337,7 @@ def head_end(tokens: list[Token], start: int) -> int:
     while index < len(tokens):
         if tokens[index].text in ("\\", ".") and index + 1 < len(tokens) and tokens[index + 1].kind == "name":
             index += 2
-        elif tokens[index].text == "[":
+        elif tokens[index].text == "[" and _touches(tokens[index - 1], tokens[index]):
             index = closing(tokens, index) + 1
         else:
             break
@@ -635,15 +640,10 @@ class _ExpressionParser:
         while (following := self.peek()) is not None:
             op = following.text
             if op in {"(", "[", "\\", ".", "++", "--"}:
-                if op == "(" or op == "[" and left.kind in {"group", "array", "call", "index"}:
-                    previous = self.tokens[self.pos - 1]
-                    attached = (previous.line == following.line and
-                                previous.column + len(previous.text) == following.column)
-                    if not attached:
-                        # Only an attached round group belongs to the item before it (grammar 2.2: bare f remains one
-                        # atom); across a space it is the next field.  Two written anonymous fields are not an index
-                        # merely because their delimiters match.
-                        break
+                if op in {"(", "["} and not _touches(self.tokens[self.pos - 1], following):
+                    # Only an attached group belongs to the item before it (grammar 2.2: bare f remains one atom;
+                    # 5.5: an index is attached, as arr[k]); across a space it is the next field.
+                    break
                 if 150 < minimum:
                     break
                 self.take()

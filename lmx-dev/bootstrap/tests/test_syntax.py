@@ -265,6 +265,11 @@ class ExpressionTests(unittest.TestCase):
         for text in ('f(1 (a))', 'f("x" (a))'):
             with self.subTest(text=text):
                 self.assertEqual(len(self.expr(text).args), 3)
+        # grammar 5.5: an index is attached, as arr[k]; a spaced [ is a square group of its own
+        self.assertEqual([field.kind for field in self.expr('f(arr [k])').args[1:]], ['name', 'array'])
+        self.assertEqual([field.kind for field in self.expr('f(arr[k] [])').args[1:]], ['index', 'array'])
+        self.assertIsNone(syntax.head_colon(lex('arr [0]: x')))
+        self.assertEqual(syntax.head_colon(lex('arr[0]: x')), 4)
 
     @staticmethod
     def shape(expression):

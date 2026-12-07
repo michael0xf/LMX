@@ -14,6 +14,7 @@ import time
 
 from model import (Field, Program, Scope, Signature, Type, FOREIGN_MEMBERS, match_actuals, method_parameters, parse_type,
                    resolve)
+from semantic import element_type
 from syntax import BootstrapError, Expr, Statement, parse_expression
 
 
@@ -567,9 +568,7 @@ class _Analysis:
             if owner is not None and expr.value in owner.fields:
                 return owner.fields[expr.value].type
         if expr.kind == "index":
-            base = self.native_type(expr.args[0], context)
-            if base is not None and base.kind in ("array", "pointer") and isinstance(base.target, Type):
-                return base.target
+            return element_type(self.native_type(expr.args[0], context))
         return None
 
     def expression(self, expr: Expr, context: Context, state: State) -> Value:

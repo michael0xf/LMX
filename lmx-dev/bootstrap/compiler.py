@@ -16,6 +16,7 @@ from model import (Type, Scope, Field, Signature, Program, FOREIGN_TYPES, FOREIG
 from syntax import BootstrapError, Expr, Statement, Token, parse_expression
 from runtime import PRELUDE
 from numeric import NumericABI, literal_type, arithmetic_type, guard_c
+from semantic import binary_result, element_type
 from arrays import extent_count, initializer_elements, string_length, validate_count
 from requirements import Requirements, validate_construction
 
@@ -949,10 +950,7 @@ class Body:
                         self.b.compatible(left, Value("0", right), expr.token)
                     elif right.kind == "pointer" and left.kind == "scalar":
                         self.b.compatible(right, Value("0", left), expr.token)
-                return INT
-            if left.kind == "pointer" and expr.value in ("+", "-"):
-                return left if right.kind == "scalar" else Type("scalar", "ptrdiff_t")
-            return arithmetic_type(expr.value, left, right, self.b.abi)
+            return binary_result(expr.value, left, right, self.b.abi)
         if expr.kind == "conditional":
             left, right = self.type_of(expr.args[1]), self.type_of(expr.args[2])
             if left == right:
@@ -984,11 +982,9 @@ class Body:
             base_expr = expr
             while base_expr.kind == "index":
                 base_expr = base_expr.args[0]
-            base = self.type_of(base_expr)
-            if base.kind == "array":
-                return base.target
-            if base.kind == "pointer" and isinstance(base.target, Type):
-                return base.target.target if base.target.kind == "array" else base.target
+            element = element_type(self.type_of(base_expr))
+            if element is not None:
+                return element
         if expr.kind == "call":
             path = expr_path(expr.args[0])
             if path == "sys\\c\\zero":
@@ -1159,13 +1155,13 @@ class Body:
                     right = Value(self.b.convert(left.type, right, expr.token), left.type)
                 elif right.type.kind == "pointer" and left.type.kind == "scalar":
                     left = Value(self.b.convert(right.type, left, expr.token), right.type)
-                result = INT
+                result = binary_result(operator, left.type, right.type, self.b.abi)
             elif left.type.kind == "pointer" and operator in ("+", "-"):
                 if right.type.kind == "pointer" and operator != "-" or right.type.kind == "scalar" and right.type.name in ("float", "double", "ldouble"):
                     raise BootstrapError("pointer arithmetic requires an integer offset or a pointer difference", expr.token)
-                result = left.type if right.type.kind == "scalar" else Type("scalar", "ptrdiff_t")
+                result = binary_result(operator, left.type, right.type, self.b.abi)
             elif left.type.kind == "scalar" and right.type.kind == "scalar":
-                result = arithmetic_type(operator, left.type, right.type, self.b.abi)
+                result = binary_result(operator, left.type, right.type, self.b.abi)
             else:
                 raise BootstrapError("operator has unsupported operand requirements", expr.token)
             return Value(f"({left.code} {'==' if operator == '=' else operator} {right.code})", result)

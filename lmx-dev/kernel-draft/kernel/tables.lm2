@@ -1,6 +1,6 @@
 Tables:
     arena_key_body:
-        @c.KernelArena: arena
+        @KernelArena: arena
         @: key
         @@: body
         return: int
@@ -10,56 +10,56 @@ Tables:
             \body := 0
             if: arena = 0 || arena\root = 0 || key = 0
                 return: 1
-            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
-            @c.lmx: row Tables\head_key\find(roots\native; key)
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            @lmx: row Tables\head_key\find(roots\native; key)
             if: row = 0
                 return: 0
-            @c.KernelAssociationFields: association (cast: (@c.KernelAssociationFields) row\storage)
-            @c.lmx: native (cast: (@c.lmx) association\value)
-            if: native = 0 || native\length != c.sizeof(c.NativeEntryFields) / c.sizeof(@) || native\storage = 0
+            @KernelAssociationFields: association (cast: (@KernelAssociationFields) row\storage)
+            @lmx: native (cast: (@lmx) association\value)
+            if: native = 0 || native\length != sizeof(NativeEntryFields) / sizeof(@) || native\storage = 0
                 return: 1
-            @c.NativeEntryFields: fields (cast: (@c.NativeEntryFields) native\storage)
+            @NativeEntryFields: fields (cast: (@NativeEntryFields) native\storage)
             if: fields\body = 0 || \fields\body = 0
                 return: 1
             \body := \fields\body
             return: 0
     arena_key:
-        @c.KernelArena: arena
+        @KernelArena: arena
         @: key
-        return: @c.lmx
+        return: @lmx
         native:
             if: arena = 0 || arena\root = 0
                 return: 0
-            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             return: head\lookup(roots\native)
         comment:
             if: arena = 0 || arena\root = 0
                 return: 0
-            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             return: head\lookup(roots\comments)
         head:
             @@: head
-            return: @c.lmx
+            return: @lmx
             lookup:
-                @c.lmx: row Tables\head_key\find(head; key)
+                @lmx: row Tables\head_key\find(head; key)
                 if: row = 0
                     return: 0
-                @c.KernelAssociationFields: fields (cast: (@c.KernelAssociationFields) row\storage)
-                return: (cast: (@c.lmx) fields\value)
+                @KernelAssociationFields: fields (cast: (@KernelAssociationFields) row\storage)
+                return: (cast: (@lmx) fields\value)
     arena_key_value:
-        @c.KernelArena: arena
+        @KernelArena: arena
         @: key
-        @c.lmx: value
+        @lmx: value
         return: int
         native:
             if: arena = 0 || arena\root = 0
                 return: 1
-            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             return: head\install(roots\native)
         comment:
             if: arena = 0 || arena\root = 0
                 return: 1
-            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             return: head\install(roots\comments)
         head:
             @@: head
@@ -67,15 +67,15 @@ Tables:
             install:
                 if: key = 0 || value = 0 || head = 0
                     return: 1
-                @c.lmx: row Tables\head_key\find(head; key)
+                @lmx: row Tables\head_key\find(head; key)
                 if: row != 0
-                    @c.KernelAssociationFields: fields (cast: (@c.KernelAssociationFields) row\storage)
+                    @KernelAssociationFields: fields (cast: (@KernelAssociationFields) row\storage)
                     fields\value := value
                     return: 0
-                row := Records\arena_description_parent_count\create(arena; Types\arena_to_ref_lmx\structure(arena); arena\root; c.sizeof(c.KernelAssociationFields) / c.sizeof(@))
+                row := Records\arena_description_parent_count\create(arena; Types\arena_to_ref_lmx\structure(arena); arena\root; sizeof(KernelAssociationFields) / sizeof(@))
                 if: row = 0
                     return: 1
-                @c.KernelAssociationFields: fields (cast: (@c.KernelAssociationFields) row\storage)
+                @KernelAssociationFields: fields (cast: (@KernelAssociationFields) row\storage)
                 @: previous \head
                 fields\key := (cast: (@@) Records\arena_description_source\write(arena; Types\arena_to_ref_lmx\pointer(arena); @key))
                 fields\value := value
@@ -87,14 +87,14 @@ Tables:
     head_key:
         @@: head
         @: key
-        return: @c.lmx
+        return: @lmx
         find:
             if: head = 0 || key = 0
                 return: 0
-            @c.lmx: row (cast: (@c.lmx) \head)
+            @lmx: row (cast: (@lmx) \head)
             while: row != 0
-                @c.KernelAssociationFields: fields (cast: (@c.KernelAssociationFields) row\storage)
+                @KernelAssociationFields: fields (cast: (@KernelAssociationFields) row\storage)
                 if: \fields\key = key
                     return: row
-                row := (cast: (@c.lmx) \fields\next)
+                row := (cast: (@lmx) \fields\next)
             return: 0

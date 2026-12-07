@@ -2,17 +2,17 @@ include: "<string.h>"
 
 Graph:
     arena_parent_count:
-        @c.KernelArena: arena
-        @c.lmx: parent
+        @KernelArena: arena
+        @lmx: parent
         size_t: count
-        return: @c.lmx
+        return: @lmx
         create:
-            if: arena = 0 || arena\ready = 0 || count > (cast: (size_t) -1) / c.sizeof(@)
+            if: arena = 0 || arena\ready = 0 || count > (cast: (size_t) -1) / sizeof(@)
                 return: 0
-            @c.lmx: result Records\arena_description_parent_count\create(arena; Types\arena_to_ref_lmx\structure(arena); parent; count)
+            @lmx: result Records\arena_description_parent_count\create(arena; Types\arena_to_ref_lmx\structure(arena); parent; count)
             if: result = 0 || count = 0U
                 return: result
-            @c.lmx: absent_type Types\arena_to_ref_lmx\absent_pointer(arena)
+            @lmx: absent_type Types\arena_to_ref_lmx\absent_pointer(arena)
             if: absent_type = 0
                 return: 0
             @byte: absent Records\arena_description\intern(arena; absent_type)
@@ -26,8 +26,8 @@ Graph:
             return: result
     ---
     arena_owner_index_value:
-        @c.KernelArena: arena
-        @c.lmx: owner
+        @KernelArena: arena
+        @lmx: owner
         size_t: index
         @byte: value
         return: int
@@ -43,10 +43,10 @@ Graph:
             return: 0
     ---
     arena_source_source_index_destination_destination_index_count:
-        @c.KernelArena: arena
-        @c.lmx: source
+        @KernelArena: arena
+        @lmx: source
         size_t: source_index
-        @c.lmx: destination
+        @lmx: destination
         size_t: destination_index
         size_t: count
         return: int
@@ -55,18 +55,18 @@ Graph:
                 return: 1
             if: Arena\arena_address\owns_value(arena; (cast: (@byte) source)) = 0 || Arena\arena_address\owns_value(arena; (cast: (@byte) destination)) = 0
                 return: 1
-            @c.lmx: structure_type Types\arena_to_ref_lmx\structure(arena)
+            @lmx: structure_type Types\arena_to_ref_lmx\structure(arena)
             if: Records\value\type_of((cast: (@byte) source)) != structure_type || Records\value\type_of((cast: (@byte) destination)) != structure_type
                 return: 1
             if: source_index > source\length || destination_index > destination\length
                 return: 1
             if: count > source\length - source_index || count > destination\length - destination_index
                 return: 1
-            if: count > (cast: (size_t) -1) / c.sizeof(@)
+            if: count > (cast: (size_t) -1) / sizeof(@)
                 return: 1
             if: count = 0U
                 return: 0
             @@: from (cast: (@@) source\storage)
             @@: into (cast: (@@) destination\storage)
-            c.memmove(@into[destination_index]; @from[source_index]; count * c.sizeof(@))
+            c.memmove(@into[destination_index]; @from[source_index]; count * sizeof(@))
             return: 0

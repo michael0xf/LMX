@@ -4,18 +4,18 @@ Ownership:
         int: invalid 1
         int: refused 2
     destination_source_to_int:
-        @c.KernelArena: destination
-        @c.KernelArena: source
+        @KernelArena: destination
+        @KernelArena: source
         return: int
         preflight:
             if: destination = 0 || source = 0 || destination = source
                 return: status\invalid
             if: destination\root = 0 || source\root = 0
                 return: status\invalid
-            @c.KernelArena: canonical Types\arena_to_ref_KernelArena\canonical(destination)
+            @KernelArena: canonical Types\arena_to_ref_KernelArena\canonical(destination)
             if: canonical = 0 || canonical != Types\arena_to_ref_KernelArena\canonical(source) || source = canonical || destination = canonical
                 return: status\refused
-            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) source\root\storage)
+            @KernelRootFields: roots (cast: (@KernelRootFields) source\root\storage)
             if: \roots\execution_roots != 0
                 return: status\refused
             # the splice below is fallible on a malformed or intersecting chunk list: the former attach checked both lists before it
@@ -24,20 +24,20 @@ Ownership:
                 return: status\invalid
             return: status\ok
         splice:
-            @c.KernelRootFields: into (cast: (@c.KernelRootFields) destination\root\storage)
-            @c.KernelRootFields: from (cast: (@c.KernelRootFields) source\root\storage)
+            @KernelRootFields: into (cast: (@KernelRootFields) destination\root\storage)
+            @KernelRootFields: from (cast: (@KernelRootFields) source\root\storage)
             destination_source\append_chains(into\slot_names; from\slot_names)
             destination_source\append_chains(into\declarations; from\declarations)
             destination_source\append_chains(into\native; from\native)
             destination_source\append_chains(into\comments; from\comments)
             destination_source\append_reserves(into\reserves; from\reserves)
             destination_source\append_absents(into\absents; from\absents)
-            @c.lmx: owner (cast: (@c.lmx) \from\owner)
+            @lmx: owner (cast: (@lmx) \from\owner)
             if: \from\thread = owner
-                @c.ThreadFields: thread (cast: (@c.ThreadFields) owner\storage)
-                @c.lmx: schedule (cast: (@c.lmx) \thread\slot)
+                @ThreadFields: thread (cast: (@ThreadFields) owner\storage)
+                @lmx: schedule (cast: (@lmx) \thread\slot)
                 if: schedule != 0
-                    @c.ScheduleFields: slot (cast: (@c.ScheduleFields) schedule\storage)
+                    @ScheduleFields: slot (cast: (@ScheduleFields) schedule\storage)
                     \slot\arena := 0
             if: source\first != 0
                 if: destination\last = 0
@@ -70,53 +70,53 @@ Ownership:
         @@: destination
         @@: source
         append_chains:
-            @c.lmx: head (cast: (@c.lmx) \destination)
+            @lmx: head (cast: (@lmx) \destination)
             if: head = 0
                 \destination := \source
             else:
-                @c.KernelAssociationFields: row (cast: (@c.KernelAssociationFields) head\storage)
+                @KernelAssociationFields: row (cast: (@KernelAssociationFields) head\storage)
                 while: \row\next != 0
-                    head := (cast: (@c.lmx) \row\next)
-                    row := (cast: (@c.KernelAssociationFields) head\storage)
+                    head := (cast: (@lmx) \row\next)
+                    row := (cast: (@KernelAssociationFields) head\storage)
                 \row\next := \source
             \source := 0
         append_reserves:
-            @c.lmx: head (cast: (@c.lmx) \destination)
+            @lmx: head (cast: (@lmx) \destination)
             if: head = 0
                 \destination := \source
             else:
-                @c.KernelReserveFields: row (cast: (@c.KernelReserveFields) head\storage)
+                @KernelReserveFields: row (cast: (@KernelReserveFields) head\storage)
                 while: \row\next != 0
-                    head := (cast: (@c.lmx) \row\next)
-                    row := (cast: (@c.KernelReserveFields) head\storage)
+                    head := (cast: (@lmx) \row\next)
+                    row := (cast: (@KernelReserveFields) head\storage)
                 \row\next := \source
             \source := 0
         append_absents:
-            @c.lmx: head (cast: (@c.lmx) \destination)
+            @lmx: head (cast: (@lmx) \destination)
             if: head = 0
                 \destination := \source
             else:
-                @c.KernelAbsentFields: row (cast: (@c.KernelAbsentFields) head\storage)
+                @KernelAbsentFields: row (cast: (@KernelAbsentFields) head\storage)
                 while: \row\next != 0
-                    head := (cast: (@c.lmx) \row\next)
-                    row := (cast: (@c.KernelAbsentFields) head\storage)
+                    head := (cast: (@lmx) \row\next)
+                    row := (cast: (@KernelAbsentFields) head\storage)
                 \row\next := \source
             \source := 0
     arena:
-        @c.KernelArena: arena
+        @KernelArena: arena
         return: int
         valid_chain:
             if: arena = 0
                 return: 0
-            @c.KernelChunk: slow arena\first
-            @c.KernelChunk: fast slow
+            @KernelChunk: slow arena\first
+            @KernelChunk: fast slow
             while: fast != 0 && fast\next != 0
                 slow := slow\next
                 fast := fast\next\next
                 if: slow = fast
                     return: 0
-            @c.KernelChunk: last 0
-            @c.KernelChunk: chunk arena\first
+            @KernelChunk: last 0
+            @KernelChunk: chunk arena\first
             while: chunk != 0
                 if: chunk\bytes = 0 || chunk\used > chunk\capacity
                     return: 0
@@ -124,15 +124,15 @@ Ownership:
                 chunk := chunk\next
             if: last != arena\last
                 return: 0
-            @c.KernelChunk: sealed_slow arena\eternal_first
-            @c.KernelChunk: sealed_fast sealed_slow
+            @KernelChunk: sealed_slow arena\eternal_first
+            @KernelChunk: sealed_fast sealed_slow
             while: sealed_fast != 0 && sealed_fast\next != 0
                 sealed_slow := sealed_slow\next
                 sealed_fast := sealed_fast\next\next
                 if: sealed_slow = sealed_fast
                     return: 0
-            @c.KernelChunk: sealed_last 0
-            @c.KernelChunk: sealed arena\eternal_first
+            @KernelChunk: sealed_last 0
+            @KernelChunk: sealed arena\eternal_first
             while: sealed != 0
                 if: sealed\bytes = 0 || sealed\used > sealed\capacity
                     return: 0
@@ -143,7 +143,7 @@ Ownership:
             if: arena = 0
                 return: status\ok
             if: arena\root != 0
-                @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+                @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
                 if: \roots\execution_roots != 0
                     return: status\refused
             return: status\ok

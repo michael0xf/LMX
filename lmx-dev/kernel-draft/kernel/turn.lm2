@@ -1,25 +1,25 @@
 Turn:
     item:
-        @c.lmx: item
+        @lmx: item
         return: int
         successful:
-            @c.ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(item)
+            @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: -1
             if: c.__atomic_load_n(fields\running; c.__ATOMIC_RELAXED) = 0 && c.__atomic_load_n(fields\success; c.__ATOMIC_RELAXED) = 0
                 return: 0
             return: 1
     item_now_body_status:
-        @c.lmx: item
+        @lmx: item
         ulong: now
         int: body_status
         return: int
         finish:
-            @c.ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(item)
+            @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(item)
             if: fields = 0 || \fields\mail = 0
                 return: 1
-            @c.lmx: mail (cast: (@c.lmx) \fields\mail)
-            @c.KernelArena: arena Thread\item_to_ref_KernelArena\arena(item)
+            @lmx: mail (cast: (@lmx) \fields\mail)
+            @KernelArena: arena Thread\item_to_ref_KernelArena\arena(item)
             int: success Turn\item\successful(item)
             if: success < 0
                 return: 1
@@ -49,7 +49,7 @@ Turn:
                         stamp := 1U
                     c.__atomic_store_n(fields\alive; stamp; c.__ATOMIC_RELAXED)
                 else:
-                    @c.ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields((cast: (@c.lmx) \fields\slot))
+                    @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields((cast: (@lmx) \fields\slot))
                     if: slot != 0 && \slot\limit != 0U
                         if: Clock\stamp_now\read((cast: (ulong) mark); now) >= \slot\limit
                             c.__atomic_store_n(fields\running; 0; c.__ATOMIC_RELAXED)

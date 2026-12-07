@@ -5,19 +5,19 @@ RunningWork:
         @: argument
         return: int
     item:
-        @c.lmx: item
+        @lmx: item
         return: int
         running:
-            if: item = 0 || item\storage = 0 || item\length != c.sizeof(c.RunningWorkFields) / c.sizeof(@)
+            if: item = 0 || item\storage = 0 || item\length != sizeof(RunningWorkFields) / sizeof(@)
                 return: 0
-            @c.RunningWorkFields: fields (cast: (@c.RunningWorkFields) item\storage)
+            @RunningWorkFields: fields (cast: (@RunningWorkFields) item\storage)
             if: \fields\thread = 0
                 return: 0
             return: (cast: (int) (c.__atomic_load_n(fields\finished; c.__ATOMIC_ACQUIRE) = 0))
         launch:
-            if: item = 0 || item\storage = 0 || item\length != c.sizeof(c.RunningWorkFields) / c.sizeof(@)
+            if: item = 0 || item\storage = 0 || item\length != sizeof(RunningWorkFields) / sizeof(@)
                 return: 1
-            @c.RunningWorkFields: fields (cast: (@c.RunningWorkFields) item\storage)
+            @RunningWorkFields: fields (cast: (@RunningWorkFields) item\storage)
             @: handle (cast: (@) \fields\thread)
             @c.LmxCallback: callback (cast: (@c.LmxCallback) \fields\callback)
             \fields\started := 1
@@ -29,9 +29,9 @@ RunningWork:
         join:
             if: item = 0
                 return: 0
-            if: item\storage = 0 || item\length != c.sizeof(c.RunningWorkFields) / c.sizeof(@)
+            if: item\storage = 0 || item\length != sizeof(RunningWorkFields) / sizeof(@)
                 return: 1
-            @c.RunningWorkFields: fields (cast: (@c.RunningWorkFields) item\storage)
+            @RunningWorkFields: fields (cast: (@RunningWorkFields) item\storage)
             @: handle (cast: (@) \fields\thread)
             @c.LmxCallback: callback (cast: (@c.LmxCallback) \fields\callback)
             if: handle = 0 && callback = 0
@@ -46,27 +46,27 @@ RunningWork:
             \fields\started := 0
             return: 0
         result:
-            if: item = 0 || item\storage = 0 || item\length != c.sizeof(c.RunningWorkFields) / c.sizeof(@)
+            if: item = 0 || item\storage = 0 || item\length != sizeof(RunningWorkFields) / sizeof(@)
                 return: 1
-            @c.RunningWorkFields: fields (cast: (@c.RunningWorkFields) item\storage)
+            @RunningWorkFields: fields (cast: (@RunningWorkFields) item\storage)
             if: running() != 0 || c.__atomic_load_n(fields\finished; c.__ATOMIC_ACQUIRE) = 0
                 return: 1
             return: \fields\status
     arena_entry_argument:
-        @c.KernelArena: arena
+        @KernelArena: arena
         @Call: entry
         @: argument
-        return: @c.lmx
+        return: @lmx
         start:
-            @c.lmx: item prepare()
+            @lmx: item prepare()
             if: item = 0 || RunningWork\item\launch(item) != 0
                 return: 0
             return: item
         prepare:
-            @c.lmx: item RuntimeRecords\arena_parent_count\create_shape(arena; 0; c.sizeof(c.RunningWorkFields) / c.sizeof(@))
+            @lmx: item RuntimeRecords\arena_parent_count\create_shape(arena; 0; sizeof(RunningWorkFields) / sizeof(@))
             if: item = 0
                 return: 0
-            @c.RunningWorkFields: fields (cast: (@c.RunningWorkFields) item\storage)
+            @RunningWorkFields: fields (cast: (@RunningWorkFields) item\storage)
             fields\entry := RuntimeRecords\arena_value_to_ref_ref\make(arena; entry)
             fields\argument := RuntimeRecords\arena_value_to_ref_ref\make(arena; argument)
             fields\thread := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
@@ -88,19 +88,19 @@ RunningWork:
             \fields\callback := callback
             return: item
     arena_entry:
-        @c.KernelArena: arena
+        @KernelArena: arena
         @Call: entry
-        return: @c.lmx
+        return: @lmx
         start:
             return: arena_entry_argument\start(arena; entry; 0)
     payload:
         @: payload
         return: int
         begin:
-            @c.lmx: item (cast: (@c.lmx) payload)
-            if: item = 0 || item\storage = 0 || item\length != c.sizeof(c.RunningWorkFields) / c.sizeof(@)
+            @lmx: item (cast: (@lmx) payload)
+            if: item = 0 || item\storage = 0 || item\length != sizeof(RunningWorkFields) / sizeof(@)
                 return: 1
-            @c.RunningWorkFields: fields (cast: (@c.RunningWorkFields) item\storage)
+            @RunningWorkFields: fields (cast: (@RunningWorkFields) item\storage)
             @Call: entry (cast: (@Call) \fields\entry)
             int: outcome entry(\fields\argument)
             c.__atomic_store_n(fields\status; outcome; c.__ATOMIC_RELAXED)

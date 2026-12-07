@@ -2,34 +2,34 @@ include: "<stddef.h>"
 include: "<stdint.h>"
 layout:
     lmx:
-        @c.lmx: parent
+        @lmx: parent
         size_t: length
         @: storage
     KernelTypeFields:
-        @c.lmx: family
+        @lmx: family
         @size_t: bytes
         @size_t: alignment
         @@: target
         @@: axes
         @@: requirements
     KernelRootFields:
-        @c.lmx: meta
-        @c.lmx: size
-        @c.lmx: pointer
-        @c.lmx: structure
-        @c.lmx: character
-        @c.lmx: integer
-        @c.lmx: unsigned_integer
-        @c.lmx: long_integer
-        @c.lmx: real
-        @c.lmx: characters
-        @c.lmx: absent_size
-        @c.lmx: message
-        @c.lmx: thread_type
-        @c.lmx: thread_pointer
-        @c.lmx: message_pointer
-        @c.lmx: absent_pointer
-        @c.lmx: pointer_array
+        @lmx: meta
+        @lmx: size
+        @lmx: pointer
+        @lmx: structure
+        @lmx: character
+        @lmx: integer
+        @lmx: unsigned_integer
+        @lmx: long_integer
+        @lmx: real
+        @lmx: characters
+        @lmx: absent_size
+        @lmx: message
+        @lmx: thread_type
+        @lmx: thread_pointer
+        @lmx: message_pointer
+        @lmx: absent_pointer
+        @lmx: pointer_array
         @@: type_rows
         @@: names
         @@: slot_names
@@ -44,7 +44,7 @@ layout:
         @@: thread
         @int: opened
     KernelLinkFields:
-        @c.lmx: value
+        @lmx: value
         @@: next
     KernelAssociationFields:
         @@: key
@@ -55,22 +55,22 @@ layout:
         @size_t: capacity
         @@: next
     KernelAbsentFields:
-        @c.lmx: description
+        @lmx: description
         @byte: value
         @@: next
     KernelChunk:
-        @c.KernelChunk: next
+        @KernelChunk: next
         size_t: capacity
         size_t: used
         @byte: bytes
     KernelArena:
-        @c.KernelChunk: first
-        @c.KernelChunk: last
-        @c.KernelChunk: eternal_first
-        @c.KernelChunk: eternal_last
+        @KernelChunk: first
+        @KernelChunk: last
+        @KernelChunk: eternal_first
+        @KernelChunk: eternal_last
         int: run
         size_t: chunk_size
-        @c.lmx: root
+        @lmx: root
         int: ready
     ExecutorFields:
         @@: canonical
@@ -192,7 +192,7 @@ layout:
         @@: api
     lmx_alignment:
         char: prefix
-        c.lmx: value
+        lmx: value
     KernelPointerAlignment:
         char: prefix
         @: value
@@ -272,22 +272,22 @@ layout:
         @@: after
         @@: owner
     CallInvocation:
-        @c.KernelArena: arena
-        @c.lmx: lexical
+        @KernelArena: arena
+        @lmx: lexical
         @int: result
         @: body
         @: host
     ExecutorEnvelopeFields:
         @@: sender
-        @c.lmx: payload
+        @lmx: payload
     ExecutorSettingsFields:
-        @c.lmx: mainArgs
-        @c.lmx: environment
+        @lmx: mainArgs
+        @lmx: environment
     ExecutorEnvironmentFields:
-        @c.lmx: workingDirectory
+        @lmx: workingDirectory
     ExecutorExitFields:
         @int: code
-        @c.lmx: standard_output
-        @c.lmx: standard_error
+        @lmx: standard_output
+        @lmx: standard_error
 end: layout
 sys\c\layout:

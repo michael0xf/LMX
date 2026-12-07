@@ -4,64 +4,64 @@ Orphan:
         int: invalid 1
         int: owner_refused 2
     arena_owner:
-        @c.KernelArena: arena
-        @c.lmx: owner
-        return: @c.lmx
+        @KernelArena: arena
+        @lmx: owner
+        return: @lmx
         create:
             if: arena = 0 || Thread\item_to_ref_lmx\children(owner) = 0
                 return: 0
-            @c.lmx: ledger RuntimeRecords\arena_parent_count\create_shape(arena; owner; c.sizeof(c.OrphanFields) / c.sizeof(@))
+            @lmx: ledger RuntimeRecords\arena_parent_count\create_shape(arena; owner; sizeof(OrphanFields) / sizeof(@))
             if: ledger = 0
                 return: 0
-            @c.OrphanFields: fields (cast: (@c.OrphanFields) ledger\storage)
+            @OrphanFields: fields (cast: (@OrphanFields) ledger\storage)
             fields\owner := RuntimeRecords\arena_value_to_ref_ref\make(arena; owner)
             fields\reclaimed := RuntimeRecords\arena_value_to_ref_size_t\make(arena; 0U)
             if: RuntimeRecords\item\complete(ledger) = 0
                 return: 0
             return: ledger
     ledger_to_ref_OrphanFields:
-        @c.lmx: ledger
-        return: @c.OrphanFields
+        @lmx: ledger
+        return: @OrphanFields
         fields:
-            if: ledger = 0 || ledger\length != c.sizeof(c.OrphanFields) / c.sizeof(@) || ledger\storage = 0
+            if: ledger = 0 || ledger\length != sizeof(OrphanFields) / sizeof(@) || ledger\storage = 0
                 return: 0
-            return: (cast: (@c.OrphanFields) ledger\storage)
+            return: (cast: (@OrphanFields) ledger\storage)
     ledger_to_size_t:
-        @c.lmx: ledger
+        @lmx: ledger
         return: size_t
         count:
-            @c.OrphanFields: fields ledger_to_ref_OrphanFields\fields(ledger)
+            @OrphanFields: fields ledger_to_ref_OrphanFields\fields(ledger)
             if: fields = 0
                 return: 0U
-            @c.lmx: owner (cast: (@c.lmx) \fields\owner)
+            @lmx: owner (cast: (@lmx) \fields\owner)
             size_t: index 0U
             size_t: total 0U
             while: index < Thread\item_to_size_t\count(owner)
-                @c.lmx: child Thread\item_index\at(owner; index)
-                @c.ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(child)
+                @lmx: child Thread\item_index\at(owner; index)
+                @ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(child)
                 if: thread != 0 && \thread\orphaned != 0
                     total += 1U
                 index += 1U
             return: total
         reclaimed:
-            @c.OrphanFields: fields ledger_to_ref_OrphanFields\fields(ledger)
+            @OrphanFields: fields ledger_to_ref_OrphanFields\fields(ledger)
             if: fields = 0
                 return: 0U
             return: \fields\reclaimed
     ledger_child_registry_now_limit:
-        @c.lmx: ledger
-        @c.lmx: child
-        @c.lmx: registry
+        @lmx: ledger
+        @lmx: child
+        @lmx: registry
         ulong: now
         ulong: limit
         return: int
         adopt:
-            @c.OrphanFields: fields ledger_to_ref_OrphanFields\fields(ledger)
-            @c.ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(child)
+            @OrphanFields: fields ledger_to_ref_OrphanFields\fields(ledger)
+            @ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(child)
             if: fields = 0 || thread = 0 || limit = 0U || \thread\orphaned != 0
                 return: status\invalid
-            @c.lmx: owner (cast: (@c.lmx) \fields\owner)
-            @c.lmx: previous Thread\item_to_ref_lmx\parent(child)
+            @lmx: owner (cast: (@lmx) \fields\owner)
+            @lmx: previous Thread\item_to_ref_lmx\parent(child)
             if: previous = 0 || previous = owner
                 return: status\invalid
             int: refused Reparent\child_proposed\preflight(child; owner)
@@ -69,8 +69,8 @@ Orphan:
                 return: status\owner_refused
             if: refused != Reparent\status\ok
                 return: status\invalid
-            @c.KernelArena: arena Thread\item_to_ref_KernelArena\arena(owner)
-            @c.KernelArena: child_arena Thread\item_to_ref_KernelArena\arena(child)
+            @KernelArena: arena Thread\item_to_ref_KernelArena\arena(owner)
+            @KernelArena: child_arena Thread\item_to_ref_KernelArena\arena(child)
             if: arena = 0 || child_arena = 0
                 return: status\invalid
             # the checks of every step come first and change nothing: leaving the previous parent, joining the owner, the registration
@@ -85,11 +85,11 @@ Orphan:
                 return: status\invalid
             # the first change is the reservation of the room of the move: the members array of the owner and the registry; it allocates and
             # changes no visible state, so the steps after it find their room ready
-            @c.lmx: owner_children Thread\item_to_ref_lmx\children(owner)
+            @lmx: owner_children Thread\item_to_ref_lmx\children(owner)
             if: Arrays\arena_item_count\reserve(arena; owner_children; owner_children\length + 1U) != 0
                 return: status\invalid
             if: placing != 0
-                @c.ServiceFields: registry_fields Service\service_to_ref_ServiceFields\fields(registry)
+                @ServiceFields: registry_fields Service\service_to_ref_ServiceFields\fields(registry)
                 if: Service\arena_service_need\reserve(arena; registry; \registry_fields\count + 1U) != Service\status\ok
                     return: status\invalid
             # the changes have no checks and no rollback
@@ -97,9 +97,9 @@ Orphan:
             Thread\arena_parent_child\append(arena; owner; child)
             if: placing != 0
                 Service\arena_service_target_target_arena\place(arena; registry; child; child_arena)
-            @c.lmx: schedule (cast: (@c.lmx) \thread\slot)
+            @lmx: schedule (cast: (@lmx) \thread\slot)
             Schedule\item_now\wait(schedule; now)
-            @c.lmx: manager Thread\item_to_ref_lmx\manager(owner)
+            @lmx: manager Thread\item_to_ref_lmx\manager(owner)
             if: manager != 0
                 Manager\item_schedule\add(manager; schedule)
             \thread\orphaned := 1
@@ -107,28 +107,28 @@ Orphan:
             \thread\orphan_limit := limit
             return: status\ok
     ledger_child:
-        @c.lmx: ledger
-        @c.lmx: child
+        @lmx: ledger
+        @lmx: child
         return: int
         reclaim:
-            @c.OrphanFields: fields ledger_to_ref_OrphanFields\fields(ledger)
-            @c.ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(child)
+            @OrphanFields: fields ledger_to_ref_OrphanFields\fields(ledger)
+            @ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(child)
             if: fields = 0 || thread = 0 || \thread\orphaned = 0
                 return: status\invalid
             if: Thread\item_to_size_t\count(child) != 0U || Thread\item_to_int\lane_ended(child) = 0
                 return: status\invalid
-            @c.KernelArena: arena Thread\item_to_ref_KernelArena\arena(child)
+            @KernelArena: arena Thread\item_to_ref_KernelArena\arena(child)
             if: arena = 0
                 return: status\invalid
-            @c.lmx: owner (cast: (@c.lmx) \fields\owner)
-            @c.lmx: registry (cast: (@c.lmx) \thread\service)
+            @lmx: owner (cast: (@lmx) \fields\owner)
+            @lmx: registry (cast: (@lmx) \thread\service)
             # the checks of every step come first and change nothing: the registration and the membership to remove, the release of the arena
             if: Thread\parent_child\contains(owner; child) = 0 || Ownership\arena\releasable(arena) != 0
                 return: status\invalid
             if: registry != 0 && Service\service_address_to_ref_lmx\find(registry; child) = 0
                 return: status\invalid
             # the changes: the lane exits first, the mail closes next (it refuses before it changes anything), then only forms without checks
-            @c.lmx: schedule (cast: (@c.lmx) \thread\slot)
+            @lmx: schedule (cast: (@lmx) \thread\slot)
             if: RunningLane\schedule\join(schedule) != 0
                 return: status\invalid
             if: \thread\mail != 0
@@ -144,18 +144,18 @@ Orphan:
             \fields\reclaimed += 1U
             return: status\ok
     ledger_now:
-        @c.lmx: ledger
+        @lmx: ledger
         ulong: now
         return: int
         maintain:
-            @c.OrphanFields: fields ledger_to_ref_OrphanFields\fields(ledger)
+            @OrphanFields: fields ledger_to_ref_OrphanFields\fields(ledger)
             if: fields = 0
                 return: status\invalid
-            @c.lmx: owner (cast: (@c.lmx) \fields\owner)
+            @lmx: owner (cast: (@lmx) \fields\owner)
             size_t: index 0U
             while: index < Thread\item_to_size_t\count(owner)
-                @c.lmx: child Thread\item_index\at(owner; index)
-                @c.ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(child)
+                @lmx: child Thread\item_index\at(owner; index)
+                @ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(child)
                 if: thread = 0
                     return: status\invalid
                 int: reclaimed 0
@@ -175,17 +175,17 @@ Orphan:
                     index += 1U
             return: status\ok
     ledger_to_int:
-        @c.lmx: ledger
+        @lmx: ledger
         return: int
         release:
-            @c.OrphanFields: fields ledger_to_ref_OrphanFields\fields(ledger)
+            @OrphanFields: fields ledger_to_ref_OrphanFields\fields(ledger)
             if: fields = 0
                 return: status\invalid
-            @c.lmx: subject (cast: (@c.lmx) \fields\owner)
+            @lmx: subject (cast: (@lmx) \fields\owner)
             size_t: index 0U
             while: index < Thread\item_to_size_t\count(subject)
-                @c.lmx: child Thread\item_index\at(subject; index)
-                @c.ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(child)
+                @lmx: child Thread\item_index\at(subject; index)
+                @ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(child)
                 if: thread = 0
                     return: status\invalid
                 \thread\orphaned := 0

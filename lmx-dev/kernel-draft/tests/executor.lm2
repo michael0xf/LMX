@@ -2,22 +2,22 @@ include: "<stdio.h>"
 
 ExecutorCheck:
     R0:
-        @c.lmx: launch Executor\chunk_size_turn_limit_close_limit\open(8192U; 1000U; 10000U)
+        @lmx: launch Executor\chunk_size_turn_limit_close_limit\open(8192U; 1000U; 10000U)
         if: launch = 0
             c.exit(201)
-        @c.ExecutorFields: fields Executor\item_to_ref_ExecutorFields\fields(launch)
-        @c.KernelArena: arena (cast: (@c.KernelArena) \fields\arena)
-        @c.KernelArena: canonical (cast: (@c.KernelArena) \fields\canonical)
-        @c.KernelArena: parent_arena (cast: (@c.KernelArena) \fields\parent_arena)
-        @c.lmx: item (cast: (@c.lmx) \fields\thread)
-        @c.lmx: parent (cast: (@c.lmx) \fields\parent)
-        @c.ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(item)
-        @c.ThreadFields: stub Thread\item_to_ref_ThreadFields\fields(parent)
-        @c.ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule(item))
+        @ExecutorFields: fields Executor\item_to_ref_ExecutorFields\fields(launch)
+        @KernelArena: arena (cast: (@KernelArena) \fields\arena)
+        @KernelArena: canonical (cast: (@KernelArena) \fields\canonical)
+        @KernelArena: parent_arena (cast: (@KernelArena) \fields\parent_arena)
+        @lmx: item (cast: (@lmx) \fields\thread)
+        @lmx: parent (cast: (@lmx) \fields\parent)
+        @ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(item)
+        @ThreadFields: stub Thread\item_to_ref_ThreadFields\fields(parent)
+        @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule(item))
         # R0's wait starts at open on the real clock; every reading of this test is counted from that stamp
         ulong: base \slot\started
-        @c.lmx: graph (cast: (@c.lmx) \thread\graph)
-        @c.lmx: upper_graph (cast: (@c.lmx) \stub\graph)
+        @lmx: graph (cast: (@lmx) \thread\graph)
+        @lmx: upper_graph (cast: (@lmx) \stub\graph)
         if: item = parent || arena = parent_arena || arena = canonical || parent_arena = canonical
             c.exit(202)
         if: graph\parent != 0 || upper_graph\parent != 0 || graph\length != 0U || upper_graph\length != 0U
@@ -26,27 +26,27 @@ ExecutorCheck:
             c.exit(204)
         if: \thread\mail = \stub\mail || \thread\manager = \stub\manager || \thread\slot = \stub\slot || \thread\children = \stub\children
             c.exit(205)
-        @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+        @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
         if: \roots\owner != item || \roots\thread != item || \roots\opened != 1
             c.exit(206)
         # the stub is registered nowhere; R0 is registered in its own service, as the former open registered it
-        @c.lmx: service (cast: (@c.lmx) \fields\service)
+        @lmx: service (cast: (@lmx) \fields\service)
         if: service = 0 || Service\service_address_to_ref_lmx\find(service; item) != item || \thread\service != service || \stub\service != 0 || Service\service_to_size_t\count(service) != 1U
             c.exit(240)
         @@: result RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
-        @c.lmx: token ExecutionRoots\arena_value\retain(arena; (cast: (@byte) result))
+        @lmx: token ExecutionRoots\arena_value\retain(arena; (cast: (@byte) result))
         if: result = 0 || token = 0 || Thread\item_to_int\enter(item) != 0
             c.exit(207)
-        @c.KernelArena: child_arena Message\canonical_chunk_size\open(canonical; 8192U)
-        @c.lmx: child Child\parent_source_arena_child_arena_result_graph_eternal_roots_limit\reserve(item; arena; child_arena; result; graph; 0; 1000U)
+        @KernelArena: child_arena Message\canonical_chunk_size\open(canonical; 8192U)
+        @lmx: child Child\parent_source_arena_child_arena_result_graph_eternal_roots_limit\reserve(item; arena; child_arena; result; graph; 0; 1000U)
         if: child = 0 || Thread\item_to_size_t\count(item) != 0U || \result != 0
             c.exit(208)
         if: Thread\item_to_int\leave(item) != 0 || Turn\item_now_body_status\finish(item; base + 10U; 0) != 0
             c.exit(209)
         if: Thread\item_to_size_t\count(item) != 1U || \result != child || Thread\item_to_ref_lmx\parent(child) != item
             c.exit(210)
-        @c.ThreadFields: child_fields Thread\item_to_ref_ThreadFields\fields(child)
-        @c.lmx: child_graph (cast: (@c.lmx) \child_fields\graph)
+        @ThreadFields: child_fields Thread\item_to_ref_ThreadFields\fields(child)
+        @lmx: child_graph (cast: (@lmx) \child_fields\graph)
         if: child_graph = graph || child_graph\parent != 0 || graph\length != 0U || child_graph\length != 0U
             c.exit(211)
         # a published child is registered where its parent is registered: in R0's service, with no registry argument at reserve
@@ -90,8 +90,8 @@ ExecutorCheck:
         if: Executor\item_entry_ticks_now\step(launch; ThreadCheck\bindings\success; 1U; base + 1000U) != Executor\status\done
             c.exit(224)
         # the former manager init unbinds its owner (lmx_manager.lm2:11); the owner is bound again by bind
-        @c.lmx: scheduler Thread\item_to_ref_lmx\manager(item)
-        @c.ManagerFields: scheduler_fields Manager\item_to_ref_ManagerFields\fields(scheduler)
+        @lmx: scheduler Thread\item_to_ref_lmx\manager(item)
+        @ManagerFields: scheduler_fields Manager\item_to_ref_ManagerFields\fields(scheduler)
         if: Manager\item_to_int\init(scheduler) != Manager\status\ok || \scheduler_fields\owner != 0
             c.exit(225)
         # a close whose checks fail changes nothing: R0 that is not registered in its service is refused before R0 is stopped,
@@ -105,7 +105,7 @@ ExecutorCheck:
             c.exit(248)
         # the same for the final releases: a token held in the parent arena refuses the close before anything changes
         @@: held RuntimeRecords\arena_value_to_ref_ref\make(parent_arena; 0)
-        @c.lmx: held_token ExecutionRoots\arena_value\retain(parent_arena; (cast: (@byte) held))
+        @lmx: held_token ExecutionRoots\arena_value\retain(parent_arena; (cast: (@byte) held))
         if: held = 0 || held_token = 0
             c.exit(244)
         if: Executor\item_to_int\close(launch) = 0 || \fields\state != Executor\state\opened || \thread\mail = 0 || \stub\mail = 0 || Service\service_address_to_ref_lmx\find(service; item) != item || Thread\parent_child\contains(parent; item) = 0 || \fields\root_token = 0 || Thread\item_to_int\running(item) != running_before

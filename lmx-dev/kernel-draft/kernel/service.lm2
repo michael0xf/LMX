@@ -9,23 +9,23 @@ Service:
         int: duplicate 3
         int: missing 4
     service_to_ref_ServiceFields:
-        @c.lmx: service
-        return: @c.ServiceFields
+        @lmx: service
+        return: @ServiceFields
         fields:
-            if: service = 0 || service\length != c.sizeof(c.ServiceFields) / c.sizeof(@) || service\storage = 0
+            if: service = 0 || service\length != sizeof(ServiceFields) / sizeof(@) || service\storage = 0
                 return: 0
-            return: (cast: (@c.ServiceFields) service\storage)
+            return: (cast: (@ServiceFields) service\storage)
     arena:
-        @c.KernelArena: arena
-        return: @c.lmx
+        @KernelArena: arena
+        return: @lmx
         create:
             if: arena = 0
                 return: 0
-            @c.lmx: service RuntimeRecords\arena_parent_count\create_shape(arena; arena\root; c.sizeof(c.ServiceFields) / c.sizeof(@))
+            @lmx: service RuntimeRecords\arena_parent_count\create_shape(arena; arena\root; sizeof(ServiceFields) / sizeof(@))
             if: service = 0
                 return: 0
-            @c.ServiceFields: fields (cast: (@c.ServiceFields) service\storage)
-            @c.lmx: entries RuntimeRecords\arena_parent_count\create_array(arena; service; 0U)
+            @ServiceFields: fields (cast: (@ServiceFields) service\storage)
+            @lmx: entries RuntimeRecords\arena_parent_count\create_array(arena; service; 0U)
             if: entries = 0
                 return: 0
             fields\entries := RuntimeRecords\arena_value_to_ref_ref\make(arena; entries)
@@ -44,13 +44,13 @@ Service:
                 return: -1
             return: 1
     arena_service_need:
-        @c.KernelArena: arena
-        @c.lmx: service
+        @KernelArena: arena
+        @lmx: service
         size_t: need
         return: int
         reserve:
-            @c.ServiceFields: fields service_to_ref_ServiceFields\fields(service)
-            @c.lmx: entries (cast: (@c.lmx) \fields\entries)
+            @ServiceFields: fields service_to_ref_ServiceFields\fields(service)
+            @lmx: entries (cast: (@lmx) \fields\entries)
             if: need <= entries\length
                 return: status\ok
             size_t: capacity entries\length
@@ -60,65 +60,65 @@ Service:
                 if: capacity > (cast: (size_t) -1) / 2U
                     return: status\full
                 capacity := capacity * 2U
-            if: capacity > (cast: (size_t) -1) / c.sizeof(@)
+            if: capacity > (cast: (size_t) -1) / sizeof(@)
                 return: status\full
             size_t: old_capacity entries\length
             if: Arrays\arena_item_count\resize(arena; entries; capacity) != 0
                 return: status\full
             @@: slots (cast: (@@) entries\storage)
-            c.memset(@slots[old_capacity]; 0; (capacity - old_capacity) * c.sizeof(@))
+            c.memset(@slots[old_capacity]; 0; (capacity - old_capacity) * sizeof(@))
             return: status\ok
     service_to_int:
-        @c.lmx: service
+        @lmx: service
         return: int
         open:
-            @c.ServiceFields: fields service_to_ref_ServiceFields\fields(service)
+            @ServiceFields: fields service_to_ref_ServiceFields\fields(service)
             if: fields = 0 || \fields\count != 0U
                 return: status\invalid
-            @c.lmx: entries (cast: (@c.lmx) \fields\entries)
+            @lmx: entries (cast: (@lmx) \fields\entries)
             if: entries = 0 || entries\length != 0U || entries\storage != 0
                 return: status\invalid
             return: status\ok
         release:
-            @c.ServiceFields: fields service_to_ref_ServiceFields\fields(service)
+            @ServiceFields: fields service_to_ref_ServiceFields\fields(service)
             if: fields = 0 || \fields\count != 0U
                 return: status\invalid
-            @c.lmx: entries (cast: (@c.lmx) \fields\entries)
+            @lmx: entries (cast: (@lmx) \fields\entries)
             if: entries = 0
                 return: status\invalid
             entries\length := 0U
             entries\storage := 0
             return: status\ok
     service_to_size_t:
-        @c.lmx: service
+        @lmx: service
         return: size_t
         count:
-            @c.ServiceFields: fields service_to_ref_ServiceFields\fields(service)
+            @ServiceFields: fields service_to_ref_ServiceFields\fields(service)
             if: fields = 0
                 return: 0U
             return: \fields\count
     service_index:
-        @c.lmx: service
+        @lmx: service
         size_t: index
-        return: @c.lmx
+        return: @lmx
         at:
-            @c.ServiceFields: fields service_to_ref_ServiceFields\fields(service)
+            @ServiceFields: fields service_to_ref_ServiceFields\fields(service)
             if: fields = 0 || index >= \fields\count
                 return: 0
-            @c.lmx: entries (cast: (@c.lmx) \fields\entries)
+            @lmx: entries (cast: (@lmx) \fields\entries)
             @@: slots (cast: (@@) entries\storage)
-            @c.lmx: row (cast: (@c.lmx) slots[index])
-            @c.ServiceEntryFields: entry (cast: (@c.ServiceEntryFields) row\storage)
-            return: (cast: (@c.lmx) \entry\target)
+            @lmx: row (cast: (@lmx) slots[index])
+            @ServiceEntryFields: entry (cast: (@ServiceEntryFields) row\storage)
+            return: (cast: (@lmx) \entry\target)
     service_address_to_size_t:
-        @c.lmx: service
+        @lmx: service
         @: address
         return: size_t
         lower:
-            @c.ServiceFields: fields service_to_ref_ServiceFields\fields(service)
+            @ServiceFields: fields service_to_ref_ServiceFields\fields(service)
             if: fields = 0
                 return: 0U
-            @c.lmx: entries (cast: (@c.lmx) \fields\entries)
+            @lmx: entries (cast: (@lmx) \fields\entries)
             if: entries = 0
                 return: 0U
             @@: slots (cast: (@@) entries\storage)
@@ -126,50 +126,50 @@ Service:
             size_t: high \fields\count
             while: low < high
                 size_t: middle low + (high - low) / 2U
-                @c.lmx: row (cast: (@c.lmx) slots[middle])
-                @c.ServiceEntryFields: entry (cast: (@c.ServiceEntryFields) row\storage)
+                @lmx: row (cast: (@lmx) slots[middle])
+                @ServiceEntryFields: entry (cast: (@ServiceEntryFields) row\storage)
                 if: left_right\order(\entry\address; address) < 0
                     low := middle + 1U
                 else:
                     high := middle
             return: low
     service_address_to_ref_lmx:
-        @c.lmx: service
+        @lmx: service
         @: address
-        return: @c.lmx
+        return: @lmx
         row:
-            @c.ServiceFields: fields service_to_ref_ServiceFields\fields(service)
+            @ServiceFields: fields service_to_ref_ServiceFields\fields(service)
             if: fields = 0 || address = 0
                 return: 0
             size_t: at service_address_to_size_t\lower(service; address)
             if: at >= \fields\count
                 return: 0
-            @c.lmx: entries (cast: (@c.lmx) \fields\entries)
+            @lmx: entries (cast: (@lmx) \fields\entries)
             @@: slots (cast: (@@) entries\storage)
-            @c.lmx: entry (cast: (@c.lmx) slots[at])
-            @c.ServiceEntryFields: value (cast: (@c.ServiceEntryFields) entry\storage)
+            @lmx: entry (cast: (@lmx) slots[at])
+            @ServiceEntryFields: value (cast: (@ServiceEntryFields) entry\storage)
             if: \value\address != address
                 return: 0
             return: entry
         find:
-            @c.lmx: entry row()
+            @lmx: entry row()
             if: entry = 0
                 return: 0
-            @c.ServiceEntryFields: fields (cast: (@c.ServiceEntryFields) entry\storage)
-            return: (cast: (@c.lmx) \fields\target)
+            @ServiceEntryFields: fields (cast: (@ServiceEntryFields) entry\storage)
+            return: (cast: (@lmx) \fields\target)
     arena_service_target_target_arena:
-        @c.KernelArena: arena
-        @c.lmx: service
-        @c.lmx: target
-        @c.KernelArena: target_arena
+        @KernelArena: arena
+        @lmx: service
+        @lmx: target
+        @KernelArena: target_arena
         return: int
         registrable:
-            @c.ServiceFields: fields service_to_ref_ServiceFields\fields(service)
+            @ServiceFields: fields service_to_ref_ServiceFields\fields(service)
             if: arena = 0 || fields = 0 || target = 0 || target_arena = 0
                 return: status\invalid
             if: Arena\arena_address\owns_value(target_arena; (cast: (@byte) target)) = 0 || Message\item_to_int\is_thread(target) = 0
                 return: status\invalid
-            @c.ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(target)
+            @ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(target)
             if: \thread\service != 0
                 if: \thread\service = service
                     return: status\duplicate
@@ -180,18 +180,18 @@ Service:
                 return: status\duplicate
             return: status\ok
         place:
-            @c.ServiceFields: fields service_to_ref_ServiceFields\fields(service)
-            @c.ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(target)
+            @ServiceFields: fields service_to_ref_ServiceFields\fields(service)
+            @ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(target)
             # the growth is the first change; running out of memory is the one refusal left
             int: reserved arena_service_need\reserve(arena; service; \fields\count + 1U)
             if: reserved != status\ok
                 return: status\full
             size_t: at service_address_to_size_t\lower(service; target)
-            @c.lmx: entries (cast: (@c.lmx) \fields\entries)
-            @c.lmx: row RuntimeRecords\arena_parent_count\create_shape(arena; entries; c.sizeof(c.ServiceEntryFields) / c.sizeof(@))
+            @lmx: entries (cast: (@lmx) \fields\entries)
+            @lmx: row RuntimeRecords\arena_parent_count\create_shape(arena; entries; sizeof(ServiceEntryFields) / sizeof(@))
             if: row = 0
                 return: status\full
-            @c.ServiceEntryFields: entry (cast: (@c.ServiceEntryFields) row\storage)
+            @ServiceEntryFields: entry (cast: (@ServiceEntryFields) row\storage)
             entry\address := RuntimeRecords\arena_value_to_ref_ref\make(arena; target)
             entry\target := RuntimeRecords\arena_value_to_ref_ref\make(arena; target)
             entry\arena := RuntimeRecords\arena_value_to_ref_ref\make(arena; target_arena)
@@ -200,7 +200,7 @@ Service:
                 return: status\full
             @@: slots (cast: (@@) entries\storage)
             if: at < \fields\count
-                c.memmove(@slots[at + 1U]; @slots[at]; (\fields\count - at) * c.sizeof(@))
+                c.memmove(@slots[at + 1U]; @slots[at]; (\fields\count - at) * sizeof(@))
             slots[at] := row
             \fields\count := \fields\count + 1U
             \thread\service := service
@@ -211,62 +211,62 @@ Service:
                 return: admission
             return: place()
     service_target:
-        @c.lmx: service
-        @c.lmx: target
+        @lmx: service
+        @lmx: target
         return: int
         unregister:
-            @c.ServiceFields: fields service_to_ref_ServiceFields\fields(service)
+            @ServiceFields: fields service_to_ref_ServiceFields\fields(service)
             if: fields = 0 || target = 0
                 return: status\invalid
-            @c.lmx: row service_address_to_ref_lmx\row(service; target)
+            @lmx: row service_address_to_ref_lmx\row(service; target)
             if: row = 0
                 return: status\missing
-            @c.ServiceEntryFields: entry (cast: (@c.ServiceEntryFields) row\storage)
-            @c.KernelArena: home (cast: (@c.KernelArena) \entry\arena)
+            @ServiceEntryFields: entry (cast: (@ServiceEntryFields) row\storage)
+            @KernelArena: home (cast: (@KernelArena) \entry\arena)
             if: \entry\target != target || \entry\service != service || home = 0
                 return: status\invalid
             if: Arena\arena_address\owns_value(home; (cast: (@byte) target)) = 0 || Message\item_to_int\is_thread(target) = 0
                 return: status\invalid
-            @c.ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(target)
+            @ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(target)
             if: \thread\service != service
                 return: status\invalid
             size_t: at service_address_to_size_t\lower(service; target)
-            @c.lmx: entries (cast: (@c.lmx) \fields\entries)
+            @lmx: entries (cast: (@lmx) \fields\entries)
             @@: slots (cast: (@@) entries\storage)
             if: at + 1U < \fields\count
-                c.memmove(@slots[at]; @slots[at + 1U]; (\fields\count - at - 1U) * c.sizeof(@))
+                c.memmove(@slots[at]; @slots[at + 1U]; (\fields\count - at - 1U) * sizeof(@))
             \fields\count := \fields\count - 1U
             slots[\fields\count] := 0
             \thread\service := 0
             return: status\ok
     letter_arena:
-        @c.KernelArena: letter_arena
+        @KernelArena: letter_arena
         return: int
         release:
             if: letter_arena != 0 && Ownership\arena\release(letter_arena) != 0
                 return: status\invalid
             return: status\missing
     service_address_letter_letter_arena:
-        @c.lmx: service
+        @lmx: service
         @: address
-        @c.lmx: letter
-        @c.KernelArena: letter_arena
+        @lmx: letter
+        @KernelArena: letter_arena
         return: int
         post:
             if: service = 0 || address = 0 || letter = 0
                 return: status\invalid
-            @c.lmx: row service_address_to_ref_lmx\row(service; address)
+            @lmx: row service_address_to_ref_lmx\row(service; address)
             if: row = 0
                 return: Service\letter_arena\release(letter_arena)
-            @c.ServiceEntryFields: entry (cast: (@c.ServiceEntryFields) row\storage)
-            @c.lmx: target (cast: (@c.lmx) \entry\target)
-            @c.KernelArena: home (cast: (@c.KernelArena) \entry\arena)
+            @ServiceEntryFields: entry (cast: (@ServiceEntryFields) row\storage)
+            @lmx: target (cast: (@lmx) \entry\target)
+            @KernelArena: home (cast: (@KernelArena) \entry\arena)
             if: target = 0 || home = 0
                 return: Service\letter_arena\release(letter_arena)
-            @c.ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(target)
+            @ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(target)
             if: thread = 0 || \thread\mail = 0
                 return: Service\letter_arena\release(letter_arena)
-            @c.lmx: box (cast: (@c.lmx) \thread\mail)
+            @lmx: box (cast: (@lmx) \thread\mail)
             if: Post\arena_box_target_donor\accept(home; box; letter; letter_arena) != Post\status\ok
                 return: status\invalid
             return: status\ok

@@ -27,7 +27,7 @@ os:
             ref:
                 return: @
                 create:
-                    return: c.calloc(1U; c.sizeof(c.HANDLE))
+                    return: c.calloc(1U; sizeof(c.HANDLE))
             carrier_callback:
                 @: carrier
                 @c.LmxCallback: callback
@@ -47,7 +47,7 @@ os:
                     if: waited != done
                         return: 1
                     c.CloseHandle(\slot)
-                    c.memset(carrier; 0; c.sizeof(c.HANDLE))
+                    c.memset(carrier; 0; sizeof(c.HANDLE))
                     return: 0
             buffer_size:
                 @char: buffer
@@ -90,7 +90,7 @@ os:
             ref:
                 return: @
                 create:
-                    return: c.calloc(1U; c.sizeof(c.pthread_t))
+                    return: c.calloc(1U; sizeof(c.pthread_t))
             carrier_callback:
                 @: carrier
                 @c.LmxCallback: callback

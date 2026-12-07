@@ -3,9 +3,9 @@ include: "<stdio.h>"
 ProcessDeadline:
     Entry :: @payload
     arena_deadline:
-        @c.KernelArena: arena
+        @KernelArena: arena
         size_t: deadline
-        return: @c.lmx
+        return: @lmx
         arm:
             if: deadline = 0U
                 return: 0
@@ -13,10 +13,10 @@ ProcessDeadline:
             size_t: maximum (cast: (size_t) c.UINT_MAX) - 1U
             if: wait > maximum
                 wait := maximum
-            @c.lmx: item RuntimeRecords\arena_parent_count\create_shape(arena; 0; c.sizeof(c.ProcessDeadlineFields) / c.sizeof(@))
+            @lmx: item RuntimeRecords\arena_parent_count\create_shape(arena; 0; sizeof(ProcessDeadlineFields) / sizeof(@))
             if: item = 0
                 return: 0
-            @c.ProcessDeadlineFields: fields (cast: (@c.ProcessDeadlineFields) item\storage)
+            @ProcessDeadlineFields: fields (cast: (@ProcessDeadlineFields) item\storage)
             fields\thread := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
             fields\callback := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
             fields\wait_ms := RuntimeRecords\arena_value_to_ref_uint\make(arena; (cast: (uint) wait))
@@ -43,14 +43,14 @@ ProcessDeadline:
             \fields\armed := 1
             return: item
     item:
-        @c.lmx: item
+        @lmx: item
         return: int
         disarm:
             if: item = 0
                 return: 0
-            if: item\storage = 0 || item\length != c.sizeof(c.ProcessDeadlineFields) / c.sizeof(@)
+            if: item\storage = 0 || item\length != sizeof(ProcessDeadlineFields) / sizeof(@)
                 return: 1
-            @c.ProcessDeadlineFields: fields (cast: (@c.ProcessDeadlineFields) item\storage)
+            @ProcessDeadlineFields: fields (cast: (@ProcessDeadlineFields) item\storage)
             if: \fields\armed = 0
                 return: 0
             @: handle (cast: (@) \fields\thread)
@@ -76,10 +76,10 @@ ProcessDeadline:
         @: payload
         return: int
         watch:
-            @c.lmx: item (cast: (@c.lmx) payload)
-            if: item = 0 || item\storage = 0 || item\length != c.sizeof(c.ProcessDeadlineFields) / c.sizeof(@)
+            @lmx: item (cast: (@lmx) payload)
+            if: item = 0 || item\storage = 0 || item\length != sizeof(ProcessDeadlineFields) / sizeof(@)
                 return: 1
-            @c.ProcessDeadlineFields: fields (cast: (@c.ProcessDeadlineFields) item\storage)
+            @ProcessDeadlineFields: fields (cast: (@ProcessDeadlineFields) item\storage)
             size_t: limit Clock\size_t\now() + \fields\wait_ms
             while: c.__atomic_load_n(fields\signaled; c.__ATOMIC_ACQUIRE) = 0
                 size_t: remaining 0U

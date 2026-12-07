@@ -18,23 +18,23 @@ Manager:
         int: invalid 1
         int: empty 2
     item_to_ref_ManagerFields:
-        @c.lmx: item
-        return: @c.ManagerFields
+        @lmx: item
+        return: @ManagerFields
         fields:
-            if: item = 0 || item\length != c.sizeof(c.ManagerFields) / c.sizeof(@) || item\storage = 0
+            if: item = 0 || item\length != sizeof(ManagerFields) / sizeof(@) || item\storage = 0
                 return: 0
-            return: (cast: (@c.ManagerFields) item\storage)
+            return: (cast: (@ManagerFields) item\storage)
     arena_owner:
-        @c.KernelArena: arena
-        @c.lmx: owner
-        return: @c.lmx
+        @KernelArena: arena
+        @lmx: owner
+        return: @lmx
         create:
             if: arena = 0 || Message\item_to_int\is_thread(owner) = 0
                 return: 0
-            @c.lmx: item RuntimeRecords\arena_parent_count\create_shape(arena; owner; c.sizeof(c.ManagerFields) / c.sizeof(@))
+            @lmx: item RuntimeRecords\arena_parent_count\create_shape(arena; owner; sizeof(ManagerFields) / sizeof(@))
             if: item = 0
                 return: 0
-            @c.ManagerFields: fields (cast: (@c.ManagerFields) item\storage)
+            @ManagerFields: fields (cast: (@ManagerFields) item\storage)
             fields\owner := RuntimeRecords\arena_value_to_ref_ref\make(arena; owner)
             fields\cursor := RuntimeRecords\arena_value_to_ref_size_t\make(arena; 0U)
             fields\api := RuntimeRecords\arena_value_to_ref_ref\make(arena; @API)
@@ -42,21 +42,21 @@ Manager:
                 return: 0
             return: item
     item_to_int:
-        @c.lmx: item
+        @lmx: item
         return: int
         init:
-            @c.ManagerFields: fields item_to_ref_ManagerFields\fields(item)
+            @ManagerFields: fields item_to_ref_ManagerFields\fields(item)
             if: fields = 0
                 return: status\invalid
             \fields\owner := 0
             \fields\cursor := 0U
             return: status\ok
     item_owner:
-        @c.lmx: item
-        @c.lmx: owner
+        @lmx: item
+        @lmx: owner
         return: int
         bind:
-            @c.ManagerFields: fields item_to_ref_ManagerFields\fields(item)
+            @ManagerFields: fields item_to_ref_ManagerFields\fields(item)
             if: fields = 0 || Message\item_to_int\is_thread(owner) = 0
                 return: status\invalid
             if: \fields\owner != 0 && \fields\owner != owner
@@ -66,73 +66,73 @@ Manager:
                 \fields\cursor := 0U
             return: status\ok
     item_schedule:
-        @c.lmx: item
-        @c.lmx: schedule
+        @lmx: item
+        @lmx: schedule
         return: int
         add:
-            @c.ManagerFields: fields item_to_ref_ManagerFields\fields(item)
-            @c.ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
+            @ManagerFields: fields item_to_ref_ManagerFields\fields(item)
+            @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
             if: fields = 0 || slot = 0
                 return: status\invalid
-            @c.lmx: child (cast: (@c.lmx) \slot\owner)
-            @c.lmx: parent Thread\item_to_ref_lmx\parent(child)
+            @lmx: child (cast: (@lmx) \slot\owner)
+            @lmx: parent Thread\item_to_ref_lmx\parent(child)
             if: parent = 0 || item_owner\bind(item; parent) != status\ok || Thread\parent_child\contains(parent; child) = 0
                 return: status\invalid
             return: status\ok
         remove:
-            @c.ManagerFields: fields item_to_ref_ManagerFields\fields(item)
-            @c.ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
+            @ManagerFields: fields item_to_ref_ManagerFields\fields(item)
+            @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
             if: fields = 0 || slot = 0
                 return: status\invalid
-            @c.lmx: child (cast: (@c.lmx) \slot\owner)
-            @c.lmx: parent (cast: (@c.lmx) \fields\owner)
+            @lmx: child (cast: (@lmx) \slot\owner)
+            @lmx: parent (cast: (@lmx) \fields\owner)
             if: parent = 0 || Thread\item_to_ref_lmx\parent(child) != parent || Thread\parent_child\contains(parent; child) = 0
                 return: status\invalid
             return: status\ok
     item_to_ref_lmx:
-        @c.lmx: item
-        return: @c.lmx
+        @lmx: item
+        return: @lmx
         take:
-            @c.ManagerFields: fields item_to_ref_ManagerFields\fields(item)
+            @ManagerFields: fields item_to_ref_ManagerFields\fields(item)
             if: fields = 0 || \fields\owner = 0
                 return: 0
-            @c.lmx: owner (cast: (@c.lmx) \fields\owner)
+            @lmx: owner (cast: (@lmx) \fields\owner)
             size_t: count Thread\item_to_size_t\count(owner)
             if: count = 0U
                 \fields\cursor := 0U
                 return: 0
             if: \fields\cursor >= count
                 \fields\cursor := 0U
-            @c.lmx: child Thread\item_index\at(owner; \fields\cursor)
+            @lmx: child Thread\item_index\at(owner; \fields\cursor)
             \fields\cursor += 1U
             if: child = 0
                 return: 0
             return: Thread\item_to_ref_lmx\schedule(child)
     item_to_size_t:
-        @c.lmx: item
+        @lmx: item
         return: size_t
         count:
-            @c.ManagerFields: fields item_to_ref_ManagerFields\fields(item)
+            @ManagerFields: fields item_to_ref_ManagerFields\fields(item)
             if: fields = 0
                 return: 0U
-            return: Thread\item_to_size_t\count((cast: (@c.lmx) \fields\owner))
+            return: Thread\item_to_size_t\count((cast: (@lmx) \fields\owner))
     item_now:
-        @c.lmx: item
+        @lmx: item
         ulong: now
         return: int
         step:
-            @c.lmx: manager item
+            @lmx: manager item
             ulong: reading now
-            @c.ManagerFields: fields item_to_ref_ManagerFields\fields(manager)
+            @ManagerFields: fields item_to_ref_ManagerFields\fields(manager)
             if: fields = 0
                 return: status\invalid
-            @c.lmx: schedule item_to_ref_lmx\take(manager)
+            @lmx: schedule item_to_ref_lmx\take(manager)
             if: schedule = 0
                 return: status\empty
-            @c.ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
+            @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
             if: slot = 0
                 return: status\invalid
-            @c.lmx: child (cast: (@c.lmx) \slot\owner)
+            @lmx: child (cast: (@lmx) \slot\owner)
             if: child = 0
                 return: status\invalid
             int: outcome Thread\item_entry_now\turn(child; 0; reading)
@@ -143,14 +143,14 @@ Manager:
                 return: status\invalid
             return: status\ok
     item_ticks_now:
-        @c.lmx: item
+        @lmx: item
         uint: ticks
         ulong: now
         return: int
         run:
             if: item = 0 || ticks = 0U
                 return: status\invalid
-            @c.lmx: manager item
+            @lmx: manager item
             uint: budget ticks
             ulong: reading now
             uint: index 0U
@@ -163,7 +163,7 @@ Manager:
                 index += 1U
             return: status\ok
         round:
-            @c.ManagerFields: fields item_to_ref_ManagerFields\fields(item)
+            @ManagerFields: fields item_to_ref_ManagerFields\fields(item)
             if: fields = 0
                 return: status\invalid
             @API: api (cast: (@API) \fields\api)

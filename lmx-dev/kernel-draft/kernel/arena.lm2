@@ -4,11 +4,11 @@ include: "<stdint.h>"
 Arena:
     chunk_size:
         size_t: chunk_size
-        return: @c.KernelArena
+        return: @KernelArena
         create:
             if: chunk_size = 0U
                 return: 0
-            @c.KernelArena: arena c.calloc(1U; c.sizeof(c.KernelArena))
+            @KernelArena: arena c.calloc(1U; sizeof(KernelArena))
             if: arena = 0
                 return: 0
             arena\first := 0
@@ -22,7 +22,7 @@ Arena:
             return: arena
     ---
     arena_count_alignment:
-        @c.KernelArena: arena
+        @KernelArena: arena
         size_t: count
         size_t: alignment
         return: @byte
@@ -31,7 +31,7 @@ Arena:
                 return: 0
             if: (alignment & (alignment - 1U)) != 0U
                 return: 0
-            @c.KernelChunk: tail arena\last
+            @KernelChunk: tail arena\last
             if: arena\run != 0
                 tail := arena\eternal_last
             if: tail != 0
@@ -46,7 +46,7 @@ Arena:
             size_t: capacity arena\chunk_size
             if: capacity < count + extra
                 capacity := count + extra
-            @c.KernelChunk: chunk c.calloc(1U; c.sizeof(c.KernelChunk))
+            @KernelChunk: chunk c.calloc(1U; sizeof(KernelChunk))
             if: chunk = 0
                 return: 0
             @byte: bytes c.malloc(capacity)
@@ -77,7 +77,7 @@ Arena:
             return: result
         ---
         chunk:
-            @c.KernelChunk: chunk
+            @KernelChunk: chunk
             return: @byte
             take:
                 if: chunk\bytes = 0 || chunk\used > chunk\capacity
@@ -92,12 +92,12 @@ Arena:
                 return: start + padding
     ---
     arena:
-        @c.KernelArena: arena
+        @KernelArena: arena
         release:
             if: arena = 0
                 return
-            @c.KernelChunk: chunk c.__atomic_load_n(@arena\first; c.__ATOMIC_ACQUIRE)
-            @c.KernelChunk: sealed c.__atomic_load_n(@arena\eternal_first; c.__ATOMIC_ACQUIRE)
+            @KernelChunk: chunk c.__atomic_load_n(@arena\first; c.__ATOMIC_ACQUIRE)
+            @KernelChunk: sealed c.__atomic_load_n(@arena\eternal_first; c.__ATOMIC_ACQUIRE)
             arena\first := 0
             arena\last := 0
             arena\eternal_first := 0
@@ -106,19 +106,19 @@ Arena:
             arena\root := 0
             arena\ready := 0
             while: chunk != 0
-                @c.KernelChunk: next_chunk chunk\next
+                @KernelChunk: next_chunk chunk\next
                 c.free(chunk\bytes)
                 c.free(chunk)
                 chunk := next_chunk
             while: sealed != 0
-                @c.KernelChunk: next_sealed sealed\next
+                @KernelChunk: next_sealed sealed\next
                 c.free(sealed\bytes)
                 c.free(sealed)
                 sealed := next_sealed
             c.free(arena)
     ---
     arena_address_count:
-        @c.KernelArena: arena
+        @KernelArena: arena
         @byte: address
         size_t: count
         return: int
@@ -129,13 +129,13 @@ Arena:
                 return: 1
             return: head_address_count\holds(c.__atomic_load_n(@arena\eternal_first; c.__ATOMIC_ACQUIRE); address; count)
     head_address_count:
-        @c.KernelChunk: head
+        @KernelChunk: head
         @byte: address
         size_t: count
         return: int
         holds:
             uintptr_t: candidate (cast: (uintptr_t) address)
-            @c.KernelChunk: chunk head
+            @KernelChunk: chunk head
             while: chunk != 0
                 uintptr_t: beginning (cast: (uintptr_t) chunk\bytes)
                 if: candidate >= beginning
@@ -145,13 +145,13 @@ Arena:
                 chunk := c.__atomic_load_n(@chunk\next; c.__ATOMIC_ACQUIRE)
             return: 0
     arena_address:
-        @c.KernelArena: arena
+        @KernelArena: arena
         @byte: address
         return: int
         owns_address:
             return: arena_address_count\owns(arena; address; 1U)
         owns_value:
-            if: address = 0 || (cast: (uintptr_t) address) < c.sizeof(@)
+            if: address = 0 || (cast: (uintptr_t) address) < sizeof(@)
                 return: 0
-            @byte: prefix (cast: (@byte) ((cast: (uintptr_t) address) - c.sizeof(@)))
-            return: arena_address_count\owns(arena; prefix; c.sizeof(@))
+            @byte: prefix (cast: (@byte) ((cast: (uintptr_t) address) - sizeof(@)))
+            return: arena_address_count\owns(arena; prefix; sizeof(@))

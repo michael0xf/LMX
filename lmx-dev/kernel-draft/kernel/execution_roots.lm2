@@ -1,36 +1,36 @@
 ExecutionRoots:
     arena_value:
-        @c.KernelArena: arena
+        @KernelArena: arena
         @byte: value
-        return: @c.lmx
+        return: @lmx
         retain:
             if: arena = 0 || arena\root = 0 || arena\ready = 0 || value = 0
                 return: 0
             if: Arena\arena_address\owns_value(arena; value) = 0
                 return: 0
-            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
-            @c.lmx: token RuntimeRecords\arena_parent_count\create_shape(arena; arena\root; c.sizeof(c.KernelLinkFields) / c.sizeof(@))
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            @lmx: token RuntimeRecords\arena_parent_count\create_shape(arena; arena\root; sizeof(KernelLinkFields) / sizeof(@))
             if: token = 0
                 return: 0
-            @c.KernelLinkFields: fields (cast: (@c.KernelLinkFields) token\storage)
-            fields\value := (cast: (@c.lmx) value)
+            @KernelLinkFields: fields (cast: (@KernelLinkFields) token\storage)
+            fields\value := (cast: (@lmx) value)
             fields\next := RuntimeRecords\arena_value_to_ref_ref\make(arena; \roots\execution_roots)
             if: fields\next = 0
                 return: 0
             \roots\execution_roots := token
             return: token
     arena_token:
-        @c.KernelArena: arena
-        @c.lmx: token
+        @KernelArena: arena
+        @lmx: token
         return: int
         release:
             if: arena = 0 || arena\root = 0 || token = 0
                 return: 1
-            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
-            @c.lmx: row (cast: (@c.lmx) \roots\execution_roots)
-            @c.KernelLinkFields: previous 0
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            @lmx: row (cast: (@lmx) \roots\execution_roots)
+            @KernelLinkFields: previous 0
             while: row != 0
-                @c.KernelLinkFields: fields (cast: (@c.KernelLinkFields) row\storage)
+                @KernelLinkFields: fields (cast: (@KernelLinkFields) row\storage)
                 if: row = token
                     if: previous = 0
                         \roots\execution_roots := \fields\next
@@ -40,5 +40,5 @@ ExecutionRoots:
                     \fields\next := 0
                     return: 0
                 previous := fields
-                row := (cast: (@c.lmx) \fields\next)
+                row := (cast: (@lmx) \fields\next)
             return: 1

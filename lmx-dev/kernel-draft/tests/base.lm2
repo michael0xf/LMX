@@ -3,26 +3,26 @@ include: "<stdio.h>"
 DraftChecks:
     return: int
     run:
-        @c.KernelArena: arena Arena\chunk_size\create(512U)
+        @KernelArena: arena Arena\chunk_size\create(512U)
         if: arena = 0
             return: 1
         if: Types\arena_to_int\start(arena) != 0
             Arena\arena\release(arena)
             return: 2
-        @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
-        if: arena\root\length != c.sizeof(c.KernelRootFields) / c.sizeof(@) || Types\arena_to_ref_KernelArena\canonical(arena) != arena
+        @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+        if: arena\root\length != sizeof(KernelRootFields) / sizeof(@) || Types\arena_to_ref_KernelArena\canonical(arena) != arena
             return: 5
         if: \roots\owner != 0 || \roots\thread != 0 || \roots\opened != 0
             return: 6
         if: Records\value\type_of((cast: (@byte) roots\canonical)) != roots\pointer
             return: 7
-        @c.lmx: int_type Types\arena_to_ref_lmx\integer(arena)
+        @lmx: int_type Types\arena_to_ref_lmx\integer(arena)
         int: expected 81
         @int: value (cast: (@int) Records\arena_description_source\write(arena; int_type; @expected))
         if: value = 0 || \value != 81 || Records\value\type_of((cast: (@byte) value)) != int_type
             return: 3
-        @c.lmx: a Names\arena_bytes_count\intern(arena; "alpha"; 5U)
-        @c.lmx: b Names\arena_bytes_count\intern(arena; "alpha"; 5U)
+        @lmx: a Names\arena_bytes_count\intern(arena; "alpha"; 5U)
+        @lmx: b Names\arena_bytes_count\intern(arena; "alpha"; 5U)
         if: a = 0 || a != b || a\length != 5U || a\parent != arena\root
             return: 4
         c.puts("kernel base: PASS")

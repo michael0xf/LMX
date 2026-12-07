@@ -2,59 +2,59 @@ include: "<string.h>"
 
 RuntimeRecords:
     arena_parent_count:
-        @c.KernelArena: arena
-        @c.lmx: parent
+        @KernelArena: arena
+        @lmx: parent
         size_t: count
-        return: @c.lmx
+        return: @lmx
         create_shape:
             if: arena = 0 || arena\ready = 0
                 return: 0
-            @c.lmx: item Records\arena_description_parent_count\create(arena; Types\arena_to_ref_lmx\structure(arena); parent; count)
+            @lmx: item Records\arena_description_parent_count\create(arena; Types\arena_to_ref_lmx\structure(arena); parent; count)
             if: item != 0 && count != 0U
-                c.memset(item\storage; 0; count * c.sizeof(@))
+                c.memset(item\storage; 0; count * sizeof(@))
             return: item
         create_array:
             if: arena = 0 || arena\ready = 0
                 return: 0
-            @c.lmx: description Types\arena_to_ref_lmx\pointer_array(arena)
+            @lmx: description Types\arena_to_ref_lmx\pointer_array(arena)
             if: description = 0
                 return: 0
-            @c.lmx: item Arrays\arena_description_parent_count_source\create(arena; description; parent; count; 0)
+            @lmx: item Arrays\arena_description_parent_count_source\create(arena; description; parent; count; 0)
             if: item != 0 && count != 0U
-                c.memset(item\storage; 0; count * c.sizeof(@))
+                c.memset(item\storage; 0; count * sizeof(@))
             return: item
     arena_value_to_ref_ref:
-        @c.KernelArena: arena
+        @KernelArena: arena
         @: value
         return: @@
         make:
             return: (cast: (@@) Records\arena_description_source\write(arena; Types\arena_to_ref_lmx\pointer(arena); @value))
     arena_value_to_ref_size_t:
-        @c.KernelArena: arena
+        @KernelArena: arena
         size_t: value
         return: @size_t
         make:
             return: (cast: (@size_t) Records\arena_description_source\write(arena; Types\arena_to_ref_lmx\size(arena); @value))
     arena_value_to_ref_int:
-        @c.KernelArena: arena
+        @KernelArena: arena
         int: value
         return: @int
         make:
             return: (cast: (@int) Records\arena_description_source\write(arena; Types\arena_to_ref_lmx\integer(arena); @value))
     arena_value_to_ref_uint:
-        @c.KernelArena: arena
+        @KernelArena: arena
         uint: value
         return: @uint
         make:
             return: (cast: (@uint) Records\arena_description_source\write(arena; Types\arena_to_ref_lmx\unsigned_integer(arena); @value))
     arena_value_to_ref_ulong:
-        @c.KernelArena: arena
+        @KernelArena: arena
         ulong: value
         return: @ulong
         make:
             return: (cast: (@ulong) Records\arena_description_source\write(arena; Types\arena_to_ref_lmx\long_integer(arena); @value))
     item:
-        @c.lmx: item
+        @lmx: item
         return: int
         complete:
             if: item = 0 || (item\length != 0U && item\storage = 0)

@@ -18,14 +18,14 @@ Deliver:
         @Find: find @Deliver\service_address\find
         @Turn: turn @Deliver\service_to_int\turn
     postman_destination_to_ref_lmx:
-        @c.lmx: postman
-        @c.lmx: destination
-        return: @c.lmx
+        @lmx: postman
+        @lmx: destination
+        return: @lmx
         child:
             if: postman = 0 || destination = 0 || destination = postman
                 return: 0
-            @c.lmx: child destination
-            @c.lmx: walk Thread\item_to_ref_lmx\parent(destination)
+            @lmx: child destination
+            @lmx: walk Thread\item_to_ref_lmx\parent(destination)
             while: walk != 0 && walk != postman
                 child := walk
                 walk := Thread\item_to_ref_lmx\parent(walk)
@@ -37,13 +37,13 @@ Deliver:
                 return: 0
             if: destination = postman
                 return: postman
-            @c.lmx: down child()
+            @lmx: down child()
             if: down != 0
                 return: down
             return: Thread\item_to_ref_lmx\parent(postman)
     postman_destination_to_int:
-        @c.lmx: postman
-        @c.lmx: destination
+        @lmx: postman
+        @lmx: destination
         return: int
         step:
             if: postman = 0 || destination = 0
@@ -54,35 +54,35 @@ Deliver:
                 return: status\down
             return: status\up
     arena_postman_letter_destination_donor:
-        @c.KernelArena: arena
-        @c.lmx: postman
-        @c.lmx: letter
-        @c.lmx: destination
-        @c.KernelArena: donor
+        @KernelArena: arena
+        @lmx: postman
+        @lmx: letter
+        @lmx: destination
+        @KernelArena: donor
         return: int
         send:
             if: arena = 0 || letter = 0 || postman_destination_to_int\step(postman; destination) = status\invalid
                 return: status\invalid
-            @c.lmx: next postman_destination_to_ref_lmx\next(postman; destination)
+            @lmx: next postman_destination_to_ref_lmx\next(postman; destination)
             if: next = 0
                 return: status\refused
             if: ThreadMail\arena_item_target_donor_queue\accept(arena; next; letter; donor; Post\lane\inbox) != Post\status\ok
                 return: status\refused
             return: status\ok
     arena_destination_payload:
-        @c.KernelArena: arena
-        @c.lmx: destination
-        @c.lmx: payload
-        return: @c.lmx
+        @KernelArena: arena
+        @lmx: destination
+        @lmx: payload
+        return: @lmx
         create:
             if: arena = 0 || Message\item_to_int\is_thread(destination) = 0 || payload = 0
                 return: 0
             if: Arena\arena_address\owns_value(arena; (cast: (@byte) payload)) = 0
                 return: 0
-            @c.lmx: graph Graph\arena_parent_count\create(arena; 0; envelope_fields\count)
+            @lmx: graph Graph\arena_parent_count\create(arena; 0; envelope_fields\count)
             if: graph = 0
                 return: 0
-            @c.lmx: address_type Types\arena_to_ref_lmx\thread_pointer(arena)
+            @lmx: address_type Types\arena_to_ref_lmx\thread_pointer(arena)
             @byte: address Records\arena_description_source\write(arena; address_type; @destination)
             if: address = 0
                 return: 0
@@ -91,42 +91,42 @@ Deliver:
             slots[envelope_fields\payload] := payload
             return: Message\arena_graph\plain(arena; graph)
     letter:
-        @c.lmx: letter
-        return: @c.lmx
+        @lmx: letter
+        return: @lmx
         read:
-            @c.MessageFields: fields Message\item_to_ref_MessageFields\fields(letter)
+            @MessageFields: fields Message\item_to_ref_MessageFields\fields(letter)
             if: fields = 0
                 return: 0
-            @c.lmx: graph (cast: (@c.lmx) \fields\graph)
+            @lmx: graph (cast: (@lmx) \fields\graph)
             if: graph = 0 || graph\length < envelope_fields\count || graph\storage = 0
                 return: 0
             @byte: value (cast: (@byte) Records\owner_index_to_ref\read(graph; envelope_fields\address))
             if: value = 0
                 return: 0
-            @c.lmx: description Records\value\type_of(value)
+            @lmx: description Records\value\type_of(value)
             if: description = 0 || description\parent = 0
                 return: 0
-            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) description\parent\storage)
-            @c.KernelTypeFields: type (cast: (@c.KernelTypeFields) description\storage)
+            @KernelRootFields: roots (cast: (@KernelRootFields) description\parent\storage)
+            @KernelTypeFields: type (cast: (@KernelTypeFields) description\storage)
             if: type\family != roots\pointer || \type\target != roots\thread_type
                 return: 0
             @@: pointer (cast: (@@) value)
-            @c.lmx: result (cast: (@c.lmx) \pointer)
+            @lmx: result (cast: (@lmx) \pointer)
             if: Message\item_to_int\is_thread(result) = 0
                 return: 0
             return: result
     service_to_ref_DeliverServiceFields:
-        @c.lmx: service
-        return: @c.DeliverServiceFields
+        @lmx: service
+        return: @DeliverServiceFields
         fields:
-            if: service = 0 || service\length != c.sizeof(c.DeliverServiceFields) / c.sizeof(@) || service\storage = 0
+            if: service = 0 || service\length != sizeof(DeliverServiceFields) / sizeof(@) || service\storage = 0
                 return: 0
-            return: (cast: (@c.DeliverServiceFields) service\storage)
+            return: (cast: (@DeliverServiceFields) service\storage)
     arena_postman_registry:
-        @c.KernelArena: arena
-        @c.lmx: postman
-        @c.lmx: registry
-        return: @c.lmx
+        @KernelArena: arena
+        @lmx: postman
+        @lmx: registry
+        return: @lmx
         create:
             if: arena = 0 || Message\item_to_int\is_thread(postman) = 0
                 return: 0
@@ -134,10 +134,10 @@ Deliver:
                 return: 0
             if: Service\service_to_ref_ServiceFields\fields(registry) = 0 || Thread\item_to_ref_KernelArena\arena(postman) = 0
                 return: 0
-            @c.lmx: item RuntimeRecords\arena_parent_count\create_shape(arena; arena\root; c.sizeof(c.DeliverServiceFields) / c.sizeof(@))
+            @lmx: item RuntimeRecords\arena_parent_count\create_shape(arena; arena\root; sizeof(DeliverServiceFields) / sizeof(@))
             if: item = 0
                 return: 0
-            @c.DeliverServiceFields: fields (cast: (@c.DeliverServiceFields) item\storage)
+            @DeliverServiceFields: fields (cast: (@DeliverServiceFields) item\storage)
             fields\postman := RuntimeRecords\arena_value_to_ref_ref\make(arena; postman)
             fields\registry := RuntimeRecords\arena_value_to_ref_ref\make(arena; registry)
             fields\api := RuntimeRecords\arena_value_to_ref_ref\make(arena; @API)
@@ -145,70 +145,70 @@ Deliver:
                 return: 0
             return: item
     service_address:
-        @c.lmx: service
+        @lmx: service
         @: address
-        return: @c.lmx
+        return: @lmx
         find:
-            @c.DeliverServiceFields: fields service_to_ref_DeliverServiceFields\fields(service)
+            @DeliverServiceFields: fields service_to_ref_DeliverServiceFields\fields(service)
             if: fields = 0
                 return: 0
-            return: Service\service_address_to_ref_lmx\find((cast: (@c.lmx) \fields\registry); address)
+            return: Service\service_address_to_ref_lmx\find((cast: (@lmx) \fields\registry); address)
     service_letter_donor:
-        @c.lmx: service
-        @c.lmx: letter
-        @c.KernelArena: donor
+        @lmx: service
+        @lmx: letter
+        @KernelArena: donor
         return: int
         post:
-            @c.DeliverServiceFields: fields service_to_ref_DeliverServiceFields\fields(service)
+            @DeliverServiceFields: fields service_to_ref_DeliverServiceFields\fields(service)
             if: fields = 0 || Deliver\letter\read(letter) = 0
                 return: status\invalid
-            @c.lmx: postman (cast: (@c.lmx) \fields\postman)
-            @c.KernelArena: arena Thread\item_to_ref_KernelArena\arena(postman)
+            @lmx: postman (cast: (@lmx) \fields\postman)
+            @KernelArena: arena Thread\item_to_ref_KernelArena\arena(postman)
             if: arena = 0
                 return: status\invalid
             if: ThreadMail\arena_item_target_donor_queue\accept(arena; postman; letter; donor; Post\lane\inbox) != Post\status\ok
                 return: status\refused
             return: status\ok
     service_to_int:
-        @c.lmx: service
+        @lmx: service
         return: int
         turn:
-            @c.DeliverServiceFields: binding service_to_ref_DeliverServiceFields\fields(service)
+            @DeliverServiceFields: binding service_to_ref_DeliverServiceFields\fields(service)
             if: binding = 0
                 return: status\invalid
-            return: postman\turn((cast: (@c.lmx) \binding\postman))
+            return: postman\turn((cast: (@lmx) \binding\postman))
     postman:
-        @c.lmx: postman
+        @lmx: postman
         return: int
         turn:
-            @c.ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(postman)
-            @c.KernelArena: arena Thread\item_to_ref_KernelArena\arena(postman)
+            @ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(postman)
+            @KernelArena: arena Thread\item_to_ref_KernelArena\arena(postman)
             if: thread = 0 || arena = 0 || \thread\mail = 0
                 return: status\invalid
-            @c.lmx: box (cast: (@c.lmx) \thread\mail)
+            @lmx: box (cast: (@lmx) \thread\mail)
             size_t: remaining Post\box_to_size_t\inbox(box)
             if: remaining = 0U
                 return: status\ok
-            @c.lmx: cursor Post\arena_box_to_ref_lmx\open(arena; box)
+            @lmx: cursor Post\arena_box_to_ref_lmx\open(arena; box)
             if: cursor = 0
                 return: status\refused
             while: remaining != 0U
-                @c.lmx: letter Post\cursor_to_ref_lmx\next(cursor)
+                @lmx: letter Post\cursor_to_ref_lmx\next(cursor)
                 if: letter = 0
                     Post\cursor_to_int\close(cursor)
                     return: status\ok
-                @c.lmx: destination Deliver\letter\read(letter)
+                @lmx: destination Deliver\letter\read(letter)
                 if: destination = 0
                     Post\cursor_to_int\close(cursor)
                     return: status\invalid
                 if: destination != postman
-                    @c.lmx: next postman_destination_to_ref_lmx\next(postman; destination)
-                    @c.ThreadFields: target Thread\item_to_ref_ThreadFields\fields(next)
-                    @c.KernelArena: target_arena Thread\item_to_ref_KernelArena\arena(next)
+                    @lmx: next postman_destination_to_ref_lmx\next(postman; destination)
+                    @ThreadFields: target Thread\item_to_ref_ThreadFields\fields(next)
+                    @KernelArena: target_arena Thread\item_to_ref_KernelArena\arena(next)
                     if: target = 0 || target_arena = 0 || \target\mail = 0
                         Post\cursor_to_int\close(cursor)
                         return: status\refused
-                    int: sent Post\source_arena_cursor_destination_arena_destination\send(arena; cursor; target_arena; (cast: (@c.lmx) \target\mail))
+                    int: sent Post\source_arena_cursor_destination_arena_destination\send(arena; cursor; target_arena; (cast: (@lmx) \target\mail))
                     if: sent != Post\status\ok
                         Post\cursor_to_int\close(cursor)
                         return: status\refused
@@ -216,16 +216,16 @@ Deliver:
             Post\cursor_to_int\close(cursor)
             return: status\ok
     arena_limit:
-        @c.KernelArena: arena
+        @KernelArena: arena
         ulong: limit
-        return: @c.lmx
+        return: @lmx
         create:
             if: arena = 0
                 return: 0
-            @c.lmx: graph Graph\arena_parent_count\create(arena; 0; 0U)
+            @lmx: graph Graph\arena_parent_count\create(arena; 0; 0U)
             if: graph = 0
                 return: 0
-            @c.lmx: item Thread\arena_graph_limit\create(arena; graph; limit)
+            @lmx: item Thread\arena_graph_limit\create(arena; graph; limit)
             if: item = 0
                 return: 0
             if: Calls\arena_graph_body\put(arena; graph; @arena_lexical_result\run) != 0
@@ -233,14 +233,14 @@ Deliver:
                 return: 0
             return: item
     arena_lexical_result:
-        @c.KernelArena: arena
-        @c.lmx: lexical
+        @KernelArena: arena
+        @lmx: lexical
         @int: result
         return: int
         run:
             if: arena = 0 || result = 0
                 return: 1
-            @c.lmx: item Thread\ref_lmx\current()
+            @lmx: item Thread\ref_lmx\current()
             if: item = 0 || arena != Thread\item_to_ref_KernelArena\arena(item)
                 return: 1
             \result := postman\turn(item)

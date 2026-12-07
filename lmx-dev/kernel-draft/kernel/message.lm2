@@ -1,29 +1,29 @@
 Message:
     chunk_size:
         size_t: chunk_size
-        return: @c.KernelArena
+        return: @KernelArena
         open:
-            @c.KernelArena: arena Arena\chunk_size\create(chunk_size)
+            @KernelArena: arena Arena\chunk_size\create(chunk_size)
             if: arena = 0
                 return: 0
             if: Types\arena_to_int\start(arena) != 0
                 Arena\arena\release(arena)
                 return: 0
-            @c.lmx: graph Graph\arena_parent_count\create(arena; 0; 0U)
+            @lmx: graph Graph\arena_parent_count\create(arena; 0; 0U)
             if: graph = 0
                 Arena\arena\release(arena)
                 return: 0
-            @c.lmx: owner arena_graph\plain(arena; graph)
+            @lmx: owner arena_graph\plain(arena; graph)
             if: owner = 0
                 Arena\arena\release(arena)
                 return: 0
             return: arena
     canonical_chunk_size:
-        @c.KernelArena: canonical
+        @KernelArena: canonical
         size_t: chunk_size
-        return: @c.KernelArena
+        return: @KernelArena
         open:
-            @c.KernelArena: arena Arena\chunk_size\create(chunk_size)
+            @KernelArena: arena Arena\chunk_size\create(chunk_size)
             if: arena = 0
                 return: 0
             if: Types\arena_canonical\start(arena; canonical) != 0
@@ -31,75 +31,75 @@ Message:
                 return: 0
             return: arena
     arena_item_view:
-        @c.KernelArena: arena
-        @c.lmx: item
-        @c.KernelArena: view
+        @KernelArena: arena
+        @lmx: item
+        @KernelArena: view
         return: int
         graph:
             if: arena = 0 || view = 0 || item = 0 || arena\ready = 0 || view\ready = 0
                 return: 0
             if: Types\arena_to_ref_KernelArena\canonical(arena) != Types\arena_to_ref_KernelArena\canonical(view)
                 return: 0
-            @c.KernelArena: owner arena
+            @KernelArena: owner arena
             if: Arena\arena_address\owns_value(arena; (cast: (@byte) item)) = 0
                 owner := GraphTransfer\arena_address\find(view; (cast: (@byte) item))
             if: owner = 0
                 return: 0
-            @c.lmx: description Retention\owner_value\read(owner; (cast: (@byte) item))
+            @lmx: description Retention\owner_value\read(owner; (cast: (@byte) item))
             if: description = 0
                 return: 0
-            @c.KernelTypeFields: fields (cast: (@c.KernelTypeFields) description\storage)
+            @KernelTypeFields: fields (cast: (@KernelTypeFields) description\storage)
             if: fields\family != Types\arena_to_ref_lmx\structure(arena) && fields\family != Types\arena_to_ref_lmx\characters(arena)
                 return: 0
             return: 1
     arena_graph:
-        @c.KernelArena: arena
-        @c.lmx: graph
-        return: @c.lmx
+        @KernelArena: arena
+        @lmx: graph
+        return: @lmx
         plain:
             if: arena = 0 || arena\ready = 0
                 return: 0
-            return: arena_graph_view_description_count\create(arena; graph; arena; Types\arena_to_ref_lmx\message(arena); c.sizeof(c.MessageFields) / c.sizeof(@))
+            return: arena_graph_view_description_count\create(arena; graph; arena; Types\arena_to_ref_lmx\message(arena); sizeof(MessageFields) / sizeof(@))
         thread:
             if: arena = 0 || arena\ready = 0
                 return: 0
-            return: arena_graph_view_description_count\create(arena; graph; arena; Types\arena_to_ref_lmx\thread(arena); c.sizeof(c.ThreadFields) / c.sizeof(@))
+            return: arena_graph_view_description_count\create(arena; graph; arena; Types\arena_to_ref_lmx\thread(arena); sizeof(ThreadFields) / sizeof(@))
     arena_graph_view:
-        @c.KernelArena: arena
-        @c.lmx: graph
-        @c.KernelArena: view
-        return: @c.lmx
+        @KernelArena: arena
+        @lmx: graph
+        @KernelArena: view
+        return: @lmx
         plain:
             if: arena = 0 || arena\ready = 0
                 return: 0
-            return: arena_graph_view_description_count\create(arena; graph; view; Types\arena_to_ref_lmx\message(arena); c.sizeof(c.MessageFields) / c.sizeof(@))
+            return: arena_graph_view_description_count\create(arena; graph; view; Types\arena_to_ref_lmx\message(arena); sizeof(MessageFields) / sizeof(@))
         thread:
             if: arena = 0 || arena\ready = 0
                 return: 0
-            return: arena_graph_view_description_count\create(arena; graph; view; Types\arena_to_ref_lmx\thread(arena); c.sizeof(c.ThreadFields) / c.sizeof(@))
+            return: arena_graph_view_description_count\create(arena; graph; view; Types\arena_to_ref_lmx\thread(arena); sizeof(ThreadFields) / sizeof(@))
     arena_graph_view_description_count:
-        @c.KernelArena: arena
-        @c.lmx: graph
-        @c.KernelArena: view
-        @c.lmx: description
+        @KernelArena: arena
+        @lmx: graph
+        @KernelArena: view
+        @lmx: description
         size_t: count
-        return: @c.lmx
+        return: @lmx
         create:
             if: arena_item_view\graph(arena; graph; view) = 0
                 return: 0
-            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             if: \roots\owner != 0
                 return: 0
-            @c.lmx: item Records\arena_description_parent_count\create(arena; description; arena\root; count)
+            @lmx: item Records\arena_description_parent_count\create(arena; description; arena\root; count)
             if: item = 0
                 return: 0
-            @c.MessageFields: message (cast: (@c.MessageFields) item\storage)
+            @MessageFields: message (cast: (@MessageFields) item\storage)
             message\running := RuntimeRecords\arena_value_to_ref_int\make(arena; 1)
             message\success := RuntimeRecords\arena_value_to_ref_int\make(arena; 0)
             message\handoff_ready := RuntimeRecords\arena_value_to_ref_int\make(arena; 0)
             message\graph := RuntimeRecords\arena_value_to_ref_ref\make(arena; graph)
             if: description = Types\arena_to_ref_lmx\thread(arena)
-                @c.ThreadFields: thread (cast: (@c.ThreadFields) item\storage)
+                @ThreadFields: thread (cast: (@ThreadFields) item\storage)
                 thread\mail := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
                 thread\slot := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
                 thread\turn := RuntimeRecords\arena_value_to_ref_uint\make(arena; 0U)
@@ -126,35 +126,35 @@ Message:
                 \roots\thread := item
             return: item
     item_to_int:
-        @c.lmx: item
+        @lmx: item
         return: int
         is_message:
             if: item = 0 || item\storage = 0
                 return: 0
-            @c.lmx: description Records\value\type_of((cast: (@byte) item))
+            @lmx: description Records\value\type_of((cast: (@byte) item))
             if: description = 0 || description\parent = 0
                 return: 0
-            @c.lmx: root description\parent
-            if: root\length != c.sizeof(c.KernelRootFields) / c.sizeof(@) || root\storage = 0
+            @lmx: root description\parent
+            if: root\length != sizeof(KernelRootFields) / sizeof(@) || root\storage = 0
                 return: 0
-            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) root\storage)
+            @KernelRootFields: roots (cast: (@KernelRootFields) root\storage)
             if: Records\value\type_of((cast: (@byte) description)) != roots\meta
                 return: 0
             if: description = roots\message
-                return: item\length = c.sizeof(c.MessageFields) / c.sizeof(@)
+                return: item\length = sizeof(MessageFields) / sizeof(@)
             if: description = roots\thread_type
-                return: item\length = c.sizeof(c.ThreadFields) / c.sizeof(@)
+                return: item\length = sizeof(ThreadFields) / sizeof(@)
             return: 0
         is_thread:
             if: is_message() = 0
                 return: 0
-            @c.lmx: description Records\value\type_of((cast: (@byte) item))
-            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) description\parent\storage)
+            @lmx: description Records\value\type_of((cast: (@byte) item))
+            @KernelRootFields: roots (cast: (@KernelRootFields) description\parent\storage)
             return: description = roots\thread_type
     item_to_ref_MessageFields:
-        @c.lmx: item
-        return: @c.MessageFields
+        @lmx: item
+        return: @MessageFields
         fields:
             if: item_to_int\is_message(item) = 0
                 return: 0
-            return: (cast: (@c.MessageFields) item\storage)
+            return: (cast: (@MessageFields) item\storage)

@@ -4,24 +4,24 @@ include: "<string.h>"
 MemoryCheck:
     return: int
     run:
-        @c.KernelArena: canonical Message\chunk_size\open(1024U)
+        @KernelArena: canonical Message\chunk_size\open(1024U)
         if: canonical = 0
             return: 1
-        @c.KernelRootFields: canonical_roots (cast: (@c.KernelRootFields) canonical\root\storage)
-        @c.lmx: canonical_owner (cast: (@c.lmx) \canonical_roots\owner)
-        @c.MessageFields: canonical_message Message\item_to_ref_MessageFields\fields(canonical_owner)
+        @KernelRootFields: canonical_roots (cast: (@KernelRootFields) canonical\root\storage)
+        @lmx: canonical_owner (cast: (@lmx) \canonical_roots\owner)
+        @MessageFields: canonical_message Message\item_to_ref_MessageFields\fields(canonical_owner)
         if: canonical_message = 0
             return: 5
-        @c.lmx: canonical_graph (cast: (@c.lmx) \canonical_message\graph)
+        @lmx: canonical_graph (cast: (@lmx) \canonical_message\graph)
         if: canonical_graph = 0 || canonical_graph = canonical\root || canonical_graph\length != 0U || canonical_graph\parent != 0 || Records\value\type_of((cast: (@byte) canonical_graph)) != Types\arena_to_ref_lmx\structure(canonical)
             return: 6
-        @c.KernelArena: arena Message\canonical_chunk_size\open(canonical; 1024U)
-        @c.KernelArena: scratch Message\canonical_chunk_size\open(canonical; 1024U)
+        @KernelArena: arena Message\canonical_chunk_size\open(canonical; 1024U)
+        @KernelArena: scratch Message\canonical_chunk_size\open(canonical; 1024U)
         if: arena = 0 || scratch = 0
             return: 2
-        @c.lmx: graph Graph\arena_parent_count\create(arena; 0; 5U)
-        @c.lmx: owner Message\arena_graph\plain(arena; graph)
-        @c.lmx: scratch_owner Message\arena_graph\plain(scratch; scratch\root)
+        @lmx: graph Graph\arena_parent_count\create(arena; 0; 5U)
+        @lmx: owner Message\arena_graph\plain(arena; graph)
+        @lmx: scratch_owner Message\arena_graph\plain(scratch; scratch\root)
         if: graph = 0 || owner = 0 || scratch_owner = 0
             return: 3
         int: result canonical_arena_scratch_graph\all(canonical; arena; scratch; graph)
@@ -32,14 +32,14 @@ MemoryCheck:
         c.puts("kernel memory: PASS")
         return: 0
     arena_holder_parent_name_count:
-        @c.KernelArena: arena
-        @c.lmx: holder
-        @c.lmx: parent
+        @KernelArena: arena
+        @lmx: holder
+        @lmx: parent
         @char: name
         size_t: count
-        return: @c.lmx
+        return: @lmx
         make:
-            @c.lmx: item Graph\arena_parent_count\create(arena; parent; 1U)
+            @lmx: item Graph\arena_parent_count\create(arena; parent; 1U)
             if: item = 0 || holder = 0
                 return: 0
             @@: slots (cast: (@@) holder\storage)
@@ -48,11 +48,11 @@ MemoryCheck:
                 return: 0
             return: item
     arena:
-        @c.KernelArena: arena
+        @KernelArena: arena
         return: size_t
         count:
             size_t: result 0U
-            @c.KernelChunk: chunk arena\first
+            @KernelChunk: chunk arena\first
             while: chunk != 0
                 result += 1U
                 chunk := chunk\next
@@ -64,10 +64,10 @@ MemoryCheck:
                     return: 1U
             return: 0U
     canonical_arena_scratch_graph:
-        @c.KernelArena: canonical
-        @c.KernelArena: arena
-        @c.KernelArena: scratch
-        @c.lmx: graph
+        @KernelArena: canonical
+        @KernelArena: arena
+        @KernelArena: scratch
+        @lmx: graph
         return: int
         all:
             int: result checkpoint()
@@ -81,24 +81,24 @@ MemoryCheck:
                 return: result
             return: collection()
         checkpoint:
-            @c.lmx: point Checkpoint\scratch_arena\mark(scratch; arena)
+            @lmx: point Checkpoint\scratch_arena\mark(scratch; arena)
             if: point = 0 || Checkpoint\scratch_arena\mark(scratch; canonical) != 0 || Checkpoint\scratch_arena\mark(arena; arena) != 0
                 return: 10
-            @c.KernelChunk: previous arena\last
+            @KernelChunk: previous arena\last
             size_t: used previous\used
-            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             @: native \roots\native
             @: execution_roots \roots\execution_roots
             @byte: extra Arena\arena_count_alignment\allocate(arena; 16384U; 8U)
-            @c.lmx: value Graph\arena_parent_count\create(arena; 0; 0U)
+            @lmx: value Graph\arena_parent_count\create(arena; 0; 0U)
             if: extra = 0 || value = 0 || Tables\arena_key_value\native(arena; graph; value) != 0
                 return: 11
-            @c.lmx: token ExecutionRoots\arena_value\retain(arena; (cast: (@byte) value))
+            @lmx: token ExecutionRoots\arena_value\retain(arena; (cast: (@byte) value))
             if: token = 0
                 return: 17
             if: Checkpoint\arena_point\revert(arena; point) = 0 || ExecutionRoots\arena_token\release(arena; token) != 0
                 return: 18
-            @c.lmx: spelling Names\arena_bytes_count\intern(arena; "after checkpoint"; 16U)
+            @lmx: spelling Names\arena_bytes_count\intern(arena; "after checkpoint"; 16U)
             if: spelling = 0 || \roots\native = native || arena\last = previous
                 return: 12
             if: Checkpoint\arena_point\revert(canonical; point) = 0
@@ -109,10 +109,10 @@ MemoryCheck:
                 return: 15
             if: Names\arena_bytes_count\intern(arena; "after checkpoint"; 16U) != spelling || Ownership\arena\valid_chain(arena) = 0
                 return: 16
-            @c.lmx: admitted Checkpoint\scratch_arena\mark(scratch; arena)
+            @lmx: admitted Checkpoint\scratch_arena\mark(scratch; arena)
             if: Retention\arena_to_int\open(arena) != 0
                 return: 19
-            @c.lmx: retained_branch Graph\arena_parent_count\create(arena; 0; 0U)
+            @lmx: retained_branch Graph\arena_parent_count\create(arena; 0; 0U)
             if: Retention\arena_to_int\close(arena) != 0 || admitted = 0 || retained_branch = 0 || Retention\arena_branch\check(arena; retained_branch) != 0
                 return: 19
             if: Checkpoint\arena_point\revert(arena; admitted) != 0 || Arena\arena_address\owns_value(arena; (cast: (@byte) retained_branch)) = 0
@@ -122,9 +122,9 @@ MemoryCheck:
         walker:
             if: Retention\arena_to_int\open(arena) != 0
                 return: 60
-            @c.lmx: independent Graph\arena_parent_count\create(arena; 0; 1U)
-            @c.lmx: immutable Graph\arena_parent_count\create(arena; independent; 1U)
-            @c.lmx: declaration Graph\arena_parent_count\create(arena; immutable; 1U)
+            @lmx: independent Graph\arena_parent_count\create(arena; 0; 1U)
+            @lmx: immutable Graph\arena_parent_count\create(arena; independent; 1U)
+            @lmx: declaration Graph\arena_parent_count\create(arena; immutable; 1U)
             int: sealed_number 41
             @byte: leaf Records\arena_description_source\write(arena; Types\arena_to_ref_lmx\integer(arena); @sealed_number)
             if: Retention\arena_to_int\close(arena) != 0 || independent = 0 || immutable = 0 || declaration = 0 || leaf = 0
@@ -137,18 +137,18 @@ MemoryCheck:
             inner[0] := leaf
             if: Retention\arena_branch\check(arena; independent) != 0 || Arena\arena_address\owns_value(arena; (cast: (@byte) declaration)) = 0 || Arena\arena_address\owns_value(arena; leaf) = 0
                 return: 61
-            @c.lmx: stray Graph\arena_parent_count\create(arena; 0; 0U)
+            @lmx: stray Graph\arena_parent_count\create(arena; 0; 0U)
             inner[0] := stray
             if: stray = 0 || Retention\arena_branch\check(arena; independent) = 0
                 return: 68
             inner[0] := leaf
             if: MemoryCheck\arena\fill(arena) != 0U
                 return: 62
-            @c.lmx: junk Graph\arena_parent_count\create(arena; 0; 0U)
+            @lmx: junk Graph\arena_parent_count\create(arena; 0; 0U)
             if: junk = 0 || MemoryCheck\arena\fill(arena) != 0U
                 return: 62
-            @c.lmx: holder Graph\arena_parent_count\create(arena; 0; 1U)
-            @c.lmx: token ExecutionRoots\arena_value\retain(arena; (cast: (@byte) holder))
+            @lmx: holder Graph\arena_parent_count\create(arena; 0; 1U)
+            @lmx: token ExecutionRoots\arena_value\retain(arena; (cast: (@byte) holder))
             if: holder = 0 || token = 0
                 return: 62
             @@: holder_slots (cast: (@@) holder\storage)
@@ -162,7 +162,7 @@ MemoryCheck:
                 return: 63
             if: Arena\arena_address\owns_value(arena; (cast: (@byte) junk)) != 0 || Arena\arena_address\owns_value(arena; (cast: (@byte) holder)) = 0 || Arena\arena_address\owns_value(arena; (cast: (@byte) independent)) = 0 || Arena\arena_address\owns_value(arena; (cast: (@byte) declaration)) = 0 || middle[0] != declaration
                 return: 64
-            @c.lmx: word Names\arena_slot\lookup(arena; @top[0])
+            @lmx: word Names\arena_slot\lookup(arena; @top[0])
             if: word = 0 || word\length != 9U || c.memcmp(word\storage; "immutable"; 9U) != 0 || Names\arena_structure\find(arena; immutable) != @top[0]
                 return: 67
             inner[0] := leaf
@@ -170,40 +170,40 @@ MemoryCheck:
                 return: 65
             return: 0
         forms:
-            @c.lmx: top1 Graph\arena_parent_count\create(arena; 0; 1U)
-            @c.lmx: top2 Graph\arena_parent_count\create(arena; 0; 1U)
-            @c.lmx: top3 Graph\arena_parent_count\create(arena; 0; 1U)
-            @c.lmx: top4 Graph\arena_parent_count\create(arena; 0; 1U)
+            @lmx: top1 Graph\arena_parent_count\create(arena; 0; 1U)
+            @lmx: top2 Graph\arena_parent_count\create(arena; 0; 1U)
+            @lmx: top3 Graph\arena_parent_count\create(arena; 0; 1U)
+            @lmx: top4 Graph\arena_parent_count\create(arena; 0; 1U)
             if: top1 = 0 || top2 = 0 || top3 = 0 || top4 = 0
                 return: 70
-            @c.lmx: first_independent arena_holder_parent_name_count\make(arena; top1; 0; "independent"; 11U)
-            @c.lmx: first_immutable arena_holder_parent_name_count\make(arena; first_independent; first_independent; "immutable"; 9U)
-            @c.lmx: first_declared arena_holder_parent_name_count\make(arena; first_immutable; first_immutable; "declared"; 8U)
+            @lmx: first_independent arena_holder_parent_name_count\make(arena; top1; 0; "independent"; 11U)
+            @lmx: first_immutable arena_holder_parent_name_count\make(arena; first_independent; first_independent; "immutable"; 9U)
+            @lmx: first_declared arena_holder_parent_name_count\make(arena; first_immutable; first_immutable; "declared"; 8U)
             if: first_independent = 0 || first_immutable = 0 || first_declared = 0
                 return: 71
             if: Retention\arena_record_passed\words(arena; first_declared; 0) != 3 || Retention\arena_record_passed\words(arena; first_immutable; 0) != 3 || Retention\arena_record_passed\words(arena; first_independent; 0) != 1
                 return: 72
-            @c.lmx: second_immutable arena_holder_parent_name_count\make(arena; top2; top2; "immutable"; 9U)
-            @c.lmx: second_independent arena_holder_parent_name_count\make(arena; second_immutable; 0; "independent"; 11U)
-            @c.lmx: second_declared arena_holder_parent_name_count\make(arena; second_independent; second_independent; "declared"; 8U)
+            @lmx: second_immutable arena_holder_parent_name_count\make(arena; top2; top2; "immutable"; 9U)
+            @lmx: second_independent arena_holder_parent_name_count\make(arena; second_immutable; 0; "independent"; 11U)
+            @lmx: second_declared arena_holder_parent_name_count\make(arena; second_independent; second_independent; "declared"; 8U)
             if: second_immutable = 0 || second_independent = 0 || second_declared = 0
                 return: 73
             if: Retention\arena_record_passed\words(arena; second_declared; 0) != 1 || Retention\arena_record_passed\words(arena; second_declared; 2) != 3 || Retention\arena_record_passed\words(arena; second_independent; 2) != 3
                 return: 74
-            @c.lmx: third_independent arena_holder_parent_name_count\make(arena; top3; 0; "independent"; 11U)
-            @c.lmx: third_declared arena_holder_parent_name_count\make(arena; third_independent; third_independent; "declared"; 8U)
+            @lmx: third_independent arena_holder_parent_name_count\make(arena; top3; 0; "independent"; 11U)
+            @lmx: third_declared arena_holder_parent_name_count\make(arena; third_independent; third_independent; "declared"; 8U)
             if: third_independent = 0 || third_declared = 0 || Retention\arena_record_passed\words(arena; third_declared; 0) != 1
                 return: 75
-            @c.lmx: fourth_immutable arena_holder_parent_name_count\make(arena; top4; top4; "immutable"; 9U)
-            @c.lmx: fourth_declared arena_holder_parent_name_count\make(arena; fourth_immutable; fourth_immutable; "declared"; 8U)
+            @lmx: fourth_immutable arena_holder_parent_name_count\make(arena; top4; top4; "immutable"; 9U)
+            @lmx: fourth_declared arena_holder_parent_name_count\make(arena; fourth_immutable; fourth_immutable; "declared"; 8U)
             if: fourth_immutable = 0 || fourth_declared = 0 || Retention\arena_record_passed\words(arena; fourth_declared; 0) != 2
                 return: 76
             return: 0
         collection:
             int: expected 81
             @byte: value Records\arena_description_source\write(arena; Types\arena_to_ref_lmx\integer(arena); @expected)
-            @c.lmx: dense Records\arena_description_parent_count\create(arena; Types\arena_to_ref_lmx\characters(arena); graph; 32768U)
-            @c.lmx: declared Graph\arena_parent_count\create(arena; graph; 0U)
+            @lmx: dense Records\arena_description_parent_count\create(arena; Types\arena_to_ref_lmx\characters(arena); graph; 32768U)
+            @lmx: declared Graph\arena_parent_count\create(arena; graph; 0U)
             if: value = 0 || dense = 0 || declared = 0
                 return: 30
             c.memset(dense\storage; 0; dense\length)
@@ -212,17 +212,17 @@ MemoryCheck:
             @@: graph_slots (cast: (@@) graph\storage)
             if: Names\arena_slot_bytes_count\bind(arena; @graph_slots[1]; "dense"; 5U) != 0
                 return: 32
-            @c.lmx: dense_name Names\arena_slot\lookup(arena; @graph_slots[1])
+            @lmx: dense_name Names\arena_slot\lookup(arena; @graph_slots[1])
             if: dense_name = 0 || Names\arena_structure_slot\register(arena; dense; @graph_slots[1]) = 0
                 return: 54
             if: Names\arena_slot_bytes_count\bind(arena; @graph_slots[4]; "declared"; 8U) != 0 || Names\arena_structure_slot\register(arena; declared; @graph_slots[4]) != 0
                 return: 55
             if: MemoryCheck\arena\fill(arena) != 0U
                 return: 33
-            @c.lmx: dead Graph\arena_parent_count\create(arena; 0; 0U)
+            @lmx: dead Graph\arena_parent_count\create(arena; 0; 0U)
             if: dead = 0 || Tables\arena_key_value\native(arena; dead; graph) != 0 || MemoryCheck\arena\fill(arena) != 0U
                 return: 34
-            @c.lmx: metadata_value Graph\arena_parent_count\create(arena; 0; 0U)
+            @lmx: metadata_value Graph\arena_parent_count\create(arena; 0; 0U)
             if: metadata_value = 0 || Tables\arena_key_value\native(arena; graph; metadata_value) != 0
                 return: 35
             @byte: garbage Arena\arena_count_alignment\allocate(arena; 65536U; 8U)
@@ -230,8 +230,8 @@ MemoryCheck:
                 return: 36
             if: Retention\arena_to_int\open(arena) != 0
                 return: 37
-            @c.lmx: retained Graph\arena_parent_count\create(arena; 0; 4U)
-            @c.lmx: retained_bytes Records\arena_description_parent_count\create(arena; Types\arena_to_ref_lmx\characters(arena); retained; 8U)
+            @lmx: retained Graph\arena_parent_count\create(arena; 0; 4U)
+            @lmx: retained_bytes Records\arena_description_parent_count\create(arena; Types\arena_to_ref_lmx\characters(arena); retained; 8U)
             @byte: retained_value Records\arena_description_source\write(arena; Types\arena_to_ref_lmx\integer(arena); @expected)
             if: retained = 0 || retained_bytes = 0 || retained_value = 0
                 return: 37
@@ -246,8 +246,8 @@ MemoryCheck:
                 return: 53
             if: MemoryCheck\arena\fill(arena) != 0U
                 return: 48
-            @c.lmx: continuation Graph\arena_parent_count\create(arena; 0; 0U)
-            @c.lmx: root_token ExecutionRoots\arena_value\retain(arena; (cast: (@byte) continuation))
+            @lmx: continuation Graph\arena_parent_count\create(arena; 0; 0U)
+            @lmx: root_token ExecutionRoots\arena_value\retain(arena; (cast: (@byte) continuation))
             if: continuation = 0 || root_token = 0 || MemoryCheck\arena\fill(arena) != 0U
                 return: 49
             size_t: before MemoryCheck\arena\count(arena)
@@ -280,10 +280,10 @@ MemoryCheck:
                 return: 46
             if: Graph\arena_owner_index_value\put(arena; graph; 3U; value) != 0 || Collection\arena_thread\collect(arena; 0) != 0 || Arena\arena_address\owns_address(arena; delayed) != 0
                 return: 47
-            @c.lmx: canonical_value Graph\arena_parent_count\create(canonical; 0; 0U)
+            @lmx: canonical_value Graph\arena_parent_count\create(canonical; 0; 0U)
             if: canonical_value = 0
                 return: 56
-            @c.lmx: canonical_token ExecutionRoots\arena_value\retain(canonical; (cast: (@byte) canonical_value))
+            @lmx: canonical_token ExecutionRoots\arena_value\retain(canonical; (cast: (@byte) canonical_value))
             if: canonical_token = 0
                 return: 57
             if: Collection\arena_thread\collect(arena; 0) != 0

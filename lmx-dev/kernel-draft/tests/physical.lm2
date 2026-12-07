@@ -3,43 +3,43 @@ include: "<stdint.h>"
 
 PhysicalCheck:
     arena:
-        @c.KernelArena: arena
+        @KernelArena: arena
         return: int
         primary:
-            @c.lmx: meta Types\arena_to_ref_lmx\meta(arena)
-            @c.lmx: size_type Types\arena_to_ref_lmx\size(arena)
-            @c.lmx: pointer_type Types\arena_to_ref_lmx\pointer(arena)
-            @c.KernelArena: canonical Types\arena_to_ref_KernelArena\canonical(arena)
-            if: arena\ready != 1 || arena\root = 0 || canonical != arena || arena\root\parent != 0 || arena\root\length != c.sizeof(c.KernelRootFields) / c.sizeof(@)
+            @lmx: meta Types\arena_to_ref_lmx\meta(arena)
+            @lmx: size_type Types\arena_to_ref_lmx\size(arena)
+            @lmx: pointer_type Types\arena_to_ref_lmx\pointer(arena)
+            @KernelArena: canonical Types\arena_to_ref_KernelArena\canonical(arena)
+            if: arena\ready != 1 || arena\root = 0 || canonical != arena || arena\root\parent != 0 || arena\root\length != sizeof(KernelRootFields) / sizeof(@)
                 return: 10
-            if: Types\item\bytes(meta) != c.sizeof(c.lmx) || Types\item\alignment(meta) != c.offsetof(c.lmx_alignment; value)
+            if: Types\item\bytes(meta) != sizeof(lmx) || Types\item\alignment(meta) != offsetof(lmx_alignment; value)
                 return: 11
-            if: Types\item\bytes(size_type) != c.sizeof(size_t) || Types\item\bytes(pointer_type) != c.sizeof(@)
+            if: Types\item\bytes(size_type) != sizeof(size_t) || Types\item\bytes(pointer_type) != sizeof(@)
                 return: 12
-            if: Types\item\bytes(Types\arena_to_ref_lmx\integer(arena)) != c.sizeof(int) || Types\item\bytes(Types\arena_to_ref_lmx\real(arena)) != c.sizeof(double)
+            if: Types\item\bytes(Types\arena_to_ref_lmx\integer(arena)) != sizeof(int) || Types\item\bytes(Types\arena_to_ref_lmx\real(arena)) != sizeof(double)
                 return: 13
-            @c.lmx: unsigned_type Types\arena_to_ref_lmx\unsigned_integer(arena)
-            @c.lmx: long_type Types\arena_to_ref_lmx\long_integer(arena)
+            @lmx: unsigned_type Types\arena_to_ref_lmx\unsigned_integer(arena)
+            @lmx: long_type Types\arena_to_ref_lmx\long_integer(arena)
             if: unsigned_type = Types\arena_to_ref_lmx\integer(arena) || long_type = size_type || unsigned_type = long_type
                 return: 23
-            if: Types\item\bytes(unsigned_type) != c.sizeof(uint) || Types\item\alignment(unsigned_type) != c.offsetof(c.KernelUnsignedAlignment; value)
+            if: Types\item\bytes(unsigned_type) != sizeof(uint) || Types\item\alignment(unsigned_type) != offsetof(KernelUnsignedAlignment; value)
                 return: 24
-            if: Types\item\bytes(long_type) != c.sizeof(ulong) || Types\item\alignment(long_type) != c.offsetof(c.KernelLongAlignment; value)
+            if: Types\item\bytes(long_type) != sizeof(ulong) || Types\item\alignment(long_type) != offsetof(KernelLongAlignment; value)
                 return: 25
             if: Types\arena_item\absent(arena; unsigned_type) = 0 || Types\arena_item\absent(arena; long_type) = 0
                 return: 26
-            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
-            []@c.lmx: primary [roots\meta roots\size roots\pointer roots\structure roots\character roots\integer roots\unsigned_integer roots\long_integer roots\real roots\characters roots\absent_size roots\message roots\thread_type]
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            []@lmx: primary [roots\meta roots\size roots\pointer roots\structure roots\character roots\integer roots\unsigned_integer roots\long_integer roots\real roots\characters roots\absent_size roots\message roots\thread_type]
             size_t: i 0U
             while: i < 13U
-                @c.lmx: description primary[i]
-                if: description = 0 || description\length != c.sizeof(c.KernelTypeFields) / c.sizeof(@) || description\parent != arena\root
+                @lmx: description primary[i]
+                if: description = 0 || description\length != sizeof(KernelTypeFields) / sizeof(@) || description\parent != arena\root
                     return: 14
                 if: Records\value\type_of((cast: (@byte) description)) != meta || Records\arena_item\valid(arena; description) = 0
                     return: 15
                 if: Arena\arena_address\owns_value(canonical; (cast: (@byte) description)) = 0 || Arena\arena_address\owns_address(canonical; (cast: (@byte) description\storage)) = 0
                     return: 16
-                @c.KernelTypeFields: fields (cast: (@c.KernelTypeFields) description\storage)
+                @KernelTypeFields: fields (cast: (@KernelTypeFields) description\storage)
                 if: Records\value\type_of((cast: (@byte) fields\family)) != meta
                     return: 17
                 if: Records\value\type_of((cast: (@byte) fields\bytes)) != size_type || Records\value\type_of((cast: (@byte) fields\alignment)) != size_type
@@ -49,22 +49,22 @@ PhysicalCheck:
                 i += 1U
             if: roots\message = roots\thread_type || roots\structure = roots\message
                 return: 20
-            @c.lmx: types_before (cast: (@c.lmx) \roots\type_rows)
-            @c.lmx: a Records\arena_description_parent_count\create(arena; roots\structure; arena\root; 7U)
-            @c.lmx: b Records\arena_description_parent_count\create(arena; roots\structure; arena\root; 51U)
+            @lmx: types_before (cast: (@lmx) \roots\type_rows)
+            @lmx: a Records\arena_description_parent_count\create(arena; roots\structure; arena\root; 7U)
+            @lmx: b Records\arena_description_parent_count\create(arena; roots\structure; arena\root; 51U)
             if: a = 0 || b = 0 || a\length != 7U || b\length != 51U || \roots\type_rows != types_before
                 return: 21
             if: a\storage = b\storage || Arena\arena_address\owns_address(arena; (cast: (@byte) a\storage)) = 0
                 return: 22
             return: 0
         value_records:
-            @c.lmx: int_type Types\arena_to_ref_lmx\integer(arena)
-            @c.lmx: double_type Types\arena_to_ref_lmx\real(arena)
-            @c.lmx: pointer_type Types\arena_to_ref_lmx\pointer(arena)
-            @c.lmx: int_pointer Types\arena_item\pointer(arena; int_type)
-            @c.lmx: other_pointer Types\arena_item\pointer(arena; double_type)
-            @c.lmx: absent_int Types\arena_item\absent(arena; int_type)
-            @c.lmx: absent_pointer Types\arena_item\absent(arena; int_pointer)
+            @lmx: int_type Types\arena_to_ref_lmx\integer(arena)
+            @lmx: double_type Types\arena_to_ref_lmx\real(arena)
+            @lmx: pointer_type Types\arena_to_ref_lmx\pointer(arena)
+            @lmx: int_pointer Types\arena_item\pointer(arena; int_type)
+            @lmx: other_pointer Types\arena_item\pointer(arena; double_type)
+            @lmx: absent_int Types\arena_item\absent(arena; int_type)
+            @lmx: absent_pointer Types\arena_item\absent(arena; int_pointer)
             if: int_pointer = 0 || other_pointer = 0 || absent_int = 0 || absent_pointer = 0
                 return: 30
             if: int_pointer != Types\arena_item\pointer(arena; int_type) || int_pointer = other_pointer
@@ -77,66 +77,66 @@ PhysicalCheck:
             @byte: aligned Records\arena_description_source\write(arena; pointer_type; @zero)
             if: aligned = 0
                 return: 34
-            @c.KernelChunk: chunk arena\last
+            @KernelChunk: chunk arena\last
             if: chunk\capacity - chunk\used < 1024U
                 return: 35
             size_t: before chunk\used
             @byte: no_int Records\arena_description_source\write(arena; absent_int; 0)
-            if: no_int = 0 || arena\last != chunk || chunk\used - before != c.sizeof(@)
+            if: no_int = 0 || arena\last != chunk || chunk\used - before != sizeof(@)
                 return: 36
             before := chunk\used
             @byte: no_pointer Records\arena_description_source\write(arena; absent_pointer; 0)
-            if: no_pointer = 0 || arena\last != chunk || chunk\used - before != c.sizeof(@)
+            if: no_pointer = 0 || arena\last != chunk || chunk\used - before != sizeof(@)
                 return: 37
             if: Records\value\type_of(no_int) != absent_int || Records\value\type_of(no_pointer) != absent_pointer
                 return: 38
             int: expected_int -217
             before := chunk\used
             @byte: integer Records\arena_description_source\write(arena; int_type; @expected_int)
-            if: integer = 0 || arena\last != chunk || chunk\used - before != c.sizeof(@) + c.sizeof(int)
+            if: integer = 0 || arena\last != chunk || chunk\used - before != sizeof(@) + sizeof(int)
                 return: 39
-            if: integer != chunk\bytes + before + c.sizeof(@) || Records\value\type_of(integer) != int_type
+            if: integer != chunk\bytes + before + sizeof(@) || Records\value\type_of(integer) != int_type
                 return: 40
             double: expected_real 9.25
             @byte: real Records\arena_description_source\write(arena; double_type; @expected_real)
             if: real = 0 || Records\value\type_of(real) != double_type || arena\last != chunk
                 return: 41
-            if: real + c.sizeof(double) != chunk\bytes + chunk\used
+            if: real + sizeof(double) != chunk\bytes + chunk\used
                 return: 42
             @int: integer_address (cast: (@int) integer)
             @byte: pointer Records\arena_description_source\write(arena; int_pointer; @integer_address)
             if: pointer = 0 || Records\value\type_of(pointer) != int_pointer || arena\last != chunk
                 return: 43
-            if: pointer + c.sizeof(@) != chunk\bytes + chunk\used
+            if: pointer + sizeof(@) != chunk\bytes + chunk\used
                 return: 44
-            size_t: pointer_alignment c.offsetof(c.KernelPointerAlignment; value)
-            if: ((cast: (uintptr_t) integer) % c.offsetof(c.KernelIntAlignment; value)) != 0U || ((cast: (uintptr_t) real) % c.offsetof(c.KernelDoubleAlignment; value)) != 0U || ((cast: (uintptr_t) pointer) % pointer_alignment) != 0U
+            size_t: pointer_alignment offsetof(KernelPointerAlignment; value)
+            if: ((cast: (uintptr_t) integer) % offsetof(KernelIntAlignment; value)) != 0U || ((cast: (uintptr_t) real) % offsetof(KernelDoubleAlignment; value)) != 0U || ((cast: (uintptr_t) pointer) % pointer_alignment) != 0U
                 return: 45
-            if: ((cast: (uintptr_t) (integer - c.sizeof(@))) % pointer_alignment) != 0U || ((cast: (uintptr_t) (real - c.sizeof(@))) % pointer_alignment) != 0U
+            if: ((cast: (uintptr_t) (integer - sizeof(@))) % pointer_alignment) != 0U || ((cast: (uintptr_t) (real - sizeof(@))) % pointer_alignment) != 0U
                 return: 46
             int: restored_int 0
             double: restored_real 0.0
             @int: restored_pointer 0
-            if: Records\value_destination_capacity\read(integer; @restored_int; c.sizeof(int)) != 0 || restored_int != expected_int
+            if: Records\value_destination_capacity\read(integer; @restored_int; sizeof(int)) != 0 || restored_int != expected_int
                 return: 47
-            if: Records\value_destination_capacity\read(real; @restored_real; c.sizeof(double)) != 0 || restored_real != expected_real
+            if: Records\value_destination_capacity\read(real; @restored_real; sizeof(double)) != 0 || restored_real != expected_real
                 return: 48
-            if: Records\value_destination_capacity\read(pointer; @restored_pointer; c.sizeof(@)) != 0 || restored_pointer != integer_address
+            if: Records\value_destination_capacity\read(pointer; @restored_pointer; sizeof(@)) != 0 || restored_pointer != integer_address
                 return: 49
             restored_int := 12345
             if: Records\value_destination_capacity\read(no_int; @restored_int; 0U) != 0 || restored_int != 12345
                 return: 50
             if: Records\value_destination_capacity\read(no_pointer; @restored_pointer; 0U) != 0 || restored_pointer != integer_address
                 return: 51
-            if: Records\value_destination_capacity\read(integer; @restored_int; c.sizeof(int) - 1U) = 0 || restored_int != 12345
+            if: Records\value_destination_capacity\read(integer; @restored_int; sizeof(int) - 1U) = 0 || restored_int != 12345
                 return: 52
-            @c.lmx: fake Graph\arena_parent_count\create(arena; arena\root; c.sizeof(c.KernelTypeFields) / c.sizeof(@))
+            @lmx: fake Graph\arena_parent_count\create(arena; arena\root; sizeof(KernelTypeFields) / sizeof(@))
             if: fake = 0
                 return: 53
-            c.memcpy(fake\storage; int_type\storage; c.sizeof(c.KernelTypeFields))
+            c.memcpy(fake\storage; int_type\storage; sizeof(KernelTypeFields))
             chunk := arena\last
             before := chunk\used
-            if: Records\arena_item\valid(arena; fake) != 0 || Records\arena_description_source\write(arena; fake; @expected_int) != 0 || Records\arena_description_bytes_alignment_source\write(arena; fake; c.sizeof(int); c.offsetof(c.KernelIntAlignment; value); @expected_int) != 0
+            if: Records\arena_item\valid(arena; fake) != 0 || Records\arena_description_source\write(arena; fake; @expected_int) != 0 || Records\arena_description_bytes_alignment_source\write(arena; fake; sizeof(int); offsetof(KernelIntAlignment; value); @expected_int) != 0
                 return: 54
             if: arena\last != chunk || chunk\used != before
                 return: 55
@@ -145,20 +145,20 @@ PhysicalCheck:
             if: Records\arena_description_parent_count\create(arena; Types\arena_to_ref_lmx\structure(arena); 0; (cast: (size_t) -1)) != 0 || arena\last != chunk || chunk\used != before
                 return: 57
             @byte: ending_value chunk\bytes + chunk\capacity
-            @c.lmx: meta Types\arena_to_ref_lmx\meta(arena)
-            c.memcpy(ending_value - c.sizeof(@); @meta; c.sizeof(@))
-            if: Records\arena_item\valid(arena; (cast: (@c.lmx) ending_value)) != 0
+            @lmx: meta Types\arena_to_ref_lmx\meta(arena)
+            c.memcpy(ending_value - sizeof(@); @meta; sizeof(@))
+            if: Records\arena_item\valid(arena; (cast: (@lmx) ending_value)) != 0
                 return: 68
             if: Arena\arena_address_count\owns(arena; ending_value; 0U) != 1 || Arena\arena_address_count\owns(arena; ending_value; 1U) != 0
                 return: 69
             if: Arena\arena_address\owns_value(arena; (cast: (@byte) 1U)) != 0
                 return: 70
-            @c.KernelArena: tiny Arena\chunk_size\create(2U * c.sizeof(@))
+            @KernelArena: tiny Arena\chunk_size\create(2U * sizeof(@))
             if: tiny = 0 || Types\arena_canonical\start(tiny; arena) != 0
                 return: 58
-            @byte: padding Arena\arena_count_alignment\allocate(tiny; c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value))
+            @byte: padding Arena\arena_count_alignment\allocate(tiny; sizeof(@); offsetof(KernelPointerAlignment; value))
             @byte: boundary Records\arena_description_source\write(tiny; absent_int; 0)
-            @c.KernelChunk: ending tiny\last
+            @KernelChunk: ending tiny\last
             if: padding = 0 || boundary = 0 || boundary != ending\bytes + ending\capacity || ending\used != ending\capacity
                 return: 59
             if: Arena\arena_address\owns_address(tiny; boundary) != 0 || Arena\arena_address\owns_value(tiny; boundary) != 1 || Records\value\type_of(boundary) != absent_int
@@ -166,16 +166,16 @@ PhysicalCheck:
             Arena\arena\release(tiny)
             return: 0
         growth:
-            @c.lmx: int_type Types\arena_to_ref_lmx\integer(arena)
-            @c.lmx: real_type Types\arena_to_ref_lmx\real(arena)
-            @c.lmx: pointer_type Types\arena_item\pointer(arena; int_type)
+            @lmx: int_type Types\arena_to_ref_lmx\integer(arena)
+            @lmx: real_type Types\arena_to_ref_lmx\real(arena)
+            @lmx: pointer_type Types\arena_item\pointer(arena; int_type)
             int: initial -701
             double: fraction 3.5
             @int: first (cast: (@int) Records\arena_description_source\write(arena; int_type; @initial))
             @double: second (cast: (@double) Records\arena_description_source\write(arena; real_type; @fraction))
             if: first = 0 || second = 0
                 return: 60
-            @c.KernelChunk: former_last arena\last
+            @KernelChunk: former_last arena\last
             size_t: i 0U
             @int: last first
             while: i < 4096U
@@ -211,7 +211,7 @@ PhysicalCheck:
     ---
     return: int
     run:
-        @c.KernelArena: arena Arena\chunk_size\create(65536U)
+        @KernelArena: arena Arena\chunk_size\create(65536U)
         if: arena = 0
             return: 1
         if: Types\arena_to_int\start(arena) != 0

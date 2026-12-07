@@ -39,7 +39,7 @@ class GraphTools:
 
     def _scope(self,scope):
         values=[scope] if isinstance(scope,str) else list(scope or ['src/','lmx-dev/'])
-        files=set();entry='';model='auto'; manifests=[]
+        files=set();entry='';model={'data_model':'lp64','target_os':'linux'}; manifests=[]
         for value in values:
             path=self._path(value)
             manifest=path if path.name=='bootstrap-check.json' else path/'bootstrap-check.json' if path.is_dir() else None
@@ -52,7 +52,7 @@ class GraphTools:
                     candidates.extend(sorted(p.rglob('*.lm2')) if p.is_dir() else [p])
                 if not candidates:raise ValueError('Manifest has no source inputs')
                 selected=source_set(self.root,candidates[0],entry)
-                files.update(Path(p) for p in selected['sources']);entry=selected['entry'];model=selected['data_model'];manifests.append(manifest)
+                files.update(Path(p) for p in selected['sources']);entry=selected['entry'];model={'data_model':selected['data_model'],'target_os':selected['target_os']};manifests.append(manifest)
             elif path.is_dir():
                 files.update(p for p in path.rglob('*') if p.is_file() and p.suffix.lower() in ('.lm2','.lm3','.lmx','.lm1'))
             else:files.add(path)
@@ -127,7 +127,7 @@ class GraphTools:
         sources,manifest_entry,model,manifests=self._scope(scope)
         if phase!='syntax' and not (entry or manifest_entry):
             return {'result':'notRun','message':'Static/translate inventory needs an explicit entry or a closure manifest entry.','items':[],'truncated':False,'nextOffset':None}
-        return self._work('catalogue_build',sources,{'phase':phase,'entry':entry or manifest_entry,'data_model':model,'scope':scope or ['src/','lmx-dev/']},manifests,offset=offset,limit=limit)
+        return self._work('catalogue_build',sources,{'phase':phase,'entry':entry or manifest_entry,**model,'scope':scope or ['src/','lmx-dev/']},manifests,offset=offset,limit=limit)
 
     def query_catalogue(self,query='',parameters=None,sql='',offset=0,limit=100,timeout_ms=1000):
         if bool(query)==bool(sql):raise ValueError('Choose exactly one of query or sql')

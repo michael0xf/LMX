@@ -212,9 +212,13 @@ SQLite authorizer разрешает чтение, progress handler ограни
   "format": "lmx-bootstrap-check-1",
   "inputs": ["kernel", "tests"],
   "entry": "DraftChecks\\run",
-  "data_model": "auto"
+  "data_model": "lp64",
+  "targetOs": "linux"
 }
 ```
+
+`data_model` (`lp64`, `llp64`, `ilp32`) и `targetOs` (`linux`, `win`) записываются явно: ни модель, ни платформу
+не определяет хост. Источник вне манифеста проверяется для основной цели проекта (`linux`, `lp64`).
 
 Каталоги раскрываются в полный отсортированный набор `.lm2`. Выбранный файл
 должен принадлежать набору; входы не выходят за пределы репозитория. Проверка

@@ -34,7 +34,7 @@ def selected(root: Path, file: str | None, closure: str) -> bool:
     return any(source.is_relative_to(root / part) for part in ("src", "lmx-dev"))
 
 
-def source_set(root: Path, source: Path, entry: str = "") -> dict:
+def source_set(root: Path, source: Path, entry: str = "", target: dict | None = None) -> dict:
     if not source.is_relative_to(root) or not source.is_file():
         raise ValueError("file must be an existing file inside the project")
     if source.suffix.lower() != ".lm2":
@@ -49,7 +49,7 @@ def source_set(root: Path, source: Path, entry: str = "") -> dict:
         data = json.loads(manifest.read_text(encoding="utf-8-sig"))
         if not isinstance(data, dict) or data.get("format") != "lmx-bootstrap-check-1":
             raise ValueError("Unsupported bootstrap-check manifest format")
-        extra = set(data) - {"format", "inputs", "entry", "data_model"}
+        extra = set(data) - {"format", "inputs", "entry", "data_model", "targetOs"}
         if extra:
             raise ValueError("Unknown bootstrap-check fields: " + ", ".join(sorted(extra)))
         inputs = data.get("inputs")
@@ -71,13 +71,25 @@ def source_set(root: Path, source: Path, entry: str = "") -> dict:
     if source not in files:
         raise ValueError("The selected source is not part of its bootstrap-check manifest")
     chosen = entry or data.get("entry", "")
-    model = data.get("data_model", "auto")
+    if manifest and ("data_model" not in data or "targetOs" not in data):
+        raise ValueError("bootstrap-check needs an explicit data_model and targetOs; the host never decides them")
+    # A single source outside any manifest is checked for the project's primary target.
+    model = data.get("data_model", "lp64")
+    target_os = data.get("targetOs", "linux")
+    if target is not None:
+        # One check against another explicit target (for example the short Windows build); the manifest keeps the
+        # project's primary target and the host still decides nothing.
+        if set(target) != {"data_model", "target_os"}:
+            raise ValueError("an explicit check target names data_model and target_os together")
+        model, target_os = target["data_model"], target["target_os"]
     if not isinstance(chosen, str) or "\0" in chosen:
         raise ValueError("bootstrap-check entry must be a method path")
-    if model not in ("auto", "lp64", "llp64", "ilp32"):
+    if model not in ("lp64", "llp64", "ilp32"):
         raise ValueError("Unsupported bootstrap-check data_model")
+    if target_os not in ("linux", "win"):
+        raise ValueError("Unsupported bootstrap-check targetOs")
     return {"sources": [str(path) for path in sorted(files)], "entry": chosen,
-            "data_model": model, "manifest": str(manifest) if manifest else None,
+            "data_model": model, "target_os": target_os, "manifest": str(manifest) if manifest else None,
             "inputs": [str(path) for path in arguments]}
 
 
@@ -111,7 +123,7 @@ def status(runner) -> dict:
     return answer
 
 
-def run(runner, operation: str, file: str, cancel, closure: str, entry: str) -> dict:
+def run(runner, operation: str, file: str, cancel, closure: str, entry: str, target: dict | None = None) -> dict:
     from .runner import Unavailable, machine_lock, sha, snapshot, write_json
     result = {"operation": operation, "execution": "unavailable", "result": "notRun",
               "achievedPhase": None, "stale": None, "executesProgram": False}
@@ -123,7 +135,7 @@ def run(runner, operation: str, file: str, cancel, closure: str, entry: str) -> 
         source = (runner.root / file).resolve()
         if source.suffix.lower() != ".lm2":
             raise Unavailable("The temporary Python bootstrap supports .lm2 sources only")
-        request = source_set(runner.root, source, entry)
+        request = source_set(runner.root, source, entry, target)
         if phase != "syntax" and not request["entry"]:
             raise Unavailable("This phase needs an entry in bootstrap-check.json or the explicit entry argument; "
                               "the service does not guess an application entry")
@@ -139,7 +151,7 @@ def run(runner, operation: str, file: str, cancel, closure: str, entry: str) -> 
                 raise Unavailable("Service configuration disappeared before the source check")
             # Re-read after taking the shared lock; an edited manifest is never silently
             # combined with an earlier source list.
-            request = source_set(runner.root, source, entry)
+            request = source_set(runner.root, source, entry, target)
             available = available_memory_mb()
             if available is not None and available < config.get("memory_start_mb", 0):
                 raise Unavailable(f"Insufficient available RAM/commit: {available} MiB")
@@ -154,6 +166,7 @@ def run(runner, operation: str, file: str, cancel, closure: str, entry: str) -> 
                                                        separators=(",", ":")).encode()).hexdigest()
             result.update(runId=run_dir.name, runDirectory=str(run_dir), receipt=str(run_dir / "receipt.json"),
                           log=str(run_dir / "output.log"), entry=request["entry"],
+                          dataModel=request["data_model"], targetOs=request["target_os"],
                           sourceFiles=request["sources"], sourceManifest=request["manifest"],
                           bootstrapProducerSha256=bootstrap_hash,
                           closure={"name": NAME, "role": "bootstrap", "selection": "explicit" if closure else "automatic",
@@ -213,9 +226,10 @@ def run(runner, operation: str, file: str, cancel, closure: str, entry: str) -> 
             after = snapshot(watch)
             write_json(run_dir / "inputs-after.json", after)
             try:
-                latest = source_set(runner.root, source, entry)
+                latest = source_set(runner.root, source, entry, target)
                 result["stale"] = (before != after or latest["sources"] != request["sources"]
-                                   or latest["entry"] != request["entry"] or latest["data_model"] != request["data_model"])
+                                   or latest["entry"] != request["entry"] or latest["data_model"] != request["data_model"]
+                                   or latest["target_os"] != request["target_os"])
             except (OSError, ValueError):
                 result["stale"] = True
             if result["stale"]:

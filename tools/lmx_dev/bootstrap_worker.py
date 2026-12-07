@@ -30,7 +30,8 @@ def main() -> int:
             errors = io.StringIO()
             with contextlib.redirect_stderr(errors):
                 code = bootstrap.main([*request["sources"], f"--entry={request['entry']}",
-                                       "--data-model", request["data_model"], "-o", request["output"],
+                                       "--data-model", request["data_model"], "--target-os", request["target_os"],
+                                       "-o", request["output"],
                                        "--manifest", request["output_manifest"],
                                        "--catalogue-output", request["catalogue_output"]])
             if code:
@@ -105,7 +106,7 @@ def check_static(request, sources, report):
     from numeric import NumericABI
     from syntax import BootstrapError
 
-    program = analyze(sources, entry=request["entry"])
+    program = analyze(sources, entry=request["entry"], target_os=request["target_os"])
     entries = []
     for root in program.roots:
         try:

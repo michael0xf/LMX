@@ -31,7 +31,7 @@ class GraphToolsTests(unittest.TestCase):
         shutil.copytree(ROOT/'tools/lmx_dev',self.root/'tools/lmx_dev',ignore=shutil.ignore_patterns('__pycache__','tests','previous-lmx-implementation'))
         (self.root/'lmx-dev/sample').mkdir(parents=True)
         self.path=self.root/'lmx-dev/sample/probe.lm2';self.path.write_text(SOURCE)
-        (self.path.parent/'bootstrap-check.json').write_text(json.dumps({'format':'lmx-bootstrap-check-1','inputs':['probe.lm2'],'entry':'P\\run'}))
+        (self.path.parent/'bootstrap-check.json').write_text(json.dumps({'format':'lmx-bootstrap-check-1','inputs':['probe.lm2'],'entry':'P\\run','data_model':'lp64','targetOs':'linux'}))
         self.git('init','-q','-b','main');self.git('config','user.email','graph-test@example.invalid');self.git('config','user.name','Graph test')
         self.git('add','lmx-dev/sample/probe.lm2');self.git('commit','-qm','base')
         self.tools=GraphTools(self.root)

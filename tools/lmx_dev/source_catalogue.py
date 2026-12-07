@@ -90,7 +90,7 @@ class SourceCatalogue:
                         raise ValueError('Source changed before catalogue publication: '+name)
                     previous=db.execute('SELECT id,sha256,producer,phase,closure FROM file WHERE path=?',(name,)).fetchone()
                     closure=json.dumps({'sources':hashes,'entry':(context or {}).get('entry',''),
-                                        'data_model':(context or {}).get('data_model','auto')},sort_keys=True,separators=(',',':'))
+                                        'data_model':(context or {}).get('data_model'),'target_os':(context or {}).get('target_os')},sort_keys=True,separators=(',',':'))
                     if previous and previous[1]==expected and previous[2]==producer and previous[4]==closure and PHASES[previous[3]]>PHASES[phase]:
                         # A later syntax check must not erase completed lowering.
                         continue

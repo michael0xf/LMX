@@ -50,6 +50,10 @@ CASES = {
     "deadline_expiry": "RunningCheck\\expired",
 }
 
+# Exit status a case must end with, by the target OS; a case not listed ends normally with 0.  abort() is SIGABRT on
+# POSIX and exit status 3 under the MinGW runtime.
+EXPECTED_EXIT = {"deadline_expiry": {"linux": -signal.SIGABRT, "win": 3}}
+
 ACCEPTANCE_ENTRY = "DraftAcceptance\\run"
 DEADLINE_DIAGNOSTIC = "the overall close deadline expired with the close still running"
 
@@ -77,10 +81,10 @@ def git_state() -> dict:
     return result
 
 
-def source_inventory(selected: str, runner: Runner) -> tuple[dict, dict]:
+def source_inventory(selected: str, runner: Runner, target: dict | None = None) -> tuple[dict, dict]:
     draft = ROOT / "lmx-dev/kernel-draft"
     source = draft / "tests/acceptance.lm2"
-    request = source_set(ROOT, source, ACCEPTANCE_ENTRY)
+    request = source_set(ROOT, source, ACCEPTANCE_ENTRY, target)
     if request["manifest"] != str(draft / "bootstrap-check.json"):
         raise ValueError("The draft check must use its explicit bootstrap-check.json closure")
     sources = [Path(name) for name in request["sources"]]
@@ -117,7 +121,8 @@ def verified_artifacts(service: dict, request: dict, before: dict, directory: Pa
     if (service.get("execution") != "completed" or service.get("result") != "passed"
             or service.get("exitCode") != 0 or service.get("stale") is not False
             or service.get("entry") != request["entry"] or service.get("executesProgram") is not False
-            or service.get("closure", {}).get("name") != NAME):
+            or service.get("closure", {}).get("name") != NAME
+            or service.get("dataModel") != request["data_model"] or service.get("targetOs") != request["target_os"]):
         raise ValueError("The service did not return a completed, current Python translation verdict")
     if (sorted(service.get("sourceFiles", [])) != sorted(request["sources"])
             or service.get("sourceManifest") != request["manifest"]):
@@ -173,11 +178,21 @@ def main(argv=None) -> int:
     parser.add_argument("--no-sanitizers", action="store_true", help="Disable ASAN/UBSAN; record that reduced coverage.")
     parser.add_argument("--timeout", type=float, default=900,
                         help="Timeout in seconds per native compilation/execution (default: 900).")
+    parser.add_argument("--target-os", choices=("linux", "win"),
+                        help="Check this target instead of the one in bootstrap-check.json; it must be the host platform "
+                             "because the executable is run here. Needs --data-model.")
+    parser.add_argument("--data-model", choices=("lp64", "llp64", "ilp32"),
+                        help="C data model of the explicit --target-os.")
     parser.add_argument("--config", type=Path, default=ROOT / "build2/lmx_dev/config.json",
                         help="Service configuration, including bootstrapSourceChecks.timeout and the shared machine lock.")
     args = parser.parse_args(argv)
     if not math.isfinite(args.timeout) or args.timeout <= 0:
         parser.error("--timeout must be a positive finite number")
+    if (args.target_os is None) != (args.data_model is None):
+        parser.error("--target-os and --data-model are given together")
+    target = None if args.target_os is None else {"data_model": args.data_model, "target_os": args.target_os}
+    if target is not None and (args.target_os == "win") != (os.name == "nt"):
+        parser.error("--target-os must name the host platform: the verified executable runs on this host")
     chosen = list(dict.fromkeys(args.cases or CASES))
     run_id = datetime.now(timezone.utc).strftime("verification-%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:12]
     output = ROOT / "build2/kernel-draft" / run_id
@@ -202,7 +217,8 @@ def main(argv=None) -> int:
         report["cases"].append({"case": name, "entry": CASES[name], "result": "notRun"})
     before = None
     try:
-        request, before = source_inventory(chosen[0], runner)
+        request, before = source_inventory(chosen[0], runner, target)
+        report["target"] = {"dataModel": request["data_model"], "targetOs": request["target_os"]}
         report.update(sourceManifest=request["manifest"], sourceFiles=request["sources"],
                       inputsBefore=before, inputsBeforeSha256=inventory_hash(before))
         compiler = shutil.which(args.cc)
@@ -224,7 +240,7 @@ def main(argv=None) -> int:
         directory.mkdir()
         print("all: lmx-dev translate", flush=True)
         service = runner.run("check:translate", str(ROOT / "lmx-dev/kernel-draft/tests/acceptance.lm2"),
-                             cancel=cancel, closure=NAME, entry=ACCEPTANCE_ENTRY)
+                             cancel=cancel, closure=NAME, entry=ACCEPTANCE_ENTRY, target=target)
         write_json(directory / "service-result.json", service)
         report["service"] = service
         artifacts = verified_artifacts(service, request, before, directory)
@@ -258,7 +274,7 @@ def main(argv=None) -> int:
             case["executable"] = binary
             case["dispatcher"] = ACCEPTANCE_ENTRY
             try:
-                _, current = source_inventory(name, runner)
+                _, current = source_inventory(name, runner, target)
                 if current != before or sha(executable) != binary["sha256"]:
                     raise ValueError("Source/producer bytes or the shared executable changed before this case")
                 environment = dict(os.environ)
@@ -267,17 +283,16 @@ def main(argv=None) -> int:
                     environment["ASAN_OPTIONS"] = "detect_leaks=0"
                     environment["UBSAN_OPTIONS"] = "halt_on_error=1:print_stacktrace=1"
                 native_argv = [str(executable)]
-                expected_exit = 0
+                expected_exit = EXPECTED_EXIT.get(name, {}).get(request["target_os"], 0)
                 native_timeout = args.timeout
-                if name == "deadline_expiry":
-                    if os.name == "nt":
-                        raise ValueError("The current deadline expiry probe requires the POSIX platform implementation")
-                    expected_exit = -signal.SIGABRT
+                if name in EXPECTED_EXIT:
                     native_timeout = min(args.timeout, 5.0)
-                    native_argv = [sys.executable, "-c",
-                                   "import os,resource,sys; "
-                                   "resource.setrlimit(resource.RLIMIT_CORE,(0,resource.getrlimit(resource.RLIMIT_CORE)[1])); "
-                                   "os.execv(sys.argv[1],[sys.argv[1]])", str(executable)]
+                    if os.name != "nt":
+                        # an expected abort must not leave a core dump
+                        native_argv = [sys.executable, "-c",
+                                       "import os,resource,sys; "
+                                       "resource.setrlimit(resource.RLIMIT_CORE,(0,resource.getrlimit(resource.RLIMIT_CORE)[1])); "
+                                       "os.execv(sys.argv[1],[sys.argv[1]])", str(executable)]
                 case["expectedExitCode"] = expected_exit
                 case["environment"] = {"LMX_KERNEL_TEST_CASE": name}
                 with machine_lock(Path(config["lock"]), [Path(path) for path in config.get("busy_markers", [])]):
@@ -292,7 +307,7 @@ def main(argv=None) -> int:
                     if DEADLINE_DIAGNOSTIC not in output_text:
                         raise ValueError("Deadline probe aborted without the expected watchdog diagnostic")
                     case["deadlineDiagnostic"] = DEADLINE_DIAGNOSTIC
-                _, current = source_inventory(name, runner)
+                _, current = source_inventory(name, runner, target)
                 if current != before or sha(executable) != binary["sha256"]:
                     raise ValueError("Source/producer bytes or the shared executable changed during this case")
                 case["result"] = "passed"

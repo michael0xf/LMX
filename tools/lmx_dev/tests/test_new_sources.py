@@ -32,7 +32,7 @@ class NewSourceTests(unittest.TestCase):
                                '        c.fclose(stream)\n        return: 0\n', encoding="utf-8")
         self.manifest = self.area / MANIFEST
         write_json(self.manifest, {"format": "lmx-bootstrap-check-1", "inputs": ["check.lm2"],
-                                   "entry": r"Check\run", "data_model": "auto"})
+                                   "entry": r"Check\run", "data_model": "lp64", "targetOs": "linux"})
         self.config = self.root / "build2/lmx_dev/config.json"
         self.runner = Runner(self.root, self.config)
 
@@ -90,7 +90,8 @@ class NewSourceTests(unittest.TestCase):
                 self.assertEqual((answer["execution"], answer["result"]), ("unavailable", "notRun"), answer)
         self.source.write_text("First:\n    return: int\n    run:\n        return: 0\n")
         (self.area / "second.lm2").write_text("Second:\n    return: int\n    run:\n        return: 0\n")
-        write_json(self.manifest, {"format": "lmx-bootstrap-check-1", "inputs": ["."], "entry": "run"})
+        write_json(self.manifest, {"format": "lmx-bootstrap-check-1", "inputs": ["."], "entry": "run",
+                                   "data_model": "lp64", "targetOs": "linux"})
         for phase in ("static", "translate"):
             answer = self.check(phase, entry="run")
             self.assertEqual((answer["execution"], answer["result"]), ("unavailable", "notRun"), answer)
@@ -99,7 +100,8 @@ class NewSourceTests(unittest.TestCase):
         lib = self.area / "lib.lm2"
         lib.write_text("Library:\n    input:\n        int: x\n        return: int\n        plus:\n            return: x + 1\n")
         self.source.write_text("Check:\n    return: int\n    run:\n        return: Library\\input\\plus(4)\n")
-        write_json(self.manifest, {"format": "lmx-bootstrap-check-1", "inputs": ["."], "entry": r"Check\run"})
+        write_json(self.manifest, {"format": "lmx-bootstrap-check-1", "inputs": ["."], "entry": r"Check\run",
+                                   "data_model": "lp64", "targetOs": "linux"})
         answer = self.check("translate")
         self.assertEqual(answer["result"], "passed", answer)
         self.assertEqual(len(answer["sourceFiles"]), 2)
@@ -109,6 +111,30 @@ class NewSourceTests(unittest.TestCase):
         write_json(self.manifest, {"format": "lmx-bootstrap-check-1", "inputs": ["../../../outside.lm2"]})
         with self.assertRaises(ValueError):
             source_set(self.root, self.source)
+
+    def test_an_explicit_check_target_replaces_the_manifest_target_only_for_that_check(self):
+        primary = source_set(self.root, self.source)
+        self.assertEqual((primary["data_model"], primary["target_os"]), ("lp64", "linux"))
+        other = source_set(self.root, self.source, target={"data_model": "llp64", "target_os": "win"})
+        self.assertEqual((other["data_model"], other["target_os"]), ("llp64", "win"))
+        self.assertEqual(other["sources"], primary["sources"])
+        again = source_set(self.root, self.source)
+        self.assertEqual((again["data_model"], again["target_os"]), ("lp64", "linux"))
+        with self.assertRaises(ValueError):
+            source_set(self.root, self.source, target={"target_os": "win"})
+        with self.assertRaises(ValueError):
+            source_set(self.root, self.source, target={"data_model": "llp64", "target_os": "plan9"})
+        legacy = self.runner.run("check:translate", str(self.source), closure="accepted",
+                                 target={"data_model": "lp64", "target_os": "linux"})
+        self.assertEqual((legacy["execution"], legacy["result"]), ("protocolError", "indeterminate"), legacy)
+        self.assertIn("target", legacy.get("message", ""))
+
+    def test_a_check_with_an_explicit_target_is_not_reported_stale(self):
+        answer = self.runner.run("check:translate", str(self.source), closure="",
+                                 entry=r"Check\run", target={"data_model": "llp64", "target_os": "win"})
+        self.assertEqual((answer["execution"], answer["result"]), ("completed", "passed"), answer)
+        self.assertIs(answer["stale"], False)
+        self.assertEqual((answer["dataModel"], answer["targetOs"]), ("llp64", "win"))
 
     def test_legacy_route_keeps_permit_and_shared_lock(self):
         legacy = self.runner.run("check:syntax", str(self.source), closure="accepted")

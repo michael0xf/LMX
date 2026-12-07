@@ -19,8 +19,8 @@ probe:
             Ping\tick:
             return: 17
         inline:
-            Sum\add: 5; 7
-            Sum\add: x := 11; y := 13
+            Sum\add: 5, 7
+            Sum\add: x := 11, y := 13
             return: 19
     run:
         probe\Seen\after_empty := Caller\empty()

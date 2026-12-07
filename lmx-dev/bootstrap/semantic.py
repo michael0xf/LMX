@@ -37,7 +37,7 @@ from model import (Field, Program, Scope, Type, c_member_base, match_actuals, me
 from numeric import (NumericABI, StaticError, arithmetic_type, literal_type, static_binary, static_convert,
                      static_unary)
 from syntax import (ASSIGNMENT_OPERATORS, BootstrapError, Expr, Token, bare, destination_root, expr_path,
-                    is_destination, written_actuals)
+                    is_destination, region_segments, written_actuals)
 
 PTRDIFF = Type("scalar", "ptrdiff_t")
 FLOATING = frozenset(("float", "double", "ldouble"))
@@ -587,8 +587,9 @@ def _operator(env, node, name: str) -> Result:
 
 def _operand_region(node: Expr) -> list[Token]:
     """The written region of an operand, without a closing separator."""
-    region = node.written
-    return region[:-1] if region and region[-1].text in (";", ",") else region
+    segments = region_segments(node.written or [])
+    region = segments[0][0] if len(segments) == 1 else node.written
+    return region[:-1] if region and region[-1].text == "," else region
 
 
 def _one_operand(region: list[Token], missing: str, token: Token) -> Expr | Result:

@@ -27,7 +27,7 @@ import re
 from collections import Counter
 from dataclasses import asdict
 from typing import Any
-from graph import _Item, _items
+from graph import _items, statement_item
 from model import Field, Scope, Signature, Type
 from syntax import BootstrapError, Expr, Statement, Token, parse_source
 
@@ -160,8 +160,7 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
                 for index, child in enumerate(stmt.children):
                     statement(child, body_id, index, context)
             else:
-                item = fields[0] if len(fields) == 1 else _Item("Expression", children=fields)
-                nid = item_node(item, parent, idx, context)
+                nid = item_node(statement_item(stmt, fields), parent, idx, context)
             if start is not None:
                 node_by_start[start] = nid
             return nid

@@ -420,6 +420,9 @@ class BootstrapTests(unittest.TestCase):
         self.native([FIXTURES / "colon_calls.lm2"],
                     {"calls": 2, "total": 36, "after_empty": 17, "after_inline": 19})
 
+    def test_a_semicolon_ends_a_short_call(self):
+        self.native([FIXTURES / "semicolon_call.lm2"], {"total": 8, "after": 1})
+
     def test_code_multilevel_dedent_without_closing_forms(self):
         self.native([FIXTURES / "code_dedent.lm2"], {"one": 11, "two": 22, "three": 33})
 

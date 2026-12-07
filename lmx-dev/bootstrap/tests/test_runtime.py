@@ -13,9 +13,9 @@ OUTPUT = ROOT / 'build2/lmx_dev/bootstrap-tests'
 OUTPUT.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from runtime import PRELUDE
-from graph import GraphEmitter, _items
+from graph import GraphEmitter, _items, statement_item
 from numeric import NumericABI
-from syntax import BootstrapError, lex
+from syntax import BootstrapError, lex, parse_source
 
 ABI = NumericABI.for_model("llp64" if sys.platform == "win32" else "lp64")  # the model these checks compile for
 
@@ -187,16 +187,32 @@ def shape(item):
     return item.kind + '[' + ' '.join(map(shape, item.children)) + ']'
 
 
+def lines(statements):
+    """The projection of statements without blocks, each as text."""
+    return [shape(statement_item(statement, _items(statement.tokens))) for statement in statements]
+
+
 class SourceHeads(unittest.TestCase):
     def test_a_semicolon_closes_the_current_short_form_only(self):
-        # grammar 2.3 and 24: ";" terminates the current short form and exposes the next segment at the surrounding depth
+        # grammar 2.3 and 24: ";" terminates the current short form and exposes the next segment at the surrounding depth;
+        # only a ";" closing no short form makes anonymous Structures, and so does a headless tail of a line
         for source, fields in (('x: y: 1; z: 2', ['x(y(1) z(2))']),
                                ('const: int: a 1; int: b 2', ['const(int(a 1) int(b 2))']),
-                               ('head: arg0; arg1', ['head(arg0)', 'Group[arg1]'])):
-            with self.subTest(source=source):
+                               ('head: arg0; arg1', ['head(arg0)', 'Group[arg1]']),
+                               ('y: f(a); g(b)', ['y(f(a))', 'g(b)'])):
+            with self.subTest(line=source):
+                self.assertEqual(lines(parse_source(source + '\n')), fields)
+        for source, fields in (('print: a b c; D E f', ['print(a b c)', 'D', 'E', 'f']),
+                               ('print: a b c; D E f;', ['print(a b c)', 'Group[D E f]']),
+                               ('a; f: b', ['Group[a]', 'Group[f(b)]'])):
+            with self.subTest(region=source):
                 self.assertEqual([shape(item) for item in _items(lex(source))], fields)
+        block = parse_source('Block:\n    1;\n    2\n')[0]
+        self.assertEqual(lines(block.children), ['Group[1]', 'Group[2]'])
+        with self.assertRaisesRegex(BootstrapError, 'a segment over several lines'):
+            parse_source('Block:\n    1;\n    2\n    3\n')
         with self.assertRaisesRegex(BootstrapError, 'skipped source fields'):
-            _items(lex('x: a;;b'))
+            parse_source('x: a;;b\n')
 
     def test_pointer_receiver_keeps_a_prefix_only_or_foreign_head(self):
         for source in ('@: stream c.tmpfile()', '@c.FILE: stream c.tmpfile()'):

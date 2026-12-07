@@ -224,12 +224,6 @@ class ConstTests(unittest.TestCase):
         with self.assertRaisesRegex(BootstrapError, "cannot supply"):
             translated(SIGNATURES.format(signature="PlainSig"))
 
-    def test_the_line_and_call_forms_give_one_graph_that_keeps_const(self):
-        data = "probe:\n    D:\n{form}    return: int\n    run:\n        return: 0\n"
-        forms = ("        const: int: a 1; int: b 2\n", "        const(int: a 1; int: b 2)\n")
-        outputs = [translated(data.format(form=form)) for form in forms]
-        self.assertEqual(outputs[0], outputs[1])
-        self.assertIn("lm_intern(e, \"const\")", outputs[0])
 
 
 if __name__ == "__main__":

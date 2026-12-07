@@ -35,6 +35,7 @@ class _Item:
     kind: str
     value: str | Token | None = None
     children: list['_Item'] = field(default_factory=list)
+    first: Token | None = None   # a Frame: the first token of its head, which is its declaration's
 
 
 def _head_items(tokens: list[Token]) -> list[_Item]:
@@ -70,17 +71,14 @@ _SKIPPED = 'skipped source fields are outside the bootstrap subset'
 
 
 def _items(tokens: list[Token]) -> list[_Item]:
-    """The fields of a bounded or vertical region (grammar 2.3): where `;` divides it, a short form stays a field and
-    any other segment becomes an anonymous Structure."""
+    """The fields of a bounded or vertical region in the segments grammar 2.3 divides it into."""
     parts = region_segments(tokens)
-    if len(parts) <= 1:
-        return _fields(parts[0][0]) if parts else []
     if any(not part for part, _ in parts):
         raise BootstrapError(_SKIPPED, tokens[0])
     result: list[_Item] = []
-    for part, short in parts:
+    for part, wrapped in parts:
         fields = _fields(part)
-        result.extend(fields if short else [_Item('Group', children=fields)])
+        result.extend([_Item('Group', children=fields)] if wrapped else fields)
     return result
 
 
@@ -113,10 +111,12 @@ def _fields(tokens: list[Token]) -> list[_Item]:
         if end > index and end < len(tokens) and tokens[end].text in (':', '(') and not claimed:
             head = _Item('Head', children=_head_items(tokens[index:end]))
             if tokens[end].text == ':':
-                result.append(_Item('Frame', children=[head, _Item('Body', children=_body_fields(tokens[end + 1:]))]))
+                body = _Item('Body', children=_body_fields(tokens[end + 1:]))
+                result.append(_Item('Frame', children=[head, body], first=token))
                 return result
             close = closing(tokens, end)
-            result.append(_Item('Frame', children=[head, _Item('Body', children=_items(tokens[end + 1:close]))]))
+            body = _Item('Body', children=_items(tokens[end + 1:close]))
+            result.append(_Item('Frame', children=[head, body], first=token))
             index = close + 1
             continue
         if token.text == ':=':
@@ -140,10 +140,20 @@ def _fields(tokens: list[Token]) -> list[_Item]:
     return result
 
 
+def statement_item(stmt: Statement, fields: list[_Item]) -> _Item:
+    """The one item of a statement without a block: a segment with no short form is an anonymous Structure."""
+    if stmt.grouped:
+        return _Item('Group', children=fields)
+    return fields[0] if len(fields) == 1 else _Item('Expression', children=fields)
+
+
 class GraphEmitter:
     def __init__(self, program: Program, backend):
         self.program = program
         self.backend = backend
+        # the declarations the analysis knows, by the first token of their head: wherever one is written, it projects
+        # as its value record
+        self.declared = {id(item.node.tokens[0]): item for item in program.fields_by_node.values()}
         self.lines: list[str] = []
         self.sequence = 0
         self.comments: dict[int, list[tuple[SourceComment, int, int]]] = {}
@@ -263,6 +273,10 @@ class GraphEmitter:
         self.line(f'{target} = lm_record(e, {descriptor}, sizeof({var}), LM_ALIGN({native}), &{var});')
 
     def item(self, item: _Item, target: str, parent: str) -> None:
+        if item.kind == 'Frame':
+            declared = self.declared.get(id(item.first))
+            if declared is not None and self.terminal(declared, target, parent):
+                return
         if item.kind != 'atom':
             node = self.structure(target, parent, len(item.children), item.kind)
             for index, child in enumerate(item.children):
@@ -365,10 +379,8 @@ class GraphEmitter:
                 block = self.structure(f'{wrapper}->storage[1]', wrapper, len(children), 'Body')
             for index, child in enumerate(children):
                 self.statement(child, f'{block}->storage[{index}]', block)
-        elif len(fields) == 1:
-            self.item(fields[0], target, parent)
         else:
-            self.item(_Item('Expression', children=fields), target, parent)
+            self.item(statement_item(stmt, fields), target, parent)
 
     def emit(self) -> str:
         output: list[str] = []

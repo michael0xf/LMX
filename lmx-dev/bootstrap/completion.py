@@ -274,7 +274,8 @@ def prepare_roles(program, entry: str | None) -> None:
                 call = program.code_calls.get(id(stmt))
                 if call is None:
                     call = program.code_calls[id(stmt)] = application(
-                        program.expression(stmt.tokens[:colon]), stmt.tokens[colon + 1:], stmt.tokens[colon])
+                        program.expression(stmt.tokens[:colon]), stmt.tokens[colon + 1:], stmt.tokens[colon],
+                        short=True)
                 expression(call, scope)
             else:
                 note_initializer(declaration(stmt, scope, program), scope)

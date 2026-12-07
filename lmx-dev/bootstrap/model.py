@@ -10,8 +10,8 @@ from dataclasses import dataclass, field, replace
 import re
 from typing import TYPE_CHECKING, Any
 
-from syntax import (BootstrapError, Expr, Statement, Token, bare, closing, head_colon, is_assignment, parse_expression,
-                    parse_source, region_segments, short_body, split_top_level)
+from syntax import (SCALARS, BootstrapError, Expr, Statement, Token, bare, canonical_declaration, closing, head_colon,
+                    is_assignment, parse_expression, parse_source, region_segments, short_body, split_top_level)
 
 if TYPE_CHECKING:
     from numeric import NumericABI
@@ -147,12 +147,6 @@ class Program:
             self.resolutions.append((token, spelling, target))
 
 
-SCALARS = frozenset({
-    "bool", "char", "schar", "uchar", "byte", "sbyte", "short", "ushort",
-    "int", "uint", "long", "ulong", "longlong", "ulonglong", "float", "double",
-    "ldouble", "size_t", "ssize_t", "ptrdiff_t", "intptr_t", "uintptr_t", "wchar_t",
-    "int8_t", "uint8_t", "int16_t", "uint16_t", "int32_t", "uint32_t", "int64_t", "uint64_t",
-})
 UNSUPPORTED_RECEIVERS = frozenset({
     "fn", "sub", "fncall", "test", "satisfies", "copy", "merge", "import", "throw", "catch",
     "dynamic", "required", "private", "print", "for", "switch", "try", "finally", "prefix", "infix",
@@ -422,7 +416,8 @@ def parse_type(tokens: list[Token], scope: Scope, program: Program | None = None
                     end = matching(pos, "(", ")")
                     contents = tokens[pos + 1:end]
                     if contents and contents[0].text == "[" and contents[-1].text == "]":
-                        sizes = [part for part in split_top_level(contents[1:-1], {";", ","}) if part]
+                        sizes = [part for segment, _ in region_segments(contents[1:-1])
+                                 for part in split_top_level(segment, {","}) if part]
                         axis = [size(part, "Array size") for part in sizes]
                         if not axis:
                             raise BootstrapError("Array shape cannot be empty", contents[0])
@@ -828,8 +823,11 @@ def _argument_statements(stmt: Statement, segments: list[list[Token]]) -> list[S
     """The arguments of a one-line modifier as statements of their own."""
     if not segments or any(not segment for segment in segments):
         raise BootstrapError("const: needs a declaration at each position", stmt.tokens[0])
-    return [Statement(segment, [], stmt.source, segment[0].line, segment[0].column, stmt.raw, level=stmt.level,
-                      block=stmt.block) for segment in segments]
+    arguments = [Statement(segment, [], stmt.source, segment[0].line, segment[0].column, stmt.raw, level=stmt.level,
+                           block=stmt.block) for segment in segments]
+    for argument in arguments:
+        canonical_declaration(argument)
+    return arguments
 
 
 def _const_arguments(stmt: Statement) -> list[Statement] | None:

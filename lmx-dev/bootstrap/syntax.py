@@ -7,9 +7,17 @@ an unsupported valid LMX form is not silently reinterpreted as Python or C.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 import re
 from typing import Any, Iterable
+
+# the primitive TYPE names; a head of one of them, or of a prefix @ or [, is a TYPE
+SCALARS = frozenset({
+    "bool", "char", "schar", "uchar", "byte", "sbyte", "short", "ushort",
+    "int", "uint", "long", "ulong", "longlong", "ulonglong", "float", "double",
+    "ldouble", "size_t", "ssize_t", "ptrdiff_t", "intptr_t", "uintptr_t", "wchar_t",
+    "int8_t", "uint8_t", "int16_t", "uint16_t", "int32_t", "uint32_t", "int64_t", "uint64_t",
+})
 
 
 @dataclass(frozen=True)
@@ -62,6 +70,7 @@ class Statement:
     const: bool = False                                  # a declaration qualified by a written const:
     written_children: list["Statement"] | None = None    # the written body, where children is the analysed one
     ordinal: int | None = None                           # the written position in the list, where analysed ones differ
+    grouped: bool = False                                # a segment of a `;`-divided line with no short form
 
 
 @dataclass
@@ -336,15 +345,42 @@ def short_body(tokens: list[Token], start: int) -> tuple[list[list[Token]], int]
             return found, index
 
 
-def region_segments(tokens: list[Token]) -> list[tuple[list[Token], bool]]:
-    """The segments of a bounded or vertical region, each with whether it is a short form (grammar 2.3); the `;` that
-    ends a segment belongs to none, so one trailing `;` gives no segment."""
-    found: list[tuple[list[Token], bool]] = []
+def _segments(tokens: list[Token]) -> list[tuple[list[Token], bool, bool]]:
+    """Each segment of a body, whether it opens a short form, and whether a `;` ends it."""
+    found: list[tuple[list[Token], bool, bool]] = []
     index = 0
     while index < len(tokens):
         end, short = _segment_end(tokens, index)
-        found.append((tokens[index:end], short))
+        found.append((tokens[index:end], short, end < len(tokens)))
         index = end + 1
+    return found
+
+
+def divides(tokens: list[Token]) -> bool:
+    """Whether a `;` that closes no short form divides the body holding these tokens."""
+    return any(ended and not short for _, short, ended in _segments(tokens))
+
+
+def _headless(tokens: list[Token]) -> bool:
+    """Whether a segment starts with no head of its own and no bracket."""
+    end = head_end(tokens, 0)
+    return tokens[0].text != "(" and not (0 < end < len(tokens) and tokens[end].text == "(")
+
+
+def region_segments(tokens: list[Token], divided: bool = False, line: bool = False) -> list[tuple[list[Token], bool]]:
+    """The segments of a bounded or vertical body, each with whether it becomes an anonymous Structure (grammar 2.3).
+
+    A `;` that ends an open short form belongs to that form.  Any other `;` divides the body (`divided`: another line of
+    it holds one), and then every segment but a form closed by its own `;` becomes a Structure.  On a line, so does a
+    headless segment after such a form.  The `;` ending a segment belongs to none, so a trailing one gives none.
+    """
+    divided = divided or divides(tokens)
+    found: list[tuple[list[Token], bool]] = []
+    closed = False   # the previous segment is a form its `;` closed
+    for part, short, ended in _segments(tokens):
+        tail = line and closed and not short and bool(part) and _headless(part)
+        closed = short and ended
+        found.append((part, tail or divided and not closed))
     return found
 
 
@@ -534,7 +570,59 @@ def parse_source(text: str, source: str = "<input>") -> list[Statement]:
     if pending:
         _balanced(pending)
         raise BootstrapError("unfinished source statement", pending[0])
-    return roots
+    return _canonical_statements(roots)
+
+
+def _canonical_statements(statements: list[Statement]) -> list[Statement]:
+    """One statement for each field of the written lines: spellings leave no record (grammar 2.3, 7.2.1).
+
+    A line of several segments gives one statement each, and the block belongs to the form the last one opens.  A `;`
+    that closes no short form divides the whole body; the bootstrap then takes one segment a line.  The spellings of a
+    declaration become TYPE: name value.
+    """
+    divided = any(divides(statement.tokens) for statement in statements)
+    result: list[Statement] = []
+    for position, statement in enumerate(statements):
+        statement.children = _canonical_statements(statement.children)
+        if divided and position + 1 < len(statements) and statement.tokens[-1].text != ";":
+            raise BootstrapError("a segment over several lines is outside the bootstrap subset", statement.tokens[0])
+        parts = region_segments(statement.tokens, divided, line=True)
+        if any(not part for part, _ in parts):
+            raise BootstrapError("skipped source fields are outside the bootstrap subset", statement.tokens[0])
+        if statement.children and (divided or len(parts) > 1 and head_colon(parts[-1][0]) is None):
+            raise BootstrapError("a block under this line is outside the bootstrap subset", statement.tokens[0])
+        if len(parts) == 1:
+            statement.tokens, statement.grouped = parts[0]
+            found = [statement]
+        else:
+            last = len(parts) - 1
+            found = [Statement(part, statement.children if index == last else [], statement.source, part[0].line,
+                               part[0].column, statement.raw, statement.trailers if index == last else [],
+                               statement.leading_comments if index == 0 else [], statement.level, statement.block,
+                               grouped=wrapped)
+                     for index, (part, wrapped) in enumerate(parts)]
+        for item in found:
+            canonical_declaration(item)
+        result.extend(found)
+    return result
+
+
+def canonical_declaration(statement: Statement) -> None:
+    """A declaration of a primitive or prefix TYPE in its one form: TYPE(name value) and a block of its name and value
+    under TYPE: become TYPE: name value."""
+    tokens = statement.tokens
+    end = head_end(tokens, 0) if tokens else 0
+    if not 0 < end < len(tokens) or not (tokens[0].text in ("@", "[") or end == 1 and tokens[0].text in SCALARS):
+        return
+    if tokens[end].text == "(" and not statement.children and closing(tokens, end) == len(tokens) - 1:
+        body = tokens[end + 1:-1]
+    elif tokens[end].text == ":" and end == len(tokens) - 1 and not any(item.children for item in statement.children):
+        body = [token for item in statement.children for token in item.tokens]
+    else:
+        return
+    if body and body[0].kind == "name" and region_segments(body) == [(body, False)]:
+        statement.tokens = tokens[:end] + [replace(tokens[end], text=":")] + body
+        statement.children = []
 
 
 # C priorities, with '=' denoting LMX equality and ':=' assignment.
@@ -604,13 +692,13 @@ def literal_value(expr: Expr | None) -> bool:
     return node.kind in ("number", "char", "string")
 
 
-def application(callee: Expr, written: list[Token], token: Token) -> Expr:
-    """`callee(written)` or `callee: written`: a call, which keeps the written region of its actuals.  The analysis
-    decides what the callee is, and it may read the region as a TYPE.  A region that opens as a TYPE spelling (@ or [)
-    and is no list of expressions leaves its error as the one actual, for the analysis to report where no TYPE is
-    taken."""
+def application(callee: Expr, written: list[Token], token: Token, short: bool = False) -> Expr:
+    """`callee(written)` or, short, `callee: written`: a call, which keeps the written region of its actuals.  The
+    analysis decides what the callee is, and it may read the region as a TYPE.  A region that opens as a TYPE spelling
+    (@ or [) and is no list of expressions leaves its error as the one actual, for the analysis to report where no TYPE
+    is taken."""
     try:
-        actuals = _actuals(written)
+        actuals = _actuals(written, short)
     except BootstrapError as error:
         if written[0].text not in ("@", "["):
             raise
@@ -720,7 +808,7 @@ class _ExpressionParser:
                 else:
                     rest = self.tokens[self.pos:]
                     self.pos = len(self.tokens)
-                    left = application(left, rest, colon)
+                    left = application(left, rest, colon, short=True)
                 continue
             if op == "?":
                 if 20 < minimum:
@@ -770,15 +858,17 @@ def _sequence(tokens: list[Token]) -> list[Expr]:
 
 
 def _region_fields(tokens: list[Token]) -> list[Expr]:
-    segments = split_top_level(tokens)
-    if len(segments) == 1:
-        return _sequence(tokens)
-    if not segments[-1]:
-        segments.pop()
-    if any(not segment for segment in segments):
-        raise BootstrapError("skipped segment positions are outside the bootstrap subset",
-                             tokens[0] if tokens else None)
-    return [Expr("group", "segment", _sequence(segment), segment[0]) for segment in segments]
+    """The fields of a bounded region in the segments grammar 2.3 divides it into."""
+    segments = region_segments(tokens)
+    if any(not part for part, _ in segments):
+        raise BootstrapError("skipped segment positions are outside the bootstrap subset", tokens[0])
+    fields: list[Expr] = []
+    for part, wrapped in segments:
+        if wrapped:
+            fields.append(Expr("group", "segment", _sequence(part), part[0]))
+        else:
+            fields.extend(_sequence(part))
+    return fields
 
 
 def _named(field: Expr) -> Expr:
@@ -790,30 +880,33 @@ def _named(field: Expr) -> Expr:
     return field
 
 
-def _actuals(tokens: list[Token]) -> list[Expr]:
+def _actuals(tokens: list[Token], short: bool = False) -> list[Expr]:
     """The actuals of a call.  An assignment to a bare name is named supply; any other assignment supplies nothing
     (model.match_actuals)."""
-    return [_named(item) for item in written_actuals(tokens)]
+    return [_named(item) for item in written_actuals(tokens, short)]
 
 
-def written_actuals(tokens: list[Token]) -> list[Expr]:
-    """The actuals of a region as written: no assignment is read as named supply."""
+def written_actuals(tokens: list[Token], short: bool = False) -> list[Expr]:
+    """The actuals of a region as written, no assignment read as named supply: the body of a short form (short) or a
+    bounded region, in the segments grammar 2.3 divides it into."""
     if not tokens:
         return []
-    segments = split_top_level(tokens)
-    has_semicolon = len(segments) > 1
-    if not segments[-1]:
-        segments.pop()
-    if any(not segment for segment in segments):
+    if short:
+        parts, end = short_body(tokens, 0)
+        if end < len(tokens) - 1:
+            raise BootstrapError("a segment after the end of a short form is outside the bootstrap subset", tokens[end])
+        segments = [(part, False) for part in parts]
+    else:
+        segments = region_segments(tokens)
+    if any(not part for part, _ in segments):
         raise BootstrapError("skipped actual positions are outside the bootstrap subset", tokens[0])
     actuals: list[Expr] = []
-    for segment in segments:
-        fields = _sequence(segment)
-        # := is an assignment operator. Space/comma boundaries separate complete
-        # Expressions; a semicolon creates a Structure, whose single field can
-        # unwrap during evaluation. A multi-field Structure stays one actual.
-        if has_semicolon and len(fields) != 1:
-            raise BootstrapError("a multi-field semicolon actual segment is outside the bootstrap subset", segment[0])
+    for part, wrapped in segments:
+        fields = _sequence(part)
+        # := is an assignment operator.  Space/comma boundaries separate complete Expressions; a segment that grammar
+        # 2.3 makes a Structure can unwrap its single field during evaluation, and a multi-field one stays one actual.
+        if wrapped and len(fields) != 1:
+            raise BootstrapError("a multi-field semicolon actual segment is outside the bootstrap subset", part[0])
         actuals.extend(fields)
     return actuals
 

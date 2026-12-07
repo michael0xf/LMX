@@ -120,6 +120,9 @@ class OneVerdict(unittest.TestCase):
         self.assertEqual(refusal("n := probe\\Pair\\run(y += 1; 5)"),
                          "positional actual follows a named actual outside the current position")
         self.assertEqual(refusal("n := probe\\Pair\\run(x += 1; x := 2)"), "argument supplied twice")
+        # += opens no short form, so a semicolon after it ends a segment of two fields
+        self.assertEqual(refusal("n := probe\\Pair\\run(11, y += 2; 1)"),
+                         "a multi-field semicolon actual segment is outside the bootstrap subset")
 
     def test_a_comma_does_not_close_an_assignment_form(self):
         for call in ("probe\\Pair\\run(x := 1, 2)", "probe\\Pair\\run(1 + x := 2, 3)"):

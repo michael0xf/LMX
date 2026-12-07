@@ -54,6 +54,7 @@ probe:
         int: through 0
         int: compounded 0
         int: listed 0
+        int: compound_field 0
     run:
         int: v 99
         probe\Seen\author_nested := probe\Three\run(1 + (b := 2) + (a := 3) + 5)
@@ -72,4 +73,5 @@ probe:
         probe\Seen\through := probe\Pointed\run(\p := 7; 2)
         probe\Seen\compounded := probe\Ten\run(4; v += 1)
         probe\Seen\listed := probe\Three\run(1, b := 2)
+        probe\Seen\compound_field := probe\Three\run(11, b += 2, 1)
         probe\Seen\caller_v := v

@@ -170,7 +170,7 @@ class BootstrapTests(unittest.TestCase):
                     {"author_nested": 110203, "author_flat": 110203, "author_spaced": 110203, "norm_six": 605,
                      "norm_two": 602,
                      "compound": 1211, "first_reference": 302, "second_reference": 2222, "nested": 30503,
-                     "filled": 504, "elements": 435, "through": 207, "compounded": 411, "listed": 10200,
+                     "filled": 504, "elements": 435, "through": 207, "compounded": 411, "listed": 10200, "compound_field": 110201,
                      "caller_v": 99})
 
     def test_an_update_inside_sizeof_is_not_executed(self):

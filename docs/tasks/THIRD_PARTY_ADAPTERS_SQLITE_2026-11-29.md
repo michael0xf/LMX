@@ -19,7 +19,7 @@
 
 Первичные планы и тела находятся в
 [`adapter_plans`](../core_catalog/adapter_plans/base_sqlite3.lmx),
-[`bindings`](../core_catalog/bindings/db.lm2#L27482) и
+[`bindings`](../core_catalog/bindings/db.lm2#L20555) и
 [`types`](../core_catalog/types/README.ru.md).
 Описание формата и областей полноты — в
 [руководстве адаптеров](../core_catalog/ADAPTER_DRAFTS_2026-11-29.ru.md).

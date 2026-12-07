@@ -116,7 +116,7 @@ def _name(token: Token) -> str:
 
 def _declared_name(token: Token) -> str:
     name = _name(token)
-    if name in ("node", "length"):
+    if name in ("node", "length", "sizeof", "offsetof"):
         raise BootstrapError(f"{name} is a language name and cannot be rebound", token)
     return name
 
@@ -215,6 +215,9 @@ def resolve(scope: Scope, pathstr: str, program: Program | None = None,
         ancestor = ancestor.parent
     if current is None and program is not None:
         current = next((root for root in program.roots if root.name == parts[0]), None)
+        if current is None and parts[0] in program.c_layouts:
+            # A record of the C layout registry is a type of the language: its bare name resolves like a module root.
+            current = program.c_layouts[parts[0]].scope
     if current is None:
         raise BootstrapError(f"unknown name {parts[0]!r}", _token(scope))
     for part in parts[1:]:
@@ -406,6 +409,10 @@ def parse_type(tokens: list[Token], scope: Scope, program: Program | None = None
         if isinstance(target, Signature):
             return Type("signature", target.name, target.data), pos
         if isinstance(target, Scope):
+            if (program is not None and target in program.c_registry_scopes and target.name in program.c_layouts
+                    and program.c_layouts[target.name].scope is target):
+                # The record is declared in the layout registry: its physical description is the C record of that name.
+                return Type("c", target.name), pos
             return Type("record", "\\".join(target.path), target), pos
         raise BootstrapError(f"{name!r} names a value, not a TYPE", token)
 

@@ -1327,12 +1327,18 @@ class Body:
             if name == "offsetof":
                 if len(expr.args) != 3:
                     raise BootstrapError("c.offsetof takes a described C TYPE and a field name", expr.token)
-                type_path = expr_path(expr.args[1])
+                record = expr.args[1]
                 member = expr.args[2]
-                if (type_path is None or not type_path.startswith("c.")
-                        or member.kind != "name"):
+                if record.kind != "name" or member.kind != "name":
                     raise BootstrapError("c.offsetof takes a described C TYPE and a field name", expr.token)
-                typ = Type("c", type_path[2:])
+                # The record is written by its bare name (a record of the layout registry is a type of the language)
+                # or, as before, behind the C door.
+                try:
+                    typ = parse_type([record.token], self.scope, self.b.program)
+                except BootstrapError:
+                    typ = None
+                if typ is None or typ.kind != "c":
+                    raise BootstrapError("c.offsetof takes a described C TYPE and a field name", expr.token)
                 self.b.c_field(typ, str(member.value), member.token)
                 return Value(f"offsetof({typ.name}, {member.value})", SIZE)
             if name == "sizeof":

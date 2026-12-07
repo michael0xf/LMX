@@ -504,6 +504,10 @@ class _ExpressionParser:
                 self.take()
                 if op == "(":
                     contents = self.region(following)
+                    if left.kind == "name" and left.value in ("sizeof", "offsetof"):
+                        # The operators of the language are written by their bare names; the C door stays their core, and
+                        # every later pass knows them under the internal names c.sizeof and c.offsetof.
+                        left = Expr("name", "c." + left.value, token=left.token)
                     if left.kind == "name" and left.value == "c.sizeof":
                         # sizeof has a TYPE-or-expression operand. Keep its
                         # written region until the common TYPE reader has the

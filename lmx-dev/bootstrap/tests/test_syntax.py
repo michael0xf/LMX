@@ -229,6 +229,50 @@ class ExpressionTests(unittest.TestCase):
         self.assertEqual(operand.args[0].kind, 'call')
         self.assertEqual(operand.args[0].args[0].value, 'touch')
 
+    def test_sizeof_and_offsetof_are_operators_by_their_bare_names(self):
+        for text in ('@', '@byte', '@(5)byte', '[2][]@int', 'PostCursorFields', 'size_t', 'touch()'):
+            with self.subTest(text=text):
+                bare, door = self.expr('sizeof(' + text + ')'), self.expr('c.sizeof(' + text + ')')
+                self.assertEqual(bare.args[0].value, 'c.sizeof')
+                self.assertEqual(bare.args[1].kind, 'type_or_expression')
+                self.assertEqual([t.text for t in bare.args[1].value], [t.text for t in door.args[1].value])
+        for text in ('offsetof(Header length)', 'offsetof(Header; length)', 'c.offsetof(c.Header; length)'):
+            with self.subTest(text=text):
+                call = self.expr(text)
+                self.assertEqual(call.args[0].value, 'c.offsetof')
+                self.assertEqual([a.kind for a in call.args[1:]], ['name', 'name'])
+                self.assertEqual(call.args[2].value, 'length')
+        # Only the call form is an operator: a path step or a bare name keeps its written meaning.
+        self.assertEqual(self.expr('box\\sizeof').kind, 'path')
+        self.assertEqual(self.expr('sizeof').kind, 'name')
+        self.assertEqual(self.expr('sizeof').value, 'sizeof')
+
+    @staticmethod
+    def shape(expression):
+        """The tree of an expression without positions: kind, written value, and the shapes of its operands."""
+        value = expression.value
+        if isinstance(value, list):
+            value = tuple(getattr(item, 'text', item) for item in value)
+        return (expression.kind, value, tuple(ExpressionTests.shape(item) for item in expression.args))
+
+    def test_positional_actuals_by_space_or_comma_or_one_atom_segments_are_one_call(self):
+        spaced = self.shape(self.expr('f(a b c)'))
+        for text in ('f(a, b, c)', 'f(a; b; c)', 'f(a b, c)'):
+            with self.subTest(text=text):
+                self.assertEqual(self.shape(self.expr(text)), spaced)
+        mixed = self.shape(self.expr('f(a, 1 + 1, c)'))
+        self.assertEqual(self.shape(self.expr('f(a 1 + 1 c)')), mixed)
+        self.assertEqual(self.shape(self.expr('f(a; 1 + 1; c)')), mixed)
+        # A named actual is closed by its semicolon, as before.
+        named = self.expr('f(a; b := 1; c)')
+        self.assertEqual([item.kind for item in named.args[1:]], ['name', 'named', 'name'])
+
+    def test_a_segment_of_two_atoms_is_a_limit_of_the_bootstrap_subset(self):
+        # In the language `f(a; b c)` is a call whose second actual is an anonymous Structure of two fields. The
+        # bootstrap subset holds no such actual yet and says so; the form itself is not wrong.
+        with self.assertRaisesRegex(BootstrapError, 'outside the bootstrap subset'):
+            self.expr('f(a; b c)')
+
     def test_unsupported_forms_are_not_partially_accepted(self):
         for text in ['a b', 'f(1;;2)', 'a[1:2]', 'a ** b', '1 +', 'a[1)']:
             with self.subTest(text=text), self.assertRaises(BootstrapError):

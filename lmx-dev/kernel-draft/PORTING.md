@@ -314,6 +314,29 @@ Array assign/resize/reserve и новые name/declaration записи пров
 смысл у семантического consumer, `---` сохраняет структурную роль. Непотребляемые данные
 разбираются как граф и не требуют имитации исполняемого тела.
 
+## Платформа: ветви `os`
+
+Прежнее ядро записывало платформу получателем `os` с ветвями `win:` и `default:` в четырёх модулях. Черновик держит
+различия в одном модуле `platform.lm2`: файл целиком записан получателем `os`, а `running_work`, `process_deadline`
+и `executor_mail` обращаются только к `Platform\...`. Ветвь выбирает затравка по явной цели перевода (`targetOs` в
+`bootstrap-check.json` или `--target-os`); невыбранная ветвь не связывается, не проверяется и не выдаётся в C. Ветвь
+`default` — POSIX, `win` — Win32 из тех же модулей прежнего ядра.
+
+| Прежний модуль и функция | Win32 | POSIX | Метод черновика |
+| --- | --- | --- | --- |
+| `lmx_platform.lm2`: `lmx_platform_clock_read` | `GetTickCount64` | `clock_gettime(CLOCK_MONOTONIC)`, миллисекунды | `Platform\clock\read` |
+| `lmx_platform.lm2`: `lmx_platform_deadline_arm/disarm/body` | `CreateEventW`, `CreateThread`, `WaitForSingleObject(event, wait_ms)` | mutex, condition, `pthread_cond_timedwait` | `ProcessDeadline\bound\arm/disarm`, `execution\watch`: поток через `Platform\carrier/launch/joining`, атомарный флаг `signaled`, цикл `Platform\pause\milliseconds` не длиннее 10 мс. Mutex, condition, событие и абсолютное время не переносятся: замок есть только у почты (OPUS-PLAN-FIRST-B4-20261206-S15) |
+| `lmx_manager_running_lane.lm2`: `thread_start`, `thread_join`, `thread_id` | `CreateThread`, `WaitForSingleObject` + `CloseHandle`, `GetCurrentThreadId` | `pthread_create`, `pthread_join`, `pthread_self` | `Platform\launch\start`, `Platform\joining\join`, `Platform\thread\id`; хранилище дескриптора даёт `Platform\carrier\create` |
+| `lmx_manager_running_lane.lm2`: `thread_running` | `WaitForSingleObject(handle, 0) = WAIT_TIMEOUT` | флаг завершения под mutex | `RunningWork\value\running`: атомарный `finished` с acquire, запись `status`, затем `finished` с release |
+| `lmx_manager_running_lane.lm2`: `pause_ms`; `lmx_manager_running.lm2`: `lane_pause` | `Sleep` | `nanosleep` | `Platform\pause\milliseconds` (ноль миллисекунд уступает процессор через `Platform\running\yield`) |
+| `lmx_manager_running.lm2`: `lane_start/reap/join` | `CreateThread` на запись расписания, `WaitForSingleObject(lane, 0)` | `pthread_*` | расписание и справедливый обход остались в `manager_running.lm2` и `running_lane.lm2`, поток исполнения — `RunningWork` |
+| `lmx_root.lm2`: `lmx_root_os_cwd` | `_getcwd` (`<direct.h>`) | `getcwd` (`<unistd.h>`) | `Platform\directory\current` |
+| `lmx_root.lm2`: `lmx_root_os_mkdir` | `_mkdir` | `mkdir` | в черновике не используется; прежний механизм не потерян, он ждёт потребителя (каталог журнала хоста) |
+
+Имена полей нативной записи `ExecutorExitFields` — `standard_output` и `standard_error`: на Windows `stdout` и `stderr`
+являются макросами C, и поля с такими именами не компилируются. Поля графа называются по-прежнему `code`, `stdout`,
+`stderr` (три используемых поля exit); имена членов C — только запись нативного вида.
+
 ## Полная опись
 
 JSON содержит все **78 runtime-модулей**, включая пока не описанные части parser, binding,

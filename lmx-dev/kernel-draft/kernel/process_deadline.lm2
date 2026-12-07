@@ -1,4 +1,3 @@
-include: "<pthread.h>"
 include: "<stdio.h>"
 
 ProcessDeadline:
@@ -25,7 +24,7 @@ ProcessDeadline:
             fields\armed := RuntimeRecords\flag\make(arena; 0)
             if: RuntimeRecords\fields\complete(item) = 0
                 return: 0
-            @c.pthread_t: handle c.malloc(c.sizeof(c.pthread_t))
+            @: handle Platform\carrier\create()
             if: handle = 0
                 return: 0
             @Entry: entry @execution\watch
@@ -35,7 +34,7 @@ ProcessDeadline:
                 return: 0
             \fields\thread := handle
             \fields\callback := callback
-            if: c.pthread_create(handle; c.NULL; c.lmx_callback_posix; callback) != 0
+            if: Platform\launch\start(handle; callback) != 0
                 \fields\thread := 0
                 \fields\callback := 0
                 c.lmx_callback_release(callback)
@@ -54,12 +53,12 @@ ProcessDeadline:
             @c.ProcessDeadlineFields: fields (cast: (@c.ProcessDeadlineFields) item\storage)
             if: \fields\armed = 0
                 return: 0
-            @c.pthread_t: handle (cast: (@c.pthread_t) \fields\thread)
+            @: handle (cast: (@) \fields\thread)
             @c.LmxCallback: callback (cast: (@c.LmxCallback) \fields\callback)
             if: handle = 0 || callback = 0
                 return: 1
             c.__atomic_store_n(fields\signaled; 1; c.__ATOMIC_RELEASE)
-            if: c.pthread_join(\handle; c.NULL) != 0
+            if: Platform\joining\join(handle) != 0
                 return: 1
             c.lmx_callback_release(callback)
             c.free(handle)

@@ -91,7 +91,7 @@ ExecutorMailCheck:
         @c.lmx: wrong_graph (cast: (@c.lmx) \wrong_message\graph)
         @c.ExecutorEnvelopeFields: wrong_fields (cast: (@c.ExecutorEnvelopeFields) wrong_graph\storage)
         @c.ExecutorExitFields: wrong (cast: (@c.ExecutorExitFields) wrong_fields\payload\storage)
-        wrong\code := (cast: (@int) wrong\stdout)
+        wrong\code := (cast: (@int) wrong\standard_output)
         @c.lmx: other_sender ExecutorMail\reply\send(launch; 73; "wrong"; 5U; 0; 0U)
         @c.MessageFields: other_message Message\reference\fields(other_sender)
         if: other_message = 0

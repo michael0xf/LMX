@@ -1,7 +1,6 @@
 include: "<stdio.h>"
 include: "<stdlib.h>"
 include: "<string.h>"
-include: "<unistd.h>"
 
 ExecutorMail:
     text:
@@ -26,7 +25,7 @@ ExecutorMail:
             @char: buffer (cast: (@char) c.calloc(4096U; 1U))
             if: buffer = 0
                 return: 0
-            if: c.getcwd(buffer; 4096U) = 0
+            if: Platform\directory\current(buffer; 4096U) = 0
                 c.free(buffer)
                 return: 0
             @c.lmx: branch RuntimeRecords\shape\create(arena; 0; c.sizeof(c.ExecutorEnvironmentFields) / c.sizeof(@))
@@ -129,8 +128,8 @@ ExecutorMail:
                 return: 0
             @c.ExecutorExitFields: fields (cast: (@c.ExecutorExitFields) payload\storage)
             fields\code := RuntimeRecords\flag\make(arena; code)
-            fields\stdout := text\create(arena; payload; output; output_count)
-            fields\stderr := text\create(arena; payload; error; error_count)
+            fields\standard_output := text\create(arena; payload; output; output_count)
+            fields\standard_error := text\create(arena; payload; error; error_count)
             if: RuntimeRecords\fields\complete(payload) = 0
                 return: 0
             return: payload
@@ -215,7 +214,7 @@ ExecutorMail:
             @c.ExecutorExitFields: expected (cast: (@c.ExecutorExitFields) model\storage)
             if: Retention\descriptor\read(arena; (cast: (@byte) actual\code)) != Types\owner\integer(arena) || Retention\descriptor\read(arena; (cast: (@byte) expected\code)) != Types\owner\integer(arena)
                 return: 0
-            if: characters\valid(arena; actual\stdout) = 0 || characters\valid(arena; actual\stderr) = 0 || characters\valid(arena; expected\stdout) = 0 || characters\valid(arena; expected\stderr) = 0
+            if: characters\valid(arena; actual\standard_output) = 0 || characters\valid(arena; actual\standard_error) = 0 || characters\valid(arena; expected\standard_output) = 0 || characters\valid(arena; expected\standard_error) = 0
                 return: 0
             return: payload
     output:
@@ -225,8 +224,8 @@ ExecutorMail:
         return: int
         write:
             @c.ExecutorExitFields: fields (cast: (@c.ExecutorExitFields) payload\storage)
-            @c.lmx: normal fields\stdout
-            @c.lmx: errors fields\stderr
+            @c.lmx: normal fields\standard_output
+            @c.lmx: errors fields\standard_error
             if: out != 0 && normal\length != 0U
                 if: c.fwrite(normal\storage; 1U; normal\length; out) != normal\length
                     return: 1

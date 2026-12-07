@@ -289,7 +289,7 @@ layout:
         @c.lmx: workingDirectory
     ExecutorExitFields:
         @int: code
-        @c.lmx: stdout
-        @c.lmx: stderr
+        @c.lmx: standard_output
+        @c.lmx: standard_error
 end: layout
 sys\c\layout:

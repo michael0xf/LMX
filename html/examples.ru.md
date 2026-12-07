@@ -193,4 +193,4 @@
 
 - [План производства через GNU GLPK](../docs/spec/examples/external_gpl_operators/README.md#план-производства-через-gnu-glpk) — оператор получает матрицу ограничений, запасы, типы переменных и лимит времени в одной группе аргумента.
 - [Минимальный разрез сети через igraph](../docs/spec/examples/external_gpl_operators/README.md#минимальный-разрез-сети-через-igraph) — оператор принимает вершины по имени или номеру и пропускные способности рёбер.
-- [run.py на GitHub](https://github.com/michael0xf/LMX/blob/main/docs/spec/examples/external_gpl_operators/run.py) — исполняемый пример на Python: общий группировщик выражений вызывает нативные GLPK и igraph. Установка зависимостей описана в [README](../docs/spec/examples/external_gpl_operators/README.md#воспроизведение).
+- [run.py](../docs/spec/examples/external_gpl_operators/run.py) — исполняемый пример на Python: общий группировщик выражений вызывает нативные GLPK и igraph. Установка зависимостей описана в [README](../docs/spec/examples/external_gpl_operators/README.md#воспроизведение).

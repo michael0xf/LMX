@@ -193,4 +193,4 @@ The depth input, its evaluation and its use in ordinary or operator calls.
 
 - [Production planning with GNU GLPK (Russian)](../docs/spec/examples/external_gpl_operators/README.md#план-производства-через-gnu-glpk) — an operator receives constraints, resource amounts, variable types and a time limit in one argument group.
 - [Minimum network cut with igraph (Russian)](../docs/spec/examples/external_gpl_operators/README.md#минимальный-разрез-сети-через-igraph) — an operator receives vertices by name or number and edge capacities.
-- [run.py on GitHub](https://github.com/michael0xf/LMX/blob/main/docs/spec/examples/external_gpl_operators/run.py) — a runnable Python example: the shared expression grouper calls native GLPK and igraph. See the [README (Russian)](../docs/spec/examples/external_gpl_operators/README.md#воспроизведение) for dependencies.
+- [run.py](../docs/spec/examples/external_gpl_operators/run.py) — a runnable Python example: the shared expression grouper calls native GLPK and igraph. See the [README (Russian)](../docs/spec/examples/external_gpl_operators/README.md#воспроизведение) for dependencies.

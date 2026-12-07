@@ -65,10 +65,10 @@ ExecutorMailCheck:
         @lmx: graph (cast: (@lmx) \r0\graph)
         if: graph\length != 0U || graph\parent != 0
             return: 2
-        # the settings go through R0's own service, where R0 registered itself at open (the stub is registered nowhere):
-        # with R0 unregistered the service does not find it, releases the letter's arena and the post is refused
-        @lmx: service (cast: (@lmx) \fields\service)
-        if: service = 0 || Service\service_address_to_ref_lmx\find(service thread) != thread || \r0\service != service
+        # the settings go through the stub's registry of its children, which lists R0 since its publication:
+        # with R0 not listed the registry does not find it, releases the letter's arena and the post is refused
+        @lmx: service Thread\item_to_ref_lmx\service(parent)
+        if: service = 0 || Service\service_address_to_ref_lmx\find(service thread) != thread || \r0\service != 0
             return: 28
         @@char: lost_argv (cast: (@@char) Memory\count_size\allocate(1U sizeof(@)))
         if: lost_argv = 0
@@ -79,7 +79,7 @@ ExecutorMailCheck:
             return: 30
         int: lost ExecutorMail\item_argc_argv\post(launch 1 lost_argv)
         Memory\address\free(lost_argv)
-        if: lost = 0 || ThreadMail\item_queue_to_size_t\count(thread Post\lane\inbox) != 0U || Service\arena_service_target_target_arena\register(arena service thread arena) != Service\status\ok
+        if: lost = 0 || ThreadMail\item_queue_to_size_t\count(thread Post\lane\inbox) != 0U || Service\arena_service_target_target_arena\register(parent_arena service thread arena) != Service\status\ok
             return: 31
         # an envelope and its settings take a payload of their own arena: the message is published and freed with it
         @lmx: foreign RuntimeRecords\arena_parent_count\create_shape(parent_arena 0 1U)

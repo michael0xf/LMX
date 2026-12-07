@@ -68,6 +68,27 @@ RunningCheck:
             \written := isolation
             \result := 0
             return: 0
+        ---
+    lexical:
+        @lmx: lexical
+        return: int
+        drain:
+            # the body of a child that finishes once it has no children left
+            @lmx: current Thread\ref_lmx\current()
+            @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(current)
+            if: fields = 0 || lexical != 0
+                return: 1
+            if: Thread\item_to_size_t\count(current) = 0U
+                Memory\flag_value\store(fields\success 1)
+            return: 0
+        complete:
+            @lmx: current Thread\ref_lmx\current()
+            @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(current)
+            if: fields = 0 || lexical != 0
+                return: 1
+            Memory\flag_value\store(fields\success 1)
+            return: 0
+        ---
     return: int
     run:
         size_t: before Clock\size_t\now()
@@ -129,6 +150,9 @@ RunningCheck:
         int: nested_result nested_check()
         if: nested_result != 0
             return: nested_result
+        int: lane_result lane_tree()
+        if: lane_result != 0
+            return: lane_result
         Platform\text\line("kernel running lanes, TLS, clocks and deadline disarm: PASS")
         return: 0
     nested_check:
@@ -158,6 +182,40 @@ RunningCheck:
             return: 26
         if: Ownership\arena\release(child_arena) != 0 || Ownership\arena\release(parent_arena) != 0 || Ownership\arena\release(canonical) != 0
             return: 27
+        return: 0
+    lane_tree:
+        # a child on its own OS lane drives its grandchild in its own step: the grandchild finishes there and the child settles it
+        @KernelArena: canonical Message\chunk_size\open(4096U)
+        @KernelArena: parent_arena Message\canonical_chunk_size\open(canonical 4096U)
+        @KernelArena: child_arena Message\canonical_chunk_size\open(canonical 4096U)
+        @KernelArena: grand_arena Message\canonical_chunk_size\open(canonical 4096U)
+        if: canonical = 0 || parent_arena = 0 || child_arena = 0 || grand_arena = 0
+            return: 30
+        @lmx: parent Thread\arena_graph_limit\create(parent_arena Graph\arena_parent_count\create(parent_arena 0 0U) 100000U)
+        @lmx: child Thread\arena_graph_limit\create(child_arena Graph\arena_parent_count\create(child_arena 0 0U) 100000U)
+        @lmx: grandchild Thread\arena_graph_limit\create(grand_arena Graph\arena_parent_count\create(grand_arena 0 0U) 100000U)
+        if: parent = 0 || child = 0 || grandchild = 0 || Thread\arena_parent_child\add(parent_arena parent child) != 0 || Thread\arena_parent_child\add(child_arena child grandchild) != 0
+            return: 31
+        if: Thread\item_entry\bind(child lexical\drain) != 0 || Thread\item_entry\bind(grandchild lexical\complete) != 0
+            return: 32
+        @lmx: schedule Thread\item_to_ref_lmx\schedule(child)
+        if: Schedule\item_now\wait(schedule Clock\ulong\now()) != 0 || RunningLane\arena_schedule\start(child_arena schedule) != 0
+            return: 33
+        size_t: bound Clock\size_t\now() + 2000U
+        while: RunningLane\schedule\ended(schedule) = 0
+            if: Clock\deadline_now_to_int\passed(bound Clock\size_t\now()) != 0
+                return: 34
+            Platform\ms\milliseconds(1U)
+        # the join makes the writes of the lane visible here
+        if: RunningLane\schedule\join(schedule) != 0
+            return: 35
+        @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(child)
+        if: Memory\flag\load(fields\success) != 1 || Thread\item_to_size_t\count(child) != 0U || \fields\turn < 2U
+            return: 36
+        if: Thread\parent_child\remove(parent child) != 0 || ThreadMail\arena_item\close(child_arena child) != 0 || ThreadMail\arena_item\close(parent_arena parent) != 0
+            return: 37
+        if: Ownership\arena\release(child_arena) != 0 || Ownership\arena\release(parent_arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 38
         return: 0
     expired:
         @KernelArena: arena Arena\chunk_size\create(4096U)

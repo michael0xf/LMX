@@ -78,10 +78,7 @@ layout:
         @@: parent
         @@: arena
         @@: thread
-        @@: service
-        @@: orphans
         @@: root_token
-        @@: world
         @size_t: close_limit
         @int: state
     ReservationFields:
@@ -146,6 +143,7 @@ layout:
         @ulong: limit
         @int: state
         @@: lane
+        @@: body
     ManagerFields:
         @@: owner
         @size_t: cursor

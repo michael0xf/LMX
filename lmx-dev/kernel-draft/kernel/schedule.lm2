@@ -23,6 +23,7 @@ Schedule:
             fields\limit := RuntimeRecords\arena_value_to_ref_ulong\make(arena limit)
             fields\state := RuntimeRecords\arena_value_to_ref_int\make(arena state\idle)
             fields\lane := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+            fields\body := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
             if: RuntimeRecords\item\complete(result) = 0
                 return: 0
             return: result

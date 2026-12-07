@@ -29,9 +29,9 @@ ExecutorCheck:
         @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
         if: \roots\owner != item || \roots\thread != item || \roots\opened != 1
             Platform\code\exit(206)
-        # the stub is registered nowhere; R0 is registered in its own service, as the former open registered it
-        @lmx: service (cast: (@lmx) \fields\service)
-        if: service = 0 || Service\service_address_to_ref_lmx\find(service item) != item || \thread\service != service || \stub\service != 0 || Service\service_to_size_t\count(service) != 1U
+        # R0 was published as any child is: the stub's registry of its children lists it, and R0 has no children yet and no registry
+        @lmx: service Thread\item_to_ref_lmx\service(parent)
+        if: service = 0 || Service\service_address_to_ref_lmx\find(service item) != item || \thread\service != 0 || Service\service_to_size_t\count(service) != 1U
             Platform\code\exit(240)
         @@: result RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
         @lmx: token ExecutionRoots\arena_value\retain(arena, (cast: (@byte) result))
@@ -49,8 +49,9 @@ ExecutorCheck:
         @lmx: child_graph (cast: (@lmx) \child_fields\graph)
         if: child_graph = graph || child_graph\parent != 0 || graph\length != 0U || child_graph\length != 0U
             Platform\code\exit(211)
-        # a published child is registered where its parent is registered: in R0's service, with no registry argument at reserve
-        if: Service\service_address_to_ref_lmx\find(service child) != child || \child_fields\service != service || Service\service_to_size_t\count(service) != 2U
+        # a published child is listed in its parent's registry of its own children, made at this first publication; none is inherited
+        @lmx: own Thread\item_to_ref_lmx\service(item)
+        if: own = 0 || Service\service_address_to_ref_lmx\find(own child) != child || Service\service_to_size_t\count(own) != 1U || Service\service_address_to_ref_lmx\find(service child) != 0 || Service\service_to_size_t\count(service) != 1U || \child_fields\service != 0
             Platform\code\exit(241)
         if: Thread\item_to_int\enter(child) != 0
             Platform\code\exit(212)
@@ -59,7 +60,7 @@ ExecutorCheck:
             Platform\code\exit(213)
         if: Settle\item_arena_now\children(item, arena, base + 12U) != 0 || Thread\item_to_size_t\count(item) != 0U || \result != 0
             Platform\code\exit(214)
-        if: Service\service_to_size_t\count(service) != 1U || Service\service_address_to_ref_lmx\find(service item) != item
+        if: Service\service_to_size_t\count(own) != 0U || Service\service_to_size_t\count(service) != 1U || Service\service_address_to_ref_lmx\find(service item) != item
             Platform\code\exit(242)
         if: Thread\item_to_int\enter(item) != 0
             Platform\code\exit(215)
@@ -75,7 +76,7 @@ ExecutorCheck:
             Platform\code\exit(218)
         if: Settle\item_arena_now\children(item, arena, base + 22U) != 0 || Thread\item_to_size_t\count(item) != 0U || \result != child
             Platform\code\exit(219)
-        if: Service\service_to_size_t\count(service) != 1U || Service\service_address_to_ref_lmx\find(service item) != item
+        if: Service\service_to_size_t\count(own) != 0U || Service\service_to_size_t\count(service) != 1U || Service\service_address_to_ref_lmx\find(service item) != item
             Platform\code\exit(243)
         if: Arena\arena_address\owns_value(arena, (cast: (@byte) child)) = 0 || Thread\item_to_ref_KernelArena\arena(child) != 0
             Platform\code\exit(220)
@@ -94,14 +95,14 @@ ExecutorCheck:
         @ManagerFields: scheduler_fields Manager\item_to_ref_ManagerFields\fields(scheduler)
         if: Manager\item_to_int\init(scheduler) != Manager\status\ok || \scheduler_fields\owner != 0
             Platform\code\exit(225)
-        # a close whose checks fail changes nothing: R0 that is not registered in its service is refused before R0 is stopped,
-        # its mailbox closed or anything unregistered (the close checks all its steps first, R7)
+        # a close whose checks fail changes nothing: R0 that is not listed in the stub's registry is refused before R0 is stopped,
+        # its mailbox closed or anything removed (the close checks all its steps first, R7)
         int: running_before Thread\item_to_int\running(item)
         if: Service\service_target\unregister(service item) != Service\status\ok
             Platform\code\exit(246)
         if: Executor\item_to_int\close(launch) = 0 || \fields\state != Executor\state\opened || \thread\mail = 0 || \stub\mail = 0 || Thread\parent_child\contains(parent item) = 0 || \fields\root_token = 0 || Thread\item_to_int\running(item) != running_before
             Platform\code\exit(247)
-        if: Service\arena_service_target_target_arena\register(arena service item arena) != Service\status\ok
+        if: Service\arena_service_target_target_arena\register(parent_arena service item arena) != Service\status\ok
             Platform\code\exit(248)
         # the same for the final releases: a token held in the parent arena refuses the close before anything changes
         @@: held RuntimeRecords\arena_value_to_ref_ref\make(parent_arena 0)
@@ -114,4 +115,109 @@ ExecutorCheck:
             Platform\code\exit(249)
         if: Executor\item_to_int\close(launch) != 0
             Platform\code\exit(223)
+        tree()
+        orphaned()
+        unanswered()
         Platform\text\line("kernel executor: PASS")
+    tree:
+        # R0 -> child -> grandchild without own lanes: the grandchild gets turns in the ordinary work of the tree, and its parent
+        # settles it when it has finished, before the tree is closed
+        @lmx: launch Executor\chunk_size_turn_limit_close_limit\open(8192U 100000U 10000U)
+        if: launch = 0
+            Platform\code\exit(101)
+        @ExecutorFields: fields Executor\item_to_ref_ExecutorFields\fields(launch)
+        @KernelArena: arena (cast: (@KernelArena) \fields\arena)
+        @KernelArena: canonical (cast: (@KernelArena) \fields\canonical)
+        @lmx: item (cast: (@lmx) \fields\thread)
+        @ThreadFields: root Thread\item_to_ref_ThreadFields\fields(item)
+        @lmx: graph (cast: (@lmx) \root\graph)
+        @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule(item))
+        ulong: base \slot\started
+        @KernelArena: child_arena Message\canonical_chunk_size\open(canonical 8192U)
+        if: Thread\item_to_int\enter(item) != 0
+            Platform\code\exit(102)
+        @lmx: child Child\parent_source_arena_child_arena_result_graph_eternal_roots_limit\reserve(item arena child_arena 0 graph 0 100000U)
+        if: child = 0 || Thread\item_to_int\leave(item) != 0 || Turn\item_now_body_status\finish(item, base + 1U, 0) != 0
+            Platform\code\exit(103)
+        @ThreadFields: child_fields Thread\item_to_ref_ThreadFields\fields(child)
+        @lmx: child_graph (cast: (@lmx) \child_fields\graph)
+        @KernelArena: grand_arena Message\canonical_chunk_size\open(canonical 8192U)
+        @@: grand_result RuntimeRecords\arena_value_to_ref_ref\make(child_arena 0)
+        if: Thread\item_to_int\enter(child) != 0
+            Platform\code\exit(104)
+        @lmx: grandchild Child\parent_source_arena_child_arena_result_graph_eternal_roots_limit\reserve(child child_arena grand_arena grand_result child_graph 0 100000U)
+        if: grandchild = 0 || Thread\item_to_int\leave(child) != 0 || Turn\item_now_body_status\finish(child, base + 2U, 0) != 0
+            Platform\code\exit(105)
+        # each parent lists its own children: the grandchild is in the child's registry and not in R0's
+        if: Service\service_address_to_ref_lmx\find(Thread\item_to_ref_lmx\service(child) grandchild) != grandchild || Service\service_address_to_ref_lmx\find(Thread\item_to_ref_lmx\service(item) grandchild) != 0
+            Platform\code\exit(106)
+        @ThreadFields: grand_fields Thread\item_to_ref_ThreadFields\fields(grandchild)
+        if: Executor\item_entry_ticks_now\step(launch 0 1U base + 3U) != 0 || \child_fields\turn != 2U || \grand_fields\turn != 1U || \grand_result != grandchild
+            Platform\code\exit(107)
+        if: Thread\item_entry\bind(grandchild ThreadCheck\bindings\success) != 0
+            Platform\code\exit(108)
+        if: Executor\item_entry_ticks_now\step(launch 0 1U base + 4U) != 0 || Thread\item_to_size_t\count(child) != 0U || \grand_result != 0 || Thread\item_to_size_t\count(item) != 1U
+            Platform\code\exit(109)
+        if: Executor\item_to_int\close(launch) != 0
+            Platform\code\exit(110)
+        ---
+    orphaned:
+        # an orphan held by a child of R0 is served in that child's step: the orphan's limit stops it, its own limit makes it ready
+        # and the next step reclaims it
+        @lmx: launch Executor\chunk_size_turn_limit_close_limit\open(8192U 100000U 10000U)
+        if: launch = 0
+            Platform\code\exit(111)
+        @ExecutorFields: fields Executor\item_to_ref_ExecutorFields\fields(launch)
+        @KernelArena: arena (cast: (@KernelArena) \fields\arena)
+        @KernelArena: canonical (cast: (@KernelArena) \fields\canonical)
+        @lmx: item (cast: (@lmx) \fields\thread)
+        @ThreadFields: root Thread\item_to_ref_ThreadFields\fields(item)
+        @lmx: graph (cast: (@lmx) \root\graph)
+        @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule(item))
+        ulong: base \slot\started
+        @KernelArena: owner_arena Message\canonical_chunk_size\open(canonical 8192U)
+        @KernelArena: previous_arena Message\canonical_chunk_size\open(canonical 8192U)
+        if: Thread\item_to_int\enter(item) != 0
+            Platform\code\exit(112)
+        @lmx: owner Child\parent_source_arena_child_arena_result_graph_eternal_roots_limit\reserve(item arena owner_arena 0 graph 0 100000U)
+        @lmx: previous Child\parent_source_arena_child_arena_result_graph_eternal_roots_limit\reserve(item arena previous_arena 0 graph 0 100000U)
+        if: owner = 0 || previous = 0 || Thread\item_to_int\leave(item) != 0 || Turn\item_now_body_status\finish(item, base + 1U, 0) != 0
+            Platform\code\exit(113)
+        @ThreadFields: previous_fields Thread\item_to_ref_ThreadFields\fields(previous)
+        @lmx: previous_graph (cast: (@lmx) \previous_fields\graph)
+        @KernelArena: orphan_arena Message\canonical_chunk_size\open(canonical 8192U)
+        if: Thread\item_to_int\enter(previous) != 0
+            Platform\code\exit(114)
+        @lmx: orphan Child\parent_source_arena_child_arena_result_graph_eternal_roots_limit\reserve(previous previous_arena orphan_arena 0 previous_graph 0 100U)
+        if: orphan = 0 || Thread\item_to_int\leave(previous) != 0 || Turn\item_now_body_status\finish(previous, base + 2U, 0) != 0
+            Platform\code\exit(115)
+        @lmx: ledger Orphan\arena_owner\create(owner_arena owner)
+        if: ledger = 0 || Orphan\ledger_child_now_limit\adopt(ledger, orphan, base + 5U, 10U) != 0
+            Platform\code\exit(116)
+        if: Service\service_address_to_ref_lmx\find(Thread\item_to_ref_lmx\service(owner) orphan) != orphan || Service\service_address_to_ref_lmx\find(Thread\item_to_ref_lmx\service(previous) orphan) != 0
+            Platform\code\exit(117)
+        @ThreadFields: orphan_fields Thread\item_to_ref_ThreadFields\fields(orphan)
+        if: Thread\item_ticks_now\step(owner, 1U, base + 15U) != 0 || Thread\item_to_int\running(orphan) != 0 || Thread\item_to_size_t\count(owner) != 1U
+            Platform\code\exit(118)
+        if: Thread\item_ticks_now\step(owner, 1U, base + 115U) != 0 || Memory\flag\load(orphan_fields\handoff_ready) != 1 || Thread\item_to_size_t\count(owner) != 1U
+            Platform\code\exit(119)
+        if: Thread\item_ticks_now\step(owner, 1U, base + 116U) != 0 || Thread\item_to_size_t\count(owner) != 0U || Orphan\ledger_to_size_t\count(ledger) != 0U
+            Platform\code\exit(120)
+        if: Executor\item_to_int\close(launch) != 0
+            Platform\code\exit(121)
+        ---
+    unanswered:
+        # R0 leaves its mark at each turn; no stub step answers it here, so after its limit R0 stops itself
+        @lmx: launch Executor\chunk_size_turn_limit_close_limit\open(8192U 1000U 10000U)
+        if: launch = 0
+            Platform\code\exit(122)
+        @ExecutorFields: fields Executor\item_to_ref_ExecutorFields\fields(launch)
+        @lmx: item (cast: (@lmx) \fields\thread)
+        @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule(item))
+        ulong: base \slot\started
+        if: Thread\item_ticks_now\step(item, 1U, base + 1U) != 0 || Thread\item_to_int\running(item) != 1
+            Platform\code\exit(123)
+        if: Thread\item_ticks_now\step(item, 1U, base + 1001U) != 0 || Thread\item_to_int\running(item) != 0
+            Platform\code\exit(124)
+        if: Executor\item_to_int\close(launch) != 0
+            Platform\code\exit(125)

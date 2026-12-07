@@ -80,7 +80,6 @@ Child:
             @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(parent)
             if: fields = 0 || arena = 0
                 return: status\invalid
-            @lmx: registry Thread\item_to_ref_lmx\service(parent)
             @lmx: row (cast: (@lmx) \fields\prepared)
             while: row != 0
                 @ReservationFields: entry (cast: (@ReservationFields) row\storage)
@@ -91,13 +90,10 @@ Child:
                     return: status\invalid
                 if: Thread\arena_parent_child\addable(arena parent child) != 0
                     return: status\invalid
-                if: registry != 0 && Service\arena_service_target_target_arena\registrable(arena registry child child_arena) != 0
-                    return: status\invalid
                 row := (cast: (@lmx) \entry\next)
             return: status\ok
         provide:
             @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(parent)
-            @lmx: registry Thread\item_to_ref_lmx\service(parent)
             size_t: rows 0U
             @lmx: counted (cast: (@lmx) \fields\prepared)
             while: counted != 0
@@ -106,30 +102,20 @@ Child:
                 counted := (cast: (@lmx) \counted_entry\next)
             if: rows = 0U
                 return: status\ok
-            # the first change of a publication is the reservation of the room of every row: the capacity of the members array and of the
-            # registry; it allocates and changes no visible state (length, content, links), so the rows below find their room ready
-            @lmx: children Thread\item_to_ref_lmx\children(parent)
-            if: Arrays\arena_item_count\reserve(arena, children, children\length + rows) != 0
+            # the first change of a publication is the reservation of the room of every row, in Thread.children and in the registry of
+            # the parent's children (made at its first publication); it changes no membership, so the rows below find their room ready
+            if: Thread\arena_parent_count\reserve(arena parent rows) != Thread\status\ok
                 return: status\invalid
-            if: registry != 0
-                @ServiceFields: registry_fields Service\service_to_ref_ServiceFields\fields(registry)
-                if: Service\arena_service_need\reserve(arena, registry, \registry_fields\count + rows) != Service\status\ok
-                    return: status\invalid
-                ---
             return: status\ok
         commit:
             @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(parent)
-            @lmx: registry Thread\item_to_ref_lmx\service(parent)
             @lmx: row (cast: (@lmx) \fields\prepared)
             while: row != 0
                 @ReservationFields: entry (cast: (@ReservationFields) row\storage)
                 @lmx: next (cast: (@lmx) \entry\next)
                 @lmx: child (cast: (@lmx) \entry\thread)
-                @KernelArena: child_arena (cast: (@KernelArena) \entry\arena)
                 # the room is reserved by provide; what can still run out of memory is the record of a registration (see DECISIONS)
                 if: Thread\arena_parent_child\append(arena parent child) != 0
-                    return: status\invalid
-                if: registry != 0 && Service\arena_service_target_target_arena\place(arena registry child child_arena) != 0
                     return: status\invalid
                 @ThreadFields: child_fields Thread\item_to_ref_ThreadFields\fields(child)
                 @@: result (cast: (@@) \entry\result)

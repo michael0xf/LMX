@@ -302,13 +302,13 @@ ThreadCheck:
             if: ExecutionRoots\arena_token\release(child_arena token) != 0
                 return: 104
             # a registration that is not there refuses the pair in the same way
-            @lmx: registry Service\arena\create(parent_arena)
-            if: registry = 0
+            @lmx: registry Thread\item_to_ref_lmx\service(parent)
+            if: registry = 0 || Service\service_target\unregister(registry child) != Service\status\ok
                 return: 105
-            \fields\service := registry
             if: Settle\parent_parent_arena_child_now\one(parent parent_arena child 130U) != Settle\status\invalid || \fields\mail = 0 || \fields\parent != parent || Thread\parent_child\contains(parent child) = 0
                 return: 106
-            \fields\service := 0
+            if: Service\arena_service_target_target_arena\register(parent_arena registry child child_arena) != Service\status\ok
+                return: 108
             # with nothing refusing, the pair finishes: the arena of the child is released with it
             if: Settle\parent_parent_arena_child_now\one(parent parent_arena child 130U) != Settle\status\ok || Thread\item_to_size_t\count(parent) != 0U
                 return: 107

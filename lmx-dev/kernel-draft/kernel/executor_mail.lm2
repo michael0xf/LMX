@@ -112,7 +112,9 @@ ExecutorMail:
             if: letter = 0
                 Ownership\arena\release(donor)
                 return: 1
-            int: result Service\service_address_letter_letter_arena\post((cast: (@lmx) \fields\service), \fields\thread, letter, donor)
+            # R0 is a child of the stub, and the stub's registry of its children is where it is found
+            @lmx: registry Thread\item_to_ref_lmx\service((cast: (@lmx) \fields\parent))
+            int: result Service\service_address_letter_letter_arena\post(registry, \fields\thread, letter, donor)
             if: result != Service\status\ok
                 if: result != Service\status\missing
                     Ownership\arena\release(donor)

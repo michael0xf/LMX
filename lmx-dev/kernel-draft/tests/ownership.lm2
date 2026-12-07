@@ -45,7 +45,6 @@ OwnershipCheck:
         return: int
         thread:
             @lmx: item arena_to_ref_lmx\owner(arena)
-            Thread\item_to_int\finish(item)
             Thread\item_to_int\leave(item)
             @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(item)
             if: \fields\mail != 0 && ThreadMail\arena_item\close(arena item) != 0
@@ -384,12 +383,13 @@ OwnershipCheck:
             if: Thread\arena_parent_child\add(root_arena root previous) != 0 || Thread\arena_parent_child\add(root_arena root owner) != 0 || Thread\arena_parent_child\add(old_arena previous child) != 0
                 return: 702
             @lmx: ledger Orphan\arena_owner\create(new_arena owner)
-            @lmx: registry Service\arena\create(new_arena)
-            if: ledger = 0 || registry = 0 || Orphan\ledger_child_registry_now_limit\adopt(ledger child registry 100U 10U) != 0
+            if: ledger = 0 || Orphan\ledger_child_now_limit\adopt(ledger child 100U 10U) != 0
                 return: 703
             if: Thread\item_to_ref_lmx\parent(child) != owner || Thread\parent_child\contains(previous child) != 0 || Thread\item_to_size_t\count(previous) != 0U || Thread\item_to_size_t\count(owner) != 1U || Thread\item_to_size_t\count(root) != 2U
                 return: 704
-            if: Orphan\ledger_to_size_t\count(ledger) != 1U || Orphan\ledger_to_size_t\reclaimed(ledger) != 0U || Service\service_address_to_ref_lmx\find(registry child) != child
+            # the adopted child moves from the registry of its previous parent into the registry of its owner
+            @lmx: registry Thread\item_to_ref_lmx\service(owner)
+            if: Orphan\ledger_to_size_t\count(ledger) != 1U || Orphan\ledger_to_size_t\reclaimed(ledger) != 0U || Service\service_address_to_ref_lmx\find(registry child) != child || Service\service_to_size_t\count(Thread\item_to_ref_lmx\service(previous)) != 0U
                 return: 705
             if: Thread\item_now_deadline\request(child 101U 0U) != 0 || Thread\item_to_int\leave(child) != 0
                 return: 706
@@ -425,10 +425,8 @@ OwnershipCheck:
             @ThreadFields: third_fields Thread\item_to_ref_ThreadFields\fields(third)
             if: Service\arena_service_target_target_arena\register(new_arena registry third third_arena) != Service\status\ok
                 return: 725
-            \third_fields\service := 0
-            if: Orphan\ledger_child_registry_now_limit\adopt(ledger third registry 300U 1000U) = 0 || Thread\item_to_ref_lmx\parent(third) != previous || Thread\item_index\at(previous 0U) != third || Thread\item_index\at(previous 1U) != fourth || Thread\item_to_size_t\count(owner) != 0U || Orphan\ledger_to_size_t\count(ledger) != 0U || \third_fields\orphaned != 0
+            if: Orphan\ledger_child_now_limit\adopt(ledger third 300U 1000U) = 0 || Thread\item_to_ref_lmx\parent(third) != previous || Thread\item_index\at(previous 0U) != third || Thread\item_index\at(previous 1U) != fourth || Thread\item_to_size_t\count(owner) != 0U || Orphan\ledger_to_size_t\count(ledger) != 0U || \third_fields\orphaned != 0
                 return: 726
-            \third_fields\service := registry
             if: Service\service_target\unregister(registry third) != Service\status\ok || Thread\parent_child\remove(previous third) != 0 || Thread\parent_child\remove(previous fourth) != 0 || Service\service_to_size_t\count(registry) != 0U
                 return: 727
             if: arena_to_int\thread(third_arena) != 0 || arena_to_int\thread(fourth_arena) != 0
@@ -437,9 +435,9 @@ OwnershipCheck:
             if: second_arena = 0
                 return: 711
             @lmx: second arena_to_ref_lmx\owner(second_arena)
-            if: Thread\arena_parent_child\add(old_arena previous second) != 0 || Orphan\ledger_child_registry_now_limit\adopt(ledger second registry 200U 1000U) != 0
+            if: Thread\arena_parent_child\add(old_arena previous second) != 0 || Orphan\ledger_child_now_limit\adopt(ledger second 200U 1000U) != 0
                 return: 712
-            if: Orphan\ledger_to_int\release(ledger) != 0 || Orphan\ledger_to_size_t\count(ledger) != 0U || Thread\item_to_size_t\count(owner) != 1U || Thread\item_to_ref_lmx\parent(second) != owner || Thread\item_to_int\running(second) = 0
+            if: Orphan\owner\release(owner) != 0 || Orphan\ledger_to_size_t\count(ledger) != 0U || Thread\item_to_size_t\count(owner) != 1U || Thread\item_to_ref_lmx\parent(second) != owner || Thread\item_to_int\running(second) = 0
                 return: 713
             @ThreadFields: second_fields Thread\item_to_ref_ThreadFields\fields(second)
             if: \second_fields\orphaned != 0 || \second_fields\orphan_started != 0U || \second_fields\orphan_limit != 0U
@@ -593,15 +591,17 @@ OwnershipCheck:
             @lmx: registry Service\arena\create(parent_arena)
             if: registry = 0
                 return: 975
-            # the parent counts as registered in a registry and the child of the row as registered there already, so the registration of the
-            # row is refused. The publication itself leaves the prepared list as it is, and the turn drops the list itself, as the executor does
+            # the registry of the parent's children is full, so the registration of the row is refused. The publication itself leaves the
+            # prepared list as it is, and the turn drops the list itself, as the executor does
             \fields\service := registry
-            \first_fields\service := registry
+            @ServiceFields: listed Service\service_to_ref_ServiceFields\fields(registry)
+            \listed\count := (cast: (size_t) -1)
             if: Child\parent_arena\publishable(parent parent_arena) = 0 || (cast: (@lmx) \fields\prepared) = 0
                 return: 976
             int: finished Turn\item_now_body_status\finish(parent 5U 0)
+            \listed\count := 0U
             \fields\service := 0
-            if: finished != 1 || \fields\prepared != 0 || Thread\item_to_size_t\count(parent) != 0U || Service\service_to_size_t\count(registry) != 0U
+            if: finished != 1 || \fields\prepared != 0 || Thread\item_to_size_t\count(parent) != 0U
                 return: 977
             if: Service\service_to_int\release(registry) != 0 || arena_to_int\thread(parent_arena) != 0
                 return: 978
@@ -613,7 +613,7 @@ OwnershipCheck:
             @lmx: parent arena_to_ref_lmx\owner(parent_arena)
             @lmx: parent_graph Graph\arena_parent_count\create(parent_arena 0 0U)
             @lmx: registry Service\arena\create(parent_arena)
-            if: parent_graph = 0 || registry = 0 || Service\arena_service_target_target_arena\register(parent_arena registry parent parent_arena) != 0 || Thread\item_to_int\enter(parent) != 0
+            if: parent_graph = 0 || registry = 0 || Thread\item_to_int\enter(parent) != 0
                 return: 932
             @KernelArena: first_arena Message\canonical_chunk_size\open(canonical 8192U)
             @KernelArena: second_arena Message\canonical_chunk_size\open(canonical 8192U)
@@ -625,9 +625,11 @@ OwnershipCheck:
                 return: 934
             @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(parent)
             @lmx: head (cast: (@lmx) \fields\prepared)
+            # the parent's registry of its children, set up by hand so that one row can be listed in it already
+            \fields\service := registry
             if: Service\arena_service_target_target_arena\register(parent_arena registry first first_arena) != 0
                 return: 936
-            if: Child\parent_arena\publishable(parent parent_arena) = 0 || Child\parent_arena\publish(parent parent_arena) = 0 || Thread\item_to_size_t\count(parent) != 0U || Service\service_to_size_t\count(registry) != 2U || Thread\item_to_ref_lmx\service(second) != 0
+            if: Child\parent_arena\publishable(parent parent_arena) = 0 || Child\parent_arena\publish(parent parent_arena) = 0 || Thread\item_to_size_t\count(parent) != 0U || Service\service_to_size_t\count(registry) != 1U || Service\service_address_to_ref_lmx\find(registry second) != 0
                 return: 937
             if: (cast: (@lmx) \fields\prepared) != head || Service\service_target\unregister(registry first) != 0
                 return: 938
@@ -647,12 +649,13 @@ OwnershipCheck:
                 return: 939
             if: Thread\item_to_size_t\count(parent) != 2U || Thread\item_to_ref_lmx\parent(first) != parent || Thread\item_to_ref_lmx\parent(second) != parent || Thread\item_index\at(parent 0U) != first || Thread\item_index\at(parent 1U) != second
                 return: 940
-            if: Service\service_to_size_t\count(registry) != 3U || Service\service_address_to_ref_lmx\find(registry first) != first || Service\service_address_to_ref_lmx\find(registry second) != second || Thread\item_to_ref_lmx\service(first) != registry || Thread\item_to_ref_lmx\service(second) != registry
+            # both children are listed in the parent's registry and have no registry of their own: none is inherited
+            if: Service\service_to_size_t\count(registry) != 2U || Service\service_address_to_ref_lmx\find(registry first) != first || Service\service_address_to_ref_lmx\find(registry second) != second || Thread\item_to_ref_lmx\service(first) != 0 || Thread\item_to_ref_lmx\service(second) != 0
                 return: 941
-            if: Service\service_target\unregister(registry first) != 0 || Service\service_target\unregister(registry second) != 0 || Service\service_target\unregister(registry parent) != 0 || Service\service_to_int\release(registry) != 0
-                return: 942
             if: Thread\parent_child\remove(parent first) != 0 || Thread\parent_child\remove(parent second) != 0
                 return: 943
+            if: Service\service_to_size_t\count(registry) != 0U || Service\service_to_int\release(registry) != 0
+                return: 942
             if: arena_to_int\thread(first_arena) != 0 || arena_to_int\thread(second_arena) != 0 || arena_to_int\thread(parent_arena) != 0
                 return: 944
             return: 0

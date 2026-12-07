@@ -179,11 +179,6 @@ Service:
                 return: status\invalid
             if: Arena\arena_address\owns_value(target_arena, (cast: (@byte) target)) = 0 || Message\item_to_int\is_thread(target) = 0
                 return: status\invalid
-            @ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(target)
-            if: \thread\service != 0
-                if: \thread\service = service
-                    return: status\duplicate
-                return: status\invalid
             if: \fields\count = (cast: (size_t) -1)
                 return: status\full
             if: service_address_to_ref_lmx\row(service target) != 0
@@ -191,7 +186,6 @@ Service:
             return: status\ok
         place:
             @ServiceFields: fields service_to_ref_ServiceFields\fields(service)
-            @ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(target)
             # the growth is the first change; running out of memory is the one refusal left
             int: reserved arena_service_need\reserve(arena, service, \fields\count + 1U)
             if: reserved != status\ok
@@ -213,7 +207,6 @@ Service:
                 Memory\destination_source_count\move(@slots[at + 1U], @slots[at], (\fields\count - at) * sizeof(@))
             slots[at] := row
             \fields\count := \fields\count + 1U
-            \thread\service := service
             return: status\ok
         register:
             int: admission registrable()
@@ -238,9 +231,6 @@ Service:
                 return: status\invalid
             if: Arena\arena_address\owns_value(home, (cast: (@byte) target)) = 0 || Message\item_to_int\is_thread(target) = 0
                 return: status\invalid
-            @ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(target)
-            if: \thread\service != service
-                return: status\invalid
             size_t: at service_address_to_size_t\lower(service target)
             @lmx: entries (cast: (@lmx) \fields\entries)
             @@: slots (cast: (@@) entries\storage)
@@ -248,7 +238,6 @@ Service:
                 Memory\destination_source_count\move(@slots[at], @slots[at + 1U], (\fields\count - at - 1U) * sizeof(@))
             \fields\count := \fields\count - 1U
             slots[\fields\count] := 0
-            \thread\service := 0
             return: status\ok
         ---
     letter_arena:

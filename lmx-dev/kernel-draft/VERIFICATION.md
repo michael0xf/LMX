@@ -59,6 +59,24 @@ python -B lmx-dev/bootstrap/check_kernel_draft.py --target-os win --data-model l
 найденные именно сборкой под Windows: члены `stdout`/`stderr` записи `ExecutorExitFields` — макросы C (переименованы
 в `standard_output`/`standard_error`), а `c._getcwd` и `CreateThread(0; 0; …)` требуют описанного ABI и аргументов NULL.
 
+<a id="review-fix-counters"></a>
+### Счётчики `measure_c.py` по пакетам проекта исправлений
+
+[Проект исправлений](../../design/plan-first-item/REVIEW-FIXES.md); цель `linux`, `lp64`, всё замыкание вместе с
+проверками. Это статические места в C, а не число исполнений.
+
+| Счётчик | П2: до (`f6065a512`) | П2: после |
+| --- | ---: | ---: |
+| строк C | 386 226 | 393 990 |
+| `lm_find(` | 18 987 | 19 593 |
+| `lm_bound(` | 398 | 403 |
+| `lm_gate_enter(` | 10 | 10 |
+| `lm_callback_create(` | 5 | 5 |
+| поиск TYPE по имени `lm_type*(e, "…")` | 70 110 | 71 336 |
+| строки таблицы native | 149 | 154 |
+
+Рост — новые методы общего шага и новые случаи проверки; блокировки и вход в контекст меняют П1 и П3.
+
 <a id="current-result"></a>
 ## Текущий source/native результат
 

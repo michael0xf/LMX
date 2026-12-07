@@ -142,11 +142,8 @@ Manager:
             @lmx: child (cast: (@lmx) \slot\owner)
             if: child = 0
                 return: status\invalid
-            int: outcome Thread\item_entry_now\turn(child 0 reading)
-            Schedule\item_now\tick(schedule reading)
-            if: Thread\item_to_int\running(child) = 0
-                Thread\item_to_int\finish(child)
-            if: outcome = Thread\status\invalid
+            # a stopped child is ordinary manager work; a failed turn is not a successful round
+            if: Thread\item_ticks_now\step(child 1U reading) = Thread\status\invalid
                 return: status\invalid
             return: status\ok
         ---

@@ -259,19 +259,16 @@ MailCheck:
             if: Service\arena_service_target_target_arena\register(arena service thread arena) != Service\status\ok
                 return: 61
             @lmx: stable Service\service_address_to_ref_lmx\row(service thread)
-            if: stable = 0 || \fields\service != service || Service\service_to_size_t\count(service) != 1U
+            # a registry lists whom its owner puts into it; a registration writes nothing into the target
+            if: stable = 0 || \fields\service != 0 || Service\service_to_size_t\count(service) != 1U
                 return: 62
             if: Service\arena_service_target_target_arena\register(arena service thread arena) != Service\status\duplicate || Service\service_to_size_t\count(service) != 1U
                 return: 63
             @lmx: other Service\arena\create(arena)
-            if: other = 0 || Service\arena_service_target_target_arena\register(arena other thread arena) != Service\status\invalid || Service\service_to_size_t\count(other) != 0U
+            if: other = 0 || Service\arena_service_target_target_arena\register(arena other thread arena) != Service\status\ok || Service\service_to_size_t\count(other) != 1U
                 return: 64
-            if: Service\arena_service_target_target_arena\registrable(arena service thread arena) != Service\status\duplicate || Service\arena_service_target_target_arena\registrable(arena other thread arena) != Service\status\invalid || Service\service_to_size_t\count(service) != 1U || Service\service_to_size_t\count(other) != 0U
+            if: Service\arena_service_target_target_arena\registrable(arena service thread arena) != Service\status\duplicate || Service\arena_service_target_target_arena\registrable(arena other thread arena) != Service\status\duplicate || Service\service_target\unregister(other thread) != Service\status\ok || Service\service_to_size_t\count(service) != 1U || Service\service_to_size_t\count(other) != 0U
                 return: 79
-            \fields\service := 0
-            if: Service\arena_service_target_target_arena\registrable(arena service thread arena) != Service\status\duplicate || Service\service_to_size_t\count(service) != 1U || \fields\service != 0
-                return: 104
-            \fields\service := service
             @lmx: addresses RuntimeRecords\arena_parent_count\create_array(arena arena\root 6U)
             @lmx: homes RuntimeRecords\arena_parent_count\create_array(arena arena\root 6U)
             @@: peers (cast: (@@) addresses\storage)
@@ -291,7 +288,7 @@ MailCheck:
                 if: Service\arena_service_target_target_arena\register(arena, service, (cast: (@lmx) peers[index]), (cast: (@KernelArena) owners[index])) != Service\status\ok
                     return: 66
                 ---
-            if: Service\service_to_size_t\count(service) != 7U || Service\service_address_to_ref_lmx\row(service thread) != stable || \fields\service != service
+            if: Service\service_to_size_t\count(service) != 7U || Service\service_address_to_ref_lmx\row(service thread) != stable || \fields\service != 0
                 return: 67
             @ServiceEntryFields: entry (cast: (@ServiceEntryFields) stable\storage)
             if: \entry\target != thread || \entry\arena != arena || \entry\service != service
@@ -346,13 +343,10 @@ MailCheck:
             @ServiceFields: full_fields Service\service_to_ref_ServiceFields\fields(full)
             @lmx: entries (cast: (@lmx) \full_fields\entries)
             @lmx: first (cast: (@lmx) peers[0])
-            @ThreadFields: first_fields Thread\item_to_ref_ThreadFields\fields(first)
             if: Service\service_to_size_t\count(full) != 4U || entries\length != 4U
                 return: 112
-            \first_fields\service := 0
             if: Service\arena_service_target_target_arena\register(arena, full, first, (cast: (@KernelArena) owners[0])) != Service\status\duplicate || Service\service_to_size_t\count(full) != 4U || entries\length != 4U
                 return: 113
-            \first_fields\service := full
             if: Service\arena_service_target_target_arena\registrable(arena full thread arena) != Service\status\ok || Service\service_to_size_t\count(full) != 4U || entries\length != 4U
                 return: 114
             if: Service\arena_service_target_target_arena\register(arena full thread arena) != Service\status\ok || Service\service_to_size_t\count(full) != 5U || entries\length != 8U
@@ -390,7 +384,7 @@ MailCheck:
             @DeliverServiceFields: bound Deliver\service_to_ref_DeliverServiceFields\fields(binding)
             @ThreadFields: middle_fields Thread\item_to_ref_ThreadFields\fields(middle)
             @lmx: middle_box (cast: (@lmx) \middle_fields\mail)
-            if: bound = 0 || \bound\postman != middle || \bound\registry != registry || \bound\api != @Deliver\API || \middle_fields\service != registry
+            if: bound = 0 || \bound\postman != middle || \bound\registry != registry || \bound\api != @Deliver\API || Service\service_address_to_ref_lmx\find(registry middle) != middle
                 return: 84
             if: middle_graph\parent != 0 || middle_graph\length != 0U || binding\parent != arena\root || Arena\arena_address\owns_value(arena, (cast: (@byte) binding)) = 0 || Arena\arena_address\owns_value(middle_arena, (cast: (@byte) binding)) != 0
                 return: 84
@@ -415,7 +409,7 @@ MailCheck:
                 return: 88
             if: Post\box_to_size_t\inbox(middle_box) != 0U || ThreadMail\item_queue_to_size_t\count(destination Post\lane\inbox) != 1U
                 return: 89
-            if: Memory\flag\load(flags\success) != 0 || Arena\arena_address\owns_value(donor, (cast: (@byte) letter)) = 0 || \middle_fields\service != registry
+            if: Memory\flag\load(flags\success) != 0 || Arena\arena_address\owns_value(donor, (cast: (@byte) letter)) = 0 || Service\service_address_to_ref_lmx\find(registry middle) != middle
                 return: 90
             if: ThreadMail\item_queue_to_ref_lmx\take(destination Post\lane\inbox) != letter || Arena\arena_address\owns_value(end_arena, (cast: (@byte) letter)) = 0
                 return: 91

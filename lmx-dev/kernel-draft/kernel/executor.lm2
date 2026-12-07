@@ -36,9 +36,6 @@ Executor:
             if: parent = 0
                 canonical_parent_arena_arena\allocation(canonical parent_arena arena)
                 return: 0
-            if: Thread\arena_item\scheduler_open(parent_arena parent) != 0
-                canonical_parent_arena_arena\allocation(canonical parent_arena arena)
-                return: 0
             if: Thread\item_to_int\enter(parent) != 0
                 canonical_parent_arena_arena\allocation(canonical parent_arena arena)
                 return: 0
@@ -47,21 +44,10 @@ Executor:
             if: thread = 0
                 canonical_parent_arena_arena\allocation(canonical parent_arena arena)
                 return: 0
+            # R0 is published as any child is, and joins the registry of the stub's own children
             if: Child\parent_arena\publish(parent parent_arena) != 0
                 if: Child\parent\drop_prepared(parent) = 0
                     canonical_parent_arena_arena\allocation(canonical parent_arena 0)
-                return: 0
-            if: Thread\arena_item\scheduler_open(arena thread) != 0
-                canonical_parent_arena_arena\allocation(canonical parent_arena arena)
-                return: 0
-            @lmx: service Service\arena\create(arena)
-            @lmx: orphans Orphan\arena_owner\create(arena thread)
-            if: service = 0 || orphans = 0
-                canonical_parent_arena_arena\allocation(canonical parent_arena arena)
-                return: 0
-            # the stub is registered nowhere: R0 registers itself in its own service, and every child published into R0 follows it there
-            if: Service\arena_service_target_target_arena\register(arena service thread arena) != Service\status\ok
-                canonical_parent_arena_arena\allocation(canonical parent_arena arena)
                 return: 0
             @lmx: item RuntimeRecords\arena_parent_count\create_shape(arena, thread, sizeof(ExecutorFields) / sizeof(@))
             if: item = 0
@@ -73,10 +59,7 @@ Executor:
             fields\parent := RuntimeRecords\arena_value_to_ref_ref\make(arena parent)
             fields\arena := RuntimeRecords\arena_value_to_ref_ref\make(arena arena)
             fields\thread := RuntimeRecords\arena_value_to_ref_ref\make(arena thread)
-            fields\service := RuntimeRecords\arena_value_to_ref_ref\make(arena service)
-            fields\orphans := RuntimeRecords\arena_value_to_ref_ref\make(arena orphans)
             fields\root_token := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
-            fields\world := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
             fields\close_limit := RuntimeRecords\arena_value_to_ref_size_t\make(arena close_limit)
             fields\state := RuntimeRecords\arena_value_to_ref_int\make(arena state\preparing)
             if: RuntimeRecords\item\complete(item) = 0
@@ -115,10 +98,9 @@ Executor:
                 if: thread != 0
                     @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(thread)
                     if: fields != 0
+                        # leaving the stub also takes R0 out of the stub's registry
                         if: \fields\parent = parent && parent != 0
                             Thread\parent_child\remove(parent thread)
-                        if: \fields\service != 0
-                            Service\service_target\unregister((cast: (@lmx) \fields\service) thread)
                         if: \fields\mail != 0
                             ThreadMail\arena_item\close(arena thread)
                         ---
@@ -144,44 +126,19 @@ Executor:
             if: fields = 0 || \fields\state != state\opened || ticks = 0U
                 return: status\invalid
             @lmx: thread (cast: (@lmx) \fields\thread)
-            @lmx: parent (cast: (@lmx) \fields\parent)
-            @KernelArena: arena (cast: (@KernelArena) \fields\arena)
-            @ThreadFields: thread_fields Thread\item_to_ref_ThreadFields\fields(thread)
-            if: Thread\item_now\poll_children(parent now) != 0
+            if: Thread\item_entry\bind(thread entry) != Thread\status\ok
                 return: status\invalid
-            int: outcome Thread\item_entry_now\turn(thread entry now)
+            # the stub has an empty graph and no parent, so its step answers the mark of R0 and steps R0 through its manager
+            int: outcome Thread\item_ticks_now\step((cast: (@lmx) \fields\parent) ticks now)
+            # R0 had ended before this step, failed its turn or waited out its limit: the run is done and the exit closes it
+            @ThreadFields: root Thread\item_to_ref_ThreadFields\fields(thread)
+            if: \root\state = Thread\state\done || \root\body_status != 0
+                return: status\done
+            if: Schedule\item_to_int\read(Thread\item_to_ref_lmx\schedule(thread)) = Schedule\state\overdue
+                return: status\done
             if: outcome != Thread\status\ok
-                return: status\done
-            @lmx: schedule Thread\item_to_ref_lmx\schedule(thread)
-            if: Schedule\item_now\tick(schedule now) = Schedule\state\overdue
-                return: status\done
-            @size_t: world (cast: (@size_t) \fields\world)
-            if: world != 0
-                size_t: stamp Memory\counter\load(world)
-                @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
-                if: stamp != 0U && slot != 0 && now - (cast: (ulong) stamp) >= \slot\limit
-                    Memory\flag_value\store(thread_fields\running 0)
-                    return: status\done
-                ---
-            @lmx: manager Thread\item_to_ref_lmx\manager(thread)
-            if: Manager\item_ticks_now\round(manager ticks now) != 0
-                return: status\invalid
-            if: Orphan\ledger_now\maintain((cast: (@lmx) \fields\orphans) now) != 0
-                return: status\invalid
-            if: Settle\item_arena_now\children(thread arena now) != 0
                 return: status\invalid
             return: status\ok
-        ---
-    item_world:
-        @lmx: item
-        @size_t: world
-        return: int
-        bind:
-            @ExecutorFields: fields item_to_ref_ExecutorFields\fields(item)
-            if: fields = 0 || \fields\state != state\opened || world = 0 || Memory\counter\load(world) = 0U
-                return: 1
-            \fields\world := world
-            return: 0
         ---
     item_now:
         @lmx: item
@@ -268,19 +225,16 @@ Executor:
             @KernelArena: parent_arena (cast: (@KernelArena) \fields\parent_arena)
             @lmx: thread (cast: (@lmx) \fields\thread)
             @lmx: parent (cast: (@lmx) \fields\parent)
-            @lmx: service (cast: (@lmx) \fields\service)
             @ThreadFields: thread_fields Thread\item_to_ref_ThreadFields\fields(thread)
             @ThreadFields: parent_fields Thread\item_to_ref_ThreadFields\fields(parent)
-            # checks, nothing changes: R0 is registered in its own service and is a child of the stub, and both mailboxes can close
-            if: Service\service_address_to_ref_lmx\find(service thread) = 0 || Thread\parent_child\contains(parent thread) = 0
+            # checks, nothing changes: R0 is a child of the stub and listed in the stub's registry, and both mailboxes can close
+            if: Thread\parent_child\removable(parent thread) = 0
                 return: 1
             if: \parent_fields\mail != 0 && ThreadMail\arena_item\closable(parent_arena parent) != 0
                 return: 1
             if: \thread_fields\mail != 0 && ThreadMail\arena_item\closable(arena thread) != 0
                 return: 1
-            # changes: the orphan marks end and R0 stops, then the refusable per-child pass (resumable, R8)
-            if: Orphan\ledger_to_int\release((cast: (@lmx) \fields\orphans)) != 0
-                return: 1
+            # changes: R0 stops, then the refusable per-child pass (resumable, R8), which ends the orphan marks at every level
             Memory\flag_value\store(thread_fields\running 0)
             if: Settle\item_arena_deadline\one_level(thread arena deadline) != 0
                 return: 1
@@ -290,9 +244,8 @@ Executor:
                 ThreadMail\arena_item\shut(parent_arena parent)
             if: \thread_fields\mail != 0
                 ThreadMail\arena_item\shut(arena thread)
-            Service\service_target\unregister(service thread)
+            # leaving the stub also takes R0 out of the stub's registry
             Thread\parent_child\remove(parent thread)
-            Service\service_to_int\release(service)
             @lmx: token (cast: (@lmx) \fields\root_token)
             if: token != 0
                 ExecutionRoots\arena_token\release(arena token)

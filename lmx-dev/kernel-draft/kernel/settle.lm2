@@ -31,6 +31,9 @@ Settle:
                 if: first_fields = 0 || first_arena = 0
                     return: status\invalid
                 checked += 1U
+            # a closing Thread ends the orphan policy of its children: they settle by this close
+            if: Orphan\owner\release(subject) != 0
+                return: status\invalid
             int: live 1
             while: live != 0
                 live := 0
@@ -96,12 +99,9 @@ Settle:
                     return: status\deferred
                 ---
             int: success Memory\flag\load(fields\success)
-            @lmx: registry (cast: (@lmx) \fields\service)
-            # checks of every step after the mail close, nothing changes: the registration to remove, the membership to remove,
-            # then the release of the arena or its handoff into the parent
-            if: registry != 0 && Service\service_address_to_ref_lmx\find(registry target) = 0
-                return: status\invalid
-            if: Thread\parent_child\contains(owner target) = 0
+            # checks of every step after the mail close, nothing changes: the membership and registration to remove, then the release
+            # of the arena or its handoff into the parent
+            if: Thread\parent_child\removable(owner target) = 0
                 return: status\invalid
             if: success != 0
                 if: Ownership\arena\releasable(child_arena) != 0
@@ -114,8 +114,6 @@ Settle:
                 ---
             if: ThreadMail\arena_item\close(child_arena target) != 0
                 return: status\invalid
-            if: registry != 0
-                Service\service_target\unregister(registry target)
             Thread\parent_child\remove(owner target)
             if: success != 0
                 Arena\arena\release(child_arena)

@@ -28,6 +28,11 @@ Thread:
         current:
             return: (cast: (@lmx) c.lmx_thread_current)
         ---
+    item:
+        @lmx: item
+        make_current:
+            c.lmx_thread_current := item
+        ---
     item_to_ref_lmx:
         @lmx: item
         return: @lmx
@@ -113,7 +118,7 @@ Thread:
             if: arena_item_graph_mail_schedule_view\bind(arena item graph mail slot view) != status\ok
                 Post\arena_box_to_int\close(arena mail)
                 return: 0
-            if: arena_item\children_open(arena item) != status\ok
+            if: arena_item\children_open(arena item) != status\ok || arena_item\scheduler_open(arena item) != status\ok
                 Post\arena_box_to_int\close(arena mail)
                 return: 0
             return: item
@@ -222,11 +227,18 @@ Thread:
                     return: 1
                 index += 1U
             return: 0
+        removable:
+            # the child is a member and, where the parent has a registry of its children, is listed in it
+            @ThreadFields: fields item_to_ref_ThreadFields\fields(child)
+            if: fields = 0 || \fields\parent != parent || contains() = 0
+                return: 0
+            @lmx: registry item_to_ref_lmx\service(parent)
+            return: registry = 0 || Service\service_address_to_ref_lmx\find(registry child) = child
         remove:
             @ThreadFields: fields item_to_ref_ThreadFields\fields(child)
             if: fields = 0 || \fields\parent != parent
                 return: status\invalid
-            # the array shrinks in place: no allocation, the storage and its capacity stay with the array
+            # the array shrinks in place and the child leaves the registry with it: no allocation, the storage and its capacity stay
             @lmx: children item_to_ref_lmx\children(parent)
             if: children = 0
                 return: status\invalid
@@ -240,9 +252,37 @@ Thread:
                     children\length := children\length - 1U
                     values[children\length] := 0
                     \fields\parent := 0
+                    @lmx: registry item_to_ref_lmx\service(parent)
+                    if: registry != 0
+                        Service\service_target\unregister(registry child)
                     return: status\ok
                 index += 1U
             return: status\invalid
+        ---
+    arena_parent_count:
+        @KernelArena: arena
+        @lmx: parent
+        size_t: count
+        return: int
+        reserve:
+            # the room of count more children: in Thread.children and in the registry of the parent's own children, which is made
+            # at its first child, in its own arena; it allocates and changes no membership
+            @ThreadFields: fields item_to_ref_ThreadFields\fields(parent)
+            @lmx: children item_to_ref_lmx\children(parent)
+            if: fields = 0 || children = 0 || count = 0U
+                return: status\invalid
+            if: Arrays\arena_item_count\reserve(arena, children, children\length + count) != 0
+                return: status\invalid
+            @lmx: registry (cast: (@lmx) \fields\service)
+            if: registry = 0
+                registry := Service\arena\create(arena)
+                if: registry = 0
+                    return: status\invalid
+                \fields\service := registry
+            @ServiceFields: listed Service\service_to_ref_ServiceFields\fields(registry)
+            if: Service\arena_service_need\reserve(arena, registry, \listed\count + count) != Service\status\ok
+                return: status\invalid
+            return: status\ok
         ---
     arena_parent_child:
         @KernelArena: arena
@@ -260,14 +300,24 @@ Thread:
                 return: status\invalid
             if: children\length = (cast: (size_t) -1)
                 return: status\invalid
+            @KernelArena: home item_to_ref_KernelArena\arena(child)
+            if: home = 0
+                return: status\invalid
+            @lmx: registry item_to_ref_lmx\service(parent)
+            if: registry != 0 && Service\arena_service_target_target_arena\registrable(arena registry child home) != Service\status\ok
+                return: status\invalid
             return: status\ok
         append:
             @ThreadFields: fields item_to_ref_ThreadFields\fields(child)
             @lmx: children item_to_ref_lmx\children(parent)
             size_t: previous children\length
-            # the one refusal left is the growth of the array running out of memory; it changes nothing
-            if: Arrays\arena_item_count\resize(arena, children, previous + 1U) != 0
+            if: Thread\arena_parent_count\reserve(arena parent 1U) != status\ok
                 return: status\invalid
+            # the one refusal left is the record of the registration running out of memory; no membership has changed yet
+            if: Service\arena_service_target_target_arena\place(arena item_to_ref_lmx\service(parent) child item_to_ref_KernelArena\arena(child)) != Service\status\ok
+                return: status\invalid
+            # inside the reserved room: nothing to refuse
+            Arrays\arena_item_count\resize(arena, children, previous + 1U)
             @@: values (cast: (@@) children\storage)
             values[previous] := child
             \fields\parent := parent
@@ -297,11 +347,10 @@ Thread:
             int: admission arena_parent_child\addable(arena parent child)
             if: admission != status\ok
                 return: admission
-            if: previous != 0 && parent_child\contains(previous child) = 0
+            if: previous != 0 && parent_child\removable(previous child) = 0
                 return: status\invalid
-            # the first change is the reservation of the room in the new parent: it allocates and changes no visible state
-            @lmx: children item_to_ref_lmx\children(parent)
-            if: Arrays\arena_item_count\reserve(arena, children, children\length + 1U) != 0
+            # the first change is the reservation of the room in the new parent: it allocates and changes no membership
+            if: arena_parent_count\reserve(arena parent 1U) != status\ok
                 return: status\invalid
             # the child is a member of previous (checked above) and the room is reserved: the changes below have nothing to refuse
             if: previous != 0
@@ -329,7 +378,7 @@ Thread:
                 return: status\stopped
             \fields\turn += 1U
             \fields\state := state\turn
-            c.lmx_thread_current := item
+            Thread\item\make_current(item)
             return: status\ok
         leave:
             @ThreadFields: fields item_to_ref_ThreadFields\fields(item)
@@ -337,14 +386,10 @@ Thread:
                 return: status\invalid
             if: \fields\state = state\turn
                 \fields\state := state\idle
-            c.lmx_thread_current := 0
+            Thread\item\make_current(0)
             if: Memory\flag\load(fields\running) = 0 || Memory\flag\load(fields\success) != 0
                 Memory\flag_value\store(fields\handoff_ready 1)
                 Memory\flag_value\store(fields\running 0)
-            return: status\ok
-        finish:
-            if: item_to_ref_ThreadFields\fields(item) = 0
-                return: status\invalid
             return: status\ok
         lane_ended:
             @ThreadFields: fields item_to_ref_ThreadFields\fields(item)
@@ -471,19 +516,58 @@ Thread:
                     if: arena != 0
                         size_t: inherited item_to_size_t\read(current)
                         int: closed Settle\item_arena_deadline\one_level(current arena inherited)
-                        c.lmx_thread_current := previous
+                        Thread\item\make_current(previous)
                         if: closed != 0
                             return: status\invalid
                         ---
                     ---
-                c.lmx_thread_current := previous
+                Thread\item\make_current(previous)
                 return: entered
             int: body item_entry\dispatch(current action)
             \fields\body_status := body
             item_to_int\leave(current)
             int: boundary Turn\item_now_body_status\finish(current stamp body)
-            c.lmx_thread_current := previous
+            Thread\item\make_current(previous)
             if: boundary != 0 || body != 0
+                return: status\invalid
+            return: status\ok
+        ---
+    # The step of a Thread: its turn, the count of its own wait, then its work as a parent over its own Thread.children (a round
+    # of its manager, the orphans it holds, the settle of the ready children). Its own OS lane, its parent's manager and the
+    # executor stub call it; no other code of the kernel runs a turn.
+    item_ticks_now:
+        @lmx: item
+        uint: ticks
+        ulong: now
+        return: int
+        step:
+            # a child is stepped inside this step and reuses this DATA, so the inputs are kept in locals
+            @lmx: subject item
+            uint: budget ticks
+            ulong: reading now
+            @lmx: schedule item_to_ref_lmx\schedule(subject)
+            @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
+            if: slot = 0
+                return: status\invalid
+            @lmx: previous ref_lmx\current()
+            Thread\item\make_current(subject)
+            int: outcome item_entry_now\turn(subject, (cast: (@Calls\Host) \slot\body), reading)
+            Schedule\item_now\tick(schedule reading)
+            if: outcome = status\ok
+                outcome := children(subject budget reading)
+            Thread\item\make_current(previous)
+            return: outcome
+        children:
+            @lmx: owner item
+            ulong: reading now
+            if: Manager\item_ticks_now\round(item_to_ref_lmx\manager(owner) ticks reading) != Manager\status\ok
+                return: status\invalid
+            if: Orphan\owner_now\maintain(owner reading) != Orphan\status\ok
+                return: status\invalid
+            # the top of the supervision tree has no supervising parent and does not settle in its step: its exit settles them
+            if: item_to_ref_lmx\parent(owner) = 0
+                return: status\ok
+            if: Settle\item_arena_now\children(owner item_to_ref_KernelArena\arena(owner) reading) != Settle\status\ok
                 return: status\invalid
             return: status\ok
         ---
@@ -491,6 +575,13 @@ Thread:
         @lmx: item
         @Calls\Host: entry
         return: int
+        bind:
+            # the body the host supplies for the turns of this Thread; 0 leaves its graph as the body
+            @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(item_to_ref_lmx\schedule(item))
+            if: slot = 0
+                return: status\invalid
+            \slot\body := entry
+            return: status\ok
         dispatch:
             @ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             if: fields = 0

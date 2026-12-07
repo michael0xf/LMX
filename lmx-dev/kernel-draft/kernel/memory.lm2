@@ -59,6 +59,19 @@ Memory:
         free:
             c.free(address)
         ---
+    # what the checks of a Thread's turn count on this OS thread: the heap taken for activation contexts, and the
+    # searches of the kernel's tables
+    statistics:
+        return: size_t
+        context_allocations:
+            return: c.lmx_context_allocations()
+        table_searches:
+            return: c.lmx_table_searches()
+        ---
+    observed:
+        table_search:
+            c.lmx_count_table_search()
+        ---
     flag:
         @int: flag
         return: int

@@ -194,7 +194,7 @@ LMX-программы или C-компилятор. Общий catalogue ис�
 | `memory` / `MemoryCheck\run` | Checkpoint, weak metadata, raw storage, retention, execution token и partial без sweep. |
 | `ownership` / `OwnershipCheck\run` | Общий map, immutable sharing, reparent и явная внешняя подготовка. |
 | `thread` / `ThreadCheck\run` | Независимые флаги, parent handshake, ход, stop и deadline. |
-| `running` / `RunningCheck\run` | Настоящие OS lanes, TLS, shared canonical context, join и deadline disarm. |
+| `running` / `RunningCheck\run` | Настоящие OS lanes, TLS, shared canonical context, join и deadline disarm; один контекст активаций на Thread и тело хода, найденное один раз. |
 | `executor` / `ExecutorCheck\R0` | R0, ordinary child publication, settle, failed-child ownership и close. |
 | `executor_mail` / `ExecutorMailCheck\run` | Settings в inbox R0, typed exit, отказы неверного sender/type, точные байты stdout/stderr и receipt. |
 | `deadline_expiry` / `RunningCheck\expired` | Отдельный процесс завершается ожидаемым SIGABRT с диагностикой watchdog. |

@@ -67,7 +67,8 @@ C_RETURNS.update({"pthread_self": Type("c", "pthread_t"), "Sleep": VOID,
     "InitializeConditionVariable": VOID, "SleepConditionVariableCS": Type("c", "BOOL"),
     "WakeConditionVariable": VOID, "WakeAllConditionVariable": VOID,
     "lmx_callback_release": VOID, "lmx_callback_status": INT, "lmx_callback_call": INT,
-    "lmx_callback_result": Type("pointer")})
+    "lmx_callback_result": Type("pointer"),
+    "lmx_context_allocations": SIZE, "lmx_table_searches": SIZE, "lmx_count_table_search": VOID})
 C_CONSTANTS.update({name: INT for name in ("CLOCK_REALTIME", "CLOCK_MONOTONIC", "ETIMEDOUT", "EBUSY", "EINTR", "errno", "PTHREAD_MUTEX_RECURSIVE")})
 C_CONSTANTS.update({name: Type("c", "DWORD") for name in ("INFINITE", "WAIT_OBJECT_0", "WAIT_TIMEOUT")})
 C_CONSTANTS.update({"lmx_callback_posix": Type("c", "LmxPosixCallback"),

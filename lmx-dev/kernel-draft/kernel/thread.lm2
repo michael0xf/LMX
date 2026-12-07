@@ -1,6 +1,7 @@
 Thread:
     Call :: @item_to_int
     Current :: @ref_lmx
+    Enter :: @payload
     API:
         @Call: enter @Thread\item_to_int\enter
         @Call: leave @Thread\item_to_int\leave
@@ -495,16 +496,63 @@ Thread:
                 return: 0
             return: Memory\flag\load(fields\success) != 0
         ---
+    # The activation context of a Thread: made at its first turn, entered by every turn and step of that Thread, and
+    # released with its arena (Arena\arena\release_context). The DATA of a turn lives in it, so the turns of two Threads
+    # share none, whoever drives them.
+    arena_item:
+        @KernelArena: arena
+        @lmx: item
+        return: int
+        open_context:
+            if: arena\context != 0
+                return: 0
+            @KernelContext: context Memory\count_size\allocate(1U sizeof(KernelContext))
+            if: context = 0
+                return: 1
+            context\item := item
+            @Enter: target @payload\run
+            context\packet := sys\c\callback(target context)
+            arena\context := context
+            return: 0
+        ---
+    activation:
+        @KernelContext: activation
+        return: int
+        enter:
+            return: c.lmx_callback_call(activation\packet)
+        ---
+    payload:
+        @: payload
+        return: int
+        run:
+            @KernelContext: context (cast: (@KernelContext) payload)
+            if: context\whole != 0
+                return: item_ticks_now\within(context\item context\ticks context\now)
+            return: item_entry_now\within(context\item, (cast: (@Calls\Host) context\entry), context\now)
+        ---
     item_entry_now:
         @lmx: item
         @Calls\Host: entry
         ulong: now
         return: int
         turn:
+            @KernelArena: arena item_to_ref_KernelArena\arena(item)
+            # not a Thread, or one that has lost its arena and so is done: it runs no code
+            if: arena = 0
+                return: item_to_int\enter(item)
+            if: arena_item\open_context(arena item) != 0
+                return: status\invalid
+            arena\context\whole := 0
+            arena\context\entry := entry
+            arena\context\now := now
+            @lmx: previous ref_lmx\current()
+            int: outcome activation\enter(arena\context)
+            Thread\item\make_current(previous)
+            return: outcome
+        within:
             @lmx: current item
             @Calls\Host: action entry
             ulong: stamp now
-            @lmx: previous ref_lmx\current()
             @ThreadFields: fields item_to_ref_ThreadFields\fields(current)
             if: fields = 0
                 return: status\invalid
@@ -515,19 +563,15 @@ Thread:
                     @KernelArena: arena item_to_ref_KernelArena\arena(current)
                     if: arena != 0
                         size_t: inherited item_to_size_t\read(current)
-                        int: closed Settle\item_arena_deadline\one_level(current arena inherited)
-                        Thread\item\make_current(previous)
-                        if: closed != 0
+                        if: Settle\item_arena_deadline\one_level(current arena inherited) != 0
                             return: status\invalid
                         ---
                     ---
-                Thread\item\make_current(previous)
                 return: entered
             int: body item_entry\dispatch(current action)
             \fields\body_status := body
             item_to_int\leave(current)
             int: boundary Turn\item_now_body_status\finish(current stamp body)
-            Thread\item\make_current(previous)
             if: boundary != 0 || body != 0
                 return: status\invalid
             return: status\ok
@@ -541,21 +585,36 @@ Thread:
         ulong: now
         return: int
         step:
-            # a child is stepped inside this step and reuses this DATA, so the inputs are kept in locals
+            @lmx: schedule item_to_ref_lmx\schedule(item)
+            if: Schedule\item_to_ref_ScheduleFields\fields(schedule) = 0
+                return: status\invalid
+            @KernelArena: arena item_to_ref_KernelArena\arena(item)
+            # a Thread that has lost its arena is done: its step only counts its wait
+            if: arena = 0
+                int: answer item_to_int\enter(item)
+                Schedule\item_now\tick(schedule now)
+                return: answer
+            if: arena_item\open_context(arena item) != 0
+                return: status\invalid
+            arena\context\whole := 1
+            arena\context\ticks := ticks
+            arena\context\now := now
+            @lmx: previous ref_lmx\current()
+            int: outcome activation\enter(arena\context)
+            Thread\item\make_current(previous)
+            return: outcome
+        within:
+            # a child is stepped from here, in its own context, and writes this DATA: the inputs are kept in locals
             @lmx: subject item
             uint: budget ticks
             ulong: reading now
             @lmx: schedule item_to_ref_lmx\schedule(subject)
             @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
-            if: slot = 0
-                return: status\invalid
-            @lmx: previous ref_lmx\current()
             Thread\item\make_current(subject)
-            int: outcome item_entry_now\turn(subject, (cast: (@Calls\Host) \slot\body), reading)
+            int: outcome item_entry_now\within(subject, (cast: (@Calls\Host) \slot\body), reading)
             Schedule\item_now\tick(schedule reading)
             if: outcome = status\ok
                 outcome := children(subject budget reading)
-            Thread\item\make_current(previous)
             return: outcome
         children:
             @lmx: owner item
@@ -570,6 +629,26 @@ Thread:
             if: Settle\item_arena_now\children(owner item_to_ref_KernelArena\arena(owner) reading) != Settle\status\ok
                 return: status\invalid
             return: status\ok
+        ---
+    arena_graph:
+        @KernelArena: arena
+        @lmx: graph
+        return: @lmx
+        body_row:
+            # the turn body is searched once: again for a graph not seen before, or, while the graph has no row, once the
+            # table of its arena changes
+            @KernelContext: context arena\context
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            if: context\graph = graph && (context\row != 0 || context\table = \roots\native)
+                return: context\row
+            @lmx: row Calls\arena_graph\row(arena graph)
+            context\graph := graph
+            context\row := row
+            context\table := \roots\native
+            # a body of a graph of another arena may appear in that arena's table, so its absence is not remembered
+            if: row = 0 && Arena\arena_address\owns_value(arena, (cast: (@byte) graph)) = 0
+                context\graph := 0
+            return: row
         ---
     item_entry:
         @lmx: item
@@ -595,7 +674,7 @@ Thread:
             if: arena = 0
                 return: status\invalid
             int: value 0
-            int: outcome Calls\arena_graph_result\invoke(arena graph @value)
+            int: outcome Calls\arena_graph_row_result\call(arena graph arena_graph\body_row(arena graph) @value)
             if: outcome != 0
                 Memory\flag_value\store(fields\running 0)
             return: outcome

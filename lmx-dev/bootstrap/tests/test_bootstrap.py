@@ -215,6 +215,10 @@ class BootstrapTests(unittest.TestCase):
         self.native([FIXTURES / "native_tls.lm2", FIXTURES / "native_callback.lm2"],
                     {"first": 2001, "second": 2005, "status": 14, "parent_tls": 1, "pointer_result": 1}, libraries=["-pthread"])
 
+    def test_a_callback_entered_again_takes_no_memory(self):
+        self.native([FIXTURES / "native_callback_again.lm2"],
+                    {"status": 102, "made": 1, "more": 0}, libraries=["-pthread"])
+
     def test_synchronous_callback_has_private_lexical_data(self):
         self.native([FIXTURES / "native_callback_sync.lm2"],
                     {"child": 5, "parent": 37, "status": 7}, libraries=["-pthread"])

@@ -1,0 +1,27 @@
+probe:
+    worker:
+        @: payload
+        return: int
+        run:
+            # each entry builds an array of 16 KiB in the context of its packet
+            [4096]int: block
+            block[4095] := 1
+            return: block[4095]
+    Work :: worker
+    Seen:
+        int: status 0
+        int: made 0
+        int: more 0
+    run:
+        @Work: target @worker\run
+        @c.LmxCallback: packet sys\c\callback(target; 0)
+        Seen\status := c.lmx_callback_call(packet)
+        Seen\status += c.lmx_callback_call(packet)
+        size_t: taken c.lmx_context_allocations()
+        int: index 0
+        while: index < 100
+            Seen\status += c.lmx_callback_call(packet)
+            index += 1
+        Seen\made := (cast: (int) (taken != 0U))
+        Seen\more := (cast: (int) (c.lmx_context_allocations() - taken))
+        c.lmx_callback_release(packet)

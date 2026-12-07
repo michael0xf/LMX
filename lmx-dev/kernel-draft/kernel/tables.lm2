@@ -10,10 +10,17 @@ Tables:
             \body := 0
             if: arena = 0 || arena\root = 0 || key = 0
                 return: 1
-            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
-            @lmx: row Tables\head_key\find(roots\native key)
+            @lmx: row Tables\arena_key\native_row(arena key)
             if: row = 0
                 return: 0
+            return: Tables\row_body\read(row body)
+        ---
+    row_body:
+        @lmx: row
+        @@: body
+        return: int
+        read:
+            # the body of the native entry a row of the table holds
             @KernelAssociationFields: association (cast: (@KernelAssociationFields) row\storage)
             @lmx: native (cast: (@lmx) association\value)
             if: native = 0 || native\length != sizeof(NativeEntryFields) / sizeof(@) || native\storage = 0
@@ -33,6 +40,11 @@ Tables:
                 return: 0
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             return: head\lookup(roots\native)
+        native_row:
+            if: arena = 0 || arena\root = 0
+                return: 0
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            return: Tables\head_key\find(roots\native key)
         comment:
             if: arena = 0 || arena\root = 0
                 return: 0
@@ -96,6 +108,7 @@ Tables:
         find:
             if: head = 0 || key = 0
                 return: 0
+            Memory\observed\table_search()
             @lmx: row (cast: (@lmx) \head)
             while: row != 0
                 @KernelAssociationFields: fields (cast: (@KernelAssociationFields) row\storage)

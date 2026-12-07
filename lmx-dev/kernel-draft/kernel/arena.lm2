@@ -19,6 +19,7 @@ Arena:
             arena\chunk_size := chunk_size
             arena\root := 0
             arena\ready := 0
+            arena\context := 0
             return: arena
     ---
     arena_count_alignment:
@@ -96,6 +97,7 @@ Arena:
         release:
             if: arena = 0
                 return
+            release_context()
             @KernelChunk: chunk Memory\cell\acquire(@arena\first)
             @KernelChunk: sealed Memory\cell\acquire(@arena\eternal_first)
             arena\first := 0
@@ -116,6 +118,12 @@ Arena:
                 Memory\address\free(sealed)
                 sealed := next_sealed
             Memory\address\free(arena)
+        release_context:
+            # the activation context of the arena's Thread goes with the arena
+            if: arena\context != 0
+                c.lmx_callback_release(arena\context\packet)
+                Memory\address\free(arena\context)
+                arena\context := 0
     ---
     arena_address_count:
         @KernelArena: arena

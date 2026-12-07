@@ -21,6 +21,20 @@ PRELUDE = r'''
 #include <windows.h>
 #endif
 
+#ifdef _MSC_VER
+#define LM_THREAD_LOCAL __declspec(thread)
+#else
+#define LM_THREAD_LOCAL __thread
+#endif
+
+/* What this OS thread took from the heap for activation contexts, and the kernel's table searches it made; the checks
+   of the kernel read them around the turns they count. */
+static LM_THREAD_LOCAL size_t lm_context_allocation_count;
+static LM_THREAD_LOCAL size_t lm_table_search_count;
+static size_t lmx_context_allocations(void) { return lm_context_allocation_count; }
+static size_t lmx_table_searches(void) { return lm_table_search_count; }
+static void lmx_count_table_search(void) { ++lm_table_search_count; }
+
 typedef struct Lmx Lmx;
 typedef const Lmx *TypeRef;
 struct Lmx { Lmx *parent; size_t length; void **storage; };
@@ -84,22 +98,27 @@ static void lm_outside_set(const char *what, const char *name, const char *targe
 
 static void *lm_allocate_bytes(LmContext *context, size_t bytes, size_t alignment, size_t prefix) {
     LmChunk *chunk;
-    size_t offset, capacity;
+    size_t offset = 0, capacity;
     uintptr_t start;
-    void *result;
-    chunk = context->message.last;
     if (alignment < sizeof(TypeRef) && prefix) alignment = sizeof(TypeRef);
     if (!alignment || bytes > SIZE_MAX - alignment - prefix) lm_fail("record size overflow");
-    if (chunk) {
+    /* the chunk now filled, then the ones a rewind left after it, each filled again from its start */
+    for (chunk = context->message.last; chunk; chunk = chunk->next) {
+        if (chunk != context->message.last) {
+            chunk->used = 0;
+            context->message.last = chunk;
+        }
         start = (uintptr_t)(chunk->bytes + chunk->used + prefix);
         offset = chunk->used + prefix + (alignment - start % alignment) % alignment;
-    } else offset = 0;
-    if (!chunk || offset > chunk->capacity || bytes > chunk->capacity - offset) {
+        if (offset <= chunk->capacity && bytes <= chunk->capacity - offset) break;
+    }
+    if (!chunk) {
         capacity = bytes + alignment + prefix;
         if (capacity < 65536) capacity = 65536;
         if (capacity > SIZE_MAX - offsetof(LmChunk, bytes)) lm_fail("arena size overflow");
         chunk = (LmChunk *)malloc(offsetof(LmChunk, bytes) + capacity);
         if (!chunk) lm_fail("out of memory");
+        ++lm_context_allocation_count;
         chunk->next = NULL;
         chunk->used = 0;
         chunk->capacity = capacity;
@@ -110,8 +129,7 @@ static void *lm_allocate_bytes(LmContext *context, size_t bytes, size_t alignmen
         offset = prefix + (alignment - start % alignment) % alignment;
     }
     chunk->used = offset + bytes;
-    result = chunk->bytes + offset;
-    return result;
+    return chunk->bytes + offset;
 }
 
 static void *lm_record(LmContext *context, TypeRef type, size_t size,
@@ -159,6 +177,27 @@ static size_t lm_hash_address(const void *address) {
     value *= (uintptr_t)0x9e3779b1u;
     value ^= value >> 11;
     return (size_t)value;
+}
+
+/* The entries of the methods a typed reference can hold, by the method's Structure: filled at the start, read only
+   after it, one hash access per call. */
+typedef struct LmEntry { const Lmx *target; const void *call; } LmEntry;
+
+static void lm_entry_put(LmEntry *table, size_t mask, const Lmx *target, const void *call) {
+    size_t index = lm_hash_address(target) & mask;
+    while (table[index].target && table[index].target != target) index = (index + 1) & mask;
+    table[index].target = target;
+    table[index].call = call;
+}
+
+static const void *lm_entry(const LmEntry *table, size_t mask, const Lmx *target) {
+    size_t index = lm_hash_address(target) & mask;
+    while (table[index].target) {
+        if (table[index].target == target) return table[index].call;
+        index = (index + 1) & mask;
+    }
+    lm_fail("method reference has no admitted native entry");
+    return NULL;
 }
 
 static char *lm_intern(LmContext *context, const char *text) {
@@ -533,28 +572,64 @@ typedef void *(*LmxPosixCallback)(void *);
 #ifdef _WIN32
 typedef DWORD (WINAPI *LmxWin32Callback)(LPVOID);
 #endif
+/* An activation context as its fork left it: the next entry of a packet starts there. */
+typedef struct LmMark { LmChunk *chunk; size_t used; void **reserves; size_t reserve_slots; } LmMark;
+
 struct LmxCallback {
     LmContext context;
-    Lmx *target;
+    const void *call;      /* the entry of the target, found when the packet is made */
     void *argument;
     void *result;
     int status;
     LmCallbackInvoke invoke;
+    LmMark mark;
+    int depth;             /* the entries running now; only the thread that runs the packet touches it */
+    int entered;
 };
 
-static LmxCallback *lm_callback_create(LmContext *parent, Lmx *target, void *argument, LmCallbackInvoke invoke) {
+static void lm_context_mark(const LmContext *context, LmMark *mark) {
+    mark->chunk = context->message.last;
+    mark->used = mark->chunk->used;
+    mark->reserves = context->reserves->storage;
+    mark->reserve_slots = context->reserves->length;
+}
+
+/* Everything the context allocated since its mark is gone; its chunks stay and are filled again. */
+static void lm_context_rewind(LmContext *context, const LmMark *mark) {
+    context->message.last = mark->chunk;
+    mark->chunk->used = mark->used;
+    context->reserves->storage = mark->reserves;
+    context->reserves->length = mark->reserve_slots;
+    memset(mark->reserves, 0, mark->reserve_slots * sizeof(void *));
+    *context->reserve_count = 0;
+    context->names->storage = NULL;
+    context->names->length = 0;
+    context->comments->storage = NULL;
+    context->comments->length = 0;
+    context->active = NULL;
+    context->bindings = NULL;
+}
+
+static LmxCallback *lm_callback_create(LmContext *parent, const void *call, void *argument, LmCallbackInvoke invoke) {
     LmxCallback *packet = (LmxCallback *)calloc(1, sizeof *packet);
     if (!packet) lm_fail("native callback packet allocation failed");
+    ++lm_context_allocation_count;
     lm_context_fork(&packet->context, parent);
-    packet->target = target;
+    lm_context_mark(&packet->context, &packet->mark);
+    packet->call = call;
     packet->argument = argument;
     packet->invoke = invoke;
     return packet;
 }
 
+/* A packet entered again starts from its mark; what its last entry returned stays readable until then. */
 static void lm_callback_run(LmxCallback *packet) {
     if (!packet) lm_fail("null native callback packet");
+    if (!packet->depth && packet->entered) lm_context_rewind(&packet->context, &packet->mark);
+    packet->entered = 1;
+    ++packet->depth;
     packet->invoke(packet);
+    --packet->depth;
 }
 
 static void *lmx_callback_posix(void *argument) {

@@ -1,7 +1,6 @@
 Calls:
     Body :: @body_data
     Host :: @host_data
-    Bridge :: @payload
     body_data:
         @KernelArena: arena
         @lmx: lexical
@@ -29,42 +28,51 @@ Calls:
                 return: 1
             return: Tables\arena_key_value\native(arena graph entry)
         ---
+    arena_graph:
+        @KernelArena: arena
+        @lmx: graph
+        return: @lmx
+        row:
+            # the row of the native entry of this graph: in this arena, then in the arena that owns the graph
+            @lmx: found Tables\arena_key\native_row(arena graph)
+            if: found = 0
+                @KernelArena: owner GraphTransfer\arena_address\find(arena, (cast: (@byte) graph))
+                if: owner != 0 && owner != arena
+                    found := Tables\arena_key\native_row(owner graph)
+                ---
+            return: found
+        ---
+    arena_graph_row_result:
+        @KernelArena: arena
+        @lmx: graph
+        @lmx: row
+        @int: result
+        return: int
+        call:
+            if: arena = 0 || graph = 0 || result = 0
+                return: 1
+            if: row = 0
+                if: graph\length = 0U
+                    \result := 0
+                    return: 0
+                return: 2
+            @: body_value 0
+            if: Tables\row_body\read(row @body_value) != 0
+                return: 1
+            @Body: body (cast: (@Body) body_value)
+            if: body = 0
+                return: 1
+            return: body(arena graph\parent result)
+        ---
     arena_graph_result:
         @KernelArena: arena
         @lmx: graph
         @int: result
         return: int
         invoke:
-            if: arena = 0 || graph = 0 || result = 0
+            if: arena = 0 || arena\root = 0 || graph = 0 || result = 0
                 return: 1
-            @: body_value 0
-            if: Tables\arena_key_body\read(arena graph @body_value) != 0
-                return: 1
-            if: body_value = 0
-                @KernelArena: owner GraphTransfer\arena_address\find(arena, (cast: (@byte) graph))
-                if: owner != 0 && owner != arena
-                    if: Tables\arena_key_body\read(owner graph @body_value) != 0
-                        return: 1
-                    ---
-                ---
-            if: body_value = 0
-                if: graph\length = 0U
-                    \result := 0
-                    return: 0
-                return: 2
-            @Body: body (cast: (@Body) body_value)
-            if: body = 0
-                return: 1
-            CallInvocation: invocation sys\c\zero(CallInvocation)
-            invocation\arena := arena
-            invocation\lexical := graph\parent
-            invocation\result := result
-            invocation\body := body
-            @Bridge: bridge @Calls\payload\body
-            @c.LmxCallback: packet sys\c\callback(bridge @invocation)
-            int: outcome c.lmx_callback_call(packet)
-            c.lmx_callback_release(packet)
-            return: outcome
+            return: arena_graph_row_result\call(arena graph Calls\arena_graph\row(arena graph) result)
         ---
     entry_lexical:
         @Host: entry
@@ -73,32 +81,5 @@ Calls:
         invoke:
             if: entry = 0
                 return: 1
-            CallInvocation: invocation sys\c\zero(CallInvocation)
-            invocation\lexical := lexical
-            invocation\host := entry
-            @Bridge: bridge @Calls\payload\host
-            @c.LmxCallback: packet sys\c\callback(bridge @invocation)
-            int: outcome c.lmx_callback_call(packet)
-            c.lmx_callback_release(packet)
-            return: outcome
-        ---
-    payload:
-        @: payload
-        return: int
-        body:
-            @CallInvocation: invocation (cast: (@CallInvocation) payload)
-            if: invocation = 0
-                return: 1
-            @Body: body (cast: (@Body) invocation\body)
-            if: body = 0
-                return: 1
-            return: body(invocation\arena invocation\lexical invocation\result)
-        host:
-            @CallInvocation: invocation (cast: (@CallInvocation) payload)
-            if: invocation = 0
-                return: 1
-            @Host: entry (cast: (@Host) invocation\host)
-            if: entry = 0
-                return: 1
-            entry(invocation\lexical)
+            entry(lexical)
             return: 0

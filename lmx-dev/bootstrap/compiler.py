@@ -58,6 +58,15 @@ def record_scope(typ: Type) -> Scope | None:
     return None
 
 
+@dataclass(frozen=True)
+class Receiver:
+    """A logical place of the receiving call: the method's own field, or a position in a referenced method's entry."""
+    type: Type
+    field: Field | None = None
+    call: str | None = None   # the C variable of the entry; with no field and no entry nothing can receive
+    position: int = 0
+
+
 @dataclass
 class Value:
     code: str
@@ -88,6 +97,12 @@ class Backend:
         for signature in program.signatures.values():
             if signature.data not in self.signature_groups:
                 self.signature_groups.append(signature.data)
+        # a typed reference has the shape of its signature: parameter TYPEs and result
+        self.shapes: list[tuple] = list(dict.fromkeys(self.shape_of(signature) for signature in self.signature_groups))
+        self.entries = [method for method in program.methods if self.method_shape(method) in self.shapes]
+        self.entry_capacity = 8
+        while self.entry_capacity < 4 * len(self.entries):
+            self.entry_capacity *= 2
         self.record_models = []
         self.callback_signatures = []
         self.uses_callbacks = False
@@ -116,6 +131,16 @@ class Backend:
             if result.kind == "c" and result.name in program.c_layouts:
                 raise BootstrapError("native C layout results use a typed pointer in this bootstrap slice", method.node.tokens[0])
         ensure_typed(program)
+
+    def shape_of(self, signature: Scope) -> tuple:
+        return tuple(field.type for field in signature.fields.values()), signature.result or VOID
+
+    def method_shape(self, method: Scope) -> tuple:
+        return tuple(field.type for field in method_parameters(method)), self.method_result(method)
+
+    def entry_of(self, target: str) -> str:
+        """The entry of the method at `target`: one hash access."""
+        return f"lm_entry(lm_entry_table, {self.entry_capacity - 1}u, {target})"
 
     def c_declarations(self) -> str:
         """Print foreign C records from the existing layout receiver's facts."""
@@ -451,7 +476,17 @@ class Backend:
                 parts.extend(("int", self.ctype(field.type)))
             name = self.name(signature)
             lines.append(f"typedef {self.ctype(signature.result or VOID)} (*Native_{name})({', '.join(parts)});")
-            lines.append(f"static Native_{name} native_{name}(LmContext *e, Lmx *target);")
+        for index, (parameters, result) in enumerate(self.shapes):
+            arguments = ", ".join(["LmContext *", *(part for typ in parameters for part in ("int", self.ctype(typ)))])
+            lines.append(f"typedef struct LmShape_{index} {{")
+            lines.append(f"    {self.ctype(result)} (*entry)({arguments});")
+            lines.append("    void (*open)(LmContext *e, void *storage);")
+            for position, typ in enumerate(parameters):
+                lines.append(f"    void (*receive_{position})(LmContext *e, {self.ctype(typ)} value);")
+                lines.append(f"    {self.ctype(typ)} *(*place_{position})(LmContext *e);")
+            lines.append(f"}} LmShape_{index};")
+        if self.shapes:
+            lines.append(f"static LmEntry lm_entry_table[{self.entry_capacity}];")
         for signature in self.callback_signatures:
             lines.append(f"static void invoke_callback_{self.name(signature)}(LmxCallback *packet);")
         return "\n".join(lines)
@@ -462,7 +497,8 @@ class Backend:
             name = self.name(signature)
             field = next(iter(signature.fields.values()))
             result = signature.result or VOID
-            invocation = f"native_{name}(&packet->context, packet->target)(&packet->context, 1, ({self.ctype(field.type)})packet->argument)"
+            invocation = (f"((const LmShape_{self.shapes.index(self.shape_of(signature))} *)packet->call)->entry"
+                          f"(&packet->context, 1, ({self.ctype(field.type)})packet->argument)")
             lines.append(f"static void invoke_callback_{name}(LmxCallback *packet) {{")
             if result.kind == "pointer":
                 lines.append(f"    packet->result = (void *){invocation};")
@@ -506,42 +542,79 @@ class Backend:
                 output.extend(emitter.lines)
         return "\n".join(output)
 
-    def native_entries(self):
-        lines = ["static void lm_register_methods(LmContext *e) {", "    (void)e;"]
-        for method in self.program.methods:
-            for signature in self.signature_groups:
-                if [f.type for f in signature.fields.values()] != [f.type for f in method_parameters(method)] or (signature.result or VOID) != self.method_result(method):
+    def entry_descriptors(self) -> str:
+        """For each method a typed reference can hold: its wrapper, the opening of its DATA frame and the receiving of
+        each argument. The method's Structure finds the descriptor (lm_entry)."""
+        output, opened, received = [], set(), set()
+        for method in self.entries:
+            owner = method.parent
+            name = self.name(owner)
+            if owner not in opened:
+                opened.add(owner)
+                emitter = Body(self, owner)
+                emitter.line(f"static void lm_open_{name}(LmContext *e, void *storage) {{")
+                emitter.indent += 1
+                emitter.line(f"Frame_{name} *local = (Frame_{name} *)storage;")
+                emitter.line(f"if (!lm_find(e, {self.scope_ref(owner)})) {{")
+                emitter.indent += 1
+                self.initialize_frame(emitter, owner, "local")
+                emitter.line("local->base.previous = e->active;")
+                emitter.line("e->active = &local->base;")
+                emitter.indent -= 1
+                emitter.line("}")
+                emitter.indent -= 1
+                emitter.line("}")
+                output.extend(emitter.lines)
+            members = [f"call_{self.name(method)}", f"lm_open_{name}"]
+            for field in method_parameters(method):
+                fname = self.field_name(field)
+                members += [f"lm_receive_{name}_{fname}", f"lm_place_{name}_{fname}"]
+                if field in received:
                     continue
-                name = self.name(signature)
-                lines.extend([
-                    "    {",
-                    f"        Native_{name} entry = call_{self.name(method)};",
-                    f"        Lmx *target = {self.scope_ref(method)};",
-                    "        Lmx *row = lm_structure(e, e->structure_type, e->native, 2);",
-                    "        row->storage[0] = lm_record(e, e->pointer_type, sizeof target, LM_ALIGN(Lmx *), &target);",
-                    f"        row->storage[1] = lm_record(e, lm_type_target(e, {quote('native:' + name)}, sizeof entry, LM_ALIGN(Native_{name}), {self.scope_ref(signature)}), sizeof entry, LM_ALIGN(Native_{name}), &entry);",
-                    "        lm_name(e, &row->storage[0], \"target\");",
-                    "        lm_name(e, &row->storage[1], \"entry\");",
-                    "        lm_append(e, e->native, row);",
-                    "    }",
-                ])
-                # Equal ABI aliases can use the same compatible C function pointer.
-                break
-        lines.append("}")
-        for signature in self.signature_groups:
+                received.add(field)
+                native = self.ctype(field.type)
+                emitter = Body(self, owner)
+                emitter.line(f"static void lm_receive_{name}_{fname}(LmContext *e, {native} value) {{")
+                emitter.indent += 1
+                if field.type.kind == "record":
+                    emitter.line("(void)e; (void)value;")
+                    emitter.line('lm_fail("record actual escaped static bootstrap admission");')
+                else:
+                    emitter.receive(field, Value("value", field.type), field.node.tokens[0])
+                emitter.indent -= 1
+                emitter.line("}")
+                emitter.line(f"static {native} *lm_place_{name}_{fname}(LmContext *e) {{")
+                emitter.indent += 1
+                emitter.line(f"Frame_{name} *f = (Frame_{name} *)lm_find(e, {self.scope_ref(owner)});")
+                emitter.obtain(field, "f")
+                emitter.line(f"return &f->{fname};")
+                emitter.indent -= 1
+                emitter.line("}")
+                output.extend(emitter.lines)
+            output.append(f"static const LmShape_{self.shapes.index(self.method_shape(method))} lm_call_{self.name(method)} = "
+                          f"{{ {', '.join(members)} }};")
+        return "\n".join(output)
+
+    def native_entries(self):
+        """The native table of the graph, and the entry table the typed calls read."""
+        lines = ["static void lm_register_methods(LmContext *e) {", "    (void)e;"]
+        for method in self.entries:
+            signature = next(item for item in self.signature_groups if self.shape_of(item) == self.method_shape(method))
             name = self.name(signature)
             lines.extend([
-                f"static Native_{name} native_{name}(LmContext *e, Lmx *target) {{",
-                "    size_t i;",
-                "    for (i = 0; i < e->native->length; ++i) {",
-                "        Lmx *row = (Lmx *)e->native->storage[i];",
-                "        if (*(Lmx **)row->storage[0] == target)",
-                f"            return *(Native_{name} *)row->storage[1];",
+                "    {",
+                f"        Native_{name} entry = call_{self.name(method)};",
+                f"        Lmx *target = {self.scope_ref(method)};",
+                "        Lmx *row = lm_structure(e, e->structure_type, e->native, 2);",
+                "        row->storage[0] = lm_record(e, e->pointer_type, sizeof target, LM_ALIGN(Lmx *), &target);",
+                f"        row->storage[1] = lm_record(e, lm_type_target(e, {quote('native:' + name)}, sizeof entry, LM_ALIGN(Native_{name}), {self.scope_ref(signature)}), sizeof entry, LM_ALIGN(Native_{name}), &entry);",
+                "        lm_name(e, &row->storage[0], \"target\");",
+                "        lm_name(e, &row->storage[1], \"entry\");",
+                "        lm_append(e, e->native, row);",
+                f"        lm_entry_put(lm_entry_table, {self.entry_capacity - 1}u, target, &lm_call_{self.name(method)});",
                 "    }",
-                '    lm_fail("method reference has no admitted native entry");',
-                "    return NULL;",
-                "}",
             ])
+        lines.append("}")
         return "\n".join(lines)
 
     def getters(self) -> str:
@@ -757,6 +830,7 @@ class Backend:
         generated.append(getters)
         generated.append(instances)
         generated.append(wrappers)
+        generated.append(self.entry_descriptors())
         generated.append(self.native_entries())
         generated.append(self.callback_entries())
         generated.append("\n".join(bodies))
@@ -1341,8 +1415,8 @@ class Body:
             if signature not in self.b.callback_signatures:
                 self.b.callback_signatures.append(signature)
             self.b.uses_callbacks = True
-            return Value(f"lm_callback_create(e, {target.code}, (void *)({payload}), invoke_callback_{self.b.name(signature)})",
-                         analysis.type)
+            return Value(f"lm_callback_create(e, {self.b.entry_of(target.code)}, (void *)({payload}), "
+                         f"invoke_callback_{self.b.name(signature)})", analysis.type)
         if name == "length":
             value = self.saved(self.expression(expr.args[1]))
             return Value(f"{value.code}->length", SIZE)
@@ -1362,7 +1436,6 @@ class Body:
         """A call of a method, or of a typed reference whose method is chosen at run time."""
         callee = analysis.callee
         method = callee.scope if callee.kind == "method" else None
-        signature = None if method is not None else callee.scope
         dynamic_target = None
         if method is None:
             target_value = self.expression(bare(expr.args[0]))
@@ -1382,34 +1455,20 @@ class Body:
             and self.b.method_result(candidate) == result_type]
         if method is not None:
             self.b.acquire(self, method.parent)
-            receivers = {field.name: (field.type, [(None, field)]) for field in fields}
+            receivers = {field.name: Receiver(field.type, field=field) for field in fields}
         else:
+            # one hash access finds the referenced method's entry, which opens its frame and receives into it
+            shape = self.b.shapes.index((tuple(field.type for field in fields), result_type))
+            self.b.sequence += 1
+            call = f"call_entry_{self.b.sequence}"
+            self.line(f"const LmShape_{shape} *{call} = (const LmShape_{shape} *){self.b.entry_of(dynamic_target)};")
             self.line("LmActivation *saved = e->active;")
-            ancestors: dict[Scope, list[Scope]] = {}
-            for candidate in candidates:
-                owner = candidate.parent
-                ancestors.setdefault(owner, []).append(candidate)
-            for owner in sorted(ancestors, key=lambda item: (len(item.path), self.b.program.scopes.index(item))):
-                name = self.b.name(owner)
-                self.line(f"Frame_{name} local_{name};")
-                condition = " || ".join(f"{dynamic_target} == {self.b.scope_ref(candidate)}" for candidate in ancestors[owner])
-                self.line(f"if ({condition}) {{")
-                self.indent += 1
-                self.line(f"Frame_{name} *f = (Frame_{name} *)lm_find(e, {self.b.scope_ref(owner)});")
-                self.line("if (!f) {")
-                self.indent += 1
-                self.b.initialize_frame(self, owner, f"&local_{name}")
-                self.line(f"local_{name}.base.previous = e->active;")
-                self.line(f"e->active = &local_{name}.base;")
-                self.indent -= 1
-                self.line("}")
-                self.indent -= 1
-                self.line("}")
-            conditions = {owner: " || ".join(f"{dynamic_target} == {self.b.scope_ref(candidate)}" for candidate in candidates
-                                             if candidate.parent is owner)
-                          for owner in dict.fromkeys(candidate.parent for candidate in candidates)}
-            receivers = {field.name: (field.type, [(conditions[owner], list(owner.fields.values())[position])
-                                                   for owner in conditions])
+            owners = list(dict.fromkeys(candidate.parent for candidate in candidates))
+            if owners:
+                members = " ".join(f"Frame_{self.b.name(owner)} f{position};" for position, owner in enumerate(owners))
+                self.line(f"union {{ {members} }} storage_{self.b.sequence};")
+                self.line(f"{call}->open(e, &storage_{self.b.sequence});")
+            receivers = {field.name: Receiver(field.type, call=call if owners else None, position=position)
                          for position, field in enumerate(fields)}
         for index, value_expr, token in analysis.actuals:
             # an assignment inside the actual writes the receiving places
@@ -1423,58 +1482,52 @@ class Body:
             code = self.b.convert(fields[index].type, value, token)
             self.receivers = outer
             actual = Value(self.temp(fields[index].type, code), fields[index].type)
-            if method is not None:
-                self.receive(fields[index], actual, token)
-            else:
-                for condition, field in receivers[fields[index].name][1]:
-                    self.line(f"if ({condition}) {{")
-                    self.indent += 1
-                    self.receive(field, actual, token)
-                    self.indent -= 1
-                    self.line("}")
+            self.deliver(receivers[fields[index].name], actual, token)
         arguments = ["e"]
         for field in fields:
             arguments.extend(("0", f"({self.b.ctype(field.type)})0"))
-        invocation = (f"native_{self.b.name(signature)}(e, {dynamic_target})" if dynamic_target is not None else f"call_{self.b.name(method)}") + f"({', '.join(arguments)})"
+        invocation = (f"{call}->entry" if method is None else f"call_{self.b.name(method)}") + f"({', '.join(arguments)})"
         self.line((f"{result} = " if result is not None else "") + invocation + ";")
         self.line("e->active = saved;")
         self.indent -= 1
         self.line("}")
         return Value(result if result is not None else "((void)0)", result_type)
 
-    def received(self, receiver: tuple) -> Value:
-        """The receiving place as an lvalue, its initial value obtained first; a typed reference chooses it at run time."""
-        field_type, targets = receiver
-        if not targets:
-            # no method can hold this reference, so nothing receives; the value is still computed
-            return Value(self.temp(field_type, f"({self.b.ctype(field_type)})0"), field_type)
-        slot = None
-        if targets[0][0] is not None:
-            slot = self.temp(Type("pointer", "", field_type), f"({self.b.ctype(field_type)} *)0")
-        for condition, field in targets:
-            if condition is not None:
-                self.line(f"if ({condition}) {{")
-                self.indent += 1
+    def received(self, receiver: Receiver) -> Value:
+        """The receiving place as an lvalue, its initial value obtained first."""
+        field = receiver.field
+        if field is not None:
             owner, name = self.b.name(field.scope), self.b.field_name(field)
             frame = f"((Frame_{owner} *)lm_find(e, {self.b.scope_ref(field.scope)}))"
-            if field.init is not None or field.type.kind in ("array", "record"):
-                # the getter of this frame, bound for the read, obtains the initial value
-                self.line(f"{{ LmBinding receiving = {{ {self.b.scope_ref(field.scope)}, &{frame}->base, e->bindings }};")
-                self.line(f"  e->bindings = &receiving; (void)get_{owner}_{name}(e); e->bindings = receiving.previous; }}")
-            if slot is not None:
-                self.line(f"{slot} = &{frame}->{name};")
-                self.indent -= 1
-                self.line("}")
-        if slot is None:
+            self.obtain(field, frame)
             return Value(f"{frame}->{name}", field.type, f"&{frame}->{name}")
-        return Value(f"*{slot}", field.type, slot)
+        if receiver.call is None:
+            # no method can hold this reference, so nothing receives; the value is still computed
+            return Value(self.temp(receiver.type, f"({self.b.ctype(receiver.type)})0"), receiver.type)
+        slot = self.temp(Type("pointer", "", receiver.type), f"{receiver.call}->place_{receiver.position}(e)")
+        return Value(f"*{slot}", receiver.type, slot)
+
+    def obtain(self, field: Field, frame: str):
+        """A computed or constructed field obtains its initial value before it is read as a receiving place: the getter
+        of its frame, bound for the read."""
+        if field.init is not None or field.type.kind in ("array", "record"):
+            owner, name = self.b.name(field.scope), self.b.field_name(field)
+            self.line(f"{{ LmBinding receiving = {{ {self.b.scope_ref(field.scope)}, &{frame}->base, e->bindings }};")
+            self.line(f"  e->bindings = &receiving; (void)get_{owner}_{name}(e); e->bindings = receiving.previous; }}")
+
+    def deliver(self, receiver: Receiver, value: Value, token: Token):
+        """Write a value into a receiving place."""
+        if receiver.field is not None:
+            self.receive(receiver.field, value, token)
+        elif receiver.call is not None:
+            self.line(f"{receiver.call}->receive_{receiver.position}(e, {value.code});")
 
     def received_assignment(self, expr: Expr) -> Value:
         """An assignment inside an actual writes the receiving call's place (semantics 6.1.3); the expression takes the
         value it stored."""
         root = destination_root(expr.args[0])
         receiver = self.receivers[root.value]
-        field_type, targets = receiver
+        field_type = receiver.type
         old = self.saved(self.received(receiver)) if expr.value != ":=" else None
         hint = field_type.target if (field_type.kind == "pointer" and isinstance(field_type.target, Type)
                                      and field_type.target.kind == "array" and expr.args[1].kind == "array") else field_type
@@ -1482,14 +1535,7 @@ class Body:
         if old is not None:
             right = Value(f"({old.code} {expr.value[:-1]} {right.code})", field_type)
         value = Value(self.temp(field_type, self.b.convert(field_type, right, expr.token)), field_type)
-        for condition, field in targets:
-            if condition is not None:
-                self.line(f"if ({condition}) {{")
-                self.indent += 1
-            self.receive(field, value, expr.token)
-            if condition is not None:
-                self.indent -= 1
-                self.line("}")
+        self.deliver(receiver, value, expr.token)
         return value
 
     def receive(self, field: Field, value: Value, token: Token):

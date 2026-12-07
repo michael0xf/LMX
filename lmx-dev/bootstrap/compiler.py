@@ -13,7 +13,7 @@ import re
 
 from model import (Type, Scope, Field, Signature, Program, analyze, declaration,
                    c_member_base, member_owner, method_parameters, parse_type, pointer_signature, resolve)
-from syntax import BootstrapError, Expr, Statement, Token, bare, destination_root, parse_expression
+from syntax import BootstrapError, Expr, Statement, Token, bare, destination_root
 from runtime import PRELUDE
 from numeric import NumericABI, guard_c
 from semantic import (ASSIGNMENTS, COMPARISONS, LOGICAL, Callee, Receiving, Result, analyse, condition_refusal,
@@ -1070,7 +1070,7 @@ class Body:
                     return Value(self.b.sizeof_type(typ), SIZE)
             # Reuse the common expression parser and unevaluated type
             # analysis; a failed TYPE read never executes an operand.
-            argument = parsed if parsed is not None else parse_expression(argument.value)
+            argument = parsed if parsed is not None else self.b.program.expression(argument.value)
         if argument.kind in ("string", "char"):
             return Value(f"sizeof({argument.value})", SIZE)
         type_path = expr_path(argument)
@@ -1571,9 +1571,9 @@ class Body:
                 continue
             head = tokens[0].text
             if head == "return":
-                rest = tokens[2:] if len(tokens) > 1 and tokens[1].text == ":" else tokens[1:]
+                written = self.b.program.statement_expression(statement)
                 result = self.b.method_result(self.scope)
-                if not rest:
+                if written is None:
                     if result.kind != "void":
                         raise BootstrapError("a result is required by DATA", tokens[0])
                     if self.binding_scope:
@@ -1582,21 +1582,21 @@ class Body:
                 else:
                     if result.kind == "void":
                         raise BootstrapError("DATA declares no result", tokens[0])
-                    value = self.expression(parse_expression(rest), result)
+                    value = self.expression(written, result)
                     returned = self.temp(result, self.b.convert(result, value, tokens[0]))
                     if self.binding_scope:
                         self.line("e->bindings = saved_bindings;")
                     self.line(f"return {returned};")
             elif head in ("if", "while"):
-                condition_tokens = tokens[2:] if len(tokens) > 1 and tokens[1].text == ":" else tokens[1:]
+                written = self.b.program.statement_expression(statement)
                 if head == "while":
                     self.line("while (1) {")
                     self.indent += 1
-                    condition = self.expression(parse_expression(condition_tokens))
+                    condition = self.expression(written)
                     self.require_condition(condition, tokens[0])
                     self.line(f"if (!({condition.code})) break;")
                 else:
-                    condition = self.expression(parse_expression(condition_tokens))
+                    condition = self.expression(written)
                     self.require_condition(condition, tokens[0])
                     self.line(f"if ({condition.code}) {{")
                     self.indent += 1
@@ -1655,6 +1655,6 @@ class Body:
                 else:
                     if statement.children:
                         raise BootstrapError("nested executable receiver is outside the bootstrap subset", tokens[0])
-                    value = self.expression(parse_expression(tokens))
+                    value = self.expression(self.b.program.statement_expression(statement))
                     self.line(f"(void)({value.code});")
             index += 1

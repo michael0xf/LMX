@@ -8,19 +8,12 @@ declarations. Neither DATA nor CODE requires a word on a multilevel dedent.
 from __future__ import annotations
 
 from semantic import Result, UNKNOWN, analyse
-from syntax import BootstrapError, Expr, Statement, _actuals, bare, destination_root, parse_expression
+from syntax import BootstrapError, Expr, Statement, _actuals, bare, destination_root, head_colon
 
 
 def head(stmt: Statement) -> list[str] | None:
-    depth = 0
-    for index, token in enumerate(stmt.tokens):
-        if token.text == ":" and depth == 0:
-            return [part.text for part in stmt.tokens[:index]]
-        if token.text in ("(", "[", "{"):
-            depth += 1
-        elif token.text in (")", "]", "}"):
-            depth -= 1
-    return None
+    colon = head_colon(stmt.tokens)
+    return None if colon is None else [token.text for token in stmt.tokens[:colon]]
 
 
 def end_frame(stmt: Statement) -> bool:
@@ -122,7 +115,7 @@ def prepare_roles(program, entry: str | None) -> None:
     def field_fact(owner, name):
         """Read a declaration's TYPE before the final field inventory exists."""
         for stmt in owner.statements:
-            colon = _top_index(stmt.tokens, ":")
+            colon = head_colon(stmt.tokens)
             if colon is None or len(stmt.tokens) <= colon + 1 or stmt.tokens[colon + 1].text != name:
                 continue
             try:
@@ -251,11 +244,11 @@ def prepare_roles(program, entry: str | None) -> None:
             _reject_receiver(stmt, scope)
             if end_frame(stmt) or _top_index(stmt.tokens, "::") is not None:
                 continue
-            colon = _top_index(stmt.tokens, ":")
+            colon = head_colon(stmt.tokens)
             name = stmt.tokens[0].text
             if colon == 1 and name in CONTROL:
                 if stmt.tokens[2:]:
-                    value = parse_expression(stmt.tokens[2:])
+                    value = program.expression(stmt.tokens[2:])
                     expression(value, scope)
                     if name == "return" and scope.parent is not None:
                         for description in scope.parent.statements:
@@ -270,15 +263,16 @@ def prepare_roles(program, entry: str | None) -> None:
             if colon is None:
                 if len(stmt.tokens) == 1 and name in ("return", "break", "continue"):
                     continue
-                expression(parse_expression(stmt.tokens), scope)
+                expression(program.expression(stmt.tokens), scope)
                 continue
             if not declared_type(stmt, scope, colon):
                 if stmt.children:
                     raise BootstrapError("vertical call actuals are outside the bootstrap subset", stmt.tokens[0])
-                call = Expr("call", None,
-                            [parse_expression(stmt.tokens[:colon]), *_actuals(stmt.tokens[colon + 1:])],
-                            stmt.tokens[colon])
-                program.code_calls[id(stmt)] = call
+                call = program.code_calls.get(id(stmt))
+                if call is None:
+                    call = program.code_calls[id(stmt)] = Expr(
+                        "call", None, [program.expression(stmt.tokens[:colon]), *_actuals(stmt.tokens[colon + 1:])],
+                        stmt.tokens[colon])
                 expression(call, scope)
             else:
                 note_initializer(declaration(stmt, scope, program), scope)
@@ -293,13 +287,13 @@ def prepare_roles(program, entry: str | None) -> None:
             if (id(stmt) in program.by_node or id(stmt) in program.semantic_closers or end_frame(stmt)
                     or _top_index(stmt.tokens, "::") is not None):
                 continue
-            colon = _top_index(stmt.tokens, ":")
+            colon = head_colon(stmt.tokens)
             head = stmt.tokens[0].text
             if colon == 1 and head == "return":
                 if len(stmt.tokens) == 2:
                     continue
                 try:
-                    argument = parse_expression(stmt.tokens[2:])
+                    argument = program.expression(stmt.tokens[2:])
                 except BootstrapError:
                     argument = None
                 if (argument is not None and argument.kind == "name"
@@ -328,7 +322,7 @@ def prepare_roles(program, entry: str | None) -> None:
                 for stmt in scope.statements:
                     if id(stmt) in program.by_node or _top_index(stmt.tokens, "::") is not None:
                         continue
-                    colon = _top_index(stmt.tokens, ":")
+                    colon = head_colon(stmt.tokens)
                     if (colon == 1 and stmt.tokens[0].text in CONTROL) or end_frame(stmt):
                         continue
                     try:

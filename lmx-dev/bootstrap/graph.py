@@ -16,7 +16,7 @@ from model import Field, Program, Scope, Type
 from arrays import extent_count, initializer_elements, string_length, validate_count
 from numeric import literal_type
 from syntax import (BootstrapError, Expr, SourceComment, Statement, Token,
-                    source_comments, split_top_level)
+                    closing, head_end, open_colon, source_comments, split_top_level)
 
 
 def _quote(text: str) -> str:
@@ -37,45 +37,6 @@ class _Item:
     children: list['_Item'] = field(default_factory=list)
 
 
-def _closing(tokens: list[Token], start: int) -> int:
-    pairs = {'(': ')', '[': ']', '{': '}'}
-    stack = [pairs[tokens[start].text]]
-    for index in range(start + 1, len(tokens)):
-        spelling = tokens[index].text
-        if spelling in pairs:
-            stack.append(pairs[spelling])
-        elif spelling in pairs.values():
-            if spelling != stack[-1]:
-                raise BootstrapError('mismatched source region', tokens[index])
-            stack.pop()
-            if not stack:
-                return index
-    raise BootstrapError('unfinished source region', tokens[start])
-
-
-def _head_end(tokens: list[Token], start: int) -> int:
-    index = start
-    while index < len(tokens) and tokens[index].text in ('@', '['):
-        if tokens[index].text == '[':
-            index = _closing(tokens, index) + 1
-        else:
-            index += 1
-        if index < len(tokens) and tokens[index].text == '(':
-            index = _closing(tokens, index) + 1
-    if index >= len(tokens) or tokens[index].kind != 'name':
-        # Prefix-only heads are ordinary written heads: @: p and []: value.
-        return index if index > start else start
-    index += 1
-    while index < len(tokens):
-        if tokens[index].text in ('\\', '.') and index + 1 < len(tokens) and tokens[index + 1].kind == 'name':
-            index += 2
-        elif tokens[index].text == '[':
-            index = _closing(tokens, index) + 1
-        else:
-            break
-    return index
-
-
 def _head_items(tokens: list[Token]) -> list[_Item]:
     # Syntax punctuation determines structure, never a canonical identifier row.
     result: list[_Item] = []
@@ -90,7 +51,7 @@ def _head_items(tokens: list[Token]) -> list[_Item]:
                                 children=[left, _Item('atom', tokens[index + 1])]))
             index += 2
         elif token.text in ('[', '('):
-            end = _closing(tokens, index)
+            end = closing(tokens, index)
             result.append(_Item('Square' if token.text == '[' else 'Group',
                                 children=_items(tokens[index + 1:end])))
             index = end + 1
@@ -112,30 +73,31 @@ def _items(tokens: list[Token]) -> list[_Item]:
         result: list[_Item] = []
         for segment in segments:
             fields = _items(segment)
-            depth, has_short = 0, False
-            for token in segment:
-                if token.text in ('(', '[', '{'):
-                    depth += 1
-                elif token.text in (')', ']', '}'):
-                    depth -= 1
-                elif depth == 0 and token.text in (':', ':='):
-                    has_short = True
+            has_short = open_colon(segment) is not None or len(split_top_level(segment, {':='})) > 1
             result.extend(fields if has_short else [_Item('Group', children=fields)])
         return result
     result = []
     index = 0
+    pending = 0   # questions of this region whose colon has not come (grammar 3.5)
     while index < len(tokens):
         token = tokens[index]
         if token.text == ',':
             index += 1
             continue
-        end = _head_end(tokens, index)
-        if end > index and end < len(tokens) and tokens[end].text in (':', '('):
+        if token.text == '?' or pending and token.text == ':':
+            # a conditional keeps both marks as written atoms: its colon makes no Frame
+            pending += 1 if token.text == '?' else -1
+            result.append(_Item('atom', token))
+            index += 1
+            continue
+        end = head_end(tokens, index)
+        claimed = pending and end < len(tokens) and tokens[end].text == ':'
+        if end > index and end < len(tokens) and tokens[end].text in (':', '(') and not claimed:
             head = _Item('Head', children=_head_items(tokens[index:end]))
             if tokens[end].text == ':':
                 result.append(_Item('Frame', children=[head, _Item('Body', children=_items(tokens[end + 1:]))]))
                 return result
-            close = _closing(tokens, end)
+            close = closing(tokens, end)
             result.append(_Item('Frame', children=[head, _Item('Body', children=_items(tokens[end + 1:close]))]))
             index = close + 1
             continue
@@ -148,7 +110,7 @@ def _items(tokens: list[Token]) -> list[_Item]:
             index = end
             continue
         if token.text in ('(', '['):
-            close = _closing(tokens, index)
+            close = closing(tokens, index)
             result.append(_Item('Group' if token.text == '(' else 'Square',
                                 children=_items(tokens[index + 1:close])))
             index = close + 1

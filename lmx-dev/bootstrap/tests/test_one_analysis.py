@@ -124,6 +124,31 @@ class OneVerdict(unittest.TestCase):
         self.assertEqual(refusal("n := probe\\Pair\\run(11, y += 2; 1)"),
                          "a multi-field semicolon actual segment is outside the bootstrap subset")
 
+    def test_a_colon_receiver_inside_an_arm_needs_bounds(self):
+        # TERNARY_AND_SLICES 2: a colon receiver in either arm is written in parentheses
+        self.assertIsNone(refusal("n := n ? (probe\\Count\\run: 1) : 2"))
+        for statement in ("n := n ? probe\\Count\\run: 1 : 2", "n ? 1 : 2: n", "n := n ? 1 : probe\\Count\\run: 2"):
+            with self.subTest(statement):
+                self.assertEqual(refusal(statement), "a colon receiver inside a conditional arm needs parentheses")
+
+    def test_a_colon_belongs_to_the_head_just_before_it(self):
+        # grammar 4.1, as the clean graph holds it: a + b: x is a + b(x)
+        for colon, compact in (("n := n + probe\\Pair\\run: 1", "n := n + probe\\Pair\\run(1)"),
+                               ("n + probe\\Pair\\run: 1", "n + probe\\Pair\\run(1)"),
+                               ("n := probe\\Pair\\run: 1", "n := probe\\Pair\\run(1)")):
+            with self.subTest(colon):
+                self.assertEqual(body(colon), body(compact))
+
+    def test_a_conditional_head_is_judged_as_any_compound_head(self):
+        for statement, message in (
+                ("(n ? 1 : 2): n", "a number cannot be a call head"),
+                ("(n ? probe\\Count\\run : probe\\Pair\\run): 1",
+                 "a call head choosing between methods by name is outside the bootstrap subset; choose between "
+                 "typed references"),
+                ("n(1)", "a number cannot be a call head")):
+            with self.subTest(statement):
+                self.assertEqual(refusal(statement), message)
+
     def test_a_comma_does_not_close_an_assignment_form(self):
         for call in ("probe\\Pair\\run(x := 1, 2)", "probe\\Pair\\run(1 + x := 2, 3)"):
             with self.subTest(call):

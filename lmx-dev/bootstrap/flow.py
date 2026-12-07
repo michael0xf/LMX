@@ -16,7 +16,7 @@ from ctables import FOREIGN_MEMBERS, OPERATOR_TYPES
 from model import (Field, Program, Scope, Signature, Type, c_member_base, match_actuals, member_owner, method_parameters,
                    parse_type, resolve)
 from semantic import ASSIGNMENTS, LOGICAL, Callee, Result, UNKNOWN, analyse, door_callee
-from syntax import BootstrapError, Expr, Statement, bare, destination_root, is_destination, parse_expression
+from syntax import BootstrapError, Expr, Statement, bare, destination_root, is_destination
 
 
 @dataclass(frozen=True)
@@ -324,7 +324,6 @@ class _Analysis:
         self.calls: list[tuple] = []
         self.contexts: list[Context] = []
         self.initializing: set[Place] = set()
-        self.parsed_expressions: dict[tuple[int, ...], Expr] = {}
         self.leaf_inputs: dict[Scope, set[Field] | None] = {}
         self.leaf_owners: dict[Scope, set[Scope]] = {}
         self.leaf_summaries: dict[Scope, Value] = {}
@@ -537,14 +536,6 @@ class _Analysis:
             self.calls, self.contexts, self.initializing = previous
             self.callback_pending.remove(key)
 
-    def parsed_expression(self, tokens) -> Expr:
-        key = tuple(map(id, tokens))
-        expression = self.parsed_expressions.get(key)
-        if expression is None:
-            expression = parse_expression(tokens)
-            self.parsed_expressions[key] = expression
-        return expression
-
     def native_leaf_inputs(self, target: Scope) -> set[Field] | None:
         """Prove native helper trees with initialized, unaliased inputs.
 
@@ -651,14 +642,9 @@ class _Analysis:
             tokens = stmt.tokens
             name = tokens[0].text
             item = self.program.fields_by_node.get(id(stmt))
-            if item is not None:
-                expr = item.init
-            elif name in {"if", "while", "return"}:
-                expr = self.parsed_expression(tokens[2:]) if len(tokens) > 2 else None
-            elif name in {"else", "break", "continue"}:
+            if name in {"else", "break", "continue"}:
                 continue
-            else:
-                expr = self.program.code_calls.get(id(stmt)) or self.parsed_expression(tokens)
+            expr = self.program.statement_expression(stmt)
             if not expression(expr):
                 return None
         self.leaf_inputs[target] = inputs
@@ -1025,15 +1011,14 @@ class _Analysis:
                  else self.expression(expr.args[0], context, state))
         if isinstance(value.target, Scope):
             return self.call(value.target, analysis.actuals, context, state)
-        type_ = where.field.type if isinstance(where, Place) else value.type
-        candidates = self.signature_targets(type_, expr.token)
+        candidates = self.signature_targets(callee.scope, expr.token)
         outcomes = []
         for target in candidates:
             branch = state.fork()
             outcomes.append((branch, self.call(target, analysis.actuals, context, branch)))
         self.overwrite(state, self.meet([branch for branch, _ in outcomes]))
         values = [value for _, value in outcomes]
-        return values[0] if all(value == values[0] for value in values) else Value(type=self.signature(type_).result)
+        return values[0] if all(value == values[0] for value in values) else Value(type=callee.scope.result)
 
     def door(self, expr: Expr, name: str, context: Context, state: State) -> Value:
         """A door's actuals are read by the caller; it has no places of its own (context.receivers is empty)."""
@@ -1051,7 +1036,7 @@ class _Analysis:
             # An OS invocation receives one explicit argument in a fresh namespace. It never inherits the creator's
             # active DATA.
             candidates = ([reference.target] if isinstance(reference.target, Scope)
-                          else self.signature_targets(reference.type, expr.token))
+                          else self.signature_targets(self.signature(reference.type), expr.token))
             for target in candidates:
                 self.check_callback(target, argument, expr.args[2])
             return Value(type=Type("pointer", target=Type("c", "LmxCallback")))
@@ -1071,8 +1056,7 @@ class _Analysis:
             type_ = type_.target
         return type_.target if type_ is not None and type_.kind == "signature" else None
 
-    def signature_targets(self, type_: Type | None, token) -> list[Scope]:
-        signature = self.signature(type_)
+    def signature_targets(self, signature: Scope | None, token) -> list[Scope]:
         if signature is None:
             raise BootstrapError("call target requires a declared method signature", token)
         result = signature.result or Type("void", "void")
@@ -1206,7 +1190,7 @@ class _Analysis:
             tokens = stmt.tokens
             head = tokens[0].text
             if head == "if" and len(tokens) > 1 and tokens[1].text == ":":
-                self.expression(self.parsed_expression(tokens[2:]), context, current)
+                self.expression(self.program.statement_expression(stmt), context, current)
                 yes = self.block(stmt.children, context.nested(), current.fork())
                 if index + 1 < len(statements) and statements[index + 1].tokens[0].text == "else":
                     index += 1
@@ -1218,7 +1202,7 @@ class _Analysis:
                 onward = [out.state for out in all_exits if out.kind == "normal"]
                 current = self.meet(onward) if onward else None
             elif head == "while" and len(tokens) > 1 and tokens[1].text == ":":
-                condition = self.parsed_expression(tokens[2:])
+                condition = self.program.statement_expression(stmt)
                 self.expression(condition, context, current)
                 exits = self.block(stmt.children, context.nested(), current.fork())
                 onward = [current]
@@ -1233,7 +1217,8 @@ class _Analysis:
             elif head == "else":
                 raise BootstrapError("else has no preceding if", tokens[0])
             elif head == "return":
-                value = self.expression(self.parsed_expression(tokens[2:]), context, current) if len(tokens) > 2 else Value()
+                value = self.program.statement_expression(stmt)
+                value = self.expression(value, context, current) if value is not None else Value()
                 completed.append(Exit("return", current, value))
                 current = None
             elif head in {"break", "continue"} and len(tokens) == 1:
@@ -1252,8 +1237,7 @@ class _Analysis:
                                                 value=Value(value.target, item.type))
                     context.blocks[-1][item.name] = place
                 else:
-                    expression = self.program.code_calls.get(id(stmt)) or self.parsed_expression(tokens)
-                    self.expression(expression, context, current)
+                    self.expression(self.program.statement_expression(stmt), context, current)
             index += 1
         if current is not None:
             completed.append(Exit("normal", current))

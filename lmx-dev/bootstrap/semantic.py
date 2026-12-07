@@ -551,10 +551,18 @@ class Receiving:
         return self.base.admits(expected, result)
 
 
+def _denotes_method(env, node: Expr) -> bool:
+    result = analyse(env, bare(node))
+    return result.scope is not None and result.scope.is_method
+
+
 def _call(env, node):
     base = getattr(env, "base", env)
     written = bare(node.args[0])
     callee = base.callee(written)
+    if callee is None and written.kind == "conditional" and all(_denotes_method(env, arm) for arm in written.args[1:]):
+        return refused("a call head choosing between methods by name is outside the bootstrap subset; choose between "
+                       "typed references", node.token)
     if callee is None:
         value = analyse(env, written)
         if value.refusal is not None:
@@ -567,7 +575,8 @@ def _call(env, node):
         elif value.type is None:
             return UNKNOWN
         else:
-            return refused("call target requires a named method signature", node.token)
+            return refused("a number cannot be a call head" if value.type.kind == "scalar"
+                           else "call target requires a named method signature", node.token)
     if callee.kind == "door":
         named = next((actual for actual in node.args[1:] if actual.kind == "named"), None)
         if named is not None:

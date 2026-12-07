@@ -10,8 +10,8 @@ from dataclasses import dataclass, field
 import re
 from typing import TYPE_CHECKING, Any
 
-from syntax import (BootstrapError, Expr, Statement, Token, bare, is_assignment, parse_expression, parse_source,
-                    split_top_level)
+from syntax import (BootstrapError, Expr, Statement, Token, bare, head_colon, is_assignment, parse_expression,
+                    parse_source, split_top_level)
 
 if TYPE_CHECKING:
     from numeric import NumericABI
@@ -93,8 +93,31 @@ class Program:
     semantic_closers: set[int] = field(default_factory=set)
     data_forms: set[int] = field(default_factory=set)
     code_calls: dict[int, Expr] = field(default_factory=dict)
+    # one node per written expression, keyed by its first and last token: every pass reads this node
+    expressions: dict[tuple[int, int], Expr] = field(default_factory=dict, repr=False)
     resolutions: list[tuple[Token, str, Any]] = field(default_factory=list, repr=False)
     resolution_keys: set[tuple[str, int, int, str, int]] = field(default_factory=set, repr=False)
+
+    def expression(self, tokens: list[Token]) -> Expr:
+        """The node of a written expression, parsed once."""
+        key = (id(tokens[0]), id(tokens[-1])) if tokens else (0, 0)
+        node = self.expressions.get(key)
+        if node is None:
+            node = self.expressions[key] = parse_expression(tokens)
+        return node
+
+    def statement_expression(self, stmt: Statement) -> Expr | None:
+        """The node of a statement's written expression: the call written head: args, a declaration's initializer, the
+        value of return: or the condition of if: and while:, else the whole statement."""
+        call = self.code_calls.get(id(stmt))
+        if call is not None:
+            return call
+        item = self.fields_by_node.get(id(stmt))
+        if item is not None:
+            return item.init
+        if stmt.tokens[0].text in CONTROL and (len(stmt.tokens) == 1 or stmt.tokens[1].text == ":"):
+            return self.expression(stmt.tokens[2:]) if len(stmt.tokens) > 2 else None
+        return self.expression(stmt.tokens)
 
     def record_resolution(self, token: Token, spelling: str, target: Any) -> None:
         # These are source facts for export, not invocation events. The key is
@@ -511,7 +534,8 @@ def _collect(stmt: Statement, parent: Scope | None, index: int, program: Program
 def declaration(stmt: Statement, scope: Scope, program: Program | None = None,
                 index: int = 0, *, foreign: bool = False) -> Field | None:
     """Return a typed declaration, or None for a non-declaration statement."""
-    colon = _top_index(stmt.tokens, ":")
+    program = program or scope.program
+    colon = head_colon(stmt.tokens)
     if colon is None or colon == 0:
         return None
     if colon == 1 and stmt.tokens[0].text in CONTROL:
@@ -525,7 +549,7 @@ def declaration(stmt: Statement, scope: Scope, program: Program | None = None,
     name = _name(tail[0]) if foreign else _declared_name(tail[0])
     if stmt.children:
         raise BootstrapError("a nested declaration body is outside the bootstrap subset", stmt.tokens[0])
-    init = parse_expression(tail[1:]) if len(tail) > 1 else None
+    init = program.expression(tail[1:]) if len(tail) > 1 else None
     return Field(name, type_, init, scope, stmt, index)
 
 
@@ -699,17 +723,17 @@ def _validate_block(statements: list[Statement], scope: Scope, program: Program,
         if id(stmt) in program.code_calls:
             _mark_calls(program.code_calls[id(stmt)], scope)
             continue
-        colon = _top_index(stmt.tokens, ":")
+        colon = head_colon(stmt.tokens)
         head = stmt.tokens[0].text if stmt.tokens else ""
         if colon == 1 and head == "return":
             if not scope.is_method:
                 continue
-            expr = parse_expression(stmt.tokens[2:]) if len(stmt.tokens) > 2 else None
+            expr = program.statement_expression(stmt)
         elif colon == 1 and head in ("if", "while", "else"):
             condition = stmt.tokens[2:]
             if head == "else" and condition:
                 raise BootstrapError("else takes a block, not an argument", condition[0])
-            expr = parse_expression(condition) if condition else None
+            expr = program.statement_expression(stmt)
             if head != "else" and expr is None:
                 raise BootstrapError(f"{head} needs a condition", stmt.tokens[0])
         elif colon is not None:
@@ -722,7 +746,7 @@ def _validate_block(statements: list[Statement], scope: Scope, program: Program,
             program.fields_by_node[id(stmt)] = item
             expr = item.init
         else:
-            expr = parse_expression(stmt.tokens)
+            expr = program.statement_expression(stmt)
         if expr is not None:
             _mark_calls(expr, scope)
         if stmt.children:
@@ -874,7 +898,7 @@ def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | Non
                 continue
             if stmt in scope.node.children:
                 index = scope.node.children.index(stmt)
-            colon = _top_index(stmt.tokens, ":")
+            colon = head_colon(stmt.tokens)
             head = stmt.tokens[0].text
             if colon == 1 and head == "return":
                 if scope.is_method:

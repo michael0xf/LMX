@@ -173,6 +173,12 @@ class BootstrapTests(unittest.TestCase):
                      "filled": 504, "elements": 435, "through": 207, "compounded": 411, "listed": 10200, "compound_field": 110201,
                      "caller_v": 99})
 
+    def test_a_conditional_is_one_expression_in_any_statement(self):
+        # grammar 3.5: a colon pairs with the nearest waiting ?, so it opens no Frame there
+        self.native([FIXTURES / "conditional_statements.lm2"],
+                    {"initialized": 1, "assigned": 3, "branched": 1, "nested_middle": 5, "nested_last": 8, "sized": 2,
+                     "bounded": 40, "actual": 50, "chosen": 15})
+
     def test_an_update_inside_sizeof_is_not_executed(self):
         self.native([FIXTURES / "sizeof_unevaluated_updates.lm2"], {"after": 0})
 

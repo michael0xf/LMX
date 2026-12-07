@@ -292,16 +292,79 @@ def split_top_level(tokens: list[Token], separators: set[str] | frozenset[str] =
     return pieces
 
 
-def _statement_head(statement: Statement) -> list[str] | None:
-    depth = 0
-    for index, token in enumerate(statement.tokens):
-        if depth == 0 and token.text == ":":
-            return [t.text for t in statement.tokens[:index]]
+def closing(tokens: list[Token], start: int) -> int:
+    """The index of the delimiter that closes the one at `start`."""
+    pairs = {"(": ")", "[": "]", "{": "}"}
+    stack = [pairs[tokens[start].text]]
+    for index in range(start + 1, len(tokens)):
+        spelling = tokens[index].text
+        if spelling in pairs:
+            stack.append(pairs[spelling])
+        elif spelling in pairs.values():
+            if spelling != stack[-1]:
+                raise BootstrapError("mismatched source region", tokens[index])
+            stack.pop()
+            if not stack:
+                return index
+    raise BootstrapError("unfinished source region", tokens[start])
+
+
+def head_end(tokens: list[Token], start: int) -> int:
+    """The end of the head that starts at `start` (grammar 4.1: its attached prefixes and base); `start`
+    where no head starts."""
+    if tokens[start].text == "(":
+        close = closing(tokens, start)
+        if close + 1 < len(tokens) and tokens[close + 1].text == ":":
+            return close + 1   # a bounded base is a head, as in (Model): p (grammar 4.1)
+    index = start
+    while index < len(tokens) and tokens[index].text in ("@", "["):
+        if tokens[index].text == "[":
+            index = closing(tokens, index) + 1
+        else:
+            index += 1
+        if index < len(tokens) and tokens[index].text == "(":
+            index = closing(tokens, index) + 1
+    if index >= len(tokens) or tokens[index].kind != "name":
+        # Prefix-only heads are ordinary written heads: @: p and []: value.
+        return index if index > start else start
+    index += 1
+    while index < len(tokens):
+        if tokens[index].text in ("\\", ".") and index + 1 < len(tokens) and tokens[index + 1].kind == "name":
+            index += 2
+        elif tokens[index].text == "[":
+            index = closing(tokens, index) + 1
+        else:
+            break
+    return index
+
+
+def head_colon(tokens: list[Token]) -> int | None:
+    """The colon of a statement written head: body, right after the head that starts it (grammar 4.1); a colon further
+    on belongs to a Frame inside the statement's expression."""
+    end = head_end(tokens, 0) if tokens else 0
+    return end if 0 < end < len(tokens) and tokens[end].text == ":" else None
+
+
+def open_colon(tokens: list[Token]) -> int | None:
+    """The first top-level : that no pending ? claims (grammar 3.5): it opens a short form."""
+    depth, pending = 0, 0
+    for index, token in enumerate(tokens):
         if token.text in _OPEN:
             depth += 1
         elif token.text in _CLOSE:
             depth -= 1
+        elif depth == 0 and token.text == "?":
+            pending += 1
+        elif depth == 0 and token.text == ":":
+            if not pending:
+                return index
+            pending -= 1
     return None
+
+
+def _statement_head(statement: Statement) -> list[str] | None:
+    colon = head_colon(statement.tokens)
+    return None if colon is None else [token.text for token in statement.tokens[:colon]]
 
 
 def parse_source(text: str, source: str = "<input>") -> list[Statement]:
@@ -471,10 +534,19 @@ def destination_root(node: Expr) -> Expr:
         node = node.args[0]
 
 
+def _is_head(node: Expr) -> bool:
+    """What can head a colon receiver (grammar 4.1): a name, path, index or bounded group, possibly after @."""
+    while node.kind == "unary" and node.value == "@":
+        node = node.args[0]
+    return node.kind in ("name", "path", "index", "group")
+
+
 class _ExpressionParser:
     def __init__(self, tokens: list[Token]):
         self.tokens = tokens
         self.pos = 0
+        self.pending = 0   # questions of this region still awaiting their colon (grammar 3.5)
+        self.arms = 0      # conditional arms around the position
 
     def peek(self) -> Token | None:
         return self.tokens[self.pos] if self.pos < len(self.tokens) else None
@@ -502,16 +574,17 @@ class _ExpressionParser:
                     return self.tokens[start:self.pos - 1]
         raise BootstrapError(f"missing {_OPEN[opener.text]!r}", opener)
 
-    def expression(self, minimum: int = 0, dereferenced: bool = False) -> Expr:
+    def expression(self, minimum: int = 0, dereferenced: bool = False, prefixed: bool = False) -> Expr:
         """One expression whose binary operators bind at `minimum` or more.  `dereferenced` reads the operand of a
-        prefix \\, which is part of the destination that an assignment after it takes."""
+        prefix \\, which is part of the destination that an assignment after it takes; `prefixed` reads the operand of
+        a prefix @, which is part of the head that a colon after it takes."""
         token = self.take()
         if token.kind in {"number", "string", "char"}:
             left = Expr(token.kind, token.text, token=token)
         elif token.kind == "name":
             left = Expr("name", token.text, token=token)
         elif token.text in {"+", "-", "!", "~", "@", "\\", "++", "--"}:
-            left = Expr("unary", token.text, [self.expression(130, token.text == "\\")], token)
+            left = Expr("unary", token.text, [self.expression(130, token.text == "\\", token.text == "@")], token)
         elif token.text in {"(", "["}:
             inner = self.region(token)
             left = Expr("group" if token.text == "(" else "array", None,
@@ -573,11 +646,16 @@ class _ExpressionParser:
                 else:
                     left = Expr("postfix", op, [left], following)
                 continue
-            if op == ":" and left.kind == "name":
-                if minimum > 0:
+            if op == ":":
+                # a colon receiver takes the head just before it and the rest of the region as its body
+                if self.pending:
+                    break                                   # the colon of the nearest waiting ?
+                if self.arms:
+                    raise BootstrapError("a colon receiver inside a conditional arm needs parentheses", following)
+                if prefixed or not _is_head(left):
                     break
-                self.take()
-                if left.value == "cast":
+                colon = self.take()
+                if left.kind == "name" and left.value == "cast":
                     opening = self.take()
                     if opening.text != "(":
                         raise BootstrapError("cast: expects a parenthesized TYPE", opening)
@@ -588,17 +666,21 @@ class _ExpressionParser:
                 else:
                     rest = self.tokens[self.pos:]
                     self.pos = len(self.tokens)
-                    left = Expr("frame", left.value, _sequence(rest), left.token)
+                    left = Expr("call", None, [left, *_actuals(rest)], colon)
                 continue
             if op == "?":
                 if 20 < minimum:
                     break
                 self.take()
-                yes = self.expression(21)
+                self.pending += 1
+                yes = self.expression(20)
                 colon = self.take()
                 if colon.text != ":":
                     raise BootstrapError("conditional expression needs ':'", colon)
+                self.pending -= 1
+                self.arms += 1
                 no = self.expression(20)
+                self.arms -= 1
                 left = Expr("conditional", None, [left, yes, no], following)
                 continue
             # an assignment binds to the destination immediately to its left, whatever binds around it (semantics 6.1.2);

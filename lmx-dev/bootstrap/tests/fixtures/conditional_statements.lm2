@@ -1,0 +1,40 @@
+probe:
+    Pick:
+        int: x 0
+        return: int
+        run:
+            return: x * 10
+    Triple:
+        int: x 0
+        return: int
+        run:
+            return: x * 3
+    Sig :: Pick
+    Seen:
+        int: initialized 0
+        int: assigned 0
+        int: branched 0
+        int: nested_middle 0
+        int: nested_last 0
+        int: sized 0
+        int: bounded 0
+        int: actual 0
+        int: chosen 0
+    run:
+        int: n 1
+        int: m (n ? 1 : 2)
+        probe\Seen\initialized := m
+        n := n ? 3 : 4
+        probe\Seen\assigned := n
+        if: n ? 1 : 0
+            probe\Seen\branched := 1
+        probe\Seen\nested_middle := n ? m ? 5 : 6 : 7
+        probe\Seen\nested_last := 0 ? 1 : n ? 8 : 9
+        [1 ? 2 : 3]int: row
+        probe\Seen\sized := length(row)
+        probe\Seen\bounded := n ? (probe\Pick\run: 4) : 2
+        probe\Seen\actual := probe\Pick\run(n ? 5 : 6)
+        @Sig: ten @probe\Pick\run
+        @Sig: three @probe\Triple\run
+        (n ? ten : three): 1
+        probe\Seen\chosen := ((n ? three : ten): 5)

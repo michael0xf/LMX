@@ -1,3 +1,26 @@
+```lmx
+observer:
+    int: value
+    int: last 0
+    int: total 0
+    @: first @remember
+    @: second @accumulate
+    return: int
+    remember:
+        node\last := value
+    accumulate:
+        node\total += value
+    notify:
+        first(value)
+        second(value)
+    demo:
+        node\last := 0
+        node\total := 0
+        notify(3)
+        notify(8)
+        return: node\total
+```
+
 **Lingvamyxa (LMX)** is a self-hosted (written in itself), homoiconic actor language for Live Programming, with a persistent runtime. A program modifies itself while running using the language's own facilities — including loading new code fragments on the fly — and can automatically save (serialize) its current state back into source files.
 
 **Cross-platform support and bootstrapping.** LMX is implemented entirely in LMX. Porting it to a new platform requires only a compact, automatically generated C99 snapshot of the core: it is compiled on the target system and then bootstraps the rest of the environment itself.

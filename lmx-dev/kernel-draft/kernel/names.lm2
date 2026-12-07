@@ -83,7 +83,7 @@ Names:
                 return: 1
             if: arena\root = 0
                 return: 1
-            if: Arena\arena_address\owns_address(arena, (cast: (@byte) slot)) = 0
+            if: Arena\arena_address\held_address(arena, (cast: (@byte) slot)) = 0
                 return: 1
             @lmx: existing Names\arena_slot\lookup(arena slot)
             if: existing != 0
@@ -154,7 +154,7 @@ Names:
                 return: 1
             if: arena\root = 0
                 return: 1
-            if: Arena\arena_address\owns_address(arena, (cast: (@byte) structure)) = 0 || Arena\arena_address\owns_address(arena, (cast: (@byte) slot)) = 0
+            if: Arena\arena_address\held_address(arena, (cast: (@byte) structure)) = 0 || Arena\arena_address\held_address(arena, (cast: (@byte) slot)) = 0
                 return: 1
             if: Records\value\type_of((cast: (@byte) structure)) != Types\arena_to_ref_lmx\structure(arena) || \slot != structure
                 return: 1

@@ -126,7 +126,7 @@ Arrays:
         @lmx: source
         return: int
         assign:
-            if: arena = 0 || destination = 0 || source = 0 || destination\length != source\length || Arena\arena_address\owns_value(arena, (cast: (@byte) destination)) = 0
+            if: arena = 0 || destination = 0 || source = 0 || destination\length != source\length || Arena\arena_address\held_value(arena, (cast: (@byte) destination)) = 0
                 return: 1
             @lmx: description Records\value\type_of((cast: (@byte) destination))
             if: description != Records\value\type_of((cast: (@byte) source)) || arena_description_count\admits(arena description destination\length) = 0
@@ -197,7 +197,7 @@ Arrays:
         return: int
         reserve:
             # sys\reserve(S, n): the capacity of a dynamic Array becomes at least count; its length and its elements stay
-            if: arena = 0 || item = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) item)) = 0
+            if: arena = 0 || item = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) item)) = 0
                 return: 1
             @lmx: description Records\value\type_of((cast: (@byte) item))
             size_t: product 0U
@@ -234,7 +234,7 @@ Arrays:
             item\storage := backing
             return: 0
         resize:
-            if: arena = 0 || item = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) item)) = 0
+            if: arena = 0 || item = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) item)) = 0
                 return: 1
             @lmx: description Records\value\type_of((cast: (@byte) item))
             size_t: product 0U
@@ -260,7 +260,7 @@ Arrays:
         @lmx: item
         return: @size_t
         find:
-            Memory\observed\table_search()
+            Memory\observed\search()
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             @lmx: row (cast: (@lmx) \roots\reserves)
             while: row != 0
@@ -277,9 +277,9 @@ Arrays:
         size_t: count
         return: int
         put:
-            if: arena = 0 || item = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) item)) = 0
+            if: arena = 0 || item = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) item)) = 0
                 return: 1
-            Memory\observed\table_search()
+            Memory\observed\search()
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             @@: previous roots\reserves
             @lmx: row (cast: (@lmx) \previous)

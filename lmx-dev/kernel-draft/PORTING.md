@@ -270,8 +270,9 @@ record passed)`: подъём по `parent` до `independent`, имена че�
 
 Вечная цепочка. Арена держит вторую цепочку чанков (`eternal_first`, `eternal_last`); пока открыт прогон
 (`Retention\arena_to_int\open/close`, счётчик `arena\run`), память берётся из неё. Сборщик обходит только свою цепочку:
-`Collection\arena_address_count\find` и `Collection\state_address\swept` решают, что значение судится, остальное не судится и не читается.
-`Arena\arena_address_count\owns` покрывает обе цепочки (`Arena\head_address_count\holds`); присоединение арены переносит обе. Изменяющие методы
+`Collection\state_chunk\find` и `Collection\state_address\swept` решают, что значение судится, остальное не судится и не читается.
+`Arena\arena_address_count\owns` покрывает обе цепочки (`Arena\head_address_count_to_ref_KernelChunk\find`), страничный индекс
+(`Arena\arena_address_count\held`) — тоже; присоединение арены переносит обе. Изменяющие методы
 ядра не проверяют неизменяемость ([9.3.2](../../html/LMX_semantics.en.md#qualification)); `Retention\arena_branch\check(arena
 branch)` — обход замыкания ветви, который доказывает, что ни одна достижимая запись не лежит в сметаемой цепочке (отсутствующие
 записи освобождены), и нужен тестам, а не защите.

@@ -34,7 +34,7 @@ Graph:
         put:
             if: arena = 0 || arena\ready = 0 || owner = 0 || value = 0
                 return: 1
-            if: Arena\arena_address\owns_value(arena, (cast: (@byte) owner)) = 0 || index >= owner\length
+            if: Arena\arena_address\held_value(arena, (cast: (@byte) owner)) = 0 || index >= owner\length
                 return: 1
             if: Records\value\type_of((cast: (@byte) owner)) != Types\arena_to_ref_lmx\structure(arena)
                 return: 1
@@ -53,7 +53,7 @@ Graph:
         copy_slots:
             if: arena = 0 || arena\ready = 0 || source = 0 || destination = 0
                 return: 1
-            if: Arena\arena_address\owns_value(arena, (cast: (@byte) source)) = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) destination)) = 0
+            if: Arena\arena_address\held_value(arena, (cast: (@byte) source)) = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) destination)) = 0
                 return: 1
             @lmx: structure_type Types\arena_to_ref_lmx\structure(arena)
             if: Records\value\type_of((cast: (@byte) source)) != structure_type || Records\value\type_of((cast: (@byte) destination)) != structure_type

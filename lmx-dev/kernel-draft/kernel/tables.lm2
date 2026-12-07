@@ -108,7 +108,7 @@ Tables:
         find:
             if: head = 0 || key = 0
                 return: 0
-            Memory\observed\table_search()
+            Memory\observed\search()
             @lmx: row (cast: (@lmx) \head)
             while: row != 0
                 @KernelAssociationFields: fields (cast: (@KernelAssociationFields) row\storage)

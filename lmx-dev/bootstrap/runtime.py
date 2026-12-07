@@ -28,16 +28,16 @@ PRELUDE = r'''
 #endif
 
 /* What this OS thread took from the heap (for activation contexts here, and what the kernel counts), the part of it
-   that a collection scratch grew by, and the kernel's table searches; the checks read them around the turns they count. */
+   that a collection scratch grew by, and the kernel's searches; the checks read them around the turns they count. */
 static LM_THREAD_LOCAL size_t lm_allocation_count;
 static LM_THREAD_LOCAL size_t lm_growth_count;
-static LM_THREAD_LOCAL size_t lm_table_search_count;
+static LM_THREAD_LOCAL size_t lm_search_count;
 static size_t lmx_allocations(void) { return lm_allocation_count; }
 static void lmx_count_allocation(void) { ++lm_allocation_count; }
 static size_t lmx_growth(void) { return lm_growth_count; }
 static void lmx_count_growth(void) { ++lm_growth_count; }
-static size_t lmx_table_searches(void) { return lm_table_search_count; }
-static void lmx_count_table_search(void) { ++lm_table_search_count; }
+static size_t lmx_searches(void) { return lm_search_count; }
+static void lmx_count_search(void) { ++lm_search_count; }
 
 typedef struct Lmx Lmx;
 typedef const Lmx *TypeRef;

@@ -292,6 +292,13 @@ Post:
         check:
             if: target = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) target)) = 0
                 return: status\refused
+            return: message()
+        held:
+            # asked by the one user of the arena
+            if: target = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) target)) = 0
+                return: status\refused
+            return: message()
+        message:
             if: Message\item_to_int\is_message(target) = 0
                 return: status\refused
             return: status\ok
@@ -410,7 +417,7 @@ Post:
             @PostFields: fields box_to_ref_PostFields\fields(box)
             if: fields = 0
                 return: status\invalid
-            if: arena_target_to_int\check(arena target) != status\ok
+            if: arena_target_to_int\held(arena target) != status\ok
                 return: status\refused
             @lmx: row arena_box_to_ref_lmx\take_nodes(arena box)
             if: row = 0

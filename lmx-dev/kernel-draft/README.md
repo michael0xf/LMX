@@ -191,10 +191,10 @@ LMX-программы или C-компилятор. Общий catalogue ис�
 | `arrays` / `ArrayCheck\run` | Оси TYPE, fixed/dynamic, zero extent, reserve/resize и assignment. |
 | `places` / `PlacesCheck\run` | Общий DATA, lexical uninit, повторный вход и CODE locals. |
 | `mail` / `MailCheck\run` | Сохранение donor/target при отказе, cursor, staged publication, stable service и промежуточный почтовый Thread. |
-| `memory` / `MemoryCheck\run` | Checkpoint, weak metadata, raw storage, retention, execution token и partial без sweep. |
+| `memory` / `MemoryCheck\run` | Checkpoint, weak metadata, raw storage, retention, execution token и partial без sweep; страничный индекс арены. |
 | `ownership` / `OwnershipCheck\run` | Общий map, immutable sharing, reparent и явная внешняя подготовка. |
 | `thread` / `ThreadCheck\run` | Независимые флаги, parent handshake, ход, stop и deadline. |
-| `running` / `RunningCheck\run` | Настоящие OS lanes, TLS, shared canonical context, join и deadline disarm; один контекст активаций на Thread и тело хода, найденное один раз. |
+| `running` / `RunningCheck\run` | Настоящие OS lanes, TLS, shared canonical context, join и deadline disarm; один контекст активаций на Thread и тело хода, найденное один раз; ход со сбором после первого не берёт память и не ищет. |
 | `executor` / `ExecutorCheck\R0` | R0, ordinary child publication, settle, failed-child ownership и close. |
 | `executor_mail` / `ExecutorMailCheck\run` | Settings в inbox R0, typed exit, отказы неверного sender/type, точные байты stdout/stderr и receipt. |
 | `deadline_expiry` / `RunningCheck\expired` | Отдельный процесс завершается ожидаемым SIGABRT с диагностикой watchdog. |

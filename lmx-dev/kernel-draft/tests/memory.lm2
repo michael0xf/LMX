@@ -27,10 +27,58 @@ MemoryCheck:
         int: result canonical_arena_scratch_graph\all(canonical arena scratch graph)
         if: result != 0
             return: result
+        result := canonical_to_int\index(canonical)
+        if: result != 0
+            return: result
         if: Ownership\arena\release(scratch) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
             return: 4
         Platform\text\line("kernel memory: PASS")
         return: 0
+    canonical_to_int:
+        @KernelArena: canonical
+        return: int
+        index:
+            # An arena's page index says what its chains say: it holds its own records and no one else's, and after a
+            # revert, a sweep and an attach it holds exactly the chunks it then has
+            @KernelArena: arena Message\canonical_chunk_size\open(canonical 1024U)
+            @KernelArena: other Message\canonical_chunk_size\open(canonical 1024U)
+            @KernelArena: scratch Message\canonical_chunk_size\open(canonical 1024U)
+            if: arena = 0 || other = 0 || scratch = 0
+                return: 80
+            @lmx: graph Graph\arena_parent_count\create(arena 0 1U)
+            if: Message\arena_graph\plain(arena graph) = 0 || Message\arena_graph\plain(other other\root) = 0 || Message\arena_graph\plain(scratch scratch\root) = 0
+                return: 81
+            @int: value RuntimeRecords\arena_value_to_ref_int\make(arena 7)
+            Retention\arena_to_int\open(arena)
+            @byte: sealed Arena\arena_count_alignment\allocate(arena 8192U sys\alignof(@))
+            Retention\arena_to_int\close(arena)
+            if: value = 0 || sealed = 0 || Graph\arena_owner_index_value\put(arena, graph, 0U, (cast: (@byte) value)) != 0
+                return: 82
+            int: elsewhere 0
+            if: Arena\arena_address\held_value(arena, (cast: (@byte) value)) != 1 || Arena\arena_address\held_address(arena sealed) != 1 || Arena\arena_address\held_address(arena, (cast: (@byte) @elsewhere)) != 0
+                return: 83
+            @lmx: point Checkpoint\scratch_arena\mark(scratch arena)
+            @byte: reverted Arena\arena_count_alignment\allocate(arena 8192U sys\alignof(@))
+            if: point = 0 || reverted = 0 || Arena\arena_address\held_address(arena reverted) != 1 || Arena\arena_address\held_address(other reverted) != 0
+                return: 84
+            if: Checkpoint\arena_point\revert(arena point) != 0 || Arena\arena_address\held_address(arena reverted) != 0
+                return: 85
+            @byte: dead Arena\arena_count_alignment\allocate(arena 8192U sys\alignof(@))
+            if: dead = 0 || Arena\arena_address\held_address(arena dead) != 1
+                return: 86
+            if: Collection\arena_thread\collect(arena 0) != 0 || Arena\arena_address\held_address(arena dead) != 0
+                return: 87
+            if: Arena\arena_address\held_value(arena, (cast: (@byte) value)) != 1 || Arena\arena_address\held_address(arena sealed) != 1
+                return: 88
+            @byte: moved Arena\arena_count_alignment\allocate(other 8192U sys\alignof(@))
+            if: moved = 0 || Arena\arena_address\held_address(arena moved) != 0 || Ownership\destination_source_to_int\attach(arena other) != 0
+                return: 89
+            if: Arena\arena_address\held_address(arena moved) != 1 || Arena\arena_address\owns_address(arena moved) != 1
+                return: 90
+            if: Ownership\arena\release(other) != 0 || Ownership\arena\release(scratch) != 0 || Ownership\arena\release(arena) != 0
+                return: 91
+            return: 0
+        ---
     canonical_arena_scratch_graph:
         @KernelArena: canonical
         @KernelArena: arena

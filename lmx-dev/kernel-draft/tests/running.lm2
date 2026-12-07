@@ -101,6 +101,9 @@ RunningCheck:
             if: written = 0
                 return: 2
             \written += 1
+            # a write that checks its arena: on the turn path the check is a probe of the arena's page index
+            if: Graph\arena_owner_index_value\put(arena, graph, 0U, (cast: (@byte) written)) != 0
+                return: 3
             \result := 0
             return: 0
         ---
@@ -270,7 +273,7 @@ RunningCheck:
     counted_check:
         # A parent with two children (one with a body, one without) and a grandchild whose host supplies its turns, none
         # with its own lane. Its first step makes their contexts and scratches and finds their bodies; the later turns,
-        # collections included, take nothing from the heap and search no table.
+        # collections included, take nothing from the heap and search nothing.
         @KernelArena: canonical Message\chunk_size\open(4096U)
         @KernelArena: parent_arena Message\canonical_chunk_size\open(canonical 4096U)
         @KernelArena: child_arena Message\canonical_chunk_size\open(canonical 4096U)
@@ -295,19 +298,19 @@ RunningCheck:
         if: Calls\arena_graph_body\put(parent_arena parent_graph @arena_lexical_result\count) != 0 || Calls\arena_graph_body\put(child_arena child_graph @arena_lexical_result\count) != 0 || Thread\item_entry\bind(grandchild lexical\keep) != 0
             return: 54
         size_t: taken Memory\statistics\allocations()
-        size_t: searched Memory\statistics\table_searches()
+        size_t: searched Memory\statistics\searches()
         if: Thread\item_ticks_now\step(parent 2U 100U) != 0
             return: 55
-        if: Memory\statistics\allocations() = taken || Memory\statistics\table_searches() = searched
+        if: Memory\statistics\allocations() = taken || Memory\statistics\searches() = searched
             return: 56
         taken := Memory\statistics\allocations()
-        searched := Memory\statistics\table_searches()
+        searched := Memory\statistics\searches()
         uint: index 0U
         while: index < 8U
             if: Thread\item_ticks_now\step(parent 2U 101U + index) != 0
                 return: 57
             index += 1U
-        if: Memory\statistics\allocations() != taken || Memory\statistics\table_searches() != searched
+        if: Memory\statistics\allocations() != taken || Memory\statistics\searches() != searched
             return: 58
         @ThreadFields: grand_fields Thread\item_to_ref_ThreadFields\fields(grandchild)
         if: \parent_value != 9 || \child_value != 9 || \grand_fields\turn != 9U
@@ -331,7 +334,7 @@ RunningCheck:
         taken := Memory\statistics\allocations()
         if: Thread\item_ticks_now\step(parent 2U 111U) != 0
             return: 66
-        if: Memory\statistics\allocations() != taken || Memory\statistics\table_searches() != searched
+        if: Memory\statistics\allocations() != taken || Memory\statistics\searches() != searched
             return: 67
         if: Thread\parent_child\remove(child grandchild) != 0 || Thread\parent_child\remove(parent child) != 0 || Thread\parent_child\remove(parent bare) != 0
             return: 60

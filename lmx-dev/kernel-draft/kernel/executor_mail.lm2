@@ -48,7 +48,7 @@ ExecutorMail:
         @lmx: payload
         return: @lmx
         create:
-            if: arena = 0 || Message\item_to_int\is_message(sender) = 0 || payload = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) payload)) = 0
+            if: arena = 0 || Message\item_to_int\is_message(sender) = 0 || payload = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) payload)) = 0
                 return: 0
             @lmx: graph RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(ExecutorEnvelopeFields) / sizeof(@))
             if: graph = 0
@@ -75,7 +75,7 @@ ExecutorMail:
             @lmx: environment
             return: @lmx
             create:
-                if: argc < 1 || argv = 0 || environment = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) environment)) = 0
+                if: argc < 1 || argv = 0 || environment = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) environment)) = 0
                     return: 0
                 @lmx: payload RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(ExecutorSettingsFields) / sizeof(@))
                 @lmx: arguments RuntimeRecords\arena_parent_count\create_array(arena, payload, (cast: (size_t) argc))

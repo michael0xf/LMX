@@ -91,7 +91,7 @@ Collection:
                 size_t: index 0U
                 while: index < root\length
                     @byte: value (cast: (@byte) values[index])
-                    if: value != 0 && arena_address_count\find(arena, value - sizeof(@), sizeof(@)) != 0
+                    if: value != 0 && state_chunk\find(state, value - sizeof(@), sizeof(@)) != 0
                         if: state_value_ref_byte_to_int\shallow(state value) != 0
                             return: 1
                         ---
@@ -129,7 +129,6 @@ Collection:
                 return: int
                 associations:
                     @CollectionFields: context (cast: (@CollectionFields) state\storage)
-                    @KernelArena: arena (cast: (@KernelArena) \context\arena)
                     size_t: left \context\budget
                     @lmx: item (cast: (@lmx) \head)
                     while: item != 0
@@ -137,7 +136,7 @@ Collection:
                             return: 1
                         left -= 1U
                         @KernelAssociationFields: fields (cast: (@KernelAssociationFields) item\storage)
-                        if: arena_address_count\find(arena, (cast: (@byte) fields\key), sizeof(@)) = 0 || arena_address_count\find(arena, (cast: (@byte) fields\next), sizeof(@)) = 0
+                        if: state_chunk\find(state, (cast: (@byte) fields\key), sizeof(@)) = 0 || state_chunk\find(state, (cast: (@byte) fields\next), sizeof(@)) = 0
                             return: 1
                         if: state_address\live(state, \fields\key) != 0
                             if: state_value_ref_byte_to_int\shallow(state, (cast: (@byte) item)) != 0 || state_address_count\keep(state, (cast: (@byte) item\storage), sizeof(KernelAssociationFields)) != 0
@@ -149,7 +148,6 @@ Collection:
                     return: 0
                 declarations:
                     @CollectionFields: context (cast: (@CollectionFields) state\storage)
-                    @KernelArena: arena (cast: (@KernelArena) \context\arena)
                     size_t: left \context\budget
                     @lmx: item (cast: (@lmx) \head)
                     while: item != 0
@@ -157,7 +155,7 @@ Collection:
                             return: 1
                         left -= 1U
                         @KernelAssociationFields: fields (cast: (@KernelAssociationFields) item\storage)
-                        if: arena_address_count\find(arena, (cast: (@byte) fields\key), sizeof(@)) = 0 || arena_address_count\find(arena, (cast: (@byte) fields\next), sizeof(@)) = 0
+                        if: state_chunk\find(state, (cast: (@byte) fields\key), sizeof(@)) = 0 || state_chunk\find(state, (cast: (@byte) fields\next), sizeof(@)) = 0
                             return: 1
                         if: state_address\live(state, \fields\key) != 0
                             if: state_value_ref_byte_to_int\shallow(state, (cast: (@byte) item)) != 0 || state_address_count\keep(state, (cast: (@byte) item\storage), sizeof(KernelAssociationFields)) != 0
@@ -172,7 +170,6 @@ Collection:
                     return: 0
                 reserves:
                     @CollectionFields: context (cast: (@CollectionFields) state\storage)
-                    @KernelArena: arena (cast: (@KernelArena) \context\arena)
                     size_t: left \context\budget
                     @lmx: item (cast: (@lmx) \head)
                     while: item != 0
@@ -180,7 +177,7 @@ Collection:
                             return: 1
                         left -= 1U
                         @KernelReserveFields: fields (cast: (@KernelReserveFields) item\storage)
-                        if: arena_address_count\find(arena, (cast: (@byte) fields\key), sizeof(@)) = 0 || arena_address_count\find(arena, (cast: (@byte) fields\next), sizeof(@)) = 0
+                        if: state_chunk\find(state, (cast: (@byte) fields\key), sizeof(@)) = 0 || state_chunk\find(state, (cast: (@byte) fields\next), sizeof(@)) = 0
                             return: 1
                         if: state_address\live(state, \fields\key) != 0
                             if: state_value_ref_byte_to_int\shallow(state, (cast: (@byte) item)) != 0 || state_address_count\keep(state, (cast: (@byte) item\storage), sizeof(KernelReserveFields)) != 0
@@ -262,6 +259,7 @@ Collection:
                 state_head\reserves(state roots\reserves)
                 @KernelChunk: chunk arena\first
                 @KernelChunk: previous 0
+                int: swept 0
                 while: chunk != 0
                     @KernelChunk: next chunk\next
                     if: set_value\contains(chunks chunk) != 0
@@ -273,12 +271,15 @@ Collection:
                     else:
                         Memory\address\free(chunk\bytes)
                         Memory\address\free(chunk)
+                        swept := 1
                     chunk := next
                 if: previous = 0
                     Memory\cell_value\release(@arena\first 0)
                 else:
                     Memory\cell_value\release(@previous\next 0)
                 arena\last := previous
+                if: swept != 0
+                    Arena\arena\reindex(arena)
                 return: 0
             ---
         collect:
@@ -289,7 +290,7 @@ Collection:
                 return: 1
             if: canonical = arena
                 return: 0
-            if: thread != 0 && (Message\item_to_int\is_thread(thread) = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) thread)) = 0)
+            if: thread != 0 && (Message\item_to_int\is_thread(thread) = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) thread)) = 0)
                 return: 1
             @KernelArena: scratch Collection\arena_canonical\scratch(arena canonical)
             if: scratch = 0
@@ -400,14 +401,32 @@ Collection:
                 index += 1U
             return: 0
         ---
+    state_chunk:
+        @lmx: state
+        @byte: address
+        size_t: count
+        return: @KernelChunk
+        find:
+            # a chunk of the collected arena's mutable chain whose used bytes hold [address, address + count)
+            @CollectionFields: fields (cast: (@CollectionFields) state\storage)
+            @KernelChunk: chunk Arena\arena_address_count_to_ref_KernelChunk\probe((cast: (@KernelArena) \fields\arena), address, count)
+            if: chunk = 0 || chunk\sealed != 0
+                return: 0
+            size_t: offset (cast: (size_t) ((cast: (uintptr_t) address) - (cast: (uintptr_t) chunk\bytes)))
+            if: offset > chunk\used || count > chunk\used - offset
+                return: 0
+            return: chunk
+        ---
     arena_address_count:
         @KernelArena: arena
         @byte: address
         size_t: count
         return: @KernelChunk
         find:
+            # the same, asked by a reader that is not collecting: a walk of the mutable chain
             if: arena = 0 || address = 0
                 return: 0
+            Memory\observed\search()
             uintptr_t: at (cast: (uintptr_t) address)
             @KernelChunk: chunk Memory\cell\acquire(@arena\first)
             while: chunk != 0
@@ -427,8 +446,7 @@ Collection:
         return: int
         keep:
             @CollectionFields: fields (cast: (@CollectionFields) state\storage)
-            @KernelArena: arena (cast: (@KernelArena) \fields\arena)
-            @KernelChunk: chunk arena_address_count\find(arena address count)
+            @KernelChunk: chunk state_chunk\find(state address count)
             if: chunk = 0
                 return: 0
             return: arena_set_value\add((cast: (@KernelArena) \fields\scratch), (cast: (@KernelSet) \fields\chunks), chunk)
@@ -439,15 +457,15 @@ Collection:
         return: int
         live:
             @CollectionFields: fields (cast: (@CollectionFields) state\storage)
-            @KernelChunk: chunk arena_address_count\find((cast: (@KernelArena) \fields\arena) (cast: (@byte) address) 1U)
+            @KernelChunk: chunk state_chunk\find(state, (cast: (@byte) address), 1U)
             if: chunk = 0 && (cast: (uintptr_t) address) >= sizeof(@)
-                chunk := arena_address_count\find((cast: (@KernelArena) \fields\arena), (cast: (@byte) address) - sizeof(@), sizeof(@))
+                chunk := state_chunk\find(state, (cast: (@byte) address) - sizeof(@), sizeof(@))
             if: chunk = 0
                 return: 1
             return: set_value\contains((cast: (@KernelSet) \fields\chunks), chunk)
         swept:
             @CollectionFields: fields (cast: (@CollectionFields) state\storage)
-            return: (cast: (int) (arena_address_count\find((cast: (@KernelArena) \fields\arena) (cast: (@byte) address) 0U) != 0))
+            return: (cast: (int) (state_chunk\find(state, (cast: (@byte) address), 0U) != 0))
         ---
     state_type:
         @lmx: state
@@ -465,7 +483,6 @@ Collection:
             if: value = 0
                 return: 0
             @CollectionFields: fields (cast: (@CollectionFields) state\storage)
-            @KernelArena: arena (cast: (@KernelArena) \fields\arena)
             if: (cast: (uintptr_t) value) < sizeof(@)
                 return: 0
             if: state_address\swept(state value) = 0
@@ -484,7 +501,7 @@ Collection:
             scan:
                 @CollectionFields: context (cast: (@CollectionFields) state\storage)
                 @KernelArena: arena (cast: (@KernelArena) \context\arena)
-                if: arena_address_count\find(arena, (cast: (@byte) item), sizeof(lmx)) = 0
+                if: state_chunk\find(state, (cast: (@byte) item), sizeof(lmx)) = 0
                     return: 1
                 if: state_value_ref_to_int\push(state item\parent) != 0
                     return: 1
@@ -527,13 +544,12 @@ Collection:
             ---
         shallow:
             @CollectionFields: fields (cast: (@CollectionFields) state\storage)
-            @KernelArena: arena (cast: (@KernelArena) \fields\arena)
             if: value = 0 || (cast: (uintptr_t) value) < sizeof(@)
                 return: 1
             if: state_address\swept(state value) = 0
                 return: 0
             @byte: prefix value - sizeof(@)
-            if: arena_address_count\find(arena prefix sizeof(@)) = 0
+            if: state_chunk\find(state prefix sizeof(@)) = 0
                 return: 1
             @lmx: type 0
             Memory\destination_source_count\copy(@type prefix sizeof(@))
@@ -581,7 +597,7 @@ Collection:
         valid:
             @CollectionFields: context (cast: (@CollectionFields) state\storage)
             @KernelArena: arena (cast: (@KernelArena) \context\arena)
-            if: item = 0 || arena_address_count\find(arena, (cast: (@byte) item) - sizeof(@), sizeof(@) + sizeof(lmx)) = 0
+            if: item = 0 || state_chunk\find(state, (cast: (@byte) item) - sizeof(@), sizeof(@) + sizeof(lmx)) = 0
                 return: 0
             @lmx: type Records\value\type_of((cast: (@byte) item))
             if: state_type\known(state type) = 0
@@ -589,5 +605,5 @@ Collection:
             @KernelTypeFields: shape (cast: (@KernelTypeFields) type\storage)
             if: shape\family != Types\arena_to_ref_lmx\structure(arena) || item\length != width / sizeof(@)
                 return: 0
-            return: arena_address_count\find(arena, (cast: (@byte) item\storage), width) != 0
+            return: state_chunk\find(state, (cast: (@byte) item\storage), width) != 0
         ---

@@ -24,6 +24,7 @@ Arena:
             arena\mark := 0
             arena\mark_used := 0U
             arena\warm := 0
+            arena\pages := 0
             return: arena
     ---
     arena_count_alignment:
@@ -70,6 +71,7 @@ Arena:
             chunk\capacity := capacity
             chunk\used := 0U
             chunk\bytes := bytes
+            chunk\sealed := (cast: (int) (arena\run != 0))
             # a scratch that outgrows what its earlier collections used: both heap blocks of this chunk are growth
             if: arena\warm != 0
                 Memory\observed\growth()
@@ -85,12 +87,14 @@ Arena:
                 else:
                     Memory\cell_value\release(@tail\next chunk)
                 arena\eternal_last := chunk
-                return: result
-            if: tail = 0
-                Memory\cell_value\release(@arena\first chunk)
             else:
-                Memory\cell_value\release(@tail\next chunk)
-            arena\last := chunk
+                if: tail = 0
+                    Memory\cell_value\release(@arena\first chunk)
+                else:
+                    Memory\cell_value\release(@tail\next chunk)
+                arena\last := chunk
+            if: arena\pages != 0
+                Arena\arena_chunk\add(arena chunk)
             return: result
         ---
         chunk:
@@ -127,17 +131,27 @@ Arena:
             Arena\chunk\release(sealed)
             Memory\address\free(arena)
         release_attached:
-            # the activation context of the arena's Thread and the scratch of its collections go with the arena
+            # the page index, the activation context of the arena's Thread and the scratch of its collections go with it
+            unindex()
             if: arena\context != 0
                 c.lmx_callback_release(arena\context\packet)
                 Memory\address\free(arena\context)
                 arena\context := 0
             if: arena\scratch != 0
-                # a scratch has no context or scratch of its own: its two chains of chunks are all it holds
+                # a scratch has no context or scratch of its own: an index and its two chains of chunks are all it holds
+                Arena\pages\release(arena\scratch\pages)
                 Arena\chunk\release(arena\scratch\first)
                 Arena\chunk\release(arena\scratch\eternal_first)
                 Memory\address\free(arena\scratch)
                 arena\scratch := 0
+        unindex:
+            Arena\pages\release(arena\pages)
+            arena\pages := 0
+        reindex:
+            # chunks came or went: the index, if one was made, names the chunks of the chains again
+            if: arena\pages != 0
+                Arena\arena_to_ref_KernelPages\index(arena)
+            ---
         mark:
             # the state a rewind returns this arena to
             arena\mark := arena\last
@@ -162,35 +176,162 @@ Arena:
                 Memory\address\free(chunk)
                 chunk := next_chunk
     ---
+    pages:
+        @KernelPages: pages
+        release:
+            if: pages != 0
+                Memory\address\free(pages\keys)
+                Memory\address\free(pages\chunks)
+                Memory\address\free(pages)
+            ---
+    chunk_to_size_t:
+        @KernelChunk: chunk
+        return: size_t
+        pages:
+            # the 4 KiB pages that its bytes and their end cover
+            uintptr_t: start (cast: (uintptr_t) chunk\bytes)
+            return: (cast: (size_t) (((start + chunk\capacity) >> 12U) - (start >> 12U))) + 1U
+        ---
+    head_to_size_t:
+        @KernelChunk: head
+        return: size_t
+        pages:
+            size_t: total 0U
+            @KernelChunk: chunk head
+            while: chunk != 0
+                total += Arena\chunk_to_size_t\pages(chunk)
+                chunk := chunk\next
+            return: total
+        ---
+    pages_chunk:
+        @KernelPages: pages
+        @KernelChunk: chunk
+        enter:
+            uintptr_t: start (cast: (uintptr_t) chunk\bytes)
+            uintptr_t: page start >> 12U
+            while: page <= (start + chunk\capacity) >> 12U
+                size_t: slot (cast: (size_t) (page ^ (page >> 8U))) & pages\mask
+                while: pages\keys[slot] != 0U
+                    slot := (slot + 1U) & pages\mask
+                pages\keys[slot] := page
+                pages\chunks[slot] := chunk
+                pages\count := pages\count + 1U
+                page += 1U
+            ---
+    arena_chunk:
+        @KernelArena: arena
+        @KernelChunk: chunk
+        add:
+            # a chunk just linked enters the index of its arena; a table that would fill over half is built anew
+            @KernelPages: pages arena\pages
+            if: (pages\count + Arena\chunk_to_size_t\pages(chunk)) * 2U > pages\mask + 1U
+                Arena\arena_to_ref_KernelPages\index(arena)
+            else:
+                Arena\pages_chunk\enter(pages chunk)
+            ---
+    arena_to_ref_KernelPages:
+        @KernelArena: arena
+        return: @KernelPages
+        index:
+            # every chunk of both chains; the table is replaced only when they outgrow it. 0 when the heap has no room, and
+            # the owner walks its chains instead
+            size_t: entries Arena\head_to_size_t\pages(arena\first) + Arena\head_to_size_t\pages(arena\eternal_first)
+            size_t: size 16U
+            while: size < entries * 2U
+                size := size * 2U
+            @KernelPages: pages arena\pages
+            if: pages != 0 && pages\mask + 1U >= size
+                Memory\destination_value_count\fill(pages\keys, 0, (pages\mask + 1U) * sizeof(uintptr_t))
+            else:
+                Arena\pages\release(pages)
+                arena\pages := 0
+                pages := (cast: (@KernelPages) Memory\count_size\allocate(1U sizeof(KernelPages)))
+                if: pages = 0
+                    return: 0
+                pages\keys := (cast: (@uintptr_t) Memory\count_size\allocate(size sizeof(uintptr_t)))
+                pages\chunks := (cast: (@@KernelChunk) Memory\count_size\allocate(size sizeof(@)))
+                pages\mask := size - 1U
+                arena\pages := pages
+                if: pages\keys = 0 || pages\chunks = 0
+                    Arena\pages\release(pages)
+                    arena\pages := 0
+                    return: 0
+                ---
+            pages\count := 0U
+            @KernelChunk: chunk arena\first
+            while: chunk != 0
+                Arena\pages_chunk\enter(pages chunk)
+                chunk := chunk\next
+            chunk := arena\eternal_first
+            while: chunk != 0
+                Arena\pages_chunk\enter(pages chunk)
+                chunk := chunk\next
+            return: pages
+        ---
+    head_address_count_to_ref_KernelChunk:
+        @KernelChunk: head
+        @byte: address
+        size_t: count
+        return: @KernelChunk
+        find:
+            # a chunk of one chain whose bytes hold [address, address + count), read as any reader may
+            uintptr_t: candidate (cast: (uintptr_t) address)
+            @KernelChunk: chunk head
+            while: chunk != 0
+                uintptr_t: beginning (cast: (uintptr_t) chunk\bytes)
+                if: candidate >= beginning
+                    size_t: offset (cast: (size_t) (candidate - beginning))
+                    if: offset <= chunk\capacity && count <= chunk\capacity - offset
+                        return: chunk
+                    ---
+                chunk := Memory\cell\acquire(@chunk\next)
+            return: 0
+        ---
+    arena_address_count_to_ref_KernelChunk:
+        @KernelArena: arena
+        @byte: address
+        size_t: count
+        return: @KernelChunk
+        probe:
+            # asked by the one user of the arena: the chunk holding [address, address + count), by its page index
+            if: arena = 0 || address = 0
+                return: 0
+            @KernelPages: pages arena\pages
+            if: pages = 0
+                pages := Arena\arena_to_ref_KernelPages\index(arena)
+            if: pages = 0
+                @KernelChunk: walked Arena\head_address_count_to_ref_KernelChunk\find(arena\first address count)
+                if: walked = 0
+                    walked := Arena\head_address_count_to_ref_KernelChunk\find(arena\eternal_first address count)
+                return: walked
+            uintptr_t: at (cast: (uintptr_t) address)
+            uintptr_t: page at >> 12U
+            size_t: slot (cast: (size_t) (page ^ (page >> 8U))) & pages\mask
+            while: pages\keys[slot] != 0U
+                if: pages\keys[slot] = page
+                    @KernelChunk: chunk pages\chunks[slot]
+                    uintptr_t: start (cast: (uintptr_t) chunk\bytes)
+                    if: at >= start && at - start <= chunk\capacity && count <= chunk\capacity - (cast: (size_t) (at - start))
+                        return: chunk
+                    ---
+                slot := (slot + 1U) & pages\mask
+            return: 0
+        ---
     arena_address_count:
         @KernelArena: arena
         @byte: address
         size_t: count
         return: int
-        head_address_count:
-            @KernelChunk: head
-            @byte: address
-            size_t: count
-            return: int
-            holds:
-                uintptr_t: candidate (cast: (uintptr_t) address)
-                @KernelChunk: chunk head
-                while: chunk != 0
-                    uintptr_t: beginning (cast: (uintptr_t) chunk\bytes)
-                    if: candidate >= beginning
-                        size_t: offset (cast: (size_t) (candidate - beginning))
-                        if: offset <= chunk\capacity && count <= chunk\capacity - offset
-                            return: 1
-                        ---
-                    chunk := Memory\cell\acquire(@chunk\next)
-                return: 0
-            ---
         owns:
+            # asked by any reader: a walk of both chains
             if: arena = 0 || address = 0
                 return: 0
-            if: head_address_count\holds(Memory\cell\acquire(@arena\first) address count) != 0
+            Memory\observed\search()
+            if: Arena\head_address_count_to_ref_KernelChunk\find(Memory\cell\acquire(@arena\first) address count) != 0
                 return: 1
-            return: head_address_count\holds(Memory\cell\acquire(@arena\eternal_first) address count)
+            return: (cast: (int) (Arena\head_address_count_to_ref_KernelChunk\find(Memory\cell\acquire(@arena\eternal_first) address count) != 0))
+        held:
+            return: (cast: (int) (Arena\arena_address_count_to_ref_KernelChunk\probe(arena address count) != 0))
         ---
     arena_address:
         @KernelArena: arena
@@ -203,3 +344,10 @@ Arena:
                 return: 0
             @byte: prefix (cast: (@byte) ((cast: (uintptr_t) address) - sizeof(@)))
             return: arena_address_count\owns(arena prefix sizeof(@))
+        held_address:
+            return: arena_address_count\held(arena address 1U)
+        held_value:
+            if: address = 0 || (cast: (uintptr_t) address) < sizeof(@)
+                return: 0
+            @byte: prefix (cast: (@byte) ((cast: (uintptr_t) address) - sizeof(@)))
+            return: arena_address_count\held(arena prefix sizeof(@))

@@ -63,6 +63,8 @@ layout:
         size_t: capacity
         size_t: used
         @byte: bytes
+        # a chunk of the eternal chain (an immutable branch); the collector judges only the other chain
+        int: sealed
     KernelArena:
         @KernelChunk: first
         @KernelChunk: last
@@ -77,6 +79,14 @@ layout:
         @KernelChunk: mark
         size_t: mark_used
         int: warm
+        @KernelPages: pages
+    # The chunks of an arena by the 4 KiB pages their bytes cover, built and read by its one user: linear probing,
+    # at least half of the slots empty
+    KernelPages:
+        @uintptr_t: keys
+        @@KernelChunk: chunks
+        size_t: mask
+        size_t: count
     # A set of addresses a collection keeps in its scratch: the members in the order added, and an open-addressed table
     KernelSet:
         @@: items

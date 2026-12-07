@@ -17,7 +17,7 @@ Calls:
         put:
             if: arena = 0 || graph = 0 || body = 0
                 return: 1
-            if: Arena\arena_address\owns_value(arena, (cast: (@byte) graph)) = 0
+            if: Arena\arena_address\held_value(arena, (cast: (@byte) graph)) = 0
                 return: 1
             return: install()
         install:

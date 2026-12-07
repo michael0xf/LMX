@@ -90,6 +90,7 @@ Ownership:
                 else:
                     Memory\cell_value\release(@destination\eternal_last\next source\eternal_first)
                 destination\eternal_last := source\eternal_last
+            Arena\arena\reindex(destination)
             \from\owner := 0
             \from\thread := 0
             \from\opened := 0

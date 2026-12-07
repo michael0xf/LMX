@@ -64,6 +64,7 @@ Checkpoint:
                 Memory\address\free(chunk\bytes)
                 Memory\address\free(chunk)
                 chunk := next
+            Arena\arena\reindex(arena)
             arena\root := (cast: (@lmx) \saved\root)
             arena\ready := \saved\ready
             \roots\slot_names := \saved\slot_names

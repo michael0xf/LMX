@@ -80,7 +80,7 @@ Deliver:
         create:
             if: arena = 0 || Message\item_to_int\is_thread(destination) = 0 || payload = 0
                 return: 0
-            if: Arena\arena_address\owns_value(arena, (cast: (@byte) payload)) = 0
+            if: Arena\arena_address\held_value(arena, (cast: (@byte) payload)) = 0
                 return: 0
             @lmx: graph Graph\arena_parent_count\create(arena 0 envelope_fields\count)
             if: graph = 0
@@ -136,7 +136,7 @@ Deliver:
         create:
             if: arena = 0 || Message\item_to_int\is_thread(postman) = 0
                 return: 0
-            if: Arena\arena_address\owns_value(arena, (cast: (@byte) registry)) = 0
+            if: Arena\arena_address\held_value(arena, (cast: (@byte) registry)) = 0
                 return: 0
             if: Service\service_to_ref_ServiceFields\fields(registry) = 0 || Thread\item_to_ref_KernelArena\arena(postman) = 0
                 return: 0

@@ -6,7 +6,7 @@ ExecutionRoots:
         retain:
             if: arena = 0 || arena\root = 0 || arena\ready = 0 || value = 0
                 return: 0
-            if: Arena\arena_address\owns_value(arena value) = 0
+            if: Arena\arena_address\held_value(arena value) = 0
                 return: 0
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             @lmx: token RuntimeRecords\arena_parent_count\create_shape(arena, arena\root, sizeof(KernelLinkFields) / sizeof(@))

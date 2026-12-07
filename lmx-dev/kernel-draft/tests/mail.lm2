@@ -85,10 +85,16 @@ MailCheck:
             result := outgoing()
             if: result != 0
                 return: result
+            result := closing()
+            if: result != 0
+                return: result
             result := selection()
             if: result != 0
                 return: result
             result := registry()
+            if: result != 0
+                return: result
+            result := full_registry()
             if: result != 0
                 return: result
             return: relay()
@@ -175,21 +181,44 @@ MailCheck:
             @c.lmx: recycled (cast: (@c.lmx) \fields\free_nodes)
             if: recycled = 0 || Post\outgoing\stage(arena; box; letter) != Post\status\ok || \fields\staged != recycled
                 return: 36
-            @: outbox \fields\outbox
-            @: staged \fields\staged
-            \fields\outbox_count := (cast: (size_t) -1)
-            int: rejected Post\box\publish(box)
-            int: unchanged (cast: (int) (\fields\outbox = outbox && \fields\staged = staged && \fields\staged_count = 1U))
-            \fields\outbox_count := 1U
-            if: rejected != Post\status\full || unchanged = 0
-                return: 37
             if: Post\box\publish(box) != Post\status\ok || Post\counts\outbox(box) != 2U || Post\counts\staged(box) != 0U
                 return: 38
             if: ThreadMail\outgoing\take(thread; Post\lane\outbox) != letter || ThreadMail\outgoing\take(thread; Post\lane\outbox) != letter
                 return: 39
             if: Post\counts\outbox(box) != 0U || Post\outgoing\stage(arena; box; arena\root) != Post\status\refused
                 return: 40
-            c.puts("mail staged: publish, discard, overflow refusal, reuse PASS")
+            c.puts("mail staged: publish, discard, reuse PASS")
+            return: 0
+        closing:
+            @c.KernelArena: other_arena 0
+            @c.lmx: other MailCheck\owner\create(canonical; @other_arena)
+            if: other = 0 || other_arena = 0
+                return: 41
+            @c.ThreadFields: other_fields Thread\value\fields(other)
+            @c.lmx: other_box (cast: (@c.lmx) \other_fields\mail)
+            if: other_box = 0
+                return: 42
+            @c.KernelArena: donor 0
+            @c.lmx: plain MailCheck\letter\create(canonical; 41; @donor)
+            if: plain = 0 || donor = 0 || Post\transfer\accept(other_arena; other_box; plain; donor) != Post\status\ok
+                return: 43
+            @c.KernelArena: held 0
+            @c.lmx: stuck MailCheck\letter\create(canonical; 42; @held)
+            if: stuck = 0 || held = 0 || Post\transfer\accept(other_arena; other_box; stuck; held) != Post\status\ok
+                return: 44
+            # a token retained in the arena of a letter refuses the release of that arena: the close of the box refuses and changes nothing
+            @c.lmx: hold ExecutionRoots\record\retain(held; (cast: (@byte) stuck))
+            if: hold = 0
+                return: 45
+            if: Post\owned\close(other_arena; other_box) = Post\status\ok || Post\counts\inbox(other_box) != 2U
+                return: 46
+            if: ExecutionRoots\token\release(held; hold) != 0
+                return: 47
+            if: Post\owned\close(other_arena; other_box) != Post\status\ok || Post\counts\inbox(other_box) != 0U
+                return: 48
+            if: ThreadMail\owned\close(other_arena; other) != Post\status\ok || Ownership\arena\release(other_arena) != 0
+                return: 49
+            c.puts("mail close: refused donor keeps the inbox, close after the refusal PASS")
             return: 0
         selection:
             @c.KernelArena: first_arena 0
@@ -212,16 +241,21 @@ MailCheck:
                 return: 53
             if: ThreadMail\graph\take(thread) != first_graph || Post\counts\inbox(box) != 0U
                 return: 54
+            @c.lmx: no_cursor 0
+            if: Post\cursor_state\close(no_cursor) != Post\status\ok
+                return: 55
             c.puts("mail receive: matching callback and selected donor PASS")
             return: 0
         registry:
             @c.lmx: service Service\arena\create(arena)
             if: service = 0 || Service\value\open(service) != Service\status\ok
                 return: 60
+            @c.ThreadFields: fields Thread\value\fields(thread)
+            if: Service\registration\registrable(arena; service; thread; arena) != Service\status\ok || Service\population\count(service) != 0U || \fields\service != 0
+                return: 78
             if: Service\registration\register(arena; service; thread; arena) != Service\status\ok
                 return: 61
             @c.lmx: stable Service\key\row(service; thread)
-            @c.ThreadFields: fields Thread\value\fields(thread)
             if: stable = 0 || \fields\service != service || Service\population\count(service) != 1U
                 return: 62
             if: Service\registration\register(arena; service; thread; arena) != Service\status\duplicate || Service\population\count(service) != 1U
@@ -229,6 +263,12 @@ MailCheck:
             @c.lmx: other Service\arena\create(arena)
             if: other = 0 || Service\registration\register(arena; other; thread; arena) != Service\status\invalid || Service\population\count(other) != 0U
                 return: 64
+            if: Service\registration\registrable(arena; service; thread; arena) != Service\status\duplicate || Service\registration\registrable(arena; other; thread; arena) != Service\status\invalid || Service\population\count(service) != 1U || Service\population\count(other) != 0U
+                return: 79
+            \fields\service := 0
+            if: Service\registration\registrable(arena; service; thread; arena) != Service\status\duplicate || Service\population\count(service) != 1U || \fields\service != 0
+                return: 104
+            \fields\service := service
             @c.lmx: addresses RuntimeRecords\array\create(arena; arena\root; 6U)
             @c.lmx: homes RuntimeRecords\array\create(arena; arena\root; 6U)
             @@: peers (cast: (@@) addresses\storage)
@@ -281,6 +321,50 @@ MailCheck:
             if: Service\value\release(service) != Service\status\ok || Service\value\release(other) != Service\status\ok
                 return: 77
             c.puts("mail service: sorted growth, stable registry, delivery, removal PASS")
+            return: 0
+        full_registry:
+            @c.lmx: full Service\arena\create(arena)
+            if: full = 0 || Service\value\open(full) != Service\status\ok
+                return: 110
+            @c.lmx: addresses RuntimeRecords\array\create(arena; arena\root; 4U)
+            @c.lmx: homes RuntimeRecords\array\create(arena; arena\root; 4U)
+            @@: peers (cast: (@@) addresses\storage)
+            @@: owners (cast: (@@) homes\storage)
+            size_t: index 0U
+            while: index < 4U
+                @c.KernelArena: home 0
+                @c.lmx: peer MailCheck\owner\create(canonical; @home)
+                if: peer = 0 || Service\registration\register(arena; full; peer; home) != Service\status\ok
+                    return: 111
+                peers[index] := peer
+                owners[index] := home
+                index += 1U
+            @c.ServiceFields: full_fields Service\reference\fields(full)
+            @c.lmx: entries (cast: (@c.lmx) \full_fields\entries)
+            @c.lmx: first (cast: (@c.lmx) peers[0])
+            @c.ThreadFields: first_fields Thread\value\fields(first)
+            if: Service\population\count(full) != 4U || entries\length != 4U
+                return: 112
+            \first_fields\service := 0
+            if: Service\registration\register(arena; full; first; (cast: (@c.KernelArena) owners[0])) != Service\status\duplicate || Service\population\count(full) != 4U || entries\length != 4U
+                return: 113
+            \first_fields\service := full
+            if: Service\registration\registrable(arena; full; thread; arena) != Service\status\ok || Service\population\count(full) != 4U || entries\length != 4U
+                return: 114
+            if: Service\registration\register(arena; full; thread; arena) != Service\status\ok || Service\population\count(full) != 5U || entries\length != 8U
+                return: 115
+            index := 0U
+            while: index < 4U
+                @c.lmx: peer (cast: (@c.lmx) peers[index])
+                @c.KernelArena: home (cast: (@c.KernelArena) owners[index])
+                if: Service\target\unregister(full; peer) != Service\status\ok
+                    return: 116
+                if: ThreadMail\owned\close(home; peer) != Post\status\ok || Ownership\arena\release(home) != 0
+                    return: 117
+                index += 1U
+            if: Service\target\unregister(full; thread) != Service\status\ok || Service\value\release(full) != Service\status\ok
+                return: 118
+            c.puts("mail service: a refused registration changes nothing, the growth is the first change of place PASS")
             return: 0
         relay:
             @c.lmx: registry Service\arena\create(arena)

@@ -95,6 +95,10 @@ Thread:
             @c.lmx: item Message\source_graph\thread(arena; graph; view)
             if: item = 0
                 return: 0
+            @c.ThreadFields: fields value\fields(item)
+            if: fields = 0
+                return: 0
+            \fields\mail_api := @ThreadMail\API
             @c.lmx: mail Post\arena\create(arena)
             @c.lmx: slot Schedule\creation\create(arena; item; limit)
             if: mail = 0 || slot = 0
@@ -145,7 +149,6 @@ Thread:
             \fields\mail := mail
             \fields\slot := schedule
             \fields\api := @API
-            \fields\mail_api := @ThreadMail\API
             return: status\ok
     owned:
         @c.KernelArena: arena
@@ -207,9 +210,9 @@ Thread:
             @c.ThreadFields: fields value\fields(child)
             if: fields = 0 || \fields\parent != parent
                 return: status\invalid
+            # the array shrinks in place: no allocation, the storage and its capacity stay with the array
             @c.lmx: children references\children(parent)
-            @c.KernelArena: arena storage\arena(parent)
-            if: children = 0 || arena = 0
+            if: children = 0
                 return: status\invalid
             size_t: index 0U
             @@: values (cast: (@@) children\storage)
@@ -218,8 +221,8 @@ Thread:
                     size_t: following index + 1U
                     if: following < children\length
                         c.memmove(@values[index]; @values[following]; (children\length - following) * c.sizeof(@))
-                    if: Arrays\size\resize(arena; children; children\length - 1U) != 0
-                        return: status\invalid
+                    children\length := children\length - 1U
+                    values[children\length] := 0
                     \fields\parent := 0
                     return: status\ok
                 index += 1U
@@ -229,22 +232,38 @@ Thread:
         @c.lmx: parent
         @c.lmx: child
         return: int
-        add:
+        addable:
             @c.ThreadFields: fields value\fields(child)
-            if: fields = 0 || parent = child || \fields\parent != 0 || pair\contains(parent; child) != 0
+            if: fields = 0 || parent = child || pair\contains(parent; child) != 0
                 return: status\invalid
             if: Reparent\pair\preflight(child; parent) != 0
                 return: status\owner_refused
             @c.lmx: children references\children(parent)
             if: arena = 0 || children = 0 || Arena\value\owns(arena; (cast: (@byte) children)) = 0
                 return: status\invalid
+            if: children\length = (cast: (size_t) -1)
+                return: status\invalid
+            return: status\ok
+        append:
+            @c.ThreadFields: fields value\fields(child)
+            @c.lmx: children references\children(parent)
             size_t: previous children\length
-            if: previous = (cast: (size_t) -1) || Arrays\size\resize(arena; children; previous + 1U) != 0
+            # the one refusal left is the growth of the array running out of memory; it changes nothing
+            if: Arrays\size\resize(arena; children; previous + 1U) != 0
                 return: status\invalid
             @@: values (cast: (@@) children\storage)
             values[previous] := child
             \fields\parent := parent
             return: status\ok
+        add:
+            @c.ThreadFields: fields value\fields(child)
+            # a child has one parent at a time; an adoption leaves the previous parent first and does not use this form
+            if: fields != 0 && \fields\parent != 0
+                return: status\invalid
+            int: admission addable()
+            if: admission != status\ok
+                return: admission
+            return: append()
     adoption:
         @c.lmx: child
         @c.lmx: parent
@@ -271,9 +290,8 @@ Thread:
                 return: status\invalid
             @@: values (cast: (@@) children\storage)
             values[count] := child
-            if: pair\remove(previous; child) != status\ok
-                Arrays\size\resize(arena; children; count)
-                return: status\invalid
+            # the child is a member of previous (checked above), so the removal has nothing to refuse
+            pair\remove(previous; child)
             \fields\parent := parent
             return: status\ok
     control:

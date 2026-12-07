@@ -50,11 +50,7 @@ Service:
         return: int
         reserve:
             @c.ServiceFields: fields reference\fields(service)
-            if: arena = 0 || fields = 0
-                return: status\invalid
             @c.lmx: entries (cast: (@c.lmx) \fields\entries)
-            if: entries = 0
-                return: status\invalid
             if: need <= entries\length
                 return: status\ok
             size_t: capacity entries\length
@@ -167,7 +163,7 @@ Service:
         @c.lmx: target
         @c.KernelArena: target_arena
         return: int
-        register:
+        registrable:
             @c.ServiceFields: fields reference\fields(service)
             if: arena = 0 || fields = 0 || target = 0 || target_arena = 0
                 return: status\invalid
@@ -180,9 +176,17 @@ Service:
                 return: status\invalid
             if: \fields\count = (cast: (size_t) -1)
                 return: status\full
-            size_t: at point\lower(service; target)
             if: key\row(service; target) != 0
                 return: status\duplicate
+            return: status\ok
+        place:
+            @c.ServiceFields: fields reference\fields(service)
+            @c.ThreadFields: thread Thread\value\fields(target)
+            # the growth is the first change; running out of memory is the one refusal left
+            int: reserved allocation\reserve(arena; service; \fields\count + 1U)
+            if: reserved != status\ok
+                return: status\full
+            size_t: at point\lower(service; target)
             @c.lmx: entries (cast: (@c.lmx) \fields\entries)
             @c.lmx: row RuntimeRecords\shape\create(arena; entries; c.sizeof(c.ServiceEntryFields) / c.sizeof(@))
             if: row = 0
@@ -194,9 +198,6 @@ Service:
             entry\service := RuntimeRecords\pointer\make(arena; service)
             if: RuntimeRecords\fields\complete(row) = 0
                 return: status\full
-            int: reserved allocation\reserve(arena; service; \fields\count + 1U)
-            if: reserved != status\ok
-                return: reserved
             @@: slots (cast: (@@) entries\storage)
             if: at < \fields\count
                 c.memmove(@slots[at + 1U]; @slots[at]; (\fields\count - at) * c.sizeof(@))
@@ -204,6 +205,11 @@ Service:
             \fields\count := \fields\count + 1U
             \thread\service := service
             return: status\ok
+        register:
+            int: admission registrable()
+            if: admission != status\ok
+                return: admission
+            return: place()
     target:
         @c.lmx: service
         @c.lmx: target

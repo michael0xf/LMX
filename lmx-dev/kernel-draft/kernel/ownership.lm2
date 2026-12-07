@@ -10,40 +10,20 @@ Ownership:
         preflight:
             if: destination = 0 || source = 0 || destination = source
                 return: status\invalid
-            if: destination\ready = 0 || source\ready = 0 || destination\root = 0 || source\root = 0
+            if: destination\root = 0 || source\root = 0
                 return: status\invalid
             @c.KernelArena: canonical Types\context\canonical(destination)
             if: canonical = 0 || canonical != Types\context\canonical(source) || source = canonical || destination = canonical
                 return: status\refused
             @c.KernelRootFields: roots (cast: (@c.KernelRootFields) source\root\storage)
-            @c.lmx: owner (cast: (@c.lmx) \roots\owner)
-            if: owner = 0 || Message\value\is_message(owner) = 0
-                return: status\invalid
-            if: Message\value\is_thread(owner) != 0
-                @c.ThreadFields: thread (cast: (@c.ThreadFields) owner\storage)
-                @c.lmx: schedule (cast: (@c.lmx) \thread\slot)
-                if: schedule != 0
-                    @c.ScheduleFields: slot (cast: (@c.ScheduleFields) schedule\storage)
-                    if: \slot\lane != 0
-                        return: status\refused
-                if: c.__atomic_load_n(thread\handoff_ready; c.__ATOMIC_RELAXED) = 0
-                    return: status\refused
-                if: c.__atomic_load_n(thread\running; c.__ATOMIC_RELAXED) != 0 || \thread\state = Thread\state\turn
-                    return: status\refused
-                if: \thread\parent != 0 || \thread\prepared != 0 || \thread\mail != 0
-                    return: status\refused
-                @c.lmx: children (cast: (@c.lmx) \thread\children)
-                if: children != 0 && children\length != 0U
-                    return: status\refused
             if: \roots\execution_roots != 0
                 return: status\refused
+            # the splice below is fallible on a malformed or intersecting chunk list: the former attach checked both lists before it
+            # changed anything (lmx_arena_blocks_can_move), so the list check stays; the thread-state refusals do not
             if: arena\valid_chain(destination) = 0 || arena\valid_chain(source) = 0
                 return: status\invalid
             return: status\ok
-        attach:
-            int: admission preflight()
-            if: admission != status\ok
-                return: admission
+        splice:
             @c.KernelRootFields: into (cast: (@c.KernelRootFields) destination\root\storage)
             @c.KernelRootFields: from (cast: (@c.KernelRootFields) source\root\storage)
             chains\append(into\slot_names; from\slot_names)
@@ -59,7 +39,6 @@ Ownership:
                 if: schedule != 0
                     @c.ScheduleFields: slot (cast: (@c.ScheduleFields) schedule\storage)
                     \slot\arena := 0
-                \thread\state := Thread\state\done
             if: source\first != 0
                 if: destination\last = 0
                     c.__atomic_store_n(@destination\first; source\first; c.__ATOMIC_RELEASE)
@@ -82,6 +61,11 @@ Ownership:
             source\root := 0
             source\ready := 0
             return: status\ok
+        attach:
+            int: admission preflight()
+            if: admission != status\ok
+                return: admission
+            return: splice()
     chains:
         @@: destination
         @@: source
@@ -161,29 +145,18 @@ Ownership:
                 sealed_last := sealed
                 sealed := sealed\next
             return: sealed_last = arena\eternal_last
-        release:
+        releasable:
             if: arena = 0
                 return: status\ok
             if: arena\root != 0
                 @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
-                @c.lmx: thread (cast: (@c.lmx) \roots\thread)
-                if: thread != 0
-                    @c.ThreadFields: fields (cast: (@c.ThreadFields) thread\storage)
-                    @c.lmx: schedule (cast: (@c.lmx) \fields\slot)
-                    if: schedule != 0
-                        @c.ScheduleFields: slot (cast: (@c.ScheduleFields) schedule\storage)
-                        if: \slot\lane != 0
-                            return: status\refused
-                    if: \fields\parent != 0 || \fields\prepared != 0
-                        return: status\refused
-                    @c.lmx: children (cast: (@c.lmx) \fields\children)
-                    if: children != 0 && children\length != 0U
-                        return: status\refused
-                    if: \fields\state = Thread\state\turn
-                        return: status\refused
                 if: \roots\execution_roots != 0
                     return: status\refused
-            if: valid_chain() = 0
-                return: status\invalid
+            return: status\ok
+        release:
+            if: arena = 0
+                return: status\ok
+            if: releasable() != status\ok
+                return: status\refused
             Arena\owner\release(arena)
             return: status\ok

@@ -9,7 +9,7 @@ Schedule:
         ulong: limit
         return: @c.lmx
         create:
-            if: arena = 0 || owner = 0 || limit = 0U
+            if: owner = 0 || limit = 0U
                 return: 0
             if: Arena\value\owns(arena; (cast: (@byte) owner)) = 0 || Message\value\is_thread(owner) = 0
                 return: 0

@@ -26,16 +26,9 @@ Deliver:
                 return: 0
             @c.lmx: child destination
             @c.lmx: walk Thread\references\parent(destination)
-            @c.lmx: slow walk
-            @c.lmx: fast walk
             while: walk != 0 && walk != postman
                 child := walk
                 walk := Thread\references\parent(walk)
-                slow := Thread\references\parent(slow)
-                @c.lmx: fast_parent Thread\references\parent(fast)
-                fast := Thread\references\parent(fast_parent)
-                if: slow != 0 && slow = fast && walk != postman
-                    return: 0
             if: walk != postman || child = 0 || Thread\pair\contains(postman; child) = 0
                 return: 0
             return: child
@@ -53,7 +46,7 @@ Deliver:
         @c.lmx: destination
         return: int
         step:
-            if: Message\value\is_thread(postman) = 0 || Message\value\is_thread(destination) = 0
+            if: postman = 0 || destination = 0
                 return: status\invalid
             if: postman = destination
                 return: status\here
@@ -73,8 +66,6 @@ Deliver:
             @c.lmx: next path\next(postman; destination)
             if: next = 0
                 return: status\refused
-            if: arena != Thread\storage\arena(next)
-                return: status\invalid
             if: ThreadMail\incoming\accept(arena; next; letter; donor; Post\lane\inbox) != Post\status\ok
                 return: status\refused
             return: status\ok

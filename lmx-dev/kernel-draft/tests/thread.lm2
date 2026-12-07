@@ -61,6 +61,14 @@ ThreadCheck:
                 result := self_stop()
             if: result = 0
                 result := boundaries()
+            if: result = 0
+                result := settle_mail()
+            if: result = 0
+                result := settle_check()
+            if: result = 0
+                result := shrinking()
+            if: result = 0
+                result := settle_refused()
             return: result
         flags:
             @c.KernelArena: arena Message\canonical_chunk_size\open(canonical; 4096U)
@@ -201,6 +209,109 @@ ThreadCheck:
             if: fixture_owner\close(arena; item) != 0
                 return: 51
             return: 0
+        settle_mail:
+            @c.KernelArena: parent_arena 0
+            @c.KernelArena: child_arena 0
+            @c.lmx: parent fixture\create(canonical; 20U; @parent_arena)
+            @c.lmx: child fixture\create(canonical; 20U; @child_arena)
+            if: parent = 0 || child = 0 || Thread\membership\add(parent_arena; parent; child) != 0
+                return: 80
+            @c.ThreadFields: fields Thread\value\fields(child)
+            \fields\mail := 0
+            if: Settle\pair\one(parent; parent_arena; child; 130U) != Settle\status\invalid || \fields\parent != parent
+                return: 81
+            if: Thread\pair\remove(parent; child) != 0 || fixture_owner\close(child_arena; child) != 0 || fixture_owner\close(parent_arena; parent) != 0
+                return: 82
+            return: 0
+        settle_check:
+            @c.KernelArena: parent_arena 0
+            @c.KernelArena: first_arena 0
+            @c.KernelArena: second_arena 0
+            @c.lmx: parent fixture\create(canonical; 20U; @parent_arena)
+            @c.lmx: first fixture\create(canonical; 20U; @first_arena)
+            @c.lmx: second fixture\create(canonical; 20U; @second_arena)
+            if: parent = 0 || first = 0 || second = 0 || Thread\membership\add(parent_arena; parent; first) != 0 || Thread\membership\add(parent_arena; parent; second) != 0
+                return: 83
+            @c.ThreadFields: second_fields Thread\value\fields(second)
+            @c.ThreadFields: first_fields Thread\value\fields(first)
+            @c.lmx: second_slot (cast: (@c.lmx) \second_fields\slot)
+            \second_fields\slot := 0
+            if: Settle\closing\one_level(parent; parent_arena; 0U) != Settle\status\invalid || \first_fields\stopped != 0U
+                return: 84
+            \second_fields\slot := second_slot
+            if: Thread\pair\remove(parent; first) != 0 || Thread\pair\remove(parent; second) != 0 || fixture_owner\close(first_arena; first) != 0 || fixture_owner\close(second_arena; second) != 0 || fixture_owner\close(parent_arena; parent) != 0
+                return: 85
+            return: 0
+        shrinking:
+            @c.KernelArena: parent_arena 0
+            @c.KernelArena: first_arena 0
+            @c.KernelArena: second_arena 0
+            @c.lmx: parent fixture\create(canonical; 20U; @parent_arena)
+            @c.lmx: first fixture\create(canonical; 20U; @first_arena)
+            @c.lmx: second fixture\create(canonical; 20U; @second_arena)
+            if: parent = 0 || first = 0 || second = 0
+                return: 90
+            @c.ThreadFields: parent_fields Thread\value\fields(parent)
+            @c.ThreadFields: first_fields Thread\value\fields(first)
+            @c.ThreadFields: second_fields Thread\value\fields(second)
+            @c.lmx: children Thread\references\children(parent)
+            if: Thread\membership\addable(parent_arena; parent; first) != Thread\status\ok || Thread\members\count(parent) != 0U || \first_fields\parent != 0
+                return: 91
+            if: Thread\membership\addable(parent_arena; parent; parent) != Thread\status\invalid || Thread\membership\addable(0; parent; first) != Thread\status\invalid || Thread\membership\addable(first_arena; parent; first) != Thread\status\invalid || Thread\members\count(parent) != 0U
+                return: 92
+            if: Thread\membership\append(parent_arena; parent; first) != Thread\status\ok || Thread\members\count(parent) != 1U || \first_fields\parent != parent || Thread\indexed\at(parent; 0U) != first
+                return: 93
+            if: Thread\membership\addable(parent_arena; parent; first) != Thread\status\invalid || Thread\membership\add(parent_arena; parent; first) != Thread\status\invalid || Thread\members\count(parent) != 1U
+                return: 94
+            if: Thread\membership\add(parent_arena; parent; second) != Thread\status\ok || Thread\members\count(parent) != 2U
+                return: 95
+            @byte: kept (cast: (@byte) children\storage)
+            @c.lmx: parent_slot (cast: (@c.lmx) \parent_fields\slot)
+            \parent_fields\slot := 0
+            if: Thread\pair\remove(parent; first) != Thread\status\ok || Thread\members\count(parent) != 1U || \first_fields\parent != 0 || Thread\indexed\at(parent; 0U) != second
+                return: 96
+            \parent_fields\slot := parent_slot
+            @@: values (cast: (@@) children\storage)
+            if: (cast: (@byte) children\storage) != kept || children\length != 1U || values[0] != second || values[1] != 0
+                return: 97
+            if: Thread\pair\remove(parent; first) != Thread\status\invalid || Thread\members\count(parent) != 1U || \second_fields\parent != parent
+                return: 98
+            if: Thread\pair\remove(parent; second) != Thread\status\ok || children\length != 0U || (cast: (@byte) children\storage) != kept || values[0] != 0
+                return: 99
+            if: fixture_owner\close(first_arena; first) != 0 || fixture_owner\close(second_arena; second) != 0 || fixture_owner\close(parent_arena; parent) != 0
+                return: 100
+            return: 0
+        settle_refused:
+            @c.KernelArena: parent_arena 0
+            @c.KernelArena: child_arena 0
+            @c.lmx: parent fixture\create(canonical; 20U; @parent_arena)
+            @c.lmx: child fixture\create(canonical; 20U; @child_arena)
+            if: parent = 0 || child = 0 || Thread\membership\add(parent_arena; parent; child) != 0
+                return: 101
+            @c.ThreadFields: fields Thread\value\fields(child)
+            c.__atomic_store_n(fields\success; 1; c.__ATOMIC_RELAXED)
+            # the arena of a finished child cannot be released while a token is held in it: the pair refuses before the mail is closed
+            # or the membership touched, because every check of the later steps comes before the first change (R7)
+            @@: held RuntimeRecords\pointer\make(child_arena; 0)
+            @c.lmx: token ExecutionRoots\record\retain(child_arena; (cast: (@byte) held))
+            if: held = 0 || token = 0
+                return: 102
+            if: Settle\pair\one(parent; parent_arena; child; 130U) != Settle\status\invalid || \fields\mail = 0 || \fields\parent != parent || Thread\pair\contains(parent; child) = 0
+                return: 103
+            if: ExecutionRoots\token\release(child_arena; token) != 0
+                return: 104
+            # a registration that is not there refuses the pair in the same way
+            @c.lmx: registry Service\arena\create(parent_arena)
+            if: registry = 0
+                return: 105
+            \fields\service := registry
+            if: Settle\pair\one(parent; parent_arena; child; 130U) != Settle\status\invalid || \fields\mail = 0 || \fields\parent != parent || Thread\pair\contains(parent; child) = 0
+                return: 106
+            \fields\service := 0
+            # with nothing refusing, the pair finishes: the arena of the child is released with it
+            if: Settle\pair\one(parent; parent_arena; child; 130U) != Settle\status\ok || Thread\members\count(parent) != 0U
+                return: 107
+            return: fixture_owner\close(parent_arena; parent)
     fixture:
         @c.KernelArena: canonical
         ulong: limit

@@ -37,10 +37,10 @@ ThreadMail:
             if: fields = 0 || \fields\mail = 0
                 return: 0
             @c.KernelArena: arena Thread\storage\arena(item)
-            if: arena = 0
-                return: 0
             @c.lmx: box (cast: (@c.lmx) \fields\mail)
             if: queue = Post\lane\inbox
+                if: arena = 0
+                    return: 0
                 return: Post\receive\take(arena; box)
             if: queue = Post\lane\outbox
                 return: Post\raw\outbox(box)
@@ -58,15 +58,25 @@ ThreadMail:
         @c.KernelArena: arena
         @c.lmx: item
         return: int
-        close:
+        closable:
             @c.ThreadFields: fields Thread\value\fields(item)
             if: fields = 0 || \fields\mail = 0
                 return: Post\status\invalid
             @c.lmx: box (cast: (@c.lmx) \fields\mail)
-            if: Post\owned\close(arena; box) != Post\status\ok
+            if: Post\owned\closable(arena; box) != Post\status\ok
                 return: Post\status\invalid
+            return: Post\status\ok
+        shut:
+            @c.ThreadFields: fields Thread\value\fields(item)
+            @c.lmx: box (cast: (@c.lmx) \fields\mail)
+            Post\owned\shut(arena; box)
             \fields\mail := 0
             return: Post\status\ok
+        close:
+            int: admission closable()
+            if: admission != Post\status\ok
+                return: admission
+            return: shut()
     graph:
         @c.lmx: item
         return: @c.lmx
@@ -93,7 +103,7 @@ ThreadMail:
             if: result = 0
                 return: Post\status\invalid
             \result := 0
-            if: arena = 0 || model = 0 || admit = 0
+            if: arena = 0
                 return: Post\status\invalid
             @c.ThreadFields: fields Thread\value\fields(item)
             if: fields = 0 || \fields\mail = 0

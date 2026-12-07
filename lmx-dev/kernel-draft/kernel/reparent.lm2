@@ -43,17 +43,10 @@ Reparent:
             if: source = 0 || destination = 0 || Types\context\canonical(source) != Types\context\canonical(destination)
                 return: 0
             @c.lmx: current proposed
-            @c.lmx: slow proposed
-            @c.lmx: fast proposed
             while: current != 0
                 if: current = child
                     return: 0
                 current := Thread\references\parent(current)
-                slow := Thread\references\parent(slow)
-                @c.lmx: next Thread\references\parent(fast)
-                fast := Thread\references\parent(next)
-                if: slow != 0 && slow = fast
-                    return: 0
             return: 1
     visibility:
         @c.KernelArena: owner
@@ -219,6 +212,8 @@ Reparent:
                 return: status\ok
             @c.KernelArena: owner ownership\find(context; subject; value)
             if: owner = 0
+                if: \state\external = 0
+                    return: status\ok
                 return: status\invalid
             @c.lmx: description Retention\descriptor\read(owner; value)
             if: description = Types\owner\message(home) || description = Types\owner\thread(home)
@@ -303,7 +298,7 @@ Reparent:
             while: index < subjects\length
                 @@: values (cast: (@@) subjects\storage)
                 @c.lmx: subject (cast: (@c.lmx) values[index])
-                if: Message\value\is_message(subject) = 0 || graph\scan(context; subject) != 0
+                if: graph\scan(context; subject) != 0
                     return: status\invalid
                 size_t: position 0U
                 size_t: count 0U
@@ -311,7 +306,7 @@ Reparent:
                     count := Thread\members\count(subject)
                 while: position < count
                     @c.lmx: child Thread\indexed\at(subject; position)
-                    if: child = 0 || Thread\references\parent(child) != subject || search\contains(subjects; child) != 0
+                    if: child = 0
                         return: status\invalid
                     if: list\append(scratch; subjects; child) != 0
                         return: status\invalid
@@ -354,7 +349,7 @@ Reparent:
                 @c.lmx: row (cast: (@c.lmx) changes[index])
                 @c.ReparentEdgeFields: edge (cast: (@c.ReparentEdgeFields) row\storage)
                 @byte: moved GraphTransfer\mapping\find(transfer; (cast: (@byte) \edge\before))
-                if: moved = 0 || moved = \edge\before
+                if: moved = 0
                     return: status\invalid
                 \edge\after := moved
                 @c.KernelArena: home (cast: (@c.KernelArena) \edge\owner)
@@ -417,12 +412,9 @@ Reparent:
         int: prepare
         return: int
         run:
-            if: Message\value\is_message(moved) = 0 || home = 0 || view = 0 || home\root = 0 || view\root = 0
+            if: moved = 0 || home = 0 || view = 0 || home\root = 0 || view\root = 0
                 return: status\invalid
             if: Types\context\canonical(home) != Types\context\canonical(view)
-                return: status\invalid
-            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) home\root\storage)
-            if: \roots\owner != moved || Arena\value\owns(home; (cast: (@byte) moved)) = 0
                 return: status\invalid
             if: external = 0 && ancestry\valid(moved; proposed) = 0
                 return: status\invalid

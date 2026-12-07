@@ -412,8 +412,39 @@ OwnershipCheck:
                 return: 708
             if: Thread\members\count(owner) != 1U || Orphan\counters\count(ledger) != 1U || Orphan\counters\reclaimed(ledger) != 0U
                 return: 709
+            # the arena of an orphan cannot be released while a token is held in it: the reclaim refuses before the lane, the mail,
+            # the registration, the membership or the marks are touched, because every check comes before the first change (R7)
+            @@: held RuntimeRecords\pointer\make(child_arena; 0)
+            @c.lmx: held_token ExecutionRoots\record\retain(child_arena; (cast: (@byte) held))
+            if: held = 0 || held_token = 0
+                return: 720
+            if: Orphan\cycle\maintain(ledger; 110U) = 0 || Thread\members\count(owner) != 1U || Orphan\counters\count(ledger) != 1U || Orphan\counters\reclaimed(ledger) != 0U || Service\key\find(registry; child) != child || \child_fields\mail = 0 || \child_fields\orphaned = 0 || Thread\pair\contains(owner; child) = 0
+                return: 721
+            if: ExecutionRoots\token\release(child_arena; held_token) != 0
+                return: 722
             if: Orphan\cycle\maintain(ledger; 110U) != 0 || Thread\members\count(owner) != 0U || Orphan\counters\count(ledger) != 0U || Orphan\counters\reclaimed(ledger) != 1U || Service\population\count(registry) != 0U
                 return: 710
+            # an adoption whose registration is refused changes nothing: the child keeps its place among the children of its previous parent
+            # (a rollback would append it at the end of them); the row of the child that makes the registration a duplicate is set up by hand
+            @c.KernelArena: third_arena thread\create(canonical; 0U)
+            @c.KernelArena: fourth_arena thread\create(canonical; 0U)
+            if: third_arena = 0 || fourth_arena = 0
+                return: 723
+            @c.lmx: third actor\owner(third_arena)
+            @c.lmx: fourth actor\owner(fourth_arena)
+            if: Thread\membership\add(old_arena; previous; third) != 0 || Thread\membership\add(old_arena; previous; fourth) != 0
+                return: 724
+            @c.ThreadFields: third_fields Thread\value\fields(third)
+            if: Service\registration\register(new_arena; registry; third; third_arena) != Service\status\ok
+                return: 725
+            \third_fields\service := 0
+            if: Orphan\adoption\adopt(ledger; third; registry; 300U; 1000U) = 0 || Thread\references\parent(third) != previous || Thread\indexed\at(previous; 0U) != third || Thread\indexed\at(previous; 1U) != fourth || Thread\members\count(owner) != 0U || Orphan\counters\count(ledger) != 0U || \third_fields\orphaned != 0
+                return: 726
+            \third_fields\service := registry
+            if: Service\target\unregister(registry; third) != Service\status\ok || Thread\pair\remove(previous; third) != 0 || Thread\pair\remove(previous; fourth) != 0 || Service\population\count(registry) != 0U
+                return: 727
+            if: closing\thread(third_arena) != 0 || closing\thread(fourth_arena) != 0
+                return: 728
             @c.KernelArena: second_arena thread\create(canonical; 0U)
             if: second_arena = 0
                 return: 711
@@ -495,6 +526,159 @@ OwnershipCheck:
             if: closing\thread(root_arena) != 0
                 return: 812
             return: 0
+    opaque:
+        @c.KernelArena: canonical
+        return: int
+        run:
+            @c.KernelArena: parent_arena thread\create(canonical; 0U)
+            @c.KernelArena: child_arena thread\create(canonical; 1U)
+            if: parent_arena = 0 || child_arena = 0
+                return: 901
+            @c.lmx: parent actor\owner(parent_arena)
+            @c.lmx: child actor\owner(child_arena)
+            @c.lmx: graph actor\graph(child_arena)
+            @@: slots (cast: (@@) graph\storage)
+            @: foreign c.calloc(1U; 8U)
+            slots[0] := foreign
+            if: Reparent\pair\preflight(child; parent) != 0
+                return: 902
+            slots[0] := 0
+            c.free(foreign)
+            if: closing\thread(child_arena) != 0 || closing\thread(parent_arena) != 0
+                return: 903
+            return: 0
+    refused_publish:
+        @c.KernelArena: canonical
+        return: int
+        run:
+            @c.KernelArena: parent_arena thread\create(canonical; 0U)
+            @c.KernelArena: other_arena thread\create(canonical; 0U)
+            if: parent_arena = 0 || other_arena = 0
+                return: 911
+            @c.lmx: parent actor\owner(parent_arena)
+            @c.lmx: other actor\owner(other_arena)
+            @c.lmx: parent_graph Graph\shape\create(parent_arena; 0; 0U)
+            if: parent_graph = 0 || Thread\control\enter(parent) != 0
+                return: 912
+            @c.KernelArena: first_arena Message\canonical_chunk_size\open(canonical; 8192U)
+            @c.KernelArena: second_arena Message\canonical_chunk_size\open(canonical; 8192U)
+            if: first_arena = 0 || second_arena = 0
+                return: 913
+            @c.lmx: first Child\reservation\reserve(parent; parent_arena; first_arena; 0; parent_graph; 0; 1000U)
+            @c.lmx: second Child\reservation\reserve(parent; parent_arena; second_arena; 0; parent_graph; 0; 1000U)
+            if: first = 0 || second = 0 || Thread\control\leave(parent) != 0
+                return: 914
+            # a child that is already a member of the parent refuses the publication of its row: the whole publication changes nothing
+            if: Thread\membership\add(parent_arena; parent; second) != 0
+                return: 915
+            @c.ThreadFields: fields Thread\value\fields(parent)
+            @c.ThreadFields: first_fields Thread\value\fields(first)
+            @c.lmx: head (cast: (@c.lmx) \fields\prepared)
+            @c.lmx: kids Thread\references\children(parent)
+            @byte: kept (cast: (@byte) kids\storage)
+            if: Child\publication\publishable(parent; parent_arena) = 0 || Child\publication\publish(parent; parent_arena) = 0 || Thread\members\count(parent) != 1U || Thread\references\parent(first) != 0
+                return: 916
+            if: (cast: (@c.lmx) \fields\prepared) != head || head = 0 || (cast: (@byte) kids\storage) != kept || kids\length != 1U
+                return: 917
+            @c.lmx: value Graph\shape\create(second_arena; 0; 0U)
+            @c.lmx: token ExecutionRoots\record\retain(second_arena; (cast: (@byte) value))
+            if: value = 0 || token = 0
+                return: 918
+            if: Child\owner\droppable(parent) = 0 || Child\owner\drop_prepared(parent) = 0 || (cast: (@c.lmx) \fields\prepared) != head || \first_fields\mail = 0
+                return: 919
+            if: ExecutionRoots\token\release(second_arena; token) != 0
+                return: 920
+            if: Thread\pair\remove(parent; second) != 0
+                return: 921
+            if: Child\owner\drop_prepared(parent) != 0 || \fields\prepared != 0
+                return: 922
+            if: closing\thread(other_arena) != 0 || closing\thread(parent_arena) != 0
+                return: 923
+            return: 0
+    registered_publish:
+        @c.KernelArena: canonical
+        return: int
+        run:
+            @c.KernelArena: parent_arena thread\create(canonical; 0U)
+            if: parent_arena = 0
+                return: 931
+            @c.lmx: parent actor\owner(parent_arena)
+            @c.lmx: parent_graph Graph\shape\create(parent_arena; 0; 0U)
+            @c.lmx: registry Service\arena\create(parent_arena)
+            if: parent_graph = 0 || registry = 0 || Service\registration\register(parent_arena; registry; parent; parent_arena) != 0 || Thread\control\enter(parent) != 0
+                return: 932
+            @c.KernelArena: first_arena Message\canonical_chunk_size\open(canonical; 8192U)
+            @c.KernelArena: second_arena Message\canonical_chunk_size\open(canonical; 8192U)
+            if: first_arena = 0 || second_arena = 0
+                return: 933
+            @c.lmx: first Child\reservation\reserve(parent; parent_arena; first_arena; 0; parent_graph; 0; 1000U)
+            @c.lmx: second Child\reservation\reserve(parent; parent_arena; second_arena; 0; parent_graph; 0; 1000U)
+            if: first = 0 || second = 0 || Thread\control\leave(parent) != 0
+                return: 934
+            @c.ThreadFields: fields Thread\value\fields(parent)
+            @c.lmx: head (cast: (@c.lmx) \fields\prepared)
+            if: Service\registration\register(parent_arena; registry; first; first_arena) != 0
+                return: 936
+            if: Child\publication\publishable(parent; parent_arena) = 0 || Child\publication\publish(parent; parent_arena) = 0 || Thread\members\count(parent) != 0U || Service\population\count(registry) != 2U || Thread\references\service(second) != 0
+                return: 937
+            if: (cast: (@c.lmx) \fields\prepared) != head || Service\target\unregister(registry; first) != 0
+                return: 938
+            if: Child\publication\publish(parent; parent_arena) != 0 || \fields\prepared != 0
+                return: 939
+            if: Thread\members\count(parent) != 2U || Thread\references\parent(first) != parent || Thread\references\parent(second) != parent || Thread\indexed\at(parent; 0U) != first || Thread\indexed\at(parent; 1U) != second
+                return: 940
+            if: Service\population\count(registry) != 3U || Service\key\find(registry; first) != first || Service\key\find(registry; second) != second || Thread\references\service(first) != registry || Thread\references\service(second) != registry
+                return: 941
+            if: Service\target\unregister(registry; first) != 0 || Service\target\unregister(registry; second) != 0 || Service\target\unregister(registry; parent) != 0 || Service\value\release(registry) != 0
+                return: 942
+            if: Thread\pair\remove(parent; first) != 0 || Thread\pair\remove(parent; second) != 0
+                return: 943
+            if: closing\thread(first_arena) != 0 || closing\thread(second_arena) != 0 || closing\thread(parent_arena) != 0
+                return: 944
+            return: 0
+    handoff:
+        @c.KernelArena: canonical
+        return: int
+        run:
+            @c.KernelArena: parent_arena thread\create(canonical; 0U)
+            @c.KernelArena: first_arena Message\canonical_chunk_size\open(canonical; 8192U)
+            @c.KernelArena: second_arena Message\canonical_chunk_size\open(canonical; 8192U)
+            @c.KernelArena: third_arena Message\canonical_chunk_size\open(canonical; 8192U)
+            if: parent_arena = 0 || first_arena = 0 || second_arena = 0 || third_arena = 0
+                return: 951
+            @c.lmx: first_graph Graph\shape\create(first_arena; 0; 0U)
+            @c.lmx: second_graph Graph\shape\create(second_arena; 0; 0U)
+            @c.lmx: third_graph Graph\shape\create(third_arena; 0; 0U)
+            @c.lmx: first Message\arena_graph\plain(first_arena; first_graph)
+            @c.lmx: second Message\arena_graph\plain(second_arena; second_graph)
+            @c.lmx: third Message\arena_graph\plain(third_arena; third_graph)
+            if: first = 0 || second = 0 || third = 0
+                return: 952
+            @c.MessageFields: first_flags Message\reference\fields(first)
+            @c.MessageFields: second_flags Message\reference\fields(second)
+            if: Child\handoff\attachable(parent_arena; first_arena; first) = 0 || Child\handoff\attach(parent_arena; first_arena; first) = 0 || Arena\value\owns(first_arena; (cast: (@byte) first)) = 0 || Arena\value\owns(parent_arena; (cast: (@byte) first)) != 0
+                return: 953
+            c.__atomic_store_n(first_flags\handoff_ready; 1; c.__ATOMIC_RELAXED)
+            c.__atomic_store_n(second_flags\handoff_ready; 1; c.__ATOMIC_RELAXED)
+            @c.lmx: held Graph\shape\create(first_arena; 0; 0U)
+            @c.lmx: token ExecutionRoots\record\retain(first_arena; (cast: (@byte) held))
+            if: held = 0 || token = 0
+                return: 954
+            if: Child\handoff\attachable(parent_arena; first_arena; first) = 0 || Child\handoff\attach(parent_arena; first_arena; first) = 0 || Arena\value\owns(first_arena; (cast: (@byte) first)) = 0 || Arena\value\owns(parent_arena; (cast: (@byte) first)) != 0
+                return: 955
+            if: ExecutionRoots\token\release(first_arena; token) != 0 || Child\handoff\attachable(parent_arena; parent_arena; first) = 0 || Child\handoff\attachable(0; first_arena; first) = 0
+                return: 956
+            if: Child\handoff\attachable(parent_arena; first_arena; first) != 0 || Arena\value\owns(parent_arena; (cast: (@byte) first)) != 0
+                return: 957
+            if: Child\handoff\hand(parent_arena; first_arena; first) != 0 || Arena\value\owns(parent_arena; (cast: (@byte) first)) = 0
+                return: 958
+            if: Child\handoff\attach(parent_arena; second_arena; second) != 0 || Arena\value\owns(parent_arena; (cast: (@byte) second)) = 0
+                return: 959
+            if: Ownership\pair\preflight(parent_arena; third_arena) != 0 || Ownership\pair\splice(parent_arena; third_arena) != 0 || Arena\value\owns(parent_arena; (cast: (@byte) third)) = 0
+                return: 960
+            if: Ownership\arena\release(third_arena) != 0 || closing\thread(parent_arena) != 0
+                return: 961
+            return: 0
     return: int
     run:
         @c.KernelArena: canonical Message\process\open(8192U)
@@ -515,6 +699,14 @@ OwnershipCheck:
             result := orphan\run(canonical)
         if: result = 0
             result := cascade\run(canonical)
+        if: result = 0
+            result := opaque\run(canonical)
+        if: result = 0
+            result := refused_publish\run(canonical)
+        if: result = 0
+            result := registered_publish\run(canonical)
+        if: result = 0
+            result := handoff\run(canonical)
         if: result != 0
             c.printf("ownership: FAIL %d\n"; result)
             return: result

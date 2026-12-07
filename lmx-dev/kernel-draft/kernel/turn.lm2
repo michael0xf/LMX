@@ -25,11 +25,18 @@ Turn:
                 return: 1
             if: body_status != 0
                 success := 0
+            # the checks of the boundary come first and change nothing; the box is not null (checked above), so its publish and discard have nothing to refuse
             if: success = 0
-                if: Post\box\discard(mail) != 0 || Child\owner\drop_prepared(item) != 0
+                if: Child\owner\droppable(item) != 0
+                    return: 1
+                Post\box\discard(mail)
+                if: Child\owner\discard(item) != 0
                     return: 1
             else:
-                if: Post\box\publish(mail) != 0 || Child\publication\publish(item; arena) != 0
+                if: Child\publication\publishable(item; arena) != 0
+                    return: 1
+                Post\box\publish(mail)
+                if: Child\publication\commit(item; arena) != 0
                     return: 1
             if: \fields\parent != 0
                 size_t: mark c.__atomic_load_n(fields\alive; c.__ATOMIC_RELAXED)

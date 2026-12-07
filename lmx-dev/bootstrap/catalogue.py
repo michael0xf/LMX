@@ -3,15 +3,33 @@
 The shape reader is graph._items, shared with GraphEmitter; no second parser or
 source-word based binding rules are present here. Temporary row ids are positions
 within an export, never TYPE ids or an alternative executable program.
+
+Every os: branch is source. One analysis chooses one branch of each os: receiver,
+so the nodes come from the full parse trees and the facts come from one analysis
+per target. A fact is keyed by its source position and name: a fact that several
+targets share is recorded once, and a call that resolves to a different method in
+another target is recorded once for each target.
+
+The via column of a reference:
+  transition  a call of a method; decl is that method
+  indirect    a call through a typed method reference; decl is the reference's signature
+              when that signature is declared, otherwise none; never a target group
+  door        a call of a C door or a builtin (c.*, sizeof, length, sys forms); no decl
+  value       a method name used as a value, such as a formation (@method); decl is that method
+  atom        any other resolved name (data or group)
+  formed      a method whose reference is formed in analysed code or DATA (H16's set);
+              the row sits on the method's declaration node and decl is that method
 """
 from __future__ import annotations
 
 import hashlib
+import re
+from collections import Counter
 from dataclasses import asdict
 from typing import Any
 from graph import _Item, _items
 from model import Field, Scope, Signature, Type
-from syntax import BootstrapError, Statement, Token, parse_source
+from syntax import BootstrapError, Expr, Statement, Token, parse_source
 
 
 def type_text(value: Type | None) -> str | None:
@@ -26,19 +44,53 @@ def type_text(value: Type | None) -> str | None:
     return value.kind + (":" + value.name if value.name else "")
 
 
-def export_graph(sources, program=None, backend=None, trees=None, diagnostics=None, phase="syntax"):
+def position(token: Token) -> tuple[str, int, int]:
+    return (token.source, token.line, token.column)
+
+
+def start_of(stmt: Statement | None) -> tuple[str, int, int] | None:
+    return position(stmt.tokens[0]) if stmt is not None and stmt.tokens else None
+
+
+WRITTEN_PATH = re.compile(r"[A-Za-z_][A-Za-z0-9_.\\]*")
+
+
+def written_path(lines: list[str], token: Token) -> str:
+    """The path spelled at a token of the source line, as the call head is written: names, dots and backslashes."""
+    match = WRITTEN_PATH.match(lines[token.line - 1], token.column - 1)
+    return match.group(0) if match else token.text
+
+
+def expression_tokens(expr: Expr) -> list[Token]:
+    """The distinct tokens written under an expression node, in source order."""
+    found: dict[tuple[str, int, int], Token] = {}
+    pending = [expr]
+    while pending:
+        node = pending.pop()
+        if node.token is not None:
+            found.setdefault(position(node.token), node.token)
+        pending.extend(node.args)
+    return [found[key] for key in sorted(found)]
+
+
+def export_graph(sources, program=None, backend=None, trees=None, diagnostics=None, phase="syntax", programs=None):
+    analyses = list(programs) if programs is not None else ([program] if program is not None else [])
     records = []
-    statement_nodes = {}
-    node_ranges = {}
-    children_by_parent = {}
-    roots_by_file = {}
-    decls_by_object = {}
+    node_by_start: dict = {}
+    context_by_start: dict = {}
+    children_by_parent: dict = {}
+    node_ranges: dict = {}
+    roots_by_file: dict = {}
     next_node = 0
-    next_decl = 0
-    if trees is None:
-        trees = program.source_statements if program is not None else {
-            name: parse_source(text, name) for name, text in sources}
     diagnostics = diagnostics or []
+    if trees is None:
+        trees = {name: parse_source(text, name) for name, text in sources}
+    lines_of = {name: text.split("\n") for name, text in sources}
+    for item in analyses:
+        for scope in item.by_node.values():
+            start = start_of(scope.node) if scope.node is not None else None
+            if start is not None:
+                context_by_start[start] = "CODE" if scope.is_method else "DATA"
     for name, text in sources:
         nodes = []
         rows = {"path": name, "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
@@ -83,9 +135,9 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
                 item_node(child, nid, index, context)
             return nid
         def statement(stmt, parent, idx, context):
-            scope = program.by_node.get(id(stmt)) if program is not None else None
-            if scope is not None:
-                context = "CODE" if scope.is_method else "DATA"
+            start = start_of(stmt)
+            if start in context_by_start:
+                context = context_by_start[start]
             fields = _items(stmt.tokens)
             if stmt.children:
                 if len(fields) != 1 or fields[0].kind != "Frame":
@@ -110,7 +162,8 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
             else:
                 item = fields[0] if len(fields) == 1 else _Item("Expression", children=fields)
                 nid = item_node(item, parent, idx, context)
-            statement_nodes[id(stmt)] = nid
+            if start is not None:
+                node_by_start[start] = nid
             return nid
         def all_tokens(statements):
             return [token for stmt in statements for token in [*stmt.tokens, *all_tokens(stmt.children)]]
@@ -119,48 +172,124 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
         for index, stmt in enumerate(trees[name]):
             statement(stmt, root, index, None)
     by_file = {row["path"]: row for row in records}
-    if program is not None:
-        objects = list(program.scopes) + list(program.fields_by_node.values()) + list(program.signatures.values())
-        seen = set()
-        for obj in objects:
-            if id(obj) in seen or obj.node is None or id(obj.node) not in statement_nodes:
+
+    def containing(source, where):
+        root_id = roots_by_file.get(source)
+        if root_id is None:
+            return None
+        pending = [node_ranges[root_id][1]]
+        candidates = []
+        while pending:
+            row = pending.pop()
+            if (row["line"], row["col"]) <= where < (row["endLine"], row["endCol"]):
+                candidates.append(row)
+                pending.extend(children_by_parent.get(row["id"], ()))
+        return min(candidates, key=lambda row: (row["endLine"]-row["line"], row["endCol"]-row["col"], row["kind"] != "leaf")) if candidates else None
+
+    state = {"decls": {}, "rows": {}, "source": {}, "refs": set(), "counts": Counter()}
+
+    def declare(obj):
+        start = start_of(obj.node) if getattr(obj, "node", None) is not None else None
+        if start is None or start not in node_by_start:
+            return None
+        owner = obj.parent if isinstance(obj, Scope) else obj.scope
+        name = "\\".join(obj.path) if isinstance(obj, Scope) else "\\".join((*owner.path, obj.name))
+        key = (name, *start)
+        if key not in state["decls"]:
+            row = {"id": len(state["rows"]) + 1, "node": node_by_start[start], "name": name,
+                   "type": type_text(obj.type) if isinstance(obj, Field) else "signature" if isinstance(obj, Signature) else "Structure",
+                   "scope": node_by_start.get(start_of(owner.node)) if owner is not None and owner.node is not None else None,
+                   "role": ("method" if obj.is_method else "group") if isinstance(obj, Scope) else ("CODE" if owner.is_method else "DATA")}
+            state["decls"][key] = row["id"]
+            state["rows"][row["id"]] = row
+            state["source"][row["id"]] = start[0]
+            by_file[start[0]]["decls"].append(row)
+        return state["decls"][key]
+
+    def reference(token, spelling_text, via, decl):
+        if token.source not in by_file:
+            return
+        key = (position(token), spelling_text, via, decl)
+        if key in state["refs"]:
+            return
+        occurrence = containing(token.source, (token.line, token.column))
+        if occurrence is None:
+            state["counts"]["unlocated"] += 1
+            return
+        state["refs"].add(key)
+        by_file[token.source]["refs"].append({"node": occurrence["id"], "name": spelling_text, "decl": decl, "via": via})
+        state["counts"][via] += 1
+
+    def formed(decl):
+        key = ("formed", decl)
+        if key in state["refs"]:
+            return
+        state["refs"].add(key)
+        row = state["rows"][decl]
+        by_file[state["source"][decl]]["refs"].append({"node": row["node"], "name": row["name"], "decl": decl, "via": "formed"})
+        state["counts"]["formed"] += 1
+
+    local_maps = []
+    for item in analyses:
+        local = {}
+        for obj in [*item.scopes, *item.fields_by_node.values(), *item.signatures.values()]:
+            decl = declare(obj)
+            if decl is not None:
+                local[id(obj)] = decl
+        local_maps.append(local)
+        signatures_by_data: dict = {}
+        for signature in item.signatures.values():
+            signatures_by_data.setdefault(id(signature.data), []).append(signature)
+        for scope in item.formed:
+            decl = local.get(id(scope))
+            if decl is None:
+                state["counts"]["formed_without_decl"] += 1
+            else:
+                formed(decl)
+        spans: dict = {}
+        for node, result in list(item.results.values()):
+            if node.kind != "call" or not node.args:
                 continue
-            seen.add(id(obj))
-            next_decl += 1
-            decls_by_object[id(obj)] = next_decl
-            owner = obj.parent if isinstance(obj, Scope) else obj.scope
-            role = ("method" if obj.is_method else "group") if isinstance(obj, Scope) else ("CODE" if owner.is_method else "DATA")
-            by_file[obj.node.source]["decls"].append({"id": next_decl, "node": statement_nodes[id(obj.node)],
-                "name": "\\".join(obj.path) if isinstance(obj, Scope) else "\\".join((*owner.path, obj.name)),
-                "type": type_text(obj.type) if isinstance(obj, Field) else "signature" if isinstance(obj, Signature) else "Structure",
-                "scope": statement_nodes.get(id(owner.node)) if owner is not None else None, "role": role})
-        seen_refs = set()
-        def containing(source, position):
-            root_id = roots_by_file.get(source)
-            if root_id is None:
-                return None
-            pending = [node_ranges[root_id][1]]
-            candidates = []
-            while pending:
-                row = pending.pop()
-                if (row["line"], row["col"]) <= position < (row["endLine"], row["endCol"]):
-                    candidates.append(row)
-                    pending.extend(children_by_parent.get(row["id"], ()))
-            return min(candidates, key=lambda row: (row["endLine"]-row["line"], row["endCol"]-row["col"], row["kind"] != "leaf")) if candidates else None
-        for token, spelling_, target in program.resolutions:
-            marker = (token.source, token.line, token.column, spelling_, id(target))
-            if marker in seen_refs or token.source not in by_file:
+            state["counts"]["calls"] += 1
+            callee = getattr(result, "callee", None)
+            tokens = expression_tokens(node.args[0])
+            if callee is None or not tokens:
+                state["counts"]["unresolved_calls"] += 1
                 continue
-            seen_refs.add(marker)
-            occurrence = containing(token.source, (token.line, token.column))
-            if occurrence is None:
+            head = tokens[0]
+            spelling_text = written_path(lines_of[head.source], head)
+            if callee.kind == "method":
+                via, decl = "transition", local.get(id(callee.scope))
+                if decl is None:
+                    state["counts"]["transition_without_decl"] += 1
+            elif callee.kind == "reference":
+                candidates = signatures_by_data.get(id(callee.scope), [])
+                via = "indirect"
+                decl = local.get(id(candidates[0])) if len(candidates) == 1 else None
+                if decl is None:
+                    state["counts"]["indirect_without_signature"] += 1
+            elif callee.kind == "door":
+                via, decl = "door", None
+            else:
+                state["counts"]["unresolved_calls"] += 1
                 continue
-            by_file[token.source]["refs"].append({"node": occurrence["id"], "name": spelling_,
-                "decl": decls_by_object.get(id(target)), "via": "transition" if "\\" in spelling_ else "atom"})
-    if backend is not None and phase == "translate":
+            reference(head, spelling_text, via, decl)
+            spans.setdefault((head.source, head.line), []).append((head.column, head.column + len(spelling_text), spelling_text))
+        for token, spelling_text, target in item.resolutions:
+            if any(start <= token.column < end and spelling_text == text
+                   for start, end, text in spans.get((token.source, token.line), ())):
+                continue
+            is_method = isinstance(target, Scope) and target.is_method
+            reference(token, spelling_text, "value" if is_method else "atom", local.get(id(target)))
+
+    primary = next((index for index, item in enumerate(analyses) if item is program), None)
+    if backend is not None and phase == "translate" and primary is not None:
+        local = local_maps[primary]
+
         def symbol(obj, name, kind):
-            if id(obj) in decls_by_object:
-                by_file[obj.node.source]["csym"].append({"decl": decls_by_object[id(obj)], "cName": name, "kind": kind})
+            decl = local.get(id(obj))
+            if decl is not None:
+                by_file[state["source"][decl]]["csym"].append({"decl": decl, "cName": name, "kind": kind})
         for method in program.methods:
             symbol(method, "call_" + backend.name(method), "call")
             symbol(method, "body_" + backend.name(method), "body")
@@ -175,5 +304,6 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
             symbol(item, item.name, "nativeTls")
         for signature in backend.callback_signatures:
             symbol(signature, "invoke_callback_" + backend.name(signature), "nativeCallback")
-    return {"format": "lmx-source-graph-1", "files": records,
-            "coverage": "Retained source projection from graph._items; declarations from Program; references are successful analyzer/lowering resolutions; C names are published declarations of this Backend."}
+    return {"format": "lmx-source-graph-1", "files": records, "analysis": {"targets": len(analyses), **state["counts"]},
+            "coverage": "Retained source projection from graph._items of every os: branch; declarations, calls and references "
+                        "from one analysis per target, keyed by source position; C names are published declarations of this Backend."}

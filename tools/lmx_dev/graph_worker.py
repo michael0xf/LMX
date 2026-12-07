@@ -14,11 +14,30 @@ def diagnostic(error, file, phase):
             'message':getattr(error,'message',str(error)),'code':'bootstrap','phase':phase}
 
 
+def os_targets(sources,primary):
+    """The targets, besides the primary one, that choose the os: branches the sources name.
+
+    A target chooses the branch with its own name; every target that names no branch chooses the default
+    branch, so the default is added only when the primary target is itself a branch name.
+    """
+    from syntax import parse_source
+    names=set()
+    def walk(statements):
+        for stmt in statements:
+            tokens=stmt.tokens
+            if len(tokens)==2 and tokens[0].text=='os' and tokens[1].text==':':
+                for branch in stmt.children:
+                    if len(branch.tokens)==2 and branch.tokens[1].text==':':names.add(branch.tokens[0].text)
+            walk(stmt.children)
+    for name,text in sources:walk(parse_source(text,name))
+    return sorted(n for n in names if n!=primary and (n!='default' or primary in names))
+
+
 def build(request):
     from catalogue import export_graph
     from syntax import BootstrapError, parse_source
     sources=[(name,Path(request['root'],name).read_text(encoding='utf-8-sig')) for name in request['sources']]
-    phase=request.get('phase','syntax'); errors=[]; trees={}; program=backend=None
+    phase=request.get('phase','syntax'); errors=[]; trees={}; program=backend=None; programs=[]
     if phase!='syntax':
         try:
             from compiler import Backend
@@ -27,6 +46,7 @@ def build(request):
             from numeric import NumericABI
             abi=NumericABI.for_model(request['data_model'])
             program=analyze(sources,abi=abi,entry=request['entry'],target_os=request['target_os'])
+            programs=[program]
             entries=[]
             for root in program.roots:
                 try:
@@ -39,13 +59,27 @@ def build(request):
             backend.compile(entries[0],[])
         except (BootstrapError,ValueError) as error:
             errors.append(diagnostic(error,getattr(error,'source',sources[0][0]),phase))
-            program=backend=None
+            program=backend=None; programs=[]
+        if program is not None:
+            # One analysis per other os: target. Its branches are facts of the catalogue too; a refusal is reported.
+            try:targets=os_targets(sources,request['target_os'])
+            except BootstrapError as error:
+                targets=[]; errors.append(diagnostic(error,getattr(error,'source',sources[0][0]),phase))
+            for target in targets:
+                try:
+                    from compiler import ensure_typed
+                    other=analyze(sources,abi=abi,entry=request['entry'],target_os=target)
+                    ensure_typed(other)
+                    programs.append(other)
+                except (BootstrapError,ValueError) as error:
+                    refusal=diagnostic(error,getattr(error,'source',sources[0][0]),phase); refusal['target']=target
+                    errors.append(refusal)
     if program is None:
         for name,text in sources:
             try:trees[name]=parse_source(text,name)
             except BootstrapError as error:errors.append(diagnostic(error,name,'syntax'))
     export=export_graph(sources,program,backend,trees=None if program else trees,diagnostics=errors,
-                        phase=phase if program is not None else 'syntax')
+                        phase=phase if program is not None else 'syntax',programs=programs if program is not None else None)
     return {'result':'rejected' if errors else 'passed','export':export,'diagnostics':errors}
 
 

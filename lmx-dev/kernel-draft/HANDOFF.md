@@ -32,7 +32,7 @@
    дополнительного TYPE.
 
    Атомарные связи чанков остаются из-за читателей чужих цепочек: `GraphTransfer\arena_address\find` проходит арену
-   Thread, арены всех его предков и canonical (тело графа предка при вызове, перенос и preflight reparent, пока предок
+   Thread, арены всех его предков и canonical (привязка графа предка, перенос и preflight reparent, пока предок
    может выделять на своей нити); `Service\…\registrable` и `unregister` читают арену ребёнка при усыновлении, когда
    ребёнок может идти на своей нити; `Retention\owner_value\read` через `Records\arena_item\valid` читает canonical
    (описания). На пути записи проверки описания нет.

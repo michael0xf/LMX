@@ -304,6 +304,7 @@ GraphTransfer:
                             index += 1U
                         ---
                     ---
+                # A child's creator reads its own arena here, in its own turn, or canonical, where no kernel code puts a body
                 @: body 0
                 if: Tables\arena_key_body\read(owner old @body) != 0
                     \fields\error := 3

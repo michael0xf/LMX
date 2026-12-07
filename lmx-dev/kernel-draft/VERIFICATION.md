@@ -204,7 +204,7 @@ SHA-256 окончательного `report.json`:
 | `memory` / `MemoryCheck\run` | Конструкторный checkpoint, raw storage, живые имена и weak metadata, непрозрачная для GC retained-ветвь, явные execution roots и partial до sweep для неподдержанной формы. |
 | `ownership` / `OwnershipCheck\run` | Единый relocation map, циклы/алиасы, lexical parent, сохранение immutable адреса, preflight/reparent, явная внешняя подготовка Thread и plain Message, orphan retention и многоуровневое присоединение неуспешных арен. |
 | `thread` / `ThreadCheck\run` | Все сочетания независимых флагов, общий parent heartbeat, нулевая отметка часов, сохранение первого stop/deadline, самостоятельная остановка, каскад ребёнок/внук, Host/Body outcome и failed-arena handoff. |
-| `running` / `RunningCheck\run` | Настоящие pthread lanes, собственные активации и TLS, восстановление вложенного stepped контекста, общий защищённый TYPE/name context, join и disarm deadline; DATA группы родителя не меняется шагом ребёнка через менеджер; после первого шага ни один шаг не берёт память из кучи за контекстом активаций и не ищет в таблицах. |
+| `running` / `RunningCheck\run` | Настоящие pthread lanes, собственные активации и TLS, восстановление вложенного stepped контекста, общий защищённый TYPE/name context, join и disarm deadline; DATA группы родителя не меняется шагом ребёнка через менеджер; после первого хода ни один ход вместе со сбором не берёт память из кучи и не ищет в таблицах, рост рабочей арены сбора считается отдельно. |
 | `executor` / `ExecutorCheck\R0` | R0 как обычный ребёнок структурной OS-заглушки, prepared publication, result, success release, failed-child attach и общее закрытие. |
 | `executor_mail` / `ExecutorMailCheck\run` | Host settings через inbox R0, typed exit, отказ неверного sender/type, точные байты stdout/stderr, включая NUL, receipt и fallback. |
 | `deadline_expiry` / `RunningCheck\expired` | Отдельный процесс получает ожидаемый SIGABRT и точную диагностику истёкшего общего deadline. |
@@ -315,8 +315,8 @@ Permit/window этим действием не изменяются. Драйв�
 
 Проверяемая среда: Linux, Python 3.12.16, GCC/cc 14.2.0 (Debian 14.2.0-19), LP64.
 Драйвер использует C99, `-O0 -g0`, pthread, AddressSanitizer и UndefinedBehaviorSanitizer
-с остановкой на нарушении. LeakSanitizer отключён; утечки и отсутствие всех конкурентных
-гонок этой конфигурацией не доказываются. Windows/MSVC и другие машинные модели не проверены.
+с остановкой на нарушении. LeakSanitizer включён только для случая `thread`; утечки остальных случаев и отсутствие
+всех конкурентных гонок этой конфигурацией не доказываются. Windows/MSVC и другие машинные модели не проверены.
 
 Нативные component cases не являются переносом всего прежнего ядра. В точной описи 78
 поддерживаемых runtime-модулей: 28 PARTIAL, 50 OPEN; отображение 31 MAPPED и 47 NEEDS_MAP.

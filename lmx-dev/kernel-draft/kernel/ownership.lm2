@@ -69,7 +69,7 @@ Ownership:
             destination_source\append_chains(into\comments from\comments)
             destination_source\append_reserves(into\reserves from\reserves)
             destination_source\append_absents(into\absents from\absents)
-            Arena\arena\release_context(source)
+            Arena\arena\release_attached(source)
             @lmx: owner (cast: (@lmx) \from\owner)
             if: \from\thread = owner
                 @ThreadFields: thread (cast: (@ThreadFields) owner\storage)

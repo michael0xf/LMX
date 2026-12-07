@@ -312,9 +312,12 @@ Reparent:
                                         return: status\invalid
                                     position += 1U
                                 ---
-                            @: body 0
-                            if: Tables\arena_key_body\read(home item @body) != 0 || (body != 0 && \state\external != 0)
-                                return: status\invalid
+                            # read only by an external preparation: a moved or adopted Thread may be running on its own lane
+                            if: \state\external != 0
+                                @: body 0
+                                if: Tables\arena_key_body\read(home item @body) != 0 || body != 0
+                                    return: status\invalid
+                                ---
                             ---
                         index += 1U
                     return: status\ok

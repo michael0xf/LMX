@@ -16,11 +16,21 @@ Collection:
                 if: state = 0
                     return: 0
                 @CollectionFields: fields (cast: (@CollectionFields) state\storage)
-                @lmx: queue RuntimeRecords\arena_parent_count\create_array(scratch state 0U)
-                @lmx: visited RuntimeRecords\arena_parent_count\create_array(scratch state 0U)
-                @lmx: chunks RuntimeRecords\arena_parent_count\create_array(scratch state 0U)
-                if: queue = 0 || visited = 0 || chunks = 0
+                @KernelSet: queue Collection\arena_set\create(scratch)
+                @KernelSet: visited Collection\arena_set\create(scratch)
+                @KernelSet: chunks Collection\arena_set\create(scratch)
+                @KernelSet: types Collection\arena_set\create(scratch)
+                if: queue = 0 || visited = 0 || chunks = 0 || types = 0
                     return: 0
+                # the registry of types is walked once per collection; a type is then known by its address
+                @KernelArena: canonical Types\arena_to_ref_KernelArena\canonical(arena)
+                @KernelRootFields: registry (cast: (@KernelRootFields) canonical\root\storage)
+                @lmx: row (cast: (@lmx) \registry\type_rows)
+                while: row != 0
+                    @KernelLinkFields: link (cast: (@KernelLinkFields) row\storage)
+                    if: Collection\arena_set_value\add(scratch types link\value) != 0
+                        return: 0
+                    row := (cast: (@lmx) \link\next)
                 size_t: budget 1U
                 @KernelChunk: chunk arena\first
                 while: chunk != 0
@@ -33,6 +43,7 @@ Collection:
                 fields\queue := RuntimeRecords\arena_value_to_ref_ref\make(scratch queue)
                 fields\visited := RuntimeRecords\arena_value_to_ref_ref\make(scratch visited)
                 fields\chunks := RuntimeRecords\arena_value_to_ref_ref\make(scratch chunks)
+                fields\types := RuntimeRecords\arena_value_to_ref_ref\make(scratch types)
                 fields\cursor := RuntimeRecords\arena_value_to_ref_size_t\make(scratch 0U)
                 fields\budget := RuntimeRecords\arena_value_to_ref_size_t\make(scratch budget)
                 if: RuntimeRecords\item\complete(state) = 0
@@ -57,10 +68,10 @@ Collection:
                     while: index < box\length
                         if: state_value_ref_byte_to_int\shallow(state, (cast: (@byte) cells[index])) != 0
                             return: 1
-                        if: arena_values_value\unique(scratch, (cast: (@lmx) \context\visited), cells[index]) != 0
+                        if: arena_set_value\add(scratch, (cast: (@KernelSet) \context\visited), cells[index]) != 0
                             return: 1
                         index += 1U
-                    if: arena_values_value\unique(scratch, (cast: (@lmx) \context\visited), box) != 0
+                    if: arena_set_value\add(scratch, (cast: (@KernelSet) \context\visited), box) != 0
                         return: 1
                     @PostFields: fields (cast: (@PostFields) box\storage)
                     if: state_value_ref_to_int\push(state box\parent) != 0 || state_value_ref_to_int\push(state, \fields\outbox) != 0 || state_value_ref_to_int\push(state, \fields\outbox_tail) != 0 || state_value_ref_to_int\push(state, \fields\staged) != 0 || state_value_ref_to_int\push(state, \fields\staged_tail) != 0 || state_value_ref_to_int\push(state, \fields\free_nodes) != 0 || state_value_ref_to_int\push(state, \fields\api) != 0
@@ -219,14 +230,13 @@ Collection:
             drain:
                 @CollectionFields: context (cast: (@CollectionFields) state\storage)
                 @KernelArena: scratch (cast: (@KernelArena) \context\scratch)
-                @lmx: queue (cast: (@lmx) \context\queue)
-                @lmx: visited (cast: (@lmx) \context\visited)
-                while: \context\cursor < queue\length
-                    @@: values (cast: (@@) queue\storage)
-                    @byte: value (cast: (@byte) values[\context\cursor])
+                @KernelSet: queue (cast: (@KernelSet) \context\queue)
+                @KernelSet: visited (cast: (@KernelSet) \context\visited)
+                while: \context\cursor < queue\count
+                    @byte: value (cast: (@byte) queue\items[\context\cursor])
                     \context\cursor := \context\cursor + 1U
-                    if: values_value\contains(visited value) = 0
-                        if: arena_values_value\unique(scratch visited value) != 0 || state_value_ref_byte_to_int\scan(state value) != 0
+                    if: set_value\contains(visited value) = 0
+                        if: arena_set_value\add(scratch visited value) != 0 || state_value_ref_byte_to_int\scan(state value) != 0
                             return: 1
                         ---
                     ---
@@ -235,16 +245,16 @@ Collection:
                 @CollectionFields: context (cast: (@CollectionFields) state\storage)
                 @KernelArena: arena (cast: (@KernelArena) \context\arena)
                 @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
-                @lmx: chunks (cast: (@lmx) \context\chunks)
-                @lmx: queue (cast: (@lmx) \context\queue)
+                @KernelSet: chunks (cast: (@KernelSet) \context\chunks)
+                @KernelSet: queue (cast: (@KernelSet) \context\queue)
                 int: growing 1
                 while: growing != 0
                     if: Collection\arena_thread\state\drain(state) != 0
                         return: 1
-                    size_t: before chunks\length
+                    size_t: before chunks\count
                     if: state_head_to_int\associations(state roots\slot_names) != 0 || state_head_to_int\declarations(state roots\declarations) != 0 || state_head_to_int\associations(state roots\native) != 0 || state_head_to_int\associations(state roots\comments) != 0 || state_head_to_int\reserves(state roots\reserves) != 0
                         return: 1
-                    growing := (cast: (int) (chunks\length != before || \context\cursor < queue\length))
+                    growing := (cast: (int) (chunks\count != before || \context\cursor < queue\count))
                 state_head\associations(state roots\slot_names)
                 state_head\associations(state roots\declarations)
                 state_head\associations(state roots\native)
@@ -254,7 +264,7 @@ Collection:
                 @KernelChunk: previous 0
                 while: chunk != 0
                     @KernelChunk: next chunk\next
-                    if: values_value\contains(chunks chunk) != 0
+                    if: set_value\contains(chunks chunk) != 0
                         if: previous = 0
                             Memory\cell_value\release(@arena\first chunk)
                         else:
@@ -281,51 +291,113 @@ Collection:
                 return: 0
             if: thread != 0 && (Message\item_to_int\is_thread(thread) = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) thread)) = 0)
                 return: 1
-            @KernelArena: scratch Message\canonical_chunk_size\open(canonical 8192U)
+            @KernelArena: scratch Collection\arena_canonical\scratch(arena canonical)
             if: scratch = 0
-                return: 1
-            @lmx: scratch_owner Message\arena_graph\plain(scratch scratch\root)
-            if: scratch_owner = 0
-                Arena\arena\release(scratch)
                 return: 1
             @lmx: state scratch_arena\create(scratch arena)
             if: state = 0
-                Arena\arena\release(scratch)
                 return: 1
             int: result state_thread\mark(state thread)
             if: result = 0
                 result := Collection\arena_thread\state\finish(state)
-            Arena\arena\release(scratch)
+            scratch\warm := 1
             return: result
         ---
-    values_value:
-        @lmx: values
+    # the collection's scratch of an arena: one for the arena's life, rewound for each collection
+    arena_canonical:
+        @KernelArena: arena
+        @KernelArena: canonical
+        return: @KernelArena
+        scratch:
+            if: arena\scratch != 0
+                Arena\arena\rewind(arena\scratch)
+                return: arena\scratch
+            @KernelArena: made Message\canonical_chunk_size\open(canonical 8192U)
+            if: made = 0
+                return: 0
+            if: Message\arena_graph\plain(made made\root) = 0
+                Arena\arena\release(made)
+                return: 0
+            Arena\arena\mark(made)
+            arena\scratch := made
+            return: made
+        ---
+    arena_set:
+        @KernelArena: arena
+        return: @KernelSet
+        create:
+            @KernelSet: set (cast: (@KernelSet) Arena\arena_count_alignment\allocate(arena sizeof(KernelSet) sys\alignof(KernelSet)))
+            if: set = 0
+                return: 0
+            set\count := 0U
+            set\room := 16U
+            set\mask := 31U
+            set\items := (cast: (@@) Arena\arena_count_alignment\allocate(arena, set\room * sizeof(@), sys\alignof(@)))
+            set\slots := (cast: (@@) Arena\arena_count_alignment\allocate(arena, (set\mask + 1U) * sizeof(@), sys\alignof(@)))
+            if: set\items = 0 || set\slots = 0
+                return: 0
+            Memory\destination_value_count\fill(set\slots, 0, (set\mask + 1U) * sizeof(@))
+            return: set
+        ---
+    set_value_to_size_t:
+        @KernelSet: set
+        @: value
+        return: size_t
+        place:
+            # the slot that holds the value, or the empty one it goes to
+            uintptr_t: address (cast: (uintptr_t) value)
+            size_t: at (cast: (size_t) ((address >> 4U) ^ (address >> 12U))) & set\mask
+            while: set\slots[at] != 0 && set\slots[at] != value
+                at := (at + 1U) & set\mask
+            return: at
+        ---
+    set_value:
+        @KernelSet: set
         @: value
         return: int
         contains:
-            if: values = 0
-                return: 0
-            @@: entries (cast: (@@) values\storage)
-            size_t: index 0U
-            while: index < values\length
-                if: entries[index] = value
-                    return: 1
-                index += 1U
-            return: 0
+            return: set\slots[set_value_to_size_t\place(set value)] = value
         ---
-    arena_values_value:
+    arena_set_value:
         @KernelArena: arena
-        @lmx: values
+        @KernelSet: set
         @: value
         return: int
-        unique:
-            if: values_value\contains(values value) != 0
+        add:
+            # a value the set holds already is added again without change
+            size_t: at set_value_to_size_t\place(set value)
+            if: set\slots[at] = value
                 return: 0
-            size_t: index values\length
-            if: index = (cast: (size_t) -1) || Arrays\arena_item_count\resize(arena, values, index + 1U) != 0
+            if: set\count = set\room && items() != 0
                 return: 1
-            @@: entries (cast: (@@) values\storage)
-            entries[index] := value
+            if: (set\count + 1U) * 2U > set\mask + 1U
+                if: slots() != 0
+                    return: 1
+                at := set_value_to_size_t\place(set value)
+            set\slots[at] := value
+            set\items[set\count] := value
+            set\count := set\count + 1U
+            return: 0
+        items:
+            @@: grown (cast: (@@) Arena\arena_count_alignment\allocate(arena, set\room * 2U * sizeof(@), sys\alignof(@)))
+            if: grown = 0
+                return: 1
+            Memory\destination_source_count\copy(grown, set\items, set\count * sizeof(@))
+            set\items := grown
+            set\room := set\room * 2U
+            return: 0
+        slots:
+            size_t: size (set\mask + 1U) * 2U
+            @@: grown (cast: (@@) Arena\arena_count_alignment\allocate(arena, size * sizeof(@), sys\alignof(@)))
+            if: grown = 0
+                return: 1
+            Memory\destination_value_count\fill(grown, 0, size * sizeof(@))
+            set\slots := grown
+            set\mask := size - 1U
+            size_t: index 0U
+            while: index < set\count
+                set\slots[set_value_to_size_t\place(set set\items[index])] := set\items[index]
+                index += 1U
             return: 0
         ---
     arena_address_count:
@@ -359,7 +431,7 @@ Collection:
             @KernelChunk: chunk arena_address_count\find(arena address count)
             if: chunk = 0
                 return: 0
-            return: arena_values_value\unique((cast: (@KernelArena) \fields\scratch) (cast: (@lmx) \fields\chunks) chunk)
+            return: arena_set_value\add((cast: (@KernelArena) \fields\scratch), (cast: (@KernelSet) \fields\chunks), chunk)
         ---
     state_address:
         @lmx: state
@@ -372,32 +444,18 @@ Collection:
                 chunk := arena_address_count\find((cast: (@KernelArena) \fields\arena), (cast: (@byte) address) - sizeof(@), sizeof(@))
             if: chunk = 0
                 return: 1
-            return: values_value\contains((cast: (@lmx) \fields\chunks) chunk)
+            return: set_value\contains((cast: (@KernelSet) \fields\chunks), chunk)
         swept:
             @CollectionFields: fields (cast: (@CollectionFields) state\storage)
             return: (cast: (int) (arena_address_count\find((cast: (@KernelArena) \fields\arena) (cast: (@byte) address) 0U) != 0))
         ---
-    arena_item:
-        @KernelArena: arena
-        @lmx: item
+    state_type:
+        @lmx: state
+        @lmx: type
         return: int
         known:
-            if: item = 0
-                return: 0
-            @KernelArena: canonical Types\arena_to_ref_KernelArena\canonical(arena)
-            if: canonical = 0 || canonical\root = 0
-                return: 0
-            @KernelRootFields: roots (cast: (@KernelRootFields) canonical\root\storage)
-            if: item = roots\meta || item = roots\size || item = roots\pointer || item = roots\structure || item = roots\character || item = roots\integer || item = roots\unsigned_integer || item = roots\long_integer || item = roots\real || item = roots\characters || item = roots\absent_size || item = roots\message || item = roots\thread_type
-                return: 1
-            @lmx: row (cast: (@lmx) \roots\type_rows)
-            int: found 0
-            while: row != 0 && found = 0
-                @KernelLinkFields: link (cast: (@KernelLinkFields) row\storage)
-                if: link\value = item
-                    found := 1
-                row := (cast: (@lmx) \link\next)
-            return: found
+            @CollectionFields: fields (cast: (@CollectionFields) state\storage)
+            return: type != 0 && set_value\contains((cast: (@KernelSet) \fields\types), type) != 0
         ---
     state_value_ref_to_int:
         @lmx: state
@@ -412,7 +470,7 @@ Collection:
                 return: 0
             if: state_address\swept(state value) = 0
                 return: 0
-            return: arena_values_value\unique((cast: (@KernelArena) \fields\scratch) (cast: (@lmx) \fields\queue) value)
+            return: arena_set_value\add((cast: (@KernelArena) \fields\scratch), (cast: (@KernelSet) \fields\queue), value)
         ---
     state_value_ref_byte_to_int:
         @lmx: state
@@ -436,7 +494,7 @@ Collection:
                     @lmx: type Records\value\type_of((cast: (@byte) item))
                     @KernelTypeFields: shape (cast: (@KernelTypeFields) type\storage)
                     @lmx: target (cast: (@lmx) \shape\target)
-                    if: arena_item\known(arena target) = 0
+                    if: state_type\known(state target) = 0
                         return: 1
                     width := Types\item\bytes(target)
                     @KernelTypeFields: element (cast: (@KernelTypeFields) target\storage)
@@ -479,7 +537,7 @@ Collection:
                 return: 1
             @lmx: type 0
             Memory\destination_source_count\copy(@type prefix sizeof(@))
-            if: arena_item\known(arena type) = 0
+            if: state_type\known(state type) = 0
                 return: 1
             size_t: alignment Types\item\alignment(type)
             if: alignment = 0U || ((cast: (uintptr_t) value) % alignment) != 0U
@@ -526,7 +584,7 @@ Collection:
             if: item = 0 || arena_address_count\find(arena, (cast: (@byte) item) - sizeof(@), sizeof(@) + sizeof(lmx)) = 0
                 return: 0
             @lmx: type Records\value\type_of((cast: (@byte) item))
-            if: arena_item\known(arena type) = 0
+            if: state_type\known(state type) = 0
                 return: 0
             @KernelTypeFields: shape (cast: (@KernelTypeFields) type\storage)
             if: shape\family != Types\arena_to_ref_lmx\structure(arena) || item\length != width / sizeof(@)

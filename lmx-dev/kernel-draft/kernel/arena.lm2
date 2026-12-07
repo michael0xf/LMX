@@ -20,6 +20,10 @@ Arena:
             arena\root := 0
             arena\ready := 0
             arena\context := 0
+            arena\scratch := 0
+            arena\mark := 0
+            arena\mark_used := 0U
+            arena\warm := 0
             return: arena
     ---
     arena_count_alignment:
@@ -39,6 +43,14 @@ Arena:
                 @byte: available Arena\arena_count_alignment\chunk\take(tail)
                 if: available != 0
                     return: available
+                # the chunks a rewind left after the tail are filled again before the heap is asked
+                while: arena\run = 0 && tail\next != 0
+                    tail := tail\next
+                    arena\last := tail
+                    available := Arena\arena_count_alignment\chunk\take(tail)
+                    if: available != 0
+                        return: available
+                    ---
             ---
             size_t: extra alignment - 1U
             size_t: maximum (cast: (size_t) -1)
@@ -58,6 +70,10 @@ Arena:
             chunk\capacity := capacity
             chunk\used := 0U
             chunk\bytes := bytes
+            # a scratch that outgrows what its earlier collections used: both heap blocks of this chunk are growth
+            if: arena\warm != 0
+                Memory\observed\growth()
+                Memory\observed\growth()
             @byte: result Arena\arena_count_alignment\chunk\take(chunk)
             if: result = 0
                 Memory\address\free(bytes)
@@ -97,7 +113,7 @@ Arena:
         release:
             if: arena = 0
                 return
-            release_context()
+            release_attached()
             @KernelChunk: chunk Memory\cell\acquire(@arena\first)
             @KernelChunk: sealed Memory\cell\acquire(@arena\eternal_first)
             arena\first := 0
@@ -107,23 +123,44 @@ Arena:
             arena\run := 0
             arena\root := 0
             arena\ready := 0
+            Arena\chunk\release(chunk)
+            Arena\chunk\release(sealed)
+            Memory\address\free(arena)
+        release_attached:
+            # the activation context of the arena's Thread and the scratch of its collections go with the arena
+            if: arena\context != 0
+                c.lmx_callback_release(arena\context\packet)
+                Memory\address\free(arena\context)
+                arena\context := 0
+            if: arena\scratch != 0
+                # a scratch has no context or scratch of its own: its two chains of chunks are all it holds
+                Arena\chunk\release(arena\scratch\first)
+                Arena\chunk\release(arena\scratch\eternal_first)
+                Memory\address\free(arena\scratch)
+                arena\scratch := 0
+        mark:
+            # the state a rewind returns this arena to
+            arena\mark := arena\last
+            arena\mark_used := arena\last\used
+        rewind:
+            # Every record made since the mark is gone; the chunks stay and are filled again. For an arena its owner alone
+            # uses, whose root tables did not change since the mark: the scratch of a collection
+            @KernelChunk: chunk arena\mark
+            chunk\used := arena\mark_used
+            arena\last := chunk
+            while: chunk\next != 0
+                chunk := chunk\next
+                chunk\used := 0U
+    ---
+    chunk:
+        @KernelChunk: chunk
+        release:
+            # a chain of chunks goes back to the heap
             while: chunk != 0
                 @KernelChunk: next_chunk chunk\next
                 Memory\address\free(chunk\bytes)
                 Memory\address\free(chunk)
                 chunk := next_chunk
-            while: sealed != 0
-                @KernelChunk: next_sealed sealed\next
-                Memory\address\free(sealed\bytes)
-                Memory\address\free(sealed)
-                sealed := next_sealed
-            Memory\address\free(arena)
-        release_context:
-            # the activation context of the arena's Thread goes with the arena
-            if: arena\context != 0
-                c.lmx_callback_release(arena\context\packet)
-                Memory\address\free(arena\context)
-                arena\context := 0
     ---
     arena_address_count:
         @KernelArena: arena

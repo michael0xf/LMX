@@ -17,11 +17,11 @@ probe:
         @c.LmxCallback: packet sys\c\callback(target; 0)
         Seen\status := c.lmx_callback_call(packet)
         Seen\status += c.lmx_callback_call(packet)
-        size_t: taken c.lmx_context_allocations()
+        size_t: taken c.lmx_allocations()
         int: index 0
         while: index < 100
             Seen\status += c.lmx_callback_call(packet)
             index += 1
         Seen\made := (cast: (int) (taken != 0U))
-        Seen\more := (cast: (int) (c.lmx_context_allocations() - taken))
+        Seen\more := (cast: (int) (c.lmx_allocations() - taken))
         c.lmx_callback_release(packet)

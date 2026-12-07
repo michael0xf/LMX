@@ -73,6 +73,17 @@ layout:
         @lmx: root
         int: ready
         @KernelContext: context
+        @KernelArena: scratch
+        @KernelChunk: mark
+        size_t: mark_used
+        int: warm
+    # A set of addresses a collection keeps in its scratch: the members in the order added, and an open-addressed table
+    KernelSet:
+        @@: items
+        size_t: count
+        size_t: room
+        @@: slots
+        size_t: mask
     # The activation context of the Thread of an arena, made at its first turn: the packet that enters it, the inputs of
     # the entry now running, and the turn body found (the graph, the row of its native entry, and the table searched
     # when there was no row)
@@ -224,6 +235,7 @@ layout:
         @@: queue
         @@: visited
         @@: chunks
+        @@: types
         @size_t: cursor
         @size_t: budget
     RunningWorkFields:

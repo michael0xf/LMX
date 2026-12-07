@@ -54,6 +54,9 @@ CASES = {
 # POSIX and exit status 3 under the MinGW runtime.
 EXPECTED_EXIT = {"deadline_expiry": {"linux": -signal.SIGABRT, "win": 3}}
 
+# Cases whose ASAN run also detects leaks (a ptraced host cannot run LeakSanitizer: then this case fails, visibly).
+LEAK_CHECKED = ("thread",)
+
 ACCEPTANCE_ENTRY = "DraftAcceptance\\run"
 DEADLINE_DIAGNOSTIC = "the overall close deadline expired with the close still running"
 
@@ -211,8 +214,8 @@ def main(argv=None) -> int:
               "coverage": "Draft component programs, not generation B1/B2/B3 or a self-build.",
               "sanitizers": {"enabled": not args.no_sanitizers,
                              "options": [] if args.no_sanitizers else ["address", "undefined"],
-                             "leakCheck": False,
-                             "note": "Leak detection is disabled: the development host may run under ptrace. No leak proof is claimed."}}
+                             "leakCheck": [] if args.no_sanitizers else [name for name in chosen if name in LEAK_CHECKED],
+                             "note": "Leaks are detected only in the leakCheck cases; no leak proof is claimed for the others."}}
     for name in chosen:
         report["cases"].append({"case": name, "entry": CASES[name], "result": "notRun"})
     before = None
@@ -280,7 +283,7 @@ def main(argv=None) -> int:
                 environment = dict(os.environ)
                 environment["LMX_KERNEL_TEST_CASE"] = name
                 if not args.no_sanitizers:
-                    environment["ASAN_OPTIONS"] = "detect_leaks=0"
+                    environment["ASAN_OPTIONS"] = "detect_leaks=" + ("1" if name in LEAK_CHECKED else "0")
                     environment["UBSAN_OPTIONS"] = "halt_on_error=1:print_stacktrace=1"
                 native_argv = [str(executable)]
                 expected_exit = EXPECTED_EXIT.get(name, {}).get(request["target_os"], 0)

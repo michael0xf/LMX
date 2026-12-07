@@ -269,8 +269,8 @@ RunningCheck:
         return: 0
     counted_check:
         # A parent with two children (one with a body, one without) and a grandchild whose host supplies its turns, none
-        # with its own lane. Its first step makes their contexts and finds their bodies; the later ones take nothing from
-        # the heap for activation contexts and search no table.
+        # with its own lane. Its first step makes their contexts and scratches and finds their bodies; the later turns,
+        # collections included, take nothing from the heap and search no table.
         @KernelArena: canonical Message\chunk_size\open(4096U)
         @KernelArena: parent_arena Message\canonical_chunk_size\open(canonical 4096U)
         @KernelArena: child_arena Message\canonical_chunk_size\open(canonical 4096U)
@@ -279,7 +279,7 @@ RunningCheck:
         if: canonical = 0 || parent_arena = 0 || child_arena = 0 || bare_arena = 0 || grand_arena = 0
             return: 50
         @lmx: parent_graph Graph\arena_parent_count\create(parent_arena 0 1U)
-        @lmx: child_graph Graph\arena_parent_count\create(child_arena 0 1U)
+        @lmx: child_graph Graph\arena_parent_count\create(child_arena 0 2U)
         @int: parent_value RuntimeRecords\arena_value_to_ref_int\make(parent_arena 0)
         @int: child_value RuntimeRecords\arena_value_to_ref_int\make(child_arena 0)
         if: Graph\arena_owner_index_value\put(parent_arena, parent_graph, 0U, (cast: (@byte) parent_value)) != 0 || Graph\arena_owner_index_value\put(child_arena, child_graph, 0U, (cast: (@byte) child_value)) != 0
@@ -294,24 +294,45 @@ RunningCheck:
             return: 53
         if: Calls\arena_graph_body\put(parent_arena parent_graph @arena_lexical_result\count) != 0 || Calls\arena_graph_body\put(child_arena child_graph @arena_lexical_result\count) != 0 || Thread\item_entry\bind(grandchild lexical\keep) != 0
             return: 54
-        size_t: taken Memory\statistics\context_allocations()
+        size_t: taken Memory\statistics\allocations()
         size_t: searched Memory\statistics\table_searches()
         if: Thread\item_ticks_now\step(parent 2U 100U) != 0
             return: 55
-        if: Memory\statistics\context_allocations() = taken || Memory\statistics\table_searches() = searched
+        if: Memory\statistics\allocations() = taken || Memory\statistics\table_searches() = searched
             return: 56
-        taken := Memory\statistics\context_allocations()
+        taken := Memory\statistics\allocations()
         searched := Memory\statistics\table_searches()
         uint: index 0U
         while: index < 8U
             if: Thread\item_ticks_now\step(parent 2U 101U + index) != 0
                 return: 57
             index += 1U
-        if: Memory\statistics\context_allocations() != taken || Memory\statistics\table_searches() != searched
+        if: Memory\statistics\allocations() != taken || Memory\statistics\table_searches() != searched
             return: 58
         @ThreadFields: grand_fields Thread\item_to_ref_ThreadFields\fields(grandchild)
         if: \parent_value != 9 || \child_value != 9 || \grand_fields\turn != 9U
             return: 59
+        # the child's data outgrows what its scratch held: that collection takes only the growth, the next one nothing
+        @lmx: crowd Graph\arena_parent_count\create(child_arena child_graph 4096U)
+        uint: at 0U
+        while: crowd != 0 && at < 4096U
+            @int: one RuntimeRecords\arena_value_to_ref_int\make(child_arena 1)
+            if: Graph\arena_owner_index_value\put(child_arena, crowd, at, (cast: (@byte) one)) != 0
+                return: 63
+            at += 1U
+        if: crowd = 0 || Graph\arena_owner_index_value\put(child_arena, child_graph, 1U, (cast: (@byte) crowd)) != 0
+            return: 63
+        taken := Memory\statistics\allocations()
+        size_t: grown Memory\statistics\growth()
+        if: Thread\item_ticks_now\step(parent 2U 110U) != 0
+            return: 64
+        if: Memory\statistics\growth() = grown || Memory\statistics\allocations() - taken != Memory\statistics\growth() - grown
+            return: 65
+        taken := Memory\statistics\allocations()
+        if: Thread\item_ticks_now\step(parent 2U 111U) != 0
+            return: 66
+        if: Memory\statistics\allocations() != taken || Memory\statistics\table_searches() != searched
+            return: 67
         if: Thread\parent_child\remove(child grandchild) != 0 || Thread\parent_child\remove(parent child) != 0 || Thread\parent_child\remove(parent bare) != 0
             return: 60
         if: ThreadMail\arena_item\close(grand_arena grandchild) != 0 || ThreadMail\arena_item\close(bare_arena bare) != 0 || ThreadMail\arena_item\close(child_arena child) != 0 || ThreadMail\arena_item\close(parent_arena parent) != 0

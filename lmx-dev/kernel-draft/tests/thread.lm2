@@ -246,9 +246,12 @@ ThreadCheck:
             if: parent = 0 || child = 0 || Thread\arena_parent_child\add(parent_arena parent child) != 0
                 return: 80
             @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(child)
+            @lmx: mail (cast: (@lmx) \fields\mail)
             \fields\mail := 0
             if: Settle\parent_parent_arena_child_now\one(parent parent_arena child 130U) != Settle\status\invalid || \fields\parent != parent
                 return: 81
+            # the mailbox hidden for the check goes back, so the close below releases it
+            \fields\mail := mail
             if: Thread\parent_child\remove(parent child) != 0 || arena_item\close(child_arena child) != 0 || arena_item\close(parent_arena parent) != 0
                 return: 82
             return: 0

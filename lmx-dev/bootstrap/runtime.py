@@ -27,11 +27,15 @@ PRELUDE = r'''
 #define LM_THREAD_LOCAL __thread
 #endif
 
-/* What this OS thread took from the heap for activation contexts, and the kernel's table searches it made; the checks
-   of the kernel read them around the turns they count. */
-static LM_THREAD_LOCAL size_t lm_context_allocation_count;
+/* What this OS thread took from the heap (for activation contexts here, and what the kernel counts), the part of it
+   that a collection scratch grew by, and the kernel's table searches; the checks read them around the turns they count. */
+static LM_THREAD_LOCAL size_t lm_allocation_count;
+static LM_THREAD_LOCAL size_t lm_growth_count;
 static LM_THREAD_LOCAL size_t lm_table_search_count;
-static size_t lmx_context_allocations(void) { return lm_context_allocation_count; }
+static size_t lmx_allocations(void) { return lm_allocation_count; }
+static void lmx_count_allocation(void) { ++lm_allocation_count; }
+static size_t lmx_growth(void) { return lm_growth_count; }
+static void lmx_count_growth(void) { ++lm_growth_count; }
 static size_t lmx_table_searches(void) { return lm_table_search_count; }
 static void lmx_count_table_search(void) { ++lm_table_search_count; }
 
@@ -118,7 +122,7 @@ static void *lm_allocate_bytes(LmContext *context, size_t bytes, size_t alignmen
         if (capacity > SIZE_MAX - offsetof(LmChunk, bytes)) lm_fail("arena size overflow");
         chunk = (LmChunk *)malloc(offsetof(LmChunk, bytes) + capacity);
         if (!chunk) lm_fail("out of memory");
-        ++lm_context_allocation_count;
+        ++lm_allocation_count;
         chunk->next = NULL;
         chunk->used = 0;
         chunk->capacity = capacity;
@@ -613,7 +617,7 @@ static void lm_context_rewind(LmContext *context, const LmMark *mark) {
 static LmxCallback *lm_callback_create(LmContext *parent, const void *call, void *argument, LmCallbackInvoke invoke) {
     LmxCallback *packet = (LmxCallback *)calloc(1, sizeof *packet);
     if (!packet) lm_fail("native callback packet allocation failed");
-    ++lm_context_allocation_count;
+    ++lm_allocation_count;
     lm_context_fork(&packet->context, parent);
     lm_context_mark(&packet->context, &packet->mark);
     packet->call = call;

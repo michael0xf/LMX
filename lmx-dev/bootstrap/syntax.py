@@ -646,16 +646,17 @@ def _region_fields(tokens: list[Token]) -> list[Expr]:
 
 
 def _named(field: Expr) -> Expr:
-    """name := value among the fields of a segment is named supply, as it is when it starts one."""
-    if field.kind == "binary" and field.value == ":=" and bare(field.args[0]).kind == "name":
+    """A whole actual of the assignment family whose destination is a bare name is named supply of that formal: := supplies
+    its right side; a compound supplies its own value, which reads and writes the formal."""
+    if is_assignment(field) and bare(field.args[0]).kind == "name":
         name = bare(field.args[0])
-        return Expr("named", str(name.value), [field.args[1]], name.token)
+        return Expr("named", str(name.value), [field.args[1] if field.value == ":=" else field], name.token)
     return field
 
 
 def _actuals(tokens: list[Token]) -> list[Expr]:
-    """The written actuals of a call.  name := value is named supply; any other assignment supplies nothing
-    (model.match_actuals)."""
+    """The written actuals of a call.  An assignment to a bare name is named supply; any other assignment supplies
+    nothing (model.match_actuals)."""
     if not tokens:
         return []
     segments = split_top_level(tokens)
@@ -674,7 +675,8 @@ def _actuals(tokens: list[Token]) -> list[Expr]:
             actuals.append(Expr("named", segment[0].text, [parse_expression(segment[2:])], segment[0]))
         else:
             fields = _sequence(segment)
-            if len(segments) > 1 and len(fields) != 1:
+            # a semicolon closes an open := form (grammar 2.3); without one it ends an anonymous Structure
+            if len(segments) > 1 and len(fields) != 1 and len(split_top_level(segment, {":="})) == 1:
                 raise BootstrapError("a multi-field semicolon actual segment is outside the bootstrap subset", segment[0])
             actuals.extend(_named(item) for item in fields)
     return actuals

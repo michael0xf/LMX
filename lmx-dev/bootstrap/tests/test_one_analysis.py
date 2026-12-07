@@ -114,6 +114,13 @@ class OneVerdict(unittest.TestCase):
                          RECEIVING_DESTINATION)
         self.assertEqual(refusal("n := probe\\Count\\run(1 + (u += 1))"), "read of uninitialized place 'u'")
 
+    def test_an_assignment_to_a_bare_name_is_named_supply(self):
+        # a compound too: it supplies its value, so the counter rules and double supply apply to it
+        self.assertIsNone(refusal("n := probe\\Pair\\run(x += 1; 5)"))
+        self.assertEqual(refusal("n := probe\\Pair\\run(y += 1; 5)"),
+                         "positional actual follows a named actual outside the current position")
+        self.assertEqual(refusal("n := probe\\Pair\\run(x += 1; x := 2)"), "argument supplied twice")
+
     def test_a_comma_does_not_close_an_assignment_form(self):
         for call in ("probe\\Pair\\run(x := 1, 2)", "probe\\Pair\\run(1 + x := 2, 3)"):
             with self.subTest(call):

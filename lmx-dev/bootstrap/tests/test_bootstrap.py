@@ -167,7 +167,8 @@ class BootstrapTests(unittest.TestCase):
     def test_an_assignment_in_an_actual_writes_the_receiving_call(self):
         # semantics 6.1.3: the written pairs give the same call; the caller's v is untouched
         self.native([FIXTURES / "receiving_places.lm2"],
-                    {"author_nested": 110203, "author_flat": 110203, "norm_six": 605, "norm_two": 602,
+                    {"author_nested": 110203, "author_flat": 110203, "author_spaced": 110203, "norm_six": 605,
+                     "norm_two": 602,
                      "compound": 1211, "first_reference": 302, "second_reference": 2222, "nested": 30503,
                      "filled": 504, "elements": 435, "through": 207, "compounded": 411, "listed": 10200,
                      "caller_v": 99})

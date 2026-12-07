@@ -200,3 +200,111 @@ The author's clarification ([work_plan.md, parser-semantic-closure-20261206, l.2
 - [docs/spec/L2_L3_CODING_INSTRUCTION.md](../../../../docs/spec/L2_L3_CODING_INSTRUCTION.md): §2 (l.434–446), line 297 (`cast`).
 - [work_plan.md, 6 December clarification](../../../../work_plan.md#parser-semantic-closure-20261206) (l.207–240).
 - Designs: [text-cycle](../../../../design/text-cycle/DESIGN-TEXT-CYCLE.md), [names-identity](../../../../design/names-identity/DESIGN-NAMES-IDENTITY.md), [square-subparser](../../../../design/square-subparser/DESIGN-SQUARE-SUBPARSER.md), [strings-delimiters](../../../../design/strings-delimiters/DESIGN-STRINGS-DELIMITERS.md), [grouping-rest](../../../../design/grouping-rest/DESIGN-GROUPING-REST.md), [cast-form](../../../../design/cast-form/DESIGN-CAST-FORM.md), [signature-constructors](../../../../design/signature-constructors/DESIGN-SIGNATURE-CONSTRUCTORS.md).
+
+## 9. H24b: sections read now, the norm's answers, and the author's words on the silent points
+
+Requested by the lead (Opus) after H24 was accepted. Read at HEAD `972f4dd13` (origin/main). Quotations are verbatim in the original language, with file and line or section. "Not found" means the search found no such statement. Nothing here decides a silent point; the lead decides from it.
+
+### 9.1 What was read
+
+- Semantics (`html/LMX_semantics.en.md`): §5.5 (l.317–366), §6.4 (l.577–700), §7 (l.712–1130, all of it, including 7.7.1), §15.3.3 (l.2538–2556).
+- Kernel (`docs/spec/kernel-implementation.en.md`): §2.0 (l.153–183), §3.1–3.4 (l.377–831; l.761–781 not read), §3.5 (l.832–856), §6 (l.955–1172), §7 (l.1173–1216), §8 (l.1217–1238).
+- Coding instruction (`docs/spec/L2_L3_CODING_INSTRUCTION.md`): §2.1 to the end (l.498–973). Several reads cut long lines at 300–600 characters; the quotations below come only from lines read in full.
+- EXPRESSION_ALGORITHM (`docs/spec/EXPRESSION_ALGORITHM.md`): l.1–60, l.73–117 and l.182–189 (§1, §3–§4, §9). Not read: §5–§8 and §10 (l.118–181, l.190–197). The end of §2 (l.61–72) was seen only in truncated display; section 9 relies on none of it.
+- BRACKET_SUBPARSER (`docs/spec/BRACKET_SUBPARSER.en.md`): §1–§7 (l.5–135). Not read: §8–§10 (l.142–218) and the Russian twin.
+- TENSOR_EXPRESSIONS (`docs/spec/TENSOR_EXPRESSIONS.md`, Russian, 3211 lines): only §2.1 (l.78–100) and §5.1–5.2 (l.348–402). Not read: the rest, including §4 (operation profile) and §7 (matrix contracts).
+- Also read: `docs/spec/TYPE_DECLARATION_FORMS.md` (l.110–117) and grammar §7.1 (`html/LMX_grammar.en.md` l.988–992).
+
+### 9.2 Norm statements that answer or narrow the silent points
+
+1. **Numbers in expressions.** Kernel §2.0, item 2 (l.173–178): "A value is stored directly in `value` for a variable initialized with a final primitive (`int: i 5`) and for a number." and "For a number in an expression the type tells how it is written in the text: `{typeDecimal value}` or `{typeHex value}`; it is not to be confused with a variable's type." TYPE_DECLARATION_FORMS.md l.114–115: "Its source descriptor records the spelling, such as typeDecimal or typeHex; the receiving place supplies its declared numeric type."
+2. **Names.** Kernel §2.0, item 1 (l.168–172): "All names of the sources of an L3 Thread go into the «address -> name» table; brackets, commas and everything purely syntactic do not. Such a record needs a single TypeRef: `sizeof(value) = 0`; a variable without a value is written the same way."
+3. **Printing.** Semantics §15.3.3 (l.2542): "The text preserves enough information to reconstruct the graph: field order, empty positions, shared references, cycles, names, typed values, every written method, Expressions and their square-bracket contents, comments, and group boundaries. Mix marks are placed at their defined source anchors. With no Mix marks, printing the graph completes the output. Formatting spaces and line breaks may differ, but literal/comment contents and mark attachments keep their meaning. Blank lines appear only at intended complete document-root boundaries." Kernel §8 (l.1219) gives a shorter list: "field order, null slots, shared links, cycles, names, parent relationships, typed contents/absence, written receiver records, and written groups." Comments, marks and spans are not named in that list.
+4. **Names in the printed text.** Semantics §15.3.3 (l.2544): "Names are written so that `sys\fromLmx` restores their exact bytes."
+5. **Read side.** Semantics §15.3.4 (l.2553): "`sys\fromLmx(text)` constructs a pure graph from LMX text. Ordinary source files, in-memory Message text and `toLmx` output use the same grammar rules." Kernel §8: "`sys\fromLmx` uses the common parser/builder, canonical strings, and link restoration."
+6. **Comments.** Grammar §2.7 (l.533): "Comments remain in the retained graph for source printing." BRACKET_SUBPARSER §1 (l.20): "Nested calls, expressions and comments survive [serialization to LMX](LMX_semantics.en.md#source-codec)." No layout or carrier is stated.
+7. **Spans.** BRACKET_SUBPARSER §1 (l.17): "The grouper receives the clean graph with spans and contexts." §3 (l.49): "Ordinary square-form graph, `nextPosition` after its closer and source span". Kernel closing row (l.1321): "source coordinates retain their contracts". No layout is stated anywhere.
+8. **Mix.** Semantics §15.12 (l.2758–2760): "Mix attaches active marks and intervals to document positions. It is an overlay, so intervals can overlap without forming a second nested parse tree." Grammar §2.8.1 (l.563): "Each `{...}` form is parsed as a separate document." Kernel (l.144–145): "Mix is a separate document with a local root; a blank line there does not close the outer document or replace the Mix terminator." The word "anchor" is not defined in the grammar, the semantics, the kernel or the coding instruction (search found only uses). So "defined source anchors" (semantics l.2542) has no definition in these texts.
+9. **Line ends.** Grammar §7.1 (l.990): "LF, CRLF and CR line endings are retained as written; a CRLF pair counts as one line ending and is not converted to LF." Kernel closing (l.142–143): "LF, CRLF, and standalone CR retain their original byte widths in diagnostics." The graph layout is not stated.
+10. **Compact square forms.** BRACKET_SUBPARSER §2 (l.34): "The compact `[op …]` production takes recognition precedence." and "A spaced `[ op]` uses the same entry and retains ordinary group grammar." BRACKET_SUBPARSER §1 (l.9), the author's requirement, translated: "the compact form "[op", without spaces, must be a trigger for calling it." TENSOR_EXPRESSIONS §5.2: "Конфигурация — обычная структура. Различается отсутствие поля `axisRules` и наличие пустой структуры в этом поле." EXPRESSION_ALGORITHM §9: "Конфигурация `[op …]` — обычная Structure, а не строка для повторного разбора."
+    This supports decision C1 (a space after `[` gives an ordinary group). It resolves the `A[*]B` overlap only in BRACKET §2 (compact takes precedence). The grammar html is not amended: §5.5 (l.864) still reads "A square region following an item forms an attached suffix."
+11. **Declarations.** Semantics §5.5 (l.331): "Two distinct declarations of the same variable at one lexical level are an error when preparing DATA or processing CODE. Both records may be stored in the graph." Kernel §3.1.1 (l.443–445): "A computed declaration `int: x getValue()` is the Structure `int`: the path `@D\int` addresses the declaration record and does not execute getValue." Kernel §3.2 (l.509–530): "A terminal `int: x 10` inside S is an int record with value 10; S's slot points at the value and its address-to-name row names x. It is not a receiver Frame with an extra int child."
+12. **Repeated content.** Semantics §7.1 (l.724): "The pure graph may retain any repeated Structures and literals, including named fields of different kinds." Kernel §6.4 (l.1081): "The pure graph retains all repeated Structures and literals."
+
+### 9.3 The author's words, by silent point
+
+Blog paths are relative to `LMX_blog/`. Section names are the headings above the quotation.
+
+**(a) Literal atoms: numbers and quoted strings.**
+- `2026-11-30-data-and-assignment.md:97` (section "## Типы листьев"): "вообще простое тупое правила: ВСЕ вообще имена и числа уходят в таблицу address->name, кроме скобок, запятых и всего чисто синтаксического. Значение прямо в value {type value} хрянится только для инициализированных конечным примитивом переменных. Третий вид {type value} это сами LMX структуры (всех видов в том числе кастомные и массивы), тут value -- указатель на эту структуру. БОЛЬШЕ НИЧЕГО НЕТ"
+- Same file, `:93`: "То есть value записывать в случае константных атомов выражения аресом а не прямым значением и переиспользовать из той же таблицы address->name, а type это адрес общего дескриптор типа"
+- Same file, `:133` (section "## Числа в выражениях"): "Сделайте так для чисел -- кладите их в {typeDecimal value} (или typeHex value)"
+- Same file, `:135`: "только не путать с {int value} {long value} первое это КАК написано число втексте а второе -- какой тип переменной объявлен ресивером"
+- Same file, `:137`: "хранить информацию о том как написали объявление типа _не надо_, мы не сохраняем форматирование. Для чисел в expression можно дешево сохранить -- там можно сделать"
+- `2026-12-01-lmx-revision.md:52` (item "8."): "И числа надо как-то хранить потому что это просто цифры возможно {Decimal value} {Hex value} так как это форма записи числа и не факт что легко свести к примитивному типу , а expression это структура."
+- Inside the author's words: `:97` puts numbers in the address→name table; `:133`, `:137` and `2026-12-01…:52` put them in `{typeDecimal value}` / `{typeHex value}` with the value inline. The norm (kernel §2.0, item 2) follows the second group; its item 1 names only names for the table.
+- Quoted strings: `2026-12-04-structural-close-and-expression.md:47` (section "## Длина ограничителей и отдельные обычные строки"): "Нет никаких тройных кавычек, есть 3-80, соединение обычных одинарных строк происходит только потребителем то есть str := "должен" "стоять" "пробел" ",не как в Си"". `:51`: "Причем кроме двойны N = 3 ... 80 есть еще и одинарные N = 3 ... 80". `:57` (section "## Начало строки и произвольные символы"): "единственный способ написать цельную строку которая начинается с той же последовательности что один из ограничителей -- использовать другой ограничитель".
+- Where the bytes of a quoted string atom are stored: **not found**.
+- Scope of the "как есть" statement, `2026-12-04-structural-close-and-expression.md:41` (section "Позднейшее уточнение области сравнения"): "внутри строк все "как есть", остальное отнюдь не так, к примеру нет никакого экранирования обратного слэша и все действительно пишется "как есть" используя любой способ ввода". The text names Python only for indentation and does not say whether the statement covers ordinary quotes (which keep C99 escapes, grammar §1.4.1) or only the raw forms (grammar §1.4.2–1.4.3). **Scope not stated.**
+- Constant atoms: `2026-11-30-data-and-assignment.md:93` (above). The norm: **not found** ("constant atom" and "константн" have no hit in the norms read).
+
+**(b) Name atoms.**
+- `2026-11-30-data-and-assignment.md:101` (after the plain-text label at l.99, "Уточнения автора к таблице имён, там же."): "address->name разумеется переиспользует один и тот же одинаковый name всегда". `:103`: "То есть address в данном случае _НЕ ЛЕЖИТ В TYPE_, address это адрес самого слота в storage! type -- адрес общего дескриптора типа (дескриптор на LMX)"
+- `2026-11-29-lexical-name-visibility.md:9` (section "О разрешении ссылки-атома"): "чистый граф позволяет непосредственные ссылки-атомы только по лексическому дереву назад и вверх. То есть этим не парсер занимается, а транслятор- интерпретатор. Но проверяет."
+- `2026-12-02-structures-are-data.md:50–51`: "То есть отсылка назад и вверх (область видимости) и логика переходов по узлам "\" это грамматика, но в грамматике не запрещены неизвестные атомы"
+- `2026-12-01-lmx-revision.md:62` (item "5)"): "Lmx это атом в чистом графе, он может ссылаться назад и вверх (обычная видимость), ведет себя как и раньше "ссылка"." and "То есть у такой ссылки свой type "lmx" {lmx LMX_pointer}. Это _не считаем указателем_."
+- `2026-12-03-expression-grouping.md:51` (section "## Ссылка-атом в объявлении…"): "Ссылка-атом \_в объявлении\_ структуры -- это правильно так как это и есть группа а не указатель"
+
+**(c) Mix marks.**
+- `2026-12-04-structural-close-and-expression.md:21` (section "О форме `{end: blue}`:"): "в данном случае это одиночный end, документ из "end: blue", парсер будет такие одиночные формы "end: blue" обрабатывать отдельно и они потом будут семантически соединяться уже в MIX"
+- `2026-12-06-parser-and-semantic-completion.md:20`: "Для того чтобы парсер не выделял return и "end" в специальные слова (последнее нужно будет для MIX)."
+- `2026-11-29-lexical-name-visibility.md:23` (section "## Чистый граф и вывод"): "Форматирование исходного текста не сохраняется однако смысл сохранется ПОЛНОСТЬЮ"
+- The lead's quotation "при toLmx P0 расставляет свои {#MIX}… поэтому там якоря используются": **not found** (the strings "расставляет свои" and "якоря используются" have 0 hits in the blog). The nearest text is unmarked text of the blog entry (no '>' quote mark, so not an author quotation) at `2026-11-29-lexical-name-visibility.md:25`: "`toLmx` выводит полный граф. P0 накладывает разметку `{#MIX}` по якорям при наличии меток."
+
+**(d) Comments.**
+- Author words on how comments are stored or positioned: **not found**.
+- The only comment the author wrote inside an example, `2026-11-30-data-and-assignment.md:63`: "#это в графе структура по полной программе, причем называется она не "i" а "int" и ведет до конца" — it is about a declaration with a computed initializer, which is a Structure named "int"; it is not about comments.
+- Unmarked text of the blog entry (no '>' quote mark, so not an author quotation), `2026-11-29-lexical-name-visibility.md:21`: "Граф сохраняет написанные ресиверы, Expression, содержимое квадратных скобок и комментарии."
+- Coder decisions on comments are in `q/coder-self-answers-20261204.md` (К10, l.245–259). They are the coder's, not the author's.
+
+**(e) Line ends and blank lines.**
+- `2026-12-03-grammar-graph-methods.md:19` (section "## Разделитель в примере harvest"): "1) я допустил ошибку, именно в этом месте нужен "---" а не пустая строка"
+- `2026-12-03-expression-grouping.md:35` (section "## Корень документа и границы Expression"): "У нас нет никаких исключений ни для какого корня (кроме правила пустой строки)."
+- `2026-12-06-parser-and-semantic-completion.md:20`: "парсер не должен ожидать закрытия блоков (то есть правила как в Pyhton), закрытия блоков по прежним правилам ожидает уже проверщик семантики."
+- `2026-12-07-close-levels-with-blank-line.md:17–18`: "лучше всего в таких случаях закрывать уровни пустой строкой и только если это какой-то сложный внутренний" and "вариант -- закрывать "---" или "end:""
+- `2026-12-07-close-levels-with-blank-line.md:20`: "отсутствие закрытия одного уровня старый парсер пропускает -- все подряд закрывать не надо"
+- `2026-12-04-structural-close-and-expression.md:37` (section "## Содержимое текста в кавычках"): "Начинается такая строка как обычно, но внутри никаких уровней нет -- поведение как в Python, но в отличие от Python допустимы все символы (и >3 = N-1)"
+- Physical line endings (CRLF, LF, CR) as author words: **not found**. Only coder notes: `q/coder-self-answers-20261205.md:627, 639–640`.
+
+**(f) Spans.** Author words: **not found**. The searches for спан, смещени, offset, координат, позици, столбец and column returned only the writer's or the coder's text, or unrelated hits.
+
+**(g) Overlap of 5.5 and 5.7 for `A[*]B`.** Author words: **not found**. The author's words on square forms: `2026-12-04-structural-close-and-expression.md:25` (section "## Четыре формы Expression"): "в семантике LMX первые три формы абсолютно равноценны в выражении -- задают группировку, квадратные скобки хранят операции над массивами, но в том же структурном LMX виде, фрактально с возможностью использовать все остальные формы прямо внутри квадратных скобок." and `2026-12-06-square-brackets-one-parse.md:12`: "Встречаете квадратные скобки -- разбор один, без контекста, только после полного разбора делается сверка с контекстом..." The coder's measurement, not the author's: `q/coder-self-answers-20261204.md:234`.
+
+### 9.4 Points answered, and points still silent (norm only; the lead decides)
+
+Answered or narrowed by the norm (section 9.2):
+- Numbers in expressions: an inline value with `{typeDecimal value}` or `{typeHex value}` (kernel §2.0, item 2).
+- The address→name table holds names (kernel §2.0, item 1); numbers are not named there.
+- Printing: comments and Mix marks are printed; blank lines only at root boundaries (semantics §15.3.3).
+- Spans exist in the clean graph (BRACKET §1, l.17); the layout is unstated.
+- Compact square configuration: an ordinary Structure, with `axisRules` present or absent (BRACKET §6; TENSOR §5.2; EXPRESSION_ALGORITHM §9).
+- `A [ * ] B`: an ordinary group (BRACKET §2, l.34). This supports C1.
+- `A[*]B`: compact precedence in BRACKET §2. The grammar html is not amended.
+
+Still silent in the norm:
+- The layout of comments, Mix marks and spans (as records or in tables), and the meaning of "defined source anchors" (the word is defined in none of the texts searched).
+- The storage of quoted string atoms; and the scope of the "как есть" statement in `2026-12-04…:41` against grammar §1.4.1 (escapes in ordinary quotes).
+- Constant atoms (`2026-11-30…:93`): no norm statement found.
+- Whether a `---` fence leaves a record, and whether line ends are in the graph (grammar §7.1 says "retained as written"; the kernel says "original byte widths in diagnostics").
+
+### 9.5 Conflicts inside the norm and the author's words (for decision)
+
+1. **Blank line level.** Grammar §2.6.4 (l.508): "For block completion, it is equivalent to a `---` fence at level 0." Coding instruction §2.1 (l.506–507): "corresponding to the conceptual `-1` boundary where a source `---` cannot itself be written." Kernel closing (l.139): "at virtual level −1." The author, 7 December (`2026-12-07-close-levels-with-blank-line.md:17–18`): levels are closed with an empty line, or with "---" or "end:".
+2. **Serialization lists.** Kernel §8 (l.1219) does not name comments, marks or spans; semantics §15.3.3 (l.2542) names comments and Mix anchors.
+3. **Numbers.** The author's `2026-11-30-data-and-assignment.md:97` (numbers in the table) against `:133`, `:137` and kernel §2.0, item 2 (numbers inline).
+4. **Square forms.** Grammar §5.5 (l.864, suffix) and §5.7 (l.906–908) overlap for `A[*]B`. BRACKET §2 (l.34) decides for the compact form; the grammar is not amended.
+
+### 9.6 The lead's wordings, checked
+
+- "весь чистый граф это структуры кроме конечных листьев {type value}": the author's own words are "ВЕСЬ ЧИСТЫЙ ГРАФ ЭТО СТРУКТУРЫ КРОМЕ конечных ЛИСТЬЕВ {type <value>}" (`2026-11-30-data-and-assignment.md:65`, section "## Чистый граф: Structure и конечные листья"). The content is the same; the case and "<value>" differ.
+- "при toLmx P0 расставляет свои {#MIX}… поэтому там якоря используются": **not found**. See 9.3(c).

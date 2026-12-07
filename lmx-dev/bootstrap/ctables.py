@@ -9,14 +9,17 @@ from __future__ import annotations
 
 from model import Type
 
+CALLBACK_TYPES = ("LmxCallback", "LmxPosixCallback", "LmxWin32Callback")
 FOREIGN_TYPES = frozenset({"FILE", "pthread_t", "pthread_mutex_t", "pthread_mutexattr_t",
                            "pthread_cond_t", "pthread_condattr_t", "time_t", "clockid_t", "timespec",
                            "DWORD", "BOOL", "HANDLE", "ULONGLONG", "CRITICAL_SECTION",
-                           "CONDITION_VARIABLE", "LmxCallback", "LmxPosixCallback", "LmxWin32Callback"})
-FOREIGN_MEMBERS = {"timespec": {"tv_sec": Type("c", "time_t"), "tv_nsec": Type("scalar", "long")}}
+                           "CONDITION_VARIABLE", "DIR", "dirent", *CALLBACK_TYPES})
+STRUCT_TAGS = frozenset({"timespec", "dirent"})     # C names these only as struct NAME
 
 INT = Type("scalar", "int")
 CHAR = Type("scalar", "char")
+FOREIGN_MEMBERS = {"timespec": {"tv_sec": Type("c", "time_t"), "tv_nsec": Type("scalar", "long")},
+                   "dirent": {"d_name": Type("pointer", "", CHAR)}}
 DOUBLE = Type("scalar", "double")
 SIZE = Type("scalar", "size_t")
 VOID = Type("void", "void")
@@ -72,6 +75,8 @@ C_RETURNS.update({"pthread_self": Type("c", "pthread_t"), "Sleep": VOID,
     "lmx_callback_result": Type("pointer"),
     "lmx_allocations": SIZE, "lmx_growth": SIZE, "lmx_searches": SIZE,
     "lmx_count_allocation": VOID, "lmx_count_growth": VOID, "lmx_count_search": VOID})
+C_RETURNS.update({"opendir": Type("pointer"), "readdir": Type("pointer", "", Type("c", "dirent")),
+                  "closedir": INT})
 C_CONSTANTS.update({name: INT for name in ("CLOCK_REALTIME", "CLOCK_MONOTONIC", "ETIMEDOUT", "EBUSY", "EINTR", "errno", "PTHREAD_MUTEX_RECURSIVE")})
 C_CONSTANTS.update({name: Type("c", "DWORD") for name in ("INFINITE", "WAIT_OBJECT_0", "WAIT_TIMEOUT")})
 C_CONSTANTS.update({"lmx_callback_posix": Type("c", "LmxPosixCallback"),

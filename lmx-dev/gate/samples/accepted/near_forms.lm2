@@ -1,0 +1,38 @@
+***
+fn: sub: private: lmx_ids [4]int: in a raw comment
+***
+===
+data\ char@: fncall predef: in block text
+===
+# fn: sub: lmx_ids data\ [4]int: in a line comment
+Sample:
+    run:
+        @char: text "fn: sub: fncall private: predef: lmx_ids [4]int: call(a b c)"
+        @char: raw """data\ char@: x
+sub: inside a multiline text"""
+        char: quote '"'
+        call(@A @C)
+        call(@A @B; @C)
+        call(@A f: x y)
+        call: @C
+        Calls\call(a b c d)
+        x\sub(1)
+        int: v flag ? sub : 0
+        int: data 0
+        data\value := 1
+        slots[0] := x
+        []int: source [1 2 3 4 5 6]
+        [0]int: empty
+        [1U]char: one
+        [64]char: line      # fixed: the line limit of the console
+        @: next_address next
+        @: p @x
+        @char: bytes (cast: (@char) address)
+        int: x_lmx_ids 0
+    holder:
+        @lmx: graph
+        return: int
+        call:
+            if: graph = 0
+                return: 1
+            return: 0

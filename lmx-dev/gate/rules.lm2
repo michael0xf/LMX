@@ -1,0 +1,506 @@
+include: "<stddef.h>"
+
+# The six rows of the form gate (coding instruction 0.8), judged on the tokens of one source. A head is a word with a
+# colon or a parenthesis after it on its line; a word after a path step or in a conditional arm heads nothing.
+Rules:
+    source:
+        @GateSource: source
+        judge:
+            int: declared int\declares_data()
+            size_t: i 0U
+            while: i < source\count
+                if: source\tokens[i]\kind = Lexer\token\word
+                    token\words(i declared)
+                if: source\tokens[i]\kind = Lexer\token\sign
+                    token\signs(i)
+                i := i + 1U
+            ---
+        # the findings of one token: rows 1 to 5 at a word, rows 2 and 6 at a sign
+        token:
+            size_t: token
+            int: declared
+            words:
+                size_t: here token
+                carriers()
+                if: index_text\is(here "fncall") != 0 && index\path_step(here) = 0
+                    line_rule_detail\report(source\tokens[here]\line, "0.8 row 1: the call word fncall", "")
+                if: index_text\is(here "data") != 0 && declared = 0 && at\launch_step(here) != 0
+                    line_rule_detail\report(source\tokens[here]\line, "0.8 row 1: the path step data\\ and no declared data", "")
+                if: index\system_type(here) != 0 && at\suffixed_head(here) != 0
+                    line_rule_detail\report(source\tokens[here]\line, "0.8 row 2: a type constructor after its base", "")
+                if: index\statement_head(here) = 0
+                    return
+                if: index_text\is(here "fn") != 0 || index_text\is(here "sub") != 0
+                    line_rule_detail\report(source\tokens[here]\line, "0.8 row 1: a definition headed fn or sub", "")
+                if: index_text\is(here "call") != 0 && at_to_size_t\actuals(here) >= 3U
+                    line_rule_detail\report(source\tokens[here]\line, "0.8 row 1: call with three arguments", "")
+                if: index_text\is(here "cast") != 0 && at\cast_suffixed(here) != 0
+                    line_rule_detail\report(source\tokens[here]\line, "0.8 row 2: a cast to a type written after its base", "")
+                if: index_text\is(here "private") != 0
+                    line_rule_detail\report(source\tokens[here]\line, "0.8 row 3: the receiver private", "")
+                if: index_text\is(here "predef") != 0
+                    line_rule_detail\report(source\tokens[here]\line, "0.8 row 4: a predef of a header", "")
+                ---
+            signs:
+                size_t: here token
+                if: index_to_char\mark(here) = '@' && at\pointer_typed(here) != 0
+                    line_rule_detail\report(source\tokens[here]\line, "0.8 row 2: a pointer with a type word before its value", "")
+                if: index_to_char\mark(here) = '[' && at\fixed_extent(here) != 0 && index\reasoned_line(here) = 0
+                    line_rule_detail\report(source\tokens[here]\line, "0.8 row 6: a fixed extent without a # fixed: reason", "")
+                ---
+            # row 5: each maximal run of letters, digits and underscores of the word against the ban list
+            carriers:
+                size_t: k source\tokens[token]\at
+                size_t: end k + source\tokens[token]\length
+                while: k < end
+                    if: Lexer\symbol\in_word(source\text[k]) = 0
+                        k := k + 1U
+                        continue
+                    size_t: first k
+                    while: k < end && Lexer\symbol\in_word(source\text[k]) != 0
+                        k := k + 1U
+                    if: first_count\banned(first, k - first) = 0
+                        continue
+                    @char: name (cast: (@char) Memory\count_size\allocate(k - first + 1U, 1U))
+                    Memory\destination_source_count\copy(name, source\text + first, k - first)
+                    line_rule_detail\report(source\tokens[token]\line, "0.8 row 5: a carrier of the ban list: ", name)
+                    Memory\address\free(name)
+                    ---
+            ---
+        line_rule_detail:
+            size_t: line
+            @char: rule
+            @char: detail
+            report:
+                Platform\path_line_text_detail\report(source\path line rule detail)
+                source\findings := source\findings + 1U
+            ---
+        first_count:
+            size_t: first
+            size_t: count
+            return: int
+            banned:
+                size_t: i 0U
+                while: i < source\bans\count
+                    @GateBan: ban source\bans\entries + i
+                    int: fits count = ban\length || (ban\prefix != 0 && count > ban\length)
+                    if: fits != 0 && Memory\left_right_count\compare(source\text + first, ban\word, ban\length) = 0
+                        return: 1
+                    i := i + 1U
+                return: 0
+            ---
+        int:
+            return: int
+            # a file that declares the name data may take the step data\ from it
+            declares_data:
+                size_t: i 0U
+                while: i < source\count
+                    if: index_text\is(i "data") != 0
+                        size_t: after index_to_size_t\after(i)
+                        size_t: before index_to_size_t\before(i)
+                        if: index_text\is(after ":") != 0 && index\path_step(i) = 0
+                            return: 1
+                        if: index_text\is(before ":") != 0 && index\type_head(index_to_size_t\before(before)) != 0
+                            if: index_text\is(after "\\") = 0 || left_right\adjacent(i after) = 0
+                                return: 1
+                            ---
+                        ---
+                    i := i + 1U
+                return: 0
+            ---
+        # the forms that take several tokens, each judged at its first one
+        at:
+            size_t: at
+            return: int
+            launch_step:
+                size_t: next index_to_size_t\after(at)
+                return: index_text\is(next "\\") != 0 && left_right\adjacent(at next) != 0 && index\path_step(at) = 0
+            # T@: or T[...]: after a system type
+            suffixed_head:
+                size_t: k at
+                int: suffixed 0
+                if: index\path_step(k) != 0
+                    return: 0
+                while: 1
+                    size_t: next index_to_size_t\after(k)
+                    if: index_text\is(next ":") != 0
+                        return: suffixed
+                    if: left_right\adjacent(k next) = 0
+                        return: 0
+                    if: index_to_char\mark(next) = '@'
+                        k := next
+                    else:
+                        if: index_to_char\mark(next) != '['
+                            return: 0
+                        k := index_to_size_t\closer(next)
+                    suffixed := 1
+                return: 0
+            # @: name type value, where the type word stands between the name and the value
+            pointer_typed:
+                size_t: k at
+                size_t: before index_to_size_t\before(k)
+                if: index_to_char\mark(before) = '@' && left_right\adjacent(before k) != 0
+                    return: 0
+                while: index_to_char\mark(index_to_size_t\after(k)) = '@' && left_right\adjacent(k index_to_size_t\after(k)) != 0
+                    k := index_to_size_t\after(k)
+                size_t: colon index_to_size_t\after(k)
+                if: index_text\is(colon ":") = 0 || left_right\same_line(k colon) = 0
+                    return: 0
+                size_t: first index_to_size_t\after(colon)
+                size_t: end index_to_size_t\line_end(colon)
+                size_t: second from_to_wanted\field(first end 1U)
+                size_t: third from_to_wanted\field(first end 2U)
+                if: third >= end || index_to_size_t\after(second) != third || source\tokens[second]\kind != Lexer\token\word
+                    return: 0
+                return: index\system_type(second) != 0 || index\door(second) != 0 || index_to_char\mark(third) = '@'
+            # cast: (T@) value and cast: (T[...]) value
+            cast_suffixed:
+                size_t: next index_to_size_t\after(at)
+                size_t: opening index_to_size_t\after(next)
+                if: index_to_char\mark(opening) != '('
+                    return: 0
+                size_t: closing index_to_size_t\closer(opening)
+                size_t: k index_to_size_t\after(opening)
+                while: k < closing
+                    size_t: suffix index_to_size_t\after(k)
+                    char: mark index_to_char\mark(suffix)
+                    if: index\system_type(k) != 0 && left_right\adjacent(k suffix) != 0 && (mark = '@' || mark = '[')
+                        return: 1
+                    k := suffix
+                return: 0
+            # [..]T: with an extent other than empty, 0 or 1; the [..] after an operand is an index, not a prefix
+            fixed_extent:
+                size_t: k at
+                size_t: before index_to_size_t\before(k)
+                if: left_right\adjacent(before k) != 0 && index\operand_end(before) != 0
+                    return: 0
+                int: fixed 0
+                while: 1
+                    char: mark index_to_char\mark(k)
+                    size_t: closing k
+                    if: mark = '[' || mark = '('
+                        closing := index_to_size_t\closer(k)
+                        if: closing >= source\count
+                            return: 0
+                        if: mark = '[' && left_right\trivial_extent(k closing) = 0
+                            fixed := 1
+                        if: mark = '(' && left_right\shaped_extent(k closing) != 0
+                            fixed := 1
+                        ---
+                    if: mark != '[' && mark != '(' && mark != '@'
+                        if: source\tokens[k]\kind != Lexer\token\word
+                            return: 0
+                        while: index_to_char\mark(index_to_size_t\after(k)) = '\\'
+                            k := index_to_size_t\after(index_to_size_t\after(k))
+                        return: fixed != 0 && index_text\is(index_to_size_t\after(k) ":") != 0
+                    size_t: next index_to_size_t\after(closing)
+                    if: left_right\adjacent(closing next) = 0
+                        return: 0
+                    k := next
+                return: 0
+            ---
+        at_to_size_t:
+            size_t: at
+            return: size_t
+            # the fields of call(...) or call: ..., by the grammar's separators and operators
+            actuals:
+                size_t: opening index_to_size_t\after(at)
+                if: index_to_char\mark(opening) = '('
+                    size_t: inside index_to_size_t\after(opening)
+                    size_t: closing index_to_size_t\closer(opening)
+                    size_t: segments left_right_to_size_t\segments(inside closing)
+                    if: segments != 0U
+                        return: segments
+                    return: left_right_to_size_t\fields(inside closing)
+                size_t: first index_to_size_t\after(opening)
+                if: left_right\same_line(opening first) != 0
+                    return: left_right_to_size_t\fields(first index_to_size_t\short_end(first))
+                return: below()
+            # the vertical form: arguments only when every line of the first deeper column is a reference without a
+            # colon; statements below call: are the body of a method named call
+            below:
+                size_t: k at
+                while: left_right\same_line(index_to_size_t\before(k) k) != 0
+                    k := index_to_size_t\before(k)
+                size_t: base source\tokens[k]\column
+                size_t: line index_to_size_t\line_end(at)
+                size_t: total 0U
+                size_t: column 0U
+                while: line < source\count && source\tokens[line]\column > base
+                    if: column = 0U
+                        column := source\tokens[line]\column
+                    if: source\tokens[line]\column = column
+                        if: index_to_char\mark(line) != '@' || index\colon_line(line) != 0
+                            return: 0U
+                        total := total + left_right_to_size_t\fields(line index_to_size_t\line_end(line))
+                    line := index_to_size_t\line_end(line)
+                return: total
+            ---
+        index:
+            size_t: index
+            return: int
+            statement_head:
+                size_t: next index_to_size_t\after(index)
+                if: left_right\same_line(index next) = 0 || (index_text\is(next ":") = 0 && index_text\is(next "(") = 0)
+                    return: 0
+                return: path_step() = 0 && index_text\is(index_to_size_t\before(index) "?") = 0
+            # a dot before a word is a level of the dotted notation, never a path
+            path_step:
+                return: index_text\is(index_to_size_t\before(index) "\\")
+            operand_end:
+                if: index >= source\count
+                    return: 0
+                if: source\tokens[index]\kind = Lexer\token\sign
+                    char: mark index_to_char\mark(index)
+                    return: mark = ')' || mark = ']'
+                return: source\tokens[index]\kind != Lexer\token\fence
+            system_type:
+                []@char: names ["bool" "char" "schar" "uchar" "byte" "sbyte" "short" "ushort" "int" "uint" "long" "ulong" "longlong" "ulonglong" "float" "double" "ldouble" "size_t" "ssize_t" "ptrdiff_t" "intptr_t" "uintptr_t" "wchar_t" "int8_t" "uint8_t" "int16_t" "uint16_t" "int32_t" "uint32_t" "int64_t" "uint64_t" "void" "lmx"]
+                size_t: i 0U
+                while: i < length(names)
+                    if: index_text\is(index names[i]) != 0
+                        return: 1
+                    i := i + 1U
+                return: 0
+            door:
+                if: index >= source\count || source\tokens[index]\length < 3U
+                    return: 0
+                @char: text source\text + source\tokens[index]\at
+                return: Memory\left_right_count\compare(text "c." 2U) = 0 || Memory\left_right_count\compare(text "py." 3U) = 0
+            # what can head the declaration of a name: a type, or a word with a type constructor before it
+            type_head:
+                if: system_type() != 0 || door() != 0 || index_text\is(index "@") != 0 || index_text\is(index "]") != 0
+                    return: 1
+                size_t: before index_to_size_t\before(index)
+                char: mark index_to_char\mark(before)
+                return: (mark = '@' || mark = ']') && left_right\adjacent(before index) != 0
+            colon_line:
+                size_t: end index_to_size_t\line_end(index)
+                size_t: k index
+                while: k < end
+                    if: index_text\is(k ":") != 0
+                        return: 1
+                    k := k + 1U
+                return: 0
+            reasoned_line:
+                size_t: k index
+                while: k < source\count && source\tokens[k]\line = source\tokens[index]\line
+                    if: source\tokens[k]\kind = Lexer\token\reasoned
+                        return: 1
+                    k := k + 1U
+                return: 0
+            ---
+        index_text:
+            size_t: index
+            @char: text
+            return: int
+            is:
+                if: index >= source\count || source\tokens[index]\length != Memory\text\measure(text)
+                    return: 0
+                return: Memory\left_right_count\compare(source\text + source\tokens[index]\at, text, source\tokens[index]\length) = 0
+            ---
+        index_to_char:
+            size_t: index
+            return: char
+            # the character of a one-character sign, else 0
+            mark:
+                if: index >= source\count || source\tokens[index]\kind != Lexer\token\sign || source\tokens[index]\length != 1U
+                    return: '\0'
+                return: source\text[source\tokens[index]\at]
+            ---
+        index_to_size_t:
+            size_t: index
+            return: size_t
+            # the next and the previous token, comments aside; count when there is none
+            after:
+                size_t: next index + 1U
+                while: next < source\count && source\tokens[next]\kind = Lexer\token\reasoned
+                    next := next + 1U
+                return: next
+            before:
+                if: index >= source\count
+                    return: source\count
+                size_t: previous index
+                while: previous > 0U
+                    previous := previous - 1U
+                    if: source\tokens[previous]\kind != Lexer\token\reasoned
+                        return: previous
+                    ---
+                return: source\count
+            closer:
+                size_t: depth 0U
+                size_t: k index
+                while: k < source\count
+                    char: mark index_to_char\mark(k)
+                    if: mark = '(' || mark = '[' || mark = '{'
+                        depth := depth + 1U
+                    if: mark = ')' || mark = ']' || mark = '}'
+                        depth := depth - 1U
+                        if: depth = 0U
+                            return: k
+                        ---
+                    k := k + 1U
+                return: source\count
+            line_end:
+                size_t: k index
+                while: k < source\count && source\tokens[k]\line = source\tokens[index]\line
+                    k := k + 1U
+                return: k
+            # the end of a short form: its line, or the semicolon that closes it
+            short_end:
+                size_t: end line_end()
+                size_t: depth 0U
+                size_t: k index
+                while: k < end
+                    char: mark index_to_char\mark(k)
+                    if: mark = '(' || mark = '[' || mark = '{'
+                        depth := depth + 1U
+                    if: mark = ')' || mark = ']' || mark = '}'
+                        depth := depth - 1U
+                    if: mark = ';' && depth = 0U
+                        return: k
+                    k := k + 1U
+                return: end
+            ---
+        left_right:
+            size_t: left
+            size_t: right
+            return: int
+            same_line:
+                return: left < source\count && right < source\count && source\tokens[left]\line = source\tokens[right]\line
+            adjacent:
+                return: left < source\count && right < source\count && source\tokens[right]\at = source\tokens[left]\at + source\tokens[left]\length
+            # [], [0] or [1] between the brackets at left and right
+            trivial_extent:
+                size_t: inside index_to_size_t\after(left)
+                if: inside = right
+                    return: 1
+                if: index_to_size_t\after(inside) != right || source\tokens[inside]\kind != Lexer\token\number
+                    return: 0
+                @char: digits source\text + source\tokens[inside]\at
+                if: digits[0] != '0' && digits[0] != '1'
+                    return: 0
+                size_t: i 1U
+                while: i < source\tokens[inside]\length
+                    if: digits[i] != 'u' && digits[i] != 'U' && digits[i] != 'l' && digits[i] != 'L'
+                        return: 0
+                    i := i + 1U
+                return: 1
+            # an attached group with a fixed extent in one of its squares, as in []([2 3])T
+            shaped_extent:
+                size_t: last right
+                size_t: k index_to_size_t\after(left)
+                while: k < last
+                    if: index_to_char\mark(k) = '['
+                        size_t: closing index_to_size_t\closer(k)
+                        if: trivial_extent(k closing) = 0
+                            return: 1
+                        k := closing
+                    k := index_to_size_t\after(k)
+                return: 0
+            ---
+        left_right_to_size_t:
+            size_t: left
+            size_t: right
+            return: size_t
+            fields:
+                size_t: total 0U
+                while: from_to_wanted\field(left right total) < right
+                    total := total + 1U
+                return: total
+            # a semicolon that closes no short form divides a bounded body into segments; 0 when there is none
+            segments:
+                size_t: divisions 0U
+                size_t: last right
+                int: depth 0
+                int: tail 0
+                size_t: k left
+                while: k < right
+                    char: mark index_to_char\mark(k)
+                    if: mark = '(' || mark = '[' || mark = '{'
+                        depth := depth + 1
+                    if: mark = ')' || mark = ']' || mark = '}'
+                        depth := depth - 1
+                    if: depth = 0 && mark = ':'
+                        tail := 1
+                    if: depth = 0 && mark = ';'
+                        if: tail = 0
+                            divisions := divisions + 1U
+                            last := k
+                        tail := 0
+                    k := k + 1U
+                if: divisions = 0U || index_to_size_t\after(last) >= right
+                    return: divisions
+                return: divisions + 1U
+            ---
+        # the first token of the field numbered wanted, from 0, between from and to; to when there are fewer
+        from_to_wanted:
+            size_t: from
+            size_t: to
+            size_t: wanted
+            return: size_t
+            int: ends 0
+            int: joining 0
+            int: depth 0
+            int: tail 0
+            size_t: previous 0U
+            field:
+                ends := 0
+                joining := 0
+                depth := 0
+                tail := 0
+                previous := source\count
+                size_t: found 0U
+                size_t: k from
+                while: k < to
+                    if: source\tokens[k]\kind != Lexer\token\reasoned
+                        if: piece\starts(k) != 0
+                            if: found = wanted
+                                return: k
+                            found := found + 1U
+                        previous := k
+                    k := k + 1U
+                return: to
+            # does this token begin a field? An operator joins its neighbours, a line or a separator parts fields,
+            # and a colon gives its field the rest up to a semicolon or the line end
+            piece:
+                size_t: piece
+                return: int
+                starts:
+                    if: depth = 0 && previous < source\count && source\tokens[piece]\line != source\tokens[previous]\line
+                        ends := 0
+                        joining := 0
+                        tail := 0
+                    char: mark index_to_char\mark(piece)
+                    int: attached ends != 0 && left_right\adjacent(previous piece) != 0
+                    int: begins joining = 0 && tail = 0
+                    if: mark = '(' || mark = '[' || mark = '{'
+                        depth := depth + 1
+                        return: depth = 1 && begins != 0 && attached = 0
+                    if: mark = ')' || mark = ']' || mark = '}'
+                        depth := depth - 1
+                        if: depth = 0
+                            ends := 1
+                            joining := 0
+                        return: 0
+                    if: depth != 0
+                        return: 0
+                    if: mark = ';' || (tail = 0 && mark = ',') || source\tokens[piece]\kind = Lexer\token\fence
+                        ends := 0
+                        joining := 0
+                        tail := 0
+                        return: 0
+                    if: mark = ':'
+                        tail := 1
+                    if: source\tokens[piece]\kind != Lexer\token\sign
+                        ends := 1
+                        joining := 0
+                        return: begins
+                    if: attached != 0 && (index_text\is(piece "++") != 0 || index_text\is(piece "--") != 0)
+                        return: 0
+                    int: prefix mark = '@' || mark = '!' || mark = '~' || (mark = '\\' && attached = 0)
+                    if: ends != 0 && prefix = 0
+                        begins := 0
+                    ends := 0
+                    joining := 1
+                    return: begins

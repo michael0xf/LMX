@@ -325,7 +325,9 @@ Thread сохраняет и восстанавливает указатель �
 
 Список платформенных C-фактов содержит используемые функции pthread, mutex/condition, часы и соответствующие
 Win32 entry points. Возвращаемые `pthread_t`, `DWORD`, `HANDLE` сохраняют объявленный внешний TYPE.
-`c.timespec` обозначает `struct timespec` из `<time.h>`; поля `tv_sec` и `tv_nsec` берутся из этого ABI.
+`c.timespec` обозначает `struct timespec` из `<time.h>`; поля `tv_sec` и `tv_nsec` берутся из этого ABI. Так же
+описаны `c.DIR` и `c.dirent` (`struct dirent`, поле `d_name`) с `opendir`, `readdir` и `closedir` из `<dirent.h>`.
+Объявленный TYPE `c.LmxCallback` подключает его рантайм, даже если замыкание не создаёт ни одного callback.
 `sys\c\zero(c.timespec)` задаёт обычный нулевой C object через C99 compound initializer, пригодный,
 например, для stack-операнда `clock_gettime`. Та же форма принимает явно описанный `c.Layout` для
 локального ABI payload. Это не объявление отдельной LMX-модели записи.

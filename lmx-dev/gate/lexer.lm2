@@ -1,0 +1,287 @@
+include: "<stddef.h>"
+
+# The words, literals and signs of an LMX source, read by the lexical rules of the grammar (1.2-1.4 and 2.7).
+# Comments, raw comment blocks, ordinary, multiline and block texts and exact names are taken whole, so no rule of the
+# gate looks inside them. Of the comments only "# fixed:" with its reason stays, as a token of its own.
+Lexer:
+    token:
+        int: word 1
+        int: number 2
+        int: literal 3
+        int: sign 4
+        int: fence 5
+        int: reasoned 6
+    symbol:
+        char: symbol
+        return: int
+        blank:
+            return: symbol = ' ' || symbol = '\t'
+        ending:
+            return: symbol = '\r' || symbol = '\n'
+        digit:
+            return: symbol >= '0' && symbol <= '9'
+        starts_word:
+            return: (symbol >= 'a' && symbol <= 'z') || (symbol >= 'A' && symbol <= 'Z') || symbol = '_' || (cast: (uchar) symbol) >= 128U
+        in_word:
+            return: starts_word() != 0 || digit() != 0
+        quote:
+            return: symbol = '"' || symbol = '\''
+        ---
+    # one source being read: this frame holds the position and the start of the token being read
+    source:
+        @GateSource: source
+        return: int
+        size_t: at 0U
+        size_t: line 1U
+        size_t: line_at 0U
+        int: spaced 1
+        size_t: start 0U
+        size_t: start_line 1U
+        size_t: start_column 0U
+        int: start_spaced 1
+        # all tokens of the source; nonzero when a literal or a block is left open, with its line in the source
+        tokenize:
+            at := 0U
+            line := 1U
+            line_at := 0U
+            spaced := 1
+            source\count := 0U
+            while: at < source\bytes
+                if: step() != 0
+                    source\open_line := start_line
+                    return: 1
+                ---
+            return: 0
+        step:
+            char: here source\text[at]
+            if: symbol\ending(here) != 0
+                return: newline()
+            if: symbol\blank(here) != 0
+                at := at + 1U
+                spaced := 1
+                return: 0
+            start := at
+            start_line := line
+            start_column := at - line_at
+            start_spaced := spaced
+            spaced := 0
+            if: here = '#'
+                return: comment()
+            if: start_column = 0U && (here = '*' || here = '=') && from_mark\fence_width(at here) != 0U
+                return: block()
+            if: symbol\quote(here) != 0
+                return: quoted()
+            if: here = 'L' && symbol\quote(source\text[at + 1U]) != 0
+                at := at + 1U
+                return: quoted()
+            if: here = '`'
+                return: exact()
+            if: symbol\digit(here) != 0 || (here = '.' && symbol\digit(source\text[at + 1U]) != 0)
+                return: number()
+            if: symbol\starts_word(here) != 0
+                return: word()
+            return: sign()
+        newline:
+            if: source\text[at] = '\r' && source\text[at + 1U] = '\n'
+                at := at + 1U
+            at := at + 1U
+            line := line + 1U
+            line_at := at
+            spaced := 1
+            return: 0
+        comment:
+            size_t: after at + 1U
+            while: symbol\blank(source\text[after]) != 0
+                after := after + 1U
+            int: reasoned 0
+            if: Memory\left_right_count\compare(source\text + after, "fixed:", 6U) = 0
+                after := after + 6U
+                while: symbol\blank(source\text[after]) != 0
+                    after := after + 1U
+                if: after < source\bytes && symbol\ending(source\text[after]) = 0
+                    reasoned := 1
+                ---
+            while: at < source\bytes && symbol\ending(source\text[at]) = 0
+                at := at + 1U
+            if: reasoned != 0
+                return: kind\emit(token\reasoned)
+            return: 0
+        # a raw comment block of * or a block text of =, from its fence line to the equal one
+        block:
+            char: mark source\text[at]
+            size_t: width from_mark\run(at mark)
+            while: 1
+                while: at < source\bytes && symbol\ending(source\text[at]) = 0
+                    at := at + 1U
+                if: at >= source\bytes
+                    return: 1
+                newline()
+                if: from_mark\fence_width(at mark) = width
+                    break
+                ---
+            at := at + width
+            if: mark = '='
+                return: kind\emit(token\literal)
+            return: 0
+        quoted:
+            char: mark source\text[at]
+            size_t: width from_mark\run(at mark)
+            if: width > 80U
+                return: 1
+            if: width >= 3U
+                return: raw()
+            if: width = 2U
+                at := at + 2U
+                return: kind\emit(token\literal)
+            at := at + 1U
+            while: at < source\bytes && source\text[at] != mark
+                if: symbol\ending(source\text[at]) != 0
+                    return: 1
+                if: source\text[at] = '\\'
+                    at := at + 1U
+                    if: symbol\ending(source\text[at]) != 0
+                        newline()
+                        continue
+                    ---
+                at := at + 1U
+            if: at >= source\bytes
+                return: 1
+            at := at + 1U
+            return: kind\emit(token\literal)
+        # multiline text: only a run of exactly as many quotes as opened it closes it
+        raw:
+            char: mark source\text[at]
+            size_t: width from_mark\run(at mark)
+            at := at + width
+            while: at < source\bytes
+                if: symbol\ending(source\text[at]) != 0
+                    newline()
+                    continue
+                if: source\text[at] != mark
+                    at := at + 1U
+                    continue
+                size_t: found from_mark\run(at mark)
+                at := at + found
+                if: found = width
+                    return: kind\emit(token\literal)
+                ---
+            return: 1
+        # an exact name keeps its backquotes, a doubled one inside included
+        exact:
+            at := at + 1U
+            while: at < source\bytes
+                if: source\text[at] = '`'
+                    if: source\text[at + 1U] != '`'
+                        at := at + 1U
+                        return: kind\emit(token\word)
+                    at := at + 2U
+                    continue
+                if: symbol\ending(source\text[at]) != 0
+                    newline()
+                    continue
+                at := at + 1U
+            return: 1
+        number:
+            at := at + 1U
+            while: at < source\bytes
+                char: here source\text[at]
+                if: symbol\in_word(here) = 0 && here != '.'
+                    char: before source\text[at - 1U]
+                    if: (here != '+' && here != '-') || (before != 'e' && before != 'E' && before != 'p' && before != 'P')
+                        break
+                    ---
+                at := at + 1U
+            return: kind\emit(token\number)
+        word:
+            while: at < source\bytes && symbol\in_word(source\text[at]) != 0
+                at := at + 1U
+            size_t: width at - start
+            if: (width = 1U && source\text[start] = 'c') || (width = 2U && source\text[start] = 'p' && source\text[start + 1U] = 'y')
+                foreign()
+            return: kind\emit(token\word)
+        # the rest of a c.* or py.* door: its path is one atom with it
+        foreign:
+            while: at < source\bytes
+                size_t: link 0U
+                if: source\text[at] = '.'
+                    link := 1U
+                if: source\text[at] = '-' && source\text[at + 1U] = '>'
+                    link := 2U
+                if: link = 0U || symbol\starts_word(source\text[at + link]) = 0
+                    break
+                at := at + link
+                while: at < source\bytes && symbol\in_word(source\text[at]) != 0
+                    at := at + 1U
+                ---
+            return: 0
+        sign:
+            size_t: dashes from_mark\run(at '-')
+            if: dashes >= 3U
+                at := at + dashes
+                return: kind\emit(token\fence)
+            []@char: triples ["<<=" ">>=" "**="]
+            []@char: pairs [":=" "::" "!=" "<=" ">=" "&&" "||" "<<" ">>" "+=" "-=" "*=" "/=" "%=" "&=" "|=" "^=" "->" "++" "--" "**" ".:" "=="]
+            size_t: width 1U
+            size_t: i 0U
+            while: i < length(triples) && width = 1U
+                if: Memory\left_right_count\compare(source\text + at, triples[i], 3U) = 0
+                    width := 3U
+                i := i + 1U
+            i := 0U
+            while: i < length(pairs) && width = 1U
+                if: Memory\left_right_count\compare(source\text + at, pairs[i], 2U) = 0
+                    width := 2U
+                i := i + 1U
+            at := at + width
+            return: kind\emit(token\sign)
+        grow:
+            size_t: more source\capacity * 2U + 64U
+            @GateToken: tokens (cast: (@GateToken) Memory\count_size\allocate(more sizeof(GateToken)))
+            if: tokens = 0
+                return: 1
+            if: source\count != 0U
+                Memory\destination_source_count\copy(tokens source\tokens, source\count * sizeof(GateToken))
+            Memory\address\free(source\tokens)
+            source\tokens := tokens
+            source\capacity := more
+            return: 0
+        kind:
+            int: kind
+            return: int
+            emit:
+                if: source\count = source\capacity && grow() != 0
+                    return: 1
+                @GateToken: made source\tokens + source\count
+                made\at := start
+                made\length := at - start
+                made\line := start_line
+                made\column := start_column
+                made\kind := kind
+                made\spaced := start_spaced
+                source\count := source\count + 1U
+                return: 0
+            ---
+        from_mark:
+            size_t: from
+            char: mark
+            return: size_t
+            run:
+                size_t: end from
+                while: end < source\bytes && source\text[end] = mark
+                    end := end + 1U
+                return: end - from
+            # the width of a pure fence line of 3 to 80 marks at the offset, else 0
+            fence_width:
+                size_t: width run()
+                if: width < 3U || width > 80U || offset\blank_to_end(from + width) = 0
+                    return: 0U
+                return: width
+            ---
+        offset:
+            size_t: offset
+            return: int
+            blank_to_end:
+                size_t: end offset
+                while: end < source\bytes && symbol\blank(source\text[end]) != 0
+                    end := end + 1U
+                return: end >= source\bytes || symbol\ending(source\text[end]) != 0

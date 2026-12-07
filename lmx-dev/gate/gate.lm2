@@ -1,0 +1,230 @@
+include: "<stddef.h>"
+
+# The form gate of the coding instruction (0.8): every source under the directory LMX_GATE_ROOT is judged by its text,
+# one line "file:line: row" for each finding. The ban list is read at run time from LMX_GATE_BANNED, else from
+# lmx-dev/gate/BANNED.txt under the current directory. Exit status: 0 clean, 1 findings, 2 the check was not made.
+Gate:
+    run:
+        return: int
+        main:
+            @char: root Platform\name\environment("LMX_GATE_ROOT")
+            if: root = 0
+                Platform\text\line("gate: set LMX_GATE_ROOT to the directory to check")
+                return: 2
+            @char: list Platform\name\environment("LMX_GATE_BANNED")
+            if: list = 0
+                list := "lmx-dev/gate/BANNED.txt"
+            @GateRun: gate (cast: (@GateRun) Memory\count_size\allocate(1U sizeof(GateRun)))
+            gate\bans := (cast: (@GateBans) Memory\count_size\allocate(1U sizeof(GateBans)))
+            if: bans_path\load(gate\bans list) != 0
+                Platform\path_line_text_detail\report(list 0U "gate: the ban list cannot be read" "")
+                gate\unchecked := 1
+            else:
+                directory\walk(gate root)
+            int: status 0
+            if: gate\findings != 0U
+                status := 1
+            if: gate\unchecked != 0
+                status := 2
+            bans\release(gate\bans)
+            Memory\address\free(gate)
+            return: status
+        ---
+    # the entries of a directory in the order of their names; a directory below is walked the same way
+    directory:
+        @GateRun: gate
+        @char: path
+        walk:
+            @: handle Platform\path\open_directory(path)
+            if: handle = 0
+                Platform\path_line_text_detail\report(path 0U "gate: the directory cannot be read" "")
+                gate\unchecked := 1
+                return
+            @GateNames: names (cast: (@GateNames) Memory\count_size\allocate(1U sizeof(GateNames)))
+            @char: entry Platform\directory_to_ref_char\next_name(handle)
+            while: entry != 0
+                if: Memory\left_right\compare(entry ".") != 0 && Memory\left_right\compare(entry "..") != 0
+                    names_name\keep(names entry)
+                entry := Platform\directory_to_ref_char\next_name(handle)
+            Platform\directory\close(handle)
+            # the walk below replaces the path of this group
+            @char: here path
+            size_t: i 0U
+            while: i < names\count
+                @char: child path_name\join(here names\items[i])
+                @: below Platform\path\open_directory(child)
+                if: below != 0
+                    Platform\directory\close(below)
+                    walk(gate child)
+                else:
+                    file\judge(gate child)
+                Memory\address\free(child)
+                Memory\address\free(names\items[i])
+                i := i + 1U
+            Memory\address\free(names\items)
+            Memory\address\free(names)
+        ---
+    names_name:
+        @GateNames: names
+        @char: name
+        keep:
+            if: names\count = names\capacity
+                size_t: more names\capacity * 2U + 16U
+                @@char: items (cast: (@@char) Memory\count_size\allocate(more sizeof(@char)))
+                if: names\count != 0U
+                    Memory\destination_source_count\copy(items names\items, names\count * sizeof(@char))
+                Memory\address\free(names\items)
+                names\items := items
+                names\capacity := more
+            size_t: length Memory\text\measure(name)
+            @char: kept (cast: (@char) Memory\count_size\allocate(length + 1U, 1U))
+            Memory\destination_source_count\copy(kept name length)
+            size_t: k names\count
+            while: k > 0U && Memory\left_right\compare(names\items[k - 1U] kept) > 0
+                names\items[k] := names\items[k - 1U]
+                k := k - 1U
+            names\items[k] := kept
+            names\count := names\count + 1U
+        ---
+    path_name:
+        @char: path
+        @char: name
+        return: @char
+        join:
+            size_t: left Memory\text\measure(path)
+            size_t: right Memory\text\measure(name)
+            @char: joined (cast: (@char) Memory\count_size\allocate(left + right + 2U, 1U))
+            Memory\destination_source_count\copy(joined path left)
+            if: left != 0U && path[left - 1U] != '/' && path[left - 1U] != '\\'
+                joined[left] := '/'
+                left := left + 1U
+            Memory\destination_source_count\copy(joined + left, name, right)
+            return: joined
+        ---
+    file:
+        @GateRun: gate
+        @char: path
+        judge:
+            if: path_suffix\ends(path ".lm1") != 0 || path_suffix\ends(path ".c") != 0 || path_suffix\ends(path ".h") != 0
+                Platform\path_line_text_detail\report(path 1U "0.8 row 4: a .lm1, .c or .h file" "")
+                gate\findings := gate\findings + 1U
+                return
+            if: path_suffix\ends(path ".lm2") = 0 && path_suffix\ends(path ".lm3") = 0 && path_suffix\ends(path ".lmx") = 0
+                return
+            @GateSource: source (cast: (@GateSource) Memory\count_size\allocate(1U sizeof(GateSource)))
+            source\path := path
+            source\bans := gate\bans
+            if: path_source\read(path source) != 0
+                Platform\path_line_text_detail\report(path 0U "gate: the file cannot be read" "")
+                gate\unchecked := 1
+            else:
+                if: Lexer\source\tokenize(source) != 0
+                    Platform\path_line_text_detail\report(path source\open_line "0.8: a literal or a block is left open" "")
+                    source\findings := source\findings + 1U
+                else:
+                    Rules\source\judge(source)
+                ---
+            gate\findings := gate\findings + source\findings
+            Memory\address\free(source\tokens)
+            Memory\address\free(source\text)
+            Memory\address\free(source)
+        ---
+    path_suffix:
+        @char: path
+        @char: suffix
+        return: int
+        ends:
+            size_t: length Memory\text\measure(path)
+            size_t: tail Memory\text\measure(suffix)
+            if: length < tail
+                return: 0
+            return: Memory\left_right\compare(path + (length - tail), suffix) = 0
+        ---
+    # the whole file, with zero bytes after it so that the lexer may look a few bytes ahead
+    path_source:
+        @char: path
+        @GateSource: source
+        return: int
+        read:
+            @: stream Platform\path_mode\open(path "rb")
+            if: stream = 0
+                return: 1
+            size_t: capacity 4096U
+            size_t: bytes 0U
+            @char: text (cast: (@char) Memory\count_size\allocate(capacity + 8U, 1U))
+            while: 1
+                size_t: got Platform\stream_bytes_count\read(stream, text + bytes, capacity - bytes)
+                if: got = 0U
+                    break
+                bytes := bytes + got
+                if: bytes = capacity
+                    @char: grown (cast: (@char) Memory\count_size\allocate(capacity * 2U + 8U, 1U))
+                    Memory\destination_source_count\copy(grown text bytes)
+                    Memory\address\free(text)
+                    text := grown
+                    capacity := capacity * 2U
+                ---
+            Platform\stream\close(stream)
+            source\text := text
+            source\bytes := bytes
+            return: 0
+        ---
+    # one identifier a line; empty lines and # lines are comments, and a trailing * makes a prefix
+    bans_path:
+        @GateBans: bans
+        @char: path
+        return: int
+        load:
+            @GateSource: list (cast: (@GateSource) Memory\count_size\allocate(1U sizeof(GateSource)))
+            if: path_source\read(path list) != 0
+                Memory\address\free(list)
+                return: 1
+            size_t: at 0U
+            while: at < list\bytes
+                size_t: end at
+                while: end < list\bytes && list\text[end] != '\n'
+                    end := end + 1U
+                size_t: stop end
+                while: stop > at && (list\text[stop - 1U] = '\r' || list\text[stop - 1U] = ' ' || list\text[stop - 1U] = '\t')
+                    stop := stop - 1U
+                if: stop > at && list\text[at] != '#'
+                    bans_word_length\keep(bans, list\text + at, stop - at)
+                at := end + 1U
+            Memory\address\free(list\text)
+            Memory\address\free(list)
+            return: 0
+        ---
+    bans_word_length:
+        @GateBans: bans
+        @char: word
+        size_t: length
+        keep:
+            if: bans\count = bans\capacity
+                size_t: more bans\capacity * 2U + 16U
+                @GateBan: entries (cast: (@GateBan) Memory\count_size\allocate(more sizeof(GateBan)))
+                if: bans\count != 0U
+                    Memory\destination_source_count\copy(entries bans\entries, bans\count * sizeof(GateBan))
+                Memory\address\free(bans\entries)
+                bans\entries := entries
+                bans\capacity := more
+            @GateBan: ban bans\entries + bans\count
+            size_t: kept length
+            if: word[kept - 1U] = '*'
+                ban\prefix := 1
+                kept := kept - 1U
+            @char: copy (cast: (@char) Memory\count_size\allocate(kept + 1U, 1U))
+            Memory\destination_source_count\copy(copy word kept)
+            ban\word := copy
+            ban\length := kept
+            bans\count := bans\count + 1U
+        ---
+    bans:
+        @GateBans: bans
+        release:
+            size_t: i 0U
+            while: i < bans\count
+                @GateBan: ban bans\entries + i
+                Memory\address\free(ban\word)
+                i := i + 1U
+            Memory\address\free(bans\entries)
+            Memory\address\free(bans)

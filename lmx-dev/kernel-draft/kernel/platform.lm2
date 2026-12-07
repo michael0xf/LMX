@@ -1,6 +1,7 @@
 include: "<stdio.h>"
 include: "<stdlib.h>"
 include: "<limits.h>"
+include: "<dirent.h>"
 os:
     win:
         include: "<windows.h>"
@@ -73,6 +74,35 @@ Platform:
         return: int
         write:
             return: c.fputs(text stream)
+        ---
+    path:
+        @char: path
+        return: @
+        open_directory:
+            return: c.opendir(path)
+        ---
+    directory:
+        @: directory
+        close:
+            c.closedir(directory)
+        ---
+    # the next name of an open directory, or 0; it stays valid until the next call on the same directory
+    directory_to_ref_char:
+        @: directory
+        return: @char
+        next_name:
+            @c.dirent: entry c.readdir(directory)
+            if: entry = 0
+                return: 0
+            return: entry\d_name
+        ---
+    path_line_text_detail:
+        @char: path
+        size_t: line
+        @char: text
+        @char: detail
+        report:
+            c.printf("%s:%lu: %s%s\n", path, (cast: (ulong) line), text, detail)
         ---
     callback_release:
         @: callback

@@ -1,0 +1,8 @@
+# row 5: identifiers of the carriers in the ban list, bare, behind the C door and as types
+Sample:
+    run:
+        lmx_ids(1)
+        int: x c.lmx_code_load(0)
+        LMX_WALK_OP_CALL := 1
+        size_t: reset_gen 0U
+        @LmxOp: op 0

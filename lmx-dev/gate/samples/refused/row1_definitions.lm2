@@ -1,0 +1,17 @@
+# row 1: definitions headed fn or sub, fncall, call with three arguments, data\ with no declared data
+Sample:
+    fn: add (int: a; int: b) int
+        return: a + b
+    sub: reset
+        return
+    run:
+        int: x fncall(add 1 2)
+        call(@add @x @x)
+        call: @add @x @x
+        call:
+            @add
+            @x
+            @x
+        x := data\count
+        call(@add; @x; @x)
+        . . sub(reset)

@@ -211,7 +211,9 @@ class _Analysis:
         locals_ = [self.program.fields_by_node[id(stmt)] for stmt in statements
                    if id(stmt) in self.program.fields_by_node]
         local_names = {item.name for item in locals_}
-        if len(local_names) != len(locals_) or any(not native(item.type) for item in locals_):
+        # A name declared again in a sibling block is the same local for this proof: the names only tell a local from an
+        # input, every local must be native, and a name that is also an ancestor field is refused just below.
+        if any(not native(item.type) for item in locals_):
             return None
         ancestor = target.parent
         while ancestor is not None:

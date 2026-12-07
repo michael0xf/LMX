@@ -9,4 +9,4 @@ probe:
             return: 4
     ---
     run:
-        Seen\size_matches := c.sizeof(1 + source\tick()) = c.sizeof(int)
+        Seen\size_matches := sizeof(1 + source\tick()) = sizeof(int)

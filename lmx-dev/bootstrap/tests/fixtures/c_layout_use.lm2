@@ -10,7 +10,7 @@ probe:
         c.BootstrapHeader: empty sys\c\zero(c.BootstrapHeader)
         if: empty\parent != 0 || empty\length != 0 || empty\storage != 0
             c.exit(31)
-        @c.BootstrapHeader: header c.malloc(c.sizeof(c.BootstrapHeader))
+        @c.BootstrapHeader: header c.malloc(sizeof(c.BootstrapHeader))
         header\parent := 0
         header\length := 7
         header\storage := 0
@@ -19,7 +19,7 @@ probe:
         probe\Seen\value := header\length
         probe\Seen\address := (cast: (uintptr_t) count) = (cast: (uintptr_t) header) + sys\offsetof(c.BootstrapHeader length)
         probe\Seen\offsets := sys\offsetof(c.BootstrapHeader parent) = 0 && sys\offsetof(c.BootstrapHeader storage) > sys\offsetof(c.BootstrapHeader length) && sys\offsetof(c.BootstrapHeaderAlignment value) > 0
-        @c.BootstrapLink: link c.malloc(c.sizeof(c.BootstrapLink))
+        @c.BootstrapLink: link c.malloc(sizeof(c.BootstrapLink))
         link\next := link
         link\value := 9.5
         probe\Seen\recursive := link\next = link && link\next\value = 9.5

@@ -351,7 +351,7 @@ def _size(tokens: list[Token], what: str, scope: Scope, program: Program) -> int
         raise SizeError(f"a {what} cannot be negative", tokens[0])
     for node, found in env.results.values():
         if found.measure is not None and found.static.reason is None:
-            program.layout_checks[(node.value, found.measure)] = found.static.value
+            program.layout_checks[(found.callee.name, found.measure)] = found.static.value
     return static_convert(static.value, Type("scalar", "size_t"), program.abi)
 
 
@@ -697,6 +697,11 @@ def mark_method(caller: Scope, target: Scope, token) -> None:
 
 def _mark_calls(expr: Expr, scope: Scope) -> None:
     if expr.kind == "call" and expr.args:
+        # the code of every block is walked here, reached or not: an actual that is no expression is refused now unless
+        # an operator may read it as a TYPE
+        from semantic import operator_callee
+        if len(expr.args) > 1 and expr.args[1].kind == "unread" and operator_callee(bare(expr.args[0])) is None:
+            raise expr.args[1].value
         path = _expr_path(bare(expr.args[0]))
         if path is not None:
             try:

@@ -36,7 +36,7 @@ from model import Field, Program, Scope, Type, c_member_base, match_actuals, met
 from numeric import (NumericABI, StaticError, arithmetic_type, literal_type, static_binary, static_convert,
                      static_unary)
 from syntax import (ASSIGNMENT_OPERATORS, BootstrapError, Expr, Token, bare, destination_root, expr_path,
-                    is_destination)
+                    is_destination, written_actuals)
 
 PTRDIFF = Type("scalar", "ptrdiff_t")
 FLOATING = frozenset(("float", "double", "ldouble"))
@@ -69,10 +69,11 @@ class Static:
 
 @dataclass(frozen=True)
 class Callee:
-    """What the callee of a call denotes: a method, a typed reference by its signature, or a door of the translator."""
-    kind: str                    # "method", "reference" or "door"
+    """What the callee of a call denotes: a method, a typed reference by its signature, a door of the translator or an
+    operator of the language."""
+    kind: str                    # "method", "reference", "door" or "operator"
     scope: Scope | None = None   # the method, or the signature of a reference
-    name: str = ""               # a door: sqrt (c.sqrt), length, sys\c\zero
+    name: str = ""               # a door: sqrt (c.sqrt), length, sys\c\zero; an operator: sizeof, alignof, offsetof
 
     def places(self) -> list[Field]:
         """The receiving call's logical places, in argument order; a door has none."""
@@ -549,57 +550,84 @@ def c_member(program: Program, type_: Type, name: str, token: Token | None):
     return found
 
 
-def _operator(env, node):
+def operator_callee(node: Expr) -> Callee | None:
+    """sizeof by its bare name, which no declaration may take, or behind the C door (literal c.sizeof has the role of a
+    C operator, L2 section on the C door), and the sys operators sys\\alignof and sys\\offsetof."""
+    path = written_path(node)
+    if node.kind == "name" and path in ("sizeof", "c.sizeof"):
+        return Callee("operator", name="sizeof")
+    if path in ("sys\\alignof", "sys\\offsetof"):
+        return Callee("operator", name=path[4:])
+    return None
+
+
+def _operator(env, node, name: str) -> Result:
     """sizeof, sys\\alignof and sys\\offsetof: their operands are read and never evaluated (C99 6.5.3.4)."""
-    return {"sizeof": _sizeof, "alignof": _alignof, "offsetof": _offsetof}[node.value](env, node)
+    return {"sizeof": _sizeof, "alignof": _alignof, "offsetof": _offsetof}[name](env, node)
+
+
+def _operand_region(node: Expr) -> list[Token]:
+    """The written region of an operand, without a closing separator."""
+    region = node.written
+    return region[:-1] if region and region[-1].text in (";", ",") else region
+
+
+def _one_operand(region: list[Token], missing: str, token: Token) -> Expr | Result:
+    """The one expression written as an operand: the common matching admits one actual.  The operand is no named supply,
+    so an assignment in it is an assignment."""
+    try:
+        written = written_actuals(region)
+        match_actuals([], 1, [Expr("group", None, [item], item.token) for item in written])
+    except BootstrapError as error:
+        return Result(refusal=error)
+    return written[0] if written else refused(missing, token)
 
 
 def _sizeof(env, node):
-    operand = node.args[0]
-    written = operand.args[0] if operand.args else None
-    path = None if written is None else expr_path(written)
-    if not (path is not None and path.startswith("c.") and path[2:] in C_CONSTANTS):
+    region = _operand_region(node)
+    constant = len(region) == 1 and region[0].text.startswith("c.") and region[0].text[2:] in C_CONSTANTS
+    if region and not constant:
         try:
-            type_ = env.type_from(operand.value)
+            type_ = env.type_from(region)
         except BootstrapError:
             pass
         else:
-            return _stored_type(env, node, type_, operand.token)
-    if written is None:
-        try:
-            written = env.program.expression(operand.value)
-        except BootstrapError as error:
-            return Result(refusal=error)
+            return _stored_type(env, node, "sizeof", type_, region[0])
+    written = _one_operand(region, "sizeof takes one TYPE or expression", node.token)
+    if isinstance(written, Result):
+        return written
     if bare(written).kind in ("string", "char"):
-        return _measured(env, node, Measure(literal=bare(written).value))
+        return _measured(env, node, "sizeof", Measure(literal=bare(written).value))
     path = expr_path(written)
     if path is not None and path.startswith("c.") and path[2:] not in C_CONSTANTS:
-        return _measured(env, node, Measure(Type("c", path[2:])))
+        return _measured(env, node, "sizeof", Measure(Type("c", path[2:])))
     if written.kind == "name":
         try:
             type_ = env.type_from([written.token])
         except BootstrapError:
             pass
         else:
-            return _measured(env, node, Measure(type_))
+            return _measured(env, node, "sizeof", Measure(type_))
     result = analyse(env, written)   # an expression where the operator stands: typed and admitted, never evaluated
     if result.refusal is not None:
         return Result(refusal=result.refusal)
     if result.type is None:
         return refused("cannot determine the expression TYPE without execution", written.token)
-    return _measured(env, node, Measure(result.type))
+    return _measured(env, node, "sizeof", Measure(result.type))
 
 
 def _alignof(env, node):
-    operand = node.args[0]
+    region = _operand_region(node)
+    missing = "sys\\alignof takes one TYPE"
     try:
-        type_ = env.type_from(operand.value)
+        type_ = env.type_from(region)
     except BootstrapError:
-        return refused("sys\\alignof takes one TYPE", operand.token)
-    return _stored_type(env, node, type_, operand.token)
+        written = _one_operand(region, missing, node.token)
+        return written if isinstance(written, Result) else refused(missing, written.token)
+    return _stored_type(env, node, "alignof", type_, region[0])
 
 
-def _stored_type(env, node, type_: Type | None, token: Token):
+def _stored_type(env, node, operator: str, type_: Type | None, token: Token):
     """The measure of a written TYPE, which must be one that can be stored."""
     if type_ is None:
         return Result(SIZE)   # a pass that reads no TYPE
@@ -607,17 +635,21 @@ def _stored_type(env, node, type_: Type | None, token: Token):
         require_storage_type(type_, env.abi, token)
     except BootstrapError as error:
         return Result(refusal=error)
-    return _measured(env, node, Measure(type_))
+    return _measured(env, node, operator, Measure(type_))
 
 
 def _offsetof(env, node):
     wrong = refused("sys\\offsetof takes a described C TYPE and a field name", node.token)
-    named = next((operand for operand in node.args if operand.kind == "named"), None)
-    if named is not None:
-        return refused(f"unknown named argument {named.value!r}", named.token)
-    if len(node.args) != 2 or any(operand.kind != "name" for operand in node.args):
+    operands = node.args[1:]
+    if operands and operands[0].kind == "unread":
+        return Result(refusal=operands[0].value)
+    try:
+        match_actuals([], 2, operands)
+    except BootstrapError as error:
+        return Result(refusal=error)
+    if len(operands) != 2 or any(operand.kind != "name" for operand in operands):
         return wrong
-    record, member = node.args
+    record, member = operands
     try:
         type_ = env.type_from([record.token])   # a record of the layout registry by its bare name, or behind c.
     except BootstrapError:
@@ -630,10 +662,10 @@ def _offsetof(env, node):
         c_member(env.program, type_, str(member.value), member.token)
     except BootstrapError as error:
         return Result(refusal=error)
-    return _measured(env, node, Measure(type_, member=str(member.value)))
+    return _measured(env, node, "offsetof", Measure(type_, member=str(member.value)))
 
 
-def _measured(env, node, measure: Measure) -> Result:
+def _measured(env, node, operator: str, measure: Measure) -> Result:
     """The operator's result: size_t, what it measures, and its static value by the data model."""
     try:
         if measure.member is not None:
@@ -641,7 +673,7 @@ def _measured(env, node, measure: Measure) -> Result:
         elif measure.literal is not None:
             value = literal_size(measure.literal, env.abi)
         else:
-            value = size_align(measure.type, env.program)[1 if node.value == "alignof" else 0]
+            value = size_align(measure.type, env.program)[1 if operator == "alignof" else 0]
             if value is None:
                 raise Undecided(f"needs an alignment that the data model {env.abi.name} does not decide")
     except Undecided as error:
@@ -720,7 +752,12 @@ def _denotes_method(env, node: Expr) -> bool:
 def _call(env, node):
     base = getattr(env, "base", env)
     written = bare(node.args[0])
+    callee = operator_callee(written)
+    if callee is not None:
+        return replace(_operator(env, node, callee.name), callee=callee)
     callee = base.callee(written)
+    if node.args[1:] and node.args[1].kind == "unread":
+        return Result(refusal=node.args[1].value, callee=callee)
     if callee is None and written.kind == "conditional" and all(_denotes_method(env, arm) for arm in written.args[1:]):
         return refused("a call head choosing between methods by name is outside the bootstrap subset; choose between "
                        "typed references", node.token)
@@ -770,7 +807,7 @@ _KINDS: dict[str, Callable] = {
     "index": _index, "unary": _unary, "postfix": _postfix, "binary": _binary, "conditional": _conditional,
     "name": lambda env, node: env.name(node),
     "path": lambda env, node: env.path(node, lambda: analyse(env, node.args[0])),
-    "call": _call, "operator": _operator,
+    "call": _call,
 }
 
 

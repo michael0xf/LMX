@@ -8,7 +8,7 @@ probe:
     run:
         @int: unset
         []int: array [1 2 3]
-        probe\Seen\raw_pointer := c.sizeof(@) = c.sizeof(uintptr_t)
-        probe\Seen\typed_pointers := c.sizeof(@byte) = c.sizeof(@) && c.sizeof(@@byte) = c.sizeof(@) && c.sizeof(@(5)byte) = c.sizeof(@) && c.sizeof(@[]int) = c.sizeof(@)
-        probe\Seen\arrays := c.sizeof([]int) = c.sizeof(array) && c.sizeof([2][]@int) = c.sizeof(array) && c.sizeof([](3)byte) = c.sizeof(array)
-        probe\Seen\unevaluated_place := c.sizeof(@unset) = c.sizeof(@)
+        probe\Seen\raw_pointer := sizeof(@) = sizeof(uintptr_t)
+        probe\Seen\typed_pointers := sizeof(@byte) = sizeof(@) && sizeof(@@byte) = sizeof(@) && sizeof(@(5)byte) = sizeof(@) && sizeof(@[]int) = sizeof(@)
+        probe\Seen\arrays := sizeof([]int) = sizeof(array) && sizeof([2][]@int) = sizeof(array) && sizeof([](3)byte) = sizeof(array)
+        probe\Seen\unevaluated_place := sizeof(@unset) = sizeof(@)

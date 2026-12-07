@@ -250,8 +250,10 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
         for node, result in list(item.results.values()):
             if node.kind != "call" or not node.args:
                 continue
-            state["counts"]["calls"] += 1
             callee = getattr(result, "callee", None)
+            if callee is not None and callee.kind == "operator":
+                continue
+            state["counts"]["calls"] += 1
             tokens = expression_tokens(node.args[0])
             if callee is None or not tokens:
                 state["counts"]["unresolved_calls"] += 1

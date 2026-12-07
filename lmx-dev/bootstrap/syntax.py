@@ -65,6 +65,7 @@ class Expr:
     value: Any = None
     args: list["Expr"] = field(default_factory=list)
     token: Token | None = None
+    written: list[Token] | None = None   # a call: the written region of its actuals
 
 
 class BootstrapError(Exception):
@@ -560,40 +561,18 @@ def literal_value(expr: Expr | None) -> bool:
     return node.kind in ("number", "char", "string")
 
 
-def operator_name(callee: Expr) -> str | None:
-    """sizeof by its bare name or behind the C door, sys\\alignof and sys\\offsetof: operators of the language, not calls
-    (literal c.sizeof has the role of a C operator, L2 section on the C door)."""
-    node = bare(callee)
-    if node.kind == "name" and node.value in ("sizeof", "c.sizeof"):
-        return "sizeof"
-    if node.kind == "path" and node.token.text == "\\" and node.value in ("alignof", "offsetof"):
-        head = bare(node.args[0])
-        if head.kind == "name" and head.value == "sys":
-            return str(node.value)
-    return None
-
-
 def application(callee: Expr, written: list[Token], token: Token) -> Expr:
-    """`callee(written)` or `callee: written`: an operator node, whose operands are read and never evaluated, or a
-    call."""
-    name = operator_name(callee)
-    if name is None:
-        return Expr("call", None, [callee, *_actuals(written)], token)
-    if name == "offsetof":
-        return Expr("operator", name, _actuals(written), token)
-    # sizeof has a TYPE-or-expression operand and alignof a TYPE. The written region is kept for the common TYPE reader,
-    # which has the lexical namespace; raw @ and []T are not expressions.
-    segments = split_top_level(written, {";", ","})
-    if len(segments) > 1 and not segments[-1]:
-        segments.pop()
-    if len(segments) != 1 or not segments[0]:
-        message = "sys\\alignof takes one TYPE" if name == "alignof" else "c.sizeof takes one TYPE or expression"
-        raise BootstrapError(message, token)
+    """`callee(written)` or `callee: written`: a call, which keeps the written region of its actuals.  The analysis
+    decides what the callee is, and it may read the region as a TYPE.  A region that opens as a TYPE spelling (@ or [)
+    and is no list of expressions leaves its error as the one actual, for the analysis to report where no TYPE is
+    taken."""
     try:
-        parsed = [parse_expression(segments[0])]
-    except BootstrapError:
-        parsed = []
-    return Expr("operator", name, [Expr("type_or_expression", segments[0], parsed, segments[0][0])], token)
+        actuals = _actuals(written)
+    except BootstrapError as error:
+        if written[0].text not in ("@", "["):
+            raise
+        actuals = [Expr("unread", error, [], written[0])]
+    return Expr("call", None, [callee, *actuals], token, written)
 
 
 def _is_head(node: Expr) -> bool:
@@ -656,7 +635,7 @@ class _ExpressionParser:
         while (following := self.peek()) is not None:
             op = following.text
             if op in {"(", "[", "\\", ".", "++", "--"}:
-                if op in {"(", "["} and left.kind in {"group", "array", "call", "operator", "index"}:
+                if op in {"(", "["} and left.kind in {"group", "array", "call", "index"}:
                     previous = self.tokens[self.pos - 1]
                     attached = (previous.line == following.line and
                                 previous.column + len(previous.text) == following.column)
@@ -773,8 +752,13 @@ def _named(field: Expr) -> Expr:
 
 
 def _actuals(tokens: list[Token]) -> list[Expr]:
-    """The written actuals of a call.  An assignment to a bare name is named supply; any other assignment supplies
-    nothing (model.match_actuals)."""
+    """The actuals of a call.  An assignment to a bare name is named supply; any other assignment supplies nothing
+    (model.match_actuals)."""
+    return [_named(item) for item in written_actuals(tokens)]
+
+
+def written_actuals(tokens: list[Token]) -> list[Expr]:
+    """The actuals of a region as written: no assignment is read as named supply."""
     if not tokens:
         return []
     segments = split_top_level(tokens)
@@ -791,7 +775,7 @@ def _actuals(tokens: list[Token]) -> list[Expr]:
         # unwrap during evaluation. A multi-field Structure stays one actual.
         if has_semicolon and len(fields) != 1:
             raise BootstrapError("a multi-field semicolon actual segment is outside the bootstrap subset", segment[0])
-        actuals.extend(_named(item) for item in fields)
+        actuals.extend(fields)
     return actuals
 
 

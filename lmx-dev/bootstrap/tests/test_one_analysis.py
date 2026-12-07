@@ -106,6 +106,25 @@ class OneVerdict(unittest.TestCase):
             with self.subTest(written):
                 self.assertEqual(body(f"size_t: m ({written})"), body(f"size_t: m ({same})"))
 
+    def test_an_operator_takes_its_operands_by_the_common_matching(self):
+        for statement, message in (("size_t: m sizeof(n, n)", "too many actual arguments"),
+                                   ("size_t: m sizeof(n n)", "too many actual arguments"),
+                                   ("size_t: m c.sizeof(int, n)", "too many actual arguments"),
+                                   ("size_t: m sys\\alignof(int, int)", "too many actual arguments"),
+                                   ("size_t: m sys\\offsetof(Rec n n)", "too many actual arguments"),
+                                   ("size_t: m sys\\offsetof(type := Rec)", "unknown named argument 'type'"),
+                                   ("size_t: m sizeof()", "sizeof takes one TYPE or expression"),
+                                   ("size_t: m sys\\alignof()", "sys\\alignof takes one TYPE"),
+                                   ("size_t: m sys\\alignof(n)", "sys\\alignof takes one TYPE")):
+            with self.subTest(statement):
+                self.assertEqual(refusal(statement), message)
+
+    def test_an_actual_that_is_no_expression_is_refused_in_unreached_code(self):
+        source = "probe:\n    Idle:\n        step:\n            int: m probe\\Idle([2][]@int)\n    run:\n        return\n"
+        with self.assertRaises(BootstrapError) as raised:
+            analyze([("t.lm2", source)], abi=ABI, entry="probe\\run", target_os="linux")
+        self.assertEqual(raised.exception.message, "an index needs an expression")
+
     def test_the_c_names_alignof_and_offsetof_are_c_functions(self):
         self.assertEqual(refusal("size_t: m c.offsetof(Rec n)"),
                          "C function c.offsetof needs an explicit bootstrap ABI description")

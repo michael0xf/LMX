@@ -24,6 +24,6 @@ probe:
         link\next := link
         link\value := 9.5
         probe\Seen\recursive := link\next = link && link\next\value = 9.5
-        probe\Seen\operand_forms := sizeof(BootstrapHeader) = sizeof(header\length) + sizeof(header\parent) + sizeof(header\storage) && sizeof(@BootstrapHeader) = sizeof(@) && sizeof(BootstrapHeader) = c.sizeof(c.BootstrapHeader)
+        probe\Seen\operand_forms := sizeof(BootstrapHeader) = sizeof(header\length) + sizeof(header\parent) + sizeof(header\storage) && sizeof(@BootstrapHeader) = sizeof(@) && sizeof(BootstrapHeader) = sizeof(c.BootstrapHeader)
         c.free(link)
         c.free(header)

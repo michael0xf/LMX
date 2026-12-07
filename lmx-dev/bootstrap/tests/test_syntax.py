@@ -228,50 +228,26 @@ class ExpressionTests(unittest.TestCase):
         self.assertEqual([t.text for t in cast.value], ['@', 'char'])
         self.assertEqual(cast.args[0].value, 'address')
 
-    def test_sizeof_keeps_complete_type_region(self):
-        for text in ('@', '@byte', '@(5)byte', '@[]int', '[2][]@int', '[](3)byte'):
-            with self.subTest(text=text):
-                operand = self.expr('c.sizeof(' + text + ')').args[0]
-                self.assertEqual(operand.kind, 'type_or_expression')
-                self.assertEqual([token.text for token in operand.value],
-                                 [token.text for token in lex(text, 'type.lm2')])
-
-    def test_sizeof_expression_remains_unevaluated_syntax(self):
-        operand = self.expr('c.sizeof(touch())').args[0]
-        self.assertEqual(operand.kind, 'type_or_expression')
-        self.assertEqual(operand.args[0].kind, 'call')
-        self.assertEqual(operand.args[0].args[0].value, 'touch')
-
-    def test_sizeof_and_the_sys_operators_are_operator_nodes(self):
-        for text in ('@', '@byte', '@(5)byte', '[2][]@int', 'PostCursorFields', 'size_t', 'touch()'):
-            forms = ['sizeof(' + text + ')', 'c.sizeof(' + text + ')', 'sizeof: ' + text, '(c.sizeof)(' + text + ')']
+    def test_a_call_keeps_the_written_region_of_its_actuals(self):
+        # sizeof and the sys operators are ordinary calls here: the analysis decides what the callee is and may read the
+        # region as a TYPE
+        for text in ('@', '@byte', '@(5)byte', '@[]int', '[2][]@int', '[](3)byte', 'PostCursorFields', 'size_t',
+                     'touch()'):
+            forms = ['sizeof(' + text + ')', 'sizeof: ' + text, '(sizeof)(' + text + ')', 'f(' + text + ')']
             nodes = [self.expr(form) for form in forms]
             with self.subTest(text=text):
-                self.assertEqual({(node.kind, node.value) for node in nodes}, {('operator', 'sizeof')})
-                self.assertEqual({node.args[0].kind for node in nodes}, {'type_or_expression'})
-                self.assertEqual(len({tuple(t.text for t in node.args[0].value) for node in nodes}), 1)
-        for text in ('@', '@byte', 'lmx', 'size_t', '@(5)byte'):
-            for form in ('sys\\alignof(' + text + ')', 'sys\\alignof: ' + text, '(sys\\alignof)(' + text + ')'):
-                with self.subTest(form=form):
-                    node = self.expr(form)
-                    self.assertEqual((node.kind, node.value, node.args[0].kind),
-                                     ('operator', 'alignof', 'type_or_expression'))
-        for text in ('sys\\offsetof(Header length)', 'sys\\offsetof(Header; length)', 'sys\\offsetof(c.Header; length)'):
-            with self.subTest(text=text):
-                node = self.expr(text)
-                self.assertEqual((node.kind, node.value), ('operator', 'offsetof'))
-                self.assertEqual([a.kind for a in node.args], ['name', 'name'])
-                self.assertEqual(node.args[1].value, 'length')
-        # Only sizeof is an operator by its bare name or behind c.; offsetof and alignof are operators behind sys\ only,
-        # and behind c. they are C functions like any other.
-        for text in ('offsetof(Header length)', 'alignof(int)', 'c.offsetof(c.Header; length)', 'c.alignof(int)'):
-            with self.subTest(text=text):
-                self.assertEqual(self.expr(text).kind, 'call')
-        # Only the call forms are operators: a path step or a bare name keeps its written meaning.
-        self.assertEqual(self.expr('box\\sizeof').kind, 'path')
-        self.assertEqual(self.expr('sys\\alignof').kind, 'path')
-        self.assertEqual(self.expr('sizeof').kind, 'name')
-        self.assertEqual(self.expr('sizeof').value, 'sizeof')
+                self.assertEqual({node.kind for node in nodes}, {'call'})
+                self.assertEqual({tuple(token.text for token in node.written) for node in nodes},
+                                 {tuple(token.text for token in lex(text, 'type.lm2'))})
+        self.assertEqual(self.expr('sizeof(touch())').args[1].args[0].value, 'touch')
+        node = self.expr('sys\\offsetof(c.Header; length)')
+        self.assertEqual((node.kind, [a.kind for a in node.args[1:]]), ('call', ['name', 'name']))
+        # a region that opens as a TYPE spelling may be no list of expressions; any other one is refused at once
+        self.assertEqual([a.kind for a in self.expr('f([2][]@int)').args[1:]], ['unread'])
+        with self.assertRaises(BootstrapError):
+            self.expr('f(1 +)')
+        # without a call, sizeof is a name
+        self.assertEqual((self.expr('sizeof').kind, self.expr('box\\sizeof').kind), ('name', 'path'))
 
     def test_an_unattached_group_after_an_operator_is_another_field(self):
         with self.assertRaisesRegex(BootstrapError, 'unexpected token'):

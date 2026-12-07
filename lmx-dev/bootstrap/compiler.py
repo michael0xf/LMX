@@ -1315,8 +1315,6 @@ class Body:
             return Value(f"*{pointer}", field.type, pointer)
         if expr.kind == "index":
             return self.index(expr)
-        if expr.kind == "operator":
-            return Value(self.b.measured(expr.value, analysis.measure), SIZE)
         if expr.kind == "call":
             return self.call(expr, expected)
         if expr.kind == "binary":
@@ -1482,6 +1480,8 @@ class Body:
         analysis = self.analysed(expr)
         if analysis.callee is None:
             raise BootstrapError("call target requires a named method signature", expr.token)
+        if analysis.callee.kind == "operator":
+            return Value(self.b.measured(analysis.callee.name, analysis.measure), SIZE)
         if analysis.callee.kind == "door":
             return self.door(expr, analysis)
         return self.invoke(expr, analysis)

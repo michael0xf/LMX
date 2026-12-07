@@ -14,5 +14,5 @@ probe:
         p[3] := (cast: (char) 0)
         Seen\first := p[0]
         Seen\count := c.strlen(p)
-        Seen\char_size := c.sizeof(char)
+        Seen\char_size := sizeof(char)
         c.free(p)

@@ -16,7 +16,7 @@ probe:
     run:
         int: value 8
         @api: methods @api
-        @@: cell c.malloc(c.sizeof(@))
+        @@: cell c.malloc(sizeof(@))
         \cell := methods
         @api: restored (cast: (@api) \cell)
         Seen\entered := restored\enter(@value)

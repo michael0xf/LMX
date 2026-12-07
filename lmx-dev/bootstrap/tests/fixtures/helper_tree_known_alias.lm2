@@ -12,7 +12,7 @@ probe:
         read:
             return: helper\read(pointer)
     run:
-        @int: opaque c.calloc(1U, c.sizeof(int))
+        @int: opaque c.calloc(1U, sizeof(int))
         wrapped\read(opaque)
         int: value
         wrapped\read(@value)

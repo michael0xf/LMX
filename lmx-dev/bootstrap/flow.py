@@ -512,12 +512,12 @@ class _Analysis:
                     return False
                 inputs.add(item)
                 return True
-            if expr.kind == "operator":
-                return True   # sizeof and its kin read nothing at run time
             if expr.kind == "call":
                 analysis = self.stored(expr)
                 if analysis is None or analysis.callee is None or analysis.actuals is None:
                     return False
+                if analysis.callee.kind == "operator":
+                    return True   # sizeof and its kin read nothing at run time
                 if analysis.callee.kind == "door":
                     if _c_name(expr.args[0]) is None:   # the sys\c forms and length are not proved
                         return False
@@ -918,13 +918,15 @@ class _Analysis:
             return Value()
         if expr.kind == "call":
             return self.invocation(expr, context, state)
-        return Value()   # an operator evaluates nothing; any other form is outside the subset and the compiler refuses it
+        return Value()   # any other form is outside the subset and the compiler refuses it
 
     def invocation(self, expr: Expr, context: Context, state: State) -> Value:
         """A call: the analysis says what it calls and how its actuals pair; the state says which method a reference
         holds. A call the compiler refuses has no effect here."""
         analysis = self.stored(expr)
         callee = None if analysis is None else analysis.callee
+        if callee is not None and callee.kind == "operator":
+            return Value()   # an operator evaluates nothing
         if callee is not None and callee.kind == "door":
             return self.door(expr, callee.name, replace(context, receivers={}), state)
         if callee is None or analysis.actuals is None:

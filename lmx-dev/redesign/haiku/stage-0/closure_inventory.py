@@ -24,11 +24,10 @@ TARGET = "linux"
 DATA_MODEL = "lp64"
 
 # Result of: SELECT name, COUNT(*) AS n FROM ref WHERE via = 'door' GROUP BY name ORDER BY name
-# (lmx-dev query_catalogue, read-only). Catalogue revision ca78a939006efd0028cc33878d80e1ab10d9d5a5,
-# producer cb2cc854067f7b4acff7014331c53032480df008ef3b261c66d073b19525376d, ledgerStale false,
-# staleFiles 2: kernel/gate.lm2 and tests/gate.lm2, removed in commit 6833f890c.
-# A second query for the Win32 names (CloseHandle, Sleep, _getcwd, ...) returned no rows.
-CATALOGUE_SNAPSHOT = r'''[{"name":"c.__atomic_exchange_n","n":1},{"name":"c.__atomic_load_n","n":5},{"name":"c.__atomic_store_n","n":4},{"name":"c.abort","n":1},{"name":"c.calloc","n":1},{"name":"c.clock_gettime","n":1},{"name":"c.exit","n":1},{"name":"c.fclose","n":1},{"name":"c.fflush","n":1},{"name":"c.fopen","n":1},{"name":"c.fputs","n":2},{"name":"c.fread","n":1},{"name":"c.free","n":1},{"name":"c.fwrite","n":1},{"name":"c.getcwd","n":1},{"name":"c.getenv","n":1},{"name":"c.lmx_allocations","n":1},{"name":"c.lmx_callback_call","n":1},{"name":"c.lmx_callback_release","n":2},{"name":"c.lmx_count_allocation","n":1},{"name":"c.lmx_count_growth","n":1},{"name":"c.lmx_count_search","n":1},{"name":"c.lmx_growth","n":1},{"name":"c.lmx_searches","n":1},{"name":"c.malloc","n":1},{"name":"c.memcmp","n":1},{"name":"c.memcpy","n":1},{"name":"c.memmove","n":1},{"name":"c.memset","n":1},{"name":"c.nanosleep","n":1},{"name":"c.printf","n":1},{"name":"c.pthread_create","n":1},{"name":"c.pthread_join","n":1},{"name":"c.pthread_self","n":1},{"name":"c.puts","n":1},{"name":"c.rewind","n":1},{"name":"c.sched_yield","n":1},{"name":"c.strcmp","n":1},{"name":"c.strlen","n":1},{"name":"length","n":215},{"name":"parent","n":29},{"name":"sys\\c\\callback","n":3},{"name":"sys\\c\\zero","n":2},{"name":"sys\\changeParent","n":23}]'''
+# (lmx-dev query_catalogue, read-only) after catalogue_build by Opus: revision a0224843c7f9ad3415aaeb3e28f53d07fc5b96f6,
+# 6 stale paths, all outside the closure. The catalogue records c.-names only as door calls: 60 rows, 49 names.
+# The door set covers both os branches (win names such as CloseHandle are present).
+CATALOGUE_SNAPSHOT = r'''[{"name":"c.CloseHandle","n":1},{"name":"c.CreateThread","n":1},{"name":"c.GetCurrentThreadId","n":1},{"name":"c.GetTickCount64","n":1},{"name":"c.Sleep","n":2},{"name":"c.WaitForSingleObject","n":1},{"name":"c.__atomic_exchange_n","n":1},{"name":"c.__atomic_load_n","n":5},{"name":"c.__atomic_store_n","n":4},{"name":"c._getcwd","n":1},{"name":"c.abort","n":1},{"name":"c.calloc","n":1},{"name":"c.clock_gettime","n":1},{"name":"c.closedir","n":1},{"name":"c.exit","n":1},{"name":"c.fclose","n":1},{"name":"c.fflush","n":1},{"name":"c.fopen","n":1},{"name":"c.fputs","n":2},{"name":"c.fread","n":1},{"name":"c.free","n":1},{"name":"c.fwrite","n":1},{"name":"c.getcwd","n":1},{"name":"c.getenv","n":1},{"name":"c.lmx_allocations","n":1},{"name":"c.lmx_callback_call","n":1},{"name":"c.lmx_callback_release","n":2},{"name":"c.lmx_count_allocation","n":1},{"name":"c.lmx_count_growth","n":1},{"name":"c.lmx_count_search","n":1},{"name":"c.lmx_growth","n":1},{"name":"c.lmx_searches","n":1},{"name":"c.malloc","n":1},{"name":"c.memcmp","n":1},{"name":"c.memcpy","n":1},{"name":"c.memmove","n":1},{"name":"c.memset","n":1},{"name":"c.nanosleep","n":1},{"name":"c.opendir","n":1},{"name":"c.printf","n":2},{"name":"c.pthread_create","n":1},{"name":"c.pthread_join","n":1},{"name":"c.pthread_self","n":1},{"name":"c.puts","n":1},{"name":"c.readdir","n":1},{"name":"c.rewind","n":1},{"name":"c.sched_yield","n":1},{"name":"c.strcmp","n":1},{"name":"c.strlen","n":1},{"name":"length","n":215},{"name":"parent","n":29},{"name":"sys\\c\\callback","n":3},{"name":"sys\\c\\zero","n":2},{"name":"sys\\changeParent","n":23}]'''
 
 # Component of each closure file (CORE section 0.4 names; "open" = no such component in CORE 0.4).
 # The basis column says how the file was placed: by its group names, by its purpose comment, or by the CORE text.
@@ -88,9 +87,9 @@ COMPONENT_OF = {
     "tests/thread.lm2": ("thread", "ThreadCheck; по имени группы"),
 }
 
-# State of the lmx-dev catalogue when this section was written (query_catalogue, revision ebe182531832174aea061833d673cd4e52c06a4a):
-# 59 stale paths = 2 removed kernel-draft gate files + 4 lmx-dev/gate files + 53 closure files; door rows: none.
-CURRENT_STALE = 59
+# State of the lmx-dev catalogue after catalogue_build (revision a0224843c7f9ad3415aaeb3e28f53d07fc5b96f6):
+# 6 stale paths, all outside the closure: 2 removed kernel-draft gate files and 4 lmx-dev/gate files.
+CURRENT_STALE = 6
 
 CORE_ORDER = ["arena", "types", "records", "names", "parser", "graph", "expression", "binding",
               "translator", "l1", "cdoor", "interpreter", "thread"]
@@ -261,6 +260,7 @@ def main():
 
     per_file = []
     linux_includes = set()
+    dropped_calls = set()
     linux = {}            # name -> [(kind, file, line)]
     dropped_names = {}   # name -> set of dropped branch names
     os_blocks = 0
@@ -282,8 +282,10 @@ def main():
         for name, kind, number in refs:
             linux.setdefault(name, []).append((kind, rel, number))
         for branch, body in dropped:
-            for name, _kind, _number in c_refs(body):
+            for name, kind, _number in c_refs(body):
                 dropped_names.setdefault(name, set()).add(branch)
+                if kind == "call":
+                    dropped_calls.add(name)
         for number, text in kept:
             code = code_of(text)
             for label, pattern in EXEC_FORMS:
@@ -330,7 +332,7 @@ def main():
                 places.append(place)
         runtime_count = len(re.findall(r"\b%s\b" % re.escape(name), runtime))
         rows.append((name, "/".join(kinds), len(items), places, "; ".join(hits) or "нет",
-                     runtime_count, "есть" if name in snap_c else "нет"))
+                     runtime_count, "есть (door)" if name in snap_c else "нет: значение или тип"))
 
     comp_files = {c: [] for c in CORE_ORDER + ["open"]}
     for entry in per_file:
@@ -399,6 +401,11 @@ def main():
         "AGENTS: полные самосборки только на WSL)." % (
             TARGET, os_blocks, len(win_only), TARGET, ", ".join("`c.%s`" % n for n in win_only) or "нет"))
     add("")
+    linux_calls_pre = {n for n, items in linux.items() if any(k == "call" for k, _f, _l in items)}
+    win_calls_pre = sorted(n for n in dropped_calls if n not in linux_calls_pre)
+    add("Вызовы ветви win, которые есть в каталоге (после пересборки): %s." % (
+        ", ".join("`c.%s`" % n for n in win_calls_pre if n in snap_c) or "нет"))
+    add("")
     add("## 4. Внешние символы C")
     add("")
     add("Имён `c.` в замыкании %s: %d (вызовов %d; значений и типов %d). В таблицах переводчика [`ctables.py`](../../../bootstrap/ctables.py): "
@@ -409,15 +416,30 @@ def main():
             sum(1 for r in rows if r[4] not in ("нет", "sys\\c\\tls (черновик)") and not r[4].startswith("sys")),
             sum(1 for r in rows if "tls" in r[4]), len(unmatched)))
     add("")
-    only_calls = [n for n in only_linux if "call" in kinds_of[n]]
-    only_values = [n for n in only_linux if "call" not in kinds_of[n]]
-    add("**Сверка со снимком каталога lmx-dev** (запрос `via = 'door'`, снимок ревизии `ca78a939…`). Текущий каталог "
-        "(ревизия `ebe18253…`) помечает %d путей устаревшими и не отдаёт ни одной door-строки, поэтому сверка идёт со "
-        "снимком. В снимке %d имён `c.`; в замыкании linux — %d. Совпадают: %d. Только в снимке: %s. Только в замыкании "
-        "среди вызовов: %s — введены после ревизии снимка коммитом `dfd7cee8f` (`git log -S`). Только в замыкании среди "
-        "значений и типов: %s — door-список их не содержит по определению." % (
-            CURRENT_STALE, len(snap_c), len(linux_set), len(both), ", ".join(only_snapshot) or "нет",
-            ", ".join(only_calls) or "нет", ", ".join(only_values) or "нет"))
+    linux_calls = {n for n, items in linux.items() if any(k == "call" for k, _f, _l in items)}
+    win_calls = {n for n in dropped_calls if n not in linux_calls}
+    door = set(snap_c)
+    catalogue_rows = sum(snap_c.values())
+    closure_missing = sorted(linux_calls - door)
+    door_extra = sorted(door - linux_calls - win_calls)
+    win_in_door = sorted(win_calls & door)
+    dir_names = [n for n in ("opendir", "readdir", "closedir") if n in linux_calls and n in door]
+    values_types = sorted(n for n in linux_set if "call" not in kinds_of[n])
+    if closure_missing:
+        closure_text = "Вызовов в замыкании linux %d; нет в каталоге: %s." % (len(linux_calls), ", ".join(closure_missing))
+    else:
+        closure_text = "Вызовов в замыкании linux %d; все есть в каталоге." % len(linux_calls)
+    add("**Сверка с каталогом lmx-dev.** Запрос `via = 'door'` после пересборки Opus, ревизия `a0224843c…`; устаревших путей %d, "
+        "все вне замыкания. Каталог записывает `c.`-имена только как door-вызовы: %d имён, %d строк. %s "
+        "Вызовы ветви win (нет в замыкании linux): %d — %s; в каталоге есть %d из %d. "
+        "Есть в каталоге, но не в замыкании и не в ветви win: %s. "
+        "`opendir`, `readdir`, `closedir` в замыкании и в каталоге: %s (введены коммитом `dfd7cee8f`). "
+        "Значения и типы замыкания (%d, в том числе `time_t`, `timespec`, `NULL`, `stderr`) каталог как `c.`-имена не записывает, "
+        "поэтому в сверке они не участвуют; их описание — разделы 4 и 4.1." % (
+            CURRENT_STALE, len(door), catalogue_rows, closure_text,
+            len(win_calls), ", ".join(sorted(win_calls)) or "нет", len(win_in_door), len(win_calls),
+            ", ".join(door_extra) or "нет",
+            "да" if len(dir_names) == 3 else "не все", len(values_types)))
     add("")
     add("| Символ | Вид | Ссылок | Места (до трёх) | Таблица переводчика | Упоминаний в `runtime.py` (текст) | Каталог lmx-dev |")
     add("| --- | --- | ---: | --- | --- | ---: | --- |")
@@ -480,7 +502,7 @@ def main():
     add("")
     add("## 6. Служебные ограничения сверки")
     add("")
-    add("- Снимок каталога — результат одного запроса (ревизия `ca78a939…`); при изменении черновика его надо повторить.")
+    add("- Сверка — по результату запроса к каталогу, пересобранному Opus (ревизия `a0224843c…`); при изменении черновика её надо повторить.")
     add("- Цифры «ссылок» — число вхождений в тексте замыкания; это не число вызовов в исполнении.")
     add("- Компонент файла один, кроме `tests/base.lm2` и `tests/acceptance.lm2` (проверка нескольких компонентов); соответствие — по группам и комментариям файлов.")
     add("")
@@ -502,10 +524,8 @@ def main():
         "`LmxCallback` объявляется в обёртке Platform." % (
             sum(e["types"] for e in per_file),
             ", ".join("`%s` (%d)" % (e["rel"], e["types"]) for e in per_file if e["types"]) or "нет"))
-    add("5. **Каталог lmx-dev.** Текущий каталог (ревизия `ebe18253…`) помечает %d путей устаревшими; door-строк сейчас "
-        "нет. Сверка выполнена со снимком ревизии `ca78a939…`. Пересборку (`catalogue_build`, статическую, точка входа "
-        "`DraftAcceptance\\run`) запускает Opus; после его сигнала сверка повторяется по новому каталогу, включая `opendir`, "
-        "`readdir`, `closedir`." % CURRENT_STALE)
+    add("5. **Каталог lmx-dev — пересобран** (Opus; ревизия `a0224843c…`): %d устаревших путей, все вне замыкания "
+        "(`kernel-draft/kernel/gate.lm2`, `kernel-draft/tests/gate.lm2`, `lmx-dev/gate/`). Сверка в разделе 4 сделана по этой ревизии." % CURRENT_STALE)
     add("6. **Win-ветви (%d имён)** проверяются только на Windows короткими сборками; в первой сборке на linux они не "
         "участвуют." % len(win_only))
     add("")

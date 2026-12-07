@@ -86,70 +86,72 @@ CORE §0.4 описывает тринадцать компонентов. Ко�
 
 Выбор как в [`model.py`](../../../bootstrap/model.py) (`select_os`): ветка с именем цели, иначе `default`. Для цели `linux` в черновике ветки с этим именем нет, выбрана `default` во всех 2 блоках `os:`. Отброшенные ветви `win` дают 11 имён `c.`, которых нет в замыкании `linux`: `c.CloseHandle`, `c.CreateThread`, `c.GetCurrentThreadId`, `c.GetTickCount64`, `c.HANDLE`, `c.INFINITE`, `c.Sleep`, `c.WAIT_OBJECT_0`, `c.WaitForSingleObject`, `c._getcwd`, `c.lmx_callback_win32`. Их проверка — на Windows короткими сборками (правило AGENTS: полные самосборки только на WSL).
 
+Вызовы ветви win, которые есть в каталоге (после пересборки): `c.CloseHandle`, `c.CreateThread`, `c.GetCurrentThreadId`, `c.GetTickCount64`, `c.Sleep`, `c.WaitForSingleObject`, `c._getcwd`.
+
 ## 4. Внешние символы C
 
 Имён `c.` в замыкании linux: 56 (вызовов 42; значений и типов 14). В таблицах переводчика [`ctables.py`](../../../bootstrap/ctables.py): 55; объявлены в черновике (`sys\c\tls`): 1; не описаны: 0. Переводчик отказывает в значении без описания («C constant has no bootstrap ABI description», [`compiler.py`](../../../bootstrap/compiler.py), строки 944–946 и 966–968) и в вызове, которого нет в `C_ATOMIC` и `C_RETURNS` (строки 1085–1088).
 
-**Сверка со снимком каталога lmx-dev** (запрос `via = 'door'`, снимок ревизии `ca78a939…`). Текущий каталог (ревизия `ebe18253…`) помечает 59 путей устаревшими и не отдаёт ни одной door-строки, поэтому сверка идёт со снимком. В снимке 39 имён `c.`; в замыкании linux — 56. Совпадают: 39. Только в снимке: нет. Только в замыкании среди вызовов: closedir, opendir, readdir — введены после ревизии снимка коммитом `dfd7cee8f` (`git log -S`). Только в замыкании среди значений и типов: CLOCK_MONOTONIC, LmxCallback, NULL, UINT_MAX, __ATOMIC_ACQUIRE, __ATOMIC_RELAXED, __ATOMIC_RELEASE, dirent, lmx_callback_posix, lmx_thread_current, pthread_t, stderr, time_t, timespec — door-список их не содержит по определению.
+**Сверка с каталогом lmx-dev.** Запрос `via = 'door'` после пересборки Opus, ревизия `a0224843c…`; устаревших путей 6, все вне замыкания. Каталог записывает `c.`-имена только как door-вызовы: 49 имён, 60 строк. Вызовов в замыкании linux 42; все есть в каталоге. Вызовы ветви win (нет в замыкании linux): 7 — CloseHandle, CreateThread, GetCurrentThreadId, GetTickCount64, Sleep, WaitForSingleObject, _getcwd; в каталоге есть 7 из 7. Есть в каталоге, но не в замыкании и не в ветви win: нет. `opendir`, `readdir`, `closedir` в замыкании и в каталоге: да (введены коммитом `dfd7cee8f`). Значения и типы замыкания (14, в том числе `time_t`, `timespec`, `NULL`, `stderr`) каталог как `c.`-имена не записывает, поэтому в сверке они не участвуют; их описание — разделы 4 и 4.1.
 
 | Символ | Вид | Ссылок | Места (до трёх) | Таблица переводчика | Упоминаний в `runtime.py` (текст) | Каталог lmx-dev |
 | --- | --- | ---: | --- | --- | ---: | --- |
-| `c.CLOCK_MONOTONIC` | value | 1 | `kernel/platform.lm2:187` | C_CONSTANTS | 0 | нет |
-| `c.LmxCallback` | type | 1 | `kernel/platform.lm2:215` | FOREIGN_TYPES | 16 | нет |
-| `c.NULL` | value | 4 | `kernel/platform.lm2:22`; `kernel/platform.lm2:205`; `kernel/platform.lm2:219` | C_CONSTANTS | 34 | нет |
-| `c.UINT_MAX` | value | 1 | `kernel/platform.lm2:45` | C_CONSTANTS | 0 | нет |
-| `c.__ATOMIC_ACQUIRE` | value | 3 | `kernel/memory.lm2:90`; `kernel/memory.lm2:105`; `kernel/memory.lm2:125` | C_CONSTANTS | 0 | нет |
-| `c.__ATOMIC_RELAXED` | value | 5 | `kernel/memory.lm2:88`; `kernel/memory.lm2:96`; `kernel/memory.lm2:111` | C_CONSTANTS | 0 | нет |
-| `c.__ATOMIC_RELEASE` | value | 2 | `kernel/memory.lm2:98`; `kernel/memory.lm2:131` | C_CONSTANTS | 0 | нет |
-| `c.__atomic_exchange_n` | call | 1 | `kernel/memory.lm2:105` | C_ATOMIC | 0 | есть |
-| `c.__atomic_load_n` | call | 5 | `kernel/memory.lm2:88`; `kernel/memory.lm2:90`; `kernel/memory.lm2:111` | C_ATOMIC | 0 | есть |
-| `c.__atomic_store_n` | call | 4 | `kernel/memory.lm2:96`; `kernel/memory.lm2:98`; `kernel/memory.lm2:117` | C_ATOMIC | 0 | есть |
-| `c.abort` | call | 1 | `kernel/platform.lm2:23` | C_RETURNS | 0 | есть |
-| `c.calloc` | call | 1 | `kernel/memory.lm2:50` | C_RETURNS | 1 | есть |
-| `c.clock_gettime` | call | 1 | `kernel/platform.lm2:187` | C_RETURNS | 0 | есть |
-| `c.closedir` | call | 1 | `kernel/platform.lm2:87` | C_RETURNS | 0 | нет |
-| `c.dirent` | type | 1 | `kernel/platform.lm2:94` | FOREIGN_TYPES | 0 | нет |
-| `c.exit` | call | 1 | `kernel/platform.lm2:34` | C_RETURNS | 2 | есть |
-| `c.fclose` | call | 1 | `kernel/platform.lm2:57` | C_RETURNS | 0 | есть |
-| `c.fflush` | call | 1 | `kernel/platform.lm2:22` | C_RETURNS | 0 | есть |
-| `c.fopen` | call | 1 | `kernel/platform.lm2:52` | C_RETURNS | 0 | есть |
-| `c.fputs` | call | 2 | `kernel/platform.lm2:21`; `kernel/platform.lm2:76` | C_RETURNS | 0 | есть |
-| `c.fread` | call | 1 | `kernel/platform.lm2:67` | C_RETURNS | 0 | есть |
-| `c.free` | call | 1 | `kernel/memory.lm2:62` | C_RETURNS | 2 | есть |
-| `c.fwrite` | call | 1 | `kernel/platform.lm2:69` | C_RETURNS | 0 | есть |
-| `c.getcwd` | call | 1 | `kernel/platform.lm2:233` | C_RETURNS | 0 | есть |
-| `c.getenv` | call | 1 | `kernel/platform.lm2:40` | C_RETURNS | 0 | есть |
-| `c.lmx_allocations` | call | 1 | `kernel/memory.lm2:70` | C_RETURNS | 1 | есть |
-| `c.lmx_callback_call` | call | 1 | `kernel/thread.lm2:530` | C_RETURNS | 1 | есть |
-| `c.lmx_callback_posix` | value | 1 | `kernel/platform.lm2:219` | C_CONSTANTS | 1 | нет |
-| `c.lmx_callback_release` | call | 2 | `kernel/arena.lm2:137`; `kernel/platform.lm2:111` | C_RETURNS | 1 | есть |
-| `c.lmx_count_allocation` | call | 1 | `kernel/memory.lm2:78` | C_RETURNS | 1 | есть |
-| `c.lmx_count_growth` | call | 1 | `kernel/memory.lm2:80` | C_RETURNS | 1 | есть |
-| `c.lmx_count_search` | call | 1 | `kernel/memory.lm2:82` | C_RETURNS | 1 | есть |
-| `c.lmx_growth` | call | 1 | `kernel/memory.lm2:72` | C_RETURNS | 1 | есть |
-| `c.lmx_searches` | call | 1 | `kernel/memory.lm2:74` | C_RETURNS | 1 | есть |
-| `c.lmx_thread_current` | value | 2 | `kernel/thread.lm2:30`; `kernel/thread.lm2:35` | sys\c\tls (черновик) | 0 | нет |
-| `c.malloc` | call | 1 | `kernel/memory.lm2:57` | C_RETURNS | 1 | есть |
-| `c.memcmp` | call | 1 | `kernel/memory.lm2:29` | C_RETURNS | 0 | есть |
-| `c.memcpy` | call | 1 | `kernel/memory.lm2:12` | C_RETURNS | 8 | есть |
-| `c.memmove` | call | 1 | `kernel/memory.lm2:14` | C_RETURNS | 1 | есть |
-| `c.memset` | call | 1 | `kernel/memory.lm2:21` | C_RETURNS | 7 | есть |
-| `c.nanosleep` | call | 1 | `kernel/platform.lm2:205` | C_RETURNS | 0 | есть |
-| `c.opendir` | call | 1 | `kernel/platform.lm2:82` | C_RETURNS | 0 | нет |
-| `c.printf` | call | 2 | `kernel/platform.lm2:29`; `kernel/platform.lm2:105` | C_RETURNS | 0 | есть |
-| `c.pthread_create` | call | 1 | `kernel/platform.lm2:219` | C_RETURNS | 0 | есть |
-| `c.pthread_join` | call | 1 | `kernel/platform.lm2:226` | C_RETURNS | 0 | есть |
-| `c.pthread_self` | call | 1 | `kernel/platform.lm2:181` | C_RETURNS | 0 | есть |
-| `c.pthread_t` | type | 5 | `kernel/platform.lm2:211`; `kernel/platform.lm2:218`; `kernel/platform.lm2:225` | FOREIGN_TYPES | 0 | нет |
-| `c.puts` | call | 1 | `kernel/platform.lm2:19` | C_RETURNS | 0 | есть |
-| `c.readdir` | call | 1 | `kernel/platform.lm2:94` | C_RETURNS | 0 | нет |
-| `c.rewind` | call | 1 | `kernel/platform.lm2:59` | C_RETURNS | 1 | есть |
-| `c.sched_yield` | call | 1 | `kernel/platform.lm2:197` | C_RETURNS | 0 | есть |
-| `c.stderr` | value | 1 | `kernel/platform.lm2:21` | C_CONSTANTS | 2 | нет |
-| `c.strcmp` | call | 1 | `kernel/memory.lm2:36` | C_RETURNS | 4 | есть |
-| `c.strlen` | call | 1 | `kernel/memory.lm2:42` | C_RETURNS | 1 | есть |
-| `c.time_t` | type | 1 | `kernel/platform.lm2:203` | FOREIGN_TYPES | 0 | нет |
-| `c.timespec` | type | 4 | `kernel/platform.lm2:186`; `kernel/platform.lm2:202` | FOREIGN_TYPES | 0 | нет |
+| `c.CLOCK_MONOTONIC` | value | 1 | `kernel/platform.lm2:187` | C_CONSTANTS | 0 | нет: значение или тип |
+| `c.LmxCallback` | type | 1 | `kernel/platform.lm2:215` | FOREIGN_TYPES | 16 | нет: значение или тип |
+| `c.NULL` | value | 4 | `kernel/platform.lm2:22`; `kernel/platform.lm2:205`; `kernel/platform.lm2:219` | C_CONSTANTS | 34 | нет: значение или тип |
+| `c.UINT_MAX` | value | 1 | `kernel/platform.lm2:45` | C_CONSTANTS | 0 | нет: значение или тип |
+| `c.__ATOMIC_ACQUIRE` | value | 3 | `kernel/memory.lm2:90`; `kernel/memory.lm2:105`; `kernel/memory.lm2:125` | C_CONSTANTS | 0 | нет: значение или тип |
+| `c.__ATOMIC_RELAXED` | value | 5 | `kernel/memory.lm2:88`; `kernel/memory.lm2:96`; `kernel/memory.lm2:111` | C_CONSTANTS | 0 | нет: значение или тип |
+| `c.__ATOMIC_RELEASE` | value | 2 | `kernel/memory.lm2:98`; `kernel/memory.lm2:131` | C_CONSTANTS | 0 | нет: значение или тип |
+| `c.__atomic_exchange_n` | call | 1 | `kernel/memory.lm2:105` | C_ATOMIC | 0 | есть (door) |
+| `c.__atomic_load_n` | call | 5 | `kernel/memory.lm2:88`; `kernel/memory.lm2:90`; `kernel/memory.lm2:111` | C_ATOMIC | 0 | есть (door) |
+| `c.__atomic_store_n` | call | 4 | `kernel/memory.lm2:96`; `kernel/memory.lm2:98`; `kernel/memory.lm2:117` | C_ATOMIC | 0 | есть (door) |
+| `c.abort` | call | 1 | `kernel/platform.lm2:23` | C_RETURNS | 0 | есть (door) |
+| `c.calloc` | call | 1 | `kernel/memory.lm2:50` | C_RETURNS | 1 | есть (door) |
+| `c.clock_gettime` | call | 1 | `kernel/platform.lm2:187` | C_RETURNS | 0 | есть (door) |
+| `c.closedir` | call | 1 | `kernel/platform.lm2:87` | C_RETURNS | 0 | есть (door) |
+| `c.dirent` | type | 1 | `kernel/platform.lm2:94` | FOREIGN_TYPES | 0 | нет: значение или тип |
+| `c.exit` | call | 1 | `kernel/platform.lm2:34` | C_RETURNS | 2 | есть (door) |
+| `c.fclose` | call | 1 | `kernel/platform.lm2:57` | C_RETURNS | 0 | есть (door) |
+| `c.fflush` | call | 1 | `kernel/platform.lm2:22` | C_RETURNS | 0 | есть (door) |
+| `c.fopen` | call | 1 | `kernel/platform.lm2:52` | C_RETURNS | 0 | есть (door) |
+| `c.fputs` | call | 2 | `kernel/platform.lm2:21`; `kernel/platform.lm2:76` | C_RETURNS | 0 | есть (door) |
+| `c.fread` | call | 1 | `kernel/platform.lm2:67` | C_RETURNS | 0 | есть (door) |
+| `c.free` | call | 1 | `kernel/memory.lm2:62` | C_RETURNS | 2 | есть (door) |
+| `c.fwrite` | call | 1 | `kernel/platform.lm2:69` | C_RETURNS | 0 | есть (door) |
+| `c.getcwd` | call | 1 | `kernel/platform.lm2:233` | C_RETURNS | 0 | есть (door) |
+| `c.getenv` | call | 1 | `kernel/platform.lm2:40` | C_RETURNS | 0 | есть (door) |
+| `c.lmx_allocations` | call | 1 | `kernel/memory.lm2:70` | C_RETURNS | 1 | есть (door) |
+| `c.lmx_callback_call` | call | 1 | `kernel/thread.lm2:530` | C_RETURNS | 1 | есть (door) |
+| `c.lmx_callback_posix` | value | 1 | `kernel/platform.lm2:219` | C_CONSTANTS | 1 | нет: значение или тип |
+| `c.lmx_callback_release` | call | 2 | `kernel/arena.lm2:137`; `kernel/platform.lm2:111` | C_RETURNS | 1 | есть (door) |
+| `c.lmx_count_allocation` | call | 1 | `kernel/memory.lm2:78` | C_RETURNS | 1 | есть (door) |
+| `c.lmx_count_growth` | call | 1 | `kernel/memory.lm2:80` | C_RETURNS | 1 | есть (door) |
+| `c.lmx_count_search` | call | 1 | `kernel/memory.lm2:82` | C_RETURNS | 1 | есть (door) |
+| `c.lmx_growth` | call | 1 | `kernel/memory.lm2:72` | C_RETURNS | 1 | есть (door) |
+| `c.lmx_searches` | call | 1 | `kernel/memory.lm2:74` | C_RETURNS | 1 | есть (door) |
+| `c.lmx_thread_current` | value | 2 | `kernel/thread.lm2:30`; `kernel/thread.lm2:35` | sys\c\tls (черновик) | 0 | нет: значение или тип |
+| `c.malloc` | call | 1 | `kernel/memory.lm2:57` | C_RETURNS | 1 | есть (door) |
+| `c.memcmp` | call | 1 | `kernel/memory.lm2:29` | C_RETURNS | 0 | есть (door) |
+| `c.memcpy` | call | 1 | `kernel/memory.lm2:12` | C_RETURNS | 8 | есть (door) |
+| `c.memmove` | call | 1 | `kernel/memory.lm2:14` | C_RETURNS | 1 | есть (door) |
+| `c.memset` | call | 1 | `kernel/memory.lm2:21` | C_RETURNS | 7 | есть (door) |
+| `c.nanosleep` | call | 1 | `kernel/platform.lm2:205` | C_RETURNS | 0 | есть (door) |
+| `c.opendir` | call | 1 | `kernel/platform.lm2:82` | C_RETURNS | 0 | есть (door) |
+| `c.printf` | call | 2 | `kernel/platform.lm2:29`; `kernel/platform.lm2:105` | C_RETURNS | 0 | есть (door) |
+| `c.pthread_create` | call | 1 | `kernel/platform.lm2:219` | C_RETURNS | 0 | есть (door) |
+| `c.pthread_join` | call | 1 | `kernel/platform.lm2:226` | C_RETURNS | 0 | есть (door) |
+| `c.pthread_self` | call | 1 | `kernel/platform.lm2:181` | C_RETURNS | 0 | есть (door) |
+| `c.pthread_t` | type | 5 | `kernel/platform.lm2:211`; `kernel/platform.lm2:218`; `kernel/platform.lm2:225` | FOREIGN_TYPES | 0 | нет: значение или тип |
+| `c.puts` | call | 1 | `kernel/platform.lm2:19` | C_RETURNS | 0 | есть (door) |
+| `c.readdir` | call | 1 | `kernel/platform.lm2:94` | C_RETURNS | 0 | есть (door) |
+| `c.rewind` | call | 1 | `kernel/platform.lm2:59` | C_RETURNS | 1 | есть (door) |
+| `c.sched_yield` | call | 1 | `kernel/platform.lm2:197` | C_RETURNS | 0 | есть (door) |
+| `c.stderr` | value | 1 | `kernel/platform.lm2:21` | C_CONSTANTS | 2 | нет: значение или тип |
+| `c.strcmp` | call | 1 | `kernel/memory.lm2:36` | C_RETURNS | 4 | есть (door) |
+| `c.strlen` | call | 1 | `kernel/memory.lm2:42` | C_RETURNS | 1 | есть (door) |
+| `c.time_t` | type | 1 | `kernel/platform.lm2:203` | FOREIGN_TYPES | 0 | нет: значение или тип |
+| `c.timespec` | type | 4 | `kernel/platform.lm2:186`; `kernel/platform.lm2:202` | FOREIGN_TYPES | 0 | нет: значение или тип |
 
 Не описаны таблицами переводчика (0): нет.
 
@@ -180,7 +182,7 @@ CORE §0.4 описывает тринадцать компонентов. Ко�
 
 ## 6. Служебные ограничения сверки
 
-- Снимок каталога — результат одного запроса (ревизия `ca78a939…`); при изменении черновика его надо повторить.
+- Сверка — по результату запроса к каталогу, пересобранному Opus (ревизия `a0224843c…`); при изменении черновика её надо повторить.
 - Цифры «ссылок» — число вхождений в тексте замыкания; это не число вызовов в исполнении.
 - Компонент файла один, кроме `tests/base.lm2` и `tests/acceptance.lm2` (проверка нескольких компонентов); соответствие — по группам и комментариям файлов.
 
@@ -190,6 +192,6 @@ CORE §0.4 описывает тринадцать компонентов. Ко�
 2. **Символы без описания: нет.** Все 56 имён замыкания описаны таблицами переводчика или объявлены в черновике.
 3. **Файлы вне CORE §0.4 — решено** (Opus, пункт 3): `kernel/clock.lm2`, `manager.lm2`, `manager_running.lm2`, `platform.lm2`, `process_deadline.lm2`, `running_lane.lm2`, `running_work.lm2` и `tests/running.lm2` относятся к `thread`; группа `ref` платформы (память) — к `arena`.
 4. **Типы C в замыкании (12 вхождений).** Объявления и приведения типов C — в файлах: `kernel/platform.lm2` (12). Они нужны приёмнику `cdoor` на этапе 3; по [таблице приёмки первого пункта](../first-item/ACCEPTANCE-LEDGER.md) H30 `@c.` остались в `platform.lm2`, тип `LmxCallback` объявляется в обёртке Platform.
-5. **Каталог lmx-dev.** Текущий каталог (ревизия `ebe18253…`) помечает 59 путей устаревшими; door-строк сейчас нет. Сверка выполнена со снимком ревизии `ca78a939…`. Пересборку (`catalogue_build`, статическую, точка входа `DraftAcceptance\run`) запускает Opus; после его сигнала сверка повторяется по новому каталогу, включая `opendir`, `readdir`, `closedir`.
+5. **Каталог lmx-dev — пересобран** (Opus; ревизия `a0224843c…`): 6 устаревших путей, все вне замыкания (`kernel-draft/kernel/gate.lm2`, `kernel-draft/tests/gate.lm2`, `lmx-dev/gate/`). Сверка в разделе 4 сделана по этой ревизии.
 6. **Win-ветви (11 имён)** проверяются только на Windows короткими сборками; в первой сборке на linux они не участвуют.
 

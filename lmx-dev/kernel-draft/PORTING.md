@@ -262,39 +262,31 @@ slot, другой отправитель и другой тип code не пр�
 становится её владельцем и не освобождает её при закрытии своего Message. R0 подчиняется тому
 же правилу. Достаточное время жизни внешних ссылок проверяется до публикации переноса.
 
-`independent` задаёт нулевой структурный parent корня ветви; `immutable` запрещает изменение.
-Комбинация удерживает каждое созданное вхождение до уничтожения его арены, в том числе после
-потери обычной ссылки из окружающего графа. Проверка этой комбинации не заменяется проверкой
-простого разделения TYPE/name context между родителем и ребёнком.
+`independent` — Structure чистого графа с `parent = 0`, `immutable` — второе написанное слово; вечная ветвь — только оба слова
+в любом порядке ([Б4](../../design/plan-first-item/CONTRACTS-B.md#b4-eternal)). Слова читает `Retention\written\words(arena;
+record; passed)`: подъём по `parent` до `independent`, имена через `Names\structure\find`, слова вне `independent` несёт
+аргумент `passed`. Таблицы модификаторов, описи интервалов и поля «вечности» в дескрипторе типа в ядре нет.
 
-`Retention\qualified\keep` получает уже семантически допущенную ветвь и сохраняет
-физическую опись её значений и raw spans в обычных `RetentionProofFields` и
-`RetentionVisitFields`. Collector отмечает чанки по сохранённым `value`/`bytes`; он не
-обходит ветвь повторно и не читает TYPE из её raw backing. Само построение физической описи не доказывает квалификацию:
-полный semantic qualifier, модели и все consumers допуска остаются отдельной работой.
-Source-to-copy map физического переноса также не заменяет семантику полного merge.
+Вечная цепочка. Арена держит вторую цепочку чанков (`eternal_first`, `eternal_last`); пока открыт прогон
+(`Retention\run\open/close`, счётчик `arena\run`), память берётся из неё. Сборщик обходит только свою цепочку:
+`Collection\span\find` и `Collection\membership\swept` решают, что значение судится, остальное не судится и не читается.
+`Arena\span\owns` покрывает обе цепочки (`Arena\chain\holds`); присоединение арены переносит обе. Изменяющие методы
+ядра не проверяют неизменяемость ([9.3.2](../../html/LMX_semantics.en.md#qualification)); `Retention\sealing\check(arena;
+branch)` — обход замыкания ветви, который доказывает, что ни одна достижимая запись не лежит в сметаемой цепочке (отсутствующие
+записи освобождены), и нужен тестам, а не защите.
 
-Чужая допущенная ветвь определяется по неизменяемой описи интервалов и сохранённому
-`Visit.description`; поиск не читает изменяемую цепь чужих чанков или префикс payload.
-Локальная классификация владельца и канонические TYPE имеют свои пути. Graph slot/copy,
-Array assign/resize/reserve и новые name/declaration записи проверяют уже допущенную
-неизменяемость, включая адреса внутри backing. Производный native CODE cache остаётся
-отдельной изменяемой таблицей; его body читается как снимок, без затвора.
-Эти guards не являются общим source qualifier или физической защитой страниц памяти.
+Перенос графа. `GraphTransfer\request\copy` и `Child\source\create` получают временный список `eternal_roots` — корни
+вечных ветвей, пройденных обходчиком. Сессия разворачивает его один раз (`GraphTransfer\eternal\expand`) и решает по нему
+одно: значение такой ветви разделяется по ссылке (`GraphTransfer\known\eternal`), а не копируется; значение другой арены цепочки
+разделяется по ссылке и без списка. Смена родителя и приём письма списка не берут. Копии для merge строятся внутри прогона арены
+назначения. Это внутренний механизм переноса; его имя не переопределяет языковой `copy`.
 
-`GraphTransfer\request\copy` строит глубокую копию поддержанного физического среза для
-конструирования merge: один map сохраняет циклы и sharing, переносит lexical parents,
-имена, declaration slots и native entries, восстанавливает указатели внутрь backing.
-Обычная retained-ветвь остаётся по исходному адресу. Это внутренний механизм переноса;
-его имя не переопределяет языковой `copy`, который читает граф с сохранением parent.
-
-`Reparent\pair\preflight/prepare` проверяет перенос Thread с потомками и подготавливает
-потерянные допустимые ссылки до изменения parent/membership. Отдельные
-`Reparent\external\preflight/prepare` материализуют допущенные внешние immutable-ветви
-для внешней границы. Для plain Message используются `Reparent\message\preflight/prepare`
-с явным view текущего Thread: он даёт известное происхождение внешней ветви. Это не
-глобальная таблица владельцев и не wire encoding; физический указатель на Thread и
-неизвестная mutable-ветвь на внешней границе получают отказ.
+Смена родителя. `Reparent\pair\preflight/prepare` проверяет перенос Thread с потомками и готовит копии до изменения
+parent/membership: ядро находит достигнутое значение, владелец которого выпадает из предложенной цепочки предков (единица —
+достигнутое значение; в правильной программе это ровно используемые вечные ветви). Копии ложатся в прогон промежуточной арены,
+которую `Ownership\pair\attach` присоединяет к арене назначения целиком. `Reparent\external\...` и
+`Reparent\message\...` (с явным view текущего Thread) — те же `operation\run` для внешней границы и для plain Message;
+это не глобальная таблица владельцев и не wire encoding.
 
 ## Группы DATA и границы языка
 
@@ -328,7 +320,7 @@ Array assign/resize/reserve и новые name/declaration записи пров
 | `lmx_platform.lm2`: `lmx_platform_deadline_arm/disarm/body` | `CreateEventW`, `CreateThread`, `WaitForSingleObject(event, wait_ms)` | mutex, condition, `pthread_cond_timedwait` | `ProcessDeadline\bound\arm/disarm`, `execution\watch`: поток через `Platform\carrier/launch/joining`, атомарный флаг `signaled`, цикл `Platform\pause\milliseconds` не длиннее 10 мс. Mutex, condition, событие и абсолютное время не переносятся: замок есть только у почты (OPUS-PLAN-FIRST-B4-20261206-S15) |
 | `lmx_manager_running_lane.lm2`: `thread_start`, `thread_join`, `thread_id` | `CreateThread`, `WaitForSingleObject` + `CloseHandle`, `GetCurrentThreadId` | `pthread_create`, `pthread_join`, `pthread_self` | `Platform\launch\start`, `Platform\joining\join`, `Platform\thread\id`; хранилище дескриптора даёт `Platform\carrier\create` |
 | `lmx_manager_running_lane.lm2`: `thread_running` | `WaitForSingleObject(handle, 0) = WAIT_TIMEOUT` | флаг завершения под mutex | `RunningWork\value\running`: атомарный `finished` с acquire, запись `status`, затем `finished` с release |
-| `lmx_manager_running_lane.lm2`: `pause_ms`; `lmx_manager_running.lm2`: `lane_pause` | `Sleep` | `nanosleep` | `Platform\pause\milliseconds` (ноль миллисекунд уступает процессор через `Platform\running\yield`) |
+| `lmx_manager_running_lane.lm2`: `pause_ms`; `lmx_manager_running.lm2`: `lane_pause` | `Sleep` | `nanosleep` | `Platform\pause\milliseconds` (win: `Sleep(ms)`, нуль уступает процессор сам; default: ноль идёт через `Platform\running\yield`, повтор после `EINTR`) |
 | `lmx_manager_running.lm2`: `lane_start/reap/join` | `CreateThread` на запись расписания, `WaitForSingleObject(lane, 0)` | `pthread_*` | расписание и справедливый обход остались в `manager_running.lm2` и `running_lane.lm2`, поток исполнения — `RunningWork` |
 | `lmx_root.lm2`: `lmx_root_os_cwd` | `_getcwd` (`<direct.h>`) | `getcwd` (`<unistd.h>`) | `Platform\directory\current` |
 | `lmx_root.lm2`: `lmx_root_os_mkdir` | `_mkdir` | `mkdir` | в черновике не используется; прежний механизм не потерян, он ждёт потребителя (каталог журнала хоста) |
@@ -337,10 +329,50 @@ Array assign/resize/reserve и новые name/declaration записи пров
 являются макросами C, и поля с такими именами не компилируются. Поля графа называются по-прежнему `code`, `stdout`,
 `stderr` (три используемых поля exit); имена членов C — только запись нативного вида.
 
+<a id="reconciliation-gamma"></a>
+## Сверка Г: расположение каждого пункта 25 модулей
+
+Часть Г первого пункта плана ([work_plan.md](../../work_plan.md#first-item-draft-final), шаг 4): «расхождения записать в опись и
+исправить либо поставить в очередь с причиной». Обзор Haiku
+([draft-25-modules-review-20261206.md](../redesign/haiku/draft-25-modules-review-20261206.md), раздел 5.2, A1–A11) сверял черновик
+**до правок части Б**; каждая его строка `changed` и `not carried` перепроверена по текущим файлам. Расположение каждой из
+**353** строк записано в приложении [PORTING-RECONCILIATION.md](PORTING-RECONCILIATION.md) (по модулям, одна таблица на прежний
+файл): `carried` 8, `changed` 122, `dropped` 107, `queued` 116, `needed-now` 0.
+
+**Нужного сейчас, но отсутствующего механизма нет.** Каждый `Модуль\группа\метод`, названный в приложении, существует в
+текущем черновике (проверено по разбору всего замыкания: 143 из 145 путей; остальные два — шаблон в тексте и устаревшее имя
+`Retention\qualified\keep`, названное как устаревшее). Отсутствующие места обзора записаны так: активационная цепочка, места
+вызова, кадры графа и семейство отчётов `executor` — `queued` на этап 4 или 5 (черновику они не нужны: ни код, ни проверка их
+не вызывают); ветвь Windows есть в `platform.lm2` (часть Б2); `Deliver\` проверяется в `tests/mail.lm2`, а не «не проверяется»,
+как сказано в обзоре, нет только вызывающего `Deliver\hop\send` (очередь, этап 5).
+
+**Исправлено в этом проходе.** Раздел «`independent: immutable` и время жизни» описывал опись интервалов и
+`Retention\qualified\keep`, которых после Б4 нет: переписан по вечной цепочке, `Retention\sealing\check` и списку `eternal_roots`.
+Строка о паузе в таблице платформы называла `Platform\running\yield` для обеих ветвей: у ветви `win` нуль-пауза — сам `Sleep(0)`.
+Опись `module-ledger.json`: компоненты часов и платформы (`clock`, `platform`), полные `old_symbols` пяти прежних файлов, строка
+донора `lmx_deliver.lm1`. `ExecutorMail\envelope\create` проверяет принадлежность `payload` арене так же, как
+`arguments\create` проверяет `environment`: сообщение публикуется и освобождается вместе с ареной, это предусловие механизма.
+
+**Решения, которых ждут строки.** Для 74 строк в черновике нет нормы из списка причин: поведение
+изменено самим черновиком, и вопрос один на класс.
+
+| Класс | Вопрос | Строк |
+| --- | --- | ---: |
+| R1 | добавленная проверка: защитная (граница Б4.9) или требуемая языком | 15 |
+| R2 | значение результата: прежние коды состояния против 0/ненуль и значений области | 13 |
+| R3 | поведение изменено черновиком без нормы: оставить или вернуть прежнее | 26 |
+| R5 | прежний пункт без вызывающих в черновике: нести или снять | 5 |
+| R6 | контракт сбоя при закрытии, освобождении и join | 15 |
+
+Остальные `queued` — очередь по этапам плана с причиной в самой строке.
+
 ## Полная опись
 
 JSON содержит все **78 runtime-модулей**, включая пока не описанные части parser, binding,
-interpreter, translator и conversion. Поле `counts` пересчитывается из строк описи.
+interpreter, translator и conversion, и строку донора маршрутизации `lmx_deliver.lm1` (79 строк; `counts.runtime_modules` = 78,
+`counts.routing_donor_rows` = 1). Поле `counts` пересчитывается из строк описи. Компоненты `lmx_clock.lm2` и `lmx_platform.lm2`
+записаны как `clock` и `platform`, а не `thread`; `old_symbols` прежних файлов часов, платформы, запуска, очереди хода и
+создания ребёнка перечисляют все их вызываемые функции.
 `PARTIAL` у новых механизмов фиксирует написанные алгоритмы и точные API; завершение старого
 модуля требует сопоставления поведения и результата принимающей проверки. Записи parser,
 binding, interpreter и translator сохраняют отдельные открытые обязанности.

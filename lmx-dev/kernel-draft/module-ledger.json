@@ -108,7 +108,9 @@
     "NEEDS_MAP": "The proposed owner is a filename-based planning suggestion, not a verified mapping."
   },
   "counts": {
-    "modules": 78,
+    "modules": 79,
+    "runtime_modules": 78,
+    "routing_donor_rows": 1,
     "selfbuild_modules": 76,
     "changed_common_modules": 32,
     "additional_runtime_modules": [
@@ -117,12 +119,12 @@
     ],
     "base_stage_verified_locators": 36,
     "transfer": {
-      "OPEN": 50,
-      "PARTIAL": 28
+      "OPEN": 49,
+      "PARTIAL": 30
     },
     "mapping": {
-      "MAPPED": 31,
-      "NEEDS_MAP": 47
+      "NEEDS_MAP": 45,
+      "MAPPED": 34
     }
   },
   "historical_build_scope": {
@@ -1636,8 +1638,12 @@
         "ownership"
       ],
       "old_symbols": [
+        "lmx_child_create_profiled",
         "lmx_child_create",
+        "lmx_child_reserve_profiled",
         "lmx_child_reserve",
+        "lmx_child_thread",
+        "lmx_child_service",
         "lmx_child_publish_prepared",
         "lmx_child_drop_prepared",
         "lmx_child_handoff"
@@ -1676,13 +1682,32 @@
       "source": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_clock.lm2",
       "source_blob": "529d95ea5f469476e221043aeb24f3c9e362cf91",
       "transfer_state": "OPEN",
-      "mapping_state": "NEEDS_MAP",
+      "mapping_state": "MAPPED",
       "proposed_components": [
-        "thread"
+        "clock"
       ],
-      "old_symbols": [],
-      "draft_apis": [],
-      "note": "Механизмы Message/Thread и их владельцев сверяются отдельно по PORTING.md; до функциональной приёмки перенос модуля остаётся OPEN.",
+      "old_symbols": [
+        "lmx_clock_now",
+        "lmx_clock_ticks",
+        "lmx_clock_elapsed",
+        "lmx_clock_since",
+        "lmx_clock_word",
+        "lmx_clock_half",
+        "lmx_deadline_passed",
+        "lmx_deadline_wait"
+      ],
+      "draft_apis": [
+        "Clock\\wide\\now",
+        "Clock\\ticks\\now",
+        "Clock\\elapsed\\between",
+        "Clock\\since\\read",
+        "Clock\\word\\now",
+        "Clock\\word\\half",
+        "Clock\\deadline\\passed",
+        "Clock\\waiting\\milliseconds",
+        "Clock\\stamp_age\\read"
+      ],
+      "note": "Часы перенесены в `clock.lm2` с тем же поведением (`carried` целиком, 8 из 8 прежних функций). Компонент — `clock`, не `thread`; `transfer_state` остаётся OPEN до функциональной приёмки модуля целиком.",
       "module": "lmx_clock.lm2",
       "tree_path": "src/l2src/lmx_clock.lm2",
       "source_sha256": "ff67fb529a133219b0b70013ca2389a576311bed4179a57873e9d7234c678fcc",
@@ -1708,6 +1733,37 @@
         "source_blob": "529d95ea5f469476e221043aeb24f3c9e362cf91"
       },
       "thread_workstream": true
+    },
+    {
+      "module": "lmx_deliver.lm1",
+      "source": "dev/l2src_sandbox/lmx_deliver.lm1",
+      "source_blob": "c4c7259e3ffa33d4b150a6c723d995104c3af583",
+      "source_sha256": "c337e1e042b263c89b18d3757b21f041379a9cd6cf5219bfd84994d7bda1b099",
+      "source_lines": 72,
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
+      "proposed_components": [
+        "deliver"
+      ],
+      "old_symbols": [
+        "lmx_deliver_child_on_path",
+        "lmx_deliver_step",
+        "lmx_deliver_hop"
+      ],
+      "draft_apis": [
+        "Deliver\\path\\child",
+        "Deliver\\route\\step",
+        "Deliver\\hop\\send"
+      ],
+      "header_producer": {
+        "source": "dev/pointer_forms/sonnet/s5/tools/build.lm2",
+        "source_blob": "1bbae95a31fad86ceb05bb1689b46dbd9ae6a299",
+        "symbol": "decl_deliver",
+        "lines": "2096-2100"
+      },
+      "draft_component": "kernel/deliver.lm2",
+      "routing_donor": true,
+      "note": "Донор маршрутизации на L1 (не оверлей, парного .lm2 нет); договор записан в `routing_donors`. Три функции перенесены с изменениями: защита от цикла в `path\\child`, проверка типа Thread в `route\\step`, равенство арен, слот расписания получателя и поле DATA донора в `hop\\send`. Шесть define заголовка перенесены с теми же значениями; `decl_deliver` (заголовок C) не переносится. Самопроверка прежнего файла (20 проверок) не перенесена: расположение — PORTING.md, раздел «Сверка Г»."
     },
     {
       "source": "selfbuild/src/l2src/lmx_gc.lm2",
@@ -2183,6 +2239,12 @@
         "running_lane"
       ],
       "old_symbols": [
+        "lmx_manager_running_lane_pause",
+        "lmx_manager_running_lane_start",
+        "lmx_manager_running_lane_reap",
+        "lmx_manager_running_lane_join",
+        "lmx_manager_running_posix_start",
+        "lmx_manager_running_body",
         "lmx_manager_running_init",
         "lmx_manager_running_add",
         "lmx_manager_running_take",
@@ -2239,6 +2301,13 @@
         "running_work"
       ],
       "old_symbols": [
+        "lmx_manager_running_lane_ended",
+        "lmx_manager_running_pause_ms",
+        "lmx_manager_running_thread_start",
+        "lmx_manager_running_thread_running",
+        "lmx_manager_running_thread_join",
+        "lmx_manager_running_thread_id",
+        "lmx_mgr_work_posix_start",
         "lmx_mgr_work_entry"
       ],
       "draft_apis": [
@@ -2359,14 +2428,26 @@
     {
       "source": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_platform.lm2",
       "source_blob": "a5f5fe9b35f5c553accf6cc99e3111822b86c9a0",
-      "transfer_state": "OPEN",
-      "mapping_state": "NEEDS_MAP",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
       "proposed_components": [
-        "thread"
+        "platform"
       ],
-      "old_symbols": [],
-      "draft_apis": [],
-      "note": "Механизмы Message/Thread и их владельцев сверяются отдельно по PORTING.md; до функциональной приёмки перенос модуля остаётся OPEN.",
+      "old_symbols": [
+        "lmx_platform_clock_read",
+        "lmx_platform_deadline_arm",
+        "lmx_platform_deadline_disarm",
+        "lmx_platform_deadline_body",
+        "lmx_platform_deadline_abs",
+        "lmx_platform_deadline_start"
+      ],
+      "draft_apis": [
+        "Platform\\clock\\read",
+        "ProcessDeadline\\bound\\arm",
+        "ProcessDeadline\\value\\disarm",
+        "ProcessDeadline\\execution\\watch"
+      ],
+      "note": "Ветви `os:` прежнего модуля собраны в `platform.lm2` (win и default, цель перевода задана явно, часть Б2); `lmx_platform_clock_read` -> `Platform\\clock\\read`; срок процесса (`deadline_arm/disarm/body`) -> `ProcessDeadline\\...` на потоке `Platform\\launch/joining` и атомарном флаге. Mutex, условие, событие и абсолютное время не переносятся (часть Б1: замок есть только у почты); `deadline_abs` и `deadline_start` отброшены по тому же правилу. Карта прежних ветвей: PORTING.md, раздел «Платформа: ветви os».",
       "module": "lmx_platform.lm2",
       "tree_path": "src/l2src/lmx_platform.lm2",
       "source_sha256": "c7cf94735b73eb1adb162b3f8feb72edf792de5095ff6f6c5c89cc9b7d7ddd4e",
@@ -2964,6 +3045,9 @@
       ],
       "old_symbols": [
         "lmx_turn_outcome",
+        "lmx_turn_cycle_reading",
+        "lmx_turn_end",
+        "lmx_turn_boundary_fail",
         "lmx_turn_end_status"
       ],
       "draft_apis": [

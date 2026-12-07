@@ -1,0 +1,590 @@
+# text_hash_extra:libunibreak — справка по методам
+
+Закреплённая версия исходников: `8.0`. Лицензия: Zlib AND Unicode-3.0.
+
+После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+
+<a id="method-capi_b48deb2d01ed6ab5"></a>
+## `init_graphemebreak`
+
+### Аргументы
+
+Без аргументов.
+
+```c
+void init_graphemebreak ( void )
+```
+
+Инициализирует внутренние компоненты wordbreak. В настоящее время он ничего не делает, но может это сделать в будущем.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+text\unicode\libunibreak\init_graphemebreak()
+```
+
+У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+
+Источник: [graphemebreak.c:73](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/graphemebreak.c#L73) · [graphemebreak.h:61](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/graphemebreak.h#L61)
+
+
+<a id="method-capi_d24606064a58768e"></a>
+## `init_linebreak`
+
+### Аргументы
+
+Без аргументов.
+
+```c
+void init_linebreak ( void )
+```
+
+Ничего не делает. Это сохранено для двоичной совместимости.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+text\unicode\libunibreak\init_linebreak()
+```
+
+У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+
+Источник: [linebreak.c:545](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.c#L545) · [linebreak.h:65](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L65)
+
+
+<a id="method-capi_4de5968266451706"></a>
+## `init_wordbreak`
+
+### Аргументы
+
+Без аргументов.
+
+```c
+void init_wordbreak ( void )
+```
+
+Инициализирует внутренние компоненты wordbreak. В настоящее время он ничего не делает, но может это сделать в будущем.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+text\unicode\libunibreak\init_wordbreak()
+```
+
+У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+
+Источник: [wordbreak.c:59](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/wordbreak.c#L59) · [wordbreak.h:64](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/wordbreak.h#L64)
+
+
+<a id="method-capi_2478e5bc67112c89"></a>
+## `is_line_breakable`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `char1` | `utf32_t` | первый символ Юникода |
+| `char2` | `utf32_t` | второй символ Юникода |
+| `lang` | `const char *` | язык ввода |
+
+```c
+int is_line_breakable ( utf32_t char1 , utf32_t char2 , const char * lang )
+```
+
+Сообщает, может ли произойти разрыв строки между двумя символами Юникода. Это function-оболочка, предоставляющая простой интерфейс. Вообще говоря, вместо этого лучше использовать #set_linebreaks_utf32, поскольку сложные случаи совмещения знаков, пробелов и т. д. не могут быть корректно обработаны.
+
+**Результат:** один из #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK,
+#LINEBREAK_NOBREAK или #LINEBREAK_INSIDEACHAR
+
+**Форма вызова:**
+
+```lm2
+text\unicode\libunibreak\is_line_breakable(char1 := input_char1; char2 := input_char2; lang := input_lang)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [linebreak.c:1643](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.c#L1643) · [linebreak.h:76](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L76)
+
+
+<a id="method-capi_bb669dd7d9c42054"></a>
+## `set_graphemebreaks_utf16`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `s` | `const utf16_t *` | [in] ввод UTF-16 string |
+| `len` | `size_t` | [in] длина входа |
+| `lang` | `const char *` | [in] язык ввода (зарезервирован для использования в будущем) |
+| `brks` | `char *` | [out] pointer на выходные данные прерывания, содержащие #GRAPHEMEBREAK_BREAK или #GRAPHEMEBREAK_NOBREAK. Первый элемент выходного array предназначен для разрыва после первого символа, pointer должен указывать на array, содержащий как минимум столько элементов, сколько символов в string. |
+
+```c
+void set_graphemebreaks_utf16 ( const utf16_t * s , size_t len , const char * lang , char * brks )
+```
+
+Устанавливает информацию о разрыве графемы для входной string UTF-16 .
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+text\unicode\libunibreak\set_graphemebreaks_utf16(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [graphemebreak.c:335](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/graphemebreak.c#L335) · [graphemebreak.h:64](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/graphemebreak.h#L64)
+
+
+<a id="method-capi_984d1a666f433106"></a>
+## `set_graphemebreaks_utf32`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `s` | `const utf32_t *` | [in] ввод UTF-32 string |
+| `len` | `size_t` | [in] длина входа |
+| `lang` | `const char *` | [in] язык ввода (зарезервирован для использования в будущем) |
+| `brks` | `char *` | [out] pointer на выходные данные прерывания, содержащие #GRAPHEMEBREAK_BREAK или #GRAPHEMEBREAK_NOBREAK. Первый элемент выходного array предназначен для разрыва после первого символа, pointer должен указывать на array, содержащий как минимум столько элементов, сколько символов в string. |
+
+```c
+void set_graphemebreaks_utf32 ( const utf32_t * s , size_t len , const char * lang , char * brks )
+```
+
+Устанавливает информацию о разрыве графемы для входной string UTF-32 .
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+text\unicode\libunibreak\set_graphemebreaks_utf32(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [graphemebreak.c:356](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/graphemebreak.c#L356) · [graphemebreak.h:66](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/graphemebreak.h#L66)
+
+
+<a id="method-capi_b891eef88b9d3255"></a>
+## `set_graphemebreaks_utf8`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `s` | `const utf8_t *` | [in] ввод UTF-8 string |
+| `len` | `size_t` | [in] длина входа |
+| `lang` | `const char *` | [in] язык ввода (зарезервирован для использования в будущем) |
+| `brks` | `char *` | [out] pointer на выходные данные прерывания, содержащие #GRAPHEMEBREAK_BREAK или #GRAPHEMEBREAK_NOBREAK. Первый элемент выходного array предназначен для разрыва после первого символа, pointer должен указывать на array, содержащий как минимум столько элементов, сколько символов в string. |
+
+```c
+void set_graphemebreaks_utf8 ( const utf8_t * s , size_t len , const char * lang , char * brks )
+```
+
+Устанавливает информацию о разрыве графемы для входной string UTF-8 .
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+text\unicode\libunibreak\set_graphemebreaks_utf8(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [graphemebreak.c:314](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/graphemebreak.c#L314) · [graphemebreak.h:62](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/graphemebreak.h#L62)
+
+
+<a id="method-capi_f06785d5966c5853"></a>
+## `set_linebreaks_utf16`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `s` | `const utf16_t *` | [in] ввод UTF-16 string |
+| `len` | `size_t` | [in] длина входа |
+| `lang` | `const char *` | [in] язык ввода |
+| `brks` | `char *` | [out] pointer на выходные данные прерывания, содержащие #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK или #LINEBREAK_INSIDEACHAR |
+
+```c
+void set_linebreaks_utf16 ( const utf16_t * s , size_t len , const char * lang , char * brks )
+```
+
+Устанавливает информацию о разрыве строки для входной строки UTF-16 .
+
+**Native result:** `void`.
+
+см.: #set_linebreaks для примечания о `lang.`.
+
+**Форма вызова:**
+
+```lm2
+text\unicode\libunibreak\set_linebreaks_utf16(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [linebreak.c:1578](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.c#L1578) · [linebreak.h:68](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L68)
+
+
+<a id="method-capi_f8eac6bcfe9283d7"></a>
+## `set_linebreaks_utf16_per_code_point`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `s` | `const utf16_t *` | [in] ввод UTF-16 string |
+| `len` | `size_t` | [in] длина входа |
+| `lang` | `const char *` | [in] язык ввода |
+| `brks` | `char *` | [out] pointer на выходные данные прерывания, содержащие #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK |
+
+```c
+size_t set_linebreaks_utf16_per_code_point ( const utf16_t * s , size_t len , const char * lang , char * brks )
+```
+
+Устанавливает информацию о разрыве строки для входной строки UTF-16 .
+
+**Результат:** Количество заполненных записей в brks. Это равно количеству кодовых точек в исходной string.
+
+см.: #set_linebreaks для примечания о `lang.`.
+
+**Форма вызова:**
+
+```lm2
+text\unicode\libunibreak\set_linebreaks_utf16_per_code_point(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [linebreak.c:1599](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.c#L1599) · [linebreak.h:74](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L74)
+
+
+<a id="method-capi_064a12979df5095d"></a>
+## `set_linebreaks_utf32`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `s` | `const utf32_t *` | [in] ввод UTF-32 string |
+| `len` | `size_t` | [in] длина входа |
+| `lang` | `const char *` | [in] язык ввода |
+| `brks` | `char *` | [out] pointer на выходные данные прерывания, содержащие #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK или #LINEBREAK_INSIDEACHAR |
+
+```c
+void set_linebreaks_utf32 ( const utf32_t * s , size_t len , const char * lang , char * brks )
+```
+
+Устанавливает информацию о разрыве строки для входной строки UTF-32 .
+
+**Native result:** `void`.
+
+см.: #set_linebreaks для примечания о `lang.`.
+
+**Форма вызова:**
+
+```lm2
+text\unicode\libunibreak\set_linebreaks_utf32(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [linebreak.c:1622](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.c#L1622) · [linebreak.h:70](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L70)
+
+
+<a id="method-capi_ca52386c878ed1f0"></a>
+## `set_linebreaks_utf8`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `s` | `const utf8_t *` | [in] ввод UTF-8 string |
+| `len` | `size_t` | [in] длина входа |
+| `lang` | `const char *` | [in] язык ввода |
+| `brks` | `char *` | [out] pointer на выходные данные прерывания, содержащие #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK или #LINEBREAK_INSIDEACHAR |
+
+```c
+void set_linebreaks_utf8 ( const utf8_t * s , size_t len , const char * lang , char * brks )
+```
+
+Устанавливает информацию о разрыве строки для входной строки UTF-8 .
+
+**Native result:** `void`.
+
+см.: #set_linebreaks для примечания о `lang.`.
+
+**Форма вызова:**
+
+```lm2
+text\unicode\libunibreak\set_linebreaks_utf8(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [linebreak.c:1534](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.c#L1534) · [linebreak.h:66](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L66)
+
+
+<a id="method-capi_db82fc500e67e2c2"></a>
+## `set_linebreaks_utf8_per_code_point`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `s` | `const utf8_t *` | [in] ввод UTF-8 string |
+| `len` | `size_t` | [in] длина входа |
+| `lang` | `const char *` | [in] язык ввода |
+| `brks` | `char *` | [out] pointer на выходные данные прерывания, содержащие #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK |
+
+```c
+size_t set_linebreaks_utf8_per_code_point ( const utf8_t * s , size_t len , const char * lang , char * brks )
+```
+
+Устанавливает информацию о разрыве строки для входной строки UTF-8 .
+
+**Результат:** Количество заполненных записей в brks. Это равно количеству кодовых точек в исходной string.
+
+см.: #set_linebreaks для примечания о `lang.`.
+
+**Форма вызова:**
+
+```lm2
+text\unicode\libunibreak\set_linebreaks_utf8_per_code_point(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [linebreak.c:1555](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.c#L1555) · [linebreak.h:72](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L72)
+
+
+<a id="method-capi_cb2d23e092c29375"></a>
+## `set_wordbreaks_utf16`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `s` | `const utf16_t *` | [in] ввод UTF-16 string |
+| `len` | `size_t` | [in] длина входа |
+| `lang` | `const char *` | [in] язык ввода (зарезервирован для использования в будущем) |
+| `brks` | `char *` | [out] pointer на выходные данные прерывания, содержащие #WORDBREAK_BREAK, #WORDBREAK_NOBREAK или #WORDBREAK_INSIDEACHAR |
+
+```c
+void set_wordbreaks_utf16 ( const utf16_t * s , size_t len , const char * lang , char * brks )
+```
+
+Устанавливает информацию о разбиении на слова для входной string UTF-16 .
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+text\unicode\libunibreak\set_wordbreaks_utf16(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [wordbreak.c:487](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/wordbreak.c#L487) · [wordbreak.h:67](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/wordbreak.h#L67)
+
+
+<a id="method-capi_7f28fbd1caf64b93"></a>
+## `set_wordbreaks_utf32`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `s` | `const utf32_t *` | [in] ввод UTF-32 string |
+| `len` | `size_t` | [in] длина входа |
+| `lang` | `const char *` | [in] язык ввода (зарезервирован для использования в будущем) |
+| `brks` | `char *` | [out] pointer на выходные данные прерывания, содержащие #WORDBREAK_BREAK, #WORDBREAK_NOBREAK или #WORDBREAK_INSIDEACHAR |
+
+```c
+void set_wordbreaks_utf32 ( const utf32_t * s , size_t len , const char * lang , char * brks )
+```
+
+Устанавливает информацию о разбиении на слова для входной string UTF-32 .
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+text\unicode\libunibreak\set_wordbreaks_utf32(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [wordbreak.c:507](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/wordbreak.c#L507) · [wordbreak.h:69](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/wordbreak.h#L69)
+
+
+<a id="method-capi_970608ec0995ecb6"></a>
+## `set_wordbreaks_utf8`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `s` | `const utf8_t *` | [in] ввод UTF-8 string |
+| `len` | `size_t` | [in] длина входа |
+| `lang` | `const char *` | [in] язык ввода (зарезервирован для использования в будущем) |
+| `brks` | `char *` | [out] pointer на выходные данные прерывания, содержащие #WORDBREAK_BREAK, #WORDBREAK_NOBREAK или #WORDBREAK_INSIDEACHAR |
+
+```c
+void set_wordbreaks_utf8 ( const utf8_t * s , size_t len , const char * lang , char * brks )
+```
+
+Устанавливает информацию о разбиении на слова для входной string UTF-8 .
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+text\unicode\libunibreak\set_wordbreaks_utf8(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [wordbreak.c:467](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/wordbreak.c#L467) · [wordbreak.h:65](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/wordbreak.h#L65)
+
+
+<a id="method-capi_1e391efbb488d9ac"></a>
+## `ub_bsearch`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ch` | `utf32_t` | Параметр исходного C-объявления. |
+| `ptr` | `const void *` | Параметр исходного C-объявления. |
+| `count` | `size_t` | Параметр исходного C-объявления. |
+| `size` | `size_t` | Параметр исходного C-объявления. |
+
+```c
+inline const void * ub_bsearch ( utf32_t ch , const void * ptr , size_t count , size_t size )
+```
+
+**Native result:** `const void *`.
+
+**Форма вызова:**
+
+```lm2
+text\unicode\libunibreak\ub_bsearch(ch := input_ch; ptr := input_ptr; count := input_count; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [unibreakdef.h:65](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.h#L65)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_2853df539df9a409"></a>
+## `ub_get_next_char_utf16`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `sv` | `const void *` | [in] ввод UTF-16 string |
+| `len` | `size_t` | [in] длина string в словах |
+| `ip` | `size_t *` | [in,out] pointer на index |
+
+```c
+utf32_t ub_get_next_char_utf16 ( const void * sv , size_t len , size_t * ip )
+```
+
+Получает следующий символ Юникода в последовательности UTF-16 . index будет увеличен до следующего полного символа, если только конец string не будет достигнут в середине суррогатной пары UTF-16 .
+
+**Результат:** символ Юникода, начинающийся с index; или
+#EOS, если обнаружен конец ввода
+
+**Форма вызова:**
+
+```lm2
+text\unicode\libunibreak\ub_get_next_char_utf16(sv := input_sv; len := input_len; ip := input_ip)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [unibreakdef.c:108](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.c#L108) · [unibreakdef.h:62](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.h#L62)
+
+
+<a id="method-capi_72611734c5fad56d"></a>
+## `ub_get_next_char_utf32`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `sv` | `const void *` | [in] ввод UTF-32 string |
+| `len` | `size_t` | [in] длина string в dwords |
+| `ip` | `size_t *` | [in,out] pointer на index |
+
+```c
+utf32_t ub_get_next_char_utf32 ( const void * sv , size_t len , size_t * ip )
+```
+
+Получает следующий символ Юникода в последовательности UTF-32 . index будет повышен до следующего символа.
+
+**Результат:** символ Юникода, начинающийся с index; или
+#EOS, если обнаружен конец ввода
+
+**Форма вызова:**
+
+```lm2
+text\unicode\libunibreak\ub_get_next_char_utf32(sv := input_sv; len := input_len; ip := input_ip)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [unibreakdef.c:151](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.c#L151) · [unibreakdef.h:63](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.h#L63)
+
+
+<a id="method-capi_32e149b3ccd1c48f"></a>
+## `ub_get_next_char_utf8`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `sv` | `const void *` | [in] ввод UTF-8 string |
+| `len` | `size_t` | [in] длина string в byte |
+| `ip` | `size_t *` | [in,out] pointer на index |
+
+```c
+utf32_t ub_get_next_char_utf8 ( const void * sv , size_t len , size_t * ip )
+```
+
+Прототип function
+
+Получает следующий символ Юникода в последовательности UTF-8 .  index будет увеличен до следующего полного символа, если только конец string не будет достигнут в середине последовательности UTF-8 .
+
+**Результат:** символ Юникода, начинающийся с index; или
+#EOS, если обнаружен конец ввода
+
+**Форма вызова:**
+
+```lm2
+text\unicode\libunibreak\ub_get_next_char_utf8(sv := input_sv; len := input_len; ip := input_ip)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [unibreakdef.c:39](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.c#L39) · [unibreakdef.h:60](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.h#L60) · [unibreakdef.h:61](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.h#L61)

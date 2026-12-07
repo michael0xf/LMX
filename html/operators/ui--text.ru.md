@@ -43,11 +43,11 @@
   ui\microui\mu_input_text(ctx := input_ctx; text := input_text)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:245](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L245)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_9337684adb90e6e7).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_9337684adb90e6e7).
 
 - [`ui\mu_textbox_ex`](../../docs/core_catalog/bindings/ui.lm2#L613)
 
@@ -57,11 +57,11 @@
   ui\microui\mu_textbox_ex(ctx := input_ctx; buf := input_buf; bufsz := input_bufsz; opt := input_opt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:282](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L282)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_e01993f4208da50f).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_e01993f4208da50f).
 
 - [`ui\mu_textbox_raw`](../../docs/core_catalog/bindings/ui.lm2#L597)
 
@@ -71,11 +71,11 @@
   ui\microui\mu_textbox_raw(ctx := input_ctx; buf := input_buf; bufsz := input_bufsz; id := input_id; r := input_r; opt := input_opt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:281](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L281)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_0a03f7d932efd4b6).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_0a03f7d932efd4b6).
 
 - [`ui\nk_edit_buffer`](../../docs/core_catalog/bindings/ui.lm2#L6213)
 
@@ -85,11 +85,11 @@
   ui\nuklear\nk_edit_buffer(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3758](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3758)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d2ba97851c86a56d).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_d2ba97851c86a56d).
 
 - [`ui\nk_edit_focus`](../../docs/core_catalog/bindings/ui.lm2#L6127)
 
@@ -99,11 +99,11 @@
   ui\nuklear\nk_edit_focus(arg1 := input_arg1; flags := input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3759](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3759)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a9757643aafe22a2).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_a9757643aafe22a2).
 
 - [`ui\nk_edit_string`](../../docs/core_catalog/bindings/ui.lm2#L6197)
 
@@ -125,11 +125,11 @@
           if (i > 12) continue;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:3756](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3756) · [calculator.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/calculator.c#L19)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_26512761ebaef3bb).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_26512761ebaef3bb).
 
 - [`ui\nk_edit_string_zero_terminated`](../../docs/core_catalog/bindings/ui.lm2#L6177)
 
@@ -151,11 +151,11 @@
   nk_property_float(ctx, "#x", -100.0f, &offset.x, 100.0f, 5.0f, 0.5f);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:3757](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3757) · [overview.c:962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L962)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5a2d24e97efbe45b).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_5a2d24e97efbe45b).
 
 - [`ui\nk_edit_unfocus`](../../docs/core_catalog/bindings/ui.lm2#L1472)
 
@@ -165,11 +165,11 @@
   ui\nuklear\nk_edit_unfocus(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3760](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3760)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_6ec0df1ca23506cd).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_6ec0df1ca23506cd).
 
 - [`ui\nk_filter_ascii`](../../docs/core_catalog/bindings/ui.lm2#L2665)
 
@@ -179,11 +179,11 @@
   ui\nuklear\nk_filter_ascii(arg1 := input_arg1; unicode := input_unicode)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4623](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4623)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_35acb85a2aa07290).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_35acb85a2aa07290).
 
 - [`ui\nk_filter_binary`](../../docs/core_catalog/bindings/ui.lm2#L2671)
 
@@ -193,11 +193,11 @@
   ui\nuklear\nk_filter_binary(arg1 := input_arg1; unicode := input_unicode)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4628](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4628)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ffcd70ada3b45eba).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_ffcd70ada3b45eba).
 
 - [`ui\nk_filter_decimal`](../../docs/core_catalog/bindings/ui.lm2#L2677)
 
@@ -207,15 +207,15 @@
   ui\nuklear\nk_filter_decimal(arg1 := input_arg1; unicode := input_unicode)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4625](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4625)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8820e8d8ced66def).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_8820e8d8ced66def).
 
 - [`ui\nk_filter_default`](../../docs/core_catalog/bindings/ui.lm2#L2684)
 
-  filter function
+  function фильтра
 
   **Форма вызова:**
 
@@ -223,11 +223,11 @@
   ui\nuklear\nk_filter_default(arg1 := input_arg1; unicode := input_unicode)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4621](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4621) · [nuklear.h:4622](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4622)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_1da694699efe3bde).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_1da694699efe3bde).
 
 - [`ui\nk_filter_float`](../../docs/core_catalog/bindings/ui.lm2#L2690)
 
@@ -237,11 +237,11 @@
   ui\nuklear\nk_filter_float(arg1 := input_arg1; unicode := input_unicode)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4624](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4624)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b5f6b15bd2ddf281).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_b5f6b15bd2ddf281).
 
 - [`ui\nk_filter_hex`](../../docs/core_catalog/bindings/ui.lm2#L2696)
 
@@ -251,11 +251,11 @@
   ui\nuklear\nk_filter_hex(arg1 := input_arg1; unicode := input_unicode)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4626](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4626)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_97472ab0156ec510).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_97472ab0156ec510).
 
 - [`ui\nk_filter_oct`](../../docs/core_catalog/bindings/ui.lm2#L2702)
 
@@ -265,11 +265,11 @@
   ui\nuklear\nk_filter_oct(arg1 := input_arg1; unicode := input_unicode)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4627](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4627)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d96ecb81144363cc).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_d96ecb81144363cc).
 
 - [`ui\nk_strfilter`](../../docs/core_catalog/bindings/ui.lm2#L870)
 
@@ -279,11 +279,11 @@
   ui\nuklear\nk_strfilter(text := input_text; regexp := input_regexp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4078](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4078)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8f8423aaa10bef36).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_8f8423aaa10bef36).
 
 - [`ui\nk_textedit_cut`](../../docs/core_catalog/bindings/ui.lm2#L1758)
 
@@ -293,11 +293,11 @@
   ui\nuklear\nk_textedit_cut(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4641](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4641)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7459266e6222238e).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_7459266e6222238e).
 
 - [`ui\nk_textedit_delete`](../../docs/core_catalog/bindings/ui.lm2#L7528)
 
@@ -307,11 +307,11 @@
   ui\nuklear\nk_textedit_delete(arg1 := input_arg1; where := input_where; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4638](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4638)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_27c184e6037e4752).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_27c184e6037e4752).
 
 - [`ui\nk_textedit_delete_selection`](../../docs/core_catalog/bindings/ui.lm2#L1766)
 
@@ -321,11 +321,11 @@
   ui\nuklear\nk_textedit_delete_selection(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4639](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4639)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_6a3c12cecb190f31).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_6a3c12cecb190f31).
 
 - [`ui\nk_textedit_free`](../../docs/core_catalog/bindings/ui.lm2#L1771)
 
@@ -335,11 +335,11 @@
   ui\nuklear\nk_textedit_free(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4636](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4636)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_291d19503322b363).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_291d19503322b363).
 
 - [`ui\nk_textedit_init`](../../docs/core_catalog/bindings/ui.lm2#L7502)
 
@@ -349,15 +349,15 @@
   ui\nuklear\nk_textedit_init(arg1 := input_arg1; arg2 := input_arg2; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4634](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4634)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ce9959ff7819d8ef).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_ce9959ff7819d8ef).
 
 - [`ui\nk_textedit_init_default`](../../docs/core_catalog/bindings/ui.lm2#L1777)
 
-  text editor
+  текстовый редактор
 
   **Форма вызова:**
 
@@ -365,11 +365,11 @@
   ui\nuklear\nk_textedit_init_default(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4630](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4630) · [nuklear.h:4632](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4632)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7cf94e8ea44d964d).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_7cf94e8ea44d964d).
 
 - [`ui\nk_textedit_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L7541)
 
@@ -379,11 +379,11 @@
   ui\nuklear\nk_textedit_init_fixed(arg1 := input_arg1; memory := input_memory; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4635](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4635)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f7938f3c7cf151cb).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_f7938f3c7cf151cb).
 
 - [`ui\nk_textedit_paste`](../../docs/core_catalog/bindings/ui.lm2#L7489)
 
@@ -393,11 +393,11 @@
   ui\nuklear\nk_textedit_paste(arg1 := input_arg1; arg2 := input_arg2; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4642](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4642)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a87f1069cd500e57).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_a87f1069cd500e57).
 
 - [`ui\nk_textedit_redo`](../../docs/core_catalog/bindings/ui.lm2#L1782)
 
@@ -407,11 +407,11 @@
   ui\nuklear\nk_textedit_redo(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4644](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4644)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_96817f3ca103294e).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_96817f3ca103294e).
 
 - [`ui\nk_textedit_select_all`](../../docs/core_catalog/bindings/ui.lm2#L1787)
 
@@ -421,11 +421,11 @@
   ui\nuklear\nk_textedit_select_all(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4640](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4640)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_701196cbfd3ace0e).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_701196cbfd3ace0e).
 
 - [`ui\nk_textedit_text`](../../docs/core_catalog/bindings/ui.lm2#L7515)
 
@@ -435,11 +435,11 @@
   ui\nuklear\nk_textedit_text(arg1 := input_arg1; arg2 := input_arg2; total_len := input_total_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4637](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4637)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_0c53efc7a041b69c).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_0c53efc7a041b69c).
 
 - [`ui\nk_textedit_undo`](../../docs/core_catalog/bindings/ui.lm2#L1792)
 
@@ -449,11 +449,11 @@
   ui\nuklear\nk_textedit_undo(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4643](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4643)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c56a09053f5761ed).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_c56a09053f5761ed).
 
 ### Подписи и вывод текста
 
@@ -478,11 +478,11 @@
   ui\microui\mu_label(ctx := input_ctx; text := input_text)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:278](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L278)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_7d8e27ce63444cab).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_7d8e27ce63444cab).
 
 - [`ui\mu_text`](../../docs/core_catalog/bindings/ui.lm2#L104)
 
@@ -492,11 +492,11 @@
   ui\microui\mu_text(ctx := input_ctx; text := input_text)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:277](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L277)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_e5782e156d4eac67).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_e5782e156d4eac67).
 
 - [`ui\nk_label`](../../docs/core_catalog/bindings/ui.lm2#L5146)
 
@@ -518,11 +518,11 @@
   #ifdef INCLUDE_STYLE
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:3360](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3360) · [overview.c:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L128)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_cf9b8cffa70c7e72).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_cf9b8cffa70c7e72).
 
 - [`ui\nk_label_colored`](../../docs/core_catalog/bindings/ui.lm2#L4873)
 
@@ -544,11 +544,11 @@
   nk_label_wrap(ctx, "This is another long text to show dynamic window changes on multiline text");
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:3361](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3361) · [overview.c:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L183)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_3a2555cb527745af).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_3a2555cb527745af).
 
 - [`ui\nk_label_colored_wrap`](../../docs/core_catalog/bindings/ui.lm2#L4359)
 
@@ -558,11 +558,11 @@
   ui\nuklear\nk_label_colored_wrap(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3363](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3363)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a896947815831ed7).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_a896947815831ed7).
 
 - [`ui\nk_label_wrap`](../../docs/core_catalog/bindings/ui.lm2#L5959)
 
@@ -584,15 +584,15 @@
   {
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:3362](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3362) · [overview.c:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L188)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_07e12c9c4381649b).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_07e12c9c4381649b).
 
 - [`ui\nk_labelf`](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_45c7b63a64550282)
 
-  **Форма вызова:** variadic arguments require a finite typed specialization
+  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   **Фрагмент исходного примера:**
 
@@ -612,35 +612,35 @@
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:3367](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3367) · [overview.c:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L296)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_45c7b63a64550282).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_45c7b63a64550282).
 
 - [`ui\nk_labelf_colored`](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_57ace5f7d5ee8060)
 
-  **Форма вызова:** variadic arguments require a finite typed specialization
+  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [nuklear.h:3368](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3368)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_57ace5f7d5ee8060).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_57ace5f7d5ee8060).
 
 - [`ui\nk_labelf_colored_wrap`](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_76391607b4a98198)
 
-  **Форма вызова:** variadic arguments require a finite typed specialization
+  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [nuklear.h:3370](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3370)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_76391607b4a98198).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_76391607b4a98198).
 
 - [`ui\nk_labelf_wrap`](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_63eaa9e53fa9bfee)
 
-  **Форма вызова:** variadic arguments require a finite typed specialization
+  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [nuklear.h:3369](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3369)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_63eaa9e53fa9bfee).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_63eaa9e53fa9bfee).
 
 - [`ui\nk_labelfv`](../../docs/core_catalog/bindings/ui.lm2#L6142)
 
@@ -650,11 +650,11 @@
   ui\nuklear\nk_labelfv(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3371](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3371)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_1ca64723801b2bc0).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_1ca64723801b2bc0).
 
 - [`ui\nk_labelfv_colored`](../../docs/core_catalog/bindings/ui.lm2#L6159)
 
@@ -664,11 +664,11 @@
   ui\nuklear\nk_labelfv_colored(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3372](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3372)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_9543c4f00706c5f4).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_9543c4f00706c5f4).
 
 - [`ui\nk_labelfv_colored_wrap`](../../docs/core_catalog/bindings/ui.lm2#L5076)
 
@@ -678,11 +678,11 @@
   ui\nuklear\nk_labelfv_colored_wrap(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3374](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3374)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_3d2d53c19fab1b17).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_3d2d53c19fab1b17).
 
 - [`ui\nk_labelfv_wrap`](../../docs/core_catalog/bindings/ui.lm2#L5501)
 
@@ -692,11 +692,11 @@
   ui\nuklear\nk_labelfv_wrap(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3373](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3373)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8afa410dc11140a2).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_8afa410dc11140a2).
 
 - [`ui\nk_link_label`](../../docs/core_catalog/bindings/ui.lm2#L5179)
 
@@ -718,11 +718,11 @@
           fprintf(stdout, "Colored link pressed!\n");
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:3389](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3389) · [overview.c:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L197)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_568dfb5b2c633ded).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_568dfb5b2c633ded).
 
 - [`ui\nk_link_label_colored`](../../docs/core_catalog/bindings/ui.lm2#L4888)
 
@@ -744,11 +744,11 @@
   nk_widget_disable_begin(ctx);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:3399](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3399) · [overview.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L203)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7ec7098709a3eb58).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_7ec7098709a3eb58).
 
 - [`ui\nk_link_label_styled`](../../docs/core_catalog/bindings/ui.lm2#L3785)
 
@@ -758,11 +758,11 @@
   ui\nuklear\nk_link_label_styled(arg1 := input_arg1; arg2 := input_arg2; title := input_title; align := input_align)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3391](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3391)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_fe74c865ea6def95).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_fe74c865ea6def95).
 
 - [`ui\nk_link_text`](../../docs/core_catalog/bindings/ui.lm2#L4684)
 
@@ -772,11 +772,11 @@
   ui\nuklear\nk_link_text(arg1 := input_arg1; title := input_title; len := input_len; align := input_align)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3388](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3388)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_94c50a73d82209bf).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_94c50a73d82209bf).
 
 - [`ui\nk_link_text_colored`](../../docs/core_catalog/bindings/ui.lm2#L3327)
 
@@ -786,11 +786,11 @@
   ui\nuklear\nk_link_text_colored(arg1 := input_arg1; title := input_title; len := input_len; align := input_align; arg5 := input_arg5)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3398](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3398)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5344749a54a2ff5e).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_5344749a54a2ff5e).
 
 - [`ui\nk_link_text_styled`](../../docs/core_catalog/bindings/ui.lm2#L5683)
 
@@ -800,11 +800,11 @@
   ui\nuklear\nk_link_text_styled(arg1 := input_arg1; arg2 := input_arg2; title := input_title; len := input_len; align := input_align)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3390](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3390)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_1be9400aaee9ee4c).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_1be9400aaee9ee4c).
 
 - [`ui\nk_text`](../../docs/core_catalog/bindings/ui.lm2#L4669)
 
@@ -826,11 +826,11 @@
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:3356](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3356) · [overview.c:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L185)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e17645f86d713037).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e17645f86d713037).
 
 - [`ui\nk_text_colored`](../../docs/core_catalog/bindings/ui.lm2#L3310)
 
@@ -840,11 +840,11 @@
   ui\nuklear\nk_text_colored(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3357](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3357)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_fd7a20de933e7e34).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_fd7a20de933e7e34).
 
 - [`ui\nk_text_wrap`](../../docs/core_catalog/bindings/ui.lm2#L5279)
 
@@ -854,11 +854,11 @@
   ui\nuklear\nk_text_wrap(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3358](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3358)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_14949e21f7607f62).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_14949e21f7607f62).
 
 - [`ui\nk_text_wrap_colored`](../../docs/core_catalog/bindings/ui.lm2#L4586)
 
@@ -868,11 +868,11 @@
   ui\nuklear\nk_text_wrap_colored(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3359](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3359)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d696245e1dd2d5bd).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_d696245e1dd2d5bd).
 
 ### Кнопки и переключатели
 
@@ -905,11 +905,11 @@
       } else if (((i+1) % 4)) {
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:3406](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3406) · [calculator.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/calculator.c#L27)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5540182530b783ad).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_5540182530b783ad).
 
 - [`ui\nk_button_label_styled`](../../docs/core_catalog/bindings/ui.lm2#L3375)
 
@@ -919,11 +919,11 @@
   ui\nuklear\nk_button_label_styled(arg1 := input_arg1; arg2 := input_arg2; title := input_title)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3415](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3415)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8a49bda552f27b8d).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_8a49bda552f27b8d).
 
 - [`ui\nk_button_text`](../../docs/core_catalog/bindings/ui.lm2#L5311)
 
@@ -945,11 +945,11 @@
               current = &b;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:3405](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3405) · [calculator.c:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/calculator.c#L35)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_2d0fbf4f5f440f9f).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_2d0fbf4f5f440f9f).
 
 - [`ui\nk_button_text_styled`](../../docs/core_catalog/bindings/ui.lm2#L5092)
 
@@ -959,11 +959,11 @@
   ui\nuklear\nk_button_text_styled(arg1 := input_arg1; arg2 := input_arg2; title := input_title; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3414](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3414)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d097665d9fa6207d).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_d097665d9fa6207d).
 
 - [`ui\nk_check_flags_label`](../../docs/core_catalog/bindings/ui.lm2#L3834)
 
@@ -973,11 +973,11 @@
   ui\nuklear\nk_check_flags_label(arg1 := input_arg1; arg2 := input_arg2; flags := input_flags; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3433](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3433)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_2e0764138e52335d).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_2e0764138e52335d).
 
 - [`ui\nk_check_flags_text`](../../docs/core_catalog/bindings/ui.lm2#L4988)
 
@@ -987,11 +987,11 @@
   ui\nuklear\nk_check_flags_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; flags := input_flags; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3434](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3434)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5033fc37e8d775d8).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_5033fc37e8d775d8).
 
 - [`ui\nk_check_label`](../../docs/core_catalog/bindings/ui.lm2#L4775)
 
@@ -1001,11 +1001,11 @@
   ui\nuklear\nk_check_label(arg1 := input_arg1; arg2 := input_arg2; active := input_active)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3430](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3430)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b6445d88bd15ac1c).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_b6445d88bd15ac1c).
 
 - [`ui\nk_check_text`](../../docs/core_catalog/bindings/ui.lm2#L4753)
 
@@ -1015,11 +1015,11 @@
   ui\nuklear\nk_check_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; active := input_active)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3431](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3431)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_93f7f980e8f45c5d).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_93f7f980e8f45c5d).
 
 - [`ui\nk_check_text_align`](../../docs/core_catalog/bindings/ui.lm2#L3154)
 
@@ -1029,11 +1029,11 @@
   ui\nuklear\nk_check_text_align(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; active := input_active; widget_alignment := input_widget_alignment; text_alignment := input_text_alignment)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3432](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3432)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_0805e5b5f48be561).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_0805e5b5f48be561).
 
 - [`ui\nk_checkbox_flags_label`](../../docs/core_catalog/bindings/ui.lm2#L3259)
 
@@ -1055,11 +1055,11 @@
       nk_checkbox_label(ctx, "Disable widgets", &disable_widgets);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:3439](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3439) · [overview.c:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L153)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_18f1794e22b038e3).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_18f1794e22b038e3).
 
 - [`ui\nk_checkbox_flags_text`](../../docs/core_catalog/bindings/ui.lm2#L3733)
 
@@ -1069,11 +1069,11 @@
   ui\nuklear\nk_checkbox_flags_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; flags := input_flags; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3440](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3440)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ee71eed95c34f7af).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_ee71eed95c34f7af).
 
 - [`ui\nk_checkbox_label`](../../docs/core_catalog/bindings/ui.lm2#L4054)
 
@@ -1095,11 +1095,11 @@
       enum menu_state {MENU_NONE,MENU_FILE, MENU_EDIT,MENU_VIEW,MENU_CHART};
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:3435](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3435) · [overview.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L58)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e2b46fb10d451634).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e2b46fb10d451634).
 
 - [`ui\nk_checkbox_label_align`](../../docs/core_catalog/bindings/ui.lm2#L3191)
 
@@ -1121,11 +1121,11 @@
   option_left = nk_option_label(ctx, "optionC", option_left == C) ? C : option_left;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:3436](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3436) · [overview.c:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L281)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b5907a8a2eddd3d4).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_b5907a8a2eddd3d4).
 
 - [`ui\nk_checkbox_text`](../../docs/core_catalog/bindings/ui.lm2#L4246)
 
@@ -1135,11 +1135,11 @@
   ui\nuklear\nk_checkbox_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; active := input_active)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3437](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3437)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_294c93c0a03b23e7).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_294c93c0a03b23e7).
 
 - [`ui\nk_checkbox_text_align`](../../docs/core_catalog/bindings/ui.lm2#L4606)
 
@@ -1149,11 +1149,11 @@
   ui\nuklear\nk_checkbox_text_align(ctx := input_ctx; text := input_text; len := input_len; active := input_active; widget_alignment := input_widget_alignment; text_alignment := input_text_alignment)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3438](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3438)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_49ece4d902450412).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_49ece4d902450412).
 
 - [`ui\nk_option_label`](../../docs/core_catalog/bindings/ui.lm2#L4782)
 
@@ -1175,11 +1175,11 @@
   option_right = nk_option_label_align(ctx, "optionC", option_right == C, NK_WIDGET_RIGHT, NK_TEXT_RIGHT) ? C : option_right;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:3450](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3450) · [overview.c:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L286)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_dd3a8455263e0a03).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_dd3a8455263e0a03).
 
 - [`ui\nk_option_label_align`](../../docs/core_catalog/bindings/ui.lm2#L3605)
 
@@ -1201,11 +1201,11 @@
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:3451](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3451) · [overview.c:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L291)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_131e5afb640fe035).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_131e5afb640fe035).
 
 - [`ui\nk_option_text`](../../docs/core_catalog/bindings/ui.lm2#L4761)
 
@@ -1215,11 +1215,11 @@
   ui\nuklear\nk_option_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; active := input_active)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3452](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3452)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_6664d30f4a28e96e).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_6664d30f4a28e96e).
 
 - [`ui\nk_option_text_align`](../../docs/core_catalog/bindings/ui.lm2#L3173)
 
@@ -1229,11 +1229,11 @@
   ui\nuklear\nk_option_text_align(ctx := input_ctx; text := input_text; len := input_len; is_active := input_is_active; widget_alignment := input_widget_alignment; text_alignment := input_text_alignment)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3453](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3453)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7ddaa50ab77d856a).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_7ddaa50ab77d856a).
 
 - [`ui\nk_radio_label`](../../docs/core_catalog/bindings/ui.lm2#L4061)
 
@@ -1243,11 +1243,11 @@
   ui\nuklear\nk_radio_label(arg1 := input_arg1; arg2 := input_arg2; active := input_active)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3446](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3446)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_24dc51396ac1ec6f).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_24dc51396ac1ec6f).
 
 - [`ui\nk_radio_label_align`](../../docs/core_catalog/bindings/ui.lm2#L3200)
 
@@ -1257,11 +1257,11 @@
   ui\nuklear\nk_radio_label_align(ctx := input_ctx; label := input_label; active := input_active; widget_alignment := input_widget_alignment; text_alignment := input_text_alignment)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3447](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3447)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e56820687cfa7b30).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e56820687cfa7b30).
 
 - [`ui\nk_radio_text`](../../docs/core_catalog/bindings/ui.lm2#L4254)
 
@@ -1271,11 +1271,11 @@
   ui\nuklear\nk_radio_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; active := input_active)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3448](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3448)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_1fbbdaafed5aafc4).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_1fbbdaafed5aafc4).
 
 - [`ui\nk_radio_text_align`](../../docs/core_catalog/bindings/ui.lm2#L4616)
 
@@ -1285,11 +1285,11 @@
   ui\nuklear\nk_radio_text_align(ctx := input_ctx; text := input_text; len := input_len; active := input_active; widget_alignment := input_widget_alignment; text_alignment := input_text_alignment)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3449](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3449)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_1e80fe78526c0410).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_1e80fe78526c0410).
 
 - [`ui\nk_select_label`](../../docs/core_catalog/bindings/ui.lm2#L3343)
 
@@ -1299,11 +1299,11 @@
   ui\nuklear\nk_select_label(arg1 := input_arg1; arg2 := input_arg2; align := input_align; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3466](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3466)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_26eaeb97705499dc).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_26eaeb97705499dc).
 
 - [`ui\nk_select_text`](../../docs/core_catalog/bindings/ui.lm2#L4439)
 
@@ -1313,11 +1313,11 @@
   ui\nuklear\nk_select_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; align := input_align; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3467](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3467)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_2af1cb34b1eae6de).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_2af1cb34b1eae6de).
 
 - [`ui\nk_selectable_label`](../../docs/core_catalog/bindings/ui.lm2#L5120)
 
@@ -1339,11 +1339,11 @@
       if (nk_tree_push(ctx, NK_TREE_NODE, "Grid", NK_MINIMIZED))
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:3459](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3459) · [overview.c:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L361)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_21a72346b4434d3f).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_21a72346b4434d3f).
 
 - [`ui\nk_selectable_text`](../../docs/core_catalog/bindings/ui.lm2#L3440)
 
@@ -1353,11 +1353,11 @@
   ui\nuklear\nk_selectable_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; align := input_align; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3460](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3460)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d06786296caa69b4).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_d06786296caa69b4).
 
 ### Меню, popup и списки
 
@@ -1391,11 +1391,11 @@
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:3804](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3804) · [overview.c:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L479)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_53c0c62f9f7503bf).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_53c0c62f9f7503bf).
 
 - [`ui\nk_combo_begin_text`](../../docs/core_catalog/bindings/ui.lm2#L5248)
 
@@ -1405,11 +1405,11 @@
   ui\nuklear\nk_combo_begin_text(arg1 := input_arg1; selected := input_selected; arg3 := input_arg3; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3803](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3803)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_40fdf2d488d4cbbe).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_40fdf2d488d4cbbe).
 
 - [`ui\nk_combo_item_label`](../../docs/core_catalog/bindings/ui.lm2#L5159)
 
@@ -1419,11 +1419,11 @@
   ui\nuklear\nk_combo_item_label(arg1 := input_arg1; arg2 := input_arg2; alignment := input_alignment)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3812](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3812)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_76cf8b2d1f4ce806).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_76cf8b2d1f4ce806).
 
 - [`ui\nk_combo_item_text`](../../docs/core_catalog/bindings/ui.lm2#L4655)
 
@@ -1433,11 +1433,11 @@
   ui\nuklear\nk_combo_item_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; alignment := input_alignment)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3813](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3813)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d645d04a0d9b83d3).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_d645d04a0d9b83d3).
 
 - [`ui\nk_combo_string`](../../docs/core_catalog/bindings/ui.lm2#L4737)
 
@@ -1447,11 +1447,11 @@
   ui\nuklear\nk_combo_string(arg1 := input_arg1; items_separated_by_zeros := input_items_separated_by_zeros; selected := input_selected; count := input_count; item_height := input_item_height; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3792](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3792)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ae9e7c1c7cc22229).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_ae9e7c1c7cc22229).
 
 - [`ui\nk_combobox_string`](../../docs/core_catalog/bindings/ui.lm2#L5948)
 
@@ -1461,11 +1461,11 @@
   ui\nuklear\nk_combobox_string(arg1 := input_arg1; items_separated_by_zeros := input_items_separated_by_zeros; selected := input_selected; count := input_count; item_height := input_item_height; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3795](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3795)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_1652549cdc73b70c).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_1652549cdc73b70c).
 
 - [`ui\nk_contextual_begin`](../../docs/core_catalog/bindings/ui.lm2#L6229)
 
@@ -1487,11 +1487,11 @@
           nodedit->show_grid = !nodedit->show_grid;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:3825](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3825) · [node_editor.c:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L320)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_4cb6b045dfb82907).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_4cb6b045dfb82907).
 
 - [`ui\nk_contextual_close`](../../docs/core_catalog/bindings/ui.lm2#L1462)
 
@@ -1501,11 +1501,11 @@
   ui\nuklear\nk_contextual_close(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3832](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3832)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8b1de52ddfbd8943).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_8b1de52ddfbd8943).
 
 - [`ui\nk_contextual_end`](../../docs/core_catalog/bindings/ui.lm2#L1467)
 
@@ -1527,11 +1527,11 @@
       nk_input_is_mouse_down(in, NK_BUTTON_MIDDLE)) {
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:3833](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3833) · [node_editor.c:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L328)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_de30ae870a43683a).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_de30ae870a43683a).
 
 - [`ui\nk_contextual_item_label`](../../docs/core_catalog/bindings/ui.lm2#L5134)
 
@@ -1553,11 +1553,11 @@
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:3827](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3827) · [node_editor.c:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L323)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_6c98fba67cb75096).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_6c98fba67cb75096).
 
 - [`ui\nk_contextual_item_text`](../../docs/core_catalog/bindings/ui.lm2#L4632)
 
@@ -1567,11 +1567,11 @@
   ui\nuklear\nk_contextual_item_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; align := input_align)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3826](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3826)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_106788335b145aba).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_106788335b145aba).
 
 - [`ui\nk_menu_begin_label`](../../docs/core_catalog/bindings/ui.lm2#L5418)
 
@@ -1593,11 +1593,11 @@
           show_menu = nk_false;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:3861](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3861) · [overview.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L46)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f5bf541e7b95f252).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_f5bf541e7b95f252).
 
 - [`ui\nk_menu_begin_text`](../../docs/core_catalog/bindings/ui.lm2#L5701)
 
@@ -1607,11 +1607,11 @@
   ui\nuklear\nk_menu_begin_text(arg1 := input_arg1; title := input_title; title_len := input_title_len; align := input_align; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3860](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3860)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c15071c9433d579c).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_c15071c9433d579c).
 
 - [`ui\nk_menu_item_label`](../../docs/core_catalog/bindings/ui.lm2#L5166)
 
@@ -1633,11 +1633,11 @@
       nk_menu_end(ctx);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:3869](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3869) · [overview.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L52)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_47d4f413bbbf5faa).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_47d4f413bbbf5faa).
 
 - [`ui\nk_menu_item_text`](../../docs/core_catalog/bindings/ui.lm2#L4640)
 
@@ -1647,11 +1647,11 @@
   ui\nuklear\nk_menu_item_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; align := input_align)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3868](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3868)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_57450877b75547a0).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_57450877b75547a0).
 
 ### Шрифты и их метрики
 
@@ -1676,11 +1676,11 @@
   ui\nuklear\nk_font_atlas_add(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4365](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4365)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ae0ce3f9f8bff94a).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_ae0ce3f9f8bff94a).
 
 - [`ui\nk_font_atlas_add_compressed`](../../docs/core_catalog/bindings/ui.lm2#L7169)
 
@@ -1690,11 +1690,11 @@
   ui\nuklear\nk_font_atlas_add_compressed(arg1 := input_arg1; memory := input_memory; size := input_size; height := input_height; arg5 := input_arg5)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4373](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4373)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_588b4bd87727164c).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_588b4bd87727164c).
 
 - [`ui\nk_font_atlas_add_compressed_base85`](../../docs/core_catalog/bindings/ui.lm2#L7109)
 
@@ -1704,11 +1704,11 @@
   ui\nuklear\nk_font_atlas_add_compressed_base85(arg1 := input_arg1; data := input_data; height := input_height; config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4374](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4374)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5e3941c507a1c551).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_5e3941c507a1c551).
 
 - [`ui\nk_font_atlas_add_default`](../../docs/core_catalog/bindings/ui.lm2#L7151)
 
@@ -1718,11 +1718,11 @@
   ui\nuklear\nk_font_atlas_add_default(arg1 := input_arg1; height := input_height; arg3 := input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4367](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4367)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_2ee2e31dace481c9).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_2ee2e31dace481c9).
 
 - [`ui\nk_font_atlas_add_from_file`](../../docs/core_catalog/bindings/ui.lm2#L7124)
 
@@ -1732,11 +1732,11 @@
   ui\nuklear\nk_font_atlas_add_from_file(atlas := input_atlas; file_path := input_file_path; height := input_height; arg4 := input_arg4)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4371](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4371)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b5b652c2b1f975c7).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_b5b652c2b1f975c7).
 
 - [`ui\nk_font_atlas_add_from_memory`](../../docs/core_catalog/bindings/ui.lm2#L7186)
 
@@ -1746,11 +1746,11 @@
   ui\nuklear\nk_font_atlas_add_from_memory(atlas := input_atlas; memory := input_memory; size := input_size; height := input_height; config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4369](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4369)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_bff94ae6b120038b).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_bff94ae6b120038b).
 
 - [`ui\nk_font_atlas_bake`](../../docs/core_catalog/bindings/ui.lm2#L7202)
 
@@ -1760,11 +1760,11 @@
   ui\nuklear\nk_font_atlas_bake(arg1 := input_arg1; width := input_width; height := input_height; arg4 := input_arg4)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4375](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4375)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_528070c148d3b8d9).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_528070c148d3b8d9).
 
 - [`ui\nk_font_atlas_begin`](../../docs/core_catalog/bindings/ui.lm2#L1658)
 
@@ -1774,11 +1774,11 @@
   ui\nuklear\nk_font_atlas_begin(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4363](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4363)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_3ff98ecb6b62586e).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_3ff98ecb6b62586e).
 
 - [`ui\nk_font_atlas_cleanup`](../../docs/core_catalog/bindings/ui.lm2#L1676)
 
@@ -1788,11 +1788,11 @@
   ui\nuklear\nk_font_atlas_cleanup(atlas := input_atlas)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4378](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4378)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_225195f93b9f65a6).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_225195f93b9f65a6).
 
 - [`ui\nk_font_atlas_clear`](../../docs/core_catalog/bindings/ui.lm2#L1663)
 
@@ -1802,11 +1802,11 @@
   ui\nuklear\nk_font_atlas_clear(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4379](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4379)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a5d1eb8b17162fdf).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_a5d1eb8b17162fdf).
 
 - [`ui\nk_font_atlas_end`](../../docs/core_catalog/bindings/ui.lm2#L7137)
 
@@ -1816,11 +1816,11 @@
   ui\nuklear\nk_font_atlas_end(arg1 := input_arg1; tex := input_tex; arg3 := input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4376](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4376)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_961bd8f842e69dda).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_961bd8f842e69dda).
 
 - [`ui\nk_font_atlas_init`](../../docs/core_catalog/bindings/ui.lm2#L7081)
 
@@ -1830,11 +1830,11 @@
   ui\nuklear\nk_font_atlas_init(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4361](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4361)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_465a9237e88e7986).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_465a9237e88e7986).
 
 - [`ui\nk_font_atlas_init_custom`](../../docs/core_catalog/bindings/ui.lm2#L7070)
 
@@ -1844,11 +1844,11 @@
   ui\nuklear\nk_font_atlas_init_custom(arg1 := input_arg1; persistent := input_persistent; transient := input_transient)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4362](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4362)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d3986a1d2121be9b).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_d3986a1d2121be9b).
 
 - [`ui\nk_font_atlas_init_default`](../../docs/core_catalog/bindings/ui.lm2#L1668)
 
@@ -1858,11 +1858,11 @@
   ui\nuklear\nk_font_atlas_init_default(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4359](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4359)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_3133e2c8868ab7fd).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_3133e2c8868ab7fd).
 
 - [`ui\nk_font_chinese_glyph_ranges`](../../docs/core_catalog/bindings/ui.lm2#L8014)
 
@@ -1872,11 +1872,11 @@
   ui\nuklear\nk_font_chinese_glyph_ranges()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [nuklear.h:4354](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4354)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a0d61ec036cfb78d).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_a0d61ec036cfb78d).
 
 - [`ui\nk_font_config`](../../docs/core_catalog/bindings/ui.lm2#L1877)
 
@@ -1886,11 +1886,11 @@
   ui\nuklear\nk_font_config(pixel_height := input_pixel_height)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4364](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4364)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c55e0a5ecff3945d).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_c55e0a5ecff3945d).
 
 - [`ui\nk_font_cyrillic_glyph_ranges`](../../docs/core_catalog/bindings/ui.lm2#L8019)
 
@@ -1900,15 +1900,15 @@
   ui\nuklear\nk_font_cyrillic_glyph_ranges()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [nuklear.h:4355](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4355)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_42965cd47e7fdef5).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_42965cd47e7fdef5).
 
 - [`ui\nk_font_default_glyph_ranges`](../../docs/core_catalog/bindings/ui.lm2#L8025)
 
-  some language glyph codepoint ranges
+  некоторые диапазоны кодов языковых глифов
 
   **Форма вызова:**
 
@@ -1916,11 +1916,11 @@
   ui\nuklear\nk_font_default_glyph_ranges()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [nuklear.h:4352](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4352) · [nuklear.h:4353](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4353)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_14eb968b7c6df019).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_14eb968b7c6df019).
 
 - [`ui\nk_font_find_glyph`](../../docs/core_catalog/bindings/ui.lm2#L2464)
 
@@ -1930,11 +1930,11 @@
   ui\nuklear\nk_font_find_glyph(arg1 := input_arg1; unicode := input_unicode)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4377](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4377)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5500517c5e5ea639).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_5500517c5e5ea639).
 
 - [`ui\nk_font_korean_glyph_ranges`](../../docs/core_catalog/bindings/ui.lm2#L8030)
 
@@ -1944,15 +1944,15 @@
   ui\nuklear\nk_font_korean_glyph_ranges()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [nuklear.h:4356](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4356)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5bb1001f66b73c18).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_5bb1001f66b73c18).
 
 - [`ui\nk_input_glyph`](../../docs/core_catalog/bindings/ui.lm2#L5631)
 
-  Converts an encoded unicode rune into UTF-8 and copies the result into an internal text buffer.
+  Преобразует закодированную руну Юникода в UTF-8  и копирует результат во внутренний текстовый buffer.
 
   **Форма вызова:**
 
@@ -1960,11 +1960,11 @@
   ui\nuklear\nk_input_glyph(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:926](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L926) · [nuklear.h:939](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L939)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7a7545ccb702493b).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_7a7545ccb702493b).
 
 - [`ui\nk_style_pop_font`](../../docs/core_catalog/bindings/ui.lm2#L1423)
 
@@ -1974,11 +1974,11 @@
   ui\nuklear\nk_style_pop_font(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3946](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3946)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_6b6b41f47e14c91a).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_6b6b41f47e14c91a).
 
 - [`ui\nk_style_push_font`](../../docs/core_catalog/bindings/ui.lm2#L4923)
 
@@ -1988,11 +1988,11 @@
   ui\nuklear\nk_style_push_font(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3939](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3939)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_4a0a2f6e00d6f60c).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_4a0a2f6e00d6f60c).
 
 - [`ui\nk_style_set_font`](../../docs/core_catalog/bindings/ui.lm2#L4933)
 
@@ -2002,11 +2002,11 @@
   ui\nuklear\nk_style_set_font(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3934](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3934)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_9690dc8b64844b99).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_9690dc8b64844b99).
 
 ### Текстовые буферы и преобразования
 
@@ -2033,11 +2033,11 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
   ui\nuklear\nk_str_append_str_char(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4496](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4496)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c5ca31253640f840).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_c5ca31253640f840).
 
 - [`ui\nk_str_append_text_char`](../../docs/core_catalog/bindings/ui.lm2#L7296)
 
@@ -2047,11 +2047,11 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
   ui\nuklear\nk_str_append_text_char(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4495](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4495)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b08bcf42e0780803).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_b08bcf42e0780803).
 
 - [`ui\nk_str_at_char`](../../docs/core_catalog/bindings/ui.lm2#L7325)
 
@@ -2061,11 +2061,11 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
   ui\nuklear\nk_str_at_char(arg1 := input_arg1; pos := input_pos)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4517](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4517)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_0aa659f5434cfad8).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_0aa659f5434cfad8).
 
 - [`ui\nk_str_at_char_const`](../../docs/core_catalog/bindings/ui.lm2#L2626)
 
@@ -2075,11 +2075,11 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
   ui\nuklear\nk_str_at_char_const(arg1 := input_arg1; pos := input_pos)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4520](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4520)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_009d8c5143397d56).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_009d8c5143397d56).
 
 - [`ui\nk_str_at_const`](../../docs/core_catalog/bindings/ui.lm2#L2653)
 
@@ -2089,11 +2089,11 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
   ui\nuklear\nk_str_at_const(arg1 := input_arg1; pos := input_pos; unicode := input_unicode; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4521](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4521)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8ef7f14653648a81).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_8ef7f14653648a81).
 
 - [`ui\nk_str_clear`](../../docs/core_catalog/bindings/ui.lm2#L1738)
 
@@ -2103,11 +2103,11 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
   ui\nuklear\nk_str_clear(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4492](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4492)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_fe0c7ac3c626f6ef).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_fe0c7ac3c626f6ef).
 
 - [`ui\nk_str_delete_chars`](../../docs/core_catalog/bindings/ui.lm2#L7439)
 
@@ -2117,11 +2117,11 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
   ui\nuklear\nk_str_delete_chars(arg1 := input_arg1; pos := input_pos; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4514](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4514)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_71d9501b68fa36b2).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_71d9501b68fa36b2).
 
 - [`ui\nk_str_free`](../../docs/core_catalog/bindings/ui.lm2#L1743)
 
@@ -2131,11 +2131,11 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
   ui\nuklear\nk_str_free(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4493](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4493)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b9bac94579067d58).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_b9bac94579067d58).
 
 - [`ui\nk_str_get`](../../docs/core_catalog/bindings/ui.lm2#L1730)
 
@@ -2145,11 +2145,11 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
   ui\nuklear\nk_str_get(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4523](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4523)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_221c7ae77b2a0d45).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_221c7ae77b2a0d45).
 
 - [`ui\nk_str_get_const`](../../docs/core_catalog/bindings/ui.lm2#L1297)
 
@@ -2159,11 +2159,11 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
   ui\nuklear\nk_str_get_const(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4524](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4524)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8c5438742e7f03ec).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_8c5438742e7f03ec).
 
 - [`ui\nk_str_init`](../../docs/core_catalog/bindings/ui.lm2#L7238)
 
@@ -2173,11 +2173,11 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
   ui\nuklear\nk_str_init(arg1 := input_arg1; arg2 := input_arg2; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4490](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4490)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5648aa1b78e6d76e).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_5648aa1b78e6d76e).
 
 - [`ui\nk_str_init_default`](../../docs/core_catalog/bindings/ui.lm2#L1748)
 
@@ -2187,11 +2187,11 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
   ui\nuklear\nk_str_init_default(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4488](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4488)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8c7d9a8b063cae77).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_8c7d9a8b063cae77).
 
 - [`ui\nk_str_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L7475)
 
@@ -2201,11 +2201,11 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
   ui\nuklear\nk_str_init_fixed(arg1 := input_arg1; memory := input_memory; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4491](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4491)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b447b950c2ca3d52).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_b447b950c2ca3d52).
 
 - [`ui\nk_str_insert_at_char`](../../docs/core_catalog/bindings/ui.lm2#L7365)
 
@@ -2215,11 +2215,11 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
   ui\nuklear\nk_str_insert_at_char(arg1 := input_arg1; pos := input_pos; arg3 := input_arg3; arg4 := input_arg4)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4502](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4502)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d5dd134eaff9f054).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_d5dd134eaff9f054).
 
 - [`ui\nk_str_insert_str_char`](../../docs/core_catalog/bindings/ui.lm2#L7403)
 
@@ -2229,11 +2229,11 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
   ui\nuklear\nk_str_insert_str_char(arg1 := input_arg1; pos := input_pos; arg3 := input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4506](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4506)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_6300bdbab0fb0972).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_6300bdbab0fb0972).
 
 - [`ui\nk_str_insert_text_char`](../../docs/core_catalog/bindings/ui.lm2#L7381)
 
@@ -2243,11 +2243,11 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
   ui\nuklear\nk_str_insert_text_char(arg1 := input_arg1; pos := input_pos; arg3 := input_arg3; arg4 := input_arg4)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4505](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4505)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7019699817a0121f).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_7019699817a0121f).
 
 - [`ui\nk_str_len`](../../docs/core_catalog/bindings/ui.lm2#L1306)
 
@@ -2257,11 +2257,11 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
   ui\nuklear\nk_str_len(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4525](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4525)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_0d50edddd812c115).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_0d50edddd812c115).
 
 - [`ui\nk_str_len_char`](../../docs/core_catalog/bindings/ui.lm2#L1311)
 
@@ -2271,11 +2271,11 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
   ui\nuklear\nk_str_len_char(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4526](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4526)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_6d099b19ea273bb1).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_6d099b19ea273bb1).
 
 - [`ui\nk_str_remove_chars`](../../docs/core_catalog/bindings/ui.lm2#L7314)
 
@@ -2285,11 +2285,11 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
   ui\nuklear\nk_str_remove_chars(arg1 := input_arg1; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4512](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4512)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_41ded7d6bd659bac).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_41ded7d6bd659bac).
 
 - [`ui\nk_stricmp`](../../docs/core_catalog/bindings/ui.lm2#L850)
 
@@ -2299,11 +2299,11 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
   ui\nuklear\nk_stricmp(s1 := input_s1; s2 := input_s2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4069](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4069)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_528ac2690a93368c).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_528ac2690a93368c).
 
 - [`ui\nk_stricmpn`](../../docs/core_catalog/bindings/ui.lm2#L2060)
 
@@ -2313,11 +2313,11 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
   ui\nuklear\nk_stricmpn(s1 := input_s1; s2 := input_s2; n := input_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4070](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4070)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_41dd82314cc43c2f).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_41dd82314cc43c2f).
 
 - [`ui\nk_strlen`](../../docs/core_catalog/bindings/ui.lm2#L859)
 
@@ -2339,11 +2339,11 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
           current_tab = nk_button_label(ctx, names[i]) ? i: current_tab;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:4068](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4068) · [overview.c:1148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L1148)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_de420af4d5515780).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_de420af4d5515780).
 
 - [`ui\nk_strmatch_fuzzy_string`](../../docs/core_catalog/bindings/ui.lm2#L2046)
 
@@ -2353,11 +2353,11 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
   ui\nuklear\nk_strmatch_fuzzy_string(str := input_str; pattern := input_pattern; out_score := input_out_score)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4079](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4079)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_4d1435ccfb2d161b).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_4d1435ccfb2d161b).
 
 - [`ui\nk_strmatch_fuzzy_text`](../../docs/core_catalog/bindings/ui.lm2#L2088)
 
@@ -2367,11 +2367,11 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
   ui\nuklear\nk_strmatch_fuzzy_text(txt := input_txt; txt_len := input_txt_len; pattern := input_pattern; out_score := input_out_score)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4080](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4080)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_303abd7fd70b68e9).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_303abd7fd70b68e9).
 
 - [`ui\nk_strtod`](../../docs/core_catalog/bindings/ui.lm2#L2132)
 
@@ -2381,11 +2381,11 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
   ui\nuklear\nk_strtod(str := input_str; endptr := input_endptr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4076](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4076)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_15c7c28291af5bbc).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_15c7c28291af5bbc).
 
 - [`ui\nk_strtof`](../../docs/core_catalog/bindings/ui.lm2#L2143)
 
@@ -2395,11 +2395,11 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
   ui\nuklear\nk_strtof(str := input_str; endptr := input_endptr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4072](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4072)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a99b60b3fa344e95).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_a99b60b3fa344e95).
 
 - [`ui\nk_strtoi`](../../docs/core_catalog/bindings/ui.lm2#L2154)
 
@@ -2409,11 +2409,11 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
   ui\nuklear\nk_strtoi(str := input_str; endptr := input_endptr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4071](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4071)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_3beaea7a9d583664).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_3beaea7a9d583664).
 
 <a id="example-capi_de420af4d5515780"></a>
 #### Шаблон вызова: `ui\nk_strlen`
@@ -2465,11 +2465,11 @@ Examples:
   ui\nuklear\nk_str_append_str_runes(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4500](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4500)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_67f3750148e9ab0d).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_67f3750148e9ab0d).
 
 - [`ui\nk_str_append_str_utf8`](../../docs/core_catalog/bindings/ui.lm2#L7268)
 
@@ -2479,11 +2479,11 @@ Examples:
   ui\nuklear\nk_str_append_str_utf8(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4498](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4498)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ab44dee372834552).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_ab44dee372834552).
 
 - [`ui\nk_str_append_text_runes`](../../docs/core_catalog/bindings/ui.lm2#L7282)
 
@@ -2493,11 +2493,11 @@ Examples:
   ui\nuklear\nk_str_append_text_runes(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4499](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4499)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d18ecd9a1ba2b650).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_d18ecd9a1ba2b650).
 
 - [`ui\nk_str_append_text_utf8`](../../docs/core_catalog/bindings/ui.lm2#L7303)
 
@@ -2507,11 +2507,11 @@ Examples:
   ui\nuklear\nk_str_append_text_utf8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4497](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4497)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b944ea843a35d78a).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_b944ea843a35d78a).
 
 - [`ui\nk_str_at_rune`](../../docs/core_catalog/bindings/ui.lm2#L7462)
 
@@ -2521,11 +2521,11 @@ Examples:
   ui\nuklear\nk_str_at_rune(arg1 := input_arg1; pos := input_pos; unicode := input_unicode; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4518](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4518)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b0efcf5327eee886).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_b0efcf5327eee886).
 
 - [`ui\nk_str_delete_runes`](../../docs/core_catalog/bindings/ui.lm2#L7446)
 
@@ -2535,11 +2535,11 @@ Examples:
   ui\nuklear\nk_str_delete_runes(arg1 := input_arg1; pos := input_pos; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4515](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4515)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d03bf49accdd465c).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_d03bf49accdd465c).
 
 - [`ui\nk_str_insert_at_rune`](../../docs/core_catalog/bindings/ui.lm2#L7373)
 
@@ -2549,11 +2549,11 @@ Examples:
   ui\nuklear\nk_str_insert_at_rune(arg1 := input_arg1; pos := input_pos; arg3 := input_arg3; arg4 := input_arg4)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4503](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4503)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b50effded4a6df5f).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_b50effded4a6df5f).
 
 - [`ui\nk_str_insert_str_runes`](../../docs/core_catalog/bindings/ui.lm2#L7349)
 
@@ -2563,11 +2563,11 @@ Examples:
   ui\nuklear\nk_str_insert_str_runes(arg1 := input_arg1; pos := input_pos; arg3 := input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4510](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4510)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_bf437a01d4c32765).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_bf437a01d4c32765).
 
 - [`ui\nk_str_insert_str_utf8`](../../docs/core_catalog/bindings/ui.lm2#L7410)
 
@@ -2577,11 +2577,11 @@ Examples:
   ui\nuklear\nk_str_insert_str_utf8(arg1 := input_arg1; pos := input_pos; arg3 := input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4508](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4508)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_cfba6f4d0a574645).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_cfba6f4d0a574645).
 
 - [`ui\nk_str_insert_text_runes`](../../docs/core_catalog/bindings/ui.lm2#L7426)
 
@@ -2591,11 +2591,11 @@ Examples:
   ui\nuklear\nk_str_insert_text_runes(arg1 := input_arg1; pos := input_pos; arg3 := input_arg3; arg4 := input_arg4)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4509](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4509)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_55515f68e834d37b).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_55515f68e834d37b).
 
 - [`ui\nk_str_insert_text_utf8`](../../docs/core_catalog/bindings/ui.lm2#L7389)
 
@@ -2605,11 +2605,11 @@ Examples:
   ui\nuklear\nk_str_insert_text_utf8(arg1 := input_arg1; pos := input_pos; arg3 := input_arg3; arg4 := input_arg4)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4507](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4507)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d4ae6936700f7362).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_d4ae6936700f7362).
 
 - [`ui\nk_str_remove_runes`](../../docs/core_catalog/bindings/ui.lm2#L7335)
 
@@ -2619,11 +2619,11 @@ Examples:
   ui\nuklear\nk_str_remove_runes(str := input_str; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4513](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4513)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_84984517c89e8617).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_84984517c89e8617).
 
 - [`ui\nk_str_rune_at`](../../docs/core_catalog/bindings/ui.lm2#L2637)
 
@@ -2633,11 +2633,11 @@ Examples:
   ui\nuklear\nk_str_rune_at(arg1 := input_arg1; pos := input_pos)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4519](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4519)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c799a8f91cfdb4be).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_c799a8f91cfdb4be).
 
 - [`ui\nk_utf_at`](../../docs/core_catalog/bindings/ui.lm2#L2106)
 
@@ -2647,11 +2647,11 @@ Examples:
   ui\nuklear\nk_utf_at(buffer := input_buffer; length := input_length; index := input_index; unicode := input_unicode; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4089](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4089)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ccef0908ebf2c811).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_ccef0908ebf2c811).
 
 - [`ui\nk_utf_decode`](../../docs/core_catalog/bindings/ui.lm2#L2120)
 
@@ -2661,11 +2661,11 @@ Examples:
   ui\nuklear\nk_utf_decode(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4086](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4086)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_27724940f9cd028a).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_27724940f9cd028a).
 
 - [`ui\nk_utf_encode`](../../docs/core_catalog/bindings/ui.lm2#L7630)
 
@@ -2675,11 +2675,11 @@ Examples:
   ui\nuklear\nk_utf_encode(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4087](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4087)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_40dc31df401139f1).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_40dc31df401139f1).
 
 - [`ui\nk_utf_len`](../../docs/core_catalog/bindings/ui.lm2#L2072)
 
@@ -2689,10 +2689,10 @@ Examples:
   ui\nuklear\nk_utf_len(arg1 := input_arg1; byte_len := input_byte_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4088](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4088)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a9639d1458ff17a8).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_a9639d1458ff17a8).
 
 [Все группы операторов](../operators.ru.md) · [Пользовательский интерфейс](ui.ru.md)

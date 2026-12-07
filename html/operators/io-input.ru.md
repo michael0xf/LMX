@@ -36,10 +36,9 @@ Window — окно, в котором очищается ещё не завер
 
 - [`io\input\ClearComposition`](../../docs/core_catalog/bindings/io.lm2#L2887)
 
-  Dismiss the composition window/IME without disabling the subsystem.
+  Закройте окно композиции/IME, не отключая подсистему.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -47,11 +46,11 @@ Window — окно, в котором очищается ещё не завер
   io\input\sdl\ClearComposition(window := input_window)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_keyboard.h:520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L520) · [SDL_keyboard.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L534)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6dbbc8528d27c9c3).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6dbbc8528d27c9c3).
 
 ### Идентификация и свойства устройства
 
@@ -61,10 +60,9 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
 - [`io\input\GetKeyFromName`](../../docs/core_catalog/bindings/io.lm2#L926)
 
-  Get a key code from a human-readable name.
+  Получите код ключа от удобочитаемого имени.
 
-  **Результат:** key code, or `SDLK_UNKNOWN` if the name wasn't recognized; call
-  SDL_GetError() for more information.
+  **Результат:** код ключа или `SDLK_UNKNOWN`, если имя не распознано; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -72,17 +70,17 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\GetKeyFromName(name := input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_keyboard.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L342) · [SDL_keyboard.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L357)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eb789bddde65498a).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_eb789bddde65498a).
 
 - [`io\input\GetKeyName`](../../docs/core_catalog/bindings/io.lm2#L705)
 
-  Get a human-readable name for a key.
+  Получите удобочитаемое имя для ключа.
 
-  **Результат:** a UTF-8 encoded string of the key name.
+  **Результат:** string имени ключа, закодированная UTF-8 Z.
 
   **Форма вызова:**
 
@@ -90,11 +88,11 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\GetKeyName(key := input_key)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_keyboard.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L322) · [SDL_keyboard.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L340)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4e0b7d6bcd10dce3).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4e0b7d6bcd10dce3).
 
 ### Клавиши и текстовый ввод
 
@@ -110,9 +108,9 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
 - [`io\input\GetKeyFromScancode`](../../docs/core_catalog/bindings/io.lm2#L1156)
 
-  Get the key code corresponding to the given scancode according to the current keyboard layout.
+  Получите код клавиши, соответствующий данному скан-коду, в соответствии с текущей layout клавиатуры.
 
-  **Результат:** the SDL_Keycode that corresponds to the given SDL_Scancode.
+  **Результат:** SDL_Keycode, соответствующий данному SDL_Scancode.
 
   **Форма вызова:**
 
@@ -120,17 +118,17 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\GetKeyFromScancode(scancode := input_scancode; modstate := input_modstate; key_event := input_key_event)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_keyboard.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L216) · [SDL_keyboard.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L238)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7ac0a8507096d5ca).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7ac0a8507096d5ca).
 
 - [`io\input\GetKeyboardFocus`](../../docs/core_catalog/bindings/io.lm2#L2278)
 
-  Query the window which currently has keyboard focus.
+  Запросите окно, которое в данный момент находится в фокусе клавиатуры.
 
-  **Результат:** the window with keyboard focus.
+  **Результат:** окно с фокусом клавиатуры.
 
   **Форма вызова:**
 
@@ -138,18 +136,17 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\GetKeyboardFocus()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_keyboard.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L117) · [SDL_keyboard.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L126)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_72b07aac0378632b).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_72b07aac0378632b).
 
 - [`io\input\GetKeyboardNameForID`](../../docs/core_catalog/bindings/io.lm2#L693)
 
-  Get the name of a keyboard.
+  Получить имя клавиатуры.
 
-  **Результат:** the name of the selected keyboard or NULL on failure; call
-  SDL_GetError() for more information.
+  **Результат:** имя выбранной клавиатуры или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -157,17 +154,17 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\GetKeyboardNameForID(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_keyboard.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L100) · [SDL_keyboard.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L115)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_360fe4cc7c93bdcc).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_360fe4cc7c93bdcc).
 
 - [`io\input\GetKeyboardState`](../../docs/core_catalog/bindings/io.lm2#L3048)
 
-  Get a snapshot of the current state of the keyboard.
+  Получите снимок текущего состояния клавиатуры.
 
-  **Результат:** a pointer to an array of key states.
+  **Результат:** pointer на array ключевых состояний.
 
   **Форма вызова:**
 
@@ -175,19 +172,17 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\GetKeyboardState(numkeys := input_numkeys)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_keyboard.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L128) · [SDL_keyboard.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L166)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d8358dbf09a9888e).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d8358dbf09a9888e).
 
 - [`io\input\GetKeyboards`](../../docs/core_catalog/bindings/io.lm2#L3001)
 
-  Get a list of currently connected keyboards.
+  Получите список подключенных в данный момент клавиатур.
 
-  **Результат:** a 0 terminated array of keyboards instance IDs or NULL on failure;
-  call SDL_GetError() for more information. This should be freed
-  with SDL_free() when it is no longer needed.
+  **Результат:** array ID instance клавиатур, завершающийся 0, либо NULL при ошибке; дополнительные сведения можно получить вызовом SDL_GetError(). Когда array больше не нужен, его следует освободить через SDL_free().
 
   **Форма вызова:**
 
@@ -195,17 +190,17 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\GetKeyboards(count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_keyboard.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L77) · [SDL_keyboard.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L98)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_df4ba46500c736ab).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_df4ba46500c736ab).
 
 - [`io\input\GetScancodeFromKey`](../../docs/core_catalog/bindings/io.lm2#L1125)
 
-  Get the scancode corresponding to the given key code according to the current keyboard layout.
+  Получите скан-код, соответствующий данному коду клавиши, в соответствии с текущей layout клавиатуры.
 
-  **Результат:** the SDL_Scancode that corresponds to the given SDL_Keycode.
+  **Результат:** SDL_Scancode, соответствующий данному SDL_Keycode.
 
   **Форма вызова:**
 
@@ -213,18 +208,17 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\GetScancodeFromKey(key := input_key; modstate := input_modstate)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_keyboard.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L240) · [SDL_keyboard.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L259)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a6f244090084ffa0).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a6f244090084ffa0).
 
 - [`io\input\GetScancodeFromName`](../../docs/core_catalog/bindings/io.lm2#L938)
 
-  Get a scancode from a human-readable name.
+  Получите сканкод от удобочитаемого имени.
 
-  **Результат:** the SDL_Scancode, or `SDL_SCANCODE_UNKNOWN` if the name wasn't
-  recognized; call SDL_GetError() for more information.
+  **Результат:** SDL_Scancode или `SDL_SCANCODE_UNKNOWN`, если имя не было распознано; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -232,18 +226,17 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\GetScancodeFromName(name := input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_keyboard.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L305) · [SDL_keyboard.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L320)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6431c9f46da24435).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6431c9f46da24435).
 
 - [`io\input\GetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L753)
 
-  Get a human-readable name for a scancode.
+  Получите удобочитаемое имя для сканкода.
 
-  **Результат:** a pointer to the name for the scancode. If the scancode doesn't
-  have a name this function returns an empty string ("").
+  **Результат:** pointer на имя сканкода. Если у скан-кода нет имени, эта function возвращает пустую string ("").
 
   **Форма вызова:**
 
@@ -251,18 +244,17 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\GetScancodeName(scancode := input_scancode)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_keyboard.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L279) · [SDL_keyboard.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L303)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c9505d0cd4f11c22).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c9505d0cd4f11c22).
 
 - [`io\input\GetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2143)
 
-  Get the area used to type Unicode text input.
+  Получите область, используемую для ввода текста в Юникоде.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -270,17 +262,17 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\GetTextInputArea(window := input_window; rect := input_rect; cursor := input_cursor)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_keyboard.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L559) · [SDL_keyboard.h:578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L578)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_840d8d2c71697fc3).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_840d8d2c71697fc3).
 
 - [`io\input\HasKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2192)
 
-  Return whether a keyboard is currently connected.
+  Возвращает информацию о том, подключена ли в данный момент клавиатура.
 
-  **Результат:** true if a keyboard is connected, false otherwise.
+  **Результат:** true, если клавиатура подключена, в противном случае — false.
 
   **Форма вызова:**
 
@@ -288,18 +280,17 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\HasKeyboard()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_keyboard.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L64) · [SDL_keyboard.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L75)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7f7a1620a0dc5748).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7f7a1620a0dc5748).
 
 - [`io\input\HasScreenKeyboardSupport`](../../docs/core_catalog/bindings/io.lm2#L2206)
 
-  Check whether the platform has screen keyboard support.
+  Проверьте, поддерживает ли платформа экранную клавиатуру.
 
-  **Результат:** true if the platform has some screen keyboard support or false if
-  not.
+  **Результат:** true, если платформа поддерживает экранную клавиатуру, или false, если нет.
 
   **Форма вызова:**
 
@@ -307,15 +298,15 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\HasScreenKeyboardSupport()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_keyboard.h:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L580) · [SDL_keyboard.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L593)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7072fcd51df93aaa).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7072fcd51df93aaa).
 
 - [`io\input\ResetKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2305)
 
-  Clear the state of the keyboard.
+  Очистите состояние клавиатуры.
 
   **Форма вызова:**
 
@@ -323,17 +314,17 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\ResetKeyboard()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_keyboard.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L168) · [SDL_keyboard.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L179)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c77a6b81ccfa87d2).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c77a6b81ccfa87d2).
 
 - [`io\input\ScreenKeyboardShown`](../../docs/core_catalog/bindings/io.lm2#L2901)
 
-  Check whether the screen keyboard is shown for given window.
+  Проверьте, отображается ли экранная клавиатура для данного окна.
 
-  **Результат:** true if screen keyboard is shown or false if not.
+  **Результат:** true, если экранная клавиатура отображается, или false, если нет.
 
   **Форма вызова:**
 
@@ -341,18 +332,17 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\ScreenKeyboardShown(window := input_window)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_keyboard.h:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L595) · [SDL_keyboard.h:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L607)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c0ecf0161fe6a269).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c0ecf0161fe6a269).
 
 - [`io\input\SetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1171)
 
-  Set a human-readable name for a scancode.
+  Установите удобочитаемое имя для сканкода.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -360,18 +350,17 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\SetScancodeName(scancode := input_scancode; name := input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_keyboard.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L261) · [SDL_keyboard.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L277)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a09aeab3a81af3c).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3a09aeab3a81af3c).
 
 - [`io\input\SetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2113)
 
-  Set the area used to type Unicode text input.
+  Установите область, используемую для ввода текста в Юникоде.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -379,18 +368,17 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\SetTextInputArea(window := input_window; rect := input_rect; cursor := input_cursor)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_keyboard.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L536) · [SDL_keyboard.h:557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L557)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9c8d853dc1163a97).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9c8d853dc1163a97).
 
 - [`io\input\StartTextInput`](../../docs/core_catalog/bindings/io.lm2#L2908)
 
-  Start accepting Unicode text input events in a window.
+  Начните принимать события ввода текста в формате Unicode в окне.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -398,18 +386,17 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\StartTextInput(window := input_window)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_keyboard.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L359) · [SDL_keyboard.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L385)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5bf5495e7317546e).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5bf5495e7317546e).
 
 - [`io\input\StartTextInputWithProperties`](../../docs/core_catalog/bindings/io.lm2#L2082)
 
-  Start accepting Unicode text input events in a window, with properties describing the input.
+  Начните принимать события ввода текста в Юникоде в окне со свойствами, описывающими ввод.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -417,18 +404,17 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\StartTextInputWithProperties(window := input_window; props := input_props)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_keyboard.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L430) · [SDL_keyboard.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L480)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_918091dbb44f9e57).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_918091dbb44f9e57).
 
 - [`io\input\StopTextInput`](../../docs/core_catalog/bindings/io.lm2#L2915)
 
-  Stop receiving any text input events in a window.
+  Прекратите получать любые события ввода текста в окне.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -436,17 +422,17 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\StopTextInput(window := input_window)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_keyboard.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L502) · [SDL_keyboard.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L518)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff9db53d69aa1e94).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ff9db53d69aa1e94).
 
 - [`io\input\TextInputActive`](../../docs/core_catalog/bindings/io.lm2#L2922)
 
-  Check whether or not Unicode text input events are enabled for a window.
+  Проверьте, включены ли события ввода текста в Юникоде для окна.
 
-  **Результат:** true if text input events are enabled else false.
+  **Результат:** true, если события ввода текста включены, иначе false.
 
   **Форма вызова:**
 
@@ -454,11 +440,11 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\TextInputActive(window := input_window)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_keyboard.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L488) · [SDL_keyboard.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L500)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bd121a7dbc5c20a7).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bd121a7dbc5c20a7).
 
 ### Чтение состояния и параметров
 
@@ -468,9 +454,9 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
 - [`io\input\GetModState`](../../docs/core_catalog/bindings/io.lm2#L2154)
 
-  Get the current key modifier state for the keyboard.
+  Получите текущее состояние модификатора клавиши для клавиатуры.
 
-  **Результат:** an OR'd combination of the modifier keys for the keyboard.
+  **Результат:** комбинация клавиш-модификаторов клавиатуры OR.
 
   **Форма вызова:**
 
@@ -478,11 +464,11 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\GetModState()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_keyboard.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L181) · [SDL_keyboard.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L193)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c4dd0821b877ea31).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c4dd0821b877ea31).
 
 ### Настройки и обработчики
 
@@ -492,7 +478,7 @@ Modstate — новая маска модификаторов SDL_Keymod, сох
 
 - [`io\input\SetModState`](../../docs/core_catalog/bindings/io.lm2#L715)
 
-  Set the current key modifier state for the keyboard.
+  Установите текущее состояние модификатора клавиши для клавиатуры.
 
   **Форма вызова:**
 
@@ -500,11 +486,11 @@ Modstate — новая маска модификаторов SDL_Keymod, сох
   io\input\sdl\SetModState(modstate := input_modstate)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_keyboard.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L195) · [SDL_keyboard.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L214)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ae0437e300527836).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ae0437e300527836).
 
 <a id="purpose-mouse"></a>
 ## Мышь и курсор
@@ -524,10 +510,9 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
 - [`io\input\CaptureMouse`](../../docs/core_catalog/bindings/io.lm2#L852)
 
-  Capture the mouse and to track input outside an SDL window.
+  Захват мыши и отслеживание ввода за пределами окна SDL.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -535,18 +520,17 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   io\input\sdl\CaptureMouse(enabled := input_enabled)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_mouse.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L492) · [SDL_mouse.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L538)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f5b64df7b2c0c91f).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f5b64df7b2c0c91f).
 
 - [`io\input\CursorVisible`](../../docs/core_catalog/bindings/io.lm2#L2164)
 
-  Return whether the cursor is currently being shown.
+  Возвращает, отображается ли курсор в данный момент.
 
-  **Результат:** `true` if the cursor is being shown, or `false` if the cursor is
-  hidden.
+  **Результат:** `true`, если курсор отображается, или `false`, если курсор скрыт.
 
   **Форма вызова:**
 
@@ -554,17 +538,17 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   io\input\sdl\CursorVisible()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_mouse.h:792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L792) · [SDL_mouse.h:805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L805)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_97116dbd30d7627b).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_97116dbd30d7627b).
 
 - [`io\input\HasMouse`](../../docs/core_catalog/bindings/io.lm2#L2199)
 
-  Return whether a mouse is currently connected.
+  Возвращает информацию о том, подключена ли в данный момент мышь.
 
-  **Результат:** true if a mouse is connected, false otherwise.
+  **Результат:** true, если мышь подключена, в противном случае — false.
 
   **Форма вызова:**
 
@@ -572,18 +556,17 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   io\input\sdl\HasMouse()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_mouse.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L215) · [SDL_mouse.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L226)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5bff44e04e67d691).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5bff44e04e67d691).
 
 - [`io\input\HideCursor`](../../docs/core_catalog/bindings/io.lm2#L2213)
 
-  Hide the cursor.
+  Скрыть курсор.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -591,18 +574,17 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   io\input\sdl\HideCursor()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_mouse.h:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L777) · [SDL_mouse.h:790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L790)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_51f0ab7c36d43939).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_51f0ab7c36d43939).
 
 - [`io\input\ShowCursor`](../../docs/core_catalog/bindings/io.lm2#L2241)
 
-  Show the cursor.
+  Покажите курсор.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -610,18 +592,17 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   io\input\sdl\ShowCursor()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_mouse.h:762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L762) · [SDL_mouse.h:775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L775)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6fe18f9ca4658dcf).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6fe18f9ca4658dcf).
 
 - [`io\input\WarpMouseGlobal`](../../docs/core_catalog/bindings/io.lm2#L988)
 
-  Move the mouse to the given position in global screen space.
+  Переместите указатель мыши в заданную позицию в глобальном пространстве экрана.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -629,15 +610,15 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   io\input\sdl\WarpMouseGlobal(x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_mouse.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L408) · [SDL_mouse.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L430)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c8ed05408431e634).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c8ed05408431e634).
 
 - [`io\input\WarpMouseInWindow`](../../docs/core_catalog/bindings/io.lm2#L2127)
 
-  Move the mouse cursor to the given position within the window.
+  Переместите курсор мыши в заданную позицию в окне.
 
   **Форма вызова:**
 
@@ -645,11 +626,11 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   io\input\sdl\WarpMouseInWindow(window := input_window; x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_mouse.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L384) · [SDL_mouse.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L405)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a101f5e59286f219).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a101f5e59286f219).
 
 ### Подготовка и сброс состояния
 
@@ -664,10 +645,9 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
 - [`io\input\CreateAnimatedCursor`](../../docs/core_catalog/bindings/io.lm2#L1257)
 
-  Create an animated color cursor.
+  Создайте анимированный цветной курсор.
 
-  **Результат:** the new cursor on success or NULL on failure; call SDL_GetError()
-  for more information.
+  **Результат:** новый курсор в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -675,18 +655,17 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   io\input\sdl\CreateAnimatedCursor(frames := input_frames; frame_count := input_frame_count; hot_x := input_hot_x; hot_y := input_hot_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_mouse.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L626) · [SDL_mouse.h:672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L672)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cbc68503925a1364).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cbc68503925a1364).
 
 - [`io\input\CreateColorCursor`](../../docs/core_catalog/bindings/io.lm2#L2068)
 
-  Create a color cursor.
+  Создайте цветной курсор.
 
-  **Результат:** the new cursor on success or NULL on failure; call SDL_GetError()
-  for more information.
+  **Результат:** новый курсор в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -694,18 +673,17 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   io\input\sdl\CreateColorCursor(surface := input_surface; hot_x := input_hot_x; hot_y := input_hot_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_mouse.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L590) · [SDL_mouse.h:622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L622)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6af18f3e93d96b93).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6af18f3e93d96b93).
 
 - [`io\input\CreateCursor`](../../docs/core_catalog/bindings/io.lm2#L1239)
 
-  Create a cursor using the specified bitmap data and mask (in MSB format).
+  Создайте курсор, используя указанные растровые данные и mask (в format MSB).
 
-  **Результат:** a new cursor with the specified parameters on success or NULL on
-  failure; call SDL_GetError() for more information.
+  **Результат:** новый курсор с указанными parameter в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -713,18 +691,17 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   io\input\sdl\CreateCursor(data := input_data; mask := input_mask; w := input_w; h := input_h; hot_x := input_hot_x; hot_y := input_hot_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_mouse.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L540) · [SDL_mouse.h:585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L585)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9745ec2ea8f15b9a).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9745ec2ea8f15b9a).
 
 - [`io\input\CreateSystemCursor`](../../docs/core_catalog/bindings/io.lm2#L765)
 
-  Create a system cursor.
+  Создайте системный курсор.
 
-  **Результат:** a cursor on success or NULL on failure; call SDL_GetError() for
-  more information.
+  **Результат:** курсор в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -732,11 +709,11 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   io\input\sdl\CreateSystemCursor(id := input_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_mouse.h:677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L677) · [SDL_mouse.h:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L690)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_969d47d23db58ec1).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_969d47d23db58ec1).
 
 ### Завершение и освобождение
 
@@ -746,7 +723,7 @@ Cursor — созданный SDL-курсор, память которого о
 
 - [`io\input\DestroyCursor`](../../docs/core_catalog/bindings/io.lm2#L2344)
 
-  Free a previously-created cursor.
+  Освободите ранее созданный курсор.
 
   **Форма вызова:**
 
@@ -754,11 +731,11 @@ Cursor — созданный SDL-курсор, память которого о
   io\input\sdl\DestroyCursor(cursor := input_cursor)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_mouse.h:743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L743) · [SDL_mouse.h:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L760)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e61edc4629b4fbe4).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e61edc4629b4fbe4).
 
 ### Чтение состояния и параметров
 
@@ -774,9 +751,9 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
 - [`io\input\GetCursor`](../../docs/core_catalog/bindings/io.lm2#L2251)
 
-  Get the active cursor.
+  Получите активный курсор.
 
-  **Результат:** the active cursor or NULL if there is no mouse.
+  **Результат:** активный курсор или NULL, если мыши нет.
 
   **Форма вызова:**
 
@@ -784,18 +761,17 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
   io\input\sdl\GetCursor()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_mouse.h:712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L712) · [SDL_mouse.h:726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L726)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f524abb6fc123315).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f524abb6fc123315).
 
 - [`io\input\GetDefaultCursor`](../../docs/core_catalog/bindings/io.lm2#L2258)
 
-  Get the default cursor.
+  Получите курсор по умолчанию.
 
-  **Результат:** the default cursor on success or NULL on failure; call
-  SDL_GetError() for more information.
+  **Результат:** курсор по умолчанию в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -803,18 +779,17 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
   io\input\sdl\GetDefaultCursor()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_mouse.h:728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L728) · [SDL_mouse.h:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L741)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_541dcd8c2b6b9899).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_541dcd8c2b6b9899).
 
 - [`io\input\GetGlobalMouseState`](../../docs/core_catalog/bindings/io.lm2#L2938)
 
-  Query the platform for the asynchronous mouse button state and the desktop-relative platform-cursor position.
+  Запросите у платформы состояние асинхронной кнопки мыши и положение курсора платформы относительно рабочего стола.
 
-  **Результат:** a 32-bit bitmask of the button state that can be bitwise-compared
-  against the SDL_BUTTON_MASK(X) macro.
+  **Результат:** bitmask состояния кнопки 32, которую можно побитово сравнить с макросом SDL_BUTTON_MASK(X).
 
   **Форма вызова:**
 
@@ -822,19 +797,17 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
   io\input\sdl\GetGlobalMouseState(x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_mouse.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L312) · [SDL_mouse.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L347)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b3ba5e3dcfcea516).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b3ba5e3dcfcea516).
 
 - [`io\input\GetMice`](../../docs/core_catalog/bindings/io.lm2#L3013)
 
-  Get a list of currently connected mice.
+  Получите список подключенных в данный момент мышей.
 
-  **Результат:** a 0 terminated array of mouse instance IDs or NULL on failure;
-  call SDL_GetError() for more information. This should be freed
-  with SDL_free() when it is no longer needed.
+  **Результат:** array mouse instance IDs, завершающийся 0, либо NULL при ошибке; подробности даёт SDL_GetError(). Когда array больше не нужен, его следует освободить вызовом SDL_free().
 
   **Форма вызова:**
 
@@ -842,17 +815,17 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
   io\input\sdl\GetMice(count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_mouse.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L228) · [SDL_mouse.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L249)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9af0af1e71b0efb3).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9af0af1e71b0efb3).
 
 - [`io\input\GetMouseFocus`](../../docs/core_catalog/bindings/io.lm2#L2285)
 
-  Get the window which currently has mouse focus.
+  Получите окно, которое в данный момент находится в фокусе мыши.
 
-  **Результат:** the window with mouse focus.
+  **Результат:** окно с фокусом мыши.
 
   **Форма вызова:**
 
@@ -860,18 +833,17 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
   io\input\sdl\GetMouseFocus()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_mouse.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L268) · [SDL_mouse.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L277)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_17e6fd41e3e61288).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_17e6fd41e3e61288).
 
 - [`io\input\GetMouseState`](../../docs/core_catalog/bindings/io.lm2#L2948)
 
-  Query SDL's cache for the synchronous mouse button state and the window-relative SDL-cursor position.
+  Запросите cache SDL для синхронного состояния кнопки мыши и положения курсора SDL относительно окна.
 
-  **Результат:** a 32-bit bitmask of the button state that can be bitwise-compared
-  against the SDL_BUTTON_MASK(X) macro.
+  **Результат:** bitmask состояния кнопки 32, которую можно побитово сравнить с макросом SDL_BUTTON_MASK(X).
 
   **Форма вызова:**
 
@@ -879,18 +851,17 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
   io\input\sdl\GetMouseState(x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_mouse.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L279) · [SDL_mouse.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L310)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5860432ed39cff35).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5860432ed39cff35).
 
 - [`io\input\GetRelativeMouseState`](../../docs/core_catalog/bindings/io.lm2#L2956)
 
-  Query SDL's cache for the synchronous mouse button state and accumulated mouse delta since last call.
+  Запросите cache SDL на предмет синхронного состояния кнопки мыши и накопленной разницы мыши с момента последнего вызова.
 
-  **Результат:** a 32-bit bitmask of the button state that can be bitwise-compared
-  against the SDL_BUTTON_MASK(X) macro.
+  **Результат:** bitmask состояния кнопки 32, которую можно побитово сравнить с макросом SDL_BUTTON_MASK(X).
 
   **Форма вызова:**
 
@@ -898,17 +869,17 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
   io\input\sdl\GetRelativeMouseState(x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_mouse.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L349) · [SDL_mouse.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L382)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4287e808bf873bf0).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4287e808bf873bf0).
 
 - [`io\input\GetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L2894)
 
-  Query whether relative mouse mode is enabled for a window.
+  Запросить, включен ли относительный режим мыши для окна.
 
-  **Результат:** true if relative mode is enabled for a window or false otherwise.
+  **Результат:** true, если относительный режим включен для окна, или false в противном случае.
 
   **Форма вызова:**
 
@@ -916,11 +887,11 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
   io\input\sdl\GetWindowRelativeMouseMode(window := input_window)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_mouse.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L478) · [SDL_mouse.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L490)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ea8cb65139f5e9b1).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ea8cb65139f5e9b1).
 
 ### Идентификация и свойства устройства
 
@@ -930,10 +901,9 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
 - [`io\input\GetMouseNameForID`](../../docs/core_catalog/bindings/io.lm2#L727)
 
-  Get the name of a mouse.
+  Узнайте имя мышки.
 
-  **Результат:** the name of the selected mouse, or NULL on failure; call
-  SDL_GetError() for more information.
+  **Результат:** имя выбранной мыши или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -941,11 +911,11 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
   io\input\sdl\GetMouseNameForID(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_mouse.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L251) · [SDL_mouse.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L266)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3f79a00a7a5e2320).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3f79a00a7a5e2320).
 
 ### Эффекты и индикация
 
@@ -955,9 +925,9 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
 - [`io\input\IsMouseHaptic`](../../docs/core_catalog/bindings/io.lm2#L2220)
 
-  Query whether or not the current mouse has haptic capabilities.
+  Запросите, имеет ли текущая мышь тактильные возможности.
 
-  **Результат:** true if the mouse is haptic or false if it isn't.
+  **Результат:** true, если мышь тактильная, или false, если нет.
 
   **Форма вызова:**
 
@@ -965,18 +935,17 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
   io\input\sdl\IsMouseHaptic()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_haptic.h:1056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1056) · [SDL_haptic.h:1065](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1065)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cdba7ce382addab6).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cdba7ce382addab6).
 
 - [`io\input\OpenHapticFromMouse`](../../docs/core_catalog/bindings/io.lm2#L2268)
 
-  Try to open a haptic device from the current mouse.
+  Попробуйте открыть тактильное устройство с помощью текущей мыши.
 
-  **Результат:** the haptic device identifier or NULL on failure; call
-  SDL_GetError() for more information.
+  **Результат:** идентификатор тактильного устройства или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -984,11 +953,11 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
   io\input\sdl\OpenHapticFromMouse()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_haptic.h:1067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1067) · [SDL_haptic.h:1078](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1078)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bb0ae4a57a276b22).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bb0ae4a57a276b22).
 
 ### Настройки и обработчики
 
@@ -1002,10 +971,9 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
 - [`io\input\SetCursor`](../../docs/core_catalog/bindings/io.lm2#L2335)
 
-  Set the active cursor.
+  Установите активный курсор.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -1013,18 +981,17 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
   io\input\sdl\SetCursor(cursor := input_cursor)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_mouse.c:1825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/events/SDL_mouse.c#L1825) · [SDL_mouse.h:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L692)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b18f37ac420274a8).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b18f37ac420274a8).
 
 - [`io\input\SetRelativeMouseTransform`](../../docs/core_catalog/bindings/io.lm2#L1140)
 
-  Set a user-defined function by which to transform relative mouse inputs.
+  Установите определяемую пользователем function для преобразования относительных входных данных мыши.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -1032,18 +999,17 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
   io\input\sdl\SetRelativeMouseTransform(callback := input_callback; userdata := input_userdata)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_mouse.h:432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L432) · [SDL_mouse.h:448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L448)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5958eb8d683252e0).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5958eb8d683252e0).
 
 - [`io\input\SetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L2096)
 
-  Set relative mouse mode for a window.
+  Установите относительный режим мыши для окна.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -1051,11 +1017,11 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
   io\input\sdl\SetWindowRelativeMouseMode(window := input_window; enabled := input_enabled)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_mouse.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L450) · [SDL_mouse.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L476)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8b53cc282b2de6a2).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8b53cc282b2de6a2).
 
 <a id="purpose-gamepad"></a>
 ## Gamepad и joystick
@@ -1074,10 +1040,9 @@ Joystick предоставляет оси и кнопки устройства;
 
 - [`io\input\AddGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L915)
 
-  Add support for gamepads that SDL is unaware of or change the binding of an existing gamepad.
+  Добавьте поддержку геймпадов, о которых SDL не знает, или измените binding существующего геймпада.
 
-  **Результат:** 1 if a new mapping is added, 0 if an existing mapping is updated,
-  -1 on failure; call SDL_GetError() for more information.
+  **Результат:** 1, если добавляется новое сопоставление, 0, если существующее сопоставление обновляется, -1 в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -1085,18 +1050,17 @@ Joystick предоставляет оси и кнопки устройства;
   io\input\sdl\AddGamepadMapping(mapping := input_mapping)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.c:2724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L2724) · [SDL_gamepad.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L306)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_83bde5aa130dcfb5).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_83bde5aa130dcfb5).
 
 - [`io\input\AddGamepadMappingsFromFile`](../../docs/core_catalog/bindings/io.lm2#L903)
 
-  Load a set of gamepad mappings from a file.
+  Загрузите набор сопоставлений геймпада из файла.
 
-  **Результат:** the number of mappings added or -1 on failure; call SDL_GetError()
-  for more information.
+  **Результат:** количество добавленных сопоставлений или -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -1104,18 +1068,17 @@ Joystick предоставляет оси и кнопки устройства;
   io\input\sdl\AddGamepadMappingsFromFile(file := input_file)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L389) · [SDL_gamepad.h:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L421)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a79610f93b8f855).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3a79610f93b8f855).
 
 - [`io\input\AddGamepadMappingsFromIO`](../../docs/core_catalog/bindings/io.lm2#L1766)
 
-  Load a set of gamepad mappings from an SDL_IOStream.
+  Загрузите набор сопоставлений геймпада из SDL_IOStream.
 
-  **Результат:** the number of mappings added or -1 on failure; call SDL_GetError()
-  for more information.
+  **Результат:** количество добавленных сопоставлений или -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -1123,20 +1086,17 @@ Joystick предоставляет оси и кнопки устройства;
   io\input\sdl\AddGamepadMappingsFromIO(src := input_src; closeio := input_closeio)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.c:2406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L2406) · [SDL_gamepad.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L349)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_56e7fb9e58c47b1d).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_56e7fb9e58c47b1d).
 
 - [`io\input\GetGamepadBindings`](../../docs/core_catalog/bindings/io.lm2#L1602)
 
-  Get the SDL joystick layer bindings for a gamepad.
+  Получите binding слоя джойстика SDL для геймпада.
 
-  **Результат:** a NULL terminated array of pointers to bindings or NULL on
-  failure; call SDL_GetError() for more information. This is a
-  single allocation that should be freed with SDL_free() when it is
-  no longer needed.
+  **Результат:** завершенный array pointer на binding NULL или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
   **Форма вызова:**
 
@@ -1144,19 +1104,17 @@ Joystick предоставляет оси и кнопки устройства;
   io\input\sdl\GetGamepadBindings(gamepad := input_gamepad; count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.c:4226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L4226) · [SDL_gamepad.h:1125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1125)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b797b0b7f493e5a).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1b797b0b7f493e5a).
 
 - [`io\input\GetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L2549)
 
-  Get the current mapping of a gamepad.
+  Получите текущее отображение геймпада.
 
-  **Результат:** a string that has the gamepad's mapping or NULL if no mapping is
-  available; call SDL_GetError() for more information. This should
-  be freed with SDL_free() when it is no longer needed.
+  **Результат:** string, содержащая сопоставление геймпада, или NULL, если сопоставление недоступно; позвоните SDL_GetError() для получения дополнительной информации. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
   **Форма вызова:**
 
@@ -1164,19 +1122,17 @@ Joystick предоставляет оси и кнопки устройства;
   io\input\sdl\GetGamepadMapping(gamepad := input_gamepad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.c:2893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L2893) · [SDL_gamepad.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L470)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1fe038ec07478b38).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1fe038ec07478b38).
 
 - [`io\input\GetGamepadMappingForGUID`](../../docs/core_catalog/bindings/io.lm2#L381)
 
-  Get the gamepad mapping string for a given GUID.
+  Получите string сопоставления геймпада для данного GUID.
 
-  **Результат:** a mapping string or NULL on failure; call SDL_GetError() for more
-  information. This should be freed with SDL_free() when it is no
-  longer needed.
+  **Результат:** string сопоставления или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
   **Форма вызова:**
 
@@ -1184,18 +1140,17 @@ Joystick предоставляет оси и кнопки устройства;
   io\input\sdl\GetGamepadMappingForGUID(guid := input_guid)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.c:2871](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L2871) · [SDL_gamepad.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L453)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a3b5e18172586a3f).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a3b5e18172586a3f).
 
 - [`io\input\GetGamepadMappingForID`](../../docs/core_catalog/bindings/io.lm2#L681)
 
-  Get the mapping of a gamepad.
+  Получите отображение геймпада.
 
-  **Результат:** the mapping string. Returns NULL if no mapping is available. This
-  should be freed with SDL_free() when it is no longer needed.
+  **Результат:** string сопоставления. Возвращает NULL, если сопоставление недоступно. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
   **Форма вызова:**
 
@@ -1203,20 +1158,17 @@ Joystick предоставляет оси и кнопки устройства;
   io\input\sdl\GetGamepadMappingForID(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L722) · [SDL_gamepad.h:738](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L738)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d92922e73eeb63b0).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d92922e73eeb63b0).
 
 - [`io\input\GetGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L3037)
 
-  Get the current gamepad mappings.
+  Получите текущие сопоставления геймпада.
 
-  **Результат:** an array of the mapping strings, NULL-terminated, or NULL on
-  failure; call SDL_GetError() for more information. This is a
-  single allocation that should be freed with SDL_free() when it is
-  no longer needed.
+  **Результат:** array string сопоставления, завершающийся NULL или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
   **Форма вызова:**
 
@@ -1224,18 +1176,17 @@ Joystick предоставляет оси и кнопки устройства;
   io\input\sdl\GetGamepadMappings(count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L437) · [SDL_gamepad.h:451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L451)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0fa49ee585e253f0).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0fa49ee585e253f0).
 
 - [`io\input\ReloadGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L2234)
 
-  Reinitialize the SDL mapping database to its initial state.
+  Повторно инициализируйте базу данных сопоставления SDL в исходное состояние.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -1243,18 +1194,17 @@ Joystick предоставляет оси и кнопки устройства;
   io\input\sdl\ReloadGamepadMappings()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_gamepad.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L423) · [SDL_gamepad.h:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L435)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f229890880a27a80).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f229890880a27a80).
 
 - [`io\input\SetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1110)
 
-  Set the current mapping of a joystick or gamepad.
+  Установите текущее отображение джойстика или геймпада.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -1262,11 +1212,11 @@ Joystick предоставляет оси и кнопки устройства;
   io\input\sdl\SetGamepadMapping(instance_id := input_instance_id; mapping := input_mapping)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.c:2911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L2911) · [SDL_gamepad.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L491)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_47b98ec99688f664).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_47b98ec99688f664).
 
 ### Операции над рабочим состоянием
 
@@ -1282,10 +1232,9 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
 - [`io\input\AttachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L891)
 
-  Attach a new virtual joystick.
+  Прикрепите новый виртуальный джойстик.
 
-  **Результат:** the joystick instance ID, or 0 on failure; call SDL_GetError() for
-  more information.
+  **Результат:** instance джойстика ID или 0 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -1293,18 +1242,17 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   io\input\sdl\AttachVirtualJoystick(desc := input_desc)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L508) · [SDL_joystick.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L539)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_63e363e39d75d35a).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_63e363e39d75d35a).
 
 - [`io\input\DetachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L562)
 
-  Detach a virtual joystick.
+  Отсоедините виртуальный джойстик.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -1312,20 +1260,19 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   io\input\sdl\DetachVirtualJoystick(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L541) · [SDL_joystick.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L555)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0739d246355a0b6c).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0739d246355a0b6c).
 
 - [`io\input\GamepadConnected`](../../docs/core_catalog/bindings/io.lm2#L2481)
 
-  Check if a gamepad has been opened and is currently connected.
+  Проверьте, открыт ли геймпад и подключен ли он в данный момент.
 
-  **Результат:** true if the gamepad has been opened and is currently connected, or
-  false if not.
+  **Результат:** true, если геймпад был открыт и в данный момент подключен, или false, если нет.
 
-  0 if not plugged in, 1 if still present.
+  0, если не подключен, 1, если все еще присутствует.
 
   **Форма вызова:**
 
@@ -1333,17 +1280,17 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   io\input\sdl\GamepadConnected(gamepad := input_gamepad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.c:4155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L4155) · [SDL_gamepad.h:1056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1056)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_90fa50de0a477687).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_90fa50de0a477687).
 
 - [`io\input\GamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2171)
 
-  Query the state of gamepad event processing.
+  Запросить состояние обработки событий геймпада.
 
-  **Результат:** true if gamepad events are being processed, false otherwise.
+  **Результат:** true, если обрабатываются события геймпада, в противном случае — false.
 
   **Форма вызова:**
 
@@ -1351,17 +1298,17 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   io\input\sdl\GamepadEventsEnabled()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_gamepad.h:1109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1109) · [SDL_gamepad.h:1123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1123)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_19fbb77aefd90b2a).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_19fbb77aefd90b2a).
 
 - [`io\input\HasGamepad`](../../docs/core_catalog/bindings/io.lm2#L2178)
 
-  Return whether a gamepad is currently connected.
+  Возвращает информацию о том, подключен ли в данный момент геймпад.
 
-  **Результат:** true if a gamepad is connected, false otherwise.
+  **Результат:** true, если геймпад подключен, в противном случае — false.
 
   **Форма вызова:**
 
@@ -1369,17 +1316,17 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   io\input\sdl\HasGamepad()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_gamepad.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L511) · [SDL_gamepad.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L522)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_22a16fe1820bb5ff).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_22a16fe1820bb5ff).
 
 - [`io\input\HasJoystick`](../../docs/core_catalog/bindings/io.lm2#L2185)
 
-  Return whether a joystick is currently connected.
+  Возвращает информацию о том, подключен ли в данный момент джойстик.
 
-  **Результат:** true if a joystick is connected, false otherwise.
+  **Результат:** true, если джойстик подключен, в противном случае — false.
 
   **Форма вызова:**
 
@@ -1387,18 +1334,17 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   io\input\sdl\HasJoystick()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_joystick.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L201) · [SDL_joystick.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L212)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_30dbd3d72992f13a).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_30dbd3d72992f13a).
 
 - [`io\input\IsGamepad`](../../docs/core_catalog/bindings/io.lm2#L570)
 
-  Check if the given joystick is supported by the gamepad interface.
+  Проверьте, поддерживается ли данный джойстик интерфейсом геймпада.
 
-  **Результат:** true if the given joystick is supported by the gamepad interface,
-  false if it isn't or it's an invalid index.
+  **Результат:** true, если данный джойстик поддерживается интерфейсом геймпада, false, если это не так или это неверный index.
 
   **Форма вызова:**
 
@@ -1406,17 +1352,17 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   io\input\sdl\IsGamepad(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.c:3225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3225) · [SDL_gamepad.h:542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L542)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_32605296ba0162c8).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_32605296ba0162c8).
 
 - [`io\input\IsJoystickVirtual`](../../docs/core_catalog/bindings/io.lm2#L577)
 
-  Query whether or not a joystick is virtual.
+  Запросите, является ли джойстик виртуальным.
 
-  **Результат:** true if the joystick is virtual, false otherwise.
+  **Результат:** true, если джойстик виртуальный, в противном случае — false.
 
   **Форма вызова:**
 
@@ -1424,20 +1370,19 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   io\input\sdl\IsJoystickVirtual(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L557) · [SDL_joystick.h:567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L567)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6e0d1ab03b47d382).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6e0d1ab03b47d382).
 
 - [`io\input\JoystickConnected`](../../docs/core_catalog/bindings/io.lm2#L2787)
 
-  Get the status of a specified joystick.
+  Получить статус указанного джойстика.
 
-  **Результат:** true if the joystick has been opened, false if it has not; call
-  SDL_GetError() for more information.
+  **Результат:** true, если джойстик был открыт, и false, если нет; вызовите SDL_GetError() для получения дополнительной информации.
 
-  false if not plugged in, true if still present.
+  false, если не подключен, true, если все еще присутствует.
 
   **Форма вызова:**
 
@@ -1445,17 +1390,17 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   io\input\sdl\JoystickConnected(joystick := input_joystick)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.c:1868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1868) · [SDL_joystick.h:974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L974)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fc91aa5308943b50).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fc91aa5308943b50).
 
 - [`io\input\JoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2227)
 
-  Query the state of joystick event processing.
+  Запросить состояние обработки событий джойстика.
 
-  **Результат:** true if joystick events are being processed, false otherwise.
+  **Результат:** true, если события джойстика обрабатываются, в противном случае — false.
 
   **Форма вызова:**
 
@@ -1463,15 +1408,15 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   io\input\sdl\JoystickEventsEnabled()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_joystick.h:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1099) · [SDL_joystick.h:1114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1114)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_14d75c7fa35f8b75).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_14d75c7fa35f8b75).
 
 - [`io\input\LockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2293)
 
-  Locking for atomic access to the joystick API.
+  Блокировка atomic доступа к джойстику API.
 
   **Форма вызова:**
 
@@ -1479,15 +1424,15 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   io\input\sdl\LockJoysticks()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_joystick.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L178) · [SDL_joystick.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L189)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_14164905d7de74ae).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_14164905d7de74ae).
 
 - [`io\input\UnlockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2311)
 
-  Unlocking for atomic access to the joystick API.
+  Разблокировка для атомного доступа к джойстику API.
 
   **Форма вызова:**
 
@@ -1495,15 +1440,15 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   io\input\sdl\UnlockJoysticks()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_joystick.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L191) · [SDL_joystick.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L199)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_feaa4c7e0fdb9850).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_feaa4c7e0fdb9850).
 
 - [`io\input\UpdateGamepads`](../../docs/core_catalog/bindings/io.lm2#L2317)
 
-  Manually pump gamepad updates if not using the loop.
+  Вручную качать обновления геймпада, если не использовать шлейф.
 
   **Форма вызова:**
 
@@ -1511,15 +1456,15 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   io\input\sdl\UpdateGamepads()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_gamepad.c:3405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3405) · [SDL_gamepad.h:1141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1141)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8685352cb8a52d0a).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8685352cb8a52d0a).
 
 - [`io\input\UpdateJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2323)
 
-  Update the current state of the open joysticks.
+  Обновите текущее состояние открытых джойстиков.
 
   **Форма вызова:**
 
@@ -1527,11 +1472,11 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   io\input\sdl\UpdateJoysticks()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_joystick.h:1116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1116) · [SDL_joystick.h:1126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1126)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7ef989e4fb0784ac).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7ef989e4fb0784ac).
 
 ### Завершение и освобождение
 
@@ -1541,7 +1486,7 @@ Gamepad или joystick — открытое устройство, которо�
 
 - [`io\input\CloseGamepad`](../../docs/core_catalog/bindings/io.lm2#L2558)
 
-  Close a gamepad previously opened with SDL_OpenGamepad().
+  Закройте геймпад, ранее открытый с помощью SDL_OpenGamepad().
 
   **Форма вызова:**
 
@@ -1549,15 +1494,15 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\CloseGamepad(gamepad := input_gamepad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:1605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1605) · [SDL_gamepad.h:1617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1617)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b6588c4d04638ee).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1b6588c4d04638ee).
 
 - [`io\input\CloseJoystick`](../../docs/core_catalog/bindings/io.lm2#L2875)
 
-  Close a joystick previously opened with SDL_OpenJoystick().
+  Закройте джойстик, ранее открытый с помощью SDL_OpenJoystick().
 
   **Форма вызова:**
 
@@ -1565,11 +1510,11 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\CloseJoystick(joystick := input_joystick)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.c:2175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L2175) · [SDL_joystick.h:1329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1329)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dc5725e5472f41c9).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dc5725e5472f41c9).
 
 ### Оси и направленные органы ввода
 
@@ -1584,9 +1529,9 @@ Gamepad или joystick — открытое устройство, которо�
 
 - [`io\input\GamepadHasAxis`](../../docs/core_catalog/bindings/io.lm2#L1334)
 
-  Query whether a gamepad has a given axis.
+  Запросить, имеет ли геймпад заданную ось.
 
-  **Результат:** true if the gamepad has this axis, false otherwise.
+  **Результат:** true, если геймпад имеет эту ось, в противном случае — false.
 
   **Форма вызова:**
 
@@ -1594,17 +1539,17 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GamepadHasAxis(gamepad := input_gamepad; axis := input_axis)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.c:3414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3414) · [SDL_gamepad.h:1230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1230)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9702b01ab60dcc28).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9702b01ab60dcc28).
 
 - [`io\input\GetGamepadAppleSFSymbolsNameForAxis`](../../docs/core_catalog/bindings/io.lm2#L1347)
 
-  Return the sfSymbolsName for a given axis on a gamepad on Apple platforms.
+  Вернуть sfSymbolsName для заданной оси на геймпаде на платформах Apple.
 
-  **Результат:** the sfSymbolsName or NULL if the name can't be found.
+  **Результат:** sfSymbolsName или NULL, если имя не найдено.
 
   **Форма вызова:**
 
@@ -1612,17 +1557,17 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GetGamepadAppleSFSymbolsNameForAxis(gamepad := input_gamepad; axis := input_axis)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:1635](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1635) · [SDL_gamepad.h:1648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1648)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_650fbe8c8c54c1df).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_650fbe8c8c54c1df).
 
 - [`io\input\GetGamepadAxis`](../../docs/core_catalog/bindings/io.lm2#L1321)
 
-  Get the current state of an axis control on a gamepad.
+  Получите текущее состояние элемента управления осью на геймпаде.
 
-  **Результат:** axis state.
+  **Результат:** состояние оси.
 
   **Форма вызова:**
 
@@ -1630,18 +1575,17 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GetGamepadAxis(gamepad := input_gamepad; axis := input_axis)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.c:3440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3440) · [SDL_gamepad.h:1249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1249)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7f3602766e462e9b).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7f3602766e462e9b).
 
 - [`io\input\GetGamepadAxisFromString`](../../docs/core_catalog/bindings/io.lm2#L950)
 
-  Convert a string into SDL_GamepadAxis enum.
+  Преобразуйте string в перечисление SDL_GamepadAxis.
 
-  **Результат:** the SDL_GamepadAxis enum corresponding to the input string, or
-  `SDL_GAMEPAD_AXIS_INVALID` if no match was found.
+  **Результат:** перечисление SDL_GamepadAxis, соответствующее входной string, или `SDL_GAMEPAD_AXIS_INVALID`, если совпадение не найдено.
 
   **Форма вызова:**
 
@@ -1649,19 +1593,17 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GetGamepadAxisFromString(str := input_str)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.c:1543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L1543) · [SDL_gamepad.h:1190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1190)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e575e86796f9b576).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e575e86796f9b576).
 
 - [`io\input\GetGamepadStringForAxis`](../../docs/core_catalog/bindings/io.lm2#L394)
 
-  Convert from an SDL_GamepadAxis enum to a string.
+  Преобразование перечисления SDL_GamepadAxis в string.
 
-  **Результат:** a string for the given axis, or NULL if an invalid axis is
-  specified. The string returned is of the format used by
-  SDL_Gamepad mapping strings.
+  **Результат:** string для данной оси или NULL, если указана недопустимая ось. Возвращаемая string имеет format, используемый string сопоставления SDL_Gamepad.
 
   **Форма вызова:**
 
@@ -1669,18 +1611,17 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GetGamepadStringForAxis(axis := input_axis)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.c:1566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L1566) · [SDL_gamepad.h:1214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1214)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3d1af9e218a67b68).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3d1af9e218a67b68).
 
 - [`io\input\GetJoystickAxis`](../../docs/core_catalog/bindings/io.lm2#L1870)
 
-  Get the current state of an axis control on a joystick.
+  Получите текущее состояние управления осью на джойстике.
 
-  **Результат:** a 16-bit signed integer representing the current position of the
-  axis or 0 on failure; call SDL_GetError() for more information.
+  **Результат:** integer со знаком 16, представляющее текущее положение оси, или 0 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -1688,17 +1629,17 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GetJoystickAxis(joystick := input_joystick; axis := input_axis)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.c:1744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1744) · [SDL_joystick.h:1128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1128)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d3647f0463996ebc).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d3647f0463996ebc).
 
 - [`io\input\GetJoystickAxisInitialState`](../../docs/core_catalog/bindings/io.lm2#L2018)
 
-  Get the initial state of an axis control on a joystick.
+  Получите исходное состояние управления осью на джойстике.
 
-  **Результат:** true if this axis has any initial value, or false if not.
+  **Результат:** true, если эта ось имеет какое-либо начальное значение, или false, если нет.
 
   **Форма вызова:**
 
@@ -1706,18 +1647,17 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GetJoystickAxisInitialState(joystick := input_joystick; axis := input_axis; state := input_state)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.c:1767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1767) · [SDL_joystick.h:1154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1154)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c5e0a4d9d621aa86).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c5e0a4d9d621aa86).
 
 - [`io\input\GetJoystickBall`](../../docs/core_catalog/bindings/io.lm2#L2036)
 
-  Get the ball axis change since the last poll.
+  Получите изменение оси шара с момента последнего опроса.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -1725,17 +1665,17 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GetJoystickBall(joystick := input_joystick; ball := input_ball; dx := input_dx; dy := input_dy)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.c:1816](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1816) · [SDL_joystick.h:1172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1172)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f06f14dbf961ea09).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f06f14dbf961ea09).
 
 - [`io\input\GetJoystickHat`](../../docs/core_catalog/bindings/io.lm2#L1896)
 
-  Get the current state of a POV hat on a joystick.
+  Получите текущее состояние шляпы POV на джойстике.
 
-  **Результат:** the current hat position.
+  **Результат:** текущая позиция шляпы.
 
   **Форма вызова:**
 
@@ -1743,18 +1683,17 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GetJoystickHat(joystick := input_joystick; hat := input_hat)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.c:1793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1793) · [SDL_joystick.h:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1195)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8d3c553fc93b2d9a).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8d3c553fc93b2d9a).
 
 - [`io\input\GetNumJoystickBalls`](../../docs/core_catalog/bindings/io.lm2#L2840)
 
-  Get the number of trackballs on a joystick.
+  Получите количество трекболов на джойстике.
 
-  **Результат:** the number of trackballs on success or -1 on failure; call
-  SDL_GetError() for more information.
+  **Результат:** количество трекболов в случае успеха или -1 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -1762,18 +1701,17 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GetNumJoystickBalls(joystick := input_joystick)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.c:1708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1708) · [SDL_joystick.h:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1022)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_efafd8df971ddeb3).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_efafd8df971ddeb3).
 
 - [`io\input\GetNumJoystickHats`](../../docs/core_catalog/bindings/io.lm2#L2854)
 
-  Get the number of POV hats on a joystick.
+  Получите количество шляп POV на джойстике.
 
-  **Результат:** the number of POV hats on success or -1 on failure; call
-  SDL_GetError() for more information.
+  **Результат:** количество шляп POV в случае успеха или -1 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -1781,18 +1719,17 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GetNumJoystickHats(joystick := input_joystick)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.c:1690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1690) · [SDL_joystick.h:1045](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1045)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9a6b42dd585b9d17).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9a6b42dd585b9d17).
 
 - [`io\input\SetJoystickVirtualAxis`](../../docs/core_catalog/bindings/io.lm2#L1926)
 
-  Set the state of an axis on an opened virtual joystick.
+  Установите состояние оси на открытом виртуальном джойстике.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -1800,18 +1737,17 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\SetJoystickVirtualAxis(joystick := input_joystick; axis := input_axis; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L569) · [SDL_joystick.h:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L598)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ae029f542c4c782c).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ae029f542c4c782c).
 
 - [`io\input\SetJoystickVirtualBall`](../../docs/core_catalog/bindings/io.lm2#L1944)
 
-  Generate ball motion on an opened virtual joystick.
+  Генерируйте движение мяча с помощью открытого виртуального джойстика.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -1819,18 +1755,17 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\SetJoystickVirtualBall(joystick := input_joystick; ball := input_ball; xrel := input_xrel; yrel := input_yrel)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L600) · [SDL_joystick.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L626)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_42603187bc387f01).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_42603187bc387f01).
 
 - [`io\input\SetJoystickVirtualHat`](../../docs/core_catalog/bindings/io.lm2#L1960)
 
-  Set the state of a hat on an opened virtual joystick.
+  Установите состояние шапки на открытом виртуальном джойстике.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -1838,11 +1773,11 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\SetJoystickVirtualHat(joystick := input_joystick; hat := input_hat; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L655) · [SDL_joystick.h:680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L680)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f5588856a84a6fd3).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f5588856a84a6fd3).
 
 ### Кнопки и их обозначения
 
@@ -1856,9 +1791,9 @@ Gamepad или joystick — открытое устройство, которо�
 
 - [`io\input\GamepadHasButton`](../../docs/core_catalog/bindings/io.lm2#L1374)
 
-  Query whether a gamepad has a given button.
+  Запросить, есть ли на геймпаде данная кнопка.
 
-  **Результат:** true if the gamepad has this button, false otherwise.
+  **Результат:** true, если на геймпаде есть эта кнопка, в противном случае — false.
 
   **Форма вызова:**
 
@@ -1866,17 +1801,17 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GamepadHasButton(gamepad := input_gamepad; button := input_button)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.c:3509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3509) · [SDL_gamepad.h:1313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1313)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aaa8c3d807ac9930).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_aaa8c3d807ac9930).
 
 - [`io\input\GetGamepadAppleSFSymbolsNameForButton`](../../docs/core_catalog/bindings/io.lm2#L1395)
 
-  Return the sfSymbolsName for a given button on a gamepad on Apple platforms.
+  Верните sfSymbolsName для данной кнопки на геймпаде на платформах Apple.
 
-  **Результат:** the sfSymbolsName or NULL if the name can't be found.
+  **Результат:** sfSymbolsName или NULL, если имя не найдено.
 
   **Форма вызова:**
 
@@ -1884,17 +1819,17 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GetGamepadAppleSFSymbolsNameForButton(gamepad := input_gamepad; button := input_button)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:1619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1619) · [SDL_gamepad.h:1633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1633)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6c031962e4f6a149).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6c031962e4f6a149).
 
 - [`io\input\GetGamepadButton`](../../docs/core_catalog/bindings/io.lm2#L1382)
 
-  Get the current state of a button on a gamepad.
+  Получите текущее состояние кнопки на геймпаде.
 
-  **Результат:** true if the button is pressed, false otherwise.
+  **Результат:** true, если кнопка нажата, в противном случае — false.
 
   **Форма вызова:**
 
@@ -1902,18 +1837,17 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GetGamepadButton(gamepad := input_gamepad; button := input_button)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.c:3535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3535) · [SDL_gamepad.h:1331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1331)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_905dba56ea6348ae).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_905dba56ea6348ae).
 
 - [`io\input\GetGamepadButtonFromString`](../../docs/core_catalog/bindings/io.lm2#L962)
 
-  Convert a string into an SDL_GamepadButton enum.
+  Преобразуйте string в перечисление SDL_GamepadButton.
 
-  **Результат:** the SDL_GamepadButton enum corresponding to the input string, or
-  `SDL_GAMEPAD_BUTTON_INVALID` if no match was found.
+  **Результат:** перечисление SDL_GamepadButton, соответствующее входной string, или `SDL_GAMEPAD_BUTTON_INVALID`, если совпадение не найдено.
 
   **Форма вызова:**
 
@@ -1921,17 +1855,17 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GetGamepadButtonFromString(str := input_str)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1277) · [SDL_gamepad.h:1295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1295)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ce9846cf21edd37c).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ce9846cf21edd37c).
 
 - [`io\input\GetGamepadButtonLabel`](../../docs/core_catalog/bindings/io.lm2#L1361)
 
-  Get the label of a button on a gamepad.
+  Получите метку кнопки на геймпаде.
 
-  **Результат:** the SDL_GamepadButtonLabel enum corresponding to the button label.
+  **Результат:** перечисление SDL_GamepadButtonLabel, соответствующее метке кнопки.
 
   **Форма вызова:**
 
@@ -1939,17 +1873,17 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GetGamepadButtonLabel(gamepad := input_gamepad; button := input_button)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:1362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1362) · [SDL_gamepad.h:1375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1375)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_76d6664bd3d1b885).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_76d6664bd3d1b885).
 
 - [`io\input\GetGamepadButtonLabelForType`](../../docs/core_catalog/bindings/io.lm2#L1096)
 
-  Get the label of a button on a gamepad.
+  Получите метку кнопки на геймпаде.
 
-  **Результат:** the SDL_GamepadButtonLabel enum corresponding to the button label.
+  **Результат:** перечисление SDL_GamepadButtonLabel, соответствующее метке кнопки.
 
   **Форма вызова:**
 
@@ -1957,19 +1891,17 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GetGamepadButtonLabelForType(type := input_type; button := input_button)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:1347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1347) · [SDL_gamepad.h:1360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1360)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2483587abd475b42).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2483587abd475b42).
 
 - [`io\input\GetGamepadStringForButton`](../../docs/core_catalog/bindings/io.lm2#L407)
 
-  Convert from an SDL_GamepadButton enum to a string.
+  Преобразование перечисления SDL_GamepadButton в string.
 
-  **Результат:** a string for the given button, or NULL if an invalid button is
-  specified. The string returned is of the format used by
-  SDL_Gamepad mapping strings.
+  **Результат:** string для данной кнопки или NULL, если указана недопустимая кнопка. Возвращаемая string имеет format, используемый string сопоставления SDL_Gamepad.
 
   **Форма вызова:**
 
@@ -1977,17 +1909,17 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GetGamepadStringForButton(button := input_button)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.c:1655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L1655) · [SDL_gamepad.h:1297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1297)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2e6add0efb903fd0).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2e6add0efb903fd0).
 
 - [`io\input\GetJoystickButton`](../../docs/core_catalog/bindings/io.lm2#L1883)
 
-  Get the current state of a button on a joystick.
+  Получите текущее состояние кнопки на джойстике.
 
-  **Результат:** true if the button is pressed, false otherwise.
+  **Результат:** true, если кнопка нажата, в противном случае — false.
 
   **Форма вызова:**
 
@@ -1995,18 +1927,17 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GetJoystickButton(joystick := input_joystick; button := input_button)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.c:1846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1846) · [SDL_joystick.h:1222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1222)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_58b8d4aa4c4e2781).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_58b8d4aa4c4e2781).
 
 - [`io\input\GetNumJoystickButtons`](../../docs/core_catalog/bindings/io.lm2#L2847)
 
-  Get the number of buttons on a joystick.
+  Получите количество кнопок на джойстике.
 
-  **Результат:** the number of buttons on success or -1 on failure; call
-  SDL_GetError() for more information.
+  **Результат:** количество кнопок в случае успеха или -1 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -2014,18 +1945,17 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GetNumJoystickButtons(joystick := input_joystick)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.c:1726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1726) · [SDL_joystick.h:1063](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1063)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_59a1399cbfa248a7).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_59a1399cbfa248a7).
 
 - [`io\input\SetJoystickVirtualButton`](../../docs/core_catalog/bindings/io.lm2#L1976)
 
-  Set the state of a button on an opened virtual joystick.
+  Установите состояние кнопки на открытом виртуальном джойстике.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -2033,11 +1963,11 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\SetJoystickVirtualButton(joystick := input_joystick; button := input_button; down := input_down)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L628) · [SDL_joystick.h:653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L653)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_da1440fa7a465195).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_da1440fa7a465195).
 
 ### Сенсоры и сенсорные панели
 
@@ -2054,9 +1984,9 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
 - [`io\input\GamepadHasSensor`](../../docs/core_catalog/bindings/io.lm2#L1409)
 
-  Return whether a gamepad has a particular sensor.
+  Возвращает информацию о том, есть ли на геймпаде определенный датчик.
 
-  **Результат:** true if the sensor exists, false otherwise.
+  **Результат:** true, если датчик существует, и false в противном случае.
 
   **Форма вызова:**
 
@@ -2064,17 +1994,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GamepadHasSensor(gamepad := input_gamepad; type := input_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:1432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1432) · [SDL_gamepad.h:1447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1447)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_28e4de42b1d165a9).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_28e4de42b1d165a9).
 
 - [`io\input\GamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1417)
 
-  Query whether sensor data reporting is enabled for a gamepad.
+  Запросите, включена ли передача данных датчиков для геймпада.
 
-  **Результат:** true if the sensor is enabled, false otherwise.
+  **Результат:** true, если датчик включен, в противном случае — false.
 
   **Форма вызова:**
 
@@ -2082,18 +2012,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GamepadSensorEnabled(gamepad := input_gamepad; type := input_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.c:3877](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3877) · [SDL_gamepad.h:1467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1467)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c79ba8743591248f).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c79ba8743591248f).
 
 - [`io\input\GetGamepadSensorData`](../../docs/core_catalog/bindings/io.lm2#L1464)
 
-  Get the current state of a gamepad sensor.
+  Получите текущее состояние датчика геймпада.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -2101,17 +2030,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadSensorData(gamepad := input_gamepad; type := input_type; data := input_data; num_values := input_num_values)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.c:3929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3929) · [SDL_gamepad.h:1495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1495)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_054e581a0c38a1e2).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_054e581a0c38a1e2).
 
 - [`io\input\GetGamepadSensorDataRate`](../../docs/core_catalog/bindings/io.lm2#L1430)
 
-  Get the data rate (number of events per second) of a gamepad sensor.
+  Получите скорость передачи данных (количество событий в секунду) датчика геймпада.
 
-  **Результат:** the data rate, or 0.0f if the data rate is not available.
+  **Результат:** скорость передачи данных или 0.0f, если скорость передачи данных недоступна.
 
   **Форма вызова:**
 
@@ -2119,18 +2048,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadSensorDataRate(gamepad := input_gamepad; type := input_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.c:3902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3902) · [SDL_gamepad.h:1482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1482)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b15bf194634cb1fb).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b15bf194634cb1fb).
 
 - [`io\input\GetGamepadTouchpadFinger`](../../docs/core_catalog/bindings/io.lm2#L1587)
 
-  Get the current state of a finger on a touchpad on a gamepad.
+  Получите текущее состояние пальца на тачпаде геймпада.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -2138,17 +2066,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadTouchpadFinger(gamepad := input_gamepad; touchpad := input_touchpad; finger := input_finger; down := input_down; x := input_x; y := input_y; pressure := input_pressure)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:1408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1408) · [SDL_gamepad.h:1430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1430)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_244404d7a8e73e94).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_244404d7a8e73e94).
 
 - [`io\input\GetNumGamepadTouchpadFingers`](../../docs/core_catalog/bindings/io.lm2#L1561)
 
-  Get the number of supported simultaneous fingers on a touchpad on a game gamepad.
+  Получите количество поддерживаемых одновременных пальцев на сенсорной панели игрового геймпада.
 
-  **Результат:** number of supported simultaneous fingers.
+  **Результат:** количество поддерживаемых одновременно пальцев.
 
   **Форма вызова:**
 
@@ -2156,17 +2084,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetNumGamepadTouchpadFingers(gamepad := input_gamepad; touchpad := input_touchpad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.c:3712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3712) · [SDL_gamepad.h:1391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1391)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_242532cbb9cd3955).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_242532cbb9cd3955).
 
 - [`io\input\GetNumGamepadTouchpads`](../../docs/core_catalog/bindings/io.lm2#L2526)
 
-  Get the number of touchpads on a gamepad.
+  Получите количество тачпадов на геймпаде.
 
-  **Результат:** number of touchpads.
+  **Результат:** количество тачпадов.
 
   **Форма вызова:**
 
@@ -2174,18 +2102,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetNumGamepadTouchpads(gamepad := input_gamepad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:1377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1377) · [SDL_gamepad.h:1389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1389)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a02158d3bbeb3ce8).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a02158d3bbeb3ce8).
 
 - [`io\input\SendJoystickVirtualSensorData`](../../docs/core_catalog/bindings/io.lm2#L1786)
 
-  Send a sensor update for an opened virtual joystick.
+  Отправьте обновление датчика для открытого виртуального джойстика.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -2193,18 +2120,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\SendJoystickVirtualSensorData(joystick := input_joystick; type := input_type; sensor_timestamp := input_sensor_timestamp; data := input_data; num_values := input_num_values)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:716](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L716) · [SDL_joystick.h:744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L744)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9c14e2897ae4777e).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9c14e2897ae4777e).
 
 - [`io\input\SetGamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1446)
 
-  Set whether data reporting for a gamepad sensor is enabled.
+  Установите, включена ли передача данных для датчика геймпада.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -2212,18 +2138,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\SetGamepadSensorEnabled(gamepad := input_gamepad; type := input_type; enabled := input_enabled)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.c:3800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3800) · [SDL_gamepad.h:1449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1449)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_788329deab311638).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_788329deab311638).
 
 - [`io\input\SetJoystickVirtualTouchpad`](../../docs/core_catalog/bindings/io.lm2#L2002)
 
-  Set touchpad finger state on an opened virtual joystick.
+  Установите состояние пальца сенсорной панели на открытом виртуальном джойстике.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -2231,11 +2156,11 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\SetJoystickVirtualTouchpad(joystick := input_joystick; touchpad := input_touchpad; finger := input_finger; down := input_down; x := input_x; y := input_y; pressure := input_pressure)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:682](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L682) · [SDL_joystick.h:714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L714)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3366d9eb5f114afc).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3366d9eb5f114afc).
 
 ### Чтение состояния и параметров
 
@@ -2249,11 +2174,9 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
 - [`io\input\GetGamepadConnectionState`](../../docs/core_catalog/bindings/io.lm2#L2403)
 
-  Get the connection state of a gamepad.
+  Получите состояние подключения геймпада.
 
-  **Результат:** the connection state on success or
-  `SDL_JOYSTICK_CONNECTION_INVALID` on failure; call SDL_GetError()
-  for more information.
+  **Результат:** состояние соединения в случае успеха или `SDL_JOYSTICK_CONNECTION_INVALID` в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -2261,18 +2184,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadConnectionState(gamepad := input_gamepad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:1020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1020) · [SDL_gamepad.h:1032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1032)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_930abfdf179803f0).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_930abfdf179803f0).
 
 - [`io\input\GetGamepadJoystick`](../../docs/core_catalog/bindings/io.lm2#L2537)
 
-  Get the underlying joystick from a gamepad.
+  Возьмите основной джойстик от геймпада.
 
-  **Результат:** an SDL_Joystick object, or NULL on failure; call SDL_GetError()
-  for more information.
+  **Результат:** object SDL_Joystick или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -2280,17 +2202,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadJoystick(gamepad := input_gamepad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.c:4169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L4169) · [SDL_gamepad.h:1070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1070)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_475c1973e937d7d2).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_475c1973e937d7d2).
 
 - [`io\input\GetGamepadPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L1616)
 
-  Get the battery state of a gamepad.
+  Получите состояние батареи геймпада.
 
-  **Результат:** the current battery state.
+  **Результат:** текущее состояние батареи.
 
   **Форма вызова:**
 
@@ -2298,17 +2220,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadPowerInfo(gamepad := input_gamepad; percent := input_percent)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:1034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1034) · [SDL_gamepad.h:1054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1054)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_765b74291461a701).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_765b74291461a701).
 
 - [`io\input\GetGamepadSteamHandle`](../../docs/core_catalog/bindings/io.lm2#L2469)
 
-  Get the Steam Input handle of an opened gamepad, if available.
+  Получите handle ввода Steam открытого геймпада, если он доступен.
 
-  **Результат:** the gamepad handle, or 0 if unavailable.
+  **Результат:** handle геймпада или 0, если он недоступен.
 
   **Форма вызова:**
 
@@ -2316,19 +2238,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadSteamHandle(gamepad := input_gamepad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1005) · [SDL_gamepad.h:1018](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1018)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_709f4852cdf0f09f).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_709f4852cdf0f09f).
 
 - [`io\input\GetGamepads`](../../docs/core_catalog/bindings/io.lm2#L2981)
 
-  Get a list of currently connected gamepads.
+  Получите список подключенных в данный момент геймпадов.
 
-  **Результат:** a 0 terminated array of joystick instance IDs or NULL on failure;
-  call SDL_GetError() for more information. This should be freed
-  with SDL_free() when it is no longer needed.
+  **Результат:** array joystick instance IDs, завершающийся 0, либо NULL при ошибке; подробности даёт SDL_GetError(). Когда array больше не нужен, его следует освободить вызовом SDL_free().
 
   **Форма вызова:**
 
@@ -2336,19 +2256,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepads(count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L524) · [SDL_gamepad.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L540)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2b4e49e184404af6).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2b4e49e184404af6).
 
 - [`io\input\GetJoystickConnectionState`](../../docs/core_catalog/bindings/io.lm2#L2702)
 
-  Get the connection state of a joystick.
+  Получите состояние подключения джойстика.
 
-  **Результат:** the connection state on success or
-  `SDL_JOYSTICK_CONNECTION_INVALID` on failure; call SDL_GetError()
-  for more information.
+  **Результат:** состояние соединения в случае успеха или `SDL_JOYSTICK_CONNECTION_INVALID` в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -2356,18 +2274,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickConnectionState(joystick := input_joystick)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:1342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1342) · [SDL_joystick.h:1354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1354)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c5fec44b4bdd5310).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c5fec44b4bdd5310).
 
 - [`io\input\GetJoystickPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2052)
 
-  Get the battery state of a joystick.
+  Получите состояние батареи джойстика.
 
-  **Результат:** the current battery state or `SDL_POWERSTATE_ERROR` on failure;
-  call SDL_GetError() for more information.
+  **Результат:** текущее состояние батареи или `SDL_POWERSTATE_ERROR` в случае неисправности; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -2375,19 +2292,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickPowerInfo(joystick := input_joystick; percent := input_percent)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:1356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1356) · [SDL_joystick.h:1377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1377)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_29eb16cc07134a52).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_29eb16cc07134a52).
 
 - [`io\input\GetJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2989)
 
-  Get a list of currently connected joysticks.
+  Получите список подключенных в данный момент джойстиков.
 
-  **Результат:** a 0 terminated array of joystick instance IDs or NULL on failure;
-  call SDL_GetError() for more information. This should be freed
-  with SDL_free() when it is no longer needed.
+  **Результат:** array joystick instance IDs, завершающийся 0, либо NULL при ошибке; подробности даёт SDL_GetError(). Когда array больше не нужен, его следует освободить вызовом SDL_free().
 
   **Форма вызова:**
 
@@ -2395,11 +2310,11 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoysticks(count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L214) · [SDL_joystick.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L230)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b99c4141ee2a0cd9).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b99c4141ee2a0cd9).
 
 ### Идентификация и свойства устройства
 
@@ -2414,9 +2329,9 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
 - [`io\input\GetGamepadFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L2437)
 
-  Get the firmware version of an opened gamepad, if available.
+  Получите версию прошивки открытого геймпада, если таковая имеется.
 
-  **Результат:** the gamepad firmware version, or zero if unavailable.
+  **Результат:** версию прошивки геймпада или ноль, если она недоступна.
 
   **Форма вызова:**
 
@@ -2424,18 +2339,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadFirmwareVersion(gamepad := input_gamepad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L977) · [SDL_gamepad.h:989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L989)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b4e813c561acc155).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b4e813c561acc155).
 
 - [`io\input\GetGamepadFromID`](../../docs/core_catalog/bindings/io.lm2#L643)
 
-  Get the SDL_Gamepad associated with a joystick instance ID, if it has been opened.
+  Получите SDL_Gamepad, связанный с instance джойстика ID, если он был открыт.
 
-  **Результат:** an SDL_Gamepad on success or NULL on failure or if it hasn't been
-  opened yet; call SDL_GetError() for more information.
+  **Результат:** SDL_Gamepad в случае успеха или NULL в случае неудачи или если он еще не был открыт; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -2443,17 +2357,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadFromID(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.c:4187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L4187) · [SDL_gamepad.h:756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L756)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2edb10f1eb187275).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2edb10f1eb187275).
 
 - [`io\input\GetGamepadFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1012)
 
-  Get the SDL_Gamepad associated with a player index.
+  Получите SDL_Gamepad, связанный с index игрока.
 
-  **Результат:** the SDL_Gamepad associated with a player index.
+  **Результат:** SDL_Gamepad, связанный с index игрока.
 
   **Форма вызова:**
 
@@ -2461,18 +2375,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadFromPlayerIndex(player_index := input_player_index)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.c:4207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L4207) · [SDL_gamepad.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L770)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e87fd199f7e5d60c).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e87fd199f7e5d60c).
 
 - [`io\input\GetGamepadGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L464)
 
-  Get the implementation-dependent GUID of a gamepad.
+  Получите зависящий от реализации GUID геймпада.
 
-  **Результат:** the GUID of the selected gamepad. If called on an invalid index,
-  this function returns a zero GUID.
+  **Результат:** GUID выбранного геймпада. При вызове по недопустимому index эта function возвращает ноль GUID.
 
   **Форма вызова:**
 
@@ -2480,18 +2393,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadGUIDForID(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L611) · [SDL_gamepad.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L627)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_151518aeb9006597).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_151518aeb9006597).
 
 - [`io\input\GetGamepadID`](../../docs/core_catalog/bindings/io.lm2#L2415)
 
-  Get the instance ID of an opened gamepad.
+  Получите instance ID открытого геймпада.
 
-  **Результат:** the instance ID of the specified gamepad on success or 0 on
-  failure; call SDL_GetError() for more information.
+  **Результат:** instance ID указанного геймпада в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -2499,18 +2411,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadID(gamepad := input_gamepad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:820](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L820) · [SDL_gamepad.h:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L832)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4cbe47f7a6895aeb).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4cbe47f7a6895aeb).
 
 - [`io\input\GetGamepadName`](../../docs/core_catalog/bindings/io.lm2#L2493)
 
-  Get the implementation-dependent name for an opened gamepad.
+  Получите зависящее от реализации имя открытого геймпада.
 
-  **Результат:** the implementation dependent name for the gamepad, or NULL if
-  there is no name or the identifier passed is invalid.
+  **Результат:** имя геймпада, зависящее от реализации, или NULL, если имя отсутствует или переданный идентификатор недействителен.
 
   **Форма вызова:**
 
@@ -2518,18 +2429,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadName(gamepad := input_gamepad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L834) · [SDL_gamepad.h:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L848)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9513800b4c9ed4ad).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9513800b4c9ed4ad).
 
 - [`io\input\GetGamepadNameForID`](../../docs/core_catalog/bindings/io.lm2#L589)
 
-  Get the implementation dependent name of a gamepad.
+  Получите имя геймпада, зависящее от реализации.
 
-  **Результат:** the name of the selected gamepad. If no name can be found, this
-  function returns NULL; call SDL_GetError() for more information.
+  **Результат:** имя выбранного геймпада. Если имя не найдено, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -2537,18 +2447,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadNameForID(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L558) · [SDL_gamepad.h:574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L574)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6cbbb24af3389397).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6cbbb24af3389397).
 
 - [`io\input\GetGamepadPath`](../../docs/core_catalog/bindings/io.lm2#L2501)
 
-  Get the implementation-dependent path for an opened gamepad.
+  Получите зависящий от реализации путь для открытого геймпада.
 
-  **Результат:** the implementation dependent path for the gamepad, or NULL if
-  there is no path or the identifier passed is invalid.
+  **Результат:** путь для геймпада, зависящий от реализации, или NULL, если путь отсутствует или переданный идентификатор недействителен.
 
   **Форма вызова:**
 
@@ -2556,18 +2465,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadPath(gamepad := input_gamepad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:850](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L850) · [SDL_gamepad.h:864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L864)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_41292a49dd4520c1).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_41292a49dd4520c1).
 
 - [`io\input\GetGamepadPathForID`](../../docs/core_catalog/bindings/io.lm2#L597)
 
-  Get the implementation dependent path of a gamepad.
+  Получите путь, зависящий от реализации геймпада.
 
-  **Результат:** the path of the selected gamepad. If no path can be found, this
-  function returns NULL; call SDL_GetError() for more information.
+  **Результат:** путь выбранного геймпада. Если путь не найден, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -2575,17 +2483,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadPathForID(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L576) · [SDL_gamepad.h:592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L592)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1408e538a5e2ca87).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1408e538a5e2ca87).
 
 - [`io\input\GetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2519)
 
-  Get the player index of an opened gamepad.
+  Получите index игрока открытого геймпада.
 
-  **Результат:** the player index for gamepad, or -1 if it's not available.
+  **Результат:** index игрока для геймпада или -1, если он недоступен.
 
   **Форма вызова:**
 
@@ -2593,17 +2501,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadPlayerIndex(gamepad := input_gamepad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:896](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L896) · [SDL_gamepad.h:910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L910)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_726b475d4a6986ba).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_726b475d4a6986ba).
 
 - [`io\input\GetGamepadPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L624)
 
-  Get the player index of a gamepad.
+  Получите index игрока геймпада.
 
-  **Результат:** the player index of a gamepad, or -1 if it's not available.
+  **Результат:** index игрока геймпада или -1, если он недоступен.
 
   **Форма вызова:**
 
@@ -2611,17 +2519,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadPlayerIndexForID(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L594) · [SDL_gamepad.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L609)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_028c2d1ce4f9c813).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_028c2d1ce4f9c813).
 
 - [`io\input\GetGamepadProduct`](../../docs/core_catalog/bindings/io.lm2#L2444)
 
-  Get the USB product ID of an opened gamepad, if available.
+  Получите продукт USB ID открытого геймпада, если таковой имеется.
 
-  **Результат:** the USB product ID, or zero if unavailable.
+  **Результат:** продукт USB ID или ноль, если он недоступен.
 
   **Форма вызова:**
 
@@ -2629,18 +2537,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadProduct(gamepad := input_gamepad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:945](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L945) · [SDL_gamepad.h:959](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L959)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_970fbbedf7a2bd85).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_970fbbedf7a2bd85).
 
 - [`io\input\GetGamepadProductForID`](../../docs/core_catalog/bindings/io.lm2#L513)
 
-  Get the USB product ID of a gamepad, if available.
+  Приобретите продукт USB ID для геймпада, если он доступен.
 
-  **Результат:** the USB product ID of the selected gamepad. If called on an
-  invalid index, this function returns zero.
+  **Результат:** продукт USB ID выбранного геймпада. При вызове по недопустимому index эта function возвращает ноль.
 
   **Форма вызова:**
 
@@ -2648,17 +2555,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadProductForID(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L648) · [SDL_gamepad.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L665)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aeb77d18af120d70).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_aeb77d18af120d70).
 
 - [`io\input\GetGamepadProductVersion`](../../docs/core_catalog/bindings/io.lm2#L2451)
 
-  Get the product version of an opened gamepad, if available.
+  Получите версию продукта открытого геймпада, если она доступна.
 
-  **Результат:** the USB product version, or zero if unavailable.
+  **Результат:** версию продукта USB или ноль, если она недоступна.
 
   **Форма вызова:**
 
@@ -2666,18 +2573,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadProductVersion(gamepad := input_gamepad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L961) · [SDL_gamepad.h:975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L975)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_55583181dbbd01ef).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_55583181dbbd01ef).
 
 - [`io\input\GetGamepadProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L520)
 
-  Get the product version of a gamepad, if available.
+  Получите версию геймпада, если таковая имеется.
 
-  **Результат:** the product version of the selected gamepad. If called on an
-  invalid index, this function returns zero.
+  **Результат:** версию продукта выбранного геймпада. При вызове по недопустимому index эта function возвращает ноль.
 
   **Форма вызова:**
 
@@ -2685,18 +2591,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadProductVersionForID(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L667) · [SDL_gamepad.h:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L684)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0e0c3d330834a544).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0e0c3d330834a544).
 
 - [`io\input\GetGamepadProperties`](../../docs/core_catalog/bindings/io.lm2#L2426)
 
-  Get the properties associated with an opened gamepad.
+  Получите свойства, связанные с открытым геймпадом.
 
-  **Результат:** a valid property ID on success or 0 on failure; call
-  SDL_GetError() for more information.
+  **Результат:** допустимое свойство ID в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -2704,17 +2609,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadProperties(gamepad := input_gamepad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:785](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L785) · [SDL_gamepad.h:812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L812)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9146e86fd1084567).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9146e86fd1084567).
 
 - [`io\input\GetGamepadSerial`](../../docs/core_catalog/bindings/io.lm2#L2508)
 
-  Get the serial number of an opened gamepad, if available.
+  Получите серийный номер открытого геймпада, если таковой имеется.
 
-  **Результат:** the serial number, or NULL if unavailable.
+  **Результат:** серийный номер или NULL, если он недоступен.
 
   **Форма вызова:**
 
@@ -2722,19 +2627,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadSerial(gamepad := input_gamepad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L991) · [SDL_gamepad.h:1003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1003)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_936ce95f1cae951d).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_936ce95f1cae951d).
 
 - [`io\input\GetGamepadStringForType`](../../docs/core_catalog/bindings/io.lm2#L420)
 
-  Convert from an SDL_GamepadType enum to a string.
+  Преобразование перечисления SDL_GamepadType в string.
 
-  **Результат:** a string for the given type, or NULL if an invalid type is
-  specified. The string returned is of the format used by
-  SDL_Gamepad mapping strings.
+  **Результат:** string для данного type или NULL, если указан недопустимый type. Возвращаемая string имеет format, используемый string сопоставления SDL_Gamepad.
 
   **Форма вызова:**
 
@@ -2742,18 +2645,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadStringForType(type := input_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.c:1522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L1522) · [SDL_gamepad.h:1174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1174)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_db1c4cdf04365c9c).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_db1c4cdf04365c9c).
 
 - [`io\input\GetGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2384)
 
-  Get the type of an opened gamepad.
+  Получите type открытого геймпада.
 
-  **Результат:** the gamepad type, or SDL_GAMEPAD_TYPE_UNKNOWN if it's not
-  available.
+  **Результат:** type геймпада или SDL_GAMEPAD_TYPE_UNKNOWN, если он недоступен.
 
   **Форма вызова:**
 
@@ -2761,17 +2663,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadType(gamepad := input_gamepad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L866) · [SDL_gamepad.h:879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L879)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f36e161bed262fad).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f36e161bed262fad).
 
 - [`io\input\GetGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L483)
 
-  Get the type of a gamepad.
+  Получите type геймпада.
 
-  **Результат:** the gamepad type.
+  **Результат:** type геймпада.
 
   **Форма вызова:**
 
@@ -2779,18 +2681,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadTypeForID(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L686) · [SDL_gamepad.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L702)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4ee764e1d8c2b7f3).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4ee764e1d8c2b7f3).
 
 - [`io\input\GetGamepadTypeFromString`](../../docs/core_catalog/bindings/io.lm2#L974)
 
-  Convert a string into SDL_GamepadType enum.
+  Преобразуйте string в перечисление SDL_GamepadType.
 
-  **Результат:** the SDL_GamepadType enum corresponding to the input string, or
-  `SDL_GAMEPAD_TYPE_UNKNOWN` if no match was found.
+  **Результат:** перечисление SDL_GamepadType, соответствующее входной string, или `SDL_GAMEPAD_TYPE_UNKNOWN`, если совпадение не найдено.
 
   **Форма вызова:**
 
@@ -2798,17 +2699,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadTypeFromString(str := input_str)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.c:1499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L1499) · [SDL_gamepad.h:1154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1154)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8f4ca1aa973d80ea).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8f4ca1aa973d80ea).
 
 - [`io\input\GetGamepadVendor`](../../docs/core_catalog/bindings/io.lm2#L2458)
 
-  Get the USB vendor ID of an opened gamepad, if available.
+  Получите USB поставщика ID открытого геймпада, если таковой имеется.
 
-  **Результат:** the USB vendor ID, or zero if unavailable.
+  **Результат:** поставщик USB ID или ноль, если он недоступен.
 
   **Форма вызова:**
 
@@ -2816,18 +2717,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadVendor(gamepad := input_gamepad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L929) · [SDL_gamepad.h:943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L943)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e054f6aefa8c70eb).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e054f6aefa8c70eb).
 
 - [`io\input\GetGamepadVendorForID`](../../docs/core_catalog/bindings/io.lm2#L527)
 
-  Get the USB vendor ID of a gamepad, if available.
+  Получите геймпад USB от производителя ID, если таковой имеется.
 
-  **Результат:** the USB vendor ID of the selected gamepad. If called on an invalid
-  index, this function returns zero.
+  **Результат:** поставщик USB ID выбранного геймпада. При вызове по недопустимому index эта function возвращает ноль.
 
   **Форма вызова:**
 
@@ -2835,18 +2735,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadVendorForID(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L629) · [SDL_gamepad.h:646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L646)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cd38e97f01577cad).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cd38e97f01577cad).
 
 - [`io\input\GetJoystickFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L2747)
 
-  Get the firmware version of an opened joystick, if available.
+  Получите версию прошивки открытого джойстика, если таковая имеется.
 
-  **Результат:** the firmware version of the selected joystick, or 0 if
-  unavailable.
+  **Результат:** версию прошивки выбранного джойстика или 0, если она недоступна.
 
   **Форма вызова:**
 
@@ -2854,18 +2753,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickFirmwareVersion(joystick := input_joystick)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:909](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L909) · [SDL_joystick.h:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L922)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7ed7afb14ca56aea).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7ed7afb14ca56aea).
 
 - [`io\input\GetJoystickFromID`](../../docs/core_catalog/bindings/io.lm2#L662)
 
-  Get the SDL_Joystick associated with an instance ID, if it has been opened.
+  Получите SDL_Joystick, связанный с instance ID, если он был открыт.
 
-  **Результат:** an SDL_Joystick on success or NULL on failure or if it hasn't been
-  opened yet; call SDL_GetError() for more information.
+  **Результат:** SDL_Joystick в случае успеха или NULL в случае неудачи или если он еще не был открыт; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -2873,18 +2771,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickFromID(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.c:1905](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1905) · [SDL_joystick.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L397)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b0919ad7206e2ddb).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b0919ad7206e2ddb).
 
 - [`io\input\GetJoystickFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1023)
 
-  Get the SDL_Joystick associated with a player index.
+  Получите SDL_Joystick, связанный с index игрока.
 
-  **Результат:** an SDL_Joystick on success or NULL on failure; call SDL_GetError()
-  for more information.
+  **Результат:** SDL_Joystick в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -2892,19 +2789,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickFromPlayerIndex(player_index := input_player_index)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.c:1922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1922) · [SDL_joystick.h:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L410)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_67e8863861195a1b).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_67e8863861195a1b).
 
 - [`io\input\GetJoystickGUID`](../../docs/core_catalog/bindings/io.lm2#L2690)
 
-  Get the implementation-dependent GUID for the joystick.
+  Получите зависящий от реализации GUID для джойстика.
 
-  **Результат:** the GUID of the given joystick. If called on an invalid index,
-  this function returns a zero GUID; call SDL_GetError() for more
-  information.
+  **Результат:** GUID данного джойстика. При вызове по недопустимому index эта function возвращает ноль GUID; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -2912,18 +2807,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickGUID(joystick := input_joystick)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L842) · [SDL_joystick.h:859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L859)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_88b29367da767372).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_88b29367da767372).
 
 - [`io\input\GetJoystickGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L472)
 
-  Get the implementation-dependent GUID of a joystick.
+  Получите зависящий от реализации GUID джойстика.
 
-  **Результат:** the GUID of the selected joystick. If called with an invalid
-  instance_id, this function returns a zero GUID.
+  **Результат:** GUID выбранного джойстика. При вызове с недопустимым instance_id эта function возвращает ноль GUID.
 
   **Форма вызова:**
 
@@ -2931,15 +2825,15 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickGUIDForID(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.c:3487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L3487) · [SDL_joystick.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L285)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_36809819eab90aea).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_36809819eab90aea).
 
 - [`io\input\GetJoystickGUIDInfo`](../../docs/core_catalog/bindings/io.lm2#L1082)
 
-  Get the device information encoded in a SDL_GUID structure.
+  Получите информацию об устройстве, закодированную в structure SDL_GUID.
 
   **Форма вызова:**
 
@@ -2947,18 +2841,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickGUIDInfo(guid := input_guid; vendor := input_vendor; product := input_product; version := input_version; crc16 := input_crc16)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L953) · [SDL_joystick.h:972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L972)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ad3fd57330e52007).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ad3fd57330e52007).
 
 - [`io\input\GetJoystickID`](../../docs/core_catalog/bindings/io.lm2#L2714)
 
-  Get the instance ID of an opened joystick.
+  Получите instance ID открытого джойстика.
 
-  **Результат:** the instance ID of the specified joystick on success or 0 on
-  failure; call SDL_GetError() for more information.
+  **Результат:** instance ID указанного джойстика в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -2966,18 +2859,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickID(joystick := input_joystick)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.c:1887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1887) · [SDL_joystick.h:987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L987)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2daaea183ea944ec).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2daaea183ea944ec).
 
 - [`io\input\GetJoystickName`](../../docs/core_catalog/bindings/io.lm2#L2799)
 
-  Get the implementation dependent name of a joystick.
+  Получите имя джойстика, зависящее от реализации.
 
-  **Результат:** the name of the selected joystick. If no name can be found, this
-  function returns NULL; call SDL_GetError() for more information.
+  **Результат:** имя выбранного джойстика. Если имя не найдено, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -2985,18 +2877,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickName(joystick := input_joystick)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.c:1962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1962) · [SDL_joystick.h:778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L778)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c9719d5a4182d669).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c9719d5a4182d669).
 
 - [`io\input\GetJoystickNameForID`](../../docs/core_catalog/bindings/io.lm2#L605)
 
-  Get the implementation dependent name of a joystick.
+  Получите имя джойстика, зависящее от реализации.
 
-  **Результат:** the name of the selected joystick. If no name can be found, this
-  function returns NULL; call SDL_GetError() for more information.
+  **Результат:** имя выбранного джойстика. Если имя не найдено, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -3004,18 +2895,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickNameForID(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L232) · [SDL_joystick.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L248)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9e20500eb80cdd01).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9e20500eb80cdd01).
 
 - [`io\input\GetJoystickPath`](../../docs/core_catalog/bindings/io.lm2#L2807)
 
-  Get the implementation dependent path of a joystick.
+  Получите путь джойстика, зависящий от реализации.
 
-  **Результат:** the path of the selected joystick. If no path can be found, this
-  function returns NULL; call SDL_GetError() for more information.
+  **Результат:** путь выбранного джойстика. Если путь не найден, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -3023,18 +2913,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickPath(joystick := input_joystick)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.c:1986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1986) · [SDL_joystick.h:793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L793)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6f9ebbf63a0f1c75).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6f9ebbf63a0f1c75).
 
 - [`io\input\GetJoystickPathForID`](../../docs/core_catalog/bindings/io.lm2#L613)
 
-  Get the implementation dependent path of a joystick.
+  Получите путь джойстика, зависящий от реализации.
 
-  **Результат:** the path of the selected joystick. If no path can be found, this
-  function returns NULL; call SDL_GetError() for more information.
+  **Результат:** путь выбранного джойстика. Если путь не найден, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -3042,17 +2931,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickPathForID(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.c:1051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1051) · [SDL_joystick.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L250)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_16340c53e5703ec5).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_16340c53e5703ec5).
 
 - [`io\input\GetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2825)
 
-  Get the player index of an opened joystick.
+  Получите index игрока открытого джойстика.
 
-  **Результат:** the player index, or -1 if it's not available.
+  **Результат:** index игрока или -1, если он недоступен.
 
   **Форма вызова:**
 
@@ -3060,17 +2949,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickPlayerIndex(joystick := input_joystick)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.c:2009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L2009) · [SDL_joystick.h:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L808)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fe8da8cc9ea6ad4f).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fe8da8cc9ea6ad4f).
 
 - [`io\input\GetJoystickPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L631)
 
-  Get the player index of a joystick.
+  Получите index игрока джойстика.
 
-  **Результат:** the player index of a joystick, or -1 if it's not available.
+  **Результат:** номер игрока джойстика или -1, если он недоступен.
 
   **Форма вызова:**
 
@@ -3078,17 +2967,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickPlayerIndexForID(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.c:1072](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1072) · [SDL_joystick.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L268)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_212293911eb1dec0).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_212293911eb1dec0).
 
 - [`io\input\GetJoystickProduct`](../../docs/core_catalog/bindings/io.lm2#L2754)
 
-  Get the USB product ID of an opened joystick, if available.
+  Получите продукт USB ID открытого джойстика, если таковой имеется.
 
-  **Результат:** the USB product ID of the selected joystick, or 0 if unavailable.
+  **Результат:** продукт USB ID выбранного джойстика или 0, если он недоступен.
 
   **Форма вызова:**
 
@@ -3096,18 +2985,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickProduct(joystick := input_joystick)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:877](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L877) · [SDL_joystick.h:891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L891)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f122b33d8f32e12d).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f122b33d8f32e12d).
 
 - [`io\input\GetJoystickProductForID`](../../docs/core_catalog/bindings/io.lm2#L535)
 
-  Get the USB product ID of a joystick, if available.
+  Приобретите джойстик USB ID, если таковой имеется.
 
-  **Результат:** the USB product ID of the selected joystick. If called with an
-  invalid instance_id, this function returns 0.
+  **Результат:** продукт USB ID выбранного джойстика. При вызове с недопустимым instance_id эта function возвращает 0.
 
   **Форма вызова:**
 
@@ -3115,17 +3003,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickProductForID(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L322) · [SDL_joystick.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L339)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_29982f6cafcfc69d).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_29982f6cafcfc69d).
 
 - [`io\input\GetJoystickProductVersion`](../../docs/core_catalog/bindings/io.lm2#L2761)
 
-  Get the product version of an opened joystick, if available.
+  Получите версию продукта открытого джойстика, если она доступна.
 
-  **Результат:** the product version of the selected joystick, or 0 if unavailable.
+  **Результат:** версию продукта выбранного джойстика или 0, если она недоступна.
 
   **Форма вызова:**
 
@@ -3133,18 +3021,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickProductVersion(joystick := input_joystick)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L893) · [SDL_joystick.h:907](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L907)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_91de7357981f4899).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_91de7357981f4899).
 
 - [`io\input\GetJoystickProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L543)
 
-  Get the product version of a joystick, if available.
+  Получите версию джойстика, если она доступна.
 
-  **Результат:** the product version of the selected joystick. If called with an
-  invalid instance_id, this function returns 0.
+  **Результат:** версию продукта выбранного джойстика. При вызове с недопустимым instance_id эта function возвращает 0.
 
   **Форма вызова:**
 
@@ -3152,18 +3039,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickProductVersionForID(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L341) · [SDL_joystick.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L358)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2876610c4ca4894e).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2876610c4ca4894e).
 
 - [`io\input\GetJoystickProperties`](../../docs/core_catalog/bindings/io.lm2#L2736)
 
-  Get the properties associated with a joystick.
+  Получите свойства, связанные с джойстиком.
 
-  **Результат:** a valid property ID on success or 0 on failure; call
-  SDL_GetError() for more information.
+  **Результат:** допустимое свойство ID в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -3171,18 +3057,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickProperties(joystick := input_joystick)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.c:1941](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1941) · [SDL_joystick.h:746](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L746)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d5dc73301a26505d).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d5dc73301a26505d).
 
 - [`io\input\GetJoystickSerial`](../../docs/core_catalog/bindings/io.lm2#L2814)
 
-  Get the serial number of an opened joystick, if available.
+  Получите серийный номер открытого джойстика, если таковой имеется.
 
-  **Результат:** the serial number of the selected joystick, or NULL if
-  unavailable.
+  **Результат:** серийный номер выбранного джойстика или NULL, если он недоступен.
 
   **Форма вызова:**
 
@@ -3190,17 +3075,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickSerial(joystick := input_joystick)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:924](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L924) · [SDL_joystick.h:937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L937)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_03a0efe22766d595).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_03a0efe22766d595).
 
 - [`io\input\GetJoystickType`](../../docs/core_catalog/bindings/io.lm2#L2725)
 
-  Get the type of an opened joystick.
+  Получить type открытого джойстика.
 
-  **Результат:** the SDL_JoystickType of the selected joystick.
+  **Результат:** SDL_JoystickType выбранного джойстика.
 
   **Форма вызова:**
 
@@ -3208,19 +3093,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickType(joystick := input_joystick)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:939](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L939) · [SDL_joystick.h:951](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L951)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fecb2efbedfa4200).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fecb2efbedfa4200).
 
 - [`io\input\GetJoystickTypeForID`](../../docs/core_catalog/bindings/io.lm2#L502)
 
-  Get the type of a joystick, if available.
+  Получите type джойстика, если он доступен.
 
-  **Результат:** the SDL_JoystickType of the selected joystick. If called with an
-  invalid instance_id, this function returns
-  `SDL_JOYSTICK_TYPE_UNKNOWN`.
+  **Результат:** SDL_JoystickType выбранного джойстика. При вызове с недопустимым instance_id эта function возвращает `SDL_JOYSTICK_TYPE_UNKNOWN`.
 
   **Форма вызова:**
 
@@ -3228,17 +3111,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickTypeForID(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L360) · [SDL_joystick.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L377)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e4220d07413e7df9).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e4220d07413e7df9).
 
 - [`io\input\GetJoystickVendor`](../../docs/core_catalog/bindings/io.lm2#L2768)
 
-  Get the USB vendor ID of an opened joystick, if available.
+  Получите у поставщика USB ID открытого джойстика, если таковой имеется.
 
-  **Результат:** the USB vendor ID of the selected joystick, or 0 if unavailable.
+  **Результат:** поставщик USB ID выбранного джойстика или 0, если он недоступен.
 
   **Форма вызова:**
 
@@ -3246,18 +3129,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickVendor(joystick := input_joystick)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:861](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L861) · [SDL_joystick.h:875](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L875)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a852fb263630303b).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a852fb263630303b).
 
 - [`io\input\GetJoystickVendorForID`](../../docs/core_catalog/bindings/io.lm2#L551)
 
-  Get the USB vendor ID of a joystick, if available.
+  Приобретите джойстик USB у поставщика ID, если таковой имеется.
 
-  **Результат:** the USB vendor ID of the selected joystick. If called with an
-  invalid instance_id, this function returns 0.
+  **Результат:** поставщик USB ID выбранного джойстика. При вызове с недопустимым instance_id эта function возвращает 0.
 
   **Форма вызова:**
 
@@ -3265,18 +3147,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickVendorForID(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L303) · [SDL_joystick.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L320)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5b761b66e8ffee13).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5b761b66e8ffee13).
 
 - [`io\input\GetNumJoystickAxes`](../../docs/core_catalog/bindings/io.lm2#L2833)
 
-  Get the number of general axis controls on a joystick.
+  Получите количество элементов управления общей осью на джойстике.
 
-  **Результат:** the number of axis controls/number of axes on success or -1 on
-  failure; call SDL_GetError() for more information.
+  **Результат:** количество элементов управления осями/количество осей в случае успеха или -1 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -3284,18 +3165,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetNumJoystickAxes(joystick := input_joystick)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.c:1672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1672) · [SDL_joystick.h:1000](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1000)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5938cd522dc608fe).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5938cd522dc608fe).
 
 - [`io\input\GetRealGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2391)
 
-  Get the type of an opened gamepad, ignoring any mapping override.
+  Получите type открытого геймпада, игнорируя любые переопределения сопоставления.
 
-  **Результат:** the gamepad type, or SDL_GAMEPAD_TYPE_UNKNOWN if it's not
-  available.
+  **Результат:** type геймпада или SDL_GAMEPAD_TYPE_UNKNOWN, если он недоступен.
 
   **Форма вызова:**
 
@@ -3303,17 +3183,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetRealGamepadType(gamepad := input_gamepad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L881) · [SDL_gamepad.h:894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L894)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f0edb0043a8111fc).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f0edb0043a8111fc).
 
 - [`io\input\GetRealGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L490)
 
-  Get the type of a gamepad, ignoring any mapping override.
+  Получите type геймпада, игнорируя любые переопределения сопоставления.
 
-  **Результат:** the gamepad type.
+  **Результат:** type геймпада.
 
   **Форма вызова:**
 
@@ -3321,18 +3201,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetRealGamepadTypeForID(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L704) · [SDL_gamepad.h:720](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L720)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_94ed8509d0675649).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_94ed8509d0675649).
 
 - [`io\input\SetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1548)
 
-  Set the player index of an opened gamepad.
+  Установите index игрока открытого геймпада.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -3340,18 +3219,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\SetGamepadPlayerIndex(gamepad := input_gamepad; player_index := input_player_index)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.c:4052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L4052) · [SDL_gamepad.h:912](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L912)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3780d3a1e7ef9100).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3780d3a1e7ef9100).
 
 - [`io\input\SetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1910)
 
-  Set the player index of an opened joystick.
+  Установите index игрока открытого джойстика.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -3359,11 +3237,11 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\SetJoystickPlayerIndex(joystick := input_joystick; player_index := input_player_index)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.c:2027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L2027) · [SDL_joystick.h:825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L825)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_600927a9c87561df).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_600927a9c87561df).
 
 ### Эффекты и индикация
 
@@ -3378,9 +3256,9 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
 - [`io\input\IsJoystickHaptic`](../../docs/core_catalog/bindings/io.lm2#L2779)
 
-  Query if a joystick has haptic features.
+  Запросите, есть ли у джойстика тактильные функции.
 
-  **Результат:** true if the joystick is haptic or false if it isn't.
+  **Результат:** true, если джойстик тактильный, или false, если нет.
 
   **Форма вызова:**
 
@@ -3388,18 +3266,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\IsJoystickHaptic(joystick := input_joystick)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:1080](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1080) · [SDL_haptic.h:1090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1090)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_38c0711c98c8cdf9).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_38c0711c98c8cdf9).
 
 - [`io\input\OpenHapticFromJoystick`](../../docs/core_catalog/bindings/io.lm2#L2866)
 
-  Open a haptic device for use from a joystick device.
+  Откройте тактильное устройство для использования с джойстика.
 
-  **Результат:** a valid haptic device identifier on success or NULL on failure;
-  call SDL_GetError() for more information.
+  **Результат:** действительный идентификатор тактильного устройства в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -3407,18 +3284,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\OpenHapticFromJoystick(joystick := input_joystick)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:1092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1092) · [SDL_haptic.h:1112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1112)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9bb58242c8fe1733).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9bb58242c8fe1733).
 
 - [`io\input\RumbleGamepad`](../../docs/core_catalog/bindings/io.lm2#L1499)
 
-  Start a rumble effect on a gamepad.
+  Запустите эффект грохота на геймпаде.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -3426,18 +3302,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\RumbleGamepad(gamepad := input_gamepad; low_frequency_rumble := input_low_frequency_rumble; high_frequency_rumble := input_high_frequency_rumble; duration_ms := input_duration_ms)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:1514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1514) · [SDL_gamepad.h:1536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1536)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_133c339339da6643).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_133c339339da6643).
 
 - [`io\input\RumbleGamepadTriggers`](../../docs/core_catalog/bindings/io.lm2#L1482)
 
-  Start a rumble effect in the gamepad's triggers.
+  Запустите эффект грохота в триггерах геймпада.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -3445,17 +3320,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\RumbleGamepadTriggers(gamepad := input_gamepad; left_rumble := input_left_rumble; right_rumble := input_right_rumble; duration_ms := input_duration_ms)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:1538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1538) · [SDL_gamepad.h:1566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1566)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff5f82670245eaa3).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ff5f82670245eaa3).
 
 - [`io\input\RumbleJoystick`](../../docs/core_catalog/bindings/io.lm2#L1821)
 
-  Start a rumble effect.
+  Запустите эффект грохота.
 
-  **Результат:** true, or false if rumble isn't supported on this joystick.
+  **Результат:** true или false, если этот джойстик не поддерживает функцию Rumble.
 
   **Форма вызова:**
 
@@ -3463,18 +3338,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\RumbleJoystick(joystick := input_joystick; low_frequency_rumble := input_low_frequency_rumble; high_frequency_rumble := input_high_frequency_rumble; duration_ms := input_duration_ms)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:1238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1238) · [SDL_joystick.h:1259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1259)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a0975cf82240c5c7).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a0975cf82240c5c7).
 
 - [`io\input\RumbleJoystickTriggers`](../../docs/core_catalog/bindings/io.lm2#L1804)
 
-  Start a rumble effect in the joystick's triggers.
+  Запустите эффект грохота в триггерах джойстика.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -3482,18 +3356,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\RumbleJoystickTriggers(joystick := input_joystick; left_rumble := input_left_rumble; right_rumble := input_right_rumble; duration_ms := input_duration_ms)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:1261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1261) · [SDL_joystick.h:1290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1290)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_13974f2aa8917344).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_13974f2aa8917344).
 
 - [`io\input\SendGamepadEffect`](../../docs/core_catalog/bindings/io.lm2#L1533)
 
-  Send a gamepad specific effect packet.
+  Отправьте packet эффектов, специфичный для геймпада.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -3501,18 +3374,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\SendGamepadEffect(gamepad := input_gamepad; data := input_data; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:1590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1590) · [SDL_gamepad.h:1603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1603)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f422bde2c52a61ce).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f422bde2c52a61ce).
 
 - [`io\input\SendJoystickEffect`](../../docs/core_catalog/bindings/io.lm2#L1855)
 
-  Send a joystick specific effect packet.
+  Отправьте packet эффектов, специфичный для джойстика.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -3520,18 +3392,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\SendJoystickEffect(joystick := input_joystick; data := input_data; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:1314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1314) · [SDL_joystick.h:1327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1327)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e5c220499288a176).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e5c220499288a176).
 
 - [`io\input\SetGamepadLED`](../../docs/core_catalog/bindings/io.lm2#L1517)
 
-  Update a gamepad's LED color.
+  Обновите цвет LED геймпада.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -3539,18 +3410,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\SetGamepadLED(gamepad := input_gamepad; red := input_red; green := input_green; blue := input_blue)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:1568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1568) · [SDL_gamepad.h:1588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1588)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5bc03635a40680af).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5bc03635a40680af).
 
 - [`io\input\SetJoystickLED`](../../docs/core_catalog/bindings/io.lm2#L1839)
 
-  Update a joystick's LED color.
+  Обновите цвет LED джойстика.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -3558,11 +3428,11 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\SetJoystickLED(joystick := input_joystick; red := input_red; green := input_green; blue := input_blue)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:1292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1292) · [SDL_joystick.h:1312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1312)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_81e79a5898f90c5d).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_81e79a5898f90c5d).
 
 ### Подготовка и сброс состояния
 
@@ -3572,10 +3442,9 @@ Instance_id — SDL_JoystickID устройства; Open возвращает �
 
 - [`io\input\OpenGamepad`](../../docs/core_catalog/bindings/io.lm2#L650)
 
-  Open a gamepad for use.
+  Откройте геймпад для использования.
 
-  **Результат:** a gamepad identifier or NULL if an error occurred; call
-  SDL_GetError() for more information.
+  **Результат:** идентификатор геймпада или NULL, если произошла ошибка; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -3583,18 +3452,17 @@ Instance_id — SDL_JoystickID устройства; Open возвращает �
   io\input\sdl\OpenGamepad(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.c:3321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3321) · [SDL_gamepad.h:740](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L740)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_af464113b3c0a0a6).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_af464113b3c0a0a6).
 
 - [`io\input\OpenJoystick`](../../docs/core_catalog/bindings/io.lm2#L669)
 
-  Open a joystick for use.
+  Откройте джойстик для использования.
 
-  **Результат:** a joystick identifier or NULL on failure; call SDL_GetError() for
-  more information.
+  **Результат:** идентификатор джойстика или NULL в случае неисправности; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -3602,11 +3470,11 @@ Instance_id — SDL_JoystickID устройства; Open возвращает �
   io\input\sdl\OpenJoystick(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.c:1323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1323) · [SDL_joystick.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L379)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3aea13bbcf7d101f).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3aea13bbcf7d101f).
 
 ### Настройки и обработчики
 
@@ -3616,7 +3484,7 @@ Enabled включает или выключает события gamepad либ
 
 - [`io\input\SetGamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L861)
 
-  Set the state of gamepad event processing.
+  Установите состояние обработки событий геймпада.
 
   **Форма вызова:**
 
@@ -3624,15 +3492,15 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\SetGamepadEventsEnabled(enabled := input_enabled)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_gamepad.h:1092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1092) · [SDL_gamepad.h:1107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1107)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0c671e049c82e9ff).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0c671e049c82e9ff).
 
 - [`io\input\SetJoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L867)
 
-  Set the state of joystick event processing.
+  Установите состояние обработки событий джойстика.
 
   **Форма вызова:**
 
@@ -3640,11 +3508,11 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\SetJoystickEventsEnabled(enabled := input_enabled)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_joystick.h:1081](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1081) · [SDL_joystick.h:1097](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1097)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_28a219371b774ad7).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_28a219371b774ad7).
 
 <a id="purpose-touch"></a>
 ## Сенсорный ввод и перо
@@ -3659,10 +3527,9 @@ Enabled включает или выключает события gamepad либ
 
 - [`io\input\GetPenDeviceType`](../../docs/core_catalog/bindings/io.lm2#L740)
 
-  Get the device type of the given pen.
+  Получите type устройства данного пера.
 
-  **Результат:** the device type of the given pen, or SDL_PEN_DEVICE_TYPE_INVALID
-  on failure; call SDL_GetError() for more information.
+  **Результат:** type устройства данного пера или SDL_PEN_DEVICE_TYPE_INVALID в случае неисправности; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -3670,18 +3537,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\GetPenDeviceType(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_pen.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pen.h#L175) · [SDL_pen.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pen.h#L189)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f884441ba237fe30).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f884441ba237fe30).
 
 - [`io\input\GetTouchDeviceName`](../../docs/core_catalog/bindings/io.lm2#L788)
 
-  Get the touch device name as reported from the driver.
+  Получите имя сенсорного устройства, сообщенное драйвером.
 
-  **Результат:** touch device name, or NULL on failure; call SDL_GetError() for
-  more information.
+  **Результат:** коснитесь имени устройства или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -3689,17 +3555,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\GetTouchDeviceName(touchID := input_touchID)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_touch.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L142) · [SDL_touch.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L151)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c1a71271f71b8bf9).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c1a71271f71b8bf9).
 
 - [`io\input\GetTouchDeviceType`](../../docs/core_catalog/bindings/io.lm2#L777)
 
-  Get the type of the given touch device.
+  Получить type данного сенсорного устройства.
 
-  **Результат:** touch device type.
+  **Результат:** type сенсорного устройства.
 
   **Форма вызова:**
 
@@ -3707,19 +3573,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\GetTouchDeviceType(touchID := input_touchID)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_touch.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L153) · [SDL_touch.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L161)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_78c6b92fdee32699).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_78c6b92fdee32699).
 
 - [`io\input\GetTouchDevices`](../../docs/core_catalog/bindings/io.lm2#L3025)
 
-  Get a list of registered touch devices.
+  Получите список зарегистрированных сенсорных устройств.
 
-  **Результат:** a 0 terminated array of touch device IDs or NULL on failure; call
-  SDL_GetError() for more information. This should be freed with
-  SDL_free() when it is no longer needed.
+  **Результат:** Array ID touch device, завершающийся 0, либо NULL при ошибке; для подробностей вызовите SDL_GetError(). Когда array больше не нужен, освободите его с помощью SDL_free().
 
   **Форма вызова:**
 
@@ -3727,20 +3591,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\GetTouchDevices(count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_touch.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L125) · [SDL_touch.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L140)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_511c2baf8f868b93).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_511c2baf8f868b93).
 
 - [`io\input\GetTouchFingers`](../../docs/core_catalog/bindings/io.lm2#L1186)
 
-  Get a list of active fingers for a given touch device.
+  Получите список активных пальцев для данного сенсорного устройства.
 
-  **Результат:** a NULL terminated array of SDL_Finger pointers or NULL on failure;
-  call SDL_GetError() for more information. This is a single
-  allocation that should be freed with SDL_free() when it is no
-  longer needed.
+  **Результат:** завершенный array pointer NULL SDL_Finger или NULL в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
   **Форма вызова:**
 
@@ -3748,18 +3609,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\GetTouchFingers(touchID := input_touchID; count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_touch.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L163) · [SDL_touch.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L176)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dea12a31209940d8).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dea12a31209940d8).
 
 - [`io\input\OpenHaptic`](../../docs/core_catalog/bindings/io.lm2#L452)
 
-  Open a haptic device for use.
+  Откройте тактильное устройство для использования.
 
-  **Результат:** the device identifier or NULL on failure; call SDL_GetError() for
-  more information.
+  **Результат:** идентификатор устройства или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -3767,11 +3627,11 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\OpenHaptic(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:994](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L994) · [SDL_haptic.h:1017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1017)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_24091b89c578805d).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_24091b89c578805d).
 
 <a id="purpose-haptic"></a>
 ## Тактильная обратная связь
@@ -3790,7 +3650,7 @@ Enabled включает или выключает события gamepad либ
 
 - [`io\input\CloseHaptic`](../../docs/core_catalog/bindings/io.lm2#L2677)
 
-  Close a haptic device previously opened with SDL_OpenHaptic().
+  Закройте тактильное устройство, ранее открытое с помощью SDL_OpenHaptic().
 
   **Форма вызова:**
 
@@ -3798,18 +3658,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\CloseHaptic(haptic := input_haptic)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:1114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1114) · [SDL_haptic.h:1123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1123)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_285392b2b96301fc).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_285392b2b96301fc).
 
 - [`io\input\CreateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L1696)
 
-  Create a new haptic effect on a specified device.
+  Создайте новый тактильный эффект на указанном устройстве.
 
-  **Результат:** the ID of the effect on success or -1 on failure; call
-  SDL_GetError() for more information.
+  **Результат:** ID — эффект в случае успеха или -1 — в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -3817,15 +3676,15 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\CreateHapticEffect(haptic := input_haptic; effect := input_effect)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:1201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1201) · [SDL_haptic.h:1216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1216)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a75d9d2771bfaf47).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a75d9d2771bfaf47).
 
 - [`io\input\DestroyHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L1649)
 
-  Destroy a haptic effect on the device.
+  Уничтожьте тактильный эффект на устройстве.
 
   **Форма вызова:**
 
@@ -3833,18 +3692,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\DestroyHapticEffect(haptic := input_haptic; effect := input_effect)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:1279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1279) · [SDL_haptic.h:1292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1292)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_67711fe8d7e2826f).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_67711fe8d7e2826f).
 
 - [`io\input\GetHapticEffectStatus`](../../docs/core_catalog/bindings/io.lm2#L1630)
 
-  Get the status of the current effect on the specified haptic device.
+  Получите статус текущего эффекта на указанном тактильном устройстве.
 
-  **Результат:** true if it is playing, false if it isn't playing or haptic status
-  isn't supported.
+  **Результат:** true, если он играет, false, если он не воспроизводится или тактильный статус не поддерживается.
 
   **Форма вызова:**
 
@@ -3852,18 +3710,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\GetHapticEffectStatus(haptic := input_haptic; effect := input_effect)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:1294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1294) · [SDL_haptic.h:1308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1308)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d7d2ea2a93ab7a06).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d7d2ea2a93ab7a06).
 
 - [`io\input\GetHapticFeatures`](../../docs/core_catalog/bindings/io.lm2#L2583)
 
-  Get the haptic device's supported features in bitwise manner.
+  Получите побитовую информацию о поддерживаемых функциях тактильного устройства.
 
-  **Результат:** a list of supported haptic features in bitwise manner (OR'd), or 0
-  on failure; call SDL_GetError() for more information.
+  **Результат:** список поддерживаемых тактильных функций в поразрядном виде (OR) или 0 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -3871,18 +3728,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\GetHapticFeatures(haptic := input_haptic)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:1159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1159) · [SDL_haptic.h:1171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1171)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0ab5db84d8b5c7da).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0ab5db84d8b5c7da).
 
 - [`io\input\GetHapticFromID`](../../docs/core_catalog/bindings/io.lm2#L445)
 
-  Get the SDL_Haptic associated with an instance ID, if it has been opened.
+  Получите SDL_Haptic, связанный с instance ID, если он был открыт.
 
-  **Результат:** an SDL_Haptic on success or NULL on failure or if it hasn't been
-  opened yet; call SDL_GetError() for more information.
+  **Результат:** SDL_Haptic в случае успеха или NULL в случае неудачи или если он еще не был открыт; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -3890,18 +3746,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\GetHapticFromID(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:1020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1020) · [SDL_haptic.h:1029](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1029)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_48c2248d54691fbb).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_48c2248d54691fbb).
 
 - [`io\input\GetHapticID`](../../docs/core_catalog/bindings/io.lm2#L2571)
 
-  Get the instance ID of an opened haptic device.
+  Получите instance ID открытого тактильного устройства.
 
-  **Результат:** the instance ID of the specified haptic device on success or 0 on
-  failure; call SDL_GetError() for more information.
+  **Результат:** instance ID указанного тактильного устройства в случае успеха или 0 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -3909,19 +3764,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\GetHapticID(haptic := input_haptic)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:1031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1031) · [SDL_haptic.h:1040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1040)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_64c10fdf0df8a7d1).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_64c10fdf0df8a7d1).
 
 - [`io\input\GetHapticName`](../../docs/core_catalog/bindings/io.lm2#L2641)
 
-  Get the implementation dependent name of a haptic device.
+  Получите имя тактильного устройства, зависящее от реализации.
 
-  **Результат:** the name of the selected haptic device. If no name can be found,
-  this function returns NULL; call SDL_GetError() for more
-  information.
+  **Результат:** имя выбранного тактильного устройства. Если имя не найдено, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -3929,19 +3782,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\GetHapticName(haptic := input_haptic)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:1042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1042) · [SDL_haptic.h:1054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1054)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_65b5745b1b38b5cb).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_65b5745b1b38b5cb).
 
 - [`io\input\GetHapticNameForID`](../../docs/core_catalog/bindings/io.lm2#L433)
 
-  Get the implementation dependent name of a haptic device.
+  Получите имя тактильного устройства, зависящее от реализации.
 
-  **Результат:** the name of the selected haptic device. If no name can be found,
-  this function returns NULL; call SDL_GetError() for more
-  information.
+  **Результат:** имя выбранного тактильного устройства. Если имя не найдено, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -3949,19 +3800,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\GetHapticNameForID(instance_id := input_instance_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L977) · [SDL_haptic.h:992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L992)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_694784dcc4a04800).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_694784dcc4a04800).
 
 - [`io\input\GetHaptics`](../../docs/core_catalog/bindings/io.lm2#L2969)
 
-  Get a list of currently connected haptic devices.
+  Получите список подключенных в данный момент тактильных устройств.
 
-  **Результат:** a 0 terminated array of haptic device instance IDs or NULL on
-  failure; call SDL_GetError() for more information. This should be
-  freed with SDL_free() when it is no longer needed.
+  **Результат:** array ID instance haptic devices, завершающийся 0, либо NULL при ошибке; дополнительные сведения можно получить вызовом SDL_GetError(). Когда array больше не нужен, его следует освободить через SDL_free().
 
   **Форма вызова:**
 
@@ -3969,18 +3818,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\GetHaptics(count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L962) · [SDL_haptic.h:975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L975)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9931ee5c750dd881).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9931ee5c750dd881).
 
 - [`io\input\GetMaxHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L2653)
 
-  Get the number of effects a haptic device can store.
+  Получите количество эффектов, которые может сохранить тактильное устройство.
 
-  **Результат:** the number of effects the haptic device can store or a negative
-  error code on failure; call SDL_GetError() for more information.
+  **Результат:** количество эффектов, которые тактильное устройство может сохранить, или отрицательный error code в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -3988,18 +3836,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\GetMaxHapticEffects(haptic := input_haptic)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:1125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1125) · [SDL_haptic.h:1141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1141)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0555cbb375441985).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0555cbb375441985).
 
 - [`io\input\GetMaxHapticEffectsPlaying`](../../docs/core_catalog/bindings/io.lm2#L2661)
 
-  Get the number of effects a haptic device can play at the same time.
+  Получите количество эффектов, которые тактильное устройство может воспроизводить одновременно.
 
-  **Результат:** the number of effects the haptic device can play at the same time
-  or -1 on failure; call SDL_GetError() for more information.
+  **Результат:** количество эффектов, которые тактильное устройство может воспроизводить одновременно, или -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -4007,18 +3854,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\GetMaxHapticEffectsPlaying(haptic := input_haptic)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:1143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1143) · [SDL_haptic.h:1157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1157)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6cb1713200dacae8).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6cb1713200dacae8).
 
 - [`io\input\GetNumHapticAxes`](../../docs/core_catalog/bindings/io.lm2#L2668)
 
-  Get the number of haptic axes the device has.
+  Получите количество тактильных осей, которые имеет устройство.
 
-  **Результат:** the number of axes on success or -1 on failure; call
-  SDL_GetError() for more information.
+  **Результат:** количество осей в случае успеха или -1 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -4026,17 +3872,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\GetNumHapticAxes(haptic := input_haptic)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:1173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1173) · [SDL_haptic.h:1185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1185)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_593e02531011d9ea).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_593e02531011d9ea).
 
 - [`io\input\HapticEffectSupported`](../../docs/core_catalog/bindings/io.lm2#L1709)
 
-  Check to see if an effect is supported by a haptic device.
+  Проверьте, поддерживается ли эффект тактильным устройством.
 
-  **Результат:** true if the effect is supported or false if it isn't.
+  **Результат:** true, если эффект поддерживается, или false, если нет.
 
   **Форма вызова:**
 
@@ -4044,17 +3890,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\HapticEffectSupported(haptic := input_haptic; effect := input_effect)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:1187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1187) · [SDL_haptic.h:1199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1199)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3f23f865b408f231).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3f23f865b408f231).
 
 - [`io\input\HapticRumbleSupported`](../../docs/core_catalog/bindings/io.lm2#L2594)
 
-  Check whether rumble is supported on a haptic device.
+  Проверьте, поддерживается ли вибрация на тактильном устройстве.
 
-  **Результат:** true if the effect is supported or false if it isn't.
+  **Результат:** true, если эффект поддерживается, или false, если нет.
 
   **Форма вызова:**
 
@@ -4062,18 +3908,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\HapticRumbleSupported(haptic := input_haptic)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:1399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1399) · [SDL_haptic.h:1409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1409)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_137e73cd06c206eb).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_137e73cd06c206eb).
 
 - [`io\input\InitHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L2601)
 
-  Initialize a haptic device for simple rumble playback.
+  Инициализируйте тактильное устройство для простого воспроизведения грохота.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -4081,18 +3926,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\InitHapticRumble(haptic := input_haptic)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:1411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1411) · [SDL_haptic.h:1424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1424)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_580111508b3dddfb).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_580111508b3dddfb).
 
 - [`io\input\PauseHaptic`](../../docs/core_catalog/bindings/io.lm2#L2608)
 
-  Pause a haptic device.
+  Приостановите тактильное устройство.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -4100,18 +3944,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\PauseHaptic(haptic := input_haptic)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:1351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1351) · [SDL_haptic.h:1368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1368)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1ea5d0c1d0d6e730).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1ea5d0c1d0d6e730).
 
 - [`io\input\PlayHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L1725)
 
-  Run a simple rumble effect on a haptic device.
+  Запустите простой эффект грохота на тактильном устройстве.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -4119,18 +3962,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\PlayHapticRumble(haptic := input_haptic; strength := input_strength; length := input_length)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:1426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1426) · [SDL_haptic.h:1440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1440)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_10761a15d4011f6a).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_10761a15d4011f6a).
 
 - [`io\input\ResumeHaptic`](../../docs/core_catalog/bindings/io.lm2#L2615)
 
-  Resume a haptic device.
+  Возобновите работу тактильного устройства.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -4138,18 +3980,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\ResumeHaptic(haptic := input_haptic)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:1370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1370) · [SDL_haptic.h:1383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1383)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a751681b640e5578).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a751681b640e5578).
 
 - [`io\input\RunHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L1665)
 
-  Run the haptic effect on its associated haptic device.
+  Запустите тактильный эффект на связанном с ним тактильном устройстве.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -4157,18 +3998,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\RunHapticEffect(haptic := input_haptic; effect := input_effect; iterations := input_iterations)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:1240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1240) · [SDL_haptic.h:1262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1262)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8da82d7fdebffd84).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8da82d7fdebffd84).
 
 - [`io\input\SetHapticAutocenter`](../../docs/core_catalog/bindings/io.lm2#L1739)
 
-  Set the global autocenter of the device.
+  Установите глобальный автоцентр устройства.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -4176,18 +4016,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\SetHapticAutocenter(haptic := input_haptic; autocenter := input_autocenter)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:1332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1332) · [SDL_haptic.h:1349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1349)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9b7bf5611f1e56ab).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9b7bf5611f1e56ab).
 
 - [`io\input\SetHapticGain`](../../docs/core_catalog/bindings/io.lm2#L1752)
 
-  Set the global gain of the specified haptic device.
+  Установите глобальное усиление указанного тактильного устройства.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -4195,18 +4034,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\SetHapticGain(haptic := input_haptic; gain := input_gain)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1310) · [SDL_haptic.h:1330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1330)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c68448b042a02dca).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c68448b042a02dca).
 
 - [`io\input\StopHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L1638)
 
-  Stop the haptic effect on its associated haptic device.
+  Остановите тактильный эффект на связанном с ним тактильном устройстве.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -4214,18 +4052,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\StopHapticEffect(haptic := input_haptic; effect := input_effect)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:1264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1264) · [SDL_haptic.h:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1277)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ea0dbd71c3b9a824).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ea0dbd71c3b9a824).
 
 - [`io\input\StopHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L2622)
 
-  Stop all the currently playing effects on a haptic device.
+  Остановите все воспроизводимые в данный момент эффекты на тактильном устройстве.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -4233,18 +4070,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\StopHapticEffects(haptic := input_haptic)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:1385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1385) · [SDL_haptic.h:1397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1397)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e2897dcbc1a784f1).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e2897dcbc1a784f1).
 
 - [`io\input\StopHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L2629)
 
-  Stop the simple rumble on a haptic device.
+  Остановите простой грохот на тактильном устройстве.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -4252,18 +4088,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\StopHapticRumble(haptic := input_haptic)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:1442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1442) · [SDL_haptic.h:1453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1453)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ca6b3636c66a6d00).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ca6b3636c66a6d00).
 
 - [`io\input\UpdateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L1681)
 
-  Update the properties of an effect.
+  Обновите свойства эффекта.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -4271,11 +4106,11 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\UpdateHapticEffect(haptic := input_haptic; effect := input_effect; data := input_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_haptic.h:1218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1218) · [SDL_haptic.h:1238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1238)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d5648ddc92eeccdf).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d5648ddc92eeccdf).
 
 <a id="purpose-events"></a>
 ## События и устройства ввода
@@ -4296,10 +4131,9 @@ Enabled включает или выключает события gamepad либ
 
 - [`io\input\AddEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1037)
 
-  Add a callback to be triggered when an event is added to the event queue.
+  Добавьте callback, который будет запускаться при добавлении события в queue событий.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -4307,17 +4141,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\AddEventWatch(filter := input_filter; userdata := input_userdata)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_events.h:1484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1484) · [SDL_events.h:1514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1514)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1ae8a6736044ea35).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1ae8a6736044ea35).
 
 - [`io\input\EventEnabled`](../../docs/core_catalog/bindings/io.lm2#L824)
 
-  Query the state of processing events by type.
+  Запросить состояние обработки событий по type.
 
-  **Результат:** true if the event is being processed, false otherwise.
+  **Результат:** true, если событие обрабатывается, в противном случае — false.
 
   **Форма вызова:**
 
@@ -4325,15 +4159,15 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\EventEnabled(type := input_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_events.h:1567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1567) · [SDL_events.h:1579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1579)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_babbe865a77727f4).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_babbe865a77727f4).
 
 - [`io\input\FilterEvents`](../../docs/core_catalog/bindings/io.lm2#L1049)
 
-  Run a specific filter function on the current event queue, removing any events for which the filter returns false.
+  Запустите определенную function фильтра в текущей queue событий, удалив все события, для которых фильтр возвращает false.
 
   **Форма вызова:**
 
@@ -4341,15 +4175,15 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\FilterEvents(filter := input_filter; userdata := input_userdata)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_events.h:1533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1533) · [SDL_events.h:1551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1551)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_54c37e9e35951ec0).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_54c37e9e35951ec0).
 
 - [`io\input\FlushEvent`](../../docs/core_catalog/bindings/io.lm2#L840)
 
-  Clear events of a specific type from the event queue.
+  Удалить события определенного type из queue событий.
 
   **Форма вызова:**
 
@@ -4357,15 +4191,15 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\FlushEvent(type := input_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_events.h:1206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1206) · [SDL_events.h:1232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1232)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ea0394de74c562e).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8ea0394de74c562e).
 
 - [`io\input\FlushEvents`](../../docs/core_catalog/bindings/io.lm2#L813)
 
-  Clear events of a range of types from the event queue.
+  Удаление событий различных type из queue событий.
 
   **Форма вызова:**
 
@@ -4373,18 +4207,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\FlushEvents(minType := input_minType; maxType := input_maxType)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_events.h:1234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1234) · [SDL_events.h:1259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1259)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cf51a0522001531f).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cf51a0522001531f).
 
 - [`io\input\HasEvent`](../../docs/core_catalog/bindings/io.lm2#L831)
 
-  Check for the existence of a certain event type in the event queue.
+  Проверьте наличие определенного type событий в queue событий.
 
-  **Результат:** true if events matching `type` are present, or false if events
-  matching `type` are not present.
+  **Результат:** true, если события, соответствующие `type`, присутствуют, или false, если события, соответствующие `type`, отсутствуют.
 
   **Форма вызова:**
 
@@ -4392,18 +4225,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\HasEvent(type := input_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_events.h:1167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1167) · [SDL_events.h:1183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1183)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_065ff86cf84b71c3).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_065ff86cf84b71c3).
 
 - [`io\input\HasEvents`](../../docs/core_catalog/bindings/io.lm2#L802)
 
-  Check for the existence of certain event types in the event queue.
+  Проверьте наличие определенных type событий в queue событий.
 
-  **Результат:** true if events with type >= `minType` and <= `maxType` are
-  present, or false if not.
+  **Результат:** true, если присутствуют события type >= `minType` и <= `maxType`, или false, если нет.
 
   **Форма вызова:**
 
@@ -4411,18 +4243,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\HasEvents(minType := input_minType; maxType := input_maxType)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_events.h:1186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1186) · [SDL_events.h:1204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1204)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6d1fe25aee6f86df).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6d1fe25aee6f86df).
 
 - [`io\input\PeepEvents`](../../docs/core_catalog/bindings/io.lm2#L1307)
 
-  Check the event queue for messages and optionally return them.
+  Проверьте queue событий на наличие сообщений и при необходимости верните их.
 
-  **Результат:** the number of events actually stored or -1 on failure; call
-  SDL_GetError() for more information.
+  **Результат:** количество фактически сохраненных событий или -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -4430,17 +4261,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\PeepEvents(events := input_events; numevents := input_numevents; action := input_action; minType := input_minType; maxType := input_maxType)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_events.h:1122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1122) · [SDL_events.h:1164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1164)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e16c1015b65b7daa).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e16c1015b65b7daa).
 
 - [`io\input\PollEvent`](../../docs/core_catalog/bindings/io.lm2#L2356)
 
-  Poll for currently pending events.
+  Опрос на предстоящие события.
 
-  **Результат:** true if this got an event or false if there are none available.
+  **Результат:** true, если произошло событие, или false, если таковых нет.
 
   **Форма вызова:**
 
@@ -4448,15 +4279,15 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\PollEvent(event := input_event)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_events.c:1548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/events/SDL_events.c#L1548) · [SDL_events.h:1261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1261)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f5292c08aae2ce79).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f5292c08aae2ce79).
 
 - [`io\input\PumpEvents`](../../docs/core_catalog/bindings/io.lm2#L2299)
 
-  Pump the event loop, gathering events from the input devices.
+  Прокачивайте event loop, собирая события с устройств ввода.
 
   **Форма вызова:**
 
@@ -4464,19 +4295,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\PumpEvents()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_events.h:1086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1086) · [SDL_events.h:1106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1106)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_736c81f87746ff71).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_736c81f87746ff71).
 
 - [`io\input\PushEvent`](../../docs/core_catalog/bindings/io.lm2#L2364)
 
-  Add an event to the event queue.
+  Добавьте событие в queue событий.
 
-  **Результат:** true on success, false if the event was filtered or on failure;
-  call SDL_GetError() for more information. A common reason for
-  error is the event queue being full.
+  **Результат:** true в случае успеха, false, если событие было отфильтровано или в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации. Распространенной причиной ошибки является переполнение queue событий.
 
   **Форма вызова:**
 
@@ -4484,18 +4313,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\PushEvent(event := input_event)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_events.h:1366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1366) · [SDL_events.h:1398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1398)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1ea876a78131ed96).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1ea876a78131ed96).
 
 - [`io\input\RegisterEvents`](../../docs/core_catalog/bindings/io.lm2#L1001)
 
-  Allocate a set of user-defined events, and return the beginning event number for that set of events.
+  Выделите набор пользовательских событий и верните начальный номер события для этого набора событий.
 
-  **Результат:** the beginning event number, or 0 if numevents is invalid or if
-  there are not enough user-defined events left.
+  **Результат:** номер начального события или 0, если число событий недопустимо или если осталось недостаточно пользовательских событий.
 
   **Форма вызова:**
 
@@ -4503,15 +4331,15 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\RegisterEvents(numevents := input_numevents)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_events.h:1581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1581) · [SDL_events.h:1595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1595)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5dab8dfc6cadd020).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5dab8dfc6cadd020).
 
 - [`io\input\RemoveEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1056)
 
-  Remove an event watch callback added with SDL_AddEventWatch().
+  Удалите callback наблюдения за событиями, добавленный с помощью SDL_AddEventWatch().
 
   **Форма вызова:**
 
@@ -4519,18 +4347,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\RemoveEventWatch(filter := input_filter; userdata := input_userdata)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_events.h:1516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1516) · [SDL_events.h:1531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1531)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5ea16714a2a148ef).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5ea16714a2a148ef).
 
 - [`io\input\WaitEvent`](../../docs/core_catalog/bindings/io.lm2#L2372)
 
-  Wait indefinitely for the next available event.
+  Подождите бесконечно до следующего доступного события.
 
-  **Результат:** true on success or false if there was an error while waiting for
-  events; call SDL_GetError() for more information.
+  **Результат:** true в случае успеха или false, если во время ожидания событий произошла ошибка; вызовите SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -4538,18 +4365,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\WaitEvent(event := input_event)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_events.h:1312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1312) · [SDL_events.h:1334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1334)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b53ce09f63b4cb45).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b53ce09f63b4cb45).
 
 - [`io\input\WaitEventTimeout`](../../docs/core_catalog/bindings/io.lm2#L1285)
 
-  Wait until the specified timeout (in milliseconds) for the next available event.
+  Дождитесь указанного timeout (в миллисекундах) для следующего доступного события.
 
-  **Результат:** true if this got an event or false if the timeout elapsed without
-  any events available.
+  **Результат:** true, если произошло событие, или false, если timeout истек, а событий нет.
 
   **Форма вызова:**
 
@@ -4557,11 +4383,11 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\WaitEventTimeout(event := input_event; timeoutMS := input_timeoutMS)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_events.h:1336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1336) · [SDL_events.h:1364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1364)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_063d8839948c4b71).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_063d8839948c4b71).
 
 ### Чтение состояния и параметров
 
@@ -4574,10 +4400,9 @@ Enabled включает или выключает события gamepad либ
 
 - [`io\input\GetEventDescription`](../../docs/core_catalog/bindings/io.lm2#L1214)
 
-  Generate an English description of an event.
+  Создайте описание события на английском языке.
 
-  **Результат:** number of bytes needed for the full string, not counting the
-  null-terminator byte.
+  **Результат:** количество byte, необходимых для полной string, не считая byte нулевого терминатора.
 
   **Форма вызова:**
 
@@ -4585,17 +4410,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\GetEventDescription(event := input_event; buf := input_buf; buflen := input_buflen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_events.h:1613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1613) · [SDL_events.h:1643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1643)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_81d73f4e47f0f154).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_81d73f4e47f0f154).
 
 - [`io\input\GetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1271)
 
-  Query the current event filter.
+  Запросить текущий фильтр событий.
 
-  **Результат:** true on success or false if there is no event filter set.
+  **Результат:** true в случае успеха или false, если фильтр событий не установлен.
 
   **Форма вызова:**
 
@@ -4603,17 +4428,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\GetEventFilter(filter := input_filter; userdata := input_userdata)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_events.h:1465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1465) · [SDL_events.h:1482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1482)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3c9c003237eaa239).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3c9c003237eaa239).
 
 - [`io\input\GetWindowFromEvent`](../../docs/core_catalog/bindings/io.lm2#L879)
 
-  Get window associated with an event.
+  Получить окно, связанное с событием.
 
-  **Результат:** the associated window on success or NULL if there is none.
+  **Результат:** соответствующее окно об успехе или NULL, если его нет.
 
   **Форма вызова:**
 
@@ -4621,11 +4446,11 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\GetWindowFromEvent(event := input_event)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_events.h:1597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1597) · [SDL_events.h:1611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1611)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e890c010913ace3d).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e890c010913ace3d).
 
 ### Настройки и обработчики
 
@@ -4638,7 +4463,7 @@ Enabled включает или выключает события gamepad либ
 
 - [`io\input\SetEventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1198)
 
-  Set the state of processing events by type.
+  Установите состояние обработки событий по type.
 
   **Форма вызова:**
 
@@ -4646,15 +4471,15 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\SetEventEnabled(type := input_type; enabled := input_enabled)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_events.h:1553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1553) · [SDL_events.h:1565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1565)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c7996478c1d2a781).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c7996478c1d2a781).
 
 - [`io\input\SetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1063)
 
-  Set up a filter to process all events before they are added to the internal event queue.
+  Настройте фильтр для обработки всех событий перед их добавлением во внутреннюю queue событий.
 
   **Форма вызова:**
 
@@ -4662,10 +4487,10 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\SetEventFilter(filter := input_filter; userdata := input_userdata)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_events.h:1421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1421) · [SDL_events.h:1463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1463)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9a2221456648e6dd).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9a2221456648e6dd).
 
 [Все группы операторов](../operators.ru.md)

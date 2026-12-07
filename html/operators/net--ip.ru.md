@@ -32,7 +32,7 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
 - [`net\altcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L20461)
 
-  **Результат:** a new altcp_pcb or NULL on error
+  **Результат:** новый altcp_pcb или NULL при ошибке
 
   **Форма вызова:**
 
@@ -40,11 +40,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\altcp_new_ip_type(allocator := input_allocator; ip_type := input_ip_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [altcp.c:179](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/altcp.c#L179) · [altcp.h:94](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp.h#L94)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_96829722bed9bbcf).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_96829722bed9bbcf).
 
 - [`net\altcp_tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16315)
 
@@ -54,15 +54,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\altcp_tcp_new_ip_type(ip_type := input_ip_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [altcp_tcp.h:56](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tcp.h#L56)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_49cb346d6be17ac1).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_49cb346d6be17ac1).
 
 - [`net\ip4_debug_print`](../../docs/core_catalog/bindings/net.lm2#L16030)
 
-  Print an IP header by using LWIP_DEBUGF
+  Распечатайте заголовок IP с помощью LWIP_DEBUGF.
 
   **Форма вызова:**
 
@@ -70,17 +70,17 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\ip4_debug_print(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ip4.c:1133](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4.c#L1133) · [ip4.h:98](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4.h#L98)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_db738985f2d4f373).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_db738985f2d4f373).
 
 - [`net\ip4_frag`](../../docs/core_catalog/bindings/net.lm2#L18287)
 
-  Fragment an IP datagram if too large for the netif.
+  Фрагментируйте датаграмму IP, если она слишком велика для netif.
 
-  **Результат:** ERR_OK if sent successfully, err_t otherwise
+  **Результат:** ERR_OK в случае успешной отправки, err_t в противном случае.
 
   **Форма вызова:**
 
@@ -88,18 +88,17 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\ip4_frag(p := input_p; netif := input_netif; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ip4_frag.c:729](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4_frag.c#L729) · [ip4_frag.h:91](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4_frag.h#L91)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e46bbe349bd69fea).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e46bbe349bd69fea).
 
 - [`net\ip4_input`](../../docs/core_catalog/bindings/net.lm2#L18728)
 
-  This function is called by the network interface device driver when an IP packet is received. The function does the basic checks of the IP header such as packet size being at least larger than the header size etc. If the packet was not destined for us, the packet is forwarded (using ip_forward). The IP checksum is always checked.
+  Эта function вызывается драйвером устройства сетевого интерфейса при получении packet IP. function выполняет базовые проверки заголовка IP, такие как размер packet, по крайней мере, превышающий размер заголовка и т. д. Если packet предназначался не для нас, packet пересылается (с использованием ip_forward). Контрольная сумма IP всегда проверяется.
 
-  **Результат:** ERR_OK if the packet was processed (could return ERR_* if it wasn't
-  processed, but currently always returns ERR_OK)
+  **Результат:** ERR_OK, если packet был обработан (может вернуть ERR_*, если он не был обработан, но в настоящее время всегда возвращает ERR_OK)
 
   **Форма вызова:**
 
@@ -107,18 +106,17 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\ip4_input(p := input_p; inp := input_inp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ip4.c:445](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4.c#L445) · [ip4.h:71](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4.h#L71)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_be0731e205be0833).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_be0731e205be0833).
 
 - [`net\ip4_output`](../../docs/core_catalog/bindings/net.lm2#L18396)
 
-  Simple interface to ip_output_if. It finds the outgoing network interface and calls upon ip_output_if to do the actual work.
+  Простой интерфейс к ip_output_if. Он находит исходящий сетевой интерфейс и вызывает ip_output_if для выполнения фактической работы.
 
-  **Результат:** ERR_RTE if no route is found
-  see ip_output_if() for more return values
+  **Результат:** ERR_RTE, если маршрут не найден, см. ip_output_if() для получения дополнительных return value.
 
   **Форма вызова:**
 
@@ -126,18 +124,17 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\ip4_output(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ip4.c:1054](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4.c#L1054) · [ip4.h:72](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4.h#L72)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c38e663f33522f55).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c38e663f33522f55).
 
 - [`net\ip4_output_hinted`](../../docs/core_catalog/bindings/net.lm2#L18591)
 
-  Like ip_output, but takes and addr_hint pointer that is passed on to netif->addr_hint before calling ip_output_if.
+  Подобен ip_output, но принимает pointer addr_hint, который передается в netif->addr_hint перед вызовом ip_output_if.
 
-  **Результат:** ERR_RTE if no route is found
-  see ip_output_if() for more return values
+  **Результат:** ERR_RTE, если маршрут не найден, см. ip_output_if() для получения дополнительных return value.
 
   **Форма вызова:**
 
@@ -145,19 +142,18 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\ip4_output_hinted(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto; netif_hint := input_netif_hint)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ip4.c:1090](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4.c#L1090) · [ip4.h:79](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4.h#L79)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_317a2ab6699536d7).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_317a2ab6699536d7).
 
 - [`net\ip4_output_if`](../../docs/core_catalog/bindings/net.lm2#L18552)
 
-  Sends an IP packet on a network interface. This function constructs the IP header and calculates the IP header checksum. If the source IP address is NULL, the IP address of the outgoing network interface is filled in as source address. If the destination IP address is LWIP_IP_HDRINCL, p is assumed to already include an IP header and p->payload points to it instead of the data.
+  Отправляет packet IP на сетевой интерфейс. Эта function создает заголовок IP и вычисляет контрольную сумму заголовка IP. Если исходный адрес IP равен NULL, то в качестве исходного адреса заполняется адрес IP исходящего сетевого интерфейса. Если адресом назначения IP является LWIP_IP_HDRINCL, предполагается, что p уже включает заголовок IP, и p->payload указывает на него вместо данных.
 
-  **Результат:** ERR_OK if the packet was sent OK
-  ERR_BUF if p doesn't have enough space for IP/LINK headers
-  returns errors returned by netif->output
+  **Результат:** ERR_OK, если packet был отправлен OK
+  ERR_BUF if p недостаточно места для IP/LINK headers возвращает ошибки, возвращаемые netif->output
 
   **Форма вызова:**
 
@@ -165,15 +161,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\ip4_output_if(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto; netif := input_netif)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ip4.c:795](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4.c#L795) · [ip4.h:74](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4.h#L74)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_8551d02f3f812191).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_8551d02f3f812191).
 
 - [`net\ip4_output_if_opt`](../../docs/core_catalog/bindings/net.lm2#L18332)
 
-  Same as ip_output_if() but with the possibility to include IP options:
+  То же, что ip_output_if(), но с возможностью включения опций IP:
 
   **Форма вызова:**
 
@@ -181,15 +177,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\ip4_output_if_opt(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto; netif := input_netif; ip_options := input_ip_options; optlen := input_optlen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ip4.c:829](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4.c#L829) · [ip4.h:83](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4.h#L83)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5d266a91bb1b358f).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5d266a91bb1b358f).
 
 - [`net\ip4_output_if_opt_src`](../../docs/core_catalog/bindings/net.lm2#L18346)
 
-  Same as ip_output_if_opt() but 'src' address is not replaced by netif address when it is 'any'.
+  То же, что и ip_output_if_opt(), но адрес 'src' не заменяется адресом netif, если это 'any'.
 
   **Форма вызова:**
 
@@ -197,15 +193,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\ip4_output_if_opt_src(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto; netif := input_netif; ip_options := input_ip_options; optlen := input_optlen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ip4.c:869](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4.c#L869) · [ip4.h:86](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4.h#L86)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_000111d1f01c4315).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_000111d1f01c4315).
 
 - [`net\ip4_output_if_src`](../../docs/core_catalog/bindings/net.lm2#L18564)
 
-  Same as ip_output_if() but 'src' address is not replaced by netif address when it is 'any'.
+  То же, что и ip_output_if(), но адрес 'src' не заменяется адресом netif, если это 'any'.
 
   **Форма вызова:**
 
@@ -213,17 +209,17 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\ip4_output_if_src(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto; netif := input_netif)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ip4.c:856](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4.c#L856) · [ip4.h:76](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4.h#L76)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_390703fed9889b96).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_390703fed9889b96).
 
 - [`net\ip4_reass`](../../docs/core_catalog/bindings/net.lm2#L15985)
 
-  Reassembles incoming IP fragments into an IP datagram.
+  Собирает входящие фрагменты IP в datagram IP.
 
-  **Результат:** NULL if reassembly is incomplete, ? otherwise
+  **Результат:** NULL, если сборка неполная, ? иначе
 
   **Форма вызова:**
 
@@ -231,15 +227,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\ip4_reass(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ip4_frag.c:498](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4_frag.c#L498) · [ip4_frag.h:72](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4_frag.h#L72)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_469e5363547d7fd6).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_469e5363547d7fd6).
 
 - [`net\ip6_debug_print`](../../docs/core_catalog/bindings/net.lm2#L16036)
 
-  Print an IPv6 header by using LWIP_DEBUGF
+  Распечатайте заголовок IPv6, используя LWIP_DEBUGF.
 
   **Форма вызова:**
 
@@ -247,17 +243,17 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\ip6_debug_print(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ip6.c:1450](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/ip6.c#L1450) · [ip6.h:81](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip6.h#L81)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_aba3b774e28f0bb9).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_aba3b774e28f0bb9).
 
 - [`net\ip6_frag`](../../docs/core_catalog/bindings/net.lm2#L18522)
 
-  Fragment an IPv6 datagram if too large for the netif or path MTU.
+  Фрагментируйте датаграмму IPv6, если она слишком велика для netif или пути MTU.
 
-  **Результат:** ERR_OK if sent successfully, err_t otherwise
+  **Результат:** ERR_OK в случае успешной отправки, err_t в противном случае.
 
   **Форма вызова:**
 
@@ -265,18 +261,17 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\ip6_frag(p := input_p; netif := input_netif; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ip6_frag.c:723](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/ip6_frag.c#L723) · [ip6_frag.h:145](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip6_frag.h#L145)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_8cd9e199051e4723).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_8cd9e199051e4723).
 
 - [`net\ip6_input`](../../docs/core_catalog/bindings/net.lm2#L18739)
 
-  This function is called by the network interface device driver when an IPv6 packet is received. The function does the basic checks of the IP header such as packet size being at least larger than the header size etc. If the packet was not destined for us, the packet is forwarded (using ip6_forward).
+  Эта function вызывается драйвером устройства сетевого интерфейса при получении packet IPv6. function выполняет базовые проверки заголовка IP, такие как размер packet, по крайней мере превышающий размер заголовка и т. д. Если packet предназначался не для нас, packet пересылается (с использованием ip6_forward).
 
-  **Результат:** ERR_OK if the packet was processed (could return ERR_* if it wasn't
-  processed, but currently always returns ERR_OK)
+  **Результат:** ERR_OK, если packet был обработан (может вернуть ERR_*, если он не был обработан, но в настоящее время всегда возвращает ERR_OK)
 
   **Форма вызова:**
 
@@ -284,17 +279,17 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\ip6_input(p := input_p; inp := input_inp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ip6.c:494](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/ip6.c#L494) · [ip6.h:62](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip6.h#L62)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_fd1ca293dde9fbe9).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_fd1ca293dde9fbe9).
 
 - [`net\ip6_options_add_hbh_ra`](../../docs/core_catalog/bindings/net.lm2#L19079)
 
-  Add a hop-by-hop options header with a router alert option and padding.
+  Добавьте заголовок параметров шаг за шагом с опцией оповещения маршрутизатора и дополнением.
 
-  **Результат:** ERR_OK if hop-by-hop header was added, ERR_* otherwise
+  **Результат:** ERR_OK, если был добавлен пошаговый заголовок, ERR_* в противном случае.
 
   **Форма вызова:**
 
@@ -302,18 +297,17 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\ip6_options_add_hbh_ra(p := input_p; nexth := input_nexth; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ip6.c:1395](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/ip6.c#L1395) · [ip6.h:74](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip6.h#L74)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c92bbe67cd0c77ae).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c92bbe67cd0c77ae).
 
 - [`net\ip6_output`](../../docs/core_catalog/bindings/net.lm2#L18371)
 
-  Simple interface to ip6_output_if. It finds the outgoing network interface and calls upon ip6_output_if to do the actual work.
+  Простой интерфейс к ip6_output_if. Он находит исходящий сетевой интерфейс и вызывает ip6_output_if для выполнения фактической работы.
 
-  **Результат:** ERR_RTE if no route is found
-  see ip_output_if() for more return values
+  **Результат:** ERR_RTE, если маршрут не найден, см. ip_output_if() для получения дополнительных return value.
 
   **Форма вызова:**
 
@@ -321,18 +315,17 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\ip6_output(p := input_p; src := input_src; dest := input_dest; hl := input_hl; tc := input_tc; nexth := input_nexth)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ip6.c:1273](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/ip6.c#L1273) · [ip6.h:63](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip6.h#L63)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_0593b55f40901873).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_0593b55f40901873).
 
 - [`net\ip6_output_hinted`](../../docs/core_catalog/bindings/net.lm2#L18423)
 
-  Like ip6_output, but takes and addr_hint pointer that is passed on to netif->addr_hint before calling ip6_output_if.
+  Подобен ip6_output, но принимает pointer addr_hint, который передается в netif->addr_hint перед вызовом ip6_output_if.
 
-  **Результат:** ERR_RTE if no route is found
-  see ip_output_if() for more return values
+  **Результат:** ERR_RTE, если маршрут не найден, см. ip_output_if() для получения дополнительных return value.
 
   **Форма вызова:**
 
@@ -340,19 +333,18 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\ip6_output_hinted(p := input_p; src := input_src; dest := input_dest; hl := input_hl; tc := input_tc; nexth := input_nexth; netif_hint := input_netif_hint)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ip6.c:1331](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/ip6.c#L1331) · [ip6.h:70](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip6.h#L70)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d457ca01e73ccf10).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d457ca01e73ccf10).
 
 - [`net\ip6_output_if`](../../docs/core_catalog/bindings/net.lm2#L18682)
 
-  Sends an IPv6 packet on a network interface. This function constructs the IPv6 header. If the source IPv6 address is NULL, the IPv6 "ANY" address is used as source (usually during network startup). If the source IPv6 address it IP6_ADDR_ANY, the most appropriate IPv6 address of the outgoing network interface is filled in as source address. If the destination IPv6 address is LWIP_IP_HDRINCL, p is assumed to already include an IPv6 header and p->payload points to it instead of the data.
+  Отправляет packet IPv6 на сетевой интерфейс. Эта function создает заголовок IPv6. Если исходный IPv6-адрес — NULL, в качестве источника используется IPv6-адрес "ANY" (обычно во время запуска сети). Если исходный IPv6-адрес IP6_ADDR_ANY, в качестве исходного адреса заполняется наиболее подходящий IPv6-адрес исходящего сетевого интерфейса. Если IPv6-адрес назначения — LWIP_IP_HDRINCL, предполагается, что p уже включает заголовок IPv6, и p->payload указывает на него вместо данных.
 
-  **Результат:** ERR_OK if the packet was sent OK
-  ERR_BUF if p doesn't have enough space for IPv6/LINK headers
-  returns errors returned by netif->output_ip6
+  **Результат:** ERR_OK, если packet был отправлен OK
+  ERR_BUF if p недостаточно места для заголовков IPv6/LINK, возвращает ошибки, возвращаемые netif->output_ip6
 
   **Форма вызова:**
 
@@ -360,15 +352,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\ip6_output_if(p := input_p; src := input_src; dest := input_dest; hl := input_hl; tc := input_tc; nexth := input_nexth; netif := input_netif)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ip6.c:1123](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/ip6.c#L1123) · [ip6.h:65](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip6.h#L65)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1c9e7fb201a0de14).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1c9e7fb201a0de14).
 
 - [`net\ip6_output_if_src`](../../docs/core_catalog/bindings/net.lm2#L18694)
 
-  Same as ip6_output_if() but 'src' address is not replaced by netif address when it is 'any'.
+  То же, что и ip6_output_if(), но адрес 'src' не заменяется адресом netif, если это 'any'.
 
   **Форма вызова:**
 
@@ -376,18 +368,17 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\ip6_output_if_src(p := input_p; src := input_src; dest := input_dest; hl := input_hl; tc := input_tc; nexth := input_nexth; netif := input_netif)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ip6.c:1169](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/ip6.c#L1169) · [ip6.h:67](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip6.h#L67)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_82120e17a4ac46d7).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_82120e17a4ac46d7).
 
 - [`net\ip6_reass`](../../docs/core_catalog/bindings/net.lm2#L15992)
 
-  Reassembles incoming IPv6 fragments into an IPv6 datagram.
+  Собирает входящие фрагменты IPv6 в datagram IPv6.
 
-  **Результат:** NULL if reassembly is incomplete, pbuf pointing to
-  IPv6 Header if reassembly is complete
+  **Результат:** NULL, если сборка не завершена, pbuf указывает на заголовок IPv6, если сборка завершена.
 
   **Форма вызова:**
 
@@ -395,11 +386,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\ip6_reass(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ip6_frag.c:266](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/ip6_frag.c#L266) · [ip6_frag.h:126](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip6_frag.h#L126)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_9cff27c3aeb9afe2).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_9cff27c3aeb9afe2).
 
 - [`net\ip6_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L20776)
 
@@ -409,11 +400,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\ip6_reass_tmr()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [ip6_frag.h:125](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip6_frag.h#L125)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_3fe6644bf6f03c60).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_3fe6644bf6f03c60).
 
 - [`net\ip_input`](../../docs/core_catalog/bindings/net.lm2#L18745)
 
@@ -423,11 +414,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\ip_input(p := input_p; inp := input_inp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ip.h:286](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip.h#L286)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_45f60131d2b8f63d).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_45f60131d2b8f63d).
 
 - [`net\ip_reass_init`](../../docs/core_catalog/bindings/net.lm2#L20781)
 
@@ -437,15 +428,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\ip_reass_init()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [ip4_frag.h:70](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4_frag.h#L70)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e72cdd4c95e04778).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e72cdd4c95e04778).
 
 - [`net\ip_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L20787)
 
-  Reassembly timer base function for both NO_SYS == 0 and 1 (!).
+  Соберите базовую function таймера для NO_SYS == 0  и 1 (!).
 
   **Форма вызова:**
 
@@ -453,11 +444,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\ip_reass_tmr()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [ip4_frag.c:121](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4_frag.c#L121) · [ip4_frag.h:71](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4_frag.h#L71)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_08cd8ecac67f1ac8).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_08cd8ecac67f1ac8).
 
 - [`net\raw_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16347)
 
@@ -467,15 +458,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\raw_new_ip_type(type := input_type; proto := input_proto)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [raw.c:620](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/raw.c#L620) · [raw.h:105](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/raw.h#L105)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c8802426da16a2ec).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c8802426da16a2ec).
 
 - [`net\tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16358)
 
-  **Результат:** a new tcp_pcb that initially is in state CLOSED
+  **Результат:** новый tcp_pcb, который изначально находится в состоянии CLOSED
 
   **Форма вызова:**
 
@@ -483,16 +474,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\tcp_new_ip_type(type := input_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tcp.c:1958](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/tcp.c#L1958) · [tcp.h:412](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcp.h#L412)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_9536ed613bcc31d2).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_9536ed613bcc31d2).
 
 - [`net\udp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16369)
 
-  **Результат:** The UDP PCB which was created. NULL if the PCB data structure
-  could not be allocated.
+  **Результат:** UDP PCB , который был создан. NULL, если не удалось выделить structure данных PCB.
 
   **Форма вызова:**
 
@@ -500,11 +490,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\udp_new_ip_type(type := input_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [udp.c:1249](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L1249) · [udp.h:120](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L120)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f7d722e3de73a1e6).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f7d722e3de73a1e6).
 
 ### Буферы пакетов
 
@@ -527,11 +517,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\cute_net\cn_client_free_packet(client := input_client; packet := input_packet)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cute_net.h:370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L370)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_86b66e8032b77b4d).
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_86b66e8032b77b4d).
 
 - [`net\cn_client_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L3229)
 
@@ -541,15 +531,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\cute_net\cn_client_get_packet_loss_estimate(client := input_client)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cute_net.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L416)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_35b2ed3e009c996c).
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_35b2ed3e009c996c).
 
 - [`net\cn_client_pop_packet`](../../docs/core_catalog/bindings/net.lm2#L3013)
 
-  Returns a packet from the server if one is available. You must free this packet when you're done by calling `cn_client_free_packet`.
+  Возвращает packet с сервера, если он доступен. Вы должны освободить этот packet, когда закончите, позвонив по `cn_client_free_packet`.
 
   **Форма вызова:**
 
@@ -557,11 +547,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\cute_net\cn_client_pop_packet(client := input_client; packet := input_packet; size := input_size; was_sent_reliably := input_was_sent_reliably)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cute_net.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L365) · [cute_net.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L369)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_15e1535b21b03be7).
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_15e1535b21b03be7).
 
 - [`net\cn_server_free_packet`](../../docs/core_catalog/bindings/net.lm2#L3178)
 
@@ -571,11 +561,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\cute_net\cn_server_free_packet(server := input_server; client_index := input_client_index; data := input_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cute_net.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L507)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_a3b96de2a6b48baf).
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_a3b96de2a6b48baf).
 
 - [`net\cn_server_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L3146)
 
@@ -585,17 +575,17 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\cute_net\cn_server_get_packet_loss_estimate(server := input_server; client_index := input_client_index)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cute_net.h:558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L558)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_bd9073eaade9ba85).
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_bd9073eaade9ba85).
 
 - [`net\enet_packet_create`](../../docs/core_catalog/bindings/net.lm2#L6757)
 
-  Creates a packet that may be sent to a peer.
+  Создает packet, который может быть отправлен партнеру.
 
-  **Результат:** the packet on success, NULL on failure
+  **Результат:** packet в случае успеха, NULL в случае неудачи
 
   **Форма вызова:**
 
@@ -603,15 +593,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\enet\enet_packet_create(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [packet.c:13](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/packet.c#L13) · [enet.h:562](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L562)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_fb15a872bee1a47c).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_fb15a872bee1a47c).
 
 - [`net\enet_packet_destroy`](../../docs/core_catalog/bindings/net.lm2#L7258)
 
-  Destroys the packet and deallocates its data.
+  Уничтожает packet и освобождает его данные.
 
   **Форма вызова:**
 
@@ -619,17 +609,17 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\enet\enet_packet_destroy(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [packet.c:53](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/packet.c#L53) · [enet.h:563](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L563)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_bc4f91bd7cb1a65d).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_bc4f91bd7cb1a65d).
 
 - [`net\enet_packet_resize`](../../docs/core_catalog/bindings/net.lm2#L6937)
 
-  Attempts to resize the data in the packet to length specified in the dataLength parameter
+  Пытается изменить размер данных в packet до длины, указанной в parameter dataLength.
 
-  **Результат:** 0 on success, < 0 on failure
+  **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
   **Форма вызова:**
 
@@ -637,15 +627,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\enet\enet_packet_resize(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [packet.c:70](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/packet.c#L70) · [enet.h:564](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L564)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_f5b2ccadcaf39144).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_f5b2ccadcaf39144).
 
 - [`net\icmp6_packet_too_big`](../../docs/core_catalog/bindings/net.lm2#L18935)
 
-  Send an icmpv6 'packet too big' packet.
+  Отправьте packet icmpv6 «слишком большой».
 
   **Форма вызова:**
 
@@ -653,11 +643,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\icmp6_packet_too_big(p := input_p; mtu := input_mtu)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [icmp6.c:225](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/icmp6.c#L225) · [icmp6.h:58](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/icmp6.h#L58)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_6acc2670d11c5589).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_6acc2670d11c5589).
 
 - [`net\netconn_recv_tcp_pbuf`](../../docs/core_catalog/bindings/net.lm2#L17555)
 
@@ -667,11 +657,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\netconn_recv_tcp_pbuf(conn := input_conn; new_buf := input_new_buf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [api.h:337](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/api.h#L337)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_4f6ff7b02de6fbe5).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_4f6ff7b02de6fbe5).
 
 - [`net\netconn_recv_tcp_pbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L17444)
 
@@ -681,18 +671,17 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\netconn_recv_tcp_pbuf_flags(conn := input_conn; new_buf := input_new_buf; apiflags := input_apiflags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [api.h:338](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/api.h#L338)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_45187cd402e08852).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_45187cd402e08852).
 
 - [`net\pbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L19780)
 
-  Initializes the pbuf module. This call is empty for now, but may not be in future.
+  Инициализирует модуль pbuf. На данный момент этот вызов пуст, но может стать пустым в будущем.
 
-  **Результат:** the allocated pbuf. If multiple pbufs where allocated, this
-  is the first pbuf of a pbuf chain.
+  **Результат:** выделенный pbuf. Если выделено несколько pbuf, это первый pbuf в цепочке pbuf.
 
   **Форма вызова:**
 
@@ -700,15 +689,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_alloc(l := input_l; length := input_length; type := input_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:193](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L193) · [pbuf.h:272](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L272)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d27c9a6134b27af4).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d27c9a6134b27af4).
 
 - [`net\pbuf_alloc_reference`](../../docs/core_catalog/bindings/net.lm2#L20428)
 
-  **Результат:** the allocated pbuf.
+  **Результат:** выделенный pbuf.
 
   **Форма вызова:**
 
@@ -716,11 +705,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_alloc_reference(payload := input_payload; length := input_length; type := input_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:304](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L304) · [pbuf.h:276](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L276)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f608665e3e9667c2).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f608665e3e9667c2).
 
 - [`net\pbuf_alloced_custom`](../../docs/core_catalog/bindings/net.lm2#L19804)
 
@@ -730,11 +719,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_alloced_custom(l := input_l; length := input_length; type := input_type; p := input_p; payload_mem := input_payload_mem; payload_mem_len := input_payload_mem_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:347](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L347) · [pbuf.h:278](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L278)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_57e08556a47fae8e).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_57e08556a47fae8e).
 
 - [`net\pbuf_cat`](../../docs/core_catalog/bindings/net.lm2#L15958)
 
@@ -744,11 +733,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_cat(head := input_head; tail := input_tail)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.h:295](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L295)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_9a0600b62305ce72).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_9a0600b62305ce72).
 
 - [`net\pbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L15964)
 
@@ -758,17 +747,17 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_chain(head := input_head; tail := input_tail)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:882](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L882) · [pbuf.h:296](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L296)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c6538354f7bb674f).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c6538354f7bb674f).
 
 - [`net\pbuf_clen`](../../docs/core_catalog/bindings/net.lm2#L15517)
 
-  Count number of pbufs in a chain
+  Подсчитать количество pbuf в цепочке
 
-  **Результат:** the number of pbufs in a chain
+  **Результат:** количество pbuf в цепочке
 
   **Форма вызова:**
 
@@ -776,15 +765,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_clen(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:806](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L806) · [pbuf.h:294](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L294)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5e9b6def63c2017b).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5e9b6def63c2017b).
 
 - [`net\pbuf_clone`](../../docs/core_catalog/bindings/net.lm2#L19756)
 
-  **Результат:** a new pbuf or NULL if allocation fails
+  **Результат:** новый pbuf или NULL, если выделение не удалось
 
   **Форма вызова:**
 
@@ -792,16 +781,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_clone(l := input_l; type := input_type; p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:1333](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L1333) · [pbuf.h:306](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L306)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f5eb6af44d0edd77).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f5eb6af44d0edd77).
 
 - [`net\pbuf_coalesce`](../../docs/core_catalog/bindings/net.lm2#L18821)
 
-  **Результат:** a new, single pbuf (p->next is NULL)
-  or the old pbuf if allocation fails
+  **Результат:** новый одиночный pbuf (p->следующий — NULL) или старый pbuf, если выделение не удалось
 
   **Форма вызова:**
 
@@ -809,18 +797,16 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_coalesce(p := input_p; layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:1304](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L1304) · [pbuf.h:305](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L305)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_2a5185e81d1af10d).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2a5185e81d1af10d).
 
 - [`net\pbuf_copy`](../../docs/core_catalog/bindings/net.lm2#L18437)
 
-  **Результат:** ERR_OK if pbuf was copied
-  ERR_ARG if one of the pbufs is NULL or p_to is not big
-  enough to hold p_from
-  ERR_VAL if any of the pbufs are part of a queue
+  **Результат:** ERR_OK, если pbuf был скопирован. ERR_ARG, если один из pbufs — NULL или p_to недостаточно велик, чтобы вместить p_from
+  ERR_VAL , если какой-либо из pbufs является частью queue.
 
   **Форма вызова:**
 
@@ -828,15 +814,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_copy(p_to := input_p_to; p_from := input_p_from)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:947](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L947) · [pbuf.h:298](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L298)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5a8e5eaaa2b90886).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5a8e5eaaa2b90886).
 
 - [`net\pbuf_copy_partial`](../../docs/core_catalog/bindings/net.lm2#L16926)
 
-  **Результат:** the number of bytes copied, or 0 on failure
+  **Результат:** количество скопированных byte или 0 в случае сбоя
 
   **Форма вызова:**
 
@@ -844,18 +830,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_copy_partial(p := input_p; dataptr := input_dataptr; len := input_len; offset := input_offset)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:1048](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L1048) · [pbuf.h:300](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L300)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_fc3d521819fc1b48).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_fc3d521819fc1b48).
 
 - [`net\pbuf_copy_partial_pbuf`](../../docs/core_catalog/bindings/net.lm2#L18305)
 
-  **Результат:** ERR_OK if copy_len bytes were copied
-  ERR_ARG if one of the pbufs is NULL or p_from is shorter than copy_len
-  or p_to is not big enough to hold copy_len at offset
-  ERR_VAL if any of the pbufs are part of a queue
+  **Результат:** ERR_OK, если были скопированы byte copy_len. ERR_ARG, если один из pbufs — NULL или p_from короче, чем copy_len, или p_to недостаточно велик, чтобы хранить copy_len по offset. ERR_VAL, если какой-либо из pbufs является частью queue.
 
   **Форма вызова:**
 
@@ -863,17 +846,17 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_copy_partial_pbuf(p_to := input_p_to; p_from := input_p_from; copy_len := input_copy_len; offset := input_offset)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:971](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L971) · [pbuf.h:299](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L299)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_853cd65c1eacffcb).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_853cd65c1eacffcb).
 
 - [`net\pbuf_dechain`](../../docs/core_catalog/bindings/net.lm2#L15999)
 
-  Dechains the first pbuf from its succeeding pbufs in the chain.
+  Отключает первый pbuf от последующих pbuf в цепочке.
 
-  **Результат:** remainder of the pbuf chain, or NULL if it was de-allocated.
+  **Результат:** остаток цепочки pbuf или NULL, если он был освобожден.
 
   **Форма вызова:**
 
@@ -881,18 +864,17 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_dechain(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:908](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L908) · [pbuf.h:297](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L297)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_38cb854d2ed0a991).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_38cb854d2ed0a991).
 
 - [`net\pbuf_fill_chksum`](../../docs/core_catalog/bindings/net.lm2#L18894)
 
-  Copies data into a single pbuf (*not* into a pbuf queue!) and updates the checksum while copying
+  Копирует данные в один pbuf (*не* в queue pbuf!) и обновляет контрольную сумму во время копирования.
 
-  **Результат:** ERR_OK if successful, another error if the data does not fit
-  within the (first) pbuf (no pbuf queues!)
+  **Результат:** ERR_OK в случае успеха, еще одна ошибка, если данные не помещаются в (первый) pbuf (queue pbuf нет!)
 
   **Форма вызова:**
 
@@ -900,18 +882,17 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_fill_chksum(p := input_p; start_offset := input_start_offset; dataptr := input_dataptr; len := input_len; chksum := input_chksum)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:1361](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L1361) · [pbuf.h:308](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L308)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_175eba5d46b20ad3).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_175eba5d46b20ad3).
 
 - [`net\pbuf_free`](../../docs/core_catalog/bindings/net.lm2#L16021)
 
-  examples:
+  примеры:
 
-  **Результат:** the number of pbufs that were de-allocated
-  from the head of the chain.
+  **Результат:** количество pbuf, которые были освобождены от головы цепочки.
 
   **Форма вызова:**
 
@@ -919,15 +900,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_free(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:695](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L695) · [pbuf.h:293](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L293)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_79485116dcb034a4).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_79485116dcb034a4).
 
 - [`net\pbuf_free_callback`](../../docs/core_catalog/bindings/net.lm2#L15974)
 
-  free pbufs or heap memory from another context without blocking
+  освободить pbufs или memory heap из другого context без блокировки
 
   **Форма вызова:**
 
@@ -935,15 +916,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_free_callback(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tcpip.h:95](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L95) · [tcpip.h:96](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L96)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_4b79651837d41363).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_4b79651837d41363).
 
 - [`net\pbuf_free_ooseq`](../../docs/core_catalog/bindings/net.lm2#L20862)
 
-  Attempt to reclaim some memory from queued out-of-sequence TCP segments if we run out of pool pbufs. It's better to give priority to new packets if we're running out.
+  Попытайтесь освободить часть memory из находящихся в очереди сегментов TCP, находящихся в очереди, если у нас закончились pbufs пула. Лучше отдать приоритет новым packet, если они заканчиваются.
 
   **Форма вызова:**
 
@@ -951,15 +932,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_free_ooseq()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [pbuf.c:116](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L116) · [pbuf.h:259](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L259)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_74e0b0da2544998e).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_74e0b0da2544998e).
 
 - [`net\pbuf_get_at`](../../docs/core_catalog/bindings/net.lm2#L16874)
 
-  **Результат:** byte at an offset into p OR ZERO IF 'offset' >= p->tot_len
+  **Результат:** byte по offset в p OR ZERO IF 'offset' >= p->tot_len
 
   **Форма вызова:**
 
@@ -967,17 +948,17 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_get_at(p := input_p; offset := input_offset)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:1401](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L1401) · [pbuf.h:315](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L315)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f63d56856f0c5228).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f63d56856f0c5228).
 
 - [`net\pbuf_get_contiguous`](../../docs/core_catalog/bindings/net.lm2#L16908)
 
-  **Результат:** - pointer into pbuf payload if that is already contiguous (no copy needed)
-  - pointer to 'buffer' if data was not contiguous and had to be copied
-  - NULL on error
+  **Результат:** - pointer на payload pbuf, если она уже непрерывна (копия не требуется)
+  — pointer на 'buffer', если данные не были смежными и их нужно было скопировать
+  - NULL при ошибке
 
   **Форма вызова:**
 
@@ -985,16 +966,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_get_contiguous(p := input_p; buffer := input_buffer; bufsize := input_bufsize; len := input_len; offset := input_offset)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:1093](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L1093) · [pbuf.h:301](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L301)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_7e6686b96054e8a3).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_7e6686b96054e8a3).
 
 - [`net\pbuf_memcmp`](../../docs/core_catalog/bindings/net.lm2#L16861)
 
-  **Результат:** zero if equal, nonzero otherwise
-  (0xffff if p is too short, diffoffset+1 otherwise)
+  **Результат:** ноль, если равно, и ненулевое в противном случае (0xffff, если p слишком короткое, diffoffset+1 в противном случае)
 
   **Форма вызова:**
 
@@ -1002,15 +982,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_memcmp(p := input_p; offset := input_offset; s2 := input_s2; n := input_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:1462](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L1462) · [pbuf.h:318](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L318)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1b399559c72437f7).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1b399559c72437f7).
 
 - [`net\pbuf_memfind`](../../docs/core_catalog/bindings/net.lm2#L16844)
 
-  **Результат:** 0xFFFF if substr was not found in p or the index where it was found
+  **Результат:** 0xFFFF, если substr не найден в p или index, где он был найден
 
   **Форма вызова:**
 
@@ -1018,11 +998,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_memfind(p := input_p; mem := input_mem; mem_len := input_mem_len; start_offset := input_start_offset)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:1503](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L1503) · [pbuf.h:319](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L319)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_8966f2ef2ab887fb).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_8966f2ef2ab887fb).
 
 - [`net\pbuf_put_at`](../../docs/core_catalog/bindings/net.lm2#L18907)
 
@@ -1032,11 +1012,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_put_at(p := input_p; offset := input_offset; data := input_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:1441](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L1441) · [pbuf.h:317](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L317)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_25cc017e790a1539).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_25cc017e790a1539).
 
 - [`net\pbuf_realloc`](../../docs/core_catalog/bindings/net.lm2#L18860)
 
@@ -1046,11 +1026,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_realloc(p := input_p; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:387](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L387) · [pbuf.h:282](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L282)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_302077756eac27ea).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_302077756eac27ea).
 
 - [`net\pbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L16041)
 
@@ -1060,15 +1040,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_ref(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:825](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L825) · [pbuf.h:292](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L292)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_478c20fa9a67a479).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_478c20fa9a67a479).
 
 - [`net\pbuf_skip`](../../docs/core_catalog/bindings/net.lm2#L18922)
 
-  **Результат:** the pbuf in the queue where the offset is or NULL when the offset is too high
+  **Результат:** pbuf в queue со offset или NULL, если offset слишком велико
 
   **Форма вызова:**
 
@@ -1076,15 +1056,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_skip(in := input_in; in_offset := input_in_offset; out_offset := input_out_offset)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:1208](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L1208) · [pbuf.h:304](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L304)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_79a5301de8ad5e33).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_79a5301de8ad5e33).
 
 - [`net\pbuf_split_64k`](../../docs/core_catalog/bindings/net.lm2#L18651)
 
-  This method modifies a 'pbuf chain', so that its total length is smaller than 64K. The remainder of the original pbuf chain is stored in *rest. This function never creates new pbufs, but splits an existing chain in two parts. The tot_len of the modified packet queue will likely be smaller than 64K. 'packet queues' are not supported by this function.
+  Этот method изменяет «цепочку pbuf», так что ее общая длина становится меньше 64 КБ. Оставшаяся часть исходной цепочки pbuf хранится в *rest. Эта function никогда не создает новые pbufs, а разбивает существующую цепочку на две части. tot_len модифицированной queue packet, скорее всего, будет меньше 64 КБ. «queue packet» не поддерживаются этой function.
 
   **Форма вызова:**
 
@@ -1092,17 +1072,17 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_split_64k(p := input_p; rest := input_rest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:1141](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L1141) · [pbuf.h:312](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L312)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_6b24b62f7330f10c).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_6b24b62f7330f10c).
 
 - [`net\pbuf_strstr`](../../docs/core_catalog/bindings/net.lm2#L16826)
 
-  Find occurrence of substr with length substr_len in pbuf p, start at offset start_offset WARNING: in contrast to strstr(), this one does not stop at the first \0 in the pbuf/source string!
+  Найдите вхождение substr длиной substr_len в pbuf p, начните со offset start_offset. Внимание: в отличие от strstr(), здесь не заканчивается первый \0 в string pbuf/source!
 
-  **Результат:** 0xFFFF if substr was not found in p or the index where it was found
+  **Результат:** 0xFFFF, если substr не найден в p или index, где он был найден
 
   **Форма вызова:**
 
@@ -1110,15 +1090,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_strstr(p := input_p; substr := input_substr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:1531](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L1531) · [pbuf.h:320](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L320)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_7f93c6095a920279).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_7f93c6095a920279).
 
 - [`net\pbuf_take`](../../docs/core_catalog/bindings/net.lm2#L18606)
 
-  **Результат:** ERR_OK if successful, ERR_MEM if the pbuf is not big enough
+  **Результат:** ERR_OK в случае успеха, ERR_MEM, если pbuf недостаточно велик.
 
   **Форма вызова:**
 
@@ -1126,15 +1106,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_take(buf := input_buf; dataptr := input_dataptr; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:1224](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L1224) · [pbuf.h:302](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L302)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_050ea0600c0429ae).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_050ea0600c0429ae).
 
 - [`net\pbuf_take_at`](../../docs/core_catalog/bindings/net.lm2#L18711)
 
-  **Результат:** ERR_OK if successful, ERR_MEM if the pbuf is not big enough
+  **Результат:** ERR_OK в случае успеха, ERR_MEM, если pbuf недостаточно велик.
 
   **Форма вызова:**
 
@@ -1142,15 +1122,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_take_at(buf := input_buf; dataptr := input_dataptr; len := input_len; offset := input_offset)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:1268](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L1268) · [pbuf.h:303](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L303)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a1c04e49e5046863).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a1c04e49e5046863).
 
 - [`net\pbuf_try_get_at`](../../docs/core_catalog/bindings/net.lm2#L16886)
 
-  **Результат:** byte at an offset into p [0..0xFF] OR negative if 'offset' >= p->tot_len
+  **Результат:** byte со offset в p [0..0xFF] OR отрицательный, если 'offset' >= p->tot_len
 
   **Форма вызова:**
 
@@ -1158,11 +1138,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_try_get_at(p := input_p; offset := input_offset)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:1420](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L1420) · [pbuf.h:316](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L316)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a245512420a255a9).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a245512420a255a9).
 
 ### Служебные сообщения ICMP
 
@@ -1175,7 +1155,7 @@ ICMP обрабатывает служебные ответы и сообщен�
 
 - [`net\icmp6_dest_unreach`](../../docs/core_catalog/bindings/net.lm2#L18464)
 
-  Send an icmpv6 'destination unreachable' packet.
+  Отправьте packet icmpv6 «пункт назначения недоступен».
 
   **Форма вызова:**
 
@@ -1183,15 +1163,15 @@ ICMP обрабатывает служебные ответы и сообщен�
   net\lwip\icmp6_dest_unreach(p := input_p; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [icmp6.c:209](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/icmp6.c#L209) · [icmp6.h:57](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/icmp6.h#L57)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e0f7e133891d07de).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e0f7e133891d07de).
 
 - [`net\icmp6_input`](../../docs/core_catalog/bindings/net.lm2#L18768)
 
-  Process an input ICMPv6 message. Called by ip6_input.
+  Обработать входное сообщение ICMPv6. Вызывается ip6_input.
 
   **Форма вызова:**
 
@@ -1199,15 +1179,15 @@ ICMP обрабатывает служебные ответы и сообщен�
   net\lwip\icmp6_input(p := input_p; inp := input_inp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [icmp6.c:73](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/icmp6.c#L73) · [icmp6.h:56](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/icmp6.h#L56)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1dbae10803df6da4).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1dbae10803df6da4).
 
 - [`net\icmp6_param_problem`](../../docs/core_catalog/bindings/net.lm2#L18492)
 
-  Send an icmpv6 'parameter problem' packet.
+  Отправьте packet icmpv6 «проблема с parameter».
 
   **Форма вызова:**
 
@@ -1215,15 +1195,15 @@ ICMP обрабатывает служебные ответы и сообщен�
   net\lwip\icmp6_param_problem(p := input_p; c := input_c; pointer := input_pointer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [icmp6.c:279](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/icmp6.c#L279) · [icmp6.h:62](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/icmp6.h#L62)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_96278acbbd4cf6d3).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_96278acbbd4cf6d3).
 
 - [`net\icmp6_time_exceeded`](../../docs/core_catalog/bindings/net.lm2#L18477)
 
-  Send an icmpv6 'time exceeded' packet.
+  Отправьте packet icmpv6 «время превышено».
 
   **Форма вызова:**
 
@@ -1231,15 +1211,15 @@ ICMP обрабатывает служебные ответы и сообщен�
   net\lwip\icmp6_time_exceeded(p := input_p; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [icmp6.c:241](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/icmp6.c#L241) · [icmp6.h:59](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/icmp6.h#L59)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_4cae3309a27a2b12).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_4cae3309a27a2b12).
 
 - [`net\icmp_dest_unreach`](../../docs/core_catalog/bindings/net.lm2#L18506)
 
-  Send an icmp 'destination unreachable' packet, called from ip_input() if the transport layer protocol is unknown and from udp_input() if the local port is not bound.
+  Отправьте packet icmp «пункт назначения недоступен», вызываемый из ip_input(), если протокол транспортного уровня неизвестен, и из udp_input(), если локальный порт не привязан.
 
   **Форма вызова:**
 
@@ -1247,15 +1227,15 @@ ICMP обрабатывает служебные ответы и сообщен�
   net\lwip\icmp_dest_unreach(p := input_p; t := input_t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [icmp.c:299](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/icmp.c#L299) · [icmp.h:81](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/icmp.h#L81)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_69f73d57ce8bb236).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_69f73d57ce8bb236).
 
 - [`net\icmp_input`](../../docs/core_catalog/bindings/net.lm2#L18775)
 
-  Processes ICMP input packets, called from ip_input().
+  Обрабатывает входные packet ICMP, вызываемые из ip_input().
 
   **Форма вызова:**
 
@@ -1263,15 +1243,15 @@ ICMP обрабатывает служебные ответы и сообщен�
   net\lwip\icmp_input(p := input_p; inp := input_inp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [icmp.c:70](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/icmp.c#L70) · [icmp.h:80](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/icmp.h#L80)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c30869c7733ea0ba).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c30869c7733ea0ba).
 
 - [`net\icmp_time_exceeded`](../../docs/core_catalog/bindings/net.lm2#L18619)
 
-  Send a 'time exceeded' packet, called from ip_forward() if TTL is 0.
+  Отправьте packet «превышено время», вызываемый из ip_forward(), если TTL равен 0.
 
   **Форма вызова:**
 
@@ -1279,15 +1259,15 @@ ICMP обрабатывает служебные ответы и сообщен�
   net\lwip\icmp_time_exceeded(p := input_p; t := input_t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [icmp.c:316](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/icmp.c#L316) · [icmp.h:82](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/icmp.h#L82)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_266640a1ab188ae2).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_266640a1ab188ae2).
 
 - [`net\lwip_stricmp`](../../docs/core_catalog/bindings/net.lm2#L15331)
 
-  This can be #defined to stricmp() or strcasecmp() depending on your platform
+  Это может быть #определено для stricmp() или strcasecmp() в зависимости от вашей платформы.
 
   **Форма вызова:**
 
@@ -1295,15 +1275,15 @@ ICMP обрабатывает служебные ответы и сообщен�
   net\lwip\lwip_stricmp(str1 := input_str1; str2 := input_str2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [def.h:140](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L140) · [def.h:141](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L141)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_94ca03ca4947524c).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_94ca03ca4947524c).
 
 - [`net\lwip_strnicmp`](../../docs/core_catalog/bindings/net.lm2#L16507)
 
-  This can be #defined to strnicmp() or strncasecmp() depending on your platform
+  Это может быть #определено для strnicmp() или strncasecmp() в зависимости от вашей платформы.
 
   **Форма вызова:**
 
@@ -1311,10 +1291,10 @@ ICMP обрабатывает служебные ответы и сообщен�
   net\lwip\lwip_strnicmp(str1 := input_str1; str2 := input_str2; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [def.h:136](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L136) · [def.h:137](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L137)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_77649a155705ca9a).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_77649a155705ca9a).
 
 [Все группы операторов](../operators.ru.md) · [Сетевые операции](net.ru.md)

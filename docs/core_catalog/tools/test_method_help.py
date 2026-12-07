@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Differentiate a function's own contract from nearby unrelated prose."""
 from pathlib import Path
+import json
 import subprocess
 import sys
 import tempfile
 import unittest
 
-from method_help import (MethodHelp, comment_definition_index, declaration_comment,
+from method_help import (HelpTranslations, MethodHelp, TRANSLATION_FORMAT,
+                         comment_definition_index, declaration_comment,
                          declaration_surfaces, macro_declaration_comment, macro_definitions,
-                         parse_comment, source_file, usage_occurrences)
+                         load_translations, parse_comment, record_translation_sources,
+                         render_help_pages, render_markdown, source_file, usage_occurrences)
 
 
 class MethodHelpTests(unittest.TestCase):
@@ -138,6 +141,92 @@ class MethodHelpTests(unittest.TestCase):
         result = subprocess.run([sys.executable, '-B', '-c', code], cwd=Path(__file__).parent,
                                 check=True, capture_output=True, text=True, timeout=2)
         self.assertEqual(result.stdout.strip(), '1')
+
+
+class MethodHelpTranslationTests(unittest.TestCase):
+    def setUp(self):
+        self.record = {
+            "id": "capi_example", "component": "test:library", "symbol": "read_bytes",
+            "help_file": "bindings/help/test_library.md", "help_anchor": "method-capi_example",
+            "signature": "int read_bytes ( const char * input )", "return_type": "int",
+            "arguments": [{"name": "input", "c_type": "const char *", "description": "Input bytes."}],
+            "summary": "Read the input.", "details": "The input remains owned by the caller.",
+            "returns": "Number of bytes read.", "notes": "Zero is a valid result.",
+            "native_build_requirements": ["Enable the native library."],
+            "available": False, "limitations": ["A concrete specialization is required."],
+            "documentation": "declaration_comment",
+            "examples": [{"kind": "written_lmx", "language": "lm2",
+                          "code": "read_bytes(input := input_value)", "note": "Prepared inputs are required."}],
+            "sources": [{"path": "api.h", "line": 7, "url": "https://example.test/api.h#L7"},
+                        {"label": "Upstream manual", "url": "https://example.test/manual"}],
+        }
+        self.text = {
+            "Input bytes.": "Входные байты.",
+            "Read the input.": "Прочитать входные данные.",
+            "The input remains owned by the caller.": "Входные данные остаются во владении вызывающего.",
+            "Number of bytes read.": "Количество прочитанных байтов.",
+            "Zero is a valid result.": "Ноль является допустимым результатом.",
+            "Enable the native library.": "Подключите нативную библиотеку.",
+            "A concrete specialization is required.": "Требуется конкретная специализация.",
+            "Prepared inputs are required.": "Требуются подготовленные входные данные.",
+            "Upstream manual": "Руководство библиотеки",
+        }
+
+    def test_full_card_translates_prose_and_preserves_native_facts(self):
+        rendered = render_markdown(self.record, "ru", translations=HelpTranslations(self.text))
+        for source, translated in self.text.items():
+            self.assertIn(translated, rendered)
+            self.assertNotIn(source, rendered)
+        for native in (self.record["signature"], self.record["examples"][0]["code"],
+                       "method-capi_example", "`read_bytes`", "`const char *`", "`input`",
+                       "[api.h:7](https://example.test/api.h#L7)", "https://example.test/manual"):
+            self.assertIn(native, rendered)
+        self.assertEqual(set(record_translation_sources(self.record)), set(self.text))
+
+    def test_missing_translation_is_an_error_instead_of_english_fallback(self):
+        incomplete = dict(self.text)
+        del incomplete["Input bytes."]
+        with self.assertRaisesRegex(ValueError, "Missing Russian.*Input bytes"):
+            render_markdown(self.record, "ru", translations=HelpTranslations(incomplete))
+
+    def test_compact_reference_preserves_anchor_and_selects_russian_sibling(self):
+        rendered = render_markdown(self.record, "ru", compact=True,
+                                   translations=HelpTranslations(self.text))
+        self.assertIn("../../docs/core_catalog/bindings/help/test_library.ru.md#method-capi_example", rendered)
+        self.assertIn("Прочитать входные данные.", rendered)
+        self.assertNotIn("### Аргументы", rendered)
+        self.assertNotIn(self.record["signature"], rendered)
+
+    def test_page_pair_shares_ids_and_does_not_modify_the_source_record(self):
+        before = json.dumps(self.record, sort_keys=True)
+        translations = HelpTranslations(dict(self.text, **{"MIT; notice retained": "MIT; уведомление сохранено"}))
+        outputs = render_help_pages({self.record["id"]: self.record},
+                                    {"test:library": {"version": "1.2", "license": "MIT; notice retained"}},
+                                    translations=translations)
+        english = outputs["bindings/help/test_library.md"]
+        russian = outputs["bindings/help/test_library.ru.md"]
+        self.assertIn("# test:library — method reference", english)
+        self.assertIn("Pinned source version: `1.2`. License: MIT; notice retained.", english)
+        self.assertIn("# test:library — справка по методам", russian)
+        self.assertIn("Закреплённая версия исходников: `1.2`. Лицензия: MIT; уведомление сохранено.", russian)
+        for page in (english, russian):
+            self.assertIn('<a id="method-capi_example"></a>', page)
+            self.assertIn(self.record["examples"][0]["code"], page)
+        self.assertEqual(json.dumps(self.record, sort_keys=True), before)
+
+    def test_catalogue_allows_provenance_metadata_but_rejects_empty_translations(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "translations.json"
+            document = {"format": TRANSLATION_FORMAT, "language": "ru", "translations": self.text,
+                        "translation_method": "reviewed fixture", "source_index_sha256": "example"}
+            path.write_text(json.dumps(document, ensure_ascii=False), encoding="utf-8")
+            self.assertEqual(load_translations(path)("Input bytes."), "Входные байты.")
+            document["translations"] = {"Input bytes.": ""}
+            path.write_text(json.dumps(document), encoding="utf-8")
+            load_translations.cache_clear()
+            with self.assertRaisesRegex(ValueError, "Invalid method-help translations"):
+                load_translations(path)
+        load_translations.cache_clear()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,2526 @@
+# media:pl_mpeg — справка по методам
+
+Закреплённая версия исходников: `c871f2be022ece7ef4f64230b4fb8e1fb9eb6023`. Лицензия: MIT.
+
+После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+
+<a id="method-capi_069b75a031c88c74"></a>
+## `plm_audio_create_with_buffer`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `buffer` | `plm_buffer_t *` | Параметр исходного C-объявления. |
+| `destroy_when_done` | `int` | Параметр исходного C-объявления. |
+
+```c
+plm_audio_t * plm_audio_create_with_buffer ( plm_buffer_t * buffer , int destroy_when_done )
+```
+
+---------------------------------------------------------------------------- plm_audio public API Декодирование MPEG-1 Audio Layer II ("mp2") данных в необработанные образцы
+
+Создайте аудиодекодер с plm_buffer в качестве источника.
+
+**Native result:** `plm_audio_t *`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_audio_create_with_buffer(buffer := input_buffer; destroy_when_done := input_destroy_when_done)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:755](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L755) · [pl_mpeg.h:762](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L762)
+
+
+<a id="method-capi_95a5e52f740a3bf3"></a>
+## `plm_audio_decode`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_audio_t *` | Параметр исходного C-объявления. |
+
+```c
+plm_samples_t * plm_audio_decode ( plm_audio_t * self )
+```
+
+Декодируйте и верните один "frame" аудио и увеличьте внутреннее время на (PLM_AUDIO_SAMPLES_PER_FRAME/частота выборки) секунд. Возвращенный samples_t действителен до следующего вызова plm_audio_decode() или до уничтожения аудиодекодера.
+
+**Native result:** `plm_samples_t *`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_audio_decode(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:803](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L803) · [pl_mpeg.h:808](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L808)
+
+
+<a id="method-capi_053deaeba3faa106"></a>
+## `plm_audio_destroy`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_audio_t *` | Параметр исходного C-объявления. |
+
+```c
+void plm_audio_destroy ( plm_audio_t * self )
+```
+
+Уничтожьте аудиодекодер и освободите все данные.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_audio_destroy(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:765](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L765) · [pl_mpeg.h:767](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L767)
+
+
+<a id="method-capi_11ef164780a01045"></a>
+## `plm_audio_get_samplerate`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_audio_t *` | Параметр исходного C-объявления. |
+
+```c
+int plm_audio_get_samplerate ( plm_audio_t * self )
+```
+
+Получите частоту дискретизации в выборках в секунду.
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_audio_get_samplerate(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:776](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L776) · [pl_mpeg.h:778](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L778)
+
+
+<a id="method-capi_cb99f7a37620782f"></a>
+## `plm_audio_get_time`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_audio_t *` | Параметр исходного C-объявления. |
+
+```c
+double plm_audio_get_time ( plm_audio_t * self )
+```
+
+Получите текущее внутреннее время в секундах.
+
+**Native result:** `double`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_audio_get_time(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:781](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L781) · [pl_mpeg.h:783](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L783)
+
+
+<a id="method-capi_a3e0510b7b0e4cde"></a>
+## `plm_audio_has_ended`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_audio_t *` | Параметр исходного C-объявления. |
+
+```c
+int plm_audio_has_ended ( plm_audio_t * self )
+```
+
+Узнайте, закончился ли файл. Это будет очищено при перемотке назад.
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_audio_has_ended(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:798](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L798) · [pl_mpeg.h:800](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L800)
+
+
+<a id="method-capi_a3277ed03bad6044"></a>
+## `plm_audio_has_header`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_audio_t *` | Параметр исходного C-объявления. |
+
+```c
+int plm_audio_has_header ( plm_audio_t * self )
+```
+
+Узнайте, был ли найден заголовок frame, и мы сможем точно сообщить о частоте дискретизации.
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_audio_has_header(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:770](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L770) · [pl_mpeg.h:773](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L773)
+
+
+<a id="method-capi_10533d82417182c9"></a>
+## `plm_audio_rewind`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_audio_t *` | Параметр исходного C-объявления. |
+
+```c
+void plm_audio_rewind ( plm_audio_t * self )
+```
+
+Перемотка внутреннего buffer. См. plm_buffer_rewind().
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_audio_rewind(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:793](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L793) · [pl_mpeg.h:795](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L795)
+
+
+<a id="method-capi_0fa71fd8d5709c4d"></a>
+## `plm_audio_set_time`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_audio_t *` | Параметр исходного C-объявления. |
+| `time` | `double` | Параметр исходного C-объявления. |
+
+```c
+void plm_audio_set_time ( plm_audio_t * self , double time )
+```
+
+Установите текущее внутреннее время в секундах. Это полезно только в том случае, если вы манипулируете базовым видеобуфером и хотите установить правильные timestamp.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_audio_set_time(self := input_self; time := input_time)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:786](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L786) · [pl_mpeg.h:790](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L790)
+
+
+<a id="method-capi_a447e25b0efec4e4"></a>
+## `plm_buffer_create_for_appending`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `initial_capacity` | `size_t` | Параметр исходного C-объявления. |
+
+```c
+plm_buffer_t * plm_buffer_create_for_appending ( size_t initial_capacity )
+```
+
+Создайте пустой buffer с начальной емкостью. buffer будет расти по мере необходимости. Декодированные данные *не* будут отброшены. Это можно использовать при загрузке файла по сети без необходимости регулирования загрузки. Это также позволяет осуществлять поиск по уже загруженным данным.
+
+**Native result:** `plm_buffer_t *`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_buffer_create_for_appending(initial_capacity := input_initial_capacity)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:522](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L522) · [pl_mpeg.h:527](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L527)
+
+
+<a id="method-capi_1976bae8d7aa807b"></a>
+## `plm_buffer_create_with_callbacks`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `load_callback` | `plm_buffer_load_callback` | Параметр исходного C-объявления. |
+| `seek_callback` | `plm_buffer_seek_callback` | Параметр исходного C-объявления. |
+| `tell_callback` | `plm_buffer_tell_callback` | Параметр исходного C-объявления. |
+| `length` | `size_t` | Параметр исходного C-объявления. |
+| `user` | `void *` | Параметр исходного C-объявления. |
+
+```c
+plm_buffer_t * plm_buffer_create_with_callbacks ( plm_buffer_load_callback load_callback , plm_buffer_seek_callback seek_callback , plm_buffer_tell_callback tell_callback , size_t length , void * user )
+```
+
+**Native result:** `plm_buffer_t *`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_buffer_create_with_callbacks(load_callback := input_load_callback; seek_callback := input_seek_callback; tell_callback := input_tell_callback; length := input_length; user := input_user)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:499](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L499)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_dd657ffc66c42088"></a>
+## `plm_buffer_create_with_capacity`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `capacity` | `size_t` | Параметр исходного C-объявления. |
+
+```c
+plm_buffer_t * plm_buffer_create_with_capacity ( size_t capacity )
+```
+
+Создайте пустой buffer с начальной емкостью. buffer будет расти по мере необходимости. Данные, которые уже были прочитаны, будут удалены.
+
+**Native result:** `plm_buffer_t *`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_buffer_create_with_capacity(capacity := input_capacity)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:516](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L516) · [pl_mpeg.h:519](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L519)
+
+
+<a id="method-capi_b246fecd1b92d4d0"></a>
+## `plm_buffer_create_with_file`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `fh` | `FILE *` | Параметр исходного C-объявления. |
+| `close_when_done` | `int` | Параметр исходного C-объявления. |
+
+```c
+plm_buffer_t * plm_buffer_create_with_file ( FILE * fh , int close_when_done )
+```
+
+Создайте instance buffer с file handle. Передайте TRUE в close_when_done, чтобы позволить plmpeg вызывать fclose() для handle при вызове plm_destroy().
+
+**Native result:** `plm_buffer_t *`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_buffer_create_with_file(fh := input_fh; close_when_done := input_close_when_done)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:486](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L486) · [pl_mpeg.h:489](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L489)
+
+
+<a id="method-capi_ad3db3ce5a92323d"></a>
+## `plm_buffer_create_with_filename`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `filename` | `const char *` | Параметр исходного C-объявления. |
+
+```c
+plm_buffer_t * plm_buffer_create_with_filename ( const char * filename )
+```
+
+Создайте instance buffer с именем файла. Возвращает NULL, если файл не удалось открыть.
+
+**Native result:** `plm_buffer_t *`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_buffer_create_with_filename(filename := input_filename)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:480](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L480) · [pl_mpeg.h:483](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L483)
+
+
+<a id="method-capi_d6c4353762a6f289"></a>
+## `plm_buffer_create_with_memory`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `bytes` | `uint8_t *` | Параметр исходного C-объявления. |
+| `length` | `size_t` | Параметр исходного C-объявления. |
+| `free_when_done` | `int` | Параметр исходного C-объявления. |
+
+```c
+plm_buffer_t * plm_buffer_create_with_memory ( uint8_t * bytes , size_t length , int free_when_done )
+```
+
+Создайте instance buffer с pointer на memory в качестве источника. Предполагается, что весь файл находится в memory. byte не копируются. Передайте 1 в free_when_done, чтобы позволить plmpeg вызывать free() по pointer при вызове plm_destroy().
+
+**Native result:** `plm_buffer_t *`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_buffer_create_with_memory(bytes := input_bytes; length := input_length; free_when_done := input_free_when_done)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:508](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L508) · [pl_mpeg.h:513](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L513)
+
+
+<a id="method-capi_50787de5dbd19a09"></a>
+## `plm_buffer_destroy`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_buffer_t *` | Параметр исходного C-объявления. |
+
+```c
+void plm_buffer_destroy ( plm_buffer_t * self )
+```
+
+Уничтожить instance buffer и освободить все данные
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_buffer_destroy(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:530](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L530) · [pl_mpeg.h:532](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L532)
+
+
+<a id="method-capi_c159a44fbad96ea6"></a>
+## `plm_buffer_get_remaining`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_buffer_t *` | Параметр исходного C-объявления. |
+
+```c
+size_t plm_buffer_get_remaining ( plm_buffer_t * self )
+```
+
+Получите количество оставшихся (пока непрочитанных) byte в buffer. Это может быть полезно для ограничения записи.
+
+**Native result:** `size_t`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_buffer_get_remaining(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:569](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L569) · [pl_mpeg.h:572](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L572)
+
+
+<a id="method-capi_01d9d42dce989a2a"></a>
+## `plm_buffer_get_size`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_buffer_t *` | Параметр исходного C-объявления. |
+
+```c
+size_t plm_buffer_get_size ( plm_buffer_t * self )
+```
+
+Получите общий размер. Для файлов возвращается размер файла. Для всех остальных type он возвращает количество byte, находящихся в данный момент в buffer.
+
+**Native result:** `size_t`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_buffer_get_size(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:563](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L563) · [pl_mpeg.h:566](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L566)
+
+
+<a id="method-capi_bdce68cb95f8b864"></a>
+## `plm_buffer_has_ended`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_buffer_t *` | Параметр исходного C-объявления. |
+
+```c
+int plm_buffer_has_ended ( plm_buffer_t * self )
+```
+
+Узнайте, находится ли позиция чтения buffer в конце и больше не ожидается данных.
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_buffer_has_ended(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:575](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L575) · [pl_mpeg.h:578](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L578)
+
+
+<a id="method-capi_7979f7ce9b96548a"></a>
+## `plm_buffer_rewind`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_buffer_t *` | Параметр исходного C-объявления. |
+
+```c
+void plm_buffer_rewind ( plm_buffer_t * self )
+```
+
+Перемотка buffer обратно в начало. При загрузке из file handle также осуществляется переход к началу файла.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_buffer_rewind(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:557](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L557) · [pl_mpeg.h:560](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L560)
+
+
+<a id="method-capi_f09a8dfede7ffa01"></a>
+## `plm_buffer_set_load_callback`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_buffer_t *` | Параметр исходного C-объявления. |
+| `fp` | `plm_buffer_load_callback` | Параметр исходного C-объявления. |
+| `user` | `void *` | Параметр исходного C-объявления. |
+
+```c
+void plm_buffer_set_load_callback ( plm_buffer_t * self , plm_buffer_load_callback fp , void * user )
+```
+
+Установите callback, который вызывается всякий раз, когда buffer требуется больше данных.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_buffer_set_load_callback(self := input_self; fp := input_fp; user := input_user)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:552](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L552) · [pl_mpeg.h:554](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L554)
+
+
+<a id="method-capi_2c9400114d09370b"></a>
+## `plm_buffer_signal_end`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_buffer_t *` | Параметр исходного C-объявления. |
+
+```c
+void plm_buffer_signal_end ( plm_buffer_t * self )
+```
+
+Отметьте текущую длину в byte как конец этого buffer и сообщите, что в него больше не будет записываться данных. Эту function следует вызывать сразу после последнего plm_buffer_write(). Для buffer _with_capacity это очищается с помощью plm_buffer_rewind().
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_buffer_signal_end(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:544](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L544) · [pl_mpeg.h:549](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L549)
+
+
+<a id="method-capi_a488ad56c0c1531f"></a>
+## `plm_buffer_write`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_buffer_t *` | Параметр исходного C-объявления. |
+| `bytes` | `uint8_t *` | Параметр исходного C-объявления. |
+| `length` | `size_t` | Параметр исходного C-объявления. |
+
+```c
+size_t plm_buffer_write ( plm_buffer_t * self , uint8_t * bytes , size_t length )
+```
+
+Скопируйте данные в buffer. Если записываемые данные превышают доступное пространство, buffer будет realloc() с большей емкостью. Возвращает количество записанных byte. Длина всегда будет такой же, как переданная, за исключением случаев, когда был создан buffer _with_memory(), для которого _write() запрещен.
+
+**Native result:** `size_t`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_buffer_write(self := input_self; bytes := input_bytes; length := input_length)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:535](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L535) · [pl_mpeg.h:541](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L541)
+
+
+<a id="method-capi_2c17d8d8fba73a68"></a>
+## `plm_create_with_buffer`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `buffer` | `plm_buffer_t *` | Параметр исходного C-объявления. |
+| `destroy_when_done` | `int` | Параметр исходного C-объявления. |
+
+```c
+plm_t * plm_create_with_buffer ( plm_buffer_t * buffer , int destroy_when_done )
+```
+
+Создайте instance plmpeg с plm_buffer в качестве источника. Передайте TRUE в destroy_when_done, чтобы позволить plmpeg вызывать plm_buffer_destroy() в buffer при вызове plm_destroy().
+
+**Native result:** `plm_t *`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_create_with_buffer(buffer := input_buffer; destroy_when_done := input_destroy_when_done)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:287](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L287) · [pl_mpeg.h:291](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L291)
+
+
+<a id="method-capi_4040ce82df5de804"></a>
+## `plm_create_with_file`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `fh` | `FILE *` | Параметр исходного C-объявления. |
+| `close_when_done` | `int` | Параметр исходного C-объявления. |
+
+```c
+plm_t * plm_create_with_file ( FILE * fh , int close_when_done )
+```
+
+Создайте instance plmpeg с file handle. Передайте TRUE в close_when_done, чтобы позволить plmpeg вызывать fclose() для handle при вызове plm_destroy().
+
+**Native result:** `plm_t *`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_create_with_file(fh := input_fh; close_when_done := input_close_when_done)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:271](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L271) · [pl_mpeg.h:274](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L274)
+
+
+<a id="method-capi_182ac8f25fea5e32"></a>
+## `plm_create_with_filename`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `filename` | `const char *` | Параметр исходного C-объявления. |
+
+```c
+plm_t * plm_create_with_filename ( const char * filename )
+```
+
+Создайте instance plmpeg с именем файла. Возвращает NULL, если файл не удалось открыть.
+
+**Native result:** `plm_t *`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_create_with_filename(filename := input_filename)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:265](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L265) · [pl_mpeg.h:268](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L268)
+
+
+<a id="method-capi_f42e08836ef9cf52"></a>
+## `plm_create_with_memory`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `bytes` | `uint8_t *` | Параметр исходного C-объявления. |
+| `length` | `size_t` | Параметр исходного C-объявления. |
+| `free_when_done` | `int` | Параметр исходного C-объявления. |
+
+```c
+plm_t * plm_create_with_memory ( uint8_t * bytes , size_t length , int free_when_done )
+```
+
+**Native result:** `plm_t *`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_create_with_memory(bytes := input_bytes; length := input_length; free_when_done := input_free_when_done)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:284](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L284)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_aa7d79717a64849e"></a>
+## `plm_decode`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `seconds` | `double` | Параметр исходного C-объявления. |
+
+```c
+void plm_decode ( plm_t * self , double seconds )
+```
+
+Переведите внутренний таймер на несколько секунд и декодируйте видео/аудио до этого времени. Это вызовет video_decode_callback и audio_decode_callback любое количество раз. Пропуск frame не реализован, т.е. будет декодировано все до текущего момента.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_decode(self := input_self; seconds := input_seconds)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:417](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L417) · [pl_mpeg.h:422](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L422)
+
+
+<a id="method-capi_1c6c3518f9407bc7"></a>
+## `plm_decode_audio`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+
+```c
+plm_samples_t * plm_decode_audio ( plm_t * self )
+```
+
+Декодируйте и возвращайте один аудиокадр. Возвращает NULL, если ни один frame не может быть декодирован (либо из-за того, что источник закончился, либо из-за повреждения данных). Если вы хотите декодировать только аудио, вам следует отключить видео с помощью plm_set_video_enabled(). Возвращенный plm_samples_t действителен до следующего вызова plm_decode_audio() или до вызова plm_destroy().
+
+**Native result:** `plm_samples_t *`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_decode_audio(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:434](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L434) · [pl_mpeg.h:440](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L440)
+
+
+<a id="method-capi_f4c6954f369e424b"></a>
+## `plm_decode_video`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+
+```c
+plm_frame_t * plm_decode_video ( plm_t * self )
+```
+
+Декодируйте и возвращайте один видеокадр. Возвращает NULL, если ни один frame не может быть декодирован (либо из-за того, что источник закончился, либо из-за повреждения данных). Если вы хотите декодировать только видео, вам следует отключить звук с помощью plm_set_audio_enabled(). Возвращенный plm_frame_t действителен до следующего вызова plm_decode_video() или до вызова plm_destroy().
+
+**Native result:** `plm_frame_t *`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_decode_video(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:425](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L425) · [pl_mpeg.h:431](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L431)
+
+
+<a id="method-capi_f5a8a67966f42592"></a>
+## `plm_demux_create`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `buffer` | `plm_buffer_t *` | Параметр исходного C-объявления. |
+| `destroy_when_done` | `int` | Параметр исходного C-объявления. |
+
+```c
+plm_demux_t * plm_demux_create ( plm_buffer_t * buffer , int destroy_when_done )
+```
+
+Создайте демультиплексор с plm_buffer в качестве источника. При этом также будет предпринята попытка прочитать заголовки пакета и системы из buffer.
+
+**Native result:** `plm_demux_t *`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_demux_create(buffer := input_buffer; destroy_when_done := input_destroy_when_done)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:597](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L597) · [pl_mpeg.h:600](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L600)
+
+
+<a id="method-capi_220995e7c0276685"></a>
+## `plm_demux_decode`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_demux_t *` | Параметр исходного C-объявления. |
+
+```c
+plm_packet_t * plm_demux_decode ( plm_demux_t * self )
+```
+
+Декодируйте и верните следующий packet. Возвращенный packet_t действителен до следующего вызова plm_demux_decode() или до уничтожения демультиплексора.
+
+**Native result:** `plm_packet_t *`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_demux_decode(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:664](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L664) · [pl_mpeg.h:667](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L667)
+
+
+<a id="method-capi_d008ad1c504102dc"></a>
+## `plm_demux_destroy`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_demux_t *` | Параметр исходного C-объявления. |
+
+```c
+void plm_demux_destroy ( plm_demux_t * self )
+```
+
+Уничтожьте демультиплексор и освободите все данные.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_demux_destroy(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:603](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L603) · [pl_mpeg.h:605](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L605)
+
+
+<a id="method-capi_31e779aa19ca91b9"></a>
+## `plm_demux_get_duration`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_demux_t *` | Параметр исходного C-объявления. |
+| `type` | `int` | Параметр исходного C-объявления. |
+
+```c
+double plm_demux_get_duration ( plm_demux_t * self , int type )
+```
+
+Получите продолжительность для указанного type packet, то есть интервал между первым PTS и последним PTS в источнике данных. Это имеет смысл только в том случае, если базовым источником данных является файл или фиксированная memory.
+
+**Native result:** `double`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_demux_get_duration(self := input_self; type := input_type)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:657](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L657) · [pl_mpeg.h:661](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L661)
+
+
+<a id="method-capi_7c60ca4ad735e4e9"></a>
+## `plm_demux_get_num_audio_streams`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_demux_t *` | Параметр исходного C-объявления. |
+
+```c
+int plm_demux_get_num_audio_streams ( plm_demux_t * self )
+```
+
+Возвращает количество audio stream, найденных в системном заголовке. Будет предпринята попытка прочитать системный заголовок, если он еще не присутствует.
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_demux_get_num_audio_streams(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:626](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L626) · [pl_mpeg.h:629](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L629)
+
+
+<a id="method-capi_1a5a933363b88348"></a>
+## `plm_demux_get_num_video_streams`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_demux_t *` | Параметр исходного C-объявления. |
+
+```c
+int plm_demux_get_num_video_streams ( plm_demux_t * self )
+```
+
+Возвращает количество видеопотоков, найденных в системном заголовке. Будет предпринята попытка прочитать системный заголовок, если он еще не присутствует.
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_demux_get_num_video_streams(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:620](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L620) · [pl_mpeg.h:623](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L623)
+
+
+<a id="method-capi_0daf4d70df4f7909"></a>
+## `plm_demux_get_start_time`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_demux_t *` | Параметр исходного C-объявления. |
+| `type` | `int` | Параметр исходного C-объявления. |
+
+```c
+double plm_demux_get_start_time ( plm_demux_t * self , int type )
+```
+
+Получите PTS первого packet этого type. Возвращает PLM_PACKET_INVALID_TS, если packet этого type не найден.
+
+**Native result:** `double`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_demux_get_start_time(self := input_self; type := input_type)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:651](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L651) · [pl_mpeg.h:654](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L654)
+
+
+<a id="method-capi_9c16ce7d8175f533"></a>
+## `plm_demux_has_ended`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_demux_t *` | Параметр исходного C-объявления. |
+
+```c
+int plm_demux_has_ended ( plm_demux_t * self )
+```
+
+Узнайте, закончился ли файл. Это будет очищено при поиске или перемотке назад.
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_demux_has_ended(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:637](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L637) · [pl_mpeg.h:639](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L639)
+
+
+<a id="method-capi_0532dca61ee4c304"></a>
+## `plm_demux_has_headers`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_demux_t *` | Параметр исходного C-объявления. |
+
+```c
+int plm_demux_has_headers ( plm_demux_t * self )
+```
+
+Возвращает TRUE/FALSE , были ли найдены заголовки пакета и системы. Будет предпринята попытка прочитать заголовки, если их еще нет.
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_demux_has_headers(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:608](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L608) · [pl_mpeg.h:611](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L611)
+
+
+<a id="method-capi_967b052762243906"></a>
+## `plm_demux_probe`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_demux_t *` | Параметр исходного C-объявления. |
+| `probesize` | `size_t` | Параметр исходного C-объявления. |
+
+```c
+int plm_demux_probe ( plm_demux_t * self , size_t probesize )
+```
+
+Проверьте файл на предмет фактического количества видео/audio stream. Подробности смотрите в plm_probe().
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_demux_probe(self := input_self; probesize := input_probesize)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:614](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L614) · [pl_mpeg.h:617](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L617)
+
+
+<a id="method-capi_0aa69290c982a0b9"></a>
+## `plm_demux_rewind`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_demux_t *` | Параметр исходного C-объявления. |
+
+```c
+void plm_demux_rewind ( plm_demux_t * self )
+```
+
+Перемотка внутреннего buffer. См. plm_buffer_rewind().
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_demux_rewind(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:632](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L632) · [pl_mpeg.h:634](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L634)
+
+
+<a id="method-capi_90e1f437cf511582"></a>
+## `plm_demux_seek`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_demux_t *` | Параметр исходного C-объявления. |
+| `time` | `double` | Параметр исходного C-объявления. |
+| `type` | `int` | Параметр исходного C-объявления. |
+| `force_intra` | `int` | Параметр исходного C-объявления. |
+
+```c
+plm_packet_t * plm_demux_seek ( plm_demux_t * self , double time , int type , int force_intra )
+```
+
+Найдите packet указанного type с номером PTS незадолго до указанного времени. Если force_intra — это TRUE, будут учитываться только packet, содержащие внутренний frame — это имеет смысл только в том случае, если type PLM_DEMUX_PACKET_VIDEO_1. Обратите внимание, что указанное время считается основанным на 0, независимо от первого PTS в источнике данных.
+
+**Native result:** `plm_packet_t *`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_demux_seek(self := input_self; time := input_time; type := input_type; force_intra := input_force_intra)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:642](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L642) · [pl_mpeg.h:648](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L648)
+
+
+<a id="method-capi_6922b3d0e9e7665f"></a>
+## `plm_destroy`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+
+```c
+void plm_destroy ( plm_t * self )
+```
+
+Уничтожьте instance plmpeg и освободите все данные.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_destroy(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:294](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L294) · [pl_mpeg.h:296](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L296)
+
+
+<a id="method-capi_b1002f651a6d421f"></a>
+## `plm_frame_to_abgr`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `frame` | `plm_frame_t *` | Параметр исходного C-объявления. |
+| `dest` | `uint8_t *` | Параметр исходного C-объявления. |
+| `stride` | `int` | Параметр исходного C-объявления. |
+
+```c
+void plm_frame_to_abgr ( plm_frame_t * frame , uint8_t * dest , int stride )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_frame_to_abgr(frame := input_frame; dest := input_dest; stride := input_stride)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:752](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L752)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_2855ef61a6a164ea"></a>
+## `plm_frame_to_argb`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `frame` | `plm_frame_t *` | Параметр исходного C-объявления. |
+| `dest` | `uint8_t *` | Параметр исходного C-объявления. |
+| `stride` | `int` | Параметр исходного C-объявления. |
+
+```c
+void plm_frame_to_argb ( plm_frame_t * frame , uint8_t * dest , int stride )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_frame_to_argb(frame := input_frame; dest := input_dest; stride := input_stride)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:751](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L751)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_69a55a427504b5d9"></a>
+## `plm_frame_to_bgr`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `frame` | `plm_frame_t *` | Параметр исходного C-объявления. |
+| `dest` | `uint8_t *` | Параметр исходного C-объявления. |
+| `stride` | `int` | Параметр исходного C-объявления. |
+
+```c
+void plm_frame_to_bgr ( plm_frame_t * frame , uint8_t * dest , int stride )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_frame_to_bgr(frame := input_frame; dest := input_dest; stride := input_stride)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:748](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L748)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_5008a17da6722f8b"></a>
+## `plm_frame_to_bgra`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `frame` | `plm_frame_t *` | Параметр исходного C-объявления. |
+| `dest` | `uint8_t *` | Параметр исходного C-объявления. |
+| `stride` | `int` | Параметр исходного C-объявления. |
+
+```c
+void plm_frame_to_bgra ( plm_frame_t * frame , uint8_t * dest , int stride )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_frame_to_bgra(frame := input_frame; dest := input_dest; stride := input_stride)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:750](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L750)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_28c98a79871b5fe4"></a>
+## `plm_frame_to_rgb`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `frame` | `plm_frame_t *` | Параметр исходного C-объявления. |
+| `dest` | `uint8_t *` | Параметр исходного C-объявления. |
+| `stride` | `int` | Параметр исходного C-объявления. |
+
+```c
+void plm_frame_to_rgb ( plm_frame_t * frame , uint8_t * dest , int stride )
+```
+
+Преобразуйте данные YCrCb frame в чередующиеся данные RGB. stride определяет ширину buffer назначения в byte. Т.е. количество byte от одной строки к другой. stride должен быть не менее (frame->width * bytes_per_pixel). buffer, на который указывает *dest, должен иметь размер не менее (stride * frame->высота). Обратите внимание, что альфа-компонент buffer назначения всегда остается нетронутым.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_frame_to_rgb(frame := input_frame; dest := input_dest; stride := input_stride)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:740](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L740) · [pl_mpeg.h:747](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L747)
+
+
+<a id="method-capi_1da46370362eaf4c"></a>
+## `plm_frame_to_rgba`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `frame` | `plm_frame_t *` | Параметр исходного C-объявления. |
+| `dest` | `uint8_t *` | Параметр исходного C-объявления. |
+| `stride` | `int` | Параметр исходного C-объявления. |
+
+```c
+void plm_frame_to_rgba ( plm_frame_t * frame , uint8_t * dest , int stride )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_frame_to_rgba(frame := input_frame; dest := input_dest; stride := input_stride)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:749](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L749)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_86e01681d18ff23f"></a>
+## `plm_get_audio_enabled`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+
+```c
+int plm_get_audio_enabled ( plm_t * self )
+```
+
+Получите или установите, включено ли декодирование звука. По умолчанию TRUE.
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_get_audio_enabled(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:346](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L346) · [pl_mpeg.h:348](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L348)
+
+
+<a id="method-capi_d1cacc8d060b0758"></a>
+## `plm_get_audio_lead_time`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+
+```c
+double plm_get_audio_lead_time ( plm_t * self )
+```
+
+Получите или установите время ожидания звука в секундах — время, в течение которого аудиосэмплы декодируются раньше (или позже) времени декодирования видео. Обычно это значение должно быть установлено на продолжительность buffer аудио API, который вы используете для вывода. Например. для SDL2: (SDL_AudioSpec. семплы/частота сэмплирования)
+
+**Native result:** `double`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_get_audio_lead_time(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:367](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L367) · [pl_mpeg.h:372](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L372)
+
+
+<a id="method-capi_aee552ab05c45083"></a>
+## `plm_get_duration`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+
+```c
+double plm_get_duration ( plm_t * self )
+```
+
+Получите продолжительность видео основного источника в секундах.
+
+**Native result:** `double`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_get_duration(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:381](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L381) · [pl_mpeg.h:383](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L383)
+
+
+<a id="method-capi_e102b3d5fc5245b0"></a>
+## `plm_get_framerate`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+
+```c
+double plm_get_framerate ( plm_t * self )
+```
+
+Получите частоту frame видеопотока в frame в секунду.
+
+**Native result:** `double`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_get_framerate(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:341](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L341) · [pl_mpeg.h:343](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L343)
+
+
+<a id="method-capi_28bb0608cd62b4c5"></a>
+## `plm_get_height`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+
+```c
+int plm_get_height ( plm_t * self )
+```
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_get_height(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:337](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L337)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_86da7d4d60042602"></a>
+## `plm_get_loop`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+
+```c
+int plm_get_loop ( plm_t * self )
+```
+
+Получить или установить цикл. По умолчанию FALSE.
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_get_loop(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:391](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L391) · [pl_mpeg.h:393](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L393)
+
+
+<a id="method-capi_860b1a429f673c19"></a>
+## `plm_get_num_audio_streams`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+
+```c
+int plm_get_num_audio_streams ( plm_t * self )
+```
+
+Получите количество audio stream (0--4)  указано в шапке системы.
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_get_num_audio_streams(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:352](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L352) · [pl_mpeg.h:354](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L354)
+
+
+<a id="method-capi_ffb63fc99d8ef8fa"></a>
+## `plm_get_num_video_streams`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+
+```c
+int plm_get_num_video_streams ( plm_t * self )
+```
+
+Получите количество видеопотоков (0--1)  указано в шапке системы.
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_get_num_video_streams(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:329](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L329) · [pl_mpeg.h:331](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L331)
+
+
+<a id="method-capi_90f78347d7f64958"></a>
+## `plm_get_pixel_aspect_ratio`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+
+```c
+double plm_get_pixel_aspect_ratio ( plm_t * self )
+```
+
+**Native result:** `double`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_get_pixel_aspect_ratio(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:338](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L338)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_785bb36ad875df54"></a>
+## `plm_get_samplerate`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+
+```c
+int plm_get_samplerate ( plm_t * self )
+```
+
+Получите частоту дискретизации audio stream в сэмплах в секунду.
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_get_samplerate(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:362](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L362) · [pl_mpeg.h:364](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L364)
+
+
+<a id="method-capi_872744fe18a24380"></a>
+## `plm_get_time`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+
+```c
+double plm_get_time ( plm_t * self )
+```
+
+Получите текущее внутреннее время в секундах.
+
+**Native result:** `double`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_get_time(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:376](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L376) · [pl_mpeg.h:378](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L378)
+
+
+<a id="method-capi_f52200e7db50ceb2"></a>
+## `plm_get_video_enabled`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+
+```c
+int plm_get_video_enabled ( plm_t * self )
+```
+
+Получите или установите, включено ли декодирование видео. По умолчанию TRUE.
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_get_video_enabled(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:323](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L323) · [pl_mpeg.h:325](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L325)
+
+
+<a id="method-capi_8f743c3fad5bb492"></a>
+## `plm_get_width`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+
+```c
+int plm_get_width ( plm_t * self )
+```
+
+Получите ширину/высоту отображения видеопотока.
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_get_width(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:334](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L334) · [pl_mpeg.h:336](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L336)
+
+
+<a id="method-capi_e77be6bab6615cb1"></a>
+## `plm_has_ended`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+
+```c
+int plm_has_ended ( plm_t * self )
+```
+
+Узнайте, закончился ли файл. Если цикл включен, он всегда будет возвращать FALSE.
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_has_ended(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:397](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L397) · [pl_mpeg.h:400](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L400)
+
+
+<a id="method-capi_c1b3a46a4f36eec3"></a>
+## `plm_has_headers`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+
+```c
+int plm_has_headers ( plm_t * self )
+```
+
+Узнайте, есть ли у нас заголовки для всех доступных stream, и мы можем сообщить количество видео/audio stream, размеры видео, частоту кадров и частоту дискретизации звука. Это возвращает FALSE, если файл не является файлом MPEG-PS  или — если файл не используется в качестве источника — когда доступно недостаточно данных.
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_has_headers(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:299](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L299) · [pl_mpeg.h:305](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L305)
+
+
+<a id="method-capi_7bc68a7c90d49306"></a>
+## `plm_probe`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `probesize` | `size_t` | Параметр исходного C-объявления. |
+
+```c
+int plm_probe ( plm_t * self , size_t probesize )
+```
+
+Проверьте данные MPEG-PS , чтобы найти фактическое количество видео- и audio stream в buffer. Для некоторых файлов (например, VideoCD) это может быть более точным, чем просто чтение количества stream из заголовков. Это следует использовать только тогда, когда базовый plm_buffer доступен для поиска, то есть для файлов, фиксированных buffer memory или buffer _for_appending. При использовании с buffer динамической memory декодирование размера зонда будет пропущено! Необходимый размер зонда зависит от файлов, которые вы собираетесь читать. Обычно нескольких сотен KB должно быть достаточно, чтобы найти все stream. После этого используйте plm_get_num_{audio|video}_streams(), чтобы получить количество stream в файле. Возвращает TRUE, если в пределах размера зонда обнаружены какие-либо stream.
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_probe(self := input_self; probesize := input_probesize)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:308](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L308) · [pl_mpeg.h:320](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L320)
+
+
+<a id="method-capi_f1c5281c45eeb337"></a>
+## `plm_rewind`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+
+```c
+void plm_rewind ( plm_t * self )
+```
+
+Перемотать все buffer обратно в начало.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_rewind(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:386](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L386) · [pl_mpeg.h:388](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L388)
+
+
+<a id="method-capi_f2ba0036b618aae1"></a>
+## `plm_seek`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `time` | `double` | Параметр исходного C-объявления. |
+| `seek_exact` | `int` | Параметр исходного C-объявления. |
+
+```c
+int plm_seek ( plm_t * self , double time , int seek_exact )
+```
+
+Ищите указанное время, зажатое между 0 -- длительность. Это можно использовать только тогда, когда базовый plm_buffer доступен для поиска, то есть для файлов, фиксированных buffer memory или buffer _for_appending. Если seek_exact равен TRUE, будет выполнен поиск точного времени, в противном случае будет выполнен поиск последнего внутреннего frame непосредственно перед желаемым временем. Точный поиск может быть медленным, поскольку все frame до искомого должны быть декодированы поверх предыдущего внутреннего frame. Если поиск увенчается успехом, эта function вызовет video_decode_callback ровно один раз с целевым frame. Если звук включен, он также будет вызывать audio_decode_callback любое количество раз, пока audio_lead_time не будет удовлетворен. Возвращает TRUE, если поиск удался, или FALSE, если frame не найден.
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_seek(self := input_self; time := input_time; seek_exact := input_seek_exact)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:443](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L443) · [pl_mpeg.h:456](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L456)
+
+
+<a id="method-capi_14d9f1531c40c96c"></a>
+## `plm_seek_frame`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `time` | `double` | Параметр исходного C-объявления. |
+| `seek_exact` | `int` | Параметр исходного C-объявления. |
+
+```c
+plm_frame_t * plm_seek_frame ( plm_t * self , double time , int seek_exact )
+```
+
+Аналогично plm_seek(), но не вызывает video_decode_callback, audio_decode_callback  и не предпринимает никаких попыток синхронизации звука. Возвращает найденный frame или NULL, если frame не найден.
+
+**Native result:** `plm_frame_t *`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_seek_frame(self := input_self; time := input_time; seek_exact := input_seek_exact)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:459](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L459) · [pl_mpeg.h:463](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L463)
+
+
+<a id="method-capi_977bdad319c83b6b"></a>
+## `plm_set_audio_decode_callback`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `fp` | `plm_audio_decode_callback` | Параметр исходного C-объявления. |
+| `user` | `void *` | Параметр исходного C-объявления. |
+
+```c
+void plm_set_audio_decode_callback ( plm_t * self , plm_audio_decode_callback fp , void * user )
+```
+
+Установите callback для декодированных аудиосэмплов, используемых с plm_decode(). Если callback не установлен, аудиоданные будут игнорироваться и не декодироваться. parameter *user будет передан в ваш callback.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_set_audio_decode_callback(self := input_self; fp := input_fp; user := input_user)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:410](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L410) · [pl_mpeg.h:414](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L414)
+
+
+<a id="method-capi_1c202554890cedfe"></a>
+## `plm_set_audio_enabled`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `enabled` | `int` | Параметр исходного C-объявления. |
+
+```c
+void plm_set_audio_enabled ( plm_t * self , int enabled )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_set_audio_enabled(self := input_self; enabled := input_enabled)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:349](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L349)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_e2adb93da36f5a9c"></a>
+## `plm_set_audio_lead_time`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `lead_time` | `double` | Параметр исходного C-объявления. |
+
+```c
+void plm_set_audio_lead_time ( plm_t * self , double lead_time )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_set_audio_lead_time(self := input_self; lead_time := input_lead_time)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:373](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L373)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_863a59573d2ce816"></a>
+## `plm_set_audio_stream`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `stream_index` | `int` | Параметр исходного C-объявления. |
+
+```c
+void plm_set_audio_stream ( plm_t * self , int stream_index )
+```
+
+Установите желаемый audio stream (0--3). Default 0.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_set_audio_stream(self := input_self; stream_index := input_stream_index)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:357](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L357) · [pl_mpeg.h:359](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L359)
+
+
+<a id="method-capi_6244fb58bb4df129"></a>
+## `plm_set_loop`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `loop` | `int` | Параметр исходного C-объявления. |
+
+```c
+void plm_set_loop ( plm_t * self , int loop )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_set_loop(self := input_self; loop := input_loop)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:394](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L394)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_f3f3fd7d4a3f17e4"></a>
+## `plm_set_video_decode_callback`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `fp` | `plm_video_decode_callback` | Параметр исходного C-объявления. |
+| `user` | `void *` | Параметр исходного C-объявления. |
+
+```c
+void plm_set_video_decode_callback ( plm_t * self , plm_video_decode_callback fp , void * user )
+```
+
+Установите callback для декодированных видеокадров, используемых с помощью plm_decode(). Если callback не установлен, видеоданные будут игнорироваться и не декодироваться. parameter *user будет передан в ваш callback.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_set_video_decode_callback(self := input_self; fp := input_fp; user := input_user)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:403](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L403) · [pl_mpeg.h:407](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L407)
+
+
+<a id="method-capi_ae210cf1c115cc84"></a>
+## `plm_set_video_enabled`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `enabled` | `int` | Параметр исходного C-объявления. |
+
+```c
+void plm_set_video_enabled ( plm_t * self , int enabled )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_set_video_enabled(self := input_self; enabled := input_enabled)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:326](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L326)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_f49d2556caf8a110"></a>
+## `plm_video_create_with_buffer`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `buffer` | `plm_buffer_t *` | Параметр исходного C-объявления. |
+| `destroy_when_done` | `int` | Параметр исходного C-объявления. |
+
+```c
+plm_video_t * plm_video_create_with_buffer ( plm_buffer_t * buffer , int destroy_when_done )
+```
+
+---------------------------------------------------------------------------- plm_video public API Декодирование видеоданных MPEG1 ("mpeg1") в необработанные frame YCrCb
+
+Создайте видеодекодер с plm_buffer в качестве источника.
+
+**Native result:** `plm_video_t *`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_video_create_with_buffer(buffer := input_buffer; destroy_when_done := input_destroy_when_done)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:671](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L671) · [pl_mpeg.h:678](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L678)
+
+
+<a id="method-capi_290974573333634c"></a>
+## `plm_video_decode`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_video_t *` | Параметр исходного C-объявления. |
+
+```c
+plm_frame_t * plm_video_decode ( plm_video_t * self )
+```
+
+Декодируйте и верните один frame видео и увеличьте внутреннее время на 1/частоту frame в секундах. Возвращенный frame_t действителен до следующего вызова plm_video_decode() или до уничтожения видеодекодера.
+
+**Native result:** `plm_frame_t *`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_video_decode(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:733](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L733) · [pl_mpeg.h:737](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L737)
+
+
+<a id="method-capi_82a6cf1cf026f9fe"></a>
+## `plm_video_destroy`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_video_t *` | Параметр исходного C-объявления. |
+
+```c
+void plm_video_destroy ( plm_video_t * self )
+```
+
+Уничтожьте видеодекодер и освободите все данные.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_video_destroy(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:681](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L681) · [pl_mpeg.h:683](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L683)
+
+
+<a id="method-capi_750e93cb9e6d0a73"></a>
+## `plm_video_get_framerate`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_video_t *` | Параметр исходного C-объявления. |
+
+```c
+double plm_video_get_framerate ( plm_video_t * self )
+```
+
+Получите частоту frame в frame в секунду.
+
+**Native result:** `double`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_video_get_framerate(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:692](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L692) · [pl_mpeg.h:694](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L694)
+
+
+<a id="method-capi_5b181c63126b1116"></a>
+## `plm_video_get_height`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_video_t *` | Параметр исходного C-объявления. |
+
+```c
+int plm_video_get_height ( plm_video_t * self )
+```
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_video_get_height(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:701](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L701)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_11c894d27c3636c3"></a>
+## `plm_video_get_pixel_aspect_ratio`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_video_t *` | Параметр исходного C-объявления. |
+
+```c
+double plm_video_get_pixel_aspect_ratio ( plm_video_t * self )
+```
+
+**Native result:** `double`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_video_get_pixel_aspect_ratio(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:695](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L695)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_c368a65c09b02a93"></a>
+## `plm_video_get_time`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_video_t *` | Параметр исходного C-объявления. |
+
+```c
+double plm_video_get_time ( plm_video_t * self )
+```
+
+Получите текущее внутреннее время в секундах.
+
+**Native result:** `double`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_video_get_time(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:711](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L711) · [pl_mpeg.h:713](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L713)
+
+
+<a id="method-capi_5e7281fc5dd157e1"></a>
+## `plm_video_get_width`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_video_t *` | Параметр исходного C-объявления. |
+
+```c
+int plm_video_get_width ( plm_video_t * self )
+```
+
+Получите ширину/высоту дисплея.
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_video_get_width(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:698](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L698) · [pl_mpeg.h:700](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L700)
+
+
+<a id="method-capi_dd869313f41fc605"></a>
+## `plm_video_has_ended`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_video_t *` | Параметр исходного C-объявления. |
+
+```c
+int plm_video_has_ended ( plm_video_t * self )
+```
+
+Узнайте, закончился ли файл. Это будет очищено при перемотке назад.
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_video_has_ended(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:728](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L728) · [pl_mpeg.h:730](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L730)
+
+
+<a id="method-capi_2ce0c28e8a03479c"></a>
+## `plm_video_has_header`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_video_t *` | Параметр исходного C-объявления. |
+
+```c
+int plm_video_has_header ( plm_video_t * self )
+```
+
+Узнайте, был ли найден заголовок последовательности, и мы сможем точно сообщить о размерах и частоте кадров.
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_video_has_header(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:686](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L686) · [pl_mpeg.h:689](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L689)
+
+
+<a id="method-capi_42fd88dd5c232240"></a>
+## `plm_video_rewind`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_video_t *` | Параметр исходного C-объявления. |
+
+```c
+void plm_video_rewind ( plm_video_t * self )
+```
+
+Перемотка внутреннего buffer. См. plm_buffer_rewind().
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_video_rewind(self := input_self)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:723](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L723) · [pl_mpeg.h:725](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L725)
+
+
+<a id="method-capi_ef8a04937f5a9069"></a>
+## `plm_video_set_no_delay`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_video_t *` | Параметр исходного C-объявления. |
+| `no_delay` | `int` | Параметр исходного C-объявления. |
+
+```c
+void plm_video_set_no_delay ( plm_video_t * self , int no_delay )
+```
+
+Установите режим "no delay". Если этот параметр включен, декодер предполагает, что видео *не* содержит B-frame. Это полезно для уменьшения задержки при потоковой передаче. По умолчанию — FALSE.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_video_set_no_delay(self := input_self; no_delay := input_no_delay)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:704](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L704) · [pl_mpeg.h:708](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L708)
+
+
+<a id="method-capi_564dbdba3f98aa0b"></a>
+## `plm_video_set_time`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `self` | `plm_video_t *` | Параметр исходного C-объявления. |
+| `time` | `double` | Параметр исходного C-объявления. |
+
+```c
+void plm_video_set_time ( plm_video_t * self , double time )
+```
+
+Установите текущее внутреннее время в секундах. Это полезно только в том случае, если вы манипулируете базовым видеобуфером и хотите установить правильные timestamp.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\pl_mpeg\plm_video_set_time(self := input_self; time := input_time)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [pl_mpeg.h:716](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L716) · [pl_mpeg.h:720](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L720)

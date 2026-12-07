@@ -42,11 +42,11 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\expat\XML_ExternalEntityParserCreate(parser := input_parser; context := input_context; encoding := input_encoding)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L887)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_c0746902cd2ae0dd).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_c0746902cd2ae0dd).
 
 - [`document\markup\XML_Parse`](../../docs/core_catalog/bindings/document.lm2#L61468)
 
@@ -56,11 +56,11 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\expat\XML_Parse(parser := input_parser; s := input_s; len := input_len; isFinal := input_isFinal)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L786)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_05824a9ffe42e3ee).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_05824a9ffe42e3ee).
 
 - [`document\markup\XML_Parse64`](../../docs/core_catalog/bindings/document.lm2#L61484)
 
@@ -70,11 +70,11 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\expat\XML_Parse64(parser := input_parser; s := input_s; len := input_len; isFinal := input_isFinal)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L790)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_5e8706ef1c7c4a01).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_5e8706ef1c7c4a01).
 
 - [`document\markup\XML_ParseBuffer`](../../docs/core_catalog/bindings/document.lm2#L61568)
 
@@ -84,11 +84,11 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\expat\XML_ParseBuffer(parser := input_parser; len := input_len; isFinal := input_isFinal)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L800)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_0b4f821583baddb2).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_0b4f821583baddb2).
 
 - [`document\markup\XML_ParseBuffer64`](../../docs/core_catalog/bindings/document.lm2#L61661)
 
@@ -110,11 +110,11 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   } while (! done);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
   Источник: [expat.h:804](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L804) · [elements.c:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L107)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_49d7a904d935c5d9).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_49d7a904d935c5d9).
 
 - [`document\markup\XML_ParserCreate`](../../docs/core_catalog/bindings/document.lm2#L60972)
 
@@ -136,11 +136,11 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
     }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
   Источник: [expat.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L262) · [elements.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L77)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_4ee9f74c4d42665e).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_4ee9f74c4d42665e).
 
 - [`document\markup\XML_ParserCreateNS`](../../docs/core_catalog/bindings/document.lm2#L61673)
 
@@ -150,11 +150,11 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\expat\XML_ParserCreateNS(encoding := input_encoding; namespaceSeparator := input_namespaceSeparator)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L287)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_86661bd30cfac284).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_86661bd30cfac284).
 
 - [`document\markup\XML_ParserCreate_MM`](../../docs/core_catalog/bindings/document.lm2#L61687)
 
@@ -164,11 +164,11 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\expat\XML_ParserCreate_MM(encoding := input_encoding; memsuite := input_memsuite; namespaceSeparator := input_namespaceSeparator)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L299)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_62bc54b9f78c93c4).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_62bc54b9f78c93c4).
 
 - [`document\markup\XML_ParserFree`](../../docs/core_catalog/bindings/document.lm2#L60947)
 
@@ -190,11 +190,11 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
       fprintf(stderr, "Read error\n");
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
   Источник: [expat.h:1031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1031) · [elements.c:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L93)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_f0c0f3421de2450d).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_f0c0f3421de2450d).
 
 - [`document\markup\XML_ParserReset`](../../docs/core_catalog/bindings/document.lm2#L61427)
 
@@ -204,11 +204,11 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\expat\XML_ParserReset(parser := input_parser; encoding := input_encoding)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L313)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_4d8855cb3ef63ed4).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_4d8855cb3ef63ed4).
 
 - [`document\markup\XML_ResumeParser`](../../docs/core_catalog/bindings/document.lm2#L60892)
 
@@ -218,11 +218,11 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\expat\XML_ResumeParser(parser := input_parser)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:853](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L853)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_fb0a37ff6a66a134).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_fb0a37ff6a66a134).
 
 - [`document\markup\XML_SetReparseDeferralEnabled`](../../docs/core_catalog/bindings/document.lm2#L60995)
 
@@ -232,11 +232,11 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\expat\XML_SetReparseDeferralEnabled(parser := input_parser; enabled := input_enabled)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1151)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_8bf773e1af9d9c4d).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_8bf773e1af9d9c4d).
 
 - [`document\markup\XML_SetUnparsedEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61297)
 
@@ -246,11 +246,11 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\expat\XML_SetUnparsedEntityDeclHandler(parser := input_parser; handler := input_handler)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L637)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_5ea75af69220e706).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_5ea75af69220e706).
 
 - [`document\markup\XML_StopParser`](../../docs/core_catalog/bindings/document.lm2#L61006)
 
@@ -272,11 +272,11 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
     XML_Bool done;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
   Источник: [expat.h:838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L838) · [element_declarations.c:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/element_declarations.c#L185)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_0295af201fc02376).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_0295af201fc02376).
 
 - [`document\markup\XML_UseParserAsHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L60952)
 
@@ -286,15 +286,15 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\expat\XML_UseParserAsHandlerArg(parser := input_parser)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:725](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L725)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_e8720628062353ae).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_e8720628062353ae).
 
 - [`document\markup\ezxml_parse_fd`](../../docs/core_catalog/bindings/document.lm2#L61934)
 
-  A wrapper for ezxml_parse_str() that accepts a file descriptor. First attempts to mem map the file. Failing that, reads the file into memory. Returns NULL on failure.
+  Обертка для ezxml_parse_str(), принимающая file descriptor. Первые попытки сопоставить файл с memory. В противном случае файл считывается в memory. Возвращает NULL в случае сбоя.
 
   **Форма вызова:**
 
@@ -302,15 +302,15 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\ezxml\ezxml_parse_fd(fd := input_fd)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ezxml.c:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L623) · [ezxml.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L62)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_e05c0ef009c8dde9).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_e05c0ef009c8dde9).
 
 - [`document\markup\ezxml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L61912)
 
-  a wrapper for ezxml_parse_fd() that accepts a file name
+  оболочка для ezxml_parse_fd(), которая принимает имя файла
 
   **Форма вызова:**
 
@@ -318,15 +318,15 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\ezxml\ezxml_parse_file(file := input_file)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ezxml.c:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L655) · [ezxml.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L67)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_465a455d60beba97).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_465a455d60beba97).
 
 - [`document\markup\ezxml_parse_fp`](../../docs/core_catalog/bindings/document.lm2#L62084)
 
-  Wrapper for ezxml_parse_str() that accepts a file stream. Reads the entire stream into memory and then parses it. For xml files, use ezxml_parse_file() or ezxml_parse_fd()
+  Обертка для ezxml_parse_str(), принимающая файловый stream. Считывает весь stream в memory, а затем анализирует его. Для файлов XML используйте ezxml_parse_file() или ezxml_parse_fd().
 
   **Форма вызова:**
 
@@ -334,15 +334,15 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\ezxml\ezxml_parse_fp(fp := input_fp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ezxml.c:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L602) · [ezxml.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L70)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_1db9d26b8a0fa878).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_1db9d26b8a0fa878).
 
 - [`document\markup\ezxml_parse_str`](../../docs/core_catalog/bindings/document.lm2#L62072)
 
-  Given a string of xml data and its length, parses it and creates an ezxml structure. For efficiency, modifies the data by adding null terminators and decoding ampersand sequences. If you don't want this, copy the data and pass in the copy. Returns NULL on failure.
+  Учитывая string данных XML и ее длину, анализирует ее и создает structure ezxml. Для повышения эффективности изменяет данные, добавляя нулевые терминаторы и декодируя последовательности амперсандов. Если вы этого не хотите, скопируйте данные и передайте копию. Возвращает NULL в случае ошибки.
 
   **Форма вызова:**
 
@@ -350,15 +350,15 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\ezxml\ezxml_parse_str(s := input_s; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ezxml.c:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L469) · [ezxml.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L56)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_fda3a8e750816438).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_fda3a8e750816438).
 
 - [`document\markup\gumbo_parse`](../../docs/core_catalog/bindings/document.lm2#L62178)
 
-  Parses a buffer of UTF8 text into an GumboNode parse tree. The buffer must live at least as long as the parse tree, as some fields (eg. original_text) point directly into the original buffer.
+  Анализирует buffer текста UTF8 в дерево разбора GumboNode. buffer должен существовать по крайней мере столько же, сколько дерево синтаксического анализа, поскольку некоторые field (например, original_text) указывают непосредственно на исходный buffer.
 
   **Форма вызова:**
 
@@ -366,15 +366,15 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\gumbo\gumbo_parse(buffer := input_buffer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [gumbo.h:648](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L648) · [gumbo.h:655](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L655)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_c9ebbb232ddc24bc).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_c9ebbb232ddc24bc).
 
 - [`document\markup\gumbo_parse_with_options`](../../docs/core_catalog/bindings/document.lm2#L62204)
 
-  Extended version of gumbo_parse that takes an explicit options structure, buffer, and length.
+  Расширенная версия gumbo_parse, которая принимает явную structure параметров, buffer и длину.
 
   **Фрагмент исходного примера:**
 
@@ -393,15 +393,15 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: HTML-файл пользователя.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: HTML-файл пользователя.
 
   Источник: [gumbo.h:657](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L657) · [gumbo.h:661](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L661)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_53d532c4109be566).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_53d532c4109be566).
 
 - [`document\markup\md_parse`](../../docs/core_catalog/bindings/document.lm2#L62333)
 
-  Parse the Markdown document stored in the string 'text' of size 'size'. The parser provides callbacks to be called during the parsing so the caller can render the document on the screen or convert the Markdown to another format.
+  Проанализируйте документ Markdown, хранящийся в string 'text' размера 'size'. Синтаксический анализатор предоставляет callback, которые необходимо вызывать во время анализа, чтобы вызывающая сторона могла отобразить документ на экране или преобразовать Markdown в другой format.
 
   **Форма вызова:**
 
@@ -409,11 +409,11 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\md4c\md_parse(text := input_text; size := input_size; parser := input_parser; userdata := input_userdata)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [md4c.c:7334](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c.c#L7334) · [md4c.h:479](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c.h#L479)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_md4c.md#method-capi_30bf1b1fd3228f1f).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_md4c.ru.md#method-capi_30bf1b1fd3228f1f).
 
 - [`document\markup\yxml_parse`](../../docs/core_catalog/bindings/document.lm2#L62365)
 
@@ -423,11 +423,11 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\yxml\yxml_parse(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yxml.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L134)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_yxml.md#method-capi_97192bcdb93d77e2).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_yxml.ru.md#method-capi_97192bcdb93d77e2).
 
 <a id="example-capi_30bf1b1fd3228f1f"></a>
 ### Шаблон вызова: `document\markup\md_parse`
@@ -494,11 +494,11 @@ Examples:
   document\markup\expat\XML_GetFeatureList()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [expat.h:1088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1088)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_11b025eec4a97283).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_11b025eec4a97283).
 
 - [`document\markup\XML_SetAttlistDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L60983)
 
@@ -508,15 +508,15 @@ Examples:
   document\markup\expat\XML_SetAttlistDeclHandler(parser := input_parser; attdecl := input_attdecl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L234)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_e8787e17092ed803).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_e8787e17092ed803).
 
 - [`document\markup\ezxml_add_child`](../../docs/core_catalog/bindings/document.lm2#L62030)
 
-  Adds a child tag. off is the offset of the child tag relative to the start of the parent tag's character content. Returns the child tag.
+  Добавляет дочерний тег. off — это offset дочернего тега относительно начала символьного содержимого родительского тега. Возвращает дочерний тег.
 
   **Форма вызова:**
 
@@ -524,15 +524,15 @@ Examples:
   document\markup\ezxml\ezxml_add_child(xml := input_xml; name := input_name; off := input_off)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ezxml.c:890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L890) · [ezxml.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L124)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_5e5993d402406093).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_5e5993d402406093).
 
 - [`document\markup\ezxml_child`](../../docs/core_catalog/bindings/document.lm2#L61974)
 
-  returns the first child tag (one level deeper) with the given name or NULL if not found
+  возвращает первый дочерний тег (на один уровень глубже) с заданным именем или NULL, если не найден
 
   **Форма вызова:**
 
@@ -540,11 +540,11 @@ Examples:
   document\markup\ezxml\ezxml_child(xml := input_xml; name := input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ezxml.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L75) · [ezxml.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L77)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_992928b90745f64e).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_992928b90745f64e).
 
 <a id="purpose-rendering"></a>
 ## Обработчики, текст и позиции
@@ -567,11 +567,11 @@ Examples:
   document\markup\expat\XML_DefaultCurrent(parser := input_parser)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L685)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_5e236de9a4cbdf48).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_5e236de9a4cbdf48).
 
 - [`document\markup\XML_SetAllocTrackerActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L61508)
 
@@ -581,11 +581,11 @@ Examples:
   document\markup\expat\XML_SetAllocTrackerActivationThreshold(parser := input_parser; activationThresholdBytes := input_activationThresholdBytes)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1145)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_a767b61602670e98).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_a767b61602670e98).
 
 - [`document\markup\XML_SetAllocTrackerMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L61526)
 
@@ -595,11 +595,11 @@ Examples:
   document\markup\expat\XML_SetAllocTrackerMaximumAmplification(parser := input_parser; maximumAmplificationFactor := input_maximumAmplificationFactor)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:1140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1140)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_2592bf059f378030).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_2592bf059f378030).
 
 - [`document\markup\XML_SetBase`](../../docs/core_catalog/bindings/document.lm2#L61416)
 
@@ -609,11 +609,11 @@ Examples:
   document\markup\expat\XML_SetBase(parser := input_parser; base := input_base)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L758)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_aaffce21d516dc3e).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_aaffce21d516dc3e).
 
 - [`document\markup\XML_SetBillionLaughsAttackProtectionActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L61514)
 
@@ -623,11 +623,11 @@ Examples:
   document\markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(parser := input_parser; activationThresholdBytes := input_activationThresholdBytes)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:1135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1135)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_48901735b112caa2).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_48901735b112caa2).
 
 - [`document\markup\XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L61532)
 
@@ -637,11 +637,11 @@ Examples:
   document\markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(parser := input_parser; maximumAmplificationFactor := input_maximumAmplificationFactor)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:1129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1129)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_40989275a185221d).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_40989275a185221d).
 
 - [`document\markup\XML_SetCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L61201)
 
@@ -651,11 +651,11 @@ Examples:
   document\markup\expat\XML_SetCdataSectionHandler(parser := input_parser; start := input_start; end := input_end)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L599)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_728d60d2550eb950).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_728d60d2550eb950).
 
 - [`document\markup\XML_SetCharacterDataHandler`](../../docs/core_catalog/bindings/document.lm2#L61028)
 
@@ -665,11 +665,11 @@ Examples:
   document\markup\expat\XML_SetCharacterDataHandler(parser := input_parser; handler := input_handler)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L589)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_c6799fae3f8c5fa1).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_c6799fae3f8c5fa1).
 
 - [`document\markup\XML_SetCommentHandler`](../../docs/core_catalog/bindings/document.lm2#L61039)
 
@@ -679,11 +679,11 @@ Examples:
   document\markup\expat\XML_SetCommentHandler(parser := input_parser; handler := input_handler)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L596)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_be0afb9d2301c46f).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_be0afb9d2301c46f).
 
 - [`document\markup\XML_SetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L61050)
 
@@ -693,11 +693,11 @@ Examples:
   document\markup\expat\XML_SetDefaultHandler(parser := input_parser; handler := input_handler)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L616)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_dd25818782d71bf5).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_dd25818782d71bf5).
 
 - [`document\markup\XML_SetDefaultHandlerExpand`](../../docs/core_catalog/bindings/document.lm2#L61056)
 
@@ -707,11 +707,11 @@ Examples:
   document\markup\expat\XML_SetDefaultHandlerExpand(parser := input_parser; handler := input_handler)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L623)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_1336f1937a8971c3).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_1336f1937a8971c3).
 
 - [`document\markup\XML_SetDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61225)
 
@@ -721,11 +721,11 @@ Examples:
   document\markup\expat\XML_SetDoctypeDeclHandler(parser := input_parser; start := input_start; end := input_end)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L626)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_7ebb3ba4a5a246bc).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_7ebb3ba4a5a246bc).
 
 - [`document\markup\XML_SetElementDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61067)
 
@@ -747,11 +747,11 @@ Examples:
       return 1;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
   Источник: [expat.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L219) · [element_declarations.c:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/element_declarations.c#L200)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_3bfa2aea74fd02d2).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_3bfa2aea74fd02d2).
 
 - [`document\markup\XML_SetElementHandler`](../../docs/core_catalog/bindings/document.lm2#L61249)
 
@@ -773,11 +773,11 @@ Examples:
       return 1;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
   Источник: [expat.h:579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L579) · [elements.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L87)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_2e2aa41854eb3787).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_2e2aa41854eb3787).
 
 - [`document\markup\XML_SetEncoding`](../../docs/core_catalog/bindings/document.lm2#L61438)
 
@@ -787,11 +787,11 @@ Examples:
   document\markup\expat\XML_SetEncoding(parser := input_parser; encoding := input_encoding)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L718)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_f6690b77df546973).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_f6690b77df546973).
 
 - [`document\markup\XML_SetEndCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L61078)
 
@@ -801,11 +801,11 @@ Examples:
   document\markup\expat\XML_SetEndCdataSectionHandler(parser := input_parser; end := input_end)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L608)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_dee98d1c89ec874d).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_dee98d1c89ec874d).
 
 - [`document\markup\XML_SetEndDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61089)
 
@@ -815,11 +815,11 @@ Examples:
   document\markup\expat\XML_SetEndDoctypeDeclHandler(parser := input_parser; end := input_end)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L634)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_a6c38536e31815c5).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_a6c38536e31815c5).
 
 - [`document\markup\XML_SetEndElementHandler`](../../docs/core_catalog/bindings/document.lm2#L61100)
 
@@ -829,11 +829,11 @@ Examples:
   document\markup\expat\XML_SetEndElementHandler(parser := input_parser; handler := input_handler)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L586)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_0d0ec409060bdff5).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_0d0ec409060bdff5).
 
 - [`document\markup\XML_SetEndNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61111)
 
@@ -843,11 +843,11 @@ Examples:
   document\markup\expat\XML_SetEndNamespaceDeclHandler(parser := input_parser; end := input_end)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L653)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_484ddf04e0aaf05d).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_484ddf04e0aaf05d).
 
 - [`document\markup\XML_SetEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61122)
 
@@ -857,11 +857,11 @@ Examples:
   document\markup\expat\XML_SetEntityDeclHandler(parser := input_parser; handler := input_handler)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L396)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_965075ee6f9785fd).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_965075ee6f9785fd).
 
 - [`document\markup\XML_SetExternalEntityRefHandler`](../../docs/core_catalog/bindings/document.lm2#L61133)
 
@@ -871,11 +871,11 @@ Examples:
   document\markup\expat\XML_SetExternalEntityRefHandler(parser := input_parser; handler := input_handler)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L661)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_b25eff3919e44acf).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_b25eff3919e44acf).
 
 - [`document\markup\XML_SetExternalEntityRefHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L61579)
 
@@ -885,21 +885,21 @@ Examples:
   document\markup\expat\XML_SetExternalEntityRefHandlerArg(parser := input_parser; arg := input_arg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L669)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_1c22ae0285a72254).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_1c22ae0285a72254).
 
 - [`document\markup\XML_SetHashSalt`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_e3adcb4782dc1a7e)
 
-  DEPRECATED since Expat 2.8.0.
+  устарел с Expat 2.8.0.
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [xmlparse.c:2309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L2309) · [expat.h:934](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L934)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_e3adcb4782dc1a7e).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_e3adcb4782dc1a7e).
 
 - [`document\markup\XML_SetHashSalt16Bytes`](../../docs/core_catalog/bindings/document.lm2#L61496)
 
@@ -909,11 +909,11 @@ Examples:
   document\markup\expat\XML_SetHashSalt16Bytes(parser := input_parser; entropy := input_entropy)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L944)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_b6cc821d0286eb16).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_b6cc821d0286eb16).
 
 - [`document\markup\XML_SetNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61273)
 
@@ -923,11 +923,11 @@ Examples:
   document\markup\expat\XML_SetNamespaceDeclHandler(parser := input_parser; start := input_start; end := input_end)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L644)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_b250b4e07ab4975a).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_b250b4e07ab4975a).
 
 - [`document\markup\XML_SetNotStandaloneHandler`](../../docs/core_catalog/bindings/document.lm2#L61144)
 
@@ -937,11 +937,11 @@ Examples:
   document\markup\expat\XML_SetNotStandaloneHandler(parser := input_parser; handler := input_handler)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L657)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_efdc3dc869b1a84d).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_efdc3dc869b1a84d).
 
 - [`document\markup\XML_SetNotationDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61155)
 
@@ -951,11 +951,11 @@ Examples:
   document\markup\expat\XML_SetNotationDeclHandler(parser := input_parser; handler := input_handler)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L641)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_ce7de13d8d9cda3a).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_ce7de13d8d9cda3a).
 
 - [`document\markup\XML_SetParamEntityParsing`](../../docs/core_catalog/bindings/document.lm2#L61320)
 
@@ -965,11 +965,11 @@ Examples:
   document\markup\expat\XML_SetParamEntityParsing(parser := input_parser; parsing := input_parsing)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L921)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_62c9b326f1331e78).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_62c9b326f1331e78).
 
 - [`document\markup\XML_SetProcessingInstructionHandler`](../../docs/core_catalog/bindings/document.lm2#L61166)
 
@@ -979,11 +979,11 @@ Examples:
   document\markup\expat\XML_SetProcessingInstructionHandler(parser := input_parser; handler := input_handler)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L593)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_eabd178e02e3e11f).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_eabd178e02e3e11f).
 
 - [`document\markup\XML_SetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L61334)
 
@@ -993,11 +993,11 @@ Examples:
   document\markup\expat\XML_SetPropertyBool(parser := input_parser; property := input_property; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:1116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1116)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_f7993c84d3164ab8).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_f7993c84d3164ab8).
 
 - [`document\markup\XML_SetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L61362)
 
@@ -1007,11 +1007,11 @@ Examples:
   document\markup\expat\XML_SetPropertyDouble(parser := input_parser; property := input_property; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:1119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1119)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_47372c1b3b48b66b).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_47372c1b3b48b66b).
 
 - [`document\markup\XML_SetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L61348)
 
@@ -1021,11 +1021,11 @@ Examples:
   document\markup\expat\XML_SetPropertyUInt64(parser := input_parser; property := input_property; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:1122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1122)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_b64ff9a5959b8413).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_b64ff9a5959b8413).
 
 - [`document\markup\XML_SetReturnNSTriplet`](../../docs/core_catalog/bindings/document.lm2#L61543)
 
@@ -1035,11 +1035,11 @@ Examples:
   document\markup\expat\XML_SetReturnNSTriplet(parser := input_parser; do_nst := input_do_nst)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L702)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_1eeb86dc0a90d0ba).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_1eeb86dc0a90d0ba).
 
 - [`document\markup\XML_SetSkippedEntityHandler`](../../docs/core_catalog/bindings/document.lm2#L61177)
 
@@ -1049,11 +1049,11 @@ Examples:
   document\markup\expat\XML_SetSkippedEntityHandler(parser := input_parser; handler := input_handler)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L672)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_ffeabc04a4a77d5b).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_ffeabc04a4a77d5b).
 
 - [`document\markup\XML_SetStartCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L61188)
 
@@ -1063,11 +1063,11 @@ Examples:
   document\markup\expat\XML_SetStartCdataSectionHandler(parser := input_parser; start := input_start)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L604)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_08500afb4606471b).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_08500afb4606471b).
 
 - [`document\markup\XML_SetStartDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61212)
 
@@ -1077,11 +1077,11 @@ Examples:
   document\markup\expat\XML_SetStartDoctypeDeclHandler(parser := input_parser; start := input_start)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L630)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_854408799efbcc16).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_854408799efbcc16).
 
 - [`document\markup\XML_SetStartElementHandler`](../../docs/core_catalog/bindings/document.lm2#L61236)
 
@@ -1091,11 +1091,11 @@ Examples:
   document\markup\expat\XML_SetStartElementHandler(parser := input_parser; handler := input_handler)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L583)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_28d1d33903a48ba3).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_28d1d33903a48ba3).
 
 - [`document\markup\XML_SetStartNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61260)
 
@@ -1105,11 +1105,11 @@ Examples:
   document\markup\expat\XML_SetStartNamespaceDeclHandler(parser := input_parser; start := input_start)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L649)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_a8d752857e97365f).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_a8d752857e97365f).
 
 - [`document\markup\XML_SetUnknownEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L61286)
 
@@ -1119,11 +1119,11 @@ Examples:
   document\markup\expat\XML_SetUnknownEncodingHandler(parser := input_parser; handler := input_handler; encodingHandlerData := input_encodingHandlerData)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:676](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L676)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_ffa691af2a3a42cc).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_ffa691af2a3a42cc).
 
 - [`document\markup\XML_SetUserData`](../../docs/core_catalog/bindings/document.lm2#L61599)
 
@@ -1145,11 +1145,11 @@ Examples:
       XML_ParserFree(parser);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
   Источник: [expat.h:706](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L706) · [elements.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L86)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_80fe0daacd35fea2).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_80fe0daacd35fea2).
 
 - [`document\markup\XML_SetXmlDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61308)
 
@@ -1159,11 +1159,11 @@ Examples:
   document\markup\expat\XML_SetXmlDeclHandler(parser := input_parser; xmldecl := input_xmldecl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L250)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_ef0ebe7d44df20aa).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_ef0ebe7d44df20aa).
 
 - [`document\markup\XML_UseForeignDTD`](../../docs/core_catalog/bindings/document.lm2#L61017)
 
@@ -1173,11 +1173,11 @@ Examples:
   document\markup\expat\XML_UseForeignDTD(parser := input_parser; useDTD := input_useDTD)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:747](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L747)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_b343026eaf45adf0).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_b343026eaf45adf0).
 
 ### Позиции, ошибки и состояние разбора
 
@@ -1206,11 +1206,11 @@ Examples:
   return 0;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
   Источник: [expat.h:1035](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1035) · [elements.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L110)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_47aa5b7890ac2eb4).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_47aa5b7890ac2eb4).
 
 - [`document\markup\XML_ExpatVersion`](../../docs/core_catalog/bindings/document.lm2#L61712)
 
@@ -1220,11 +1220,11 @@ Examples:
   document\markup\expat\XML_ExpatVersion()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [expat.h:1039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1039)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_580f9c57f65d092f).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_580f9c57f65d092f).
 
 - [`document\markup\XML_ExpatVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L61696)
 
@@ -1234,21 +1234,21 @@ Examples:
   document\markup\expat\XML_ExpatVersionInfo()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [expat.h:1051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1051)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_0206c199f66d1c0f).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_0206c199f66d1c0f).
 
 - [`document\markup\XML_GetCurrentByteCount`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_3c8b73831a16ce0a)
 
-  DEPRECATED since Expat 2.9.0.
+  устарел с Expat 2.9.0.
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [xmlparse.c:2969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L2969) · [expat.h:987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L987)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_3c8b73831a16ce0a).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_3c8b73831a16ce0a).
 
 - [`document\markup\XML_GetCurrentByteCount64`](../../docs/core_catalog/bindings/document.lm2#L60910)
 
@@ -1258,21 +1258,21 @@ Examples:
   document\markup\expat\XML_GetCurrentByteCount64(parser := input_parser)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L989)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_fa19884b4c447a37).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_fa19884b4c447a37).
 
 - [`document\markup\XML_GetCurrentByteIndex`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_2e5126f02e2cb4ea)
 
-  DEPRECATED since Expat 2.9.0.
+  устарел с Expat 2.9.0.
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [xmlparse.c:2948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L2948) · [expat.h:979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L979)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_2e5126f02e2cb4ea).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_2e5126f02e2cb4ea).
 
 - [`document\markup\XML_GetCurrentByteIndex64`](../../docs/core_catalog/bindings/document.lm2#L60874)
 
@@ -1282,21 +1282,21 @@ Examples:
   document\markup\expat\XML_GetCurrentByteIndex64(parser := input_parser)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L980)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_dd08d162f8255bfd).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_dd08d162f8255bfd).
 
 - [`document\markup\XML_GetCurrentColumnNumber`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_8f61b7318e3fdeca)
 
-  DEPRECATED since Expat 2.9.0.
+  устарел с Expat 2.9.0.
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [xmlparse.c:3066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L3066) · [expat.h:976](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L976)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_8f61b7318e3fdeca).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_8f61b7318e3fdeca).
 
 - [`document\markup\XML_GetCurrentColumnNumber64`](../../docs/core_catalog/bindings/document.lm2#L60915)
 
@@ -1306,21 +1306,21 @@ Examples:
   document\markup\expat\XML_GetCurrentColumnNumber64(parser := input_parser)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L977)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_c03f745c58a8484e).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_c03f745c58a8484e).
 
 - [`document\markup\XML_GetCurrentLineNumber`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_1ad544854b5b006b)
 
-  DEPRECATED since Expat 2.9.0.
+  устарел с Expat 2.9.0.
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [xmlparse.c:3043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L3043) · [expat.h:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L973)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_1ad544854b5b006b).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_1ad544854b5b006b).
 
 - [`document\markup\XML_GetCurrentLineNumber64`](../../docs/core_catalog/bindings/document.lm2#L60920)
 
@@ -1342,11 +1342,11 @@ Examples:
   XML_ParserFree(parser);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
   Источник: [expat.h:974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L974) · [elements.c:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L109)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_34b7ef32abb4b031).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_34b7ef32abb4b031).
 
 - [`document\markup\XML_GetErrorCode`](../../docs/core_catalog/bindings/document.lm2#L60883)
 
@@ -1368,11 +1368,11 @@ Examples:
   return 0;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
   Источник: [expat.h:950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L950) · [elements.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L110)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_73a8f7b613882994).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_73a8f7b613882994).
 
 - [`document\markup\XML_GetParsingStatus`](../../docs/core_catalog/bindings/document.lm2#L61621)
 
@@ -1382,11 +1382,11 @@ Examples:
   document\markup\expat\XML_GetParsingStatus(parser := input_parser; status := input_status)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L868)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_e4b7490eea144f01).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_e4b7490eea144f01).
 
 <a id="example-capi_34b7ef32abb4b031"></a>
 #### Шаблон вызова: `document\markup\XML_GetCurrentLineNumber64`
@@ -1449,11 +1449,11 @@ Examples:
   main(void) {
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
   Источник: [expat.h:1014](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1014) · [element_declarations.c:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/element_declarations.c#L183)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_87474315b2bf15c3).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_87474315b2bf15c3).
 
 - [`document\markup\XML_GetBase`](../../docs/core_catalog/bindings/document.lm2#L60901)
 
@@ -1463,11 +1463,11 @@ Examples:
   document\markup\expat\XML_GetBase(parser := input_parser)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:761](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L761)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_373d980f444c88ae).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_373d980f444c88ae).
 
 - [`document\markup\XML_GetBuffer`](../../docs/core_catalog/bindings/document.lm2#L61554)
 
@@ -1489,11 +1489,11 @@ Examples:
     const size_t len = fread(buf, 1, BUFFER_SIZE, stdin);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
   Источник: [expat.h:793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L793) · [elements.c:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L90)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_bb3ecd4e78be4eec).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_bb3ecd4e78be4eec).
 
 - [`document\markup\XML_GetBuffer64`](../../docs/core_catalog/bindings/document.lm2#L61647)
 
@@ -1503,11 +1503,11 @@ Examples:
   document\markup\expat\XML_GetBuffer64(parser := input_parser; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L797)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_98c2d91e795620fc).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_98c2d91e795620fc).
 
 - [`document\markup\XML_GetIdAttributeIndex`](../../docs/core_catalog/bindings/document.lm2#L60929)
 
@@ -1517,21 +1517,21 @@ Examples:
   document\markup\expat\XML_GetIdAttributeIndex(parser := input_parser)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L779)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_85a480f05b1d394b).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_85a480f05b1d394b).
 
 - [`document\markup\XML_GetInputContext`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_bac70aff323f748c)
 
-  DEPRECATED since Expat 2.9.0.
+  устарел с Expat 2.9.0.
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [xmlparse.c:2998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L2998) · [expat.h:1003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1003)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_bac70aff323f748c).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_bac70aff323f748c).
 
 - [`document\markup\XML_GetInputContext64`](../../docs/core_catalog/bindings/document.lm2#L61635)
 
@@ -1541,11 +1541,11 @@ Examples:
   document\markup\expat\XML_GetInputContext64(parser := input_parser; offset := input_offset; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1005)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_dd8288bf54fed455).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_dd8288bf54fed455).
 
 - [`document\markup\XML_GetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L61376)
 
@@ -1555,11 +1555,11 @@ Examples:
   document\markup\expat\XML_GetPropertyBool(parser := input_parser; property := input_property; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:1107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1107)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_714bed509313ae45).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_714bed509313ae45).
 
 - [`document\markup\XML_GetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L61404)
 
@@ -1569,11 +1569,11 @@ Examples:
   document\markup\expat\XML_GetPropertyDouble(parser := input_parser; property := input_property; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:1110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1110)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_10a19c4c3251c35f).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_10a19c4c3251c35f).
 
 - [`document\markup\XML_GetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L61390)
 
@@ -1583,11 +1583,11 @@ Examples:
   document\markup\expat\XML_GetPropertyUInt64(parser := input_parser; property := input_property; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:1113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1113)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_165a7bd9809470a1).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_165a7bd9809470a1).
 
 - [`document\markup\XML_GetSpecifiedAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L60934)
 
@@ -1597,11 +1597,11 @@ Examples:
   document\markup\expat\XML_GetSpecifiedAttributeCount(parser := input_parser)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L770)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_7ecae66ef4559ba7).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_7ecae66ef4559ba7).
 
 - [`document\markup\XML_MemFree`](../../docs/core_catalog/bindings/document.lm2#L61589)
 
@@ -1611,27 +1611,27 @@ Examples:
   document\markup\expat\XML_MemFree(parser := input_parser; ptr := input_ptr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [expat.h:1027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1027)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_7704fc04908fea29).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_7704fc04908fea29).
 
 - [`document\markup\XML_MemMalloc`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_d7a9b4b51bc49ae8)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [expat.h:1020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1020)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_d7a9b4b51bc49ae8).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_d7a9b4b51bc49ae8).
 
 - [`document\markup\XML_MemRealloc`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_7bd378b9cde779d8)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [expat.h:1024](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1024)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_7bd378b9cde779d8).
+  [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_7bd378b9cde779d8).
 
 ### Текст, имена и операции над деревом
 
@@ -1643,7 +1643,7 @@ Examples:
 
 - [`document\markup\ezxml_attr`](../../docs/core_catalog/bindings/document.lm2#L61962)
 
-  returns the value of the requested tag attribute, or NULL if not found
+  возвращает значение запрошенного атрибута тега или NULL, если не найдено
 
   **Форма вызова:**
 
@@ -1651,15 +1651,15 @@ Examples:
   document\markup\ezxml\ezxml_attr(xml := input_xml; attr := input_attr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ezxml.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L75) · [ezxml.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L93)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_d40db43917262b03).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_d40db43917262b03).
 
 - [`document\markup\ezxml_cut`](../../docs/core_catalog/bindings/document.lm2#L61872)
 
-  removes a tag along with its subtags without freeing its memory
+  удаляет тег вместе с его подтегами, не освобождая его memory
 
   **Форма вызова:**
 
@@ -1667,15 +1667,15 @@ Examples:
   document\markup\ezxml\ezxml_cut(xml := input_xml)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ezxml.c:965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L965) · [ezxml.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L150)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_23e3cb58bf89e52b).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_23e3cb58bf89e52b).
 
 - [`document\markup\ezxml_error`](../../docs/core_catalog/bindings/document.lm2#L61882)
 
-  returns parser error message or empty string if none
+  возвращает сообщение об ошибке parser или пустую string, если ее нет
 
   **Форма вызова:**
 
@@ -1683,15 +1683,15 @@ Examples:
   document\markup\ezxml\ezxml_error(xml := input_xml)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ezxml.c:826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L826) · [ezxml.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L115)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_faee904cba24c597).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_faee904cba24c597).
 
 - [`document\markup\ezxml_free`](../../docs/core_catalog/bindings/document.lm2#L61901)
 
-  frees the memory allocated for an ezxml structure
+  освобождает memory, выделенную для structure ezxml
 
   **Форма вызова:**
 
@@ -1699,25 +1699,25 @@ Examples:
   document\markup\ezxml\ezxml_free(xml := input_xml)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ezxml.c:783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L783) · [ezxml.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L112)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_29727c81456c35c2).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_29727c81456c35c2).
 
 - [`document\markup\ezxml_get`](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_e15635c914c8e95e)
 
-  Traverses the ezxml sturcture to retrieve a specific subtag. Takes a variable length list of tag names and indexes. The argument list must be terminated by either an index of -1 or an empty string tag name. Example: title = ezxml_get(library, "shelf", 0, "book", 2, "title", -1); This retrieves the title of the 3rd book on the 1st shelf of library. Returns NULL if not found.
+  Обходит структуру ezxml для получения определенного вложенного тега. Принимает список имен и index тегов переменной длины. Список argument должен завершаться либо index -1, либо именем пустого строкового тега. Пример: title = ezxml_get(library, "shelf", 0, "book", 2, "title", -1); . Возвращает название третьей книги на первой полке библиотеки. Возвращает NULL, если не найдено.
 
-  **Форма вызова:** variadic arguments require a finite typed specialization
+  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [ezxml.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L96) · [ezxml.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L102)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_e15635c914c8e95e).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_e15635c914c8e95e).
 
 - [`document\markup\ezxml_idx`](../../docs/core_catalog/bindings/document.lm2#L62057)
 
-  Returns the Nth tag with the same name in the same section at the same depth or NULL if not found. An index of 0 returns the tag given.
+  Возвращает N-й тег с тем же именем в том же разделе на той же глубине или NULL, если он не найден. index 0 возвращает указанный тег.
 
   **Форма вызова:**
 
@@ -1725,15 +1725,15 @@ Examples:
   document\markup\ezxml\ezxml_idx(xml := input_xml; idx := input_idx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ezxml.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L67) · [ezxml.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L83)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_e808c9fb7010b0a3).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_e808c9fb7010b0a3).
 
 - [`document\markup\ezxml_insert`](../../docs/core_catalog/bindings/document.lm2#L61949)
 
-  inserts an existing tag into an ezxml structure
+  вставляет существующий тег в structure ezxml
 
   **Форма вызова:**
 
@@ -1741,15 +1741,15 @@ Examples:
   document\markup\ezxml\ezxml_insert(xml := input_xml; dest := input_dest; off := input_off)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ezxml.c:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L848) · [ezxml.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L153)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_6f2046823b043242).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_6f2046823b043242).
 
 - [`document\markup\ezxml_new`](../../docs/core_catalog/bindings/document.lm2#L61922)
 
-  returns a new empty ezxml structure with the given root tag name
+  возвращает новую пустую structure ezxml с заданным именем корневого тега
 
   **Форма вызова:**
 
@@ -1757,15 +1757,15 @@ Examples:
   document\markup\ezxml\ezxml_new(name := input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ezxml.c:833](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L833) · [ezxml.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L118)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_9bc2d779acaa09fb).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_9bc2d779acaa09fb).
 
 - [`document\markup\ezxml_pi`](../../docs/core_catalog/bindings/document.lm2#L61986)
 
-  returns a NULL terminated array of processing instructions for the given target
+  возвращает завершенный array инструкций обработки NULL для заданной цели
 
   **Форма вызова:**
 
@@ -1773,15 +1773,15 @@ Examples:
   document\markup\ezxml\ezxml_pi(xml := input_xml; target := input_target)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ezxml.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L122) · [ezxml.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L108)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_98090be0e798bf9f).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_98090be0e798bf9f).
 
 - [`document\markup\ezxml_set_attr`](../../docs/core_catalog/bindings/document.lm2#L62014)
 
-  Sets the given tag attribute or adds a new attribute if not found. A value of NULL will remove the specified attribute. Returns the tag given.
+  Устанавливает данный атрибут тега или добавляет новый атрибут, если он не найден. Значение NULL удалит указанный атрибут. Возвращает указанный тег.
 
   **Форма вызова:**
 
@@ -1789,15 +1789,15 @@ Examples:
   document\markup\ezxml\ezxml_set_attr(xml := input_xml; name := input_name; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ezxml.c:916](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L916) · [ezxml.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L139)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_de5b4a1fa60dd301).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_de5b4a1fa60dd301).
 
 - [`document\markup\ezxml_set_flag`](../../docs/core_catalog/bindings/document.lm2#L62043)
 
-  sets a flag for the given tag and returns the tag
+  устанавливает flag для данного тега и возвращает тег
 
   **Форма вызова:**
 
@@ -1805,15 +1805,15 @@ Examples:
   document\markup\ezxml\ezxml_set_flag(xml := input_xml; flag := input_flag)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ezxml.c:958](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L958) · [ezxml.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L147)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_bbe2b58e6c125af7).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_bbe2b58e6c125af7).
 
 - [`document\markup\ezxml_set_txt`](../../docs/core_catalog/bindings/document.lm2#L61998)
 
-  sets the character content for the given tag and returns the tag
+  устанавливает символьное содержимое для данного тега и возвращает тег
 
   **Форма вызова:**
 
@@ -1821,15 +1821,15 @@ Examples:
   document\markup\ezxml\ezxml_set_txt(xml := input_xml; txt := input_txt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ezxml.c:906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L906) · [ezxml.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L132)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_d1e703225cac16c7).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_d1e703225cac16c7).
 
 - [`document\markup\ezxml_toxml`](../../docs/core_catalog/bindings/document.lm2#L61892)
 
-  Converts an ezxml structure back to xml. Returns a string of xml data that must be freed.
+  Преобразует structure ezxml обратно в xml. Возвращает string данных XML, которую необходимо освободить.
 
   **Форма вызова:**
 
@@ -1837,15 +1837,15 @@ Examples:
   document\markup\ezxml\ezxml_toxml(xml := input_xml)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ezxml.c:743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L743) · [ezxml.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L104)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_3f78ca0b18a71760).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_3f78ca0b18a71760).
 
 - [`document\markup\md_html`](../../docs/core_catalog/bindings/document.lm2#L62314)
 
-  Render Markdown into HTML.
+  Преобразуйте Markdown в HTML.
 
   **Фрагмент исходного примера:**
 
@@ -1865,15 +1865,15 @@ Examples:
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Markdown из stdin или указанного файла.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Markdown из stdin или указанного файла.
 
   Источник: [md4c-html.h:43](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c-html.h#L43) · [md4c-html.h:59](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c-html.h#L59)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_md4c.md#method-capi_cc00007eea7cd145).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_md4c.ru.md#method-capi_cc00007eea7cd145).
 
 - [`document\markup\yxml_eof`](../../docs/core_catalog/bindings/document.lm2#L62392)
 
-  May be called after the last character has been given to yxml_parse(). Returns YXML_OK if the XML document is valid, YXML_EEOF otherwise. Using this function isn't really necessary, but can be used to detect documents that don't end correctly. In particular, an error is returned when the XML document did not contain a (complete) root element, or when the document ended while in a comment or processing instruction.
+  Может вызываться после того, как в yxml_parse() был передан последний символ. Возвращает YXML_OK, если документ XML действителен, и YXML_EEOF в противном случае. Использование этой function на самом деле не обязательно, но ее можно использовать для обнаружения документов, которые заканчиваются неправильно. В частности, возвращается ошибка, когда документ XML не содержит (полный) корневой элемент или когда документ заканчивается в комментарии или инструкции обработки.
 
   **Форма вызова:**
 
@@ -1881,11 +1881,11 @@ Examples:
   document\markup\yxml\yxml_eof(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yxml.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L137) · [yxml.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L143)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_yxml.md#method-capi_23a6863cfadd7c26).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_yxml.ru.md#method-capi_23a6863cfadd7c26).
 
 - [`document\markup\yxml_init`](../../docs/core_catalog/bindings/document.lm2#L62378)
 
@@ -1895,15 +1895,15 @@ Examples:
   document\markup\yxml\yxml_init(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yxml.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L131)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_yxml.md#method-capi_9ebfdf3b6695c6fa).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_yxml.ru.md#method-capi_9ebfdf3b6695c6fa).
 
 - [`document\markup\yxml_symlen`](../../docs/core_catalog/bindings/document.lm2#L62353)
 
-  Returns the length of the element name (x->elem), attribute name (x->attr), or PI name (x->pi). This function should ONLY be used directly after the YXML_ELEMSTART, YXML_ATTRSTART or YXML_PISTART (respectively) tokens have been returned by yxml_parse(), calling this at any other time may not give the correct results. This function should also NOT be used on strings other than x->elem, x->attr or x->pi.
+  Возвращает длину имени элемента (x->elem), имени атрибута (x->attr) или имени PI (x->pi). Эту function следует использовать только непосредственно после того, как token YXML_ELEMSTART, YXML_ATTRSTART  или YXML_PISTART (соответственно) были возвращены function yxml_parse(), вызов ее в любое другое время может не дать правильных результатов. Эту function также не следует использовать для string, отличных от x->elem, x->attr или x->pi.
 
   **Форма вызова:**
 
@@ -1911,11 +1911,11 @@ Examples:
   document\markup\yxml\yxml_symlen(x := input_x; s := input_s)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yxml.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L150) · [yxml.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L156)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_yxml.md#method-capi_0a12629201f8dfec).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_yxml.ru.md#method-capi_0a12629201f8dfec).
 
 <a id="example-capi_d40db43917262b03"></a>
 #### Шаблон вызова: `document\markup\ezxml_attr`
@@ -1993,7 +1993,7 @@ Gumbo различает исходное написание тега и нор�
 
 - [`document\markup\gumbo_destroy_output`](../../docs/core_catalog/bindings/document.lm2#L62216)
 
-  Release the memory used for the parse tree & parse errors.
+  Освободите memory, используемую для дерева разбора и ошибок синтаксического анализа.
 
   **Фрагмент исходного примера:**
 
@@ -2008,15 +2008,15 @@ Gumbo различает исходное написание тега и нор�
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: HTML-файл пользователя.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: HTML-файл пользователя.
 
   Источник: [gumbo.h:664](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L664) · [gumbo.h:665](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L665)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_be734616003b04fd).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_be734616003b04fd).
 
 - [`document\markup\gumbo_get_attribute`](../../docs/core_catalog/bindings/document.lm2#L62230)
 
-  Given a vector of GumboAttributes, look up the one with the specified name and return it, or NULL if no such attribute exists. This uses a case-insensitive match, as HTML is case-insensitive.
+  Учитывая вектор GumboAttributes, найдите тот, который имеет указанное имя, и верните его или NULL, если такого атрибута не существует. При этом используется совпадение без учета регистра, поскольку HTML не учитывает регистр.
 
   **Форма вызова:**
 
@@ -2024,15 +2024,15 @@ Gumbo различает исходное написание тега и нор�
   document\markup\gumbo\gumbo_get_attribute(attrs := input_attrs; name := input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [gumbo.h:280](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L280) · [gumbo.h:285](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L285)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_ae6679635bb5e163).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_ae6679635bb5e163).
 
 - [`document\markup\gumbo_normalize_svg_tagname`](../../docs/core_catalog/bindings/document.lm2#L62166)
 
-  Fixes the case of SVG elements that are not all lowercase. http://www.whatwg.org/specs/web-apps/current-work/multipage/tree-construction.html#parsing-main-inforeign This is not done at parse time because there's no place to store a mutated tag name. tag_name is an enum (which will be TAG_UNKNOWN for most SVG tags without special handling), while original_tag_name is a pointer into the original buffer. Instead, we provide this helper function that clients can use to rename SVG tags as appropriate. Returns the case-normalized SVG tagname if a replacement is found, or NULL if no normalization is called for. The return value is static data and owned by the library.
+  Исправляет регистр элементов SVG, которые не все написаны строчными буквами. http://www.whatwg.org/specs/web-apps/current-work/multipage/tree-construction.html#parsing-main-inforeign Это не делается во время анализа, поскольку нет места для хранения измененного имени тега. tag_name — это перечисление (которое будет TAG_UNKNOWN для большинства тегов SVG без специальной обработки), а original_tag_name — pointer на исходный buffer. Вместо этого мы предоставляем эту вспомогательную function, которую клиенты могут использовать для переименования тегов SVG по мере необходимости. Возвращает тэг SVG с нормализацией регистра, если найдена замена, или NULL, если нормализация не требуется. return value — это статические данные, принадлежащие библиотеке.
 
   **Форма вызова:**
 
@@ -2040,15 +2040,15 @@ Gumbo различает исходное написание тега и нор�
   document\markup\gumbo\gumbo_normalize_svg_tagname(tagname := input_tagname)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [gumbo.h:186](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L186) · [gumbo.h:198](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L198)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_dd70a688154d68a9).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_dd70a688154d68a9).
 
 - [`document\markup\gumbo_normalized_tagname`](../../docs/core_catalog/bindings/document.lm2#L62133)
 
-  Returns the normalized (usually all-lowercased, except for foreign content) tag name for an GumboTag enum. Return value is static data owned by the library.
+  Возвращает нормализованное имя тега (обычно в нижнем регистре, за исключением внешнего контента) для перечисления GumboTag. return value — это статические данные, принадлежащие библиотеке.
 
   **Форма вызова:**
 
@@ -2056,15 +2056,15 @@ Gumbo различает исходное написание тега и нор�
   document\markup\gumbo\gumbo_normalized_tagname(tag := input_tag)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [gumbo.h:167](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L167) · [gumbo.h:172](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L172)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_0e1e4b31c44256f7).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_0e1e4b31c44256f7).
 
 - [`document\markup\gumbo_string_equals`](../../docs/core_catalog/bindings/document.lm2#L62146)
 
-  Compares two GumboStringPieces, and returns true if they're equal or false otherwise.
+  Сравнивает два GumboStringPieces и возвращает true, если они равны, или false в противном случае.
 
   **Форма вызова:**
 
@@ -2072,15 +2072,15 @@ Gumbo различает исходное написание тега и нор�
   document\markup\gumbo\gumbo_string_equals(str1 := input_str1; str2 := input_str2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [gumbo.h:99](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L99) · [gumbo.h:103](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L103)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_cafcbfab56552dae).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_cafcbfab56552dae).
 
 - [`document\markup\gumbo_string_equals_ignore_case`](../../docs/core_catalog/bindings/document.lm2#L62153)
 
-  Compares two GumboStringPieces ignoring case, and returns true if they're equal or false otherwise.
+  Сравнивает два GumboStringPieces, игнорируя регистр, и возвращает true, если они равны, или false в противном случае.
 
   **Форма вызова:**
 
@@ -2088,15 +2088,15 @@ Gumbo различает исходное написание тега и нор�
   document\markup\gumbo\gumbo_string_equals_ignore_case(str1 := input_str1; str2 := input_str2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [gumbo.h:106](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L106) · [gumbo.h:110](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L110)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_b28737df7f011191).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_b28737df7f011191).
 
 - [`document\markup\gumbo_tag_enum`](../../docs/core_catalog/bindings/document.lm2#L62189)
 
-  Converts a tag name string (which may be in upper or mixed case) to a tag enum. The `tag` version expects `tagname` to be NULL-terminated
+  Преобразует string имени тега (которая может быть в верхнем или смешанном регистре) в перечисление тегов. Версия `tag` предполагает, что `tagname` будет завершаться NULL.
 
   **Форма вызова:**
 
@@ -2104,15 +2104,15 @@ Gumbo различает исходное написание тега и нор�
   document\markup\gumbo\gumbo_tag_enum(tagname := input_tagname)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [gumbo.h:200](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L200) · [gumbo.h:204](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L204)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_1e16ec3fea535930).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_1e16ec3fea535930).
 
 - [`document\markup\gumbo_tag_from_original_text`](../../docs/core_catalog/bindings/document.lm2#L62269)
 
-  Extracts the tag name from the original_text field of an element or token by stripping off </> characters and attributes and adjusting the passed-in GumboStringPiece appropriately. The tag name is in the original case and shares a buffer with the original text, to simplify memory management. Behavior is undefined if a string-piece that doesn't represent an HTML tag (<tagname> or </tagname>) is passed in. If the string piece is completely empty (NULL data pointer), then this function will exit successfully as a no-op.
+  Извлекает имя тега из field original_text элемента или token, удаляя символы </> и атрибуты и соответствующим образом корректируя переданный GumboStringPiece. Имя тега указано в исходном регистре и использует общий buffer с исходным текстом, чтобы упростить управление memory. Поведение не определено, если передается фрагмент string, который не представляет тег HTML (<tagname> или </tagname>). Если фрагмент string полностью пуст (pointer данных NULL), то эта function успешно завершится как недействующая.
 
   **Форма вызова:**
 
@@ -2120,11 +2120,11 @@ Gumbo различает исходное написание тега и нор�
   document\markup\gumbo\gumbo_tag_from_original_text(text := input_text)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [gumbo.h:174](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L174) · [gumbo.h:184](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L184)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_7888b70b8f37675f).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_7888b70b8f37675f).
 
 - [`document\markup\gumbo_tagn_enum`](../../docs/core_catalog/bindings/document.lm2#L62242)
 
@@ -2134,15 +2134,15 @@ Gumbo различает исходное написание тега и нор�
   document\markup\gumbo\gumbo_tagn_enum(tagname := input_tagname; length := input_length)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [gumbo.h:205](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L205)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_b63b50c074d02711).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_b63b50c074d02711).
 
 - [`document\markup\gumbo_vector_index_of`](../../docs/core_catalog/bindings/document.lm2#L62256)
 
-  Returns the first index at which an element appears in this vector (testing by pointer equality), or -1 if it never does.
+  Возвращает первый index, по которому элемент появляется в этом векторе (проверка на равенство pointer), или -1, если он никогда не появляется.
 
   **Форма вызова:**
 
@@ -2150,11 +2150,11 @@ Gumbo различает исходное написание тега и нор�
   document\markup\gumbo\gumbo_vector_index_of(vector := input_vector; element := input_element)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [gumbo.h:138](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L138) · [gumbo.h:142](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L142)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_2671948aec07e0bd).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_2671948aec07e0bd).
 
 <a id="example-capi_cafcbfab56552dae"></a>
 ### Шаблон вызова: `document\markup\gumbo_string_equals`

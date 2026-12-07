@@ -1,0 +1,1398 @@
+# numeric_extra:libfixmath — справка по методам
+
+Закреплённая версия исходников: `snapshot aa19cbf9142c`. Лицензия: MIT.
+
+После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+
+<a id="method-capi_f581149da0d44ac4"></a>
+## `fix16_abs`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `x` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+static inline fix16_t fix16_abs ( fix16_t x )
+```
+
+Макрос для определения константных значений fix16_t. Вышеуказанные function нельзя использовать, например. инициализаторы глобальных переменных, и их имена также довольно длинные. Этот макрос полезен для констант, связанных с кодом, например. F16(1.234).
+
+Обратите внимание, что argument вычисляется несколько раз, и в противном случае его следует использовать только для постоянных значений. Для преобразований во время выполнения используйте приведенные выше function.
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_abs(x := input_x)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:95](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L95) · [fix16.h:106](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L106)
+
+
+<a id="method-capi_6054a6a29935a63c"></a>
+## `fix16_acos`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `inValue` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+extern fix16_t fix16_acos ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
+```
+
+Возвращает арккосинус заданного fix16_t.
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_acos(inValue := input_inValue)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:188](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L188) · [fix16.h:190](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L190)
+
+
+<a id="method-capi_be05e5e850bf4240"></a>
+## `fix16_add`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `a` | `fix16_t` | Параметр исходного C-объявления. |
+| `b` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+extern fix16_t fix16_add ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
+```
+
+Вычитание и сложение с обнаружением переполнения. Версии без обнаружения переполнения встроены в заголовок.
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_add(a := input_a; b := input_b)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.c:5](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.c#L5) · [fix16.h:127](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L127)
+
+
+<a id="method-capi_30833f9368e6b123"></a>
+## `fix16_asin`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `inValue` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+extern fix16_t fix16_asin ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
+```
+
+Возвращает арксинус заданного fix16_t.
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_asin(inValue := input_inValue)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:184](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L184) · [fix16.h:186](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L186)
+
+
+<a id="method-capi_2eb2d97760baedd6"></a>
+## `fix16_atan`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `inValue` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+extern fix16_t fix16_atan ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
+```
+
+Возвращает арктангенс заданного fix16_t.
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_atan(inValue := input_inValue)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:192](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L192) · [fix16.h:194](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L194)
+
+
+<a id="method-capi_faa89674796e4407"></a>
+## `fix16_atan2`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `inY` | `fix16_t` | Параметр исходного C-объявления. |
+| `inX` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+extern fix16_t fix16_atan2 ( fix16_t inY , fix16_t inX ) FIXMATH_FUNC_ATTRS
+```
+
+Возвращает арктангенс inY/inX..
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_atan2(inY := input_inY; inX := input_inX)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:196](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L196) · [fix16.h:198](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L198)
+
+
+<a id="method-capi_5c0074ee8322ff16"></a>
+## `fix16_ceil`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `x` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+static inline fix16_t fix16_ceil ( fix16_t x )
+```
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_ceil(x := input_x)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:110](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L110)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_bfe4e31e1a1a5f32"></a>
+## `fix16_clamp`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `x` | `fix16_t` | Параметр исходного C-объявления. |
+| `lo` | `fix16_t` | Параметр исходного C-объявления. |
+| `hi` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+static inline fix16_t fix16_clamp ( fix16_t x , fix16_t lo , fix16_t hi )
+```
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_clamp(x := input_x; lo := input_lo; hi := input_hi)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:116](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L116)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_f2280b5d9af141f7"></a>
+## `fix16_cos`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `inAngle` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+extern fix16_t fix16_cos ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
+```
+
+Возвращает косинус заданного fix16_t.
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_cos(inAngle := input_inAngle)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:176](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L176) · [fix16.h:178](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L178)
+
+
+<a id="method-capi_4ced96fa229099f7"></a>
+## `fix16_deg_to_rad`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `degrees` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+static inline fix16_t fix16_deg_to_rad ( fix16_t degrees )
+```
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_deg_to_rad(degrees := input_degrees)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:205](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L205)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_472d068a83364174"></a>
+## `fix16_div`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `inArg0` | `fix16_t` | Параметр исходного C-объявления. |
+| `inArg1` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+extern fix16_t fix16_div ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
+```
+
+Делит первое заданное значение fix16_t на второе и возвращает результат.
+
+Альтернативная реализация 32-bit fix16_div. Самый быстрый, например. Атмел AVR.
+При этом деление выполняется вручную и поэтому подходит для процессоров, у которых нет аппаратного разделения.
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_div(inArg0 := input_inArg0; inArg1 := input_inArg1)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.c:374](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.c#L374) · [fix16.h:140](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L140) · [fix16.h:142](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L142)
+
+
+<a id="method-capi_e5be00fd202178d4"></a>
+## `fix16_exp`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `inValue` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+extern fix16_t fix16_exp ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
+```
+
+Возвращает показатель степени (e^) заданного fix16_t.
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_exp(inValue := input_inValue)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:219](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L219) · [fix16.h:221](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L221)
+
+
+<a id="method-capi_c3a4ffc35ab3cc8a"></a>
+## `fix16_floor`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `x` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+static inline fix16_t fix16_floor ( fix16_t x )
+```
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_floor(x := input_x)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:108](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L108)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_0b74335b08296221"></a>
+## `fix16_from_dbl`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `a` | `double` | Параметр исходного C-объявления. |
+
+```c
+static inline fix16_t fix16_from_dbl ( double a )
+```
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_from_dbl(a := input_a)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:85](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L85)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_cb945eb05321070c"></a>
+## `fix16_from_float`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `a` | `float` | Параметр исходного C-объявления. |
+
+```c
+static inline fix16_t fix16_from_float ( float a )
+```
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_from_float(a := input_a)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:76](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L76)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_cd4c00569622717f"></a>
+## `fix16_from_int`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `a` | `int` | Параметр исходного C-объявления. |
+
+```c
+static inline fix16_t fix16_from_int ( int a )
+```
+
+function преобразования между fix16_t и float/integer. Они встроены, чтобы позволить compiler оптимизировать постоянные числа.
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_from_int(a := input_a)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:54](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L54) · [fix16.h:57](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L57)
+
+
+<a id="method-capi_98f8c7b426021d21"></a>
+## `fix16_from_str`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `buf` | `const char *` | Параметр исходного C-объявления. |
+
+```c
+extern fix16_t fix16_from_str ( const char * buf )
+```
+
+Преобразовать string в значение fix16_t. Игнорирует пробелы в начале и конце. Возвращает fix16_overflow, если значение слишком велико или имеются мусорные символы.
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_from_str(buf := input_buf)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:240](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L240) · [fix16.h:244](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L244)
+
+
+<a id="method-capi_55ece7578072760e"></a>
+## `fix16_lerp16`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `inArg0` | `fix16_t` | Параметр исходного C-объявления. |
+| `inArg1` | `fix16_t` | Параметр исходного C-объявления. |
+| `inFract` | `uint16_t` | Параметр исходного C-объявления. |
+
+```c
+extern fix16_t fix16_lerp16 ( fix16_t inArg0 , fix16_t inArg1 , uint16_t inFract ) FIXMATH_FUNC_ATTRS
+```
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_lerp16(inArg0 := input_inArg0; inArg1 := input_inArg1; inFract := input_inFract)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:163](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L163)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_5dcf640c7bc03370"></a>
+## `fix16_lerp32`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `inArg0` | `fix16_t` | Параметр исходного C-объявления. |
+| `inArg1` | `fix16_t` | Параметр исходного C-объявления. |
+| `inFract` | `uint32_t` | Параметр исходного C-объявления. |
+
+```c
+extern fix16_t fix16_lerp32 ( fix16_t inArg0 , fix16_t inArg1 , uint32_t inFract ) FIXMATH_FUNC_ATTRS
+```
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_lerp32(inArg0 := input_inArg0; inArg1 := input_inArg1; inFract := input_inFract)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:164](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L164)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_6a73e0cff94b57dd"></a>
+## `fix16_lerp8`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `inArg0` | `fix16_t` | Параметр исходного C-объявления. |
+| `inArg1` | `fix16_t` | Параметр исходного C-объявления. |
+| `inFract` | `uint8_t` | Параметр исходного C-объявления. |
+
+```c
+extern fix16_t fix16_lerp8 ( fix16_t inArg0 , fix16_t inArg1 , uint8_t inFract ) FIXMATH_FUNC_ATTRS
+```
+
+Возвращает линейную интерполяцию: (inArg0 * (1 - inFract)) + (inArg1 * inFract)
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_lerp8(inArg0 := input_inArg0; inArg1 := input_inArg1; inFract := input_inFract)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:160](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L160) · [fix16.h:162](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L162)
+
+
+<a id="method-capi_bd92956fb2a056d2"></a>
+## `fix16_log`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `inValue` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+extern fix16_t fix16_log ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
+```
+
+Возвращает натуральный логарифм заданного значения fix16_t.
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_log(inValue := input_inValue)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:223](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L223) · [fix16.h:225](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L225)
+
+
+<a id="method-capi_ea6f20bd7953971d"></a>
+## `fix16_log2`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `x` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+extern fix16_t fix16_log2 ( fix16_t x ) FIXMATH_FUNC_ATTRS
+```
+
+Возвращает базовый логарифм 2 заданного fix16_t.
+
+вычисляет базу журнала входных данных 2.
+Обратите внимание, что отрицательные входные данные недействительны! (вернёт fix16_overflow, поскольку исключений нет)
+
+т. е. 2 к выходной мощности = входной.
+Это эквивалентно function log или ln, за исключением того, что вместо базы 10 или базы e используется база 2.
+Это полезно, поскольку подобные двоичные вещи легко вычисляются двоичными устройствами, такими как современные микропроцессоры.
+
+Это можно использовать как вспомогательную function для вычисления степеней с нецелыми степенями и/или основаниями.
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_log2(x := input_x)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16_exp.c:167](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16_exp.c#L167) · [fix16.h:227](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L227) · [fix16.h:229](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L229)
+
+
+<a id="method-capi_f1fe33966d5d494f"></a>
+## `fix16_max`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `x` | `fix16_t` | Параметр исходного C-объявления. |
+| `y` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+static inline fix16_t fix16_max ( fix16_t x , fix16_t y )
+```
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_max(x := input_x; y := input_y)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:114](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L114)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_b5ca9808dbb2600b"></a>
+## `fix16_min`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `x` | `fix16_t` | Параметр исходного C-объявления. |
+| `y` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+static inline fix16_t fix16_min ( fix16_t x , fix16_t y )
+```
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_min(x := input_x; y := input_y)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:112](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L112)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_498a72045e026dfe"></a>
+## `fix16_mod`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `x` | `fix16_t` | Параметр исходного C-объявления. |
+| `y` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+extern fix16_t fix16_mod ( fix16_t x , fix16_t y ) FIXMATH_FUNC_ATTRS
+```
+
+Делит первое заданное значение fix16_t на второе и возвращает результат.
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_mod(x := input_x; y := input_y)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:154](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L154) · [fix16.h:156](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L156)
+
+
+<a id="method-capi_dd1cc40a9a41698c"></a>
+## `fix16_mul`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `inArg0` | `fix16_t` | Параметр исходного C-объявления. |
+| `inArg1` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+extern fix16_t fix16_mul ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
+```
+
+Умножает два заданных значения fix16_t и возвращает результат.
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_mul(inArg0 := input_inArg0; inArg1 := input_inArg1)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:136](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L136) · [fix16.h:138](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L138)
+
+
+<a id="method-capi_0b3b143c38652344"></a>
+## `fix16_rad_to_deg`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `radians` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+static inline fix16_t fix16_rad_to_deg ( fix16_t radians )
+```
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_rad_to_deg(radians := input_radians)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:201](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L201)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_42c3fc7a50803630"></a>
+## `fix16_sadd`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `a` | `fix16_t` | Параметр исходного C-объявления. |
+| `b` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+extern fix16_t fix16_sadd ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
+```
+
+Насыщающая арифметика
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_sadd(a := input_a; b := input_b)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.c:39](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.c#L39) · [fix16.h:130](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L130) · [fix16.h:131](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L131)
+
+
+<a id="method-capi_3767905c9b5ab296"></a>
+## `fix16_sdiv`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `inArg0` | `fix16_t` | Параметр исходного C-объявления. |
+| `inArg1` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+extern fix16_t fix16_sdiv ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
+```
+
+Выполняет насыщенное деление (с защитой от переполнения) первого fix16_t на второе и возвращает результат.
+
+Обертка вокруг fix16_div для добавления насыщающей арифметики.
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_sdiv(inArg0 := input_inArg0; inArg1 := input_inArg1)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.c:458](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.c#L458) · [fix16.h:149](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L149) · [fix16.h:151](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L151)
+
+
+<a id="method-capi_fec4d45ce59e88c5"></a>
+## `fix16_sin`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `inAngle` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+extern fix16_t fix16_sin ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
+```
+
+Возвращает синус заданного fix16_t.
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_sin(inAngle := input_inAngle)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:172](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L172) · [fix16.h:174](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L174)
+
+
+<a id="method-capi_e120abc61c965d4c"></a>
+## `fix16_sin_parabola`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `inAngle` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+extern fix16_t fix16_sin_parabola ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
+```
+
+Возвращает синус заданного fix16_t.
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_sin_parabola(inAngle := input_inAngle)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:168](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L168) · [fix16.h:170](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L170)
+
+
+<a id="method-capi_5ead741d9d33ef88"></a>
+## `fix16_slog2`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `x` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+extern fix16_t fix16_slog2 ( fix16_t x ) FIXMATH_FUNC_ATTRS
+```
+
+Возвращает насыщенный логарифм 2 по основанию заданного fix16_t.
+
+Это оболочка для fix16_log2, реализующая арифметику насыщения.
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_slog2(x := input_x)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16_exp.c:201](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16_exp.c#L201) · [fix16.h:231](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L231) · [fix16.h:233](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L233)
+
+
+<a id="method-capi_18cdc5209b5d00e9"></a>
+## `fix16_smul`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `inArg0` | `fix16_t` | Параметр исходного C-объявления. |
+| `inArg1` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+extern fix16_t fix16_smul ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
+```
+
+Выполняет насыщенное умножение (с защитой от переполнения) двух данных fix16_t и возвращает результат.
+
+Обертка вокруг fix16_mul для добавления насыщающей арифметики.
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_smul(inArg0 := input_inArg0; inArg1 := input_inArg1)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.c:257](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.c#L257) · [fix16.h:145](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L145) · [fix16.h:147](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L147)
+
+
+<a id="method-capi_0516cccff336be1e"></a>
+## `fix16_sq`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `x` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+static inline fix16_t fix16_sq ( fix16_t x )
+```
+
+Возвращает квадрат заданного fix16_t.
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_sq(x := input_x)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:214](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L214) · [fix16.h:216](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L216)
+
+
+<a id="method-capi_160cee2b171c190d"></a>
+## `fix16_sqrt`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `inValue` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+extern fix16_t fix16_sqrt ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
+```
+
+Возвращает квадратный корень из заданного значения fix16_t.
+
+Алгоритм квадратного корня напрямую взят из http://en.wikipedia.org/wiki/Methods_of_computing_square_roots#Binary_numeral_system_.28base_2.29. Важным отличием является то, что он разделен на две части, чтобы использовать только 32-битовые операции.
+
+Обратите внимание, что для отрицательных чисел мы возвращаем -sqrt(-inValue).
+Не уверен, что кто-то полагается на такое поведение, но пока не собираюсь его нарушать. В целом это не сильно замедляет код.
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_sqrt(inValue := input_inValue)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16_sqrt.c:3](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16_sqrt.c#L3) · [fix16.h:210](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L210) · [fix16.h:212](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L212)
+
+
+<a id="method-capi_c0e4bdc947968493"></a>
+## `fix16_ssub`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `a` | `fix16_t` | Параметр исходного C-объявления. |
+| `b` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+extern fix16_t fix16_ssub ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
+```
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_ssub(a := input_a; b := input_b)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:132](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L132)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_0844185161ffa34f"></a>
+## `fix16_sub`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `a` | `fix16_t` | Параметр исходного C-объявления. |
+| `b` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+extern fix16_t fix16_sub ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
+```
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_sub(a := input_a; b := input_b)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:128](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L128)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_8627d20720866ff6"></a>
+## `fix16_tan`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `inAngle` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+extern fix16_t fix16_tan ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
+```
+
+Возвращает тангенс заданного fix16_t.
+
+**Native result:** `fix16_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_tan(inAngle := input_inAngle)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:180](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L180) · [fix16.h:182](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L182)
+
+
+<a id="method-capi_c269317eb1c9bd72"></a>
+## `fix16_to_dbl`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `a` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+static inline double fix16_to_dbl ( fix16_t a )
+```
+
+**Native result:** `double`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_to_dbl(a := input_a)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:59](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L59)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_1dd2bf772f44f74d"></a>
+## `fix16_to_float`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `a` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+static inline float fix16_to_float ( fix16_t a )
+```
+
+**Native result:** `float`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_to_float(a := input_a)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:58](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L58)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_52b512171b319b92"></a>
+## `fix16_to_int`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `a` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+static inline int fix16_to_int ( fix16_t a )
+```
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_to_int(a := input_a)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:61](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L61)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_1cde697f21d1a5fd"></a>
+## `fix16_to_str`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `fix16_t` | Параметр исходного C-объявления. |
+| `buf` | `char *` | Параметр исходного C-объявления. |
+| `decimals` | `int` | Параметр исходного C-объявления. |
+
+```c
+extern void fix16_to_str ( fix16_t value , char * buf , int decimals )
+```
+
+Преобразуйте значение fix16_t в string. Требуемая длина buffer для самых больших значений — 13 byte.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix16_to_str(value := input_value; buf := input_buf; decimals := input_decimals)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:235](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L235) · [fix16.h:238](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L238)
+
+
+<a id="method-capi_1a4383b698cc066d"></a>
+## `fix_abs`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `in` | `fix16_t` | Параметр исходного C-объявления. |
+
+```c
+static inline uint32_t fix_abs ( fix16_t in )
+```
+
+**Native result:** `uint32_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fix_abs(in := input_in)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fix16.h:246](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L246)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_618bdcb3cef9e74d"></a>
+## `fract32_create`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `inNumerator` | `uint32_t` | unsigned integer числитель |
+| `inDenominator` | `uint32_t` | unsigned integer знаменатель |
+
+```c
+extern fract32_t fract32_create ( uint32_t inNumerator , uint32_t inDenominator )
+```
+
+Создает дробь, используя integer без знака.
+
+**Результат:** дробь, используя заданные числитель и знаменатель
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fract32_create(inNumerator := input_inNumerator; inDenominator := input_inDenominator)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fract32.h:17](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fract32.h#L17) · [fract32.h:22](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fract32.h#L22)
+
+
+<a id="method-capi_2ba7596543c72b46"></a>
+## `fract32_invert`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `inFract` | `fract32_t` | Параметр исходного C-объявления. |
+
+```c
+extern fract32_t fract32_invert ( fract32_t inFract )
+```
+
+Инвертирует заданную дробь, меняя местами числитель и знаменатель.
+
+**Native result:** `fract32_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fract32_invert(inFract := input_inFract)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fract32.h:24](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fract32.h#L24) · [fract32.h:26](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fract32.h#L26)
+
+
+<a id="method-capi_c700a5e255bdb3df"></a>
+## `fract32_smul`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `inVal` | `int32_t` | Параметр исходного C-объявления. |
+| `inFract` | `fract32_t` | Параметр исходного C-объявления. |
+
+```c
+extern int32_t fract32_smul ( int32_t inVal , fract32_t inFract )
+```
+
+Выполняет насыщенное (с защитой от переполнения) умножение двух заданных дробей и возвращает результат в виде integer со знаком.
+
+**Native result:** `int32_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fract32_smul(inVal := input_inVal; inFract := input_inFract)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fract32.h:33](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fract32.h#L33) · [fract32.h:35](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fract32.h#L35)
+
+
+<a id="method-capi_3bb07d635308c741"></a>
+## `fract32_usmul`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `inVal` | `uint32_t` | Параметр исходного C-объявления. |
+| `inFract` | `fract32_t` | Параметр исходного C-объявления. |
+
+```c
+extern uint32_t fract32_usmul ( uint32_t inVal , fract32_t inFract )
+```
+
+Выполняет unsigned насыщенное умножение (с защитой от переполнения) двух заданных дробей и возвращает результат в виде integer без знака.
+
+**Native result:** `uint32_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\fract32_usmul(inVal := input_inVal; inFract := input_inFract)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [fract32.h:29](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fract32.h#L29) · [fract32.h:31](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fract32.h#L31)
+
+
+<a id="method-capi_f94f26a077d4e61b"></a>
+## `uint32_log2`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `inVal` | `uint32_t` | Параметр исходного C-объявления. |
+
+```c
+extern uint32_t uint32_log2 ( uint32_t inVal )
+```
+
+Выполняет unsigned log-base2 для указанного integer без знака и возвращает результат.
+
+**Native result:** `uint32_t`.
+
+**Форма вызова:**
+
+```lm2
+number\fixed\libfixmath\uint32_log2(inVal := input_inVal)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [uint32.h:15](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/uint32.h#L15) · [uint32.h:17](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/uint32.h#L17)

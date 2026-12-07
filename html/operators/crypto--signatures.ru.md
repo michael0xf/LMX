@@ -36,11 +36,11 @@
   crypto\libsodium\crypto_core_ed25519_add(r := input_r; p := input_p; q := input_q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_core_ed25519.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L36)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_1edd54cdf12b2223).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_1edd54cdf12b2223).
 
 - [`crypto\crypto_core_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6585)
 
@@ -50,11 +50,11 @@
   crypto\libsodium\crypto_core_ed25519_bytes()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [crypto_core_ed25519.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L13)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4e7670a67d0de050).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_4e7670a67d0de050).
 
 - [`crypto\crypto_core_ed25519_from_hash`](../../docs/core_catalog/bindings/crypto.lm2#L3516)
 
@@ -66,15 +66,15 @@
   crypto\libsodium\crypto_core_ed25519_from_hash(p := input_p; h := input_h)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_ed25519.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_core/ed25519/core_ed25519.c#L73) · [crypto_core_ed25519.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L54)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6e339f142f3fe12b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_6e339f142f3fe12b).
 
 - [`crypto\crypto_core_ed25519_from_uniform`](../../docs/core_catalog/bindings/crypto.lm2#L3540)
 
-  Removal notice: this function is undocumented and has been marked as deprecated since 2019. It will be removed. Bindings should not refer to it.
+  Уведомление об удалении: эта function недокументирована и помечена как устаревшая начиная с 2019. Оно будет удалено. binding не должны ссылаться на него.
 
   **Форма вызова:**
 
@@ -82,11 +82,11 @@
   crypto\libsodium\crypto_core_ed25519_from_uniform(p := input_p; r := input_r)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_core_ed25519.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L45) · [crypto_core_ed25519.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L50)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9566338db6c46a1d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_9566338db6c46a1d).
 
 - [`crypto\crypto_core_ed25519_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6590)
 
@@ -96,11 +96,11 @@
   crypto\libsodium\crypto_core_ed25519_hashbytes()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [crypto_core_ed25519.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L21)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_32908c08ebb373fc).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_32908c08ebb373fc).
 
 - [`crypto\crypto_core_ed25519_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L1771)
 
@@ -110,11 +110,11 @@
   crypto\libsodium\crypto_core_ed25519_is_valid_point(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_core_ed25519.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L32)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_28b967732bb4b42f).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_28b967732bb4b42f).
 
 - [`crypto\crypto_core_ed25519_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6595)
 
@@ -124,11 +124,11 @@
   crypto\libsodium\crypto_core_ed25519_nonreducedscalarbytes()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [crypto_core_ed25519.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L29)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b9cb3e7a9eaa5191).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_b9cb3e7a9eaa5191).
 
 - [`crypto\crypto_core_ed25519_random`](../../docs/core_catalog/bindings/crypto.lm2#L1809)
 
@@ -140,11 +140,11 @@
   crypto\libsodium\crypto_core_ed25519_random(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_ed25519.c:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_core/ed25519/core_ed25519.c#L81) · [crypto_core_ed25519.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L58)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8985f5e5fc4263ad).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8985f5e5fc4263ad).
 
 - [`crypto\crypto_core_ed25519_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L3307)
 
@@ -154,11 +154,11 @@
   crypto\libsodium\crypto_core_ed25519_scalar_add(z := input_z; x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_core_ed25519.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L78)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_fa38461222462ad6).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_fa38461222462ad6).
 
 - [`crypto\crypto_core_ed25519_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L3460)
 
@@ -168,11 +168,11 @@
   crypto\libsodium\crypto_core_ed25519_scalar_complement(comp := input_comp; s := input_s)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_core_ed25519.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L74)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b4ce162dd678d5ff).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_b4ce162dd678d5ff).
 
 - [`crypto\crypto_core_ed25519_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L3592)
 
@@ -182,11 +182,11 @@
   crypto\libsodium\crypto_core_ed25519_scalar_invert(recip := input_recip; s := input_s)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_core_ed25519.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L66)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_76421f214fef5522).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_76421f214fef5522).
 
 - [`crypto\crypto_core_ed25519_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L3314)
 
@@ -196,11 +196,11 @@
   crypto\libsodium\crypto_core_ed25519_scalar_mul(z := input_z; x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_core_ed25519.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L88)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6cf363b04ce9f88d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_6cf363b04ce9f88d).
 
 - [`crypto\crypto_core_ed25519_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L3498)
 
@@ -210,11 +210,11 @@
   crypto\libsodium\crypto_core_ed25519_scalar_negate(neg := input_neg; s := input_s)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_core_ed25519.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L70)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_efd1119ea003e1cf).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_efd1119ea003e1cf).
 
 - [`crypto\crypto_core_ed25519_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L1870)
 
@@ -224,15 +224,15 @@
   crypto\libsodium\crypto_core_ed25519_scalar_random(r := input_r)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_core_ed25519.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L62)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_defca0679ddc5cc2).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_defca0679ddc5cc2).
 
 - [`crypto\crypto_core_ed25519_scalar_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L3609)
 
-  The interval `s` is sampled from should be at least 317 bits to ensure almost uniformity of `r` over `L`.
+  Интервал `s`, из которого производится выборка, должен содержать не менее 317 bit, чтобы обеспечить почти единообразие `r` по сравнению с `L`.
 
   **Форма вызова:**
 
@@ -240,11 +240,11 @@
   crypto\libsodium\crypto_core_ed25519_scalar_reduce(r := input_r; s := input_s)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_core_ed25519.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L92) · [crypto_core_ed25519.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L97)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_00db3485b0d7759e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_00db3485b0d7759e).
 
 - [`crypto\crypto_core_ed25519_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3321)
 
@@ -254,11 +254,11 @@
   crypto\libsodium\crypto_core_ed25519_scalar_sub(z := input_z; x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_core_ed25519.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L83)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a67842aa64e5e04b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_a67842aa64e5e04b).
 
 - [`crypto\crypto_core_ed25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6600)
 
@@ -268,11 +268,11 @@
   crypto\libsodium\crypto_core_ed25519_scalarbytes()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [crypto_core_ed25519.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L25)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_68eab4eb1d113d81).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_68eab4eb1d113d81).
 
 - [`crypto\crypto_core_ed25519_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3268)
 
@@ -282,11 +282,11 @@
   crypto\libsodium\crypto_core_ed25519_sub(r := input_r; p := input_p; q := input_q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_core_ed25519.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L41)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_067129486c90a05a).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_067129486c90a05a).
 
 - [`crypto\crypto_core_ed25519_uniformbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6605)
 
@@ -296,11 +296,11 @@
   crypto\libsodium\crypto_core_ed25519_uniformbytes()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [crypto_core_ed25519.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L17)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_373b222e083552bf).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_373b222e083552bf).
 
 ### Подписи Ed25519 и EdDSA
 
@@ -322,11 +322,11 @@
   crypto\monocypher\crypto_ed25519_check(signature := input_signature; public_key := input_public_key; message := input_message; message_size := input_message_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [monocypher-ed25519.h:124](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L124)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_6149a30314b9161b).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_6149a30314b9161b).
 
 - [`crypto\crypto_ed25519_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L23737)
 
@@ -336,11 +336,11 @@
   crypto\monocypher\crypto_ed25519_key_pair(secret_key := input_secret_key; public_key := input_public_key; seed := input_seed)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [monocypher-ed25519.h:118](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L118)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_4b0dd7136ba9083e).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_4b0dd7136ba9083e).
 
 - [`crypto\crypto_ed25519_ph_check`](../../docs/core_catalog/bindings/crypto.lm2#L23479)
 
@@ -350,15 +350,15 @@
   crypto\monocypher\crypto_ed25519_ph_check(signature := input_signature; public_key := input_public_key; message_hash := input_message_hash)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [monocypher-ed25519.h:132](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L132)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_a78da4aa22380e2d).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_a78da4aa22380e2d).
 
 - [`crypto\crypto_ed25519_ph_sign`](../../docs/core_catalog/bindings/crypto.lm2#L23701)
 
-  Pre-hash variants
+  Варианты предварительного хеширования
 
   **Форма вызова:**
 
@@ -366,11 +366,11 @@
   crypto\monocypher\crypto_ed25519_ph_sign(signature := input_signature; secret_key := input_secret_key; message_hash := input_message_hash)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [monocypher-ed25519.h:128](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L128) · [monocypher-ed25519.h:129](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L129)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_a587bd3d7d067776).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_a587bd3d7d067776).
 
 - [`crypto\crypto_ed25519_sign`](../../docs/core_catalog/bindings/crypto.lm2#L23716)
 
@@ -380,11 +380,11 @@
   crypto\monocypher\crypto_ed25519_sign(signature := input_signature; secret_key := input_secret_key; message := input_message; message_size := input_message_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [monocypher-ed25519.h:121](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L121)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_01844052d53afd94).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_01844052d53afd94).
 
 - [`crypto\crypto_eddsa_check`](../../docs/core_catalog/bindings/crypto.lm2#L23465)
 
@@ -394,11 +394,11 @@
   crypto\monocypher\crypto_eddsa_check(signature := input_signature; public_key := input_public_key; message := input_message; message_size := input_message_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [monocypher.h:225](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L225)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_b2fea0e053aea5d6).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_b2fea0e053aea5d6).
 
 - [`crypto\crypto_eddsa_check_equation`](../../docs/core_catalog/bindings/crypto.lm2#L23493)
 
@@ -408,11 +408,11 @@
   crypto\monocypher\crypto_eddsa_check_equation(signature := input_signature; public_key := input_public_key; h_ram := input_h_ram)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [monocypher.h:240](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L240)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_dae24583143a317a).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_dae24583143a317a).
 
 - [`crypto\crypto_eddsa_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L23744)
 
@@ -422,11 +422,11 @@
   crypto\monocypher\crypto_eddsa_key_pair(secret_key := input_secret_key; public_key := input_public_key; seed := input_seed)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [monocypher.h:219](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L219)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_8b14b575f514e503).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_8b14b575f514e503).
 
 - [`crypto\crypto_eddsa_mul_add`](../../docs/core_catalog/bindings/crypto.lm2#L23658)
 
@@ -436,11 +436,11 @@
   crypto\monocypher\crypto_eddsa_mul_add(r := input_r; a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [monocypher.h:235](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L235)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_00f4586875e3d90b).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_00f4586875e3d90b).
 
 - [`crypto\crypto_eddsa_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L23616)
 
@@ -450,11 +450,11 @@
   crypto\monocypher\crypto_eddsa_reduce(reduced := input_reduced; expanded := input_expanded)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [monocypher.h:234](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L234)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_4be0922f97fad5d2).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_4be0922f97fad5d2).
 
 - [`crypto\crypto_eddsa_scalarbase`](../../docs/core_catalog/bindings/crypto.lm2#L23583)
 
@@ -464,11 +464,11 @@
   crypto\monocypher\crypto_eddsa_scalarbase(point := input_point; scalar := input_scalar)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [monocypher.h:239](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L239)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_b08c4fc83c8e243d).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_b08c4fc83c8e243d).
 
 - [`crypto\crypto_eddsa_sign`](../../docs/core_catalog/bindings/crypto.lm2#L23724)
 
@@ -478,15 +478,15 @@
   crypto\monocypher\crypto_eddsa_sign(signature := input_signature; secret_key := input_secret_key; message := input_message; message_size := input_message_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [monocypher.h:222](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L222)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_b38ee4947a17e7c4).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_b38ee4947a17e7c4).
 
 - [`crypto\crypto_eddsa_to_x25519`](../../docs/core_catalog/bindings/crypto.lm2#L23605)
 
-  Conversion to X25519
+  Конвертация в X25519
 
   **Форма вызова:**
 
@@ -494,15 +494,15 @@
   crypto\monocypher\crypto_eddsa_to_x25519(x25519 := input_x25519; eddsa := input_eddsa)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [monocypher.h:229](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L229) · [monocypher.h:230](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L230)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_1a96c4d4019746d8).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_1a96c4d4019746d8).
 
 - [`crypto\crypto_eddsa_trim_scalar`](../../docs/core_catalog/bindings/crypto.lm2#L23556)
 
-  EdDSA building blocks
+  Строительные блоки EdDSA
 
   **Форма вызова:**
 
@@ -510,11 +510,11 @@
   crypto\monocypher\crypto_eddsa_trim_scalar(out := input_out; in := input_in)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [monocypher.h:232](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L232) · [monocypher.h:233](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L233)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_afb124e58d90502c).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_afb124e58d90502c).
 
 - [`crypto\crypto_sign`](../../docs/core_catalog/bindings/crypto.lm2#L3970)
 
@@ -524,11 +524,11 @@
   crypto\libsodium\crypto_sign(sm := input_sm; smlen_p := input_smlen_p; m := input_m; mlen := input_mlen; sk := input_sk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_sign.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign.h#L62)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_cf6466e23bdff68b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_cf6466e23bdff68b).
 
 - [`crypto\crypto_sign_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7614)
 
@@ -538,11 +538,11 @@
   crypto\libsodium\crypto_sign_bytes()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [crypto_sign.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign.h#L30)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8a501c1cdc87c9eb).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8a501c1cdc87c9eb).
 
 - [`crypto\crypto_sign_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3944)
 
@@ -552,11 +552,11 @@
   crypto\libsodium\crypto_sign_detached(sig := input_sig; siglen_p := input_siglen_p; m := input_m; mlen := input_mlen; sk := input_sk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_sign.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign.h#L73)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_62635e0dd688d303).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_62635e0dd688d303).
 
 - [`crypto\crypto_sign_ed25519`](../../docs/core_catalog/bindings/crypto.lm2#L3979)
 
@@ -566,11 +566,11 @@
   crypto\libsodium\crypto_sign_ed25519(sm := input_sm; smlen_p := input_smlen_p; m := input_m; mlen := input_mlen; sk := input_sk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_sign_ed25519.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L43)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_afb45f8c4158ed9d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_afb45f8c4158ed9d).
 
 - [`crypto\crypto_sign_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7619)
 
@@ -580,11 +580,11 @@
   crypto\libsodium\crypto_sign_ed25519_bytes()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [crypto_sign_ed25519.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L24)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_794507d2d698b7fa).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_794507d2d698b7fa).
 
 - [`crypto\crypto_sign_ed25519_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3953)
 
@@ -594,11 +594,11 @@
   crypto\libsodium\crypto_sign_ed25519_detached(sig := input_sig; siglen_p := input_siglen_p; m := input_m; mlen := input_mlen; sk := input_sk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_sign_ed25519.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L55)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c4242ee3164ed2ec).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c4242ee3164ed2ec).
 
 - [`crypto\crypto_sign_ed25519_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1849)
 
@@ -608,11 +608,11 @@
   crypto\libsodium\crypto_sign_ed25519_keypair(pk := input_pk; sk := input_sk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_sign_ed25519.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L70)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_453ab15a2dc30db0).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_453ab15a2dc30db0).
 
 - [`crypto\crypto_sign_ed25519_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7624)
 
@@ -622,11 +622,11 @@
   crypto\libsodium\crypto_sign_ed25519_messagebytes_max()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [crypto_sign_ed25519.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L40)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b60dd59bd05c47fc).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_b60dd59bd05c47fc).
 
 - [`crypto\crypto_sign_ed25519_open`](../../docs/core_catalog/bindings/crypto.lm2#L3909)
 
@@ -636,11 +636,11 @@
   crypto\libsodium\crypto_sign_ed25519_open(m := input_m; mlen_p := input_mlen_p; sm := input_sm; smlen := input_smlen; pk := input_pk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_sign_ed25519.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L49)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_98819c66a57a5d7d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_98819c66a57a5d7d).
 
 - [`crypto\crypto_sign_ed25519_pk_to_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3477)
 
@@ -650,11 +650,11 @@
   crypto\libsodium\crypto_sign_ed25519_pk_to_curve25519(curve25519_pk := input_curve25519_pk; ed25519_pk := input_ed25519_pk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_sign_ed25519.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L79)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_67897461798d4aa7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_67897461798d4aa7).
 
 - [`crypto\crypto_sign_ed25519_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7629)
 
@@ -664,11 +664,11 @@
   crypto\libsodium\crypto_sign_ed25519_publickeybytes()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [crypto_sign_ed25519.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L32)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f65d935006711180).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f65d935006711180).
 
 - [`crypto\crypto_sign_ed25519_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7634)
 
@@ -678,11 +678,11 @@
   crypto\libsodium\crypto_sign_ed25519_secretkeybytes()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [crypto_sign_ed25519.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L36)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ff03864e6c86360f).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_ff03864e6c86360f).
 
 - [`crypto\crypto_sign_ed25519_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4443)
 
@@ -692,11 +692,11 @@
   crypto\libsodium\crypto_sign_ed25519_seed_keypair(pk := input_pk; sk := input_sk; seed := input_seed)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_sign_ed25519.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L74)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8a66c83e5362cc0e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8a66c83e5362cc0e).
 
 - [`crypto\crypto_sign_ed25519_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7639)
 
@@ -706,11 +706,11 @@
   crypto\libsodium\crypto_sign_ed25519_seedbytes()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [crypto_sign_ed25519.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L28)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d2a5d48b54ba8861).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d2a5d48b54ba8861).
 
 - [`crypto\crypto_sign_ed25519_sk_to_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3488)
 
@@ -720,11 +720,11 @@
   crypto\libsodium\crypto_sign_ed25519_sk_to_curve25519(curve25519_sk := input_curve25519_sk; ed25519_sk := input_ed25519_sk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_sign_ed25519.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L84)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_56d8d936ef8e13f7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_56d8d936ef8e13f7).
 
 - [`crypto\crypto_sign_ed25519_sk_to_pk`](../../docs/core_catalog/bindings/crypto.lm2#L3527)
 
@@ -734,11 +734,11 @@
   crypto\libsodium\crypto_sign_ed25519_sk_to_pk(pk := input_pk; sk := input_sk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_sign_ed25519.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L94)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d0425c29ebd86f96).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d0425c29ebd86f96).
 
 - [`crypto\crypto_sign_ed25519_sk_to_seed`](../../docs/core_catalog/bindings/crypto.lm2#L3627)
 
@@ -748,11 +748,11 @@
   crypto\libsodium\crypto_sign_ed25519_sk_to_seed(seed := input_seed; sk := input_sk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_sign_ed25519.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L89)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_18ded24660b15fb5).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_18ded24660b15fb5).
 
 - [`crypto\crypto_sign_ed25519_verify_detached`](../../docs/core_catalog/bindings/crypto.lm2#L2506)
 
@@ -762,11 +762,11 @@
   crypto\libsodium\crypto_sign_ed25519_verify_detached(sig := input_sig; m := input_m; mlen := input_mlen; pk := input_pk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_sign_ed25519.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L63)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f0787149371a62cf).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f0787149371a62cf).
 
 - [`crypto\crypto_sign_ed25519ph_final_create`](../../docs/core_catalog/bindings/crypto.lm2#L5733)
 
@@ -776,11 +776,11 @@
   crypto\libsodium\crypto_sign_ed25519ph_final_create(state := input_state; sig := input_sig; siglen_p := input_siglen_p; sk := input_sk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_sign_ed25519.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L108)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e28b01c0acb6ee09).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_e28b01c0acb6ee09).
 
 - [`crypto\crypto_sign_ed25519ph_final_verify`](../../docs/core_catalog/bindings/crypto.lm2#L5717)
 
@@ -790,11 +790,11 @@
   crypto\libsodium\crypto_sign_ed25519ph_final_verify(state := input_state; sig := input_sig; pk := input_pk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_sign_ed25519.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L115)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_30034df8d6261474).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_30034df8d6261474).
 
 - [`crypto\crypto_sign_ed25519ph_init`](../../docs/core_catalog/bindings/crypto.lm2#L7959)
 
@@ -804,11 +804,11 @@
   crypto\libsodium\crypto_sign_ed25519ph_init(state := input_state)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_sign_ed25519.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L98)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5a7161a5250e1262).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5a7161a5250e1262).
 
 - [`crypto\crypto_sign_ed25519ph_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7644)
 
@@ -818,11 +818,11 @@
   crypto\libsodium\crypto_sign_ed25519ph_statebytes()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [crypto_sign_ed25519.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L20)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_55c5e740b23b148d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_55c5e740b23b148d).
 
 - [`crypto\crypto_sign_ed25519ph_update`](../../docs/core_catalog/bindings/crypto.lm2#L5703)
 
@@ -832,11 +832,11 @@
   crypto\libsodium\crypto_sign_ed25519ph_update(state := input_state; m := input_m; mlen := input_mlen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_sign_ed25519.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L102)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_dbde8dc087dfe443).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_dbde8dc087dfe443).
 
 - [`crypto\crypto_sign_edwards25519sha512batch`](../../docs/core_catalog/bindings/crypto.lm2#L3988)
 
@@ -846,11 +846,11 @@
   crypto\libsodium\crypto_sign_edwards25519sha512batch(sm := input_sm; smlen_p := input_smlen_p; m := input_m; mlen := input_mlen; sk := input_sk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_sign_edwards25519sha512batch.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_edwards25519sha512batch.h#L31)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_bd9152bd04129abf).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_bd9152bd04129abf).
 
 - [`crypto\crypto_sign_edwards25519sha512batch_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1856)
 
@@ -862,11 +862,11 @@
   crypto\libsodium\crypto_sign_edwards25519sha512batch_keypair(pk := input_pk; sk := input_sk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [obsolete.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_sign/ed25519/ref10/obsolete.c#L13) · [crypto_sign_edwards25519sha512batch.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_edwards25519sha512batch.h#L47)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_809d4cb687597562).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_809d4cb687597562).
 
 - [`crypto\crypto_sign_edwards25519sha512batch_open`](../../docs/core_catalog/bindings/crypto.lm2#L3918)
 
@@ -876,11 +876,11 @@
   crypto\libsodium\crypto_sign_edwards25519sha512batch_open(m := input_m; mlen_p := input_mlen_p; sm := input_sm; smlen := input_smlen; pk := input_pk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_sign_edwards25519sha512batch.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_edwards25519sha512batch.h#L39)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_067601e59ab7bcf8).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_067601e59ab7bcf8).
 
 - [`crypto\crypto_sign_final_create`](../../docs/core_catalog/bindings/crypto.lm2#L5777)
 
@@ -890,11 +890,11 @@
   crypto\libsodium\crypto_sign_final_create(state := input_state; sig := input_sig; siglen_p := input_siglen_p; sk := input_sk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_sign.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign.h#L93)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c811036db2bdf5d0).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c811036db2bdf5d0).
 
 - [`crypto\crypto_sign_final_verify`](../../docs/core_catalog/bindings/crypto.lm2#L5761)
 
@@ -904,11 +904,11 @@
   crypto\libsodium\crypto_sign_final_verify(state := input_state; sig := input_sig; pk := input_pk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_sign.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign.h#L99)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_acab75be5cc25759).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_acab75be5cc25759).
 
 - [`crypto\crypto_sign_init`](../../docs/core_catalog/bindings/crypto.lm2#L7969)
 
@@ -918,11 +918,11 @@
   crypto\libsodium\crypto_sign_init(state := input_state)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_sign.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign.h#L85)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d47244f4a9a9459c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d47244f4a9a9459c).
 
 - [`crypto\crypto_sign_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1862)
 
@@ -932,11 +932,11 @@
   crypto\libsodium\crypto_sign_keypair(pk := input_pk; sk := input_sk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_sign.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign.h#L58)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ec4aa024b096adb7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_ec4aa024b096adb7).
 
 - [`crypto\crypto_sign_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7649)
 
@@ -946,11 +946,11 @@
   crypto\libsodium\crypto_sign_messagebytes_max()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [crypto_sign.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign.h#L46)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_353e847bfb09d589).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_353e847bfb09d589).
 
 - [`crypto\crypto_sign_open`](../../docs/core_catalog/bindings/crypto.lm2#L3927)
 
@@ -960,11 +960,11 @@
   crypto\libsodium\crypto_sign_open(m := input_m; mlen_p := input_mlen_p; sm := input_sm; smlen := input_smlen; pk := input_pk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_sign.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign.h#L67)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2f2eec9bf3d88508).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_2f2eec9bf3d88508).
 
 - [`crypto\crypto_sign_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6140)
 
@@ -974,11 +974,11 @@
   crypto\libsodium\crypto_sign_primitive()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [crypto_sign.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign.h#L50)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_75239c7e6dfd8d2b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_75239c7e6dfd8d2b).
 
 - [`crypto\crypto_sign_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7654)
 
@@ -988,11 +988,11 @@
   crypto\libsodium\crypto_sign_publickeybytes()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [crypto_sign.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign.h#L38)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c9d638df1f19722b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c9d638df1f19722b).
 
 - [`crypto\crypto_sign_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7659)
 
@@ -1002,11 +1002,11 @@
   crypto\libsodium\crypto_sign_secretkeybytes()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [crypto_sign.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign.h#L42)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_93cae8478e61b619).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_93cae8478e61b619).
 
 - [`crypto\crypto_sign_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4450)
 
@@ -1016,11 +1016,11 @@
   crypto\libsodium\crypto_sign_seed_keypair(pk := input_pk; sk := input_sk; seed := input_seed)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_sign.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign.h#L53)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8e08f7d33e339091).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8e08f7d33e339091).
 
 - [`crypto\crypto_sign_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7664)
 
@@ -1030,11 +1030,11 @@
   crypto\libsodium\crypto_sign_seedbytes()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [crypto_sign.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign.h#L34)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8e0dbffbcb135965).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8e0dbffbcb135965).
 
 - [`crypto\crypto_sign_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7669)
 
@@ -1044,11 +1044,11 @@
   crypto\libsodium\crypto_sign_statebytes()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [crypto_sign.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign.h#L26)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_534ff95bdb5404a6).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_534ff95bdb5404a6).
 
 - [`crypto\crypto_sign_update`](../../docs/core_catalog/bindings/crypto.lm2#L5747)
 
@@ -1058,11 +1058,11 @@
   crypto\libsodium\crypto_sign_update(state := input_state; m := input_m; mlen := input_mlen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_sign.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign.h#L88)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0baf56c99e9c5675).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0baf56c99e9c5675).
 
 - [`crypto\crypto_sign_verify_detached`](../../docs/core_catalog/bindings/crypto.lm2#L2514)
 
@@ -1072,11 +1072,11 @@
   crypto\libsodium\crypto_sign_verify_detached(sig := input_sig; m := input_m; mlen := input_mlen; pk := input_pk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_sign.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign.h#L78)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_070adc1cf1742d75).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_070adc1cf1742d75).
 
 ### Создание и проверка подписи
 
@@ -1094,7 +1094,7 @@
 
 - [`crypto\crypto_scalarmult_ed25519`](../../docs/core_catalog/bindings/crypto.lm2#L3233)
 
-  NOTE: Do not use the result of this function directly for key exchange.
+  Примечание. Не используйте результат этой function непосредственно для key exchange.
 
   **Форма вызова:**
 
@@ -1102,11 +1102,11 @@
   crypto\libsodium\crypto_scalarmult_ed25519(q := input_q; n := input_n; p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_scalarmult_ed25519.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ed25519.h#L21) · [crypto_scalarmult_ed25519.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ed25519.h#L30)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a8be56e6988ce8d9).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_a8be56e6988ce8d9).
 
 - [`crypto\crypto_scalarmult_ed25519_base`](../../docs/core_catalog/bindings/crypto.lm2#L3569)
 
@@ -1116,11 +1116,11 @@
   crypto\libsodium\crypto_scalarmult_ed25519_base(q := input_q; n := input_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_scalarmult_ed25519.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ed25519.h#L40)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b524a891e1e09077).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_b524a891e1e09077).
 
 - [`crypto\crypto_scalarmult_ed25519_base_noclamp`](../../docs/core_catalog/bindings/crypto.lm2#L3575)
 
@@ -1130,11 +1130,11 @@
   crypto\libsodium\crypto_scalarmult_ed25519_base_noclamp(q := input_q; n := input_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_scalarmult_ed25519.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ed25519.h#L44)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f8893937c329d29f).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f8893937c329d29f).
 
 - [`crypto\crypto_scalarmult_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7450)
 
@@ -1144,11 +1144,11 @@
   crypto\libsodium\crypto_scalarmult_ed25519_bytes()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [crypto_scalarmult_ed25519.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ed25519.h#L15)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_775d9a54866f5668).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_775d9a54866f5668).
 
 - [`crypto\crypto_scalarmult_ed25519_noclamp`](../../docs/core_catalog/bindings/crypto.lm2#L3240)
 
@@ -1158,11 +1158,11 @@
   crypto\libsodium\crypto_scalarmult_ed25519_noclamp(q := input_q; n := input_n; p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_scalarmult_ed25519.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ed25519.h#L35)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_173817948c980ff9).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_173817948c980ff9).
 
 - [`crypto\crypto_scalarmult_ed25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7455)
 
@@ -1172,11 +1172,11 @@
   crypto\libsodium\crypto_scalarmult_ed25519_scalarbytes()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [crypto_scalarmult_ed25519.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ed25519.h#L19)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_1bb96ad1865c21c7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_1bb96ad1865c21c7).
 
 - [`crypto\crypto_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L23687)
 
@@ -1186,11 +1186,11 @@
   crypto\monocypher\crypto_sha512(hash := input_hash; message := input_message; message_size := input_message_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [monocypher-ed25519.h:90](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L90)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_e861f9254ba496e9).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_e861f9254ba496e9).
 
 - [`crypto\crypto_sha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L23963)
 
@@ -1200,11 +1200,11 @@
   crypto\monocypher\crypto_sha512_final(ctx := input_ctx; hash := input_hash)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [monocypher-ed25519.h:89](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L89)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_a027cc20a641bf6a).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_a027cc20a641bf6a).
 
 - [`crypto\crypto_sha512_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L23761)
 
@@ -1214,11 +1214,11 @@
   crypto\monocypher\crypto_sha512_hmac(hmac := input_hmac; key := input_key; key_size := input_key_size; message := input_message; message_size := input_message_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [monocypher-ed25519.h:100](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L100)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_cf86fd4fb260b8f1).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_cf86fd4fb260b8f1).
 
 - [`crypto\crypto_sha512_hmac_final`](../../docs/core_catalog/bindings/crypto.lm2#L23999)
 
@@ -1228,11 +1228,11 @@
   crypto\monocypher\crypto_sha512_hmac_final(ctx := input_ctx; hmac := input_hmac)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [monocypher-ed25519.h:99](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L99)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_05e5221c2744eeae).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_05e5221c2744eeae).
 
 - [`crypto\crypto_sha512_hmac_init`](../../docs/core_catalog/bindings/crypto.lm2#L23976)
 
@@ -1242,11 +1242,11 @@
   crypto\monocypher\crypto_sha512_hmac_init(ctx := input_ctx; key := input_key; key_size := input_key_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [monocypher-ed25519.h:95](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L95)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_0feee801d7e96315).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_0feee801d7e96315).
 
 - [`crypto\crypto_sha512_hmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L23988)
 
@@ -1256,11 +1256,11 @@
   crypto\monocypher\crypto_sha512_hmac_update(ctx := input_ctx; message := input_message; message_size := input_message_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [monocypher-ed25519.h:97](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L97)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_9d7fec1b59857b41).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_9d7fec1b59857b41).
 
 - [`crypto\crypto_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L24231)
 
@@ -1272,11 +1272,11 @@
   crypto\monocypher\crypto_sha512_init(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [monocypher-ed25519.h:84](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L84) · [monocypher-ed25519.h:86](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L86)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_485f062d722ec821).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_485f062d722ec821).
 
 - [`crypto\crypto_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L23952)
 
@@ -1286,15 +1286,15 @@
   crypto\monocypher\crypto_sha512_update(ctx := input_ctx; message := input_message; message_size := input_message_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [monocypher-ed25519.h:87](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L87)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_6533ea3b35cd76ef).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_6533ea3b35cd76ef).
 
 - [`crypto\crypto_x25519_to_eddsa`](../../docs/core_catalog/bindings/crypto.lm2#L23545)
 
-  Conversion to EdDSA
+  Преобразование в EdDSA
 
   **Форма вызова:**
 
@@ -1302,18 +1302,18 @@
   crypto\monocypher\crypto_x25519_to_eddsa(eddsa := input_eddsa; x25519 := input_x25519)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [monocypher.h:198](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L198) · [monocypher.h:199](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L199)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_5ded4ce4c812af2e).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_5ded4ce4c812af2e).
 
 - [`crypto\mbedtls_lms_calculate_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L17178)
 
-  This function calculates an LMS public key from a LMS context that already contains a private key.
+  Эта function вычисляет public key LMS из context LMS, который уже содержит private key.
 
-  **Результат:** `0` on success.
-  A non-zero error code on failure.
+  **Результат:** `0` об успехе.
+  Ненулевой error code при сбое.
 
   **Форма вызова:**
 
@@ -1321,18 +1321,18 @@
   crypto\mbedtls\mbedtls_lms_calculate_public_key(ctx := input_ctx; priv_ctx := input_priv_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lms.h:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L371) · [lms.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L389)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b8b4c0116dbc9f6c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b8b4c0116dbc9f6c).
 
 - [`crypto\mbedtls_lms_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L10955)
 
-  This function exports an LMS public key from a LMS public context that already contains a public key.
+  Эта function экспортирует public key LMS из открытого context LMS, который уже содержит public key.
 
-  **Результат:** `0` on success.
-  A non-zero error code on failure.
+  **Результат:** `0` об успехе.
+  Ненулевой error code при сбое.
 
   **Форма вызова:**
 
@@ -1340,18 +1340,18 @@
   crypto\mbedtls\mbedtls_lms_export_public_key(ctx := input_ctx; key := input_key; key_size := input_key_size; key_len := input_key_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lms.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L273) · [lms.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L296)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7e6cdaf59064ac3f).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7e6cdaf59064ac3f).
 
 - [`crypto\mbedtls_lms_generate_private_key`](../../docs/core_catalog/bindings/crypto.lm2#L17136)
 
-  This function generates an LMS private key, and stores in into an LMS private context.
+  Эта function генерирует private key LMS и сохраняет его в частном context LMS.
 
-  **Результат:** `0` on success.
-  A non-zero error code on failure.
+  **Результат:** `0` об успехе.
+  Ненулевой error code при сбое.
 
   **Форма вызова:**
 
@@ -1359,18 +1359,18 @@
   crypto\mbedtls\mbedtls_lms_generate_private_key(ctx := input_ctx; type := input_type; otstype := input_otstype; f_rng := input_f_rng; p_rng := input_p_rng; seed := input_seed; seed_size := input_seed_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lms.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L340) · [lms.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L364)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_25c5ee8003093d28).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_25c5ee8003093d28).
 
 - [`crypto\mbedtls_lms_import_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L17195)
 
-  This function imports an LMS public key into a public LMS context.
+  Эта function импортирует public key LMS в открытый context LMS.
 
-  **Результат:** `0` on success.
-  A non-zero error code on failure.
+  **Результат:** `0` об успехе.
+  Ненулевой error code при сбое.
 
   **Форма вызова:**
 
@@ -1378,15 +1378,15 @@
   crypto\mbedtls\mbedtls_lms_import_public_key(ctx := input_ctx; key := input_key; key_size := input_key_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lms.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L251) · [lms.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L270)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1dc953e8d87dd72f).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1dc953e8d87dd72f).
 
 - [`crypto\mbedtls_lms_private_free`](../../docs/core_catalog/bindings/crypto.lm2#L21334)
 
-  This function uninitializes an LMS private context
+  Эта function деинициализирует частный context LMS.
 
   **Форма вызова:**
 
@@ -1394,15 +1394,15 @@
   crypto\mbedtls\mbedtls_lms_private_free(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lms.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L332) · [lms.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L338)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_77b463137e368745).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_77b463137e368745).
 
 - [`crypto\mbedtls_lms_private_init`](../../docs/core_catalog/bindings/crypto.lm2#L21340)
 
-  This function initializes an LMS private context
+  Эта function инициализирует частный context LMS.
 
   **Форма вызова:**
 
@@ -1410,15 +1410,15 @@
   crypto\mbedtls\mbedtls_lms_private_init(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lms.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L325) · [lms.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L330)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1a5997beae8ef7a3).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1a5997beae8ef7a3).
 
 - [`crypto\mbedtls_lms_public_free`](../../docs/core_catalog/bindings/crypto.lm2#L21350)
 
-  This function uninitializes an LMS public context
+  Эта function деинициализирует публичный context LMS.
 
   **Форма вызова:**
 
@@ -1426,15 +1426,15 @@
   crypto\mbedtls\mbedtls_lms_public_free(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lms.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L243) · [lms.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L249)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b8ea7de770932be1).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b8ea7de770932be1).
 
 - [`crypto\mbedtls_lms_public_init`](../../docs/core_catalog/bindings/crypto.lm2#L21356)
 
-  This function initializes an LMS public context
+  Эта function инициализирует публичный context LMS.
 
   **Форма вызова:**
 
@@ -1442,18 +1442,18 @@
   crypto\mbedtls\mbedtls_lms_public_init(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lms.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L235) · [lms.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L241)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f36194e9291824a1).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f36194e9291824a1).
 
 - [`crypto\mbedtls_lms_sign`](../../docs/core_catalog/bindings/crypto.lm2#L17163)
 
-  This function creates a LMS signature, using a LMS context that contains unused private keys.
+  Эта function создает подпись LMS, используя context LMS, который содержит неиспользуемые private key.
 
-  **Результат:** `0` on success.
-  A non-zero error code on failure.
+  **Результат:** `0` об успехе.
+  Ненулевой error code при сбое.
 
   **Форма вызова:**
 
@@ -1461,18 +1461,18 @@
   crypto\mbedtls\mbedtls_lms_sign(ctx := input_ctx; f_rng := input_f_rng; p_rng := input_p_rng; msg := input_msg; msg_size := input_msg_size; sig := input_sig; sig_size := input_sig_size; sig_len := input_sig_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lms.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L392) · [lms.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L429)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_edd338d36a379db5).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_edd338d36a379db5).
 
 - [`crypto\mbedtls_lms_verify`](../../docs/core_catalog/bindings/crypto.lm2#L10976)
 
-  This function verifies a LMS signature, using a LMS context that contains a public key.
+  Эта function проверяет подпись LMS, используя context LMS, содержащий public key.
 
-  **Результат:** `0` on successful verification.
-  A non-zero error code on failure.
+  **Результат:** `0` при успешной проверке.
+  Ненулевой error code при сбое.
 
   **Форма вызова:**
 
@@ -1480,19 +1480,19 @@
   crypto\mbedtls\mbedtls_lms_verify(ctx := input_ctx; msg := input_msg; msg_size := input_msg_size; sig := input_sig; sig_size := input_sig_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lms.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L300) · [lms.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L320)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_20a46d5fbf27924b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_20a46d5fbf27924b).
 
 - [`crypto\mbedtls_mpi_safe_cond_assign`](../../docs/core_catalog/bindings/crypto.lm2#L17477)
 
-  Perform a safe conditional copy of MPI which doesn't reveal whether the condition was true or not.
+  Выполните безопасное условное копирование MPI, которое не покажет, было ли условие истинным или нет.
 
-  **Результат:** `0` if successful.
-  #MBEDTLS_ERR_MPI_ALLOC_FAILED if memory allocation failed.
-  Another negative error code on other kinds of failure.
+  **Результат:** `0` в случае успеха.
+  #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
+  Еще один отрицательный error code при других видах сбоев.
 
   **Форма вызова:**
 
@@ -1500,17 +1500,17 @@
   crypto\mbedtls\mbedtls_mpi_safe_cond_assign(X := input_X; Y := input_Y; assign := input_assign)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bignum.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L316) · [bignum.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L344)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f9591b3d5804a1a8).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f9591b3d5804a1a8).
 
 - [`crypto\mbedtls_pk_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18250)
 
-  Make signature, including padding if relevant.
+  Сделайте подпись, включая дополнения, если это необходимо.
 
-  **Результат:** 0 on success, or a specific error code.
+  **Результат:** 0 в случае успеха или конкретный error code.
 
   **Форма вызова:**
 
@@ -1518,17 +1518,17 @@
   crypto\mbedtls\mbedtls_pk_sign(ctx := input_ctx; md_alg := input_md_alg; hash := input_hash; hash_len := input_hash_len; sig := input_sig; sig_size := input_sig_size; sig_len := input_sig_len; f_rng := input_f_rng; p_rng := input_p_rng)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pk.h:820](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L820) · [pk.h:852](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L852)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ce172ca14aa133e4).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ce172ca14aa133e4).
 
 - [`crypto\mbedtls_pk_sign_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13075)
 
-  Make signature given a signature type.
+  Создать подпись с учетом type подписи.
 
-  **Результат:** 0 on success, or a specific error code.
+  **Результат:** 0 в случае успеха или конкретный error code.
 
   **Форма вызова:**
 
@@ -1536,19 +1536,18 @@
   crypto\mbedtls\mbedtls_pk_sign_ext(pk_type := input_pk_type; ctx := input_ctx; md_alg := input_md_alg; hash := input_hash; hash_len := input_hash_len; sig := input_sig; sig_size := input_sig_size; sig_len := input_sig_len; f_rng := input_f_rng; p_rng := input_p_rng)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pk.h:857](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L857) · [pk.h:886](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L886)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0bf3a46353a49e4c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0bf3a46353a49e4c).
 
 - [`crypto\mbedtls_pk_sign_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L18170)
 
-  Restartable version of `mbedtls_pk_sign`()
+  Перезапускаемая версия `mbedtls_pk_sign`()
 
-  **Результат:** See `mbedtls_pk_sign`().
-  #MBEDTLS_ERR_ECP_IN_PROGRESS if maximum number of
-  operations was reached: see `mbedtls_ecp_set_max_ops`().
+  **Результат:** См. `mbedtls_pk_sign`().
+  #MBEDTLS_ERR_ECP_IN_PROGRESS, если достигнуто максимальное количество операций: см. `mbedtls_ecp_set_max_ops`().
 
   **Форма вызова:**
 
@@ -1556,17 +1555,17 @@
   crypto\mbedtls\mbedtls_pk_sign_restartable(ctx := input_ctx; md_alg := input_md_alg; hash := input_hash; hash_len := input_hash_len; sig := input_sig; sig_size := input_sig_size; sig_len := input_sig_len; f_rng := input_f_rng; p_rng := input_p_rng; rs_ctx := input_rs_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pk.h:894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L894) · [pk.h:923](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L923)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b8a45646325302d2).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b8a45646325302d2).
 
 - [`crypto\mbedtls_pkcs7_signed_data_verify`](../../docs/core_catalog/bindings/crypto.lm2#L18288)
 
-  Verification of PKCS #7 signature against a caller-supplied certificate.
+  Проверка подписи PKCS #7 по сертификату, предоставленному вызывающим абонентом.
 
-  **Результат:** 0 if the signature verifies, or a negative error code on failure.
+  **Результат:** 0, если подпись проверена, или отрицательный error code в случае сбоя.
 
   **Форма вызова:**
 
@@ -1574,17 +1573,17 @@
   crypto\mbedtls\mbedtls_pkcs7_signed_data_verify(pkcs7 := input_pkcs7; cert := input_cert; data := input_data; datalen := input_datalen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pkcs7.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs7.h#L176) · [pkcs7.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs7.h#L204)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b646b5b8b994f287).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b646b5b8b994f287).
 
 - [`crypto\mbedtls_pkcs7_signed_hash_verify`](../../docs/core_catalog/bindings/crypto.lm2#L18305)
 
-  Verification of PKCS #7 signature against a caller-supplied certificate.
+  Проверка подписи PKCS #7 по сертификату, предоставленному вызывающим абонентом.
 
-  **Результат:** 0 if the signature verifies, or a negative error code on failure.
+  **Результат:** 0, если подпись проверена, или отрицательный error code в случае сбоя.
 
   **Форма вызова:**
 
@@ -1592,18 +1591,18 @@
   crypto\mbedtls\mbedtls_pkcs7_signed_hash_verify(pkcs7 := input_pkcs7; cert := input_cert; hash := input_hash; hashlen := input_hashlen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pkcs7.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs7.h#L209) · [pkcs7.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs7.h#L236)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_165ef04735ac06a9).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_165ef04735ac06a9).
 
 - [`crypto\mbedtls_rsa_pkcs1_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18788)
 
-  This function performs a private RSA operation to sign a message digest using PKCS#1.
+  Эта function выполняет частную операцию RSA для подписания дайджеста сообщения с помощью PKCS#1.
 
-  **Результат:** `0` if the signing operation was successful.
-  An `MBEDTLS_ERR_RSA_XXX` error code on failure.
+  **Результат:** `0`, если операция подписи прошла успешно.
+  error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 
   **Форма вызова:**
 
@@ -1611,18 +1610,18 @@
   crypto\mbedtls\mbedtls_rsa_pkcs1_sign(ctx := input_ctx; f_rng := input_f_rng; p_rng := input_p_rng; md_alg := input_md_alg; hashlen := input_hashlen; hash := input_hash; sig := input_sig)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [rsa.h:823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L823) · [rsa.h:857](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L857)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3b0e3359c402079f).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3b0e3359c402079f).
 
 - [`crypto\mbedtls_rsa_rsassa_pkcs1_v15_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18808)
 
-  This function performs a PKCS#1 v1.5 signature operation (RSASSA-PKCS1-v1_5-SIGN).
+  Эта function выполняет операцию подписи PKCS#1 v1.5 (RSASSA-PKCS1-v1_5-SIGN).
 
-  **Результат:** `0` if the signing operation was successful.
-  An `MBEDTLS_ERR_RSA_XXX` error code on failure.
+  **Результат:** `0`, если операция подписи прошла успешно.
+  error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 
   **Форма вызова:**
 
@@ -1630,18 +1629,18 @@
   crypto\mbedtls\mbedtls_rsa_rsassa_pkcs1_v15_sign(ctx := input_ctx; f_rng := input_f_rng; p_rng := input_p_rng; md_alg := input_md_alg; hashlen := input_hashlen; hash := input_hash; sig := input_sig)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [rsa.h:865](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L865) · [rsa.h:889](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L889)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_77c46faeda6c458b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_77c46faeda6c458b).
 
 - [`crypto\mbedtls_rsa_rsassa_pss_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18827)
 
-  This function performs a PKCS#1 v2.1 PSS signature operation (RSASSA-PSS-SIGN).
+  Эта function выполняет операцию подписи PKCS#1 v2.1 PSS  (RSASSA-PSS-SIGN).
 
-  **Результат:** `0` if the signing operation was successful.
-  An `MBEDTLS_ERR_RSA_XXX` error code on failure.
+  **Результат:** `0`, если операция подписи прошла успешно.
+  error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 
   **Форма вызова:**
 
@@ -1649,18 +1648,18 @@
   crypto\mbedtls\mbedtls_rsa_rsassa_pss_sign(ctx := input_ctx; f_rng := input_f_rng; p_rng := input_p_rng; md_alg := input_md_alg; hashlen := input_hashlen; hash := input_hash; sig := input_sig)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [rsa.h:950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L950) · [rsa.h:991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L991)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8760e18315731946).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8760e18315731946).
 
 - [`crypto\mbedtls_rsa_rsassa_pss_sign_ext`](../../docs/core_catalog/bindings/crypto.lm2#L18758)
 
-  This function performs a PKCS#1 v2.1 PSS signature operation (RSASSA-PSS-SIGN).
+  Эта function выполняет операцию подписи PKCS#1 v2.1 PSS  (RSASSA-PSS-SIGN).
 
-  **Результат:** `0` if the signing operation was successful.
-  An `MBEDTLS_ERR_RSA_XXX` error code on failure.
+  **Результат:** `0`, если операция подписи прошла успешно.
+  error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 
   **Форма вызова:**
 
@@ -1668,11 +1667,11 @@
   crypto\mbedtls\mbedtls_rsa_rsassa_pss_sign_ext(ctx := input_ctx; f_rng := input_f_rng; p_rng := input_p_rng; md_alg := input_md_alg; hashlen := input_hashlen; hash := input_hash; saltlen := input_saltlen; sig := input_sig)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [rsa.h:898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L898) · [rsa.h:941](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L941)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8a23a8823579791a).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8a23a8823579791a).
 
 ### Подписи ECDSA
 
@@ -1687,9 +1686,9 @@
 
 - [`crypto\mbedtls_ecdsa_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L9859)
 
-  This function checks whether a given group can be used for ECDSA.
+  Эта function проверяет, может ли данная группа использоваться для ECDSA.
 
-  **Результат:** `1` if the group can be used, `0` otherwise
+  **Результат:** `1`, если группу можно использовать, `0` в противном случае.
 
   **Форма вызова:**
 
@@ -1697,22 +1696,19 @@
   crypto\mbedtls\mbedtls_ecdsa_can_do(gid := input_gid)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecdsa.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L115) · [ecdsa.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L123)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0b17f78b1f5992b4).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0b17f78b1f5992b4).
 
 - [`crypto\mbedtls_ecdsa_der_to_raw`](../../docs/core_catalog/bindings/crypto.lm2#L20560)
 
-  Convert an ECDSA signature from DER ASN.1 format to raw format.
+  Преобразуйте подпись ECDSA из format DER ASN.1  в необработанный format.
 
-  **Результат:** 0 if successful.
-  #MBEDTLS_ERR_ASN1_BUF_TOO_SMALL if `raw_size`
-  is too small or if `bits` is larger than the
-  largest supported curve.
-  #MBEDTLS_ERR_ASN1_INVALID_DATA if the data in
-  An `MBEDTLS_ERR_ASN1_xxx` error code if
+  **Результат:** 0 в случае успеха.
+  #MBEDTLS_ERR_ASN1_BUF_TOO_SMALL, если `raw_size` слишком мал или если `bits` больше наибольшей поддерживаемой кривой.
+  #MBEDTLS_ERR_ASN1_INVALID_DATA, если данные в error code `MBEDTLS_ERR_ASN1_xxx`, если
 
   **Форма вызова:**
 
@@ -1720,15 +1716,15 @@
   crypto\mbedtls\mbedtls_ecdsa_der_to_raw(bits := input_bits; der := input_der; der_len := input_der_len; raw := input_raw; raw_size := input_raw_size; raw_len := input_raw_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [psa_util.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/psa_util.h#L178) · [psa_util.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/psa_util.h#L200)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_db77b32522c81716).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_db77b32522c81716).
 
 - [`crypto\mbedtls_ecdsa_free`](../../docs/core_catalog/bindings/crypto.lm2#L21164)
 
-  This function frees an ECDSA context.
+  Эта function освобождает context ECDSA.
 
   **Фрагмент исходного примера:**
 
@@ -1748,18 +1744,18 @@
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
   Источник: [ecdsa.c:804](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdsa.c#L804) · [ecdsa.h:642](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L642)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8f853deb2e8076cf).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8f853deb2e8076cf).
 
 - [`crypto\mbedtls_ecdsa_from_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L15968)
 
-  This function sets up an ECDSA context from an EC key pair.
+  Эта function устанавливает context ECDSA из key pair EC.
 
-  **Результат:** `0` on success.
-  An `MBEDTLS_ERR_ECP_XXX` code on failure.
+  **Результат:** `0` об успехе.
+  Код `MBEDTLS_ERR_ECP_XXX` в случае сбоя.
 
   **Форма вызова:**
 
@@ -1767,18 +1763,18 @@
   crypto\mbedtls\mbedtls_ecdsa_from_keypair(ctx := input_ctx; key := input_key)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecdsa.c:781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdsa.c#L781) · [ecdsa.h:616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L616)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a1adb12e3ba678f7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a1adb12e3ba678f7).
 
 - [`crypto\mbedtls_ecdsa_genkey`](../../docs/core_catalog/bindings/crypto.lm2#L16040)
 
-  This function generates an ECDSA keypair on the given curve.
+  Эта function генерирует пару ключей ECDSA по заданной кривой.
 
-  **Результат:** `0` on success.
-  An `MBEDTLS_ERR_ECP_XXX` code on failure.
+  **Результат:** `0` об успехе.
+  Код `MBEDTLS_ERR_ECP_XXX` в случае сбоя.
 
   **Фрагмент исходного примера:**
 
@@ -1798,15 +1794,15 @@
   const mbedtls_ecp_curve_info *curve_info =
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
   Источник: [ecdsa.h:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L597) · [ecdsa.h:613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L613)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_141e1902bb439490).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_141e1902bb439490).
 
 - [`crypto\mbedtls_ecdsa_init`](../../docs/core_catalog/bindings/crypto.lm2#L21170)
 
-  This function initializes an ECDSA context.
+  Эта function инициализирует context ECDSA.
 
   **Фрагмент исходного примера:**
 
@@ -1826,22 +1822,19 @@
   if (argc != 1) {
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
   Источник: [ecdsa.c:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdsa.c#L796) · [ecdsa.h:634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L634)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0959a065d2bc5b94).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0959a065d2bc5b94).
 
 - [`crypto\mbedtls_ecdsa_raw_to_der`](../../docs/core_catalog/bindings/crypto.lm2#L20587)
 
-  Convert an ECDSA signature from raw format to DER ASN.1 format.
+  Преобразуйте подпись ECDSA из необработанного format в format DER ASN.1 .
 
-  **Результат:** 0 if successful.
-  #MBEDTLS_ERR_ASN1_BUF_TOO_SMALL if `der_size`
-  is too small or if `bits` is larger than the
-  largest supported curve.
-  #MBEDTLS_ERR_ASN1_INVALID_DATA if one of the
-  numbers in the signature is 0.
+  **Результат:** 0 в случае успеха.
+  #MBEDTLS_ERR_ASN1_BUF_TOO_SMALL, если `der_size` слишком мал или если `bits` больше наибольшей поддерживаемой кривой.
+  #MBEDTLS_ERR_ASN1_INVALID_DATA, если одно из чисел в подписи — 0.
 
   **Форма вызова:**
 
@@ -1849,22 +1842,19 @@
   crypto\mbedtls\mbedtls_ecdsa_raw_to_der(bits := input_bits; raw := input_raw; raw_len := input_raw_len; der := input_der; der_size := input_der_size; der_len := input_der_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [psa_util.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/psa_util.h#L146) · [psa_util.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/psa_util.h#L175)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0a1fbed4e22ae1dd).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0a1fbed4e22ae1dd).
 
 - [`crypto\mbedtls_ecdsa_read_signature`](../../docs/core_catalog/bindings/crypto.lm2#L15993)
 
-  This function reads and verifies an ECDSA signature.
+  Эта function считывает и проверяет подпись ECDSA.
 
-  **Результат:** `0` on success.
-  #MBEDTLS_ERR_ECP_BAD_INPUT_DATA if signature is invalid.
-  #MBEDTLS_ERR_ECP_SIG_LEN_MISMATCH if there is a valid
-  signature in `sig`, but its length is less than `siglen.`
-  An `MBEDTLS_ERR_ECP_XXX` or `MBEDTLS_ERR_MPI_XXX`
-  error code on failure for any other reason.
+  **Результат:** `0` об успехе.
+  #MBEDTLS_ERR_ECP_BAD_INPUT_DATA, если подпись недействительна.
+  #MBEDTLS_ERR_ECP_SIG_LEN_MISMATCH, если в `sig` имеется действительная подпись, но ее длина меньше `siglen.`. error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_ERR_MPI_XXX` при сбое по любой другой причине.
 
   **Фрагмент исходного примера:**
 
@@ -1884,24 +1874,21 @@
   mbedtls_printf(" ok\n");
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
   Источник: [ecdsa.c:691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdsa.c#L691) · [ecdsa.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L530)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9c3c5b0aadc4e2ca).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9c3c5b0aadc4e2ca).
 
 - [`crypto\mbedtls_ecdsa_read_signature_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16022)
 
-  This function reads and verifies an ECDSA signature, in a restartable way.
+  Эта function считывает и проверяет подпись ECDSA с возможностью перезапуска.
 
-  **Результат:** `0` on success.
-  #MBEDTLS_ERR_ECP_BAD_INPUT_DATA if signature is invalid.
-  #MBEDTLS_ERR_ECP_SIG_LEN_MISMATCH if there is a valid
-  signature in `sig`, but its length is less than `siglen.`
-  #MBEDTLS_ERR_ECP_IN_PROGRESS if maximum number of
-  operations was reached: see `mbedtls_ecp_set_max_ops`().
-  Another `MBEDTLS_ERR_ECP_XXX` or `MBEDTLS_ERR_MPI_XXX`
-  error code on failure for any other reason.
+  **Результат:** `0` об успехе.
+  #MBEDTLS_ERR_ECP_BAD_INPUT_DATA, если подпись недействительна.
+  #MBEDTLS_ERR_ECP_SIG_LEN_MISMATCH, если в `sig` есть действительная подпись, но ее длина меньше `siglen.`.
+  #MBEDTLS_ERR_ECP_IN_PROGRESS, если достигнуто максимальное количество операций: см. `mbedtls_ecp_set_max_ops`().
+  Другой error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_ERR_MPI_XXX` при сбое по любой другой причине.
 
   **Форма вызова:**
 
@@ -1909,15 +1896,15 @@
   crypto\mbedtls\mbedtls_ecdsa_read_signature_restartable(ctx := input_ctx; hash := input_hash; hlen := input_hlen; sig := input_sig; slen := input_slen; rs_ctx := input_rs_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecdsa.c:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdsa.c#L702) · [ecdsa.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L561)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_efa19559292f285b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_efa19559292f285b).
 
 - [`crypto\mbedtls_ecdsa_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L21181)
 
-  Free the components of a restart context.
+  Освободите компоненты context перезапуска.
 
   **Форма вызова:**
 
@@ -1925,15 +1912,15 @@
   crypto\mbedtls\mbedtls_ecdsa_restart_free(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecdsa.c:831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdsa.c#L831) · [ecdsa.h:660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L660)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d54335d9d5f6c8a7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d54335d9d5f6c8a7).
 
 - [`crypto\mbedtls_ecdsa_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L21187)
 
-  Initialize a restart context.
+  Инициализируйте context перезапуска.
 
   **Форма вызова:**
 
@@ -1941,19 +1928,18 @@
   crypto\mbedtls\mbedtls_ecdsa_restart_init(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecdsa.c:817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdsa.c#L817) · [ecdsa.h:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L652)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6e75b8ceb002aafd).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6e75b8ceb002aafd).
 
 - [`crypto\mbedtls_ecdsa_sign`](../../docs/core_catalog/bindings/crypto.lm2#L16595)
 
-  This function computes the ECDSA signature of a previously-hashed message.
+  Эта function вычисляет подпись ECDSA ранее хешированного сообщения.
 
-  **Результат:** `0` on success.
-  An `MBEDTLS_ERR_ECP_XXX`
-  or `MBEDTLS_MPI_XXX` error code on failure.
+  **Результат:** `0` об успехе.
+  error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_MPI_XXX` при сбое.
 
   **Форма вызова:**
 
@@ -1961,19 +1947,18 @@
   crypto\mbedtls\mbedtls_ecdsa_sign(grp := input_grp; r := input_r; s := input_s; d := input_d; buf := input_buf; blen := input_blen; f_rng := input_f_rng; p_rng := input_p_rng)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecdsa.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L125) · [ecdsa.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L162)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_70bab30f4955b1d8).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_70bab30f4955b1d8).
 
 - [`crypto\mbedtls_ecdsa_sign_det_ext`](../../docs/core_catalog/bindings/crypto.lm2#L16663)
 
-  This function computes the ECDSA signature of a previously-hashed message, deterministic version.
+  Эта function вычисляет подпись ECDSA ранее хешированного сообщения, детерминированной версии.
 
-  **Результат:** `0` on success.
-  An `MBEDTLS_ERR_ECP_XXX` or `MBEDTLS_MPI_XXX`
-  error code on failure.
+  **Результат:** `0` об успехе.
+  error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_MPI_XXX` при сбое.
 
   **Форма вызова:**
 
@@ -1981,23 +1966,19 @@
   crypto\mbedtls\mbedtls_ecdsa_sign_det_ext(grp := input_grp; r := input_r; s := input_s; d := input_d; buf := input_buf; blen := input_blen; md_alg := input_md_alg; f_rng_blind := input_f_rng_blind; p_rng_blind := input_p_rng_blind)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecdsa.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L167) · [ecdsa.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L207)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_df5e2bc4f6055e11).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_df5e2bc4f6055e11).
 
 - [`crypto\mbedtls_ecdsa_sign_det_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16631)
 
-  This function computes the ECDSA signature of a previously-hashed message, in a restartable way.
+  Эта function вычисляет подпись ECDSA ранее хешированного сообщения перезапускаемым способом.
 
-  **Результат:** `0` on success.
-  #MBEDTLS_ERR_ECP_IN_PROGRESS if maximum number of
-  operations was reached: see \c
-  mbedtls_ecp_set_max_ops().
-  Another `MBEDTLS_ERR_ECP_XXX`, \c
-  MBEDTLS_ERR_MPI_XXX or `MBEDTLS_ERR_ASN1_XXX`
-  error code on failure.
+  **Результат:** `0` об успехе.
+  #MBEDTLS_ERR_ECP_IN_PROGRESS, если достигнуто максимальное количество операций: см. \c mbedtls_ecp_set_max_ops().
+  Другой error code `MBEDTLS_ERR_ECP_XXX`, \c MBEDTLS_ERR_MPI_XXX или `MBEDTLS_ERR_ASN1_XXX` при сбое.
 
   **Форма вызова:**
 
@@ -2005,23 +1986,19 @@
   crypto\mbedtls\mbedtls_ecdsa_sign_det_restartable(grp := input_grp; r := input_r; s := input_s; d := input_d; buf := input_buf; blen := input_blen; md_alg := input_md_alg; f_rng_blind := input_f_rng_blind; p_rng_blind := input_p_rng_blind; rs_ctx := input_rs_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecdsa.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L286) · [ecdsa.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L334)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8410853f69de36e7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8410853f69de36e7).
 
 - [`crypto\mbedtls_ecdsa_sign_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16701)
 
-  This function computes the ECDSA signature of a previously-hashed message, in a restartable way.
+  Эта function вычисляет подпись ECDSA ранее хешированного сообщения перезапускаемым способом.
 
-  **Результат:** `0` on success.
-  #MBEDTLS_ERR_ECP_IN_PROGRESS if maximum number of
-  operations was reached: see \c
-  mbedtls_ecp_set_max_ops().
-  Another `MBEDTLS_ERR_ECP_XXX`, \c
-  MBEDTLS_ERR_MPI_XXX or `MBEDTLS_ERR_ASN1_XXX`
-  error code on failure.
+  **Результат:** `0` об успехе.
+  #MBEDTLS_ERR_ECP_IN_PROGRESS, если достигнуто максимальное количество операций: см. \c mbedtls_ecp_set_max_ops().
+  Другой error code `MBEDTLS_ERR_ECP_XXX`, \c MBEDTLS_ERR_MPI_XXX или `MBEDTLS_ERR_ASN1_XXX` при сбое.
 
   **Форма вызова:**
 
@@ -2029,19 +2006,18 @@
   crypto\mbedtls\mbedtls_ecdsa_sign_restartable(grp := input_grp; r := input_r; s := input_s; d := input_d; buf := input_buf; blen := input_blen; f_rng := input_f_rng; p_rng := input_p_rng; f_rng_blind := input_f_rng_blind; p_rng_blind := input_p_rng_blind; rs_ctx := input_rs_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecdsa.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L216) · [ecdsa.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L271)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e093ad92f6da291c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e093ad92f6da291c).
 
 - [`crypto\mbedtls_ecdsa_verify`](../../docs/core_catalog/bindings/crypto.lm2#L16318)
 
-  This function verifies the ECDSA signature of a previously-hashed message.
+  Эта function проверяет подпись ECDSA ранее хешированного сообщения.
 
-  **Результат:** `0` on success.
-  An `MBEDTLS_ERR_ECP_XXX` or `MBEDTLS_MPI_XXX`
-  error code on failure.
+  **Результат:** `0` об успехе.
+  error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_MPI_XXX` при сбое.
 
   **Форма вызова:**
 
@@ -2049,21 +2025,19 @@
   crypto\mbedtls\mbedtls_ecdsa_verify(grp := input_grp; buf := input_buf; blen := input_blen; Q := input_Q; r := input_r; s := input_s)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecdsa.c:584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdsa.c#L584) · [ecdsa.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L345)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_aafd7febd64749d5).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_aafd7febd64749d5).
 
 - [`crypto\mbedtls_ecdsa_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16346)
 
-  This function verifies the ECDSA signature of a previously-hashed message, in a restartable manner
+  Эта function проверяет подпись ECDSA ранее хешированного сообщения перезапускаемым способом.
 
-  **Результат:** `0` on success.
-  #MBEDTLS_ERR_ECP_IN_PROGRESS if maximum number of
-  operations was reached: see `mbedtls_ecp_set_max_ops`().
-  An `MBEDTLS_ERR_ECP_XXX` or `MBEDTLS_MPI_XXX`
-  error code on failure.
+  **Результат:** `0` об успехе.
+  #MBEDTLS_ERR_ECP_IN_PROGRESS, если достигнуто максимальное количество операций: см. `mbedtls_ecp_set_max_ops`().
+  error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_MPI_XXX` при сбое.
 
   **Форма вызова:**
 
@@ -2071,18 +2045,18 @@
   crypto\mbedtls\mbedtls_ecdsa_verify_restartable(grp := input_grp; buf := input_buf; blen := input_blen; Q := input_Q; r := input_r; s := input_s; rs_ctx := input_rs_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecdsa.c:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdsa.c#L475) · [ecdsa.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L381)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2d9cc34047b48395).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2d9cc34047b48395).
 
 - [`crypto\mbedtls_ecdsa_write_signature`](../../docs/core_catalog/bindings/crypto.lm2#L16074)
 
-  This function computes the ECDSA signature and writes it to a buffer, serialized as defined in RFC-4492: Elliptic Curve Cryptography (ECC) Cipher Suites for Transport Layer Security (TLS) .
+  Эта function вычисляет подпись ECDSA и записывает ее в buffer, сериализованный, как определено в RFC-4492: Elliptic Curve Cryptography (ECC) Cipher Suites for Transport Layer Security (TLS).
 
-  **Результат:** `0` on success.
-  An `MBEDTLS_ERR_ECP_XXX`, `MBEDTLS_ERR_MPI_XXX` or
+  **Результат:** `0` об успехе.
+  `MBEDTLS_ERR_ECP_XXX`, `MBEDTLS_ERR_MPI_XXX` or
 
   **Фрагмент исходного примера:**
 
@@ -2102,20 +2076,19 @@
   mbedtls_printf(" ok (signature length = %u)\n", (unsigned int) sig_len);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
   Источник: [ecdsa.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L425) · [ecdsa.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L474)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fb7b3ec2a8d82e19).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_fb7b3ec2a8d82e19).
 
 - [`crypto\mbedtls_ecdsa_write_signature_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16111)
 
-  This function computes the ECDSA signature and writes it to a buffer, in a restartable way.
+  Эта function вычисляет подпись ECDSA и записывает ее в buffer с возможностью перезапуска.
 
-  **Результат:** `0` on success.
-  #MBEDTLS_ERR_ECP_IN_PROGRESS if maximum number of
-  operations was reached: see `mbedtls_ecp_set_max_ops`().
-  Another `MBEDTLS_ERR_ECP_XXX`, `MBEDTLS_ERR_MPI_XXX` or
+  **Результат:** `0` об успехе.
+  #MBEDTLS_ERR_ECP_IN_PROGRESS, если достигнуто максимальное количество операций: см. `mbedtls_ecp_set_max_ops`().
+  Еще один `MBEDTLS_ERR_ECP_XXX`, `MBEDTLS_ERR_MPI_XXX` or
 
   **Форма вызова:**
 
@@ -2123,11 +2096,11 @@
   crypto\mbedtls\mbedtls_ecdsa_write_signature_restartable(ctx := input_ctx; md_alg := input_md_alg; hash := input_hash; hlen := input_hlen; sig := input_sig; sig_size := input_sig_size; slen := input_slen; f_rng := input_f_rng; p_rng := input_p_rng; rs_ctx := input_rs_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecdsa.h:481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L481) · [ecdsa.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L522)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fce0a87b317b5a9c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_fce0a87b317b5a9c).
 
 ### Подписи сообщений и готовых хешей
 
@@ -2141,24 +2114,17 @@
 
 - [`crypto\psa_mac_sign_finish`](../../docs/core_catalog/bindings/crypto.lm2#L20119)
 
-  Finish the calculation of the MAC of a message.
+  Завершите расчет MAC сообщения.
 
-  **Результат:** #PSA_SUCCESS
-  Success.
-  #PSA_ERROR_BUFFER_TOO_SMALL
-  The size of the `mac` buffer is too small. You can determine a
-  sufficient buffer size by calling PSA_MAC_LENGTH().
+  **Результат:** #PSA_SUCCESS Успех.
+  #PSA_ERROR_BUFFER_TOO_SMALL Размер buffer `mac` слишком мал. Вы можете определить достаточный размер buffer, вызвав PSA_MAC_LENGTH().
   #PSA_ERROR_INSUFFICIENT_MEMORY \emptydescription
   #PSA_ERROR_COMMUNICATION_FAILURE \emptydescription
   #PSA_ERROR_HARDWARE_FAILURE \emptydescription
   #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
   #PSA_ERROR_STORAGE_FAILURE \emptydescription
-  #PSA_ERROR_BAD_STATE
-  The operation state is not valid (it must be an active mac sign
-  operation), or the library has not been previously initialized
-  by psa_crypto_init().
-  It is implementation-dependent whether a failure to initialize
-  results in this error code.
+  #PSA_ERROR_BAD_STATE Недопустимое состояние операции (это должна быть активная операция подписи Mac), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
+  Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
   **Фрагмент исходного примера:**
 
@@ -2178,18 +2144,17 @@
   PSA_CHECK(psa_mac_sign_finish(&op, out, sizeof(out), &out_len));
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
   Источник: [crypto.h:1469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1469) · [crypto.h:1514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1514)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_302d9355181427fb).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_302d9355181427fb).
 
 - [`crypto\psa_mac_sign_setup`](../../docs/core_catalog/bindings/crypto.lm2#L20075)
 
-  Set up a multipart MAC calculation operation.
+  Настройте составную операцию вычисления MAC.
 
-  **Результат:** #PSA_SUCCESS
-  Success.
+  **Результат:** #PSA_SUCCESS Успех.
   #PSA_ERROR_INVALID_HANDLE \emptydescription
   #PSA_ERROR_NOT_PERMITTED \emptydescription
   #PSA_ERROR_INVALID_ARGUMENT
@@ -2198,13 +2163,9 @@
   #PSA_ERROR_COMMUNICATION_FAILURE \emptydescription
   #PSA_ERROR_HARDWARE_FAILURE \emptydescription
   #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
-  #PSA_ERROR_STORAGE_FAILURE
-  The key could not be retrieved from storage.
-  #PSA_ERROR_BAD_STATE
-  The operation state is not valid (it must be inactive), or
-  the library has not been previously initialized by psa_crypto_init().
-  It is implementation-dependent whether a failure to initialize
-  results in this error code.
+  #PSA_ERROR_STORAGE_FAILURE Не удалось получить ключ из storage.
+  #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть неактивным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
+  Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
   **Фрагмент исходного примера:**
 
@@ -2224,25 +2185,22 @@
   PSA_CHECK(psa_mac_sign_setup(&op, key, alg));
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
   Источник: [crypto.h:1315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1315) · [crypto.h:1373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1373)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6ae960f8bc813cac).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6ae960f8bc813cac).
 
 - [`crypto\psa_sign_hash`](../../docs/core_catalog/bindings/crypto.lm2#L13250)
 
-  Sign a hash or short message with a private key.
+  Подпишите хэш или короткое сообщение private key.
 
   **Результат:** #PSA_SUCCESS \emptydescription
   #PSA_ERROR_INVALID_HANDLE \emptydescription
   #PSA_ERROR_NOT_PERMITTED \emptydescription
-  #PSA_ERROR_BUFFER_TOO_SMALL
-  The size of the `signature` buffer is too small. You can
-  determine a sufficient buffer size by calling
+  #PSA_ERROR_BUFFER_TOO_SMALL Размер buffer `signature` слишком мал. Вы можете определить достаточный размер buffer, вызвав
   #PSA_SIGN_OUTPUT_SIZE(`key_type`, `key_bits`, `alg`)
-  where `key_type` and `key_bits` are the type and bit-size
-  respectively of `key.`
+  , где `key_type` и `key_bits` — это type и разрядность `key.` соответственно.
   #PSA_ERROR_NOT_SUPPORTED \emptydescription
   #PSA_ERROR_INVALID_ARGUMENT \emptydescription
   #PSA_ERROR_INSUFFICIENT_MEMORY \emptydescription
@@ -2251,10 +2209,8 @@
   #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
   #PSA_ERROR_STORAGE_FAILURE \emptydescription
   #PSA_ERROR_INSUFFICIENT_ENTROPY \emptydescription
-  #PSA_ERROR_BAD_STATE
-  The library has not been previously initialized by psa_crypto_init().
-  It is implementation-dependent whether a failure to initialize
-  results in this error code.
+  #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
+  Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
   **Форма вызова:**
 
@@ -2262,24 +2218,21 @@
   crypto\mbedtls\psa_sign_hash(key := input_key; alg := input_alg; hash := input_hash; hash_length := input_hash_length; signature := input_signature; signature_size := input_signature_size; signature_length := input_signature_length)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto.h:2971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2971) · [crypto.h:3017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3017)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8bb76f84ec6d30e9).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8bb76f84ec6d30e9).
 
 - [`crypto\psa_sign_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21840)
 
-  Abort a sign hash operation.
+  Прервать операцию хеширования знака.
 
-  **Результат:** #PSA_SUCCESS
-  The operation was aborted successfully.
+  **Результат:** #PSA_SUCCESS Операция успешно прервана.
 
   #PSA_ERROR_NOT_SUPPORTED \emptydescription
-  #PSA_ERROR_BAD_STATE
-  The library has not been previously initialized by psa_crypto_init().
-  It is implementation-dependent whether a failure to initialize
-  results in this error code.
+  #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
+  Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
   **Форма вызова:**
 
@@ -2287,33 +2240,26 @@
   crypto\mbedtls\psa_sign_hash_abort(operation := input_operation)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto.h:4753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4753) · [crypto.h:4790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4790)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_69c49da692b31613).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_69c49da692b31613).
 
 - [`crypto\psa_sign_hash_complete`](../../docs/core_catalog/bindings/crypto.lm2#L20422)
 
-  Continue and eventually complete the action of signing a hash or short message with a private key, in an interruptible manner.
+  Продолжите и, в конечном итоге, завершите действие по подписанию хэша или короткого сообщения private key в прерываемом режиме.
 
-  **Результат:** #PSA_SUCCESS
-  Operation completed successfully
+  **Результат:** #PSA_SUCCESS Операция успешно завершена.
 
-  #PSA_OPERATION_INCOMPLETE
-  Operation was interrupted due to the setting of \c
-  psa_interruptible_set_max_ops(). There is still work to be done.
-  Call this function again with the same operation object.
+  #PSA_OPERATION_INCOMPLETE Операция была прервана из-за настройки \c psa_interruptible_set_max_ops(). Еще есть над чем поработать.
+  Вызовите эту function еще раз с тем же object операции.
 
-  #PSA_ERROR_BUFFER_TOO_SMALL
-  The size of the `signature` buffer is too small. You can
-  determine a sufficient buffer size by calling
+  #PSA_ERROR_BUFFER_TOO_SMALL Размер buffer `signature` слишком мал. Вы можете определить достаточный размер buffer, вызвав
   #PSA_SIGN_OUTPUT_SIZE(`key_type`, `key_bits`, `alg`)
-  where `key_type` and `key_bits` are the type and bit-size
-  respectively of `key.`
+  , где `key_type` и `key_bits` — это type и разрядность `key.` соответственно.
 
-  #PSA_ERROR_BAD_STATE
-  An operation was not previously started on this context via
+  #PSA_ERROR_BAD_STATE Операция ранее не запускалась в этом context через
   #PSA_ERROR_NOT_SUPPORTED \emptydescription
   #PSA_ERROR_INVALID_ARGUMENT \emptydescription
   #PSA_ERROR_INSUFFICIENT_MEMORY \emptydescription
@@ -2324,12 +2270,7 @@
   #PSA_ERROR_DATA_CORRUPT \emptydescription
   #PSA_ERROR_DATA_INVALID \emptydescription
   #PSA_ERROR_INSUFFICIENT_ENTROPY \emptydescription
-  #PSA_ERROR_BAD_STATE
-  The library has either not been previously initialized by
-  psa_crypto_init() or you did not previously call
-  psa_sign_hash_start() with this operation object. It is
-  implementation-dependent whether a failure to initialize results in
-  this error code.
+  #PSA_ERROR_BAD_STATE Библиотека либо не была ранее инициализирована с помощью psa_crypto_init(), либо вы ранее не вызывали psa_sign_hash_start() с этим object операции. Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
   **Форма вызова:**
 
@@ -2337,18 +2278,17 @@
   crypto\mbedtls\psa_sign_hash_complete(operation := input_operation; signature := input_signature; signature_size := input_signature_size; signature_length := input_signature_length)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto.h:4660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4660) · [crypto.h:4748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4748)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f7b6fdd6c2f64a8c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f7b6fdd6c2f64a8c).
 
 - [`crypto\psa_sign_hash_get_num_ops`](../../docs/core_catalog/bindings/crypto.lm2#L9771)
 
-  Get the number of ops that a hash signing operation has taken so far. If the operation has completed, then this will represent the number of ops required for the entire operation. After initialization or calling psa_sign_hash_interruptible_abort() on the operation, a value of 0 will be returned.
+  Получите количество операций, выполненных на данный момент для операции подписания хеша. Если операция завершена, это будет означать количество операций, необходимых для всей операции. После инициализации или вызова psa_sign_hash_interruptible_abort() в операции будет возвращено значение 0.
 
-  **Результат:** Number of ops that the operation has taken so
-  far.
+  **Результат:** Количество операций, выполненных операцией на данный момент.
 
   **Форма вызова:**
 
@@ -2356,11 +2296,11 @@
   crypto\mbedtls\psa_sign_hash_get_num_ops(operation := input_operation)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto.h:4528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4528) · [crypto.h:4554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4554)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c39097a504378de3).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c39097a504378de3).
 
 - [`crypto\psa_sign_hash_interruptible_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20656)
 
@@ -2370,27 +2310,21 @@
   crypto\mbedtls\psa_sign_hash_interruptible_operation_init()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [crypto_struct.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_struct.h#L477)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3a560acf0821d733).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3a560acf0821d733).
 
 - [`crypto\psa_sign_hash_start`](../../docs/core_catalog/bindings/crypto.lm2#L20387)
 
-  Start signing a hash or short message with a private key, in an interruptible manner.
+  Начните подписывать хэш или короткое сообщение private key в прерываемом режиме.
 
-  **Результат:** #PSA_SUCCESS
-  The operation started successfully - call `psa_sign_hash_complete`()
-  with the same context to complete the operation
+  **Результат:** #PSA_SUCCESS Операция началась успешно. Для завершения операции вызовите `psa_sign_hash_complete`() с тем же context.
 
   #PSA_ERROR_INVALID_HANDLE \emptydescription
-  #PSA_ERROR_NOT_PERMITTED
-  The key does not have the #PSA_KEY_USAGE_SIGN_HASH flag, or it does
-  not permit the requested algorithm.
-  #PSA_ERROR_BAD_STATE
-  An operation has previously been started on this context, and is
-  still in progress.
+  #PSA_ERROR_NOT_PERMITTED Ключ не имеет flag #PSA_KEY_USAGE_SIGN_HASH или не поддерживает запрошенный алгоритм.
+  #PSA_ERROR_BAD_STATE В этом context ранее была начата операция, которая все еще выполняется.
   #PSA_ERROR_NOT_SUPPORTED \emptydescription
   #PSA_ERROR_INVALID_ARGUMENT \emptydescription
   #PSA_ERROR_INSUFFICIENT_MEMORY \emptydescription
@@ -2401,10 +2335,8 @@
   #PSA_ERROR_DATA_CORRUPT \emptydescription
   #PSA_ERROR_DATA_INVALID \emptydescription
   #PSA_ERROR_INSUFFICIENT_ENTROPY \emptydescription
-  #PSA_ERROR_BAD_STATE
-  The library has not been previously initialized by psa_crypto_init().
-  It is implementation-dependent whether a failure to initialize
-  results in this error code.
+  #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
+  Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
   **Форма вызова:**
 
@@ -2412,27 +2344,22 @@
   crypto\mbedtls\psa_sign_hash_start(operation := input_operation; key := input_key; alg := input_alg; hash := input_hash; hash_length := input_hash_length)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto.h:4584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4584) · [crypto.h:4655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4655)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_867ffa6e3de19643).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_867ffa6e3de19643).
 
 - [`crypto\psa_sign_message`](../../docs/core_catalog/bindings/crypto.lm2#L13374)
 
-  Sign a message with a private key. For hash-and-sign algorithms, this includes the hashing step.
+  Подпишите сообщение private key. Для алгоритмов хеширования и знака это включает этап хеширования.
 
   **Результат:** #PSA_SUCCESS \emptydescription
   #PSA_ERROR_INVALID_HANDLE \emptydescription
-  #PSA_ERROR_NOT_PERMITTED
-  The key does not have the #PSA_KEY_USAGE_SIGN_MESSAGE flag,
-  or it does not permit the requested algorithm.
-  #PSA_ERROR_BUFFER_TOO_SMALL
-  The size of the `signature` buffer is too small. You can
-  determine a sufficient buffer size by calling
+  #PSA_ERROR_NOT_PERMITTED Ключ не имеет flag #PSA_KEY_USAGE_SIGN_MESSAGE или не поддерживает запрошенный алгоритм.
+  #PSA_ERROR_BUFFER_TOO_SMALL Размер buffer `signature` слишком мал. Вы можете определить достаточный размер buffer, вызвав
   #PSA_SIGN_OUTPUT_SIZE(`key_type`, `key_bits`, `alg`)
-  where `key_type` and `key_bits` are the type and bit-size
-  respectively of `key.`
+  где `key_type` и `key_bits` — это type и разрядность `key.` соответственно.
   #PSA_ERROR_NOT_SUPPORTED \emptydescription
   #PSA_ERROR_INVALID_ARGUMENT \emptydescription
   #PSA_ERROR_INSUFFICIENT_MEMORY \emptydescription
@@ -2443,10 +2370,8 @@
   #PSA_ERROR_DATA_CORRUPT \emptydescription
   #PSA_ERROR_DATA_INVALID \emptydescription
   #PSA_ERROR_INSUFFICIENT_ENTROPY \emptydescription
-  #PSA_ERROR_BAD_STATE
-  The library has not been previously initialized by psa_crypto_init().
-  It is implementation-dependent whether a failure to initialize
-  results in this error code.
+  #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
+  Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
   **Форма вызова:**
 
@@ -2454,24 +2379,20 @@
   crypto\mbedtls\psa_sign_message(key := input_key; alg := input_alg; input := input_input; input_length := input_input_length; signature := input_signature; signature_size := input_signature_size; signature_length := input_signature_length)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto.h:2854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2854) · [crypto.h:2912](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2912)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a8e8c0e9c81efc16).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a8e8c0e9c81efc16).
 
 - [`crypto\psa_verify_message`](../../docs/core_catalog/bindings/crypto.lm2#L13466)
 
-  Verify the signature of a message with a public key, using a hash-and-sign verification algorithm.
+  Проверьте подпись сообщения с помощью public key, используя алгоритм проверки хеш-подписи.
 
   **Результат:** #PSA_SUCCESS \emptydescription
   #PSA_ERROR_INVALID_HANDLE \emptydescription
-  #PSA_ERROR_NOT_PERMITTED
-  The key does not have the #PSA_KEY_USAGE_SIGN_MESSAGE flag,
-  or it does not permit the requested algorithm.
-  #PSA_ERROR_INVALID_SIGNATURE
-  The calculation was performed successfully, but the passed signature
-  is not a valid signature.
+  #PSA_ERROR_NOT_PERMITTED Ключ не имеет flag #PSA_KEY_USAGE_SIGN_MESSAGE или не поддерживает запрошенный алгоритм.
+  #PSA_ERROR_INVALID_SIGNATURE Расчет выполнен успешно, но переданная подпись не является действительной подписью.
   #PSA_ERROR_NOT_SUPPORTED \emptydescription
   #PSA_ERROR_INVALID_ARGUMENT \emptydescription
   #PSA_ERROR_INSUFFICIENT_MEMORY \emptydescription
@@ -2481,10 +2402,8 @@
   #PSA_ERROR_STORAGE_FAILURE \emptydescription
   #PSA_ERROR_DATA_CORRUPT \emptydescription
   #PSA_ERROR_DATA_INVALID \emptydescription
-  #PSA_ERROR_BAD_STATE
-  The library has not been previously initialized by psa_crypto_init().
-  It is implementation-dependent whether a failure to initialize
-  results in this error code.
+  #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
+  Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
   **Форма вызова:**
 
@@ -2492,23 +2411,20 @@
   crypto\mbedtls\psa_verify_message(key := input_key; alg := input_alg; input := input_input; input_length := input_input_length; signature := input_signature; signature_length := input_signature_length)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto.h:2920](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2920) · [crypto.h:2964](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2964)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3a28758fc64492e6).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3a28758fc64492e6).
 
 - [`crypto\psa_verify_hash`](../../docs/core_catalog/bindings/crypto.lm2#L13405)
 
-  Verify the signature of a hash or short message using a public key.
+  Проверьте подпись хеша или короткого сообщения с помощью public key.
 
-  **Результат:** #PSA_SUCCESS
-  The signature is valid.
+  **Результат:** #PSA_SUCCESS Подпись действительна.
   #PSA_ERROR_INVALID_HANDLE \emptydescription
   #PSA_ERROR_NOT_PERMITTED \emptydescription
-  #PSA_ERROR_INVALID_SIGNATURE
-  The calculation was performed successfully, but the passed
-  signature is not a valid signature.
+  #PSA_ERROR_INVALID_SIGNATURE Расчет выполнен успешно, но переданная подпись не является действительной подписью.
   #PSA_ERROR_NOT_SUPPORTED \emptydescription
   #PSA_ERROR_INVALID_ARGUMENT \emptydescription
   #PSA_ERROR_INSUFFICIENT_MEMORY \emptydescription
@@ -2516,10 +2432,8 @@
   #PSA_ERROR_HARDWARE_FAILURE \emptydescription
   #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
   #PSA_ERROR_STORAGE_FAILURE \emptydescription
-  #PSA_ERROR_BAD_STATE
-  The library has not been previously initialized by psa_crypto_init().
-  It is implementation-dependent whether a failure to initialize
-  results in this error code.
+  #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
+  Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
   **Форма вызова:**
 
@@ -2527,24 +2441,21 @@
   crypto\mbedtls\psa_verify_hash(key := input_key; alg := input_alg; hash := input_hash; hash_length := input_hash_length; signature := input_signature; signature_length := input_signature_length)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto.h:3025](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3025) · [crypto.h:3068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3068)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c7817cb9c14792d5).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c7817cb9c14792d5).
 
 - [`crypto\psa_verify_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21854)
 
-  Abort a verify hash operation.
+  Прервите операцию проверки хэша.
 
-  **Результат:** #PSA_SUCCESS
-  The operation was aborted successfully.
+  **Результат:** #PSA_SUCCESS Операция успешно прервана.
 
   #PSA_ERROR_NOT_SUPPORTED \emptydescription
-  #PSA_ERROR_BAD_STATE
-  The library has not been previously initialized by psa_crypto_init().
-  It is implementation-dependent whether a failure to initialize
-  results in this error code.
+  #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
+  Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
   **Форма вызова:**
 
@@ -2552,30 +2463,24 @@
   crypto\mbedtls\psa_verify_hash_abort(operation := input_operation)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto.h:4947](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4947) · [crypto.h:4984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4984)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_76191315bae09984).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_76191315bae09984).
 
 - [`crypto\psa_verify_hash_complete`](../../docs/core_catalog/bindings/crypto.lm2#L21875)
 
-  Continue and eventually complete the action of reading and verifying a hash or short message signed with a private key, in an interruptible manner.
+  Продолжите и, в конечном итоге, завершите действие по чтению и проверке хэша или короткого сообщения, подписанного private key, в прерываемом режиме.
 
-  **Результат:** #PSA_SUCCESS
-  Operation completed successfully, and the passed signature is valid.
+  **Результат:** #PSA_SUCCESS Операция завершена успешно, переданная подпись действительна.
 
-  #PSA_OPERATION_INCOMPLETE
-  Operation was interrupted due to the setting of \c
-  psa_interruptible_set_max_ops(). There is still work to be done.
-  Call this function again with the same operation object.
+  #PSA_OPERATION_INCOMPLETE Операция была прервана из-за настройки \c psa_interruptible_set_max_ops(). Еще есть над чем поработать.
+  Вызовите эту function еще раз с тем же object операции.
 
   #PSA_ERROR_INVALID_HANDLE \emptydescription
-  #PSA_ERROR_INVALID_SIGNATURE
-  The calculation was performed successfully, but the passed
-  signature is not a valid signature.
-  #PSA_ERROR_BAD_STATE
-  An operation was not previously started on this context via
+  #PSA_ERROR_INVALID_SIGNATURE Расчет выполнен успешно, но переданная подпись не является действительной подписью.
+  #PSA_ERROR_BAD_STATE Операция ранее не запускалась в этом context через
   #PSA_ERROR_NOT_SUPPORTED \emptydescription
   #PSA_ERROR_INVALID_ARGUMENT \emptydescription
   #PSA_ERROR_INSUFFICIENT_MEMORY \emptydescription
@@ -2586,12 +2491,7 @@
   #PSA_ERROR_DATA_CORRUPT \emptydescription
   #PSA_ERROR_DATA_INVALID \emptydescription
   #PSA_ERROR_INSUFFICIENT_ENTROPY \emptydescription
-  #PSA_ERROR_BAD_STATE
-  The library has either not been previously initialized by
-  psa_crypto_init() or you did not previously call
-  psa_verify_hash_start() on this object. It is
-  implementation-dependent whether a failure to initialize results in
-  this error code.
+  #PSA_ERROR_BAD_STATE Библиотека либо не была ранее инициализирована function psa_crypto_init(), либо вы ранее не вызывали psa_verify_hash_start() для этого object. Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
   **Форма вызова:**
 
@@ -2599,18 +2499,17 @@
   crypto\mbedtls\psa_verify_hash_complete(operation := input_operation)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto.h:4873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4873) · [crypto.h:4944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4944)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a907a2382f559583).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a907a2382f559583).
 
 - [`crypto\psa_verify_hash_get_num_ops`](../../docs/core_catalog/bindings/crypto.lm2#L9786)
 
-  Get the number of ops that a hash verification operation has taken so far. If the operation has completed, then this will represent the number of ops required for the entire operation. After initialization or calling \c psa_verify_hash_interruptible_abort() on the operation, a value of 0 will be returned.
+  Получите количество операций, выполненных на данный момент операцией проверки хеша. Если операция завершена, это будет означать количество операций, необходимых для всей операции. После инициализации или вызова \c psa_verify_hash_interruptible_abort() в операции будет возвращено значение 0.
 
-  **Результат:** Number of ops that the operation has taken so
-  far.
+  **Результат:** Количество операций, выполненных операцией на данный момент.
 
   **Форма вызова:**
 
@@ -2618,11 +2517,11 @@
   crypto\mbedtls\psa_verify_hash_get_num_ops(operation := input_operation)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto.h:4557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4557) · [crypto.h:4581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4581)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9e821459eab8605d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9e821459eab8605d).
 
 - [`crypto\psa_verify_hash_interruptible_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20664)
 
@@ -2632,28 +2531,21 @@
   crypto\mbedtls\psa_verify_hash_interruptible_operation_init()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [crypto_struct.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_struct.h#L515)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b9ae587a4f4d3b72).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b9ae587a4f4d3b72).
 
 - [`crypto\psa_verify_hash_start`](../../docs/core_catalog/bindings/crypto.lm2#L20458)
 
-  Start reading and verifying a hash or short message, in an interruptible manner.
+  Начните читать и проверять хэш или короткое сообщение в прерываемом режиме.
 
-  **Результат:** #PSA_SUCCESS
-  The operation started successfully - please call \c
-  psa_verify_hash_complete() with the same context to complete the
-  operation.
+  **Результат:** #PSA_SUCCESS Операция началась успешно. Для завершения операции вызовите \c psa_verify_hash_complete() с тем же context.
 
-  #PSA_ERROR_BAD_STATE
-  Another operation has already been started on this context, and is
-  still in progress.
+  #PSA_ERROR_BAD_STATE В этом context уже запущена другая операция, которая все еще выполняется.
 
-  #PSA_ERROR_NOT_PERMITTED
-  The key does not have the #PSA_KEY_USAGE_VERIFY_HASH flag, or it does
-  not permit the requested algorithm.
+  #PSA_ERROR_NOT_PERMITTED Ключ не имеет flag #PSA_KEY_USAGE_VERIFY_HASH или не поддерживает запрошенный алгоритм.
 
   #PSA_ERROR_NOT_SUPPORTED \emptydescription
   #PSA_ERROR_INVALID_ARGUMENT \emptydescription
@@ -2661,13 +2553,9 @@
   #PSA_ERROR_COMMUNICATION_FAILURE \emptydescription
   #PSA_ERROR_HARDWARE_FAILURE \emptydescription
   #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
-  #PSA_ERROR_STORAGE_FAILURE \emptydescription
-  PSA_ERROR_DATA_CORRUPT \emptydescription
-  PSA_ERROR_DATA_INVALID \emptydescription
-  #PSA_ERROR_BAD_STATE
-  The library has not been previously initialized by psa_crypto_init().
-  It is implementation-dependent whether a failure to initialize
-  results in this error code.
+  #PSA_ERROR_STORAGE_FAILURE \emptydescription PSA_ERROR_DATA_CORRUPT \emptydescription PSA_ERROR_DATA_INVALID \emptydescription
+  #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
+  Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
   **Форма вызова:**
 
@@ -2675,10 +2563,10 @@
   crypto\mbedtls\psa_verify_hash_start(operation := input_operation; key := input_key; alg := input_alg; hash := input_hash; hash_length := input_hash_length; signature := input_signature; signature_length := input_signature_length)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto.h:4793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4793) · [crypto.h:4867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4867)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f7137050c5fcab21).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f7137050c5fcab21).
 
 [Все группы операторов](../operators.ru.md) · [Криптография](crypto.ru.md)

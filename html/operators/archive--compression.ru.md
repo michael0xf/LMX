@@ -40,11 +40,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\AesCbc_Encode(ivAes := input_ivAes; data := input_data; numBlocks := input_numBlocks)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Aes.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L47)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_6c112a4d19b29c3e).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_6c112a4d19b29c3e).
 
 - [`archive\AesCbc_Encode_HW`](../../docs/core_catalog/bindings/archive.lm2#L5113)
 
@@ -54,11 +54,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\AesCbc_Encode_HW(ivAes := input_ivAes; data := input_data; numBlocks := input_numBlocks)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Aes.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L51)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_27a1ccc3c5d43a84).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_27a1ccc3c5d43a84).
 
 - [`archive\Aes_SetKey_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5071)
 
@@ -68,15 +68,15 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\Aes_SetKey_Enc(aes := input_aes; key := input_key; keySize := input_keySize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Aes.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L24)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_d846925604349a1c).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_d846925604349a1c).
 
 - [`archive\Bcj2Enc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5421)
 
-  at exit: p->State < BCJ2_NUM_STREAMS : we need more buffer space for output stream (bufs[p->State] == lims[p->State]) p->State == BCJ2_ENC_STATE_ORIG : we need more data in input src stream (src == srcLim) p->State == BCJ2_ENC_STATE_FINISHED : after fully encoded stream
+  при выходе: p->State < BCJ2_NUM_STREAMS : нам нужно больше буферного пространства для output stream (bufs[p->State] == lims[p->State]) p->State == BCJ2_ENC_STATE_ORIG : нам нужно больше данных во входном stream src (src == srcLim) p->State == BCJ2_ENC_STATE_FINISHED : после полностью закодированного stream.
 
   **Форма вызова:**
 
@@ -84,11 +84,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\Bcj2Enc_Encode(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Bcj2.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L294) · [Bcj2.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L302)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_8059e7128a56d11b).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_8059e7128a56d11b).
 
 - [`archive\Bcj2Enc_Init`](../../docs/core_catalog/bindings/archive.lm2#L5426)
 
@@ -98,11 +98,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\Bcj2Enc_Init(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Bcj2.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L291)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_df1b693f0808e2ca).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_df1b693f0808e2ca).
 
 - [`archive\Delta_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4003)
 
@@ -112,11 +112,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\Delta_Encode(state := input_state; delta := input_delta; data := input_data; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Delta.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Delta.h#L14)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_bc446e375607c66a).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_bc446e375607c66a).
 
 ### Оценка размеров и параметры
 
@@ -134,22 +134,21 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
 - [`archive\LZ4F_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L2293)
 
-  Provides minimum dstCapacity required to guarantee success of LZ4F_compressUpdate(), given a srcSize and preferences, for a worst case scenario. Smaller capacities are allowed, but then the operation may fail. When srcSize==0, LZ4F_compressBound() provides a dstCapacity for LZ4F_flush() and LZ4F_compressEnd() instead : in single-threaded mode, their output remains strictly below it, so that a single invocation completes them ; with nbWorkers >= 1, each invocation emits at least one job, see LZ4F_preferences_t.nbWorkers. Note that the result is only valid for a single invocation of LZ4F_compressUpdate(). When invoking LZ4F_compressUpdate() multiple times, if the output buffer is gradually filled up instead of emptied and re-used from its start, one must check if there is enough remaining capacity before each invocation, using LZ4F_compressBound().
+  Предоставляет минимум dstCapacity, необходимый для гарантии успеха LZ4F_compressUpdate(), с учетом srcSize и предпочтений для наихудшего сценария. Допускаются меньшие мощности, но тогда операция может не удаться. Когда srcSize==0, LZ4F_compressBound()  предоставляет dstCapacity для LZ4F_flush() и LZ4F_compressEnd() вместо этого: в однопоточном режиме их вывод остается строго под ним, так что их завершает один вызов; с nbWorkers >= 1, каждый вызов генерирует по крайней мере одно задание, см. LZ4F_preferences_t.nbWorkers. . Обратите внимание, что результат действителен только для одного вызова LZ4F_compressUpdate(). При многократном вызове LZ4F_compressUpdate(), если output buffer постепенно заполняется, а не очищается и повторно используется с самого начала, перед каждым вызовом необходимо проверять, достаточно ли осталось емкости, используя LZ4F_compressBound().
 
-  **Результат:** is always the same for a srcSize and prefsPtr.
-  prefsPtr is optional : when NULL is provided, preferences will be set to cover worst case scenario.
-  tech details :
-  if automatic flushing is not enabled, counts (srcSize / blockSize + 1) blocks, stored uncompressed :
-  internal buffer might already be filled by up to (blockSize-1) bytes, emitted as a separate partial block
-  when switching between compressed and uncompressed input, or remaining from an incomplete LZ4F_flush().
-  With nbWorkers >= 1 (and no autoFlush), jobs replace blocks : it counts ceil(srcSize / jobSize) jobs (1 job if srcSize == 0),
-  see LZ4F_preferences_t.nbWorkers.
-  It also includes frame footer (ending + checksum), since it might be generated by LZ4F_compressEnd().
-  doesn't include frame header, as it was already generated by LZ4F_compressBegin().
+  **Результат:** всегда одинаков для srcSize и prefsPtr.
+  prefsPtr . Это необязательно: если указан NULL, предпочтения будут установлены для покрытия наихудшего сценария.
+  технические подробности:
+  если автоматическая промывка не включена, учитывается (блоки srcSize / blockSize + 1) , хранятся в несжатом виде:
+  внутренний buffer может быть уже заполнен (до (blockSize-1) byte), созданный как отдельный частичный блок при переключении между сжатым и несжатым вводом или оставшийся от неполного LZ4F_flush().
+  При использовании nbWorkers >= 1 ( и без autoFlush задания заменяют блоки: учитывается ceil(srcSize / jobSize) jobs (1 job, если srcSize == 0),
+  см. LZ4F_preferences_t.nbWorkers.
+  ). Он также включает нижний колонтитул frame (окончание + контрольную сумму), поскольку он может быть сгенерирован LZ4F_compressEnd().
+  не включает заголовок frame, поскольку он уже был сгенерирован LZ4F_compressBegin().
 
-  minimum capacity of dstBuffer for a given srcSize to handle worst case scenario.
-  LZ4F_preferences_t structure is optional : if NULL, preferences will be set to cover worst case scenario.
-  This function cannot fail.
+  минимальная емкость dstBuffer для данного srcSize для обработки наихудшего сценария.
+  structure LZ4F_preferences_t не является обязательной: если NULL, настройки будут установлены для покрытия наихудшего сценария.
+  Эта function не может дать сбой.
 
   **Форма вызова:**
 
@@ -157,15 +156,15 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lz4\LZ4F_compressBound(srcSize := input_srcSize; prefsPtr := input_prefsPtr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lz4frame.c:1123](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L1123) · [lz4frame.h:390](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L390)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_6d7e0d1c4c02c5e9).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_6d7e0d1c4c02c5e9).
 
 - [`archive\LZ4F_compressFrameBound`](../../docs/core_catalog/bindings/archive.lm2#L2269)
 
-  Returns the maximum possible compressed size with LZ4F_compressFrame() given srcSize and preferences. `preferencesPtr` is optional. It can be replaced by NULL, in which case, the function will assume default preferences. Note : this result is only usable with LZ4F_compressFrame(). It may also be relevant to LZ4F_compressUpdate() _only if_ no flush() operation is ever performed.
+  Возвращает максимально возможный сжатый размер с помощью LZ4F_compressFrame() с учетом srcSize и предпочтений. `preferencesPtr` является необязательным. Его можно заменить на NULL, и в этом случае function примет настройки по умолчанию. Примечание: этот результат можно использовать только с LZ4F_compressFrame(). Это также может относиться к LZ4F_compressUpdate() _only if_ никакая операция сброса() никогда не выполняется.
 
   **Форма вызова:**
 
@@ -173,18 +172,17 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lz4\LZ4F_compressFrameBound(srcSize := input_srcSize; preferencesPtr := input_preferencesPtr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lz4frame.h:288](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L288) · [lz4frame.h:294](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L294)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_edec6f0d099544d1).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_edec6f0d099544d1).
 
 - [`archive\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L957)
 
-  Provides the maximum size that LZ4 compression may output in a "worst case" scenario (input data not compressible) This function is primarily useful for memory allocation purposes (destination buffer size). Macro LZ4_COMPRESSBOUND() is also provided for compilation-time evaluation (stack memory allocation for example). Note that LZ4_compress_default() compresses faster when dstCapacity is >= LZ4_compressBound(srcSize)
+  Обеспечивает максимальный размер, который может вывести сжатие LZ4 в сценарии "worst case" (входные данные не сжимаются). Эта function в первую очередь полезна для целей распределения memory (размера целевого buffer). Макрос LZ4_COMPRESSBOUND() также предусмотрен для оценки во время компиляции (например, memory allocation stack). Обратите внимание, что LZ4_compress_default() сжимается быстрее, если dstCapacity >= LZ4_compressBound(srcSize).
 
-  **Результат:** maximum output size in a "worst case" scenario
-  or 0, if input size is incorrect (too large or negative)
+  **Результат:** максимальный выходной размер в сценарии "worst case" или 0, если входной размер неверен (слишком большой или отрицательный)
 
   **Пример LMX:**
 
@@ -192,20 +190,19 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lz4\compressBound(0)
   ```
 
-  Source-grounded example from the component help. Expected result: 16. Execution: NOT_RUN.
+  Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 16. Пример не запускался (NOT_RUN).
 
   Источник: [lz4.h:224](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L224) · [lz4.h:233](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L233)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_0ee85d15bc2c0093).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_0ee85d15bc2c0093).
 
 - [`archive\compress_HC_continue_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1885)
 
-  v1.9.0+ Similar to LZ4_compress_HC_continue(), but will read as much data as possible from `src` to fit into `targetDstSize` budget. Result is provided into 2 parts :
+  v1.9.0+ Аналогичен LZ4_compress_HC_continue(), но будет считывать как можно больше данных из `src`, чтобы уложиться в бюджет `targetDstSize`. Результат представлен в частях 2:
 
-  **Результат:** : the number of bytes written into 'dst' (necessarily <= targetDstSize)
-  or 0 if compression fails.
-  `srcSizePtr` : on success, *srcSizePtr will be updated to indicate how much bytes were read from `src`.
-  Note that this function may not consume the entire input.
+  **Результат:** : количество byte, записанных в 'dst' (обязательно <= targetDstSize) или 0, если сжатие не удалось.
+  `srcSizePtr` : в случае успеха *srcSizePtr будет обновлено, чтобы указать, сколько byte было прочитано из `src`.
+  Обратите внимание, что эта function может не использовать весь ввод.
 
   **Форма вызова:**
 
@@ -213,19 +210,18 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lz4\compress_HC_continue_destSize(LZ4_streamHCPtr := input_LZ4_streamHCPtr; src := input_src; dst := input_dst; srcSizePtr := input_srcSizePtr; targetDstSize := input_targetDstSize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lz4hc.h:167](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L167) · [lz4hc.h:177](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L177)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_2ecfc1ead01a8e0b).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_2ecfc1ead01a8e0b).
 
 - [`archive\compress_HC_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1373)
 
-  v1.9.0+ Will compress as much data as possible from `src` to fit into `targetDstSize` budget. Result is provided in 2 parts :
+  v1.9.0+ Будет сжимать как можно больше данных из `src`, чтобы уложиться в бюджет `targetDstSize`. Результат представлен в частях 2:
 
-  **Результат:** : the number of bytes written into 'dst' (necessarily <= targetDstSize)
-  or 0 if compression fails.
-  `srcSizePtr` : on success, *srcSizePtr is updated to indicate how much bytes were read from `src`
+  **Результат:** : количество byte, записанных в 'dst' (обязательно <= targetDstSize) или 0, если сжатие не удалось.
+  `srcSizePtr` : в случае успеха *srcSizePtr обновляется, чтобы указать, сколько byte было прочитано из `src`.
 
   **Форма вызова:**
 
@@ -233,31 +229,25 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lz4\compress_HC_destSize(stateHC := input_stateHC; src := input_src; dst := input_dst; srcSizePtr := input_srcSizePtr; targetDstSize := input_targetDstSize; compressionLevel := input_compressionLevel)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lz4hc.c:1638](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.c#L1638) · [lz4hc.h:86](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L86)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_1da1619925921289).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_1da1619925921289).
 
 - [`archive\compress_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1212)
 
-  Reverse the logic : compresses as much data as possible from 'src' buffer into already allocated buffer 'dst', of size >= 'dstCapacity'. This function either compresses the entire 'src' content into 'dst' if it's large enough, or fill 'dst' buffer completely with as much data as possible from 'src'. note: acceleration parameter is fixed to "default".
+  Обратная логика: сжимает как можно больше данных из buffer 'src' в уже выделенный buffer 'dst' размером >= 'dstCapacity'. Эта function либо сжимает все содержимое 'src' в 'dst', если оно достаточно велико, либо полностью заполняет buffer 'dst' как можно большим количеством данных из 'src'. примечание: parameter ускорения имеет фиксированное значение "default".
 
-  **Результат:** : Nb bytes written into 'dst' (necessarily <= dstCapacity)
-  or 0 if compression fails.
+  **Результат:** : Nb byte, записанных в 'dst' (обязательно <= dstCapacity) или 0, если сжатие не удалось.
 
-  Note : 'targetDstSize' must be >= 1, because it's the smallest valid lz4 payload.
+  Примечание. 'targetDstSize' должен быть >= 1, поскольку это наименьшая допустимая payload lz4.
 
-  Note 2:from v1.8.2 to v1.9.1, this function had a bug (fixed in v1.9.2+):
-  the produced compressed content could, in rare circumstances,
-  require to be decompressed into a destination buffer
-  larger by at least 1 byte than decompressesSize.
-  If an application uses `LZ4_compress_destSize()`,
-  it's highly recommended to update liblz4 to v1.9.2 or better.
-  If this can't be done or ensured,
-  the receiving decompression function should provide
-  a dstCapacity which is > decompressedSize, by at least 1 byte.
-  See https://github.com/lz4/lz4/issues/859 for details
+  Примечание 2: начиная с версии 1.8.2 до версии 1.9.1, в этой function была ошибка (исправлена в версии 1.9.2+):
+  созданный сжатый контент в редких случаях может потребоваться распаковать в buffer назначения, размер которого как минимум на 1 byte больше, чем decompressesSize.
+  Если приложение использует `LZ4_compress_destSize()`, настоятельно рекомендуется обновить liblz4 до версии 1.9.2 или выше.
+  Если это невозможно сделать или гарантировать, принимающая function декомпрессии должна предоставить dstCapacity, который > decompressedSize, по крайней мере, на 1 byte.
+  Подробности см. в https://github.com/lz4/lz4/issues/859.
 
   **Форма вызова:**
 
@@ -265,15 +255,15 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lz4\compress_destSize(src := input_src; dst := input_dst; srcSizePtr := input_srcSizePtr; targetDstSize := input_targetDstSize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lz4.h:255](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L255) · [lz4.h:281](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L281)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_d81facf8a6b1433c).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_d81facf8a6b1433c).
 
 - [`archive\compress_destSize_extState`](../../docs/core_catalog/bindings/archive.lm2#L1394)
 
-  introduced in v1.10.0 Same as LZ4_compress_destSize(), but using an externally allocated state. Also: exposes @acceleration
+  представлено в версии 1.10.0 То же, что и LZ4_compress_destSize(), но с использованием внешнего выделенного состояния. Также: раскрывает @acceleration
 
   **Форма вызова:**
 
@@ -281,11 +271,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lz4\compress_destSize_extState(state := input_state; src := input_src; dst := input_dst; srcSizePtr := input_srcSizePtr; targetDstSize := input_targetDstSize; acceleration := input_acceleration)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lz4.h:630](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L630) · [lz4.h:634](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L634)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_8515a2519fe9eb72).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_8515a2519fe9eb72).
 
 - [`archive\Lzma2EncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5559)
 
@@ -295,11 +285,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\Lzma2EncProps_Init(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Lzma2Enc.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L24)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e2b0589698563d9d).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_e2b0589698563d9d).
 
 - [`archive\Lzma2EncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L5564)
 
@@ -309,11 +299,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\Lzma2EncProps_Normalize(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Lzma2Enc.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L25)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_51f8e6813c822bd5).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_51f8e6813c822bd5).
 
 - [`archive\Lzma2Enc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L3072)
 
@@ -323,11 +313,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\Lzma2Enc_SetDataSize(p := input_p; expectedDataSiize := input_expectedDataSiize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Lzma2Enc.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L47)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_151d319bdff3ecf1).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_151d319bdff3ecf1).
 
 - [`archive\Lzma2Enc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L3084)
 
@@ -337,11 +327,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\Lzma2Enc_SetProps(p := input_p; props := input_props)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Lzma2Enc.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L46)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ca29934f029a232d).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_ca29934f029a232d).
 
 - [`archive\Lzma2Enc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L2765)
 
@@ -351,11 +341,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\Lzma2Enc_WriteProperties(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Lzma2Enc.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L48)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ebd4f68894271d78).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_ebd4f68894271d78).
 
 - [`archive\LzmaEncProps_GetDictSize`](../../docs/core_catalog/bindings/archive.lm2#L2914)
 
@@ -365,11 +355,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\LzmaEncProps_GetDictSize(props2 := input_props2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [LzmaEnc.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L43)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_aa6ea01878db3f15).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_aa6ea01878db3f15).
 
 - [`archive\LzmaEncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5582)
 
@@ -379,11 +369,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\LzmaEncProps_Init(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [LzmaEnc.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L41)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_34172ad2da898484).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_34172ad2da898484).
 
 - [`archive\LzmaEncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L5587)
 
@@ -393,11 +383,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\LzmaEncProps_Normalize(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [LzmaEnc.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L42)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_d33cd1e66e3ff8dd).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_d33cd1e66e3ff8dd).
 
 - [`archive\LzmaEnc_IsWriteEndMark`](../../docs/core_catalog/bindings/archive.lm2#L2783)
 
@@ -407,11 +397,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\LzmaEnc_IsWriteEndMark(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [LzmaEnc.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L69)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b51c9756c01df2e8).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_b51c9756c01df2e8).
 
 - [`archive\LzmaEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L3128)
 
@@ -421,11 +411,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\LzmaEnc_SetDataSize(p := input_p; expectedDataSiize := input_expectedDataSiize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [LzmaEnc.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L67)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_00806b834bf773df).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_00806b834bf773df).
 
 - [`archive\LzmaEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L3140)
 
@@ -435,11 +425,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\LzmaEnc_SetProps(p := input_p; props := input_props)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [LzmaEnc.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L66)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_edbef6ce52337374).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_edbef6ce52337374).
 
 - [`archive\LzmaEnc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L3154)
 
@@ -449,11 +439,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\LzmaEnc_WriteProperties(p := input_p; properties := input_properties; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [LzmaEnc.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L68)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e44bc8909a8ba438).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_e44bc8909a8ba438).
 
 - [`archive\XzEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L3234)
 
@@ -463,11 +453,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\XzEnc_SetDataSize(p := input_p; expectedDataSiize := input_expectedDataSiize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [XzEnc.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L52)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_5eae06bea828ca52).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_5eae06bea828ca52).
 
 - [`archive\XzEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L3246)
 
@@ -477,11 +467,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\XzEnc_SetProps(p := input_p; props := input_props)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [XzEnc.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L51)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_d0a72de0f62d9f8f).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_d0a72de0f62d9f8f).
 
 - [`archive\XzFilterProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5961)
 
@@ -491,11 +481,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\XzFilterProps_Init(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [XzEnc.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L26)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_96735bd0cda0115f).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_96735bd0cda0115f).
 
 - [`archive\XzProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5970)
 
@@ -505,11 +495,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\XzProps_Init(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [XzEnc.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L43)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a35956fddf606937).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_a35956fddf606937).
 
 - [`archive\Xz_GetPackSize`](../../docs/core_catalog/bindings/archive.lm2#L2924)
 
@@ -519,15 +509,15 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\Xz_GetPackSize(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Xz.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L131)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b39f2d9f97fe21f0).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_b39f2d9f97fe21f0).
 
 - [`archive\CCtxParams_registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L12535)
 
-  Same as ZSTD_registerSequenceProducer(), but operates on ZSTD_CCtx_params. This is used for accurate size estimation with ZSTD_estimateCCtxSize_usingCCtxParams(), which is needed when creating a ZSTD_CCtx with ZSTD_initStaticCCtx().
+  То же, что ZSTD_registerSequenceProducer(), но работает с ZSTD_CCtx_params. Это используется для точной оценки размера с помощью ZSTD_estimateCCtxSize_usingCCtxParams(), что необходимо при создании ZSTD_CCtx с помощью ZSTD_initStaticCCtx().
 
   **Форма вызова:**
 
@@ -535,15 +525,15 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\zstd\CCtxParams_registerSequenceProducer(params := input_params; sequenceProducerState := input_sequenceProducerState; sequenceProducer := input_sequenceProducer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zstd.h:3038](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3038) · [zstd.h:3048](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3048)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_ec358fa1f7ee7801).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_ec358fa1f7ee7801).
 
 - [`archive\zstd\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L13570)
 
-  < maximum compressed size in worst case single-pass scenario
+  < максимальный сжатый размер в худшем случае при однопроходном сценарии
 
   **Фрагмент исходного примера:**
 
@@ -563,24 +553,18 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
       size_t const cSize = ZSTD_compress(cBuff, cBuffSize, fBuff, fSize, 1);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
   Источник: [zstd.h:272](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L272) · [zstd.h:272](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L272)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c8501e55fe98b393).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_c8501e55fe98b393).
 
 - [`archive\findFrameCompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L11744)
 
-  Requires v1.4.0+ `src` should point to the start of a ZSTD frame or skippable frame. `srcSize` must be >= first frame size
+  Требуется v1.4.0+ `src`  должен указывать на начало frame ZSTD или frame с возможностью пропуска. `srcSize` должен быть >= первого размера frame
 
-  **Результат:** : the compressed size of the first frame starting at `src`,
-  suitable to pass as `srcSize` to `ZSTD_decompress` or similar,
-  or an error code if input is invalid
-  Note 1: this method is called _find*() because it's not enough to read the header,
-  it may have to scan through the frame's content, to reach its end.
-  Note 2: this method also works with Skippable Frames. In which case,
-  it returns the size of the complete skippable frame,
-  which is always equal to its content size + 8 bytes for headers.
+  **Результат:** : сжатый размер первого frame, начиная с `src`, подходящий для передачи от `srcSize` до `ZSTD_decompress` или аналогичного, или error code, если введенные данные недействительны. Примечание 1: этот method называется _find*(), потому что недостаточно прочитать заголовок, возможно, ему придется сканировать содержимое frame, чтобы достичь его конца.
+  Примечание 2: этот method также работает с пропускаемыми frame. В этом случае он возвращает размер всего пропускаемого frame, который всегда равен размеру его содержимого + 8 byte для заголовков.
 
   **Форма вызова:**
 
@@ -588,20 +572,19 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\zstd\findFrameCompressedSize(src := input_src; srcSize := input_srcSize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zstd.h:216](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L216) · [zstd.h:227](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L227)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_aa79a7c76921c349).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_aa79a7c76921c349).
 
 - [`archive\sequenceBound`](../../docs/core_catalog/bindings/archive.lm2#L13578)
 
-  `srcSize` : size of the input buffer
+  `srcSize` : размер input buffer.
 
-  **Результат:** : upper-bound for the number of sequences that can be generated
-  from a buffer of srcSize bytes
+  **Результат:** : верхняя граница количества последовательностей, которые могут быть сгенерированы из buffer размером srcSize byte.
 
-  note : returns number of sequences - to get bytes, multiply by sizeof(ZSTD_Sequence).
+  примечание: возвращает количество последовательностей — чтобы получить byte, умножьте на sizeof(ZSTD_Sequence).
 
   **Форма вызова:**
 
@@ -609,15 +592,15 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\zstd\sequenceBound(srcSize := input_srcSize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zstd.h:1656](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1656) · [zstd.h:1663](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1663)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_7dbefc9b47df67de).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_7dbefc9b47df67de).
 
 - [`archive\compressBound_z`](../../docs/core_catalog/bindings/archive.lm2#L10062)
 
-  =========================================================================== If the default memLevel or windowBits for deflateInit() is changed, then this function needs to be updated.
+  ====================================================================== Если memLevel или windowBits для deflateInit() изменен, то эту function необходимо обновить.
 
   **Форма вызова:**
 
@@ -625,15 +608,15 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\zlib\compressBound_z(sourceLen := input_sourceLen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [compress.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/compress.c#L87) · [zlib.h:1312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1312)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_c30b04673b66d467).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_c30b04673b66d467).
 
 - [`archive\deflateBound_z`](../../docs/core_catalog/bindings/archive.lm2#L10654)
 
-  ========================================================================= For the default windowBits of 15 and memLevel of 8, this function returns a close to exact, as well as small, upper bound on the compressed size. This is an expansion of ~0.03%, plus a small constant.
+  ===================================================================== Для windowBits по умолчанию для 15 и memLevel из 8, эта function возвращает близкую к точной, а также небольшую верхнюю границу сжатого размера. Это расширение ~0.03% плюс небольшая константа.
 
   **Форма вызова:**
 
@@ -641,15 +624,15 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\zlib\deflateBound_z(strm := input_strm; sourceLen := input_sourceLen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [deflate.c:851](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/deflate.c#L851) · [zlib.h:771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L771)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_e2879a1aa3425556).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_e2879a1aa3425556).
 
 - [`archive\deflateParams`](../../docs/core_catalog/bindings/archive.lm2#L10815)
 
-  This function is equivalent to deflateEnd followed by deflateInit, but does not free and reallocate the internal compression state. The stream will leave the compression level and any other attributes that may have been set unchanged. total_in, total_out, adler, and msg are initialized.
+  Эта function эквивалентна deflateEnd, за которой следует deflateInit, но не освобождает и не перераспределяет внутреннее состояние сжатия. stream оставит без изменений уровень сжатия и любые другие атрибуты, которые могли быть установлены. total_in, total_out, adler и msg инициализируются.
 
   **Форма вызова:**
 
@@ -657,15 +640,15 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\zlib\deflateParams(strm := input_strm; level := input_level; strategy := input_strategy)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zlib.h:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L705) · [zlib.h:715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L715)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_dac5e153fedd9bb1).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_dac5e153fedd9bb1).
 
 - [`archive\deflateTune`](../../docs/core_catalog/bindings/archive.lm2#L10837)
 
-  Dynamically update the compression level and compression strategy. The interpretation of level and strategy is as in deflateInit2(). This can be used to switch between compression and straight copy of the input data, or to switch to a different kind of input data requiring a different strategy. If the compression approach (which is a function of the level) or the strategy is changed, and if there have been any deflate() calls since the state was initialized or reset, then the input available so far is compressed with the old level and strategy using deflate(strm, Z_BLOCK). There are three approaches for the compression levels 0, 1..3, and 4..9 respectively. The new level and strategy will take effect at the next call of deflate().
+  Динамически обновляйте уровень сжатия и стратегию сжатия. Интерпретация уровня и стратегии аналогична deflateInit2(). Это можно использовать для переключения между сжатием и прямым копированием входных данных или для переключения на другой тип входных данных, требующий другой стратегии. Если метод сжатия (который является function уровня) или стратегия изменены, и если с момента инициализации или сброса состояния были какие-либо вызовы deflate(), то доступные на данный момент входные данные сжимаются со старым уровнем и стратегией с использованием deflate(strm, Z_BLOCK). Существует три подхода к уровням сжатия 0, 1..3,  и 4..9  соответственно. Новый уровень и стратегия вступят в силу при следующем вызове deflate().
 
   **Форма вызова:**
 
@@ -673,11 +656,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\zlib\deflateTune(strm := input_strm; good_length := input_good_length; max_lazy := input_max_lazy; nice_length := input_nice_length; max_chain := input_max_chain)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zlib.h:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L718) · [zlib.h:753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L753)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_6a181ca348b0264d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_6a181ca348b0264d).
 
 - [`archive\miniz\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L6839)
 
@@ -687,11 +670,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\miniz\compressBound(source_len := input_source_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz.h:534](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L534)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_176c324ae8a006ed).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_176c324ae8a006ed).
 
 - [`archive\deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L7213)
 
@@ -701,15 +684,15 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\miniz\deflateBound(pStream := input_pStream; source_len := input_source_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz.h:522](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L522)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_d3d8d8ba3bad46b9).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_d3d8d8ba3bad46b9).
 
 - [`archive\mz_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L6846)
 
-  mz_compressBound() returns a (very) conservative upper bound on the amount of data that could be generated by calling mz_compress().
+  mz_compressBound() возвращает (очень) консервативную верхнюю границу объема данных, которые могут быть сгенерированы при вызове mz_compress().
 
   **Форма вызова:**
 
@@ -717,15 +700,15 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\miniz\mz_compressBound(source_len := input_source_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz.h:405](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L405) · [miniz.h:406](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L406)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_f3b4f0cf04ba26ce).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_f3b4f0cf04ba26ce).
 
 - [`archive\mz_deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L7221)
 
-  mz_deflateBound() returns a (very) conservative upper bound on the amount of data that could be generated by deflate(), assuming flush is set to only MZ_NO_FLUSH or MZ_FINISH.
+  mz_deflateBound() возвращает (очень) консервативную верхнюю границу объема данных, которые могут быть сгенерированы функцией deflate(), при условии, что для параметра flash установлено только значение MZ_NO_FLUSH или MZ_FINISH.
 
   **Форма вызова:**
 
@@ -733,15 +716,15 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\miniz\mz_deflateBound(pStream := input_pStream; source_len := input_source_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz.h:397](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L397) · [miniz.h:398](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L398)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_05b18431bedbddd3).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_05b18431bedbddd3).
 
 - [`archive\zlib\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L10030)
 
-  Compresses the source buffer into the destination buffer. The level parameter has the same meaning as in deflateInit. sourceLen is the byte length of the source buffer. Upon entry, destLen is the total size of the destination buffer, which must be at least the value returned by compressBound(sourceLen). Upon exit, destLen is the actual size of the compressed data.
+  Сжимает исходный buffer в целевой buffer. parameter level имеет то же значение, что и в deflateInit. sourceLen  — это длина исходного buffer в byte. При вводе destLen — это общий размер целевого buffer, который должен быть не меньше значения, возвращаемого compressBound(sourceLen). . При выходе destLen — это фактический размер сжатых данных.
 
   **Форма вызова:**
 
@@ -749,15 +732,15 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\zlib\compressBound(sourceLen := input_sourceLen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zlib.h:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1298) · [zlib.h:1311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1311)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_c96172ff21b7735e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_c96172ff21b7735e).
 
 - [`archive\zlib\deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L10639)
 
-  Fine tune deflate's internal compression parameters. This should only be used by someone who understands the algorithm used by zlib's deflate for searching for the best matching string, and even then only by the most fanatic optimizer trying to squeeze out the last compressed bit for their specific input data. Read the deflate.c source code for the meaning of the max_lazy, good_length, nice_length, and max_chain parameters.
+  Точная настройка parameter внутреннего сжатия deflate. Это должен использовать только тот, кто понимает алгоритм, используемый zlib deflate для поиска наиболее подходящей string, и даже в этом случае только самый фанатичный оптимизатор, пытающийся выжать последний сжатый bit для своих конкретных входных данных. Прочтите исходный код deflate.c, чтобы узнать значение parameter max_lazy, good_length, nice_length,  и max_chain.
 
   **Форма вызова:**
 
@@ -765,11 +748,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\zlib\deflateBound(strm := input_strm; sourceLen := input_sourceLen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zlib.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L758) · [zlib.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L770)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_2f397ebbe75c4840).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_2f397ebbe75c4840).
 
 <a id="example-capi_0ee85d15bc2c0093"></a>
 #### Пример: `archive\compressBound`
@@ -852,7 +835,7 @@ Examples:
 
 - [`archive\LZ4F_createCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2169)
 
-  The first thing to do is to create a compressionContext object, which will keep track of operation state during streaming compression. This is achieved using LZ4F_createCompressionContext(), which takes as argument a version, and a pointer to LZ4F_cctx*, to write the resulting pointer into. provided MUST be LZ4F_VERSION. It is intended to track potential version mismatch, notably when using DLL. The function provides a pointer to a fully allocated LZ4F_cctx object. MUST be != NULL. If @return != zero, context creation failed. A created compression context can be employed multiple times for consecutive streaming operations. Once all streaming compression jobs are completed, the state object can be released using LZ4F_freeCompressionContext(). Note1 : LZ4F_freeCompressionContext() is always successful. Its return value can be ignored. Note2 : LZ4F_freeCompressionContext() works fine with NULL input pointers (do nothing).
+  Первое, что нужно сделать, — это создать object compressionContext, который будет отслеживать состояние работы во время потокового сжатия. Это достигается с помощью LZ4F_createCompressionContext(), который принимает в качестве argument версию и pointer на LZ4F_cctx*, в который нужно записать полученный pointer. предоставленный файл должен быть LZ4F_VERSION. Он предназначен для отслеживания потенциального несоответствия версий, особенно при использовании DLL. function предоставляет pointer на полностью выделенный object LZ4F_cctx. должно быть != NULL. Если @return != ноль, создание context не удалось. Созданный context сжатия можно использовать несколько раз для последовательных операций потоковой передачи. После завершения всех заданий потокового сжатия object состояния можно освободить с помощью LZ4F_freeCompressionContext(). Примечание 1. LZ4F_freeCompressionContext() всегда выполняется успешно. Его return value можно игнорировать. Примечание 2. LZ4F_freeCompressionContext() отлично работает с pointer ввода NULL (ничего не делать).
 
   **Форма вызова:**
 
@@ -860,15 +843,15 @@ Examples:
   archive\lz4\LZ4F_createCompressionContext(cctxPtr := input_cctxPtr; version := input_version)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lz4frame.c:776](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L776) · [lz4frame.h:339](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L339)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_5f4bfc960aab214d).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_5f4bfc960aab214d).
 
 - [`archive\LZ4F_createCompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1000)
 
-  -********************************* Advanced compression functions *********************************
+  -********************************* Расширенные function сжатия *********************************
 
   **Форма вызова:**
 
@@ -876,11 +859,11 @@ Examples:
   archive\lz4\LZ4F_createCompressionContext_advanced(customMem := input_customMem; version := input_version)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lz4frame.c:758](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L758) · [lz4frame.h:898](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L898)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_cc52dedfe58be919).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_cc52dedfe58be919).
 
 - [`archive\LZ4F_freeCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2423)
 
@@ -890,15 +873,15 @@ Examples:
   archive\lz4\LZ4F_freeCompressionContext(cctx := input_cctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lz4frame.h:355](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L355)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_f5c52f591f5cb304).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_f5c52f591f5cb304).
 
 - [`archive\compress_HC_extStateHC_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L1349)
 
-  A variant of LZ4_compress_HC_extStateHC().
+  Вариант LZ4_compress_HC_extStateHC().
 
   **Форма вызова:**
 
@@ -906,15 +889,15 @@ Examples:
   archive\lz4\compress_HC_extStateHC_fastReset(state := input_state; src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; compressionLevel := input_compressionLevel)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lz4hc.c:1598](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.c#L1598) · [lz4hc.h:380](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L380)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_45470915828328f6).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_45470915828328f6).
 
 - [`archive\compress_fast_extState_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L1329)
 
-  A variant of LZ4_compress_fast_extState().
+  Вариант LZ4_compress_fast_extState().
 
   **Форма вызова:**
 
@@ -922,11 +905,11 @@ Examples:
   archive\lz4\compress_fast_extState_fastReset(state := input_state; src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; acceleration := input_acceleration)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lz4.c:1560](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L1560) · [lz4.h:618](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L618)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_96bf5921acdc9697).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_96bf5921acdc9697).
 
 - [`archive\Lzma2Enc_Create`](../../docs/core_catalog/bindings/archive.lm2#L2844)
 
@@ -938,11 +921,11 @@ Examples:
   archive\lzma_sdk\Lzma2Enc_Create(alloc := input_alloc; allocBig := input_allocBig)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Lzma2Enc.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L42) · [Lzma2Enc.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L44)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_756b24afadc650b9).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_756b24afadc650b9).
 
 - [`archive\Lzma2Enc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L2773)
 
@@ -952,11 +935,11 @@ Examples:
   archive\lzma_sdk\Lzma2Enc_Destroy(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Lzma2Enc.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L45)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c0d11dec3f9aa958).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_c0d11dec3f9aa958).
 
 - [`archive\LzmaEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L2889)
 
@@ -968,11 +951,11 @@ Examples:
   archive\lzma_sdk\LzmaEnc_Create(alloc := input_alloc)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [LzmaEnc.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L61) · [LzmaEnc.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L63)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_94339ddec32d49c6).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_94339ddec32d49c6).
 
 - [`archive\LzmaEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L3117)
 
@@ -982,11 +965,11 @@ Examples:
   archive\lzma_sdk\LzmaEnc_Destroy(p := input_p; alloc := input_alloc; allocBig := input_allocBig)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [LzmaEnc.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L64)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_932e9d642a4e8b86).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_932e9d642a4e8b86).
 
 - [`archive\XzEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L2856)
 
@@ -998,11 +981,11 @@ Examples:
   archive\lzma_sdk\XzEnc_Create(alloc := input_alloc; allocBig := input_allocBig)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [XzEnc.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L47) · [XzEnc.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L49)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e4e67b2a14f85836).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_e4e67b2a14f85836).
 
 - [`archive\XzEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L2801)
 
@@ -1012,15 +995,15 @@ Examples:
   archive\lzma_sdk\XzEnc_Destroy(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [XzEnc.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L50)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_838816b18ad119c8).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_838816b18ad119c8).
 
 - [`archive\deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L7267)
 
-  Compatiblity with zlib API. See called functions for documentation
+  Совместимость с zlib API. См. вызываемые function для документации.
 
   **Форма вызова:**
 
@@ -1028,11 +1011,11 @@ Examples:
   archive\miniz\deflateInit(pStream := input_pStream; level := input_level)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz.h:501](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L501) · [miniz.h:502](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L502)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_3ee4f2b0d810cc13).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_3ee4f2b0d810cc13).
 
 - [`archive\deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L7313)
 
@@ -1042,11 +1025,11 @@ Examples:
   archive\miniz\deflateInit2(pStream := input_pStream; level := input_level; method := input_method; window_bits := input_window_bits; mem_level := input_mem_level; strategy := input_strategy)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz.h:506](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L506)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_4e91f329c21442f9).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_4e91f329c21442f9).
 
 - [`archive\deflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L10861)
 
@@ -1056,15 +1039,15 @@ Examples:
   archive\zlib\deflateInit2_(strm := input_strm; level := input_level; method := input_method; windowBits := input_windowBits; memLevel := input_memLevel; strategy := input_strategy; version := input_version; stream_size := input_stream_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zlib.h:1917](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1917)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_c302209dfbb81ea5).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_c302209dfbb81ea5).
 
 - [`archive\deflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L10737)
 
-  deflateInit and inflateInit are macros to allow checking the zlib version and the compiler's view of z_stream:
+  deflateInit и inflateInit — это макросы, позволяющие проверить версию zlib и представление z_stream compiler:
 
   **Форма вызова:**
 
@@ -1072,11 +1055,11 @@ Examples:
   archive\zlib\deflateInit_(strm := input_strm; level := input_level; version := input_version; stream_size := input_stream_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zlib.h:1910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1910) · [zlib.h:1913](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1913)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_db085480176c5ee7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_db085480176c5ee7).
 
 - [`archive\deflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L10081)
 
@@ -1086,15 +1069,15 @@ Examples:
   archive\zlib\deflateResetKeep(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zlib.h:2051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2051)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_d4317138babdac47).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_d4317138babdac47).
 
 - [`archive\heatshrink_encoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L23)
 
-  Allocate a new encoder struct and its buffers. Returns NULL on error.
+  Выделите новую структуру кодировщика и ее buffer. Возвращает NULL в случае ошибки.
 
   **Форма вызова:**
 
@@ -1102,15 +1085,15 @@ Examples:
   archive\heatshrink\heatshrink_encoder_alloc(window_sz2 := input_window_sz2; lookahead_sz2 := input_lookahead_sz2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [heatshrink_encoder.h:81](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L81) · [heatshrink_encoder.h:83](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L83)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_fd628a7f774b29bc).
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_fd628a7f774b29bc).
 
 - [`archive\heatshrink_encoder_free`](../../docs/core_catalog/bindings/archive.lm2#L158)
 
-  Free an encoder.
+  Освободите кодировщик.
 
   **Форма вызова:**
 
@@ -1118,15 +1101,15 @@ Examples:
   archive\heatshrink\heatshrink_encoder_free(hse := input_hse)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [heatshrink_encoder.h:86](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L86) · [heatshrink_encoder.h:87](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L87)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_8d6e64b00066c6c1).
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_8d6e64b00066c6c1).
 
 - [`archive\heatshrink_encoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L164)
 
-  Reset an encoder.
+  Сбросьте кодировщик.
 
   **Форма вызова:**
 
@@ -1134,11 +1117,11 @@ Examples:
   archive\heatshrink\heatshrink_encoder_reset(hse := input_hse)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [heatshrink_encoder.h:90](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L90) · [heatshrink_encoder.h:91](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L91)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_4f059dbaf5fcefb3).
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_4f059dbaf5fcefb3).
 
 - [`archive\deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L6781)
 
@@ -1148,15 +1131,15 @@ Examples:
   archive\miniz\deflateReset(pStream := input_pStream)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz.h:510](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L510)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_9d26dff42507450a).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_9d26dff42507450a).
 
 - [`archive\mz_deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L7274)
 
-  MZ_MEM_ERROR on out of memory.
+  MZ_MEM_ERROR Недостаточно memory.
 
   **Форма вызова:**
 
@@ -1164,15 +1147,15 @@ Examples:
   archive\miniz\mz_deflateInit(pStream := input_pStream; level := input_level)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz.h:366](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L366) · [miniz.h:367](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L367)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_8b160baf0bceddbb).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_8b160baf0bceddbb).
 
 - [`archive\mz_deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L7324)
 
-  mem_level must be between [1, 9] (it's checked but ignored by miniz.c)
+  mem_level должен находиться между [1, 9] (it проверено, но игнорируется miniz.c)
 
   **Форма вызова:**
 
@@ -1180,15 +1163,15 @@ Examples:
   archive\miniz\mz_deflateInit2(pStream := input_pStream; level := input_level; method := input_method; window_bits := input_window_bits; mem_level := input_mem_level; strategy := input_strategy)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz.h:373](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L373) · [miniz.h:374](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L374)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_09a1b5e3c4e812f4).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_09a1b5e3c4e812f4).
 
 - [`archive\mz_deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L6810)
 
-  Quickly resets a compressor without having to reallocate anything. Same as calling mz_deflateEnd() followed by mz_deflateInit()/mz_deflateInit2().
+  Быстро сбрасывает компрессор без необходимости ничего перераспределять. То же, что вызов mz_deflateEnd() с последующим mz_deflateInit()/mz_deflateInit2()..
 
   **Форма вызова:**
 
@@ -1196,15 +1179,15 @@ Examples:
   archive\miniz\mz_deflateReset(pStream := input_pStream)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz.h:376](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L376) · [miniz.h:377](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L377)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_98558f4f5728cb97).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_98558f4f5728cb97).
 
 - [`archive\tdefl_compressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L8350)
 
-  structure size and allocation mechanism.
+  размер structure и механизм распределения.
 
   **Форма вызова:**
 
@@ -1212,11 +1195,11 @@ Examples:
   archive\miniz\tdefl_compressor_alloc()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [miniz_tdef.h:190](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L190) · [miniz_tdef.h:191](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L191)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_3322e95e25579dd6).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_3322e95e25579dd6).
 
 - [`archive\tdefl_compressor_free`](../../docs/core_catalog/bindings/archive.lm2#L8545)
 
@@ -1226,11 +1209,11 @@ Examples:
   archive\miniz\tdefl_compressor_free(pComp := input_pComp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz_tdef.h:192](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L192)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_ee4ddda6c61f487b).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_ee4ddda6c61f487b).
 
 - [`archive\tdefl_init`](../../docs/core_catalog/bindings/archive.lm2#L8307)
 
@@ -1240,15 +1223,15 @@ Examples:
   archive\miniz\tdefl_init(d := input_d; pPut_buf_func := input_pPut_buf_func; pPut_buf_user := input_pPut_buf_user; flags := input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz_tdef.h:168](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L168) · [miniz_tdef.h:169](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L169)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_50d50212ecf3a801).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_50d50212ecf3a801).
 
 - [`archive\zlib\deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L10149)
 
-  Sets the destination stream as a complete copy of the source stream.
+  Устанавливает stream назначения как полную копию исходного stream.
 
   **Форма вызова:**
 
@@ -1256,11 +1239,11 @@ Examples:
   archive\zlib\deflateReset(strm := input_strm)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zlib.h:686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L686) · [zlib.h:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L704)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_0199d8daa46d846b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_0199d8daa46d846b).
 
 ### Словари и подготовленные состояния
 
@@ -1276,10 +1259,9 @@ Examples:
 
 - [`archive\LZ4F_compressBegin_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1466)
 
-  stable since v1.10 Inits streaming dictionary compression, and writes the frame header into dstBuffer. Success is guaranteed when @dstCapacity >= LZ4F_HEADER_SIZE_MAX bytes (see LZ4F_compressBegin()). is optional : one may provide NULL as argument, note however that it's the only way to insert a @dictID in the frame header. must outlive the compression session.
+  стабильно с версии 1.10 Инициирует сжатие словаря потоковой передачи и записывает заголовок frame в dstBuffer. Успех гарантирован при @dstCapacity >= LZ4F_HEADER_SIZE_MAX bytes (см. LZ4F_compressBegin()). не является обязательным: можно указать NULL в качестве argument, однако обратите внимание, что это единственный способ вставить @dictID в заголовок frame. должен пережить сеанс сжатия.
 
-  **Результат:** : number of bytes written into dstBuffer for the header,
-  or an error code, which can be tested using LZ4F_isError().
+  **Результат:** : количество byte, записанных в dstBuffer для заголовка или error code, который можно проверить с помощью LZ4F_isError().
 
   **Форма вызова:**
 
@@ -1287,24 +1269,20 @@ Examples:
   archive\lz4\LZ4F_compressBegin_usingCDict(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; cdict := input_cdict; prefsPtr := input_prefsPtr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lz4frame.h:731](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L731) · [lz4frame.h:740](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L740)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_6e734cddaa8451e5).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_6e734cddaa8451e5).
 
 - [`archive\LZ4F_compressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1614)
 
-  stable since v1.10 Inits dictionary compression streaming, and writes the frame header into dstBuffer. Success is guaranteed when @dstCapacity >= LZ4F_HEADER_SIZE_MAX bytes (see LZ4F_compressBegin()). is optional : one may provide NULL as argument, however, it's the only way to provide dictID in the frame header. must outlive the compression session.
+  стабильно с версии 1.10 Инициирует потоковую передачу сжатия по словарю и записывает заголовок frame в dstBuffer. Успех гарантирован при @dstCapacity >= LZ4F_HEADER_SIZE_MAX bytes (см. LZ4F_compressBegin()). не является обязательным: можно указать NULL в качестве argument, однако это единственный способ указать dictID в заголовке frame. должен пережить сеанс сжатия.
 
-  **Результат:** : number of bytes written into dstBuffer for the header,
-  or an error code (which can be tested using LZ4F_isError())
-  With independent blocks, each block uses the dictionary, as with a CDict (LZ4F_compressBegin_usingCDict()),
-  also with linked blocks when nbWorkers >= 1 (multi-threaded compression).
-  Linked blocks with nbWorkers == 0 employ the dictionary as history, preceding the first block.
-  The dictionary is digested at each frame start, for its compression level : faster than LZ4F_createCDict(),
-  but less thoroughly at fast levels (frames can be slightly larger than with a CDict, or smaller at level 2).
-  To compress multiple frames, prefer a CDict.
+  **Результат:** : количество byte, записанных в dstBuffer для заголовка, или error code (который можно проверить с помощью LZ4F_isError()). В случае независимых блоков каждый блок использует словарь, как и в случае с CDict (LZ4F_compressBegin_usingCDict()), а также в случае связанных блоков при многопоточном сжатии nbWorkers >= 1 ().
+  Связанные блоки с nbWorkers == 0  используют словарь как историю, предшествующую первому блоку.
+  Словарь переваривается при каждом запуске frame для его уровня сжатия: быстрее, чем LZ4F_createCDict(), но менее тщательно на быстрых уровнях (frame могут быть немного больше, чем при использовании CDict, или меньше на уровне 2).
+  Чтобы сжать несколько frame, выберите CDict.
 
   **Форма вызова:**
 
@@ -1312,23 +1290,21 @@ Examples:
   archive\lz4\LZ4F_compressBegin_usingDict(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; dictBuffer := input_dictBuffer; dictSize := input_dictSize; prefsPtr := input_prefsPtr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lz4frame.h:656](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L656) · [lz4frame.h:672](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L672)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_bf973f07b73f3eb5).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_bf973f07b73f3eb5).
 
 - [`archive\LZ4F_compressFrame_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1556)
 
-  stable since v1.10 Compress an entire srcBuffer into a valid LZ4 frame using a digested Dictionary. must point to a context created by LZ4F_createCompressionContext(). If @cdict==NULL, compress without a dictionary. Success is guaranteed when @dstCapacity >= LZ4F_compressFrameBound(srcSize, preferencesPtr). A smaller @dstCapacity is allowed : compression is attempted, and fails with LZ4F_ERROR_dstCapacity_tooSmall if the frame doesn't fit. The LZ4F_preferences_t structure is optional : one may provide NULL as argument, but it's not recommended, as it's the only way to provide @dictID in the frame header.
+  стабильно с версии 1.10 Сжимайте весь srcBuffer в действительный frame LZ4, используя обработанный словарь. должен указывать на context, созданный LZ4F_createCompressionContext(). Если @cdict==NULL, сжимайте без словаря. Успех гарантирован, если разрешен @dstCapacity >= LZ4F_compressFrameBound(srcSize, preferencesPtr). A меньшего размера @dstCapacity: предпринимается попытка сжатия, которая завершается неудачей с LZ4F_ERROR_dstCapacity_tooSmall, если frame не помещается. structure LZ4F_preferences_t необязательна: можно указать NULL в качестве argument, но это не рекомендуется, поскольку это единственный способ указать @dictID в заголовке frame.
 
-  **Результат:** : number of bytes written into dstBuffer.
-  or an error code if it fails (can be tested using LZ4F_isError())
-  Note: for larger inputs generating multiple independent blocks,
-  this entry point uses the dictionary for each block.
+  **Результат:** : количество byte, записанных в dstBuffer.
+  или error code в случае сбоя (можно проверить с помощью LZ4F_isError())
+  Примечание. Для более крупных входных данных, генерирующих несколько независимых блоков, эта точка входа использует словарь для каждого блока.
 
-  : number of bytes written into dstBuffer,
-  or an error code if it fails (can be tested using LZ4F_isError())
+  : количество byte, записанных в dstBuffer, или error code в случае сбоя (можно проверить с помощью LZ4F_isError())
 
   **Форма вызова:**
 
@@ -1336,43 +1312,43 @@ Examples:
   archive\lz4\LZ4F_compressFrame_usingCDict(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize; cdict := input_cdict; preferencesPtr := input_preferencesPtr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lz4frame.c:570](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L570) · [lz4frame.h:711](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L711)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_315fd6294166b280).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_315fd6294166b280).
 
 - [`archive\compressBegin_usingCDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_bbbbd21d58448763)
 
-  < note: fails if cdict==NULL
+  < примечание: произойдет сбой, если cdict==NULL
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [zstd.h:3104](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3104) · [zstd.h:3104](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3104)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_bbbbd21d58448763).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_bbbbd21d58448763).
 
 - [`archive\compressBegin_usingCDict_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c233b9717fb39d2c)
 
-  compression parameters are already set within cdict. pledgedSrcSize must be correct. If srcSize is not known, use macro ZSTD_CONTENTSIZE_UNKNOWN
+  parameter сжатия уже установлены в cdict. pledgedSrcSize должен быть правильным. Если srcSize неизвестен, используйте макрос ZSTD_CONTENTSIZE_UNKNOWN.
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [zstd.h:3117](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3117) · [zstd.h:3117](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3117)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c233b9717fb39d2c).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_c233b9717fb39d2c).
 
 - [`archive\compressBegin_usingDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_0186d65c5b0142f6)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [zstd.h:3102](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3102)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_0186d65c5b0142f6).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_0186d65c5b0142f6).
 
 - [`archive\compress_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L12681)
 
-  Compression using a digested Dictionary. Recommended when same dictionary is used multiple times. Note : compression level is _decided at dictionary creation time_, and frame parameters are hardcoded (dictID=yes, contentSize=yes, checksum=no)
+  Сжатие с использованием переваренного словаря. Рекомендуется, когда один и тот же словарь используется несколько раз. Примечание. Уровень сжатия _определяется при создании словаря time_, а parameter frame жестко запрограммированы (dictID=да, contentSize=да, контрольная сумма=нет).
 
   **Фрагмент исходного примера:**
 
@@ -1392,23 +1368,23 @@ Examples:
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
   Источник: [zstd.h:1042](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1042) · [zstd.h:1047](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1047)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6769cf30a5489526).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_6769cf30a5489526).
 
 - [`archive\compress_usingCDict_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_21ea11cd55880e80)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [zstd.h:2079](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2079)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_21ea11cd55880e80).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_21ea11cd55880e80).
 
 - [`archive\compress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L12658)
 
-  Compression at an explicit compression level using a Dictionary. A dictionary can be any arbitrary data segment (also called a prefix), or a buffer with specified information (see zdict.h). Note : This function loads the dictionary, resulting in significant startup delay. It's intended for a dictionary used only once. Note 2 : When `dict == NULL || dictSize < 8` no dictionary is used.
+  Сжатие на явном уровне сжатия с использованием словаря. Словарем может быть любой произвольный сегмент данных (также называемый префиксом) или buffer с указанной информацией (см. zdict.h). Примечание. Эта function загружает словарь, что приводит к значительной задержке запуска. Он предназначен для словаря, используемого только один раз. Примечание 2: При `dict == NULL || dictSize < 8` словарь не используется.
 
   **Форма вызова:**
 
@@ -1416,15 +1392,15 @@ Examples:
   archive\zstd\compress_usingDict(ctx := input_ctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize; dict := input_dict; dictSize := input_dictSize; compressionLevel := input_compressionLevel)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zstd.h:990](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L990) · [zstd.h:997](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L997)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_7a8d2bfc173590cd).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_7a8d2bfc173590cd).
 
 - [`archive\registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L12549)
 
-  Instruct zstd to use a block-level external sequence producer function.
+  Укажите zstd использовать function внешнего производителя последовательности на уровне блока.
 
   **Форма вызова:**
 
@@ -1432,15 +1408,15 @@ Examples:
   archive\zstd\registerSequenceProducer(cctx := input_cctx; sequenceProducerState := input_sequenceProducerState; sequenceProducer := input_sequenceProducer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zstd.h:3012](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3012) · [zstd.h:3032](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3032)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_0204a01127fc15e3).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_0204a01127fc15e3).
 
 - [`archive\deflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L10879)
 
-  Initializes the compression dictionary from the given byte sequence without producing any compressed output. When using the zlib format, this function must be called immediately after deflateInit, deflateInit2 or deflateReset, and before any call of deflate. When doing raw deflate, this function must be called either before any call of deflate, or immediately after the completion of a deflate block, i.e. after all input has been consumed and all output has been delivered when using any of the flush options Z_BLOCK, Z_PARTIAL_FLUSH, Z_SYNC_FLUSH, or Z_FULL_FLUSH. The compressor and decompressor must use exactly the same dictionary (see inflateSetDictionary).
+  Инициализирует словарь сжатия из заданной последовательности byte без создания сжатого вывода. При использовании format zlib эту function необходимо вызывать сразу после deflateInit, deflateInit2  или deflateReset и перед любым вызовом deflate. При выполнении необработанного выкачивания эту function необходимо вызывать либо перед любым вызовом выкачивания, либо сразу после завершения блока выкачивания, т. е. после того, как весь ввод был использован и весь вывод был доставлен при использовании любой из опций сброса Z_BLOCK, Z_PARTIAL_FLUSH, Z_SYNC_FLUSH,  или Z_FULL_FLUSH. Компрессор и декомпрессор должны использовать один и тот же словарь (см. inflateSetDictionary).
 
   **Форма вызова:**
 
@@ -1448,15 +1424,15 @@ Examples:
   archive\zlib\deflateGetDictionary(strm := input_strm; dictionary := input_dictionary; dictLength := input_dictLength)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zlib.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L621) · [zlib.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L662)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_d8ae9843d9ba0e0a).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_d8ae9843d9ba0e0a).
 
 - [`archive\deflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L10601)
 
-  ZEXTERN int ZEXPORT deflateInit2(z_streamp strm, int level, int method, int windowBits, int memLevel, int strategy);
+  ZEXTERN int ZEXPORT deflateInit2(z_streamp strm, уровень int, method int, стратегия int windowBits, int memLevel, int );
 
   **Форма вызова:**
 
@@ -1464,11 +1440,11 @@ Examples:
   archive\zlib\deflateSetDictionary(strm := input_strm; dictionary := input_dictionary; dictLength := input_dictLength)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zlib.h:542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L542) · [zlib.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L618)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_0c48af9d462f9377).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_0c48af9d462f9377).
 
 ### Обработка последовательных порций
 
@@ -1487,10 +1463,9 @@ Examples:
 
 - [`archive\LZ4F_compressBegin`](../../docs/core_catalog/bindings/archive.lm2#L1526)
 
-  will write the frame header into dstBuffer. Success is guaranteed when dstCapacity >= LZ4F_HEADER_SIZE_MAX bytes. Actual header size is between LZ4F_HEADER_SIZE_MIN and LZ4F_HEADER_SIZE_MAX, depending on preferences, and only this size is required. Arguments are validated first : rejecting them (ex: dstCapacity too small) doesn't modify `cctx`, so that a frame in progress continues. Other failures (ex: allocation) invalidate it (see LZ4F_compressUpdate()). `prefsPtr` is optional : NULL can be provided to set all preferences to default.
+  запишет заголовок frame в dstBuffer. Успех гарантирован при dstCapacity >= LZ4F_HEADER_SIZE_MAX bytes. Фактический размер заголовка находится между LZ4F_HEADER_SIZE_MIN и LZ4F_HEADER_SIZE_MAX, в зависимости от предпочтений, и требуется только этот размер. argument сначала проверяются: их отклонение (например, dstCapacity слишком мал) не изменяет `cctx`, поэтому текущий frame продолжается. Другие сбои (например, распределение) делают его недействительным (см. LZ4F_compressUpdate()). `prefsPtr` , это необязательно: NULL может быть предоставлен для установки всех настроек по умолчанию.
 
-  **Результат:** : number of bytes written into dstBuffer for the header
-  or an error code (which can be tested using LZ4F_isError())
+  **Результат:** : количество byte, записанных в dstBuffer для заголовка или error code (который можно проверить с помощью LZ4F_isError())
 
   **Форма вызова:**
 
@@ -1498,20 +1473,19 @@ Examples:
   archive\lz4\LZ4F_compressBegin(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; prefsPtr := input_prefsPtr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lz4frame.h:375](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L375) · [lz4frame.h:386](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L386)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_2e464b35b2defd0e).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_2e464b35b2defd0e).
 
 - [`archive\LZ4F_compressEnd`](../../docs/core_catalog/bindings/archive.lm2#L1488)
 
-  To properly finish an LZ4 frame, invoke LZ4F_compressEnd(). It will flush whatever data remained within `cctx` (like LZ4_flush()) and properly finalize the frame, with an endMark and a checksum. Each invocation fills dstBuffer, or completes the frame (v1.11.0+) : while it returns dstCapacity, output may remain : invoke LZ4F_compressEnd() again, with any dstCapacity. In single-threaded mode, a single invocation completes the frame when dstCapacity >= LZ4F_compressBound(0, prefsPtr). Until completion, only LZ4F_compressEnd() can continue the frame (LZ4F_compressBegin() abandons it). `cOptPtr` is optional : NULL can be provided, in which case all options will be set to default.
+  Чтобы правильно завершить frame LZ4, вызовите LZ4F_compressEnd(). Он очистит все данные, оставшиеся в `cctx` (например, LZ4_flush()), и правильно финализирует frame с помощью endMark и контрольной суммы. Каждый вызов заполняет dstBuffer или завершает frame (v1.11.0+): хотя он возвращает dstCapacity, вывод может остаться: снова вызовите LZ4F_compressEnd() с любым dstCapacity. В однопоточном режиме один вызов завершает frame, когда dstCapacity >= LZ4F_compressBound(0, prefsPtr). До завершения только LZ4F_compressEnd() может продолжить frame (LZ4F_compressBegin() покидает его). `cOptPtr` не является обязательным: можно указать NULL, и в этом случае для всех параметров будут установлены значения по умолчанию.
 
-  **Результат:** : nb of bytes written into dstBuffer,
-  or an error code if it fails (which can be tested using LZ4F_isError())
-  dstCapacity == 0 is rejected (LZ4F_ERROR_dstCapacity_tooSmall), without modifying the frame.
-  Once completed, or after an error, `cctx` is available again for another compression task.
+  **Результат:** : количество byte, записанных в dstBuffer, или error code в случае сбоя (который можно проверить с помощью LZ4F_isError())
+  dstCapacity == 0  отклонен (LZ4F_ERROR_dstCapacity_tooSmall), без изменения frame.
+  После завершения или после ошибки `cctx` снова доступен для другой задачи сжатия.
 
   **Форма вызова:**
 
@@ -1519,22 +1493,21 @@ Examples:
   archive\lz4\LZ4F_compressEnd(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; cOptPtr := input_cOptPtr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lz4frame.c:2645](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2645) · [lz4frame.h:452](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L452)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_956619cc8a84e6e8).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_956619cc8a84e6e8).
 
 - [`archive\LZ4F_compressUpdate`](../../docs/core_catalog/bindings/archive.lm2#L1584)
 
-  LZ4F_compressUpdate() can be called repetitively to compress as much data as necessary. Success is guaranteed when dstCapacity >= LZ4F_compressBound(srcSize, prefsPtr). A smaller dstCapacity is allowed : compression is attempted, and fails with LZ4F_ERROR_dstCapacity_tooSmall if the output doesn't fit. After an error, the frame is invalidated : it can't be continued, and subsequent operations fail, until a new frame is started with LZ4F_compressBegin(). With cOptPtr->uncompressed == 1 (v1.11.0+), src is stored as uncompressed blocks instead. A switch between compressed and uncompressed input first flushes buffered data, as a separate block. With linked blocks, in single-threaded mode, blocks compressed after uncompressed input don't reference anything before them (compression ratio can be slightly lower). `cOptPtr` is optional : NULL can be provided, in which case all options are set to default.
+  LZ4F_compressUpdate() можно вызывать повторно, чтобы сжать столько данных, сколько необходимо. Успех гарантирован, если разрешен dstCapacity >= LZ4F_compressBound(srcSize, prefsPtr). A меньшего размера dstCapacity: предпринимается попытка сжатия, но с LZ4F_ERROR_dstCapacity_tooSmall происходит сбой, если выходные данные не подходят. После ошибки frame становится недействительным: его невозможно продолжить, и последующие операции завершаются неудачно, пока новый frame не будет запущен с помощью LZ4F_compressBegin(). При использовании cOptPtr->несжатый == 1 (v1.11.0+) вместо этого src сохраняется в виде несжатых блоков. Переключение между сжатыми и несжатыми входными данными сначала сбрасывает буферизованные данные как отдельный блок. В однопоточном режиме со связанными блоками блоки, сжатые после несжатого ввода, не ссылаются ни на что перед ними (коэффициент сжатия может быть немного ниже). `cOptPtr` не является обязательным: можно указать NULL, и в этом случае все параметры будут установлены по умолчанию.
 
-  **Результат:** : number of bytes written into `dstBuffer` (it can be zero, meaning input data was just buffered).
-  or an error code if it fails (which can be tested using LZ4F_isError())
+  **Результат:** : количество byte, записанных в `dstBuffer` (оно может быть нулевым, что означает, что входные данные были только что буферизованы).
+  или error code в случае сбоя (который можно проверить с помощью LZ4F_isError())
 
-  : the number of bytes written into dstBuffer. It can be zero, meaning input data was just buffered.
-  or an error code if it fails (which can be tested using LZ4F_isError())
-  After an error, the frame is invalidated, and must be restarted with LZ4F_compressBegin().
+  : количество byte, записанных в dstBuffer. Оно может быть нулевым, что означает, что входные данные были только что буферизованы.
+  или error code в случае сбоя (который можно проверить с помощью LZ4F_isError()). После ошибки frame становится недействительным и его необходимо перезапустить с помощью LZ4F_compressBegin().
 
   **Форма вызова:**
 
@@ -1542,21 +1515,21 @@ Examples:
   archive\lz4\LZ4F_compressUpdate(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; srcBuffer := input_srcBuffer; srcSize := input_srcSize; cOptPtr := input_cOptPtr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lz4frame.c:2523](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2523) · [lz4frame.h:414](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L414)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_5b4eef8c2c74fc46).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_5b4eef8c2c74fc46).
 
 - [`archive\LZ4F_uncompressedUpdate`](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_cdd2c47964ea3cd7)
 
-  deprecated LZ4F_compressUpdate() with option uncompressed.
+  устаревший LZ4F_compressUpdate() с опцией несжатия.
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [lz4frame.c:2551](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2551) · [lz4frame.h:841](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L841)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_cdd2c47964ea3cd7).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_cdd2c47964ea3cd7).
 
 - [`archive\compress_HC_continue`](../../docs/core_catalog/bindings/archive.lm2#L1862)
 
@@ -1566,33 +1539,32 @@ Examples:
   archive\lz4\compress_HC_continue(streamHCPtr := input_streamHCPtr; src := input_src; dst := input_dst; srcSize := input_srcSize; maxDstSize := input_maxDstSize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lz4hc.h:163](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L163)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_a4504e2aa87b25fe).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_a4504e2aa87b25fe).
 
 - [`archive\compress_fast_continue`](../../docs/core_catalog/bindings/archive.lm2#L2017)
 
-  Compress 'src' content using data from previously compressed blocks, for better compression ratio. 'dst' buffer must be already allocated. If dstCapacity >= LZ4_compressBound(srcSize), compression is guaranteed to succeed, and runs faster.
+  Сжимайте контент 'src', используя данные из ранее сжатых блоков, для лучшей степени сжатия. buffer 'dst' должен быть уже выделен. Если dstCapacity >= LZ4_compressBound(srcSize), сжатие гарантированно пройдет успешно и будет работать быстрее.
 
-  **Результат:** : size of compressed block
-  or 0 if there is an error (typically, cannot fit into 'dst').
+  **Результат:** : размер сжатого блока или 0, если есть ошибка (обычно не помещается в 'dst').
 
-  Note 1 : Each invocation to LZ4_compress_fast_continue() generates a new block.
-  Each block has precise boundaries.
-  Each block must be decompressed separately, calling LZ4_decompress_*() with relevant metadata.
-  It's not possible to append blocks together and expect a single invocation of LZ4_decompress_*() to decompress them together.
+  Примечание 1: каждый вызов LZ4_compress_fast_continue() генерирует новый блок.
+  Каждый блок имеет четкие границы.
+  Каждый блок необходимо распаковать отдельно, вызвав LZ4_decompress_*() с соответствующими метаданными.
+  Невозможно соединить блоки вместе и ожидать, что один вызов LZ4_decompress_*() распакует их вместе.
 
-  Note 2 : The previous 64KB of source data is __assumed__ to remain present, unmodified, at same address in memory !
+  Примечание 2: предыдущие 64 КБ исходных данных — __assumed__, чтобы оставаться в неизмененном виде по тому же адресу в memory!
 
-  Note 3 : When input is structured as a double-buffer, each buffer can have any size, including < 64 KB.
-  Make sure that buffers are separated, by at least one byte.
-  This construction ensures that each block only depends on previous block.
+  Примечание 3: Когда ввод структурирован как buffer double, каждый buffer может иметь любой размер, включая < 64 KB.
+  . Убедитесь, что buffer разделены хотя бы одним byte.
+  Эта конструкция гарантирует, что каждый блок зависит только от предыдущего блока.
 
-  Note 4 : If input buffer is a ring-buffer, it can have any size, including < 64 KB.
+  Примечание 4: Если input buffer является кольцевым, он может иметь любой размер, включая < 64 KB.
 
-  Note 5 : After an error, the stream status is undefined (invalid), it can only be reset or freed.
+  . Примечание 5: После ошибки статус stream не определен (недействителен), его можно только сбросить или освободить.
 
   **Форма вызова:**
 
@@ -1600,49 +1572,49 @@ Examples:
   archive\lz4\compress_fast_continue(streamPtr := input_streamPtr; src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; acceleration := input_acceleration)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lz4.c:1848](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L1848) · [lz4.h:427](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L427)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_cc10d850e9ac99a4).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_cc10d850e9ac99a4).
 
 - [`archive\compressBegin`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e7c80db3af5ed6a9)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [zstd.h:3100](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3100)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e7c80db3af5ed6a9).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_e7c80db3af5ed6a9).
 
 - [`archive\compressBegin_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_ed54e9830079d9da)
 
-  < pledgedSrcSize : If srcSize is not known at init time, use ZSTD_CONTENTSIZE_UNKNOWN
+  < pledgedSrcSize: если srcSize неизвестен во время инициализации, используйте ZSTD_CONTENTSIZE_UNKNOWN.
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [zstd.h:3114](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3114) · [zstd.h:3114](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3114)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_ed54e9830079d9da).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_ed54e9830079d9da).
 
 - [`archive\compressContinue`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_5ce93dc50fcf0be6)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [zstd.h:3107](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3107)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_5ce93dc50fcf0be6).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_5ce93dc50fcf0be6).
 
 - [`archive\compressEnd`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_f1da51615ff14a8d)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [zstd.h:3109](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3109)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_f1da51615ff14a8d).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_f1da51615ff14a8d).
 
 - [`archive\compressStream`](../../docs/core_catalog/bindings/archive.lm2#L12812)
 
-  Alternative for ZSTD_compressStream2(zcs, output, input, ZSTD_e_continue). NOTE: The return value is different. ZSTD_compressStream() returns a hint for the next read size (if non-zero and not an error). ZSTD_compressStream2() returns the minimum nb of bytes left to flush (if non-zero and not an error).
+  Альтернатива для ZSTD_compressStream2(zcs,output,input,ZSTD_e_continue). Примечание. return value отличается. ZSTD_compressStream() возвращает подсказку для следующего размера чтения (если оно не равно нулю и не является ошибкой). ZSTD_compressStream2() возвращает минимальное количество byte, оставшихся для сброса (если оно не равно нулю и не является ошибкой).
 
   **Форма вызова:**
 
@@ -1650,15 +1622,15 @@ Examples:
   archive\zstd\compressStream(zcs := input_zcs; output := input_output; input := input_input)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zstd.h:893](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L893) · [zstd.h:899](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L899)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_3f70e5f5fba5fa85).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_3f70e5f5fba5fa85).
 
 - [`archive\compressStream2`](../../docs/core_catalog/bindings/archive.lm2#L12750)
 
-  Requires v1.4.0+ Behaves about the same as ZSTD_compressStream, with additional control on end directive. - Compression parameters are pushed into CCtx before starting compression, using ZSTD_CCtx_set*() - Compression parameters cannot be changed once compression is started (save a list of exceptions in multi-threading mode) - output->pos must be <= dstCapacity, input->pos must be <= srcSize - output->pos and input->pos will be updated. They are guaranteed to remain below their respective limit. - endOp must be a valid directive - When nbWorkers==0 (default), function is blocking : it completes its job before returning to caller. - When nbWorkers>=1, function is non-blocking : it copies a portion of input, distributes jobs to internal worker threads, flush to output whatever is available, and then immediately returns, just indicating that there is some data remaining to be flushed. The function nonetheless guarantees forward progress : it will return only after it reads or write at least 1+ byte. - Exception : if the first call requests a ZSTD_e_end directive and provides enough dstCapacity, the function delegates to ZSTD_compress2() which is always blocking. - @return provides a minimum amount of data remaining to be flushed from internal buffers or an error code, which can be tested using ZSTD_isError(). if @return != 0, flush is not fully completed, there is still some data left within internal buffers. This is useful for ZSTD_e_flush, since in this case more flushes are necessary to empty all buffers. For ZSTD_e_end, @return == 0 when internal buffers are fully flushed and frame is completed. - after a ZSTD_e_end directive, if internal buffer is not fully flushed (@return != 0), only ZSTD_e_end or ZSTD_e_flush operations are allowed. Before starting a new compression job, or changing compression parameters, it is required to fully flush internal buffers. - note: if an operation ends with an error, it may leave @cctx in an undefined state. Therefore, it's UB to invoke ZSTD_compressStream2() of ZSTD_compressStream() on such a state. In order to be re-employed after an error, a state must be reset, which can be done explicitly (ZSTD_CCtx_reset()), or is sometimes implied by methods starting a new compression job (ZSTD_initCStream(), ZSTD_compressCCtx())
+  Требуется v1.4.0+. Действует примерно так же, как ZSTD_compressStream, с дополнительным контролем в конечной директиве. - parameter сжатия помещаются в CCtx перед началом сжатия с помощью ZSTD_CCtx_set*() - parameter сжатия не могут быть изменены после начала сжатия (сохраните список исключений в многопоточном режиме) - вывод->pos должен быть <= dstCapacity, вход->pos должен быть <= srcSize - вывод->pos и ввод->pos будут обновлены. Они гарантированно останутся ниже соответствующего предела. - endOp должна быть допустимой директивой. - Если nbWorkers==0 (default), function блокируется: она завершает свою работу перед возвратом к вызывающей стороне. - Когда function nbWorkers>=1,  неблокируется: она копирует часть входных данных, распределяет задания по внутренним worker thread, сбрасывает на вывод все доступное, а затем немедленно возвращает, просто указывая, что остались некоторые данные, которые необходимо сбросить. Тем не менее, function гарантирует прогресс вперед: она вернется только после того, как прочитает или запишет хотя бы 1+ byte. - Исключение: если первый вызов запрашивает директиву ZSTD_e_end и предоставляет достаточно dstCapacity, function делегирует ZSTD_compress2(), которая всегда блокируется. - @return предоставляет минимальный объем данных, оставшихся для очистки из внутренних buffer, или error code, который можно проверить с помощью ZSTD_isError(). если @return != 0, очистка не завершена полностью, во внутренних buffer еще остались некоторые данные. Это полезно для ZSTD_e_flush, так как в этом случае необходимо больше сбросов для очистки всех buffer. Для ZSTD_e_end @return == 0, когда внутренние buffer полностью очищены и frame завершен. - после директивы ZSTD_e_end, если внутренний buffer не полностью очищен (@return != 0), разрешены только операции ZSTD_e_end или ZSTD_e_flush. Перед началом нового задания сжатия или изменением parameter сжатия необходимо полностью очистить внутренние buffer. - примечание: если операция завершается с ошибкой, @cctx может остаться в неопределенном состоянии. Следовательно, UB вызывает ZSTD_compressStream2() из ZSTD_compressStream() в таком состоянии. Для повторного использования после ошибки состояние должно быть сброшено, что можно сделать явно (ZSTD_CCtx_reset()) или иногда подразумевается method, запускающими новое задание сжатия (ZSTD_initCStream(), ZSTD_compressCCtx())
 
   **Фрагмент исходного примера:**
 
@@ -1678,15 +1650,15 @@ Examples:
       finished = lastChunk ? (remaining == 0) : (input.pos == input.size);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
   Источник: [zstd.h:826](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L826) · [zstd.h:853](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L853)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_9f378ce5eb81d8eb).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_9f378ce5eb81d8eb).
 
 - [`archive\compressStream2_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L12730)
 
-  Same as ZSTD_compressStream2(), but using only integral types as arguments. This variant might be helpful for binders from dynamic languages which have troubles handling structures containing memory pointers.
+  То же, что ZSTD_compressStream2(), но использует в качестве argument только целочисленные type. Этот вариант может быть полезен для связующих из динамических языков, у которых возникают проблемы с обработкой structure, содержащих pointer на memory.
 
   **Форма вызова:**
 
@@ -1694,15 +1666,15 @@ Examples:
   archive\zstd\compressStream2_simpleArgs(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; dstPos := input_dstPos; src := input_src; srcSize := input_srcSize; srcPos := input_srcPos; endOp := input_endOp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zstd.h:2501](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2501) · [zstd.h:2507](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2507)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_1324394bcea9a01a).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_1324394bcea9a01a).
 
 - [`archive\deflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L10110)
 
-  Returns the sliding dictionary being maintained by deflate. dictLength is set to the number of bytes in the dictionary, and that many bytes are copied to dictionary. dictionary must have enough space, where 32768 bytes is always enough. If deflateGetDictionary() is called with dictionary equal to Z_NULL, then only the dictionary length is returned, and nothing is copied. Similarly, if dictLength is Z_NULL, then it is not set.
+  Возвращает скользящий словарь, поддерживаемый функцией deflate. dictLength установлено на количество byte в словаре, и это количество byte копируется в словарь. словарь должен иметь достаточно места, где byte 32768 всегда достаточно. Если deflateGetDictionary() вызывается со словарем, равным Z_NULL, то возвращается только длина словаря и ничего не копируется. Аналогично, если dictLength равен Z_NULL, то он не установлен.
 
   **Форма вызова:**
 
@@ -1710,15 +1682,15 @@ Examples:
   archive\zlib\deflateCopy(dest := input_dest; source := input_source)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [deflate.c:1331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/deflate.c#L1331) · [zlib.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L665)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_e82eb228d2f5d3e6).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_e82eb228d2f5d3e6).
 
 - [`archive\deflatePending`](../../docs/core_catalog/bindings/archive.lm2#L10922)
 
-  deflateBound() returns an upper bound on the compressed size after deflation of sourceLen bytes. It must be called after deflateInit() or deflateInit2(), and after deflateSetHeader() or deflateSetDictionary(), if used. This would be used to allocate an output buffer for deflation in a single pass, and so would be called before deflate(). If that first deflate() call is provided the sourceLen input bytes, an output buffer allocated to the size returned by deflateBound(), and the flush value Z_FINISH, then deflate() is guaranteed to return Z_STREAM_END. Note that it is possible for the compressed size to be larger than the value returned by deflateBound() if flush options other than Z_FINISH or Z_NO_FLUSH are used.
+  deflateBound() возвращает верхнюю границу сжатого размера после дефляции sourceLen byte. Его необходимо вызывать после deflateInit() или deflateInit2(), а также после deflateSetHeader() или deflateSetDictionary(), если они используются. Это будет использоваться для выделения output buffer для дефляции за один проход и поэтому будет вызываться перед deflate(). Если этот первый вызов deflate() предоставляет входные byte sourceLen, output buffer, выделенный для размера, возвращаемого deflateBound(), и значение сброса Z_FINISH, то deflate() гарантированно вернет Z_STREAM_END. Обратите внимание, что сжатый размер может оказаться больше значения, возвращаемого функцией deflateBound(), если используются параметры очистки, отличные от Z_FINISH или Z_NO_FLUSH.
 
   **Форма вызова:**
 
@@ -1726,15 +1698,15 @@ Examples:
   archive\zlib\deflatePending(strm := input_strm; pending := input_pending; bits := input_bits)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zlib.h:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L772) · [zlib.h:788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L788)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_c9b9bfdb872fe6a4).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_c9b9bfdb872fe6a4).
 
 - [`archive\deflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L10789)
 
-  deflateUsed() returns in *bits the most recent number of deflate bits used in the last byte when flushing to a byte boundary. The result is in 1..8, or 0 if there has not yet been a flush. This helps determine the location of the last bit of a deflate stream.
+  deflateUsed() возвращает в *bit самое последнее количество bit выкачивания, использованных в последнем byte при сбросе до границы byte. Результат будет 1..8,  или 0, если сброса еще не было. Это помогает определить местоположение последнего bit stream выкачивания.
 
   **Форма вызова:**
 
@@ -1742,15 +1714,15 @@ Examples:
   archive\zlib\deflatePrime(strm := input_strm; bits := input_bits; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zlib.h:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L808) · [zlib.h:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L818)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_5b4cc48e2fc4e58c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_5b4cc48e2fc4e58c).
 
 - [`archive\deflateSetHeader`](../../docs/core_catalog/bindings/archive.lm2#L10555)
 
-  deflatePrime() inserts bits in the deflate output stream. The intent is that this function is used to start off the deflate output with the bits leftover from a previous deflate stream when appending to it. As such, this function can only be used for raw deflate, and must be used before the first deflate() call after a deflateInit2() or deflateReset(). bits must be less than or equal to 16, and that many of the least significant bits of value will be inserted in the output.
+  deflatePrime() вставляет bit в output stream выкачивания. Цель состоит в том, чтобы эта function использовалась для запуска вывода выкачивания с bit, оставшимися от предыдущего stream выкачивания при добавлении к нему. Таким образом, эту function можно использовать только для необработанного дефлирования и ее необходимо использовать перед первым вызовом deflate() после deflateInit2() или deflateReset(). bit должны быть меньше или равны 16, и что многие из младших bit значения будут вставлены в выходные данные.
 
   **Форма вызова:**
 
@@ -1758,15 +1730,15 @@ Examples:
   archive\zlib\deflateSetHeader(strm := input_strm; head := input_head)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zlib.h:821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L821) · [zlib.h:835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L835)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_b5680217daa75adf).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_b5680217daa75adf).
 
 - [`archive\deflateUsed`](../../docs/core_catalog/bindings/archive.lm2#L10905)
 
-  deflatePending() returns the number of bytes and bits of output that have been generated, but not yet provided in the available output. The bytes not provided would be due to the available output space having been consumed. The number of bits of output not provided are between 0 and 7, where they await more bits to join them in order to fill out a full byte. If pending or bits are Z_NULL, then those values are not set.
+  deflatePending() возвращает количество byte и bit вывода, которые были сгенерированы, но еще не представлены в доступном выводе. Непредоставленные byte могут быть связаны с использованием доступного выходного пространства. Количество непредоставленных выходных bit находится между 0 и 7, где они ожидают присоединения дополнительных bit для заполнения полного byte. Если ожидание или bit равны Z_NULL, то эти значения не устанавливаются.
 
   **Форма вызова:**
 
@@ -1774,15 +1746,15 @@ Examples:
   archive\zlib\deflateUsed(strm := input_strm; bits := input_bits)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zlib.h:791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L791) · [zlib.h:806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L806)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_892497a51e2ef979).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_892497a51e2ef979).
 
 - [`archive\heatshrink_encoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L149)
 
-  Notify the encoder that the input stream is finished. If the return value is HSER_FINISH_MORE, there is still more output, so call heatshrink_encoder_poll and repeat.
+  Сообщите кодировщику, что input stream завершен. Если return value — HSER_FINISH_MORE, выходных данных все равно больше, поэтому вызовите heatshrink_encoder_poll и повторите.
 
   **Форма вызова:**
 
@@ -1790,15 +1762,15 @@ Examples:
   archive\heatshrink\heatshrink_encoder_finish(hse := input_hse)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [heatshrink_encoder.h:104](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L104) · [heatshrink_encoder.h:107](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L107)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_b8588be1a24e967b).
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_b8588be1a24e967b).
 
 - [`archive\heatshrink_encoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L110)
 
-  Poll for output from the encoder, copying at most OUT_BUF_SIZE bytes into OUT_BUF (setting *OUTPUT_SIZE to the actual amount copied).
+  Опрос выходных данных кодировщика, копирование не более byte OUT_BUF_SIZE в OUT_BUF (установка *OUTPUT_SIZE для фактического скопированного объема).
 
   **Форма вызова:**
 
@@ -1806,15 +1778,15 @@ Examples:
   archive\heatshrink\heatshrink_encoder_poll(hse := input_hse; out_buf := input_out_buf; out_buf_size := input_out_buf_size; output_size := input_output_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [heatshrink_encoder.h:99](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L99) · [heatshrink_encoder.h:101](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L101)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_856c4373ec4ffde1).
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_856c4373ec4ffde1).
 
 - [`archive\heatshrink_encoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L93)
 
-  Sink up to SIZE bytes from IN_BUF into the encoder. INPUT_SIZE is set to the number of bytes actually sunk (in case a buffer was filled.).
+  Погрузить до SIZE byte из IN_BUF в кодер. INPUT_SIZE устанавливается на количество фактически потерянных byte (в случае, если buffer был заполнен).
 
   **Форма вызова:**
 
@@ -1822,11 +1794,11 @@ Examples:
   archive\heatshrink\heatshrink_encoder_sink(hse := input_hse; in_buf := input_in_buf; size := input_size; input_size := input_input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [heatshrink_encoder.h:93](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L93) · [heatshrink_encoder.h:96](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L96)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_658a875594e807c2).
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_658a875594e807c2).
 
 - [`archive\deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L6776)
 
@@ -1836,15 +1808,15 @@ Examples:
   archive\miniz\deflateEnd(pStream := input_pStream)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz.h:518](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L518)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_39dd0fd99208c9a9).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_39dd0fd99208c9a9).
 
 - [`archive\mz_deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L6803)
 
-  MZ_STREAM_ERROR if the stream is bogus.
+  MZ_STREAM_ERROR, если stream фиктивный.
 
   **Форма вызова:**
 
@@ -1852,15 +1824,15 @@ Examples:
   archive\miniz\mz_deflateEnd(pStream := input_pStream)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz.h:394](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L394) · [miniz.h:395](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L395)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_fd55cfad963f3f8e).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_fd55cfad963f3f8e).
 
 - [`archive\zlib\deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L10143)
 
-  deflate compresses as much data as possible, and stops when the input buffer becomes empty or the output buffer becomes full. It may introduce some output latency (reading input without producing any output) except when forced to flush.
+  deflate сжимает как можно больше данных и останавливается, когда input buffer становится пустым или output buffer заполняется. Это может привести к некоторой задержке вывода (чтение входных данных без создания каких-либо выходных данных), за исключением случаев принудительной очистки.
 
   **Форма вызова:**
 
@@ -1868,11 +1840,11 @@ Examples:
   archive\zlib\deflateEnd(strm := input_strm)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zlib.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L255) · [zlib.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L367)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_1ffcad38347ab4e5).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_1ffcad38347ab4e5).
 
 ### Обработка готового блока
 
@@ -1893,10 +1865,10 @@ Examples:
 
 - [`archive\LZ4F_compressFrame`](../../docs/core_catalog/bindings/archive.lm2#L1443)
 
-  Compress srcBuffer content into an LZ4-compressed frame. It's a one shot operation, all input content is consumed, and all output is generated.
+  Сжимайте содержимое srcBuffer в frame, сжатый LZ4. Это одноразовая операция: весь входной контент потребляется, а весь выходной контент генерируется.
 
-  **Результат:** : number of bytes written into dstBuffer.
-  or an error code if it fails (can be tested using LZ4F_isError())
+  **Результат:** : количество byte, записанных в dstBuffer.
+  или error code в случае сбоя (можно проверить с помощью LZ4F_isError())
 
   **Форма вызова:**
 
@@ -1904,15 +1876,15 @@ Examples:
   archive\lz4\LZ4F_compressFrame(dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; srcBuffer := input_srcBuffer; srcSize := input_srcSize; preferencesPtr := input_preferencesPtr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lz4frame.c:641](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L641) · [lz4frame.h:264](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L264)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_4c9e983d4377eba2).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_4c9e983d4377eba2).
 
 - [`archive\LZ4F_compressionLevel_max`](../../docs/core_catalog/bindings/archive.lm2#L2312)
 
-  **Результат:** maximum allowed compression level (currently: 12)
+  **Результат:** максимально допустимый уровень сжатия (на данный момент: 12)
 
   **Форма вызова:**
 
@@ -1920,18 +1892,17 @@ Examples:
   archive\lz4\LZ4F_compressionLevel_max()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [lz4frame.h:297](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L297) · [lz4frame.h:300](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L300)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_519ff7bfd8138dc3).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_519ff7bfd8138dc3).
 
 - [`archive\compress_HC`](../../docs/core_catalog/bindings/archive.lm2#L1153)
 
-  Compress data from `src` into `dst`, using the powerful but slower "HC" algorithm. `dst` must be already allocated. Compression is guaranteed to succeed if `dstCapacity >= LZ4_compressBound(srcSize)` (see "lz4.h") Max supported `srcSize` value is LZ4_MAX_INPUT_SIZE (see "lz4.h") `compressionLevel` : any value between 1 and LZ4HC_CLEVEL_MAX will work. Levels 1 and 2 are identical : the fastest HC mode (since v1.10.0). Levels 3 to 9 trade speed for ratio (LZ4HC_CLEVEL_DEFAULT is 9). Levels from LZ4HC_CLEVEL_OPT_MIN (10) use the optimal parser, the slowest. Values < 1 select LZ4HC_CLEVEL_DEFAULT. Values > LZ4HC_CLEVEL_MAX behave the same as LZ4HC_CLEVEL_MAX.
+  Сжимает данные из `src` в `dst` более мощным, но медленным алгоритмом "HC". Для `dst` уже должна быть выделена memory. Compression гарантированно завершится успешно, если `dstCapacity >= LZ4_compressBound(srcSize)` (см. "lz4.h"). Максимальное поддерживаемое значение `srcSize` — LZ4_MAX_INPUT_SIZE (см. "lz4.h"). `compressionLevel`: допустимо любое значение от 1 до LZ4HC_CLEVEL_MAX. Уровни 1 и 2 идентичны: самый быстрый режим HC (начиная с v1.10.0). Уровни от 3 до 9, скорость торговли по соотношению (LZ4HC_CLEVEL_DEFAULT — 9). Уровни от LZ4HC_CLEVEL_OPT_MIN (10)  Используйте оптимальный parser, самый медленный. Значения < 1 выберите LZ4HC_CLEVEL_DEFAULT. Значения > LZ4HC_CLEVEL_MAX ведут себя так же, как LZ4HC_CLEVEL_MAX.
 
-  **Результат:** : the number of bytes written into 'dst'
-  or 0 if compression fails.
+  **Результат:** : количество byte, записанных в 'dst' или 0 в случае сбоя сжатия.
 
   **Форма вызова:**
 
@@ -1939,11 +1910,11 @@ Examples:
   archive\lz4\compress_HC(src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; compressionLevel := input_compressionLevel)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lz4hc.h:55](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L55) · [lz4hc.h:69](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L69)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_5cf766a8517df0ea).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_5cf766a8517df0ea).
 
 - [`archive\compress_HC_extStateHC`](../../docs/core_catalog/bindings/archive.lm2#L1299)
 
@@ -1953,19 +1924,17 @@ Examples:
   archive\lz4\compress_HC_extStateHC(stateHC := input_stateHC; src := input_src; dst := input_dst; srcSize := input_srcSize; maxDstSize := input_maxDstSize; compressionLevel := input_compressionLevel)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lz4hc.h:83](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L83)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_c15dbbceb7724a9e).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_c15dbbceb7724a9e).
 
 - [`archive\compress_default`](../../docs/core_catalog/bindings/archive.lm2#L1062)
 
-  Compresses 'srcSize' bytes from buffer 'src' into already allocated 'dst' buffer of size 'dstCapacity'. Compression is guaranteed to succeed if 'dstCapacity' >= LZ4_compressBound(srcSize). It also runs faster, so it's a recommended setting. If the function cannot compress 'src' into a more limited 'dst' budget, compression stops *immediately*, and the function result is zero. In which case, 'dst' content is undefined (invalid).
+  Сжимает byte 'srcSize' из buffer 'src' в уже выделенный buffer 'dst' размером 'dstCapacity'. Сжатие гарантированно будет успешным, если 'dstCapacity' >= LZ4_compressBound(srcSize). Он также работает быстрее, поэтому это рекомендуемая настройка. Если function не может сжать 'src' в более ограниченный бюджет 'dst', сжатие прекращается *немедленно*, и результат function равен нулю. В этом случае содержимое 'dst' не определено (недействительно).
 
-  **Результат:** : the number of bytes written into buffer 'dst' (necessarily <= dstCapacity)
-  or 0 if compression fails
-  Note : This function is protected against buffer overflow scenarios (never writes outside 'dst' buffer, nor read outside 'source' buffer).
+  **Результат:** : количество byte, записанных в buffer 'dst' (обязательно <= dstCapacity) или 0 в случае сбоя сжатия. Примечание. Эта function защищена от сценариев переполнения buffer (никогда не записывает за пределы buffer 'dst' и не читает вне buffer 'source').
 
   **Форма вызова:**
 
@@ -1973,15 +1942,15 @@ Examples:
   archive\lz4\compress_default(src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lz4.h:181](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L181) · [lz4.h:195](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L195)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_0ca034a42c30754a).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_0ca034a42c30754a).
 
 - [`archive\compress_fast`](../../docs/core_catalog/bindings/archive.lm2#L1132)
 
-  Same as LZ4_compress_default(), but allows selection of "acceleration" factor. The larger the acceleration value, the faster the algorithm, but also the lesser the compression. It's a trade-off. It can be fine tuned, with each successive value providing roughly +~3% to speed. An acceleration value of "1" is the same as regular LZ4_compress_default() Values <= 0 will be replaced by LZ4_ACCELERATION_DEFAULT (currently == 1, see LZ4_STATIC_LINKING_ONLY section). Values > LZ4_ACCELERATION_MAX will be replaced by LZ4_ACCELERATION_MAX (currently == 65537, see LZ4_STATIC_LINKING_ONLY section).
+  То же, что LZ4_compress_default(), но позволяет выбрать коэффициент "acceleration". Чем больше значение ускорения, тем быстрее алгоритм, но и меньше сжатие. Это компромисс. Его можно точно настроить, при этом каждое последующее значение обеспечивает примерно +~3% к скорости. Значение ускорения "1" такое же, как и у обычного LZ4_compress_default(). Значения <= 0 будут заменены на LZ4_ACCELERATION_DEFAULT (в настоящее время == 1, см. раздел LZ4_STATIC_LINKING_ONLY). Значения > LZ4_ACCELERATION_MAX будут заменены на LZ4_ACCELERATION_MAX (в настоящее время == 65537, см. раздел LZ4_STATIC_LINKING_ONLY).
 
   **Форма вызова:**
 
@@ -1989,11 +1958,11 @@ Examples:
   archive\lz4\compress_fast(src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; acceleration := input_acceleration)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lz4.h:235](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L235) · [lz4.h:243](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L243)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_b1e0a8d65957c079).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_b1e0a8d65957c079).
 
 - [`archive\compress_fast_extState`](../../docs/core_catalog/bindings/archive.lm2#L1318)
 
@@ -2003,15 +1972,15 @@ Examples:
   archive\lz4\compress_fast_extState(state := input_state; src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; acceleration := input_acceleration)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lz4.h:253](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L253)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_88d9eb840c3b84e6).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_88d9eb840c3b84e6).
 
 - [`archive\setCompressionLevel`](../../docs/core_catalog/bindings/archive.lm2#L1898)
 
-  v1.8.0+ (experimental) It's possible to change compression level between successive invocations of LZ4_compress_HC_continue*() for dynamic adaptation.
+  v1.8.0+ (экспериментальная) Можно изменить уровень сжатия между последовательными вызовами LZ4_compress_HC_continue*() для динамической адаптации.
 
   **Форма вызова:**
 
@@ -2019,11 +1988,11 @@ Examples:
   archive\lz4\setCompressionLevel(LZ4_streamHCPtr := input_LZ4_streamHCPtr; compressionLevel := input_compressionLevel)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lz4hc.h:333](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L333) · [lz4hc.h:338](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L338)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_b22312df03c82294).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_b22312df03c82294).
 
 - [`archive\Lzma2Enc_Encode2`](../../docs/core_catalog/bindings/archive.lm2#L3061)
 
@@ -2033,11 +2002,11 @@ Examples:
   archive\lzma_sdk\Lzma2Enc_Encode2(p := input_p; outStream := input_outStream; outBuf := input_outBuf; outBufSize := input_outBufSize; inStream := input_inStream; inData := input_inData; inDataSize := input_inDataSize; progress := input_progress)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Lzma2Enc.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L49)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_bbff482c048867b0).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_bbff482c048867b0).
 
 - [`archive\Lzma86_Encode`](../../docs/core_catalog/bindings/archive.lm2#L3980)
 
@@ -2047,21 +2016,18 @@ Examples:
   archive\lzma_sdk\Lzma86_Encode(dest := input_dest; destLen := input_destLen; src := input_src; srcLen := input_srcLen; level := input_level; dictSize := input_dictSize; filterMode := input_filterMode)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Lzma86.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma86.h#L71)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_85de16af4b40dca2).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_85de16af4b40dca2).
 
 - [`archive\LzmaCompress`](../../docs/core_catalog/bindings/archive.lm2#L3696)
 
   LzmaCompress ------------
 
   **Результат:** SZ_OK               - OK
-  SZ_ERROR_MEM        - Memory allocation error
-  SZ_ERROR_PARAM      - Incorrect paramater
-  SZ_ERROR_OUTPUT_EOF - output buffer overflow
-  SZ_ERROR_THREAD     - errors in multithreading functions (only for Mt version)
+  SZ_ERROR_MEM        - Ошибка memory allocation SZ_ERROR_PARAM - Неверный параметр SZ_ERROR_OUTPUT_EOF - переполнение output buffer SZ_ERROR_THREAD - ошибки в function многопоточности (только для версии Mt)
 
   **Форма вызова:**
 
@@ -2069,11 +2035,11 @@ Examples:
   archive\lzma_sdk\LzmaCompress(dest := input_dest; destLen := input_destLen; src := input_src; srcLen := input_srcLen; outProps := input_outProps; outPropsSize := input_outPropsSize; level := input_level; dictSize := input_dictSize; lc := input_lc; lp := input_lp; pb := input_pb; fb := input_fb; numThreads := input_numThreads)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [LzmaLib.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L28) · [LzmaLib.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L103)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_dbb5fe3d0f1a2708).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_dbb5fe3d0f1a2708).
 
 - [`archive\LzmaEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L3104)
 
@@ -2083,11 +2049,11 @@ Examples:
   archive\lzma_sdk\LzmaEnc_Encode(p := input_p; outStream := input_outStream; inStream := input_inStream; progress := input_progress; alloc := input_alloc; allocBig := input_allocBig)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [LzmaEnc.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L71)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_3c868520d8d317e5).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_3c868520d8d317e5).
 
 - [`archive\LzmaEnc_MemEncode`](../../docs/core_catalog/bindings/archive.lm2#L3180)
 
@@ -2097,11 +2063,11 @@ Examples:
   archive\lzma_sdk\LzmaEnc_MemEncode(p := input_p; dest := input_dest; destLen := input_destLen; src := input_src; srcLen := input_srcLen; writeEndMark := input_writeEndMark; progress := input_progress; alloc := input_alloc; allocBig := input_allocBig)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [LzmaEnc.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L73)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_20ac83f2ab6dd867).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_20ac83f2ab6dd867).
 
 - [`archive\LzmaEncode`](../../docs/core_catalog/bindings/archive.lm2#L3958)
 
@@ -2111,11 +2077,11 @@ Examples:
   archive\lzma_sdk\LzmaEncode(dest := input_dest; destLen := input_destLen; src := input_src; srcLen := input_srcLen; props := input_props; propsEncoded := input_propsEncoded; propsSize := input_propsSize; writeEndMark := input_writeEndMark; progress := input_progress; alloc := input_alloc; allocBig := input_allocBig)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [LzmaEnc.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L79)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_93b2bea978caf310).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_93b2bea978caf310).
 
 - [`archive\XzEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L3223)
 
@@ -2125,11 +2091,11 @@ Examples:
   archive\lzma_sdk\XzEnc_Encode(p := input_p; outStream := input_outStream; inStream := input_inStream; progress := input_progress)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [XzEnc.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L53)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_180a177dbb38e2f1).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_180a177dbb38e2f1).
 
 - [`archive\Xz_Encode`](../../docs/core_catalog/bindings/archive.lm2#L3348)
 
@@ -2139,11 +2105,11 @@ Examples:
   archive\lzma_sdk\Xz_Encode(outStream := input_outStream; inStream := input_inStream; props := input_props; progress := input_progress)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [XzEnc.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L55)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_31b9667a45821fde).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_31b9667a45821fde).
 
 - [`archive\Xz_EncodeEmpty`](../../docs/core_catalog/bindings/archive.lm2#L2831)
 
@@ -2153,18 +2119,17 @@ Examples:
   archive\lzma_sdk\Xz_EncodeEmpty(outStream := input_outStream)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [XzEnc.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L58)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c69014159b831da0).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_c69014159b831da0).
 
 - [`archive\zstd\compress`](../../docs/core_catalog/bindings/archive.lm2#L12197)
 
-  Compresses `src` content as a single zstd compressed frame into already allocated `dst`. NOTE: Providing `dstCapacity >= ZSTD_compressBound(srcSize)` guarantees that zstd will have enough space to successfully compress the data.
+  Сжимает содержимое `src` как один сжатый zstd frame в уже выделенный `dst`. Примечание. Предоставление `dstCapacity >= ZSTD_compressBound(srcSize)` гарантирует, что zstd будет иметь достаточно места для успешного сжатия данных.
 
-  **Результат:** : compressed size written into `dst` (<= `dstCapacity),
-  or an error code if it fails (which can be tested using ZSTD_isError()).
+  **Результат:** : сжатый размер, записанный в `dst` (<= `dstCapacity), или error code в случае сбоя (который можно проверить с помощью ZSTD_isError()).
 
   **Фрагмент исходного примера:**
 
@@ -2184,18 +2149,17 @@ Examples:
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
   Источник: [zstd.h:154](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L154) · [zstd.h:160](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L160)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_401975d9a2ff1e21).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_401975d9a2ff1e21).
 
 - [`archive\zstd\compress2`](../../docs/core_catalog/bindings/archive.lm2#L12704)
 
-  Behave the same as ZSTD_compressCCtx(), but compression parameters are set using the advanced API. (note that this entry point doesn't even expose a compression level parameter). ZSTD_compress2() always starts a new frame. Should cctx hold data from a previously unfinished frame, everything about it is forgotten. - Compression parameters are pushed into CCtx before starting compression, using ZSTD_CCtx_set*() - The function is always blocking, returns when compression is completed. NOTE: Providing `dstCapacity >= ZSTD_compressBound(srcSize)` guarantees that zstd will have enough space to successfully compress the data, though it is possible it fails for other reasons.
+  Работает так же, как ZSTD_compressCCtx(), но parameter сжатия задаются с использованием расширенного API. (обратите внимание, что эта точка входа даже не предоставляет parameter уровня сжатия). ZSTD_compress2() всегда начинает новый frame. Если в cctx хранятся данные из ранее незавершенного frame, все о нем забывается. - parameter сжатия помещаются в CCtx перед началом сжатия с помощью ZSTD_CCtx_set*(). - function всегда блокируется и возвращается после завершения сжатия. Примечание. Предоставление `dstCapacity >= ZSTD_compressBound(srcSize)` гарантирует, что zstd будет иметь достаточно места для успешного сжатия данных, хотя возможен сбой по другим причинам.
 
-  **Результат:** : compressed size written into `dst` (<= `dstCapacity),
-  or an error code if it fails (which can be tested using ZSTD_isError()).
+  **Результат:** : сжатый размер, записанный в `dst` (<= `dstCapacity), или error code в случае сбоя (который можно проверить с помощью ZSTD_isError()).
 
   **Форма вызова:**
 
@@ -2203,23 +2167,23 @@ Examples:
   archive\zstd\compress2(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zstd.h:637](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L637) · [zstd.h:649](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L649)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_3168cdfe9fad46f0).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_3168cdfe9fad46f0).
 
 - [`archive\compressBlock`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_fa9b04f6f2324929)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [zstd.h:3285](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3285)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_fa9b04f6f2324929).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_fa9b04f6f2324929).
 
 - [`archive\compressCCtx`](../../docs/core_catalog/bindings/archive.lm2#L12630)
 
-  Same as ZSTD_compress(), using an explicit ZSTD_CCtx. Important : in order to mirror `ZSTD_compress()` behavior, this function compresses at the requested compression level, __ignoring any other advanced parameter__ . If any advanced parameter was set using the advanced API, they will all be reset. Only @compressionLevel remains.
+  То же, что и ZSTD_compress(), с использованием явного ZSTD_CCtx. Важно: чтобы отразить поведение `ZSTD_compress()`, эта function сжимает до запрошенного уровня сжатия __ignoring любой другой расширенный parameter__. Если какой-либо расширенный parameter был установлен с помощью расширенного API, все они будут сброшены. Остался только @compressionLevel.
 
   **Форма вызова:**
 
@@ -2227,17 +2191,17 @@ Examples:
   archive\zstd\compressCCtx(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize; compressionLevel := input_compressionLevel)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zstd.h:306](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L306) · [zstd.h:314](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L314)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_4d2b4f8b1c29abc9).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_4d2b4f8b1c29abc9).
 
 - [`archive\compressSequences`](../../docs/core_catalog/bindings/archive.lm2#L12576)
 
-  Compress an array of ZSTD_Sequence, associated with @src buffer, into dst. contains the entire input (not just the literals). If @srcSize > sum(sequence.length), the remaining bytes are considered all literals If a dictionary is included, then the cctx should reference the dict (see: ZSTD_CCtx_refCDict(), ZSTD_CCtx_loadDictionary(), etc.). The entire source is compressed into a single frame.
+  Сжать array ZSTD_Sequence, связанный с buffer @src, в dst. содержит весь ввод (а не только литералы). Если @srcSize > sum(sequence.length), оставшиеся byte считаются литералами. Если включен словарь, то cctx должен ссылаться на dict (см.: ZSTD_CCtx_refCDict(), ZSTD_CCtx_loadDictionary(), etc.). Весь исходник сжимается в один frame.
 
-  **Результат:** : final compressed size, or a ZSTD error code.
+  **Результат:** : окончательный сжатый размер или error code ZSTD.
 
   **Форма вызова:**
 
@@ -2245,17 +2209,17 @@ Examples:
   archive\zstd\compressSequences(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; inSeqs := input_inSeqs; inSeqsSize := input_inSeqsSize; src := input_src; srcSize := input_srcSize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zstd.h:1712](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1712) · [zstd.h:1749](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1749)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6f432648a70fbf44).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_6f432648a70fbf44).
 
 - [`archive\compressSequencesAndLiterals`](../../docs/core_catalog/bindings/archive.lm2#L12607)
 
-  This is a variant of ZSTD_compressSequences() which, instead of receiving (src,srcSize) as input parameter, receives (literals,litSize), aka all the literals, already extracted and laid out into a single continuous buffer. This can be useful if the process generating the sequences also happens to generate the buffer of literals, thus skipping an extraction + caching stage. It's a speed optimization, useful when the right conditions are met, but it also features the following limitations: - Only supports explicit delimiter mode - Currently does not support Sequences validation (so input Sequences are trusted) - Not compatible with frame checksum, which must be disabled - If any block is incompressible, will fail and return an error - @litSize must be == sum of all @.litLength fields in @inSeqs. Any discrepancy will generate an error. - @litBufCapacity is the size of the underlying buffer into which literals are written, starting at address @literals. must be at least 8 bytes larger than @litSize. - @decompressedSize must be correct, and correspond to the sum of all Sequences. Any discrepancy will generate an error. - Each block must regenerate at most ZSTD_BLOCKSIZE_MAX bytes, or less with a smaller window or ZSTD_c_maxBlockSize. A larger block will generate an error.
+  Это вариант ZSTD_compressSequences(), который вместо получения (src,srcSize) в качестве входного parameter получает (литералы, litSize), то есть все литералы, уже извлеченные и помещенные в один непрерывный buffer. Это может быть полезно, если процесс генерации последовательностей также генерирует buffer литералов, пропуская таким образом этап извлечения + кэширования. Это оптимизация скорости, полезная при соблюдении правильных условий, но она также имеет следующие ограничения: - Поддерживается только режим явного разделителя - В настоящее время не поддерживается проверка последовательностей (поэтому входным последовательностям доверяют) - Несовместимо с контрольной суммой frame, которую необходимо отключить - Если какой-либо блок несжимаем, произойдет сбой и вернет ошибку - @litSize должен быть == суммой всех field @.litLength в @ inSeqs. Любое несоответствие приведет к ошибке. - @litBufCapacity — это размер базового buffer, в который записываются литералы, начиная с адреса @literals. должен быть как минимум на 8 byte больше, чем @litSize. - @decompressedSize должен быть правильным и соответствовать сумме всех последовательностей. Любое несоответствие приведет к ошибке. - Каждый блок должен регенерировать не более ZSTD_BLOCKSIZE_MAX byte или меньше при меньшем окне или ZSTD_c_maxBlockSize. Блок большего размера вызовет ошибку.
 
-  **Результат:** : final compressed size, or a ZSTD error code.
+  **Результат:** : окончательный сжатый размер или error code ZSTD.
 
   **Форма вызова:**
 
@@ -2263,31 +2227,31 @@ Examples:
   archive\zstd\compressSequencesAndLiterals(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; inSeqs := input_inSeqs; nbSequences := input_nbSequences; literals := input_literals; litSize := input_litSize; litBufCapacity := input_litBufCapacity; decompressedSize := input_decompressedSize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zstd.h:1755](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1755) · [zstd.h:1776](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1776)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_35a5ef2b5d261329).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_35a5ef2b5d261329).
 
 - [`archive\compress_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c95e85baefd4e85b)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [zstd.h:2067](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2067)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c95e85baefd4e85b).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_c95e85baefd4e85b).
 
 - [`archive\generateSequences`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_90803b6c8419d2ee)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [zstd.h:1695](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1695)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_90803b6c8419d2ee).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_90803b6c8419d2ee).
 
 - [`archive\compress2_z`](../../docs/core_catalog/bindings/archive.lm2#L11062)
 
-  =========================================================================== Compresses the source buffer into the destination buffer. The level parameter has the same meaning as in deflateInit. sourceLen is the byte length of the source buffer. Upon entry, destLen is the total size of the destination buffer, which must be at least 0.1% larger than sourceLen plus 12 bytes. Upon exit, destLen is the actual size of the compressed buffer.
+  ========================================================================= Сжимает исходный buffer в целевой buffer. parameter level имеет то же значение, что и в deflateInit. sourceLen  — это длина исходного buffer в byte. При вводе destLen — это общий размер целевого buffer, который должен быть как минимум на 0.1% больше, чем sourceLen плюс 12 byte. На выходе destLen — это фактический размер сжатого buffer.
 
   **Форма вызова:**
 
@@ -2295,11 +2259,11 @@ Examples:
   archive\zlib\compress2_z(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen; level := input_level)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [compress.c:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/compress.c#L11) · [zlib.h:1295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1295)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_8efb72d423249d2d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_8efb72d423249d2d).
 
 - [`archive\compress_z`](../../docs/core_catalog/bindings/archive.lm2#L11078)
 
@@ -2309,11 +2273,11 @@ Examples:
   archive\zlib\compress_z(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zlib.h:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1277)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_a9a44b5bf4e2afda).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_a9a44b5bf4e2afda).
 
 - [`archive\compress`](../../docs/core_catalog/bindings/archive.lm2#L7175)
 
@@ -2323,11 +2287,11 @@ Examples:
   archive\miniz\compress(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; source_len := input_source_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz.h:526](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L526)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_bc952607fe3b0677).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_bc952607fe3b0677).
 
 - [`archive\compress2`](../../docs/core_catalog/bindings/archive.lm2#L7150)
 
@@ -2337,11 +2301,11 @@ Examples:
   archive\miniz\compress2(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; source_len := input_source_len; level := input_level)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz.h:530](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L530)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_a4ba37a309eadc2d).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_a4ba37a309eadc2d).
 
 - [`archive\deflate`](../../docs/core_catalog/bindings/archive.lm2#L7233)
 
@@ -2351,11 +2315,11 @@ Examples:
   archive\miniz\deflate(pStream := input_pStream; flush := input_flush)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz.h:514](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L514)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_c49669106104b040).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_c49669106104b040).
 
 - [`archive\uncompress`](../../docs/core_catalog/bindings/archive.lm2#L7201)
 
@@ -2365,11 +2329,11 @@ Examples:
   archive\miniz\uncompress(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; source_len := input_source_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz.h:567](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L567)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_604230d50754f693).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_604230d50754f693).
 
 - [`archive\uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L7132)
 
@@ -2379,15 +2343,15 @@ Examples:
   archive\miniz\uncompress2(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; pSource_len := input_pSource_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz.h:572](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L572)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_33dafdf976016d37).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_33dafdf976016d37).
 
 - [`archive\mz_compress`](../../docs/core_catalog/bindings/archive.lm2#L7184)
 
-  Returns MZ_OK on success, or one of the error codes from mz_deflate() on failure.
+  Возвращает MZ_OK в случае успеха или один из error code из mz_deflate() в случае неудачи.
 
   **Форма вызова:**
 
@@ -2395,11 +2359,11 @@ Examples:
   archive\miniz\mz_compress(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; source_len := input_source_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz.h:401](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L401) · [miniz.h:402](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L402)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_72023918e9f80a10).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_72023918e9f80a10).
 
 - [`archive\mz_compress2`](../../docs/core_catalog/bindings/archive.lm2#L7159)
 
@@ -2409,15 +2373,15 @@ Examples:
   archive\miniz\mz_compress2(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; source_len := input_source_len; level := input_level)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz.h:403](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L403)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_555c2ee30d704c4f).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_555c2ee30d704c4f).
 
 - [`archive\mz_deflate`](../../docs/core_catalog/bindings/archive.lm2#L7247)
 
-  MZ_BUF_ERROR if no forward progress is possible because the input and/or output buffers are empty. (Fill up the input buffer or free up some output space and try again.)
+  MZ_BUF_ERROR, если прогресс вперед невозможен, поскольку входной и/или output buffer пусты. (Заполните input buffer или освободите немного выходного пространства и повторите попытку.)
 
   **Форма вызова:**
 
@@ -2425,15 +2389,15 @@ Examples:
   archive\miniz\mz_deflate(pStream := input_pStream; flush := input_flush)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz.h:388](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L388) · [miniz.h:389](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L389)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_40d79121165e2875).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_40d79121165e2875).
 
 - [`archive\mz_uncompress`](../../docs/core_catalog/bindings/archive.lm2#L7193)
 
-  Returns MZ_OK on success, or one of the error codes from mz_inflate() on failure.
+  Возвращает MZ_OK в случае успеха или один из error code из mz_inflate() в случае неудачи.
 
   **Форма вызова:**
 
@@ -2441,11 +2405,11 @@ Examples:
   archive\miniz\mz_uncompress(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; source_len := input_source_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz.h:442](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L442) · [miniz.h:443](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L443)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_a6632eacde0ce3b4).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_a6632eacde0ce3b4).
 
 - [`archive\mz_uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L7124)
 
@@ -2455,15 +2419,15 @@ Examples:
   archive\miniz\mz_uncompress2(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; pSource_len := input_pSource_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz.h:444](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L444)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_7b92bb30ed781088).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_7b92bb30ed781088).
 
 - [`archive\tdefl_compress`](../../docs/core_catalog/bindings/archive.lm2#L8274)
 
-  Compresses a block of data, consuming as much of the specified input buffer as possible, and writing as much compressed data to the specified output buffer as possible.
+  Сжимает блок данных, используя как можно большую часть указанного input buffer и записывая как можно больше сжатых данных в указанный output buffer.
 
   **Форма вызова:**
 
@@ -2471,15 +2435,15 @@ Examples:
   archive\miniz\tdefl_compress(d := input_d; pIn_buf := input_pIn_buf; pIn_buf_size := input_pIn_buf_size; pOut_buf := input_pOut_buf; pOut_buf_size := input_pOut_buf_size; flush := input_flush)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz_tdef.h:171](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L171) · [miniz_tdef.h:172](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L172)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_0b5571d1266fa001).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_0b5571d1266fa001).
 
 - [`archive\tdefl_compress_buffer`](../../docs/core_catalog/bindings/archive.lm2#L8291)
 
-  tdefl_compress_buffer() always consumes the entire input buffer.
+  tdefl_compress_buffer() всегда использует весь input buffer.
 
   **Форма вызова:**
 
@@ -2487,15 +2451,15 @@ Examples:
   archive\miniz\tdefl_compress_buffer(d := input_d; pIn_buf := input_pIn_buf; in_buf_size := input_in_buf_size; flush := input_flush)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz_tdef.h:175](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L175) · [miniz_tdef.h:176](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L176)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_d0fc3ca227724ffa).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_d0fc3ca227724ffa).
 
 - [`archive\tdefl_compress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L7099)
 
-  The caller must free() the returned block when it's no longer needed.
+  Вызывающий должен free() заблокировать возвращенный блок, когда он больше не нужен.
 
   **Форма вызова:**
 
@@ -2503,15 +2467,15 @@ Examples:
   archive\miniz\tdefl_compress_mem_to_heap(pSrc_buf := input_pSrc_buf; src_buf_len := input_src_buf_len; pOut_len := input_pOut_len; flags := input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz_tdef.h:55](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L55) · [miniz_tdef.h:56](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L56)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_62a1477e58e0e8d6).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_62a1477e58e0e8d6).
 
 - [`archive\tdefl_compress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L7402)
 
-  Returns 0 on failure.
+  Возвращает 0 в случае ошибки.
 
   **Форма вызова:**
 
@@ -2519,15 +2483,15 @@ Examples:
   archive\miniz\tdefl_compress_mem_to_mem(pOut_buf := input_pOut_buf; out_buf_len := input_out_buf_len; pSrc_buf := input_pSrc_buf; src_buf_len := input_src_buf_len; flags := input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz_tdef.h:59](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L59) · [miniz_tdef.h:60](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L60)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_ac070b74ea31a6c0).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_ac070b74ea31a6c0).
 
 - [`archive\tdefl_compress_mem_to_output`](../../docs/core_catalog/bindings/archive.lm2#L7082)
 
-  tdefl_compress_mem_to_output() compresses a block to an output stream. The above helpers use this function internally.
+  tdefl_compress_mem_to_output() сжимает блок в output stream. Вышеупомянутые помощники используют эту function внутренне.
 
   **Форма вызова:**
 
@@ -2535,11 +2499,11 @@ Examples:
   archive\miniz\tdefl_compress_mem_to_output(pBuf := input_pBuf; buf_len := input_buf_len; pPut_buf_func := input_pPut_buf_func; pPut_buf_user := input_pPut_buf_user; flags := input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz_tdef.h:78](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L78) · [miniz_tdef.h:79](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L79)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_f3be2dd189ecc18e).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_f3be2dd189ecc18e).
 
 - [`archive\tdefl_get_prev_return_status`](../../docs/core_catalog/bindings/archive.lm2#L8537)
 
@@ -2549,15 +2513,15 @@ Examples:
   archive\miniz\tdefl_get_prev_return_status(d := input_d)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniz_tdef.h:178](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L178)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_cb94c40d311a2973).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_cb94c40d311a2973).
 
 - [`archive\uncompress2_z`](../../docs/core_catalog/bindings/archive.lm2#L11041)
 
-  =========================================================================== Decompresses the source buffer into the destination buffer. *sourceLen is the byte length of the source buffer. Upon entry, *destLen is the total size of the destination buffer, which must be large enough to hold the entire uncompressed data. (The size of the uncompressed data must have been saved previously by the compressor and transmitted to the decompressor by some mechanism outside the scope of this compression library.) Upon exit, destLen is the size of the decompressed data and *sourceLen is the number of source bytes consumed. Upon return, source + *sourceLen points to the first unused input byte.
+  ======================================================================== Распаковывает исходный buffer в целевой buffer. *sourceLen — длина исходного buffer в byte. При вводе *destLen — это общий размер целевого buffer, который должен быть достаточно большим, чтобы вместить все несжатые данные. (Размер несжатых данных должен быть предварительно сохранен компрессором и передан в распаковщик каким-либо механизмом, выходящим за рамки этой библиотеки сжатия.) При выходе destLen — это размер распакованных данных, а *sourceLen — количество использованных исходных byte. При возврате source + *sourceLen указывает на первый неиспользуемый входной byte.
 
   **Форма вызова:**
 
@@ -2565,11 +2529,11 @@ Examples:
   archive\zlib\uncompress2_z(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [uncompr.c:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/uncompr.c#L11) · [zlib.h:1341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1341)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_20877c6265cc66a2).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_20877c6265cc66a2).
 
 - [`archive\uncompress_z`](../../docs/core_catalog/bindings/archive.lm2#L11086)
 
@@ -2579,11 +2543,11 @@ Examples:
   archive\zlib\uncompress_z(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zlib.h:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1321)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_dbaa616433522d1d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_dbaa616433522d1d).
 
 - [`archive\z7_BranchConvSt_X86_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3837)
 
@@ -2593,11 +2557,11 @@ Examples:
   archive\lzma_sdk\z7_BranchConvSt_X86_Enc(data := input_data; size := input_size; pc := input_pc; state := input_state)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Bra.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L28)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b3f194cd65c394fe).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_b3f194cd65c394fe).
 
 - [`archive\z7_BranchConv_ARM64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3729)
 
@@ -2607,11 +2571,11 @@ Examples:
   archive\lzma_sdk\z7_BranchConv_ARM64_Enc(data := input_data; size := input_size; pc := input_pc)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Bra.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L34)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a2cf273a70493174).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_a2cf273a70493174).
 
 - [`archive\z7_BranchConv_ARMT_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3743)
 
@@ -2621,11 +2585,11 @@ Examples:
   archive\lzma_sdk\z7_BranchConv_ARMT_Enc(data := input_data; size := input_size; pc := input_pc)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Bra.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L36)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_1e5db40db9c4326a).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_1e5db40db9c4326a).
 
 - [`archive\z7_BranchConv_ARM_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3757)
 
@@ -2635,11 +2599,11 @@ Examples:
   archive\lzma_sdk\z7_BranchConv_ARM_Enc(data := input_data; size := input_size; pc := input_pc)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Bra.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L35)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_6af1ada2d827e494).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_6af1ada2d827e494).
 
 - [`archive\z7_BranchConv_IA64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3771)
 
@@ -2649,11 +2613,11 @@ Examples:
   archive\lzma_sdk\z7_BranchConv_IA64_Enc(data := input_data; size := input_size; pc := input_pc)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Bra.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L39)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c5f45196498a6485).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_c5f45196498a6485).
 
 - [`archive\z7_BranchConv_PPC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3785)
 
@@ -2663,11 +2627,11 @@ Examples:
   archive\lzma_sdk\z7_BranchConv_PPC_Enc(data := input_data; size := input_size; pc := input_pc)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Bra.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L37)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_28c433a141d7c620).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_28c433a141d7c620).
 
 - [`archive\z7_BranchConv_RISCV_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3799)
 
@@ -2677,11 +2641,11 @@ Examples:
   archive\lzma_sdk\z7_BranchConv_RISCV_Enc(data := input_data; size := input_size; pc := input_pc)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Bra.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L40)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_10658db91cc58661).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_10658db91cc58661).
 
 - [`archive\z7_BranchConv_SPARC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3813)
 
@@ -2691,15 +2655,15 @@ Examples:
   archive\lzma_sdk\z7_BranchConv_SPARC_Enc(data := input_data; size := input_size; pc := input_pc)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Bra.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L38)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_eaa9173fe6d60cde).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_eaa9173fe6d60cde).
 
 - [`archive\zlib\compress`](../../docs/core_catalog/bindings/archive.lm2#L10970)
 
-  The following utility functions are implemented on top of the basic stream-oriented functions. To simplify the interface, some default options are assumed (compression level and memory usage, standard memory allocation functions). The source code of these utility functions can be modified if you need special options. The _z versions of the functions use the size_t type for lengths. Note that a long is 32 bits on Windows.
+  Следующие служебные function реализованы поверх основных потоко-ориентированных function. Для упрощения интерфейса предполагаются некоторые опции по умолчанию (уровень сжатия и использование memory, стандартные function memory allocation). Исходный код этих служебных function можно изменить, если вам нужны специальные опции. Версии function _z используют для длины type size_t. Обратите внимание, что в Windows long — это bit 32.
 
   **Форма вызова:**
 
@@ -2707,15 +2671,15 @@ Examples:
   archive\zlib\compress(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zlib.h:1266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1266) · [zlib.h:1275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1275)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_f8a226c7916c7675).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_f8a226c7916c7675).
 
 - [`archive\zlib\compress2`](../../docs/core_catalog/bindings/archive.lm2#L11002)
 
-  Compresses the source buffer into the destination buffer. sourceLen is the byte length of the source buffer. Upon entry, destLen is the total size of the destination buffer, which must be at least the value returned by compressBound(sourceLen). Upon exit, destLen is the actual size of the compressed data. compress() is equivalent to compress2() with a level parameter of Z_DEFAULT_COMPRESSION.
+  Сжимает исходный buffer в целевой buffer. sourceLen — длина исходного buffer в byte. При вводе destLen — это общий размер целевого buffer, который должен быть не меньше значения, возвращаемого compressBound(sourceLen). . При выходе destLen — это фактический размер сжатых данных. compress() эквивалентен compress2() с parameter уровня Z_DEFAULT_COMPRESSION.
 
   **Форма вызова:**
 
@@ -2723,15 +2687,15 @@ Examples:
   archive\zlib\compress2(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen; level := input_level)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zlib.h:1279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1279) · [zlib.h:1292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1292)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_0732eecb50673d02).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_0732eecb50673d02).
 
 - [`archive\zlib\deflate`](../../docs/core_catalog/bindings/archive.lm2#L10684)
 
-  ZEXTERN int ZEXPORT deflateInit(z_streamp strm, int level);
+  ZEXTERN int ZEXPORT deflateInit(z_streamp strm, int уровень);
 
   **Форма вызова:**
 
@@ -2739,15 +2703,15 @@ Examples:
   archive\zlib\deflate(strm := input_strm; flush := input_flush)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zlib.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L231) · [zlib.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L254)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_7ab0247d4e073e7f).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_7ab0247d4e073e7f).
 
 - [`archive\zlib\uncompress`](../../docs/core_catalog/bindings/archive.lm2#L10980)
 
-  compressBound() returns an upper bound on the compressed size after compress() or compress2() on sourceLen bytes. It would be used before a compress() or compress2() call to allocate the destination buffer.
+  compressBound() возвращает верхнюю границу сжатого размера после сжатия() или compress2() для byte sourceLen. Он будет использоваться перед вызовом compress() или compress2() для выделения buffer назначения.
 
   **Форма вызова:**
 
@@ -2755,15 +2719,15 @@ Examples:
   archive\zlib\uncompress(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zlib.h:1313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1313) · [zlib.h:1319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1319)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_1b2367fd3fbb099e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_1b2367fd3fbb099e).
 
 - [`archive\zlib\uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L11021)
 
-  Decompresses the source buffer into the destination buffer. sourceLen is the byte length of the source buffer. On entry, *destLen is the total size of the destination buffer, which must be large enough to hold the entire uncompressed data. (The size of the uncompressed data must have been saved previously by the compressor and transmitted to the decompressor by some mechanism outside the scope of this compression library.) On exit, *destLen is the actual size of the uncompressed data.
+  Распаковывает исходный buffer в целевой buffer. sourceLen — длина исходного buffer в byte. При вводе *destLen — это общий размер целевого buffer, который должен быть достаточно большим, чтобы вместить все несжатые данные. (Размер несжатых данных должен быть предварительно сохранен компрессором и передан в распаковщик каким-либо механизмом, выходящим за рамки этой библиотеки сжатия.) При выходе *destLen — это фактический размер несжатых данных.
 
   **Форма вызова:**
 
@@ -2771,10 +2735,10 @@ Examples:
   archive\zlib\uncompress2(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [zlib.h:1323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1323) · [zlib.h:1339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1339)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_fd975ff62d3200b7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_fd975ff62d3200b7).
 
 [Все группы операторов](../operators.ru.md) · [Архивы и сжатие](archive.ru.md)

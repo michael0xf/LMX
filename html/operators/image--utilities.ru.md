@@ -37,7 +37,7 @@
 
 - [`image\hexwave_change`](../../docs/core_catalog/bindings/image.lm2#L68980)
 
-  see docs above for description
+  описание см. в документации выше
 
   **Форма вызова:**
 
@@ -45,15 +45,15 @@
   image\stb\hexwave_change(hex := input_hex; reflect := input_reflect; peak_time := input_peak_time; half_height := input_half_height; zero_wait := input_zero_wait)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_hexwave.h:242](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L242) · [stb_hexwave.h:249](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L249)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_9ffe55bb7492a493).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_9ffe55bb7492a493).
 
 - [`image\hexwave_create`](../../docs/core_catalog/bindings/image.lm2#L68990)
 
-  user_buffer: pass in same parameter as passed to hexwave_init
+  user_buffer: передать тот же parameter, что и в hexwave_init.
 
   **Форма вызова:**
 
@@ -61,15 +61,15 @@
   image\stb\hexwave_create(hex := input_hex; reflect := input_reflect; peak_time := input_peak_time; half_height := input_half_height; zero_wait := input_zero_wait)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_hexwave.h:239](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L239) · [stb_hexwave.h:241](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L241)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_612c5e95808b5b36).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_612c5e95808b5b36).
 
 - [`image\hexwave_init`](../../docs/core_catalog/bindings/image.lm2#L68877)
 
-  buffer should be NULL or must be 4*(width*(oversample+1)*2 +
+  buffer должен быть NULL или 4*(ширина*(oversample+1)*2 +
 
   **Форма вызова:**
 
@@ -77,15 +77,15 @@
   image\stb\hexwave_init(width := input_width; oversample := input_oversample; user_buffer := input_user_buffer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_hexwave.h:556](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L556) · [stb_hexwave.h:228](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L228)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_bb1dbabe2b2e2978).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_bb1dbabe2b2e2978).
 
 - [`image\hexwave_shutdown`](../../docs/core_catalog/bindings/image.lm2#L70471)
 
-  width: size of BLEP, from 4..64, larger is slower & more memory but less aliasing oversample: 2+, number of subsample positions, larger uses more memory but less noise 16*width*(oversample+1) bytes, must stay allocated as long as library is used technically it only needs: 8*( width * (oversample + 1)) + 8*((width * oversample) + 1) bytes
+  ширина: размер BLEP, из 4..64, больше работает медленнее и больше memory, но меньше псевдонимов. Передискретизация: 2+, количество позиций подвыборки, больший размер использует больше memory, но меньше шума 16*width*(oversample+1) byte, должен оставаться выделенным, пока библиотека технически, для этого требуется только: 8*( ширина * (передискретизация + 1)) + 8*((ширина * передискретизация) + 1) byte
 
   **Форма вызова:**
 
@@ -93,15 +93,15 @@
   image\stb\hexwave_shutdown(user_buffer := input_user_buffer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_hexwave.h:229](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L229) · [stb_hexwave.h:238](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L238)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_91d4e43789850ccd).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_91d4e43789850ccd).
 
 - [`image\hexwave_generate_samples`](../../docs/core_catalog/bindings/image.lm2#L70191)
 
-  see docs
+  см. документы
 
   **Форма вызова:**
 
@@ -109,11 +109,11 @@
   image\stb\hexwave_generate_samples(output := input_output; num_samples := input_num_samples; hex := input_hex; freq := input_freq)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_hexwave.h:250](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L250) · [stb_hexwave.h:252](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L252)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_16f4cf6b52e69e2f).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_16f4cf6b52e69e2f).
 
 <a id="family-utilities-arithmetic"></a>
 ### Целочисленные вычисления и шум
@@ -132,11 +132,11 @@
   image\stb\stb_div_eucl(value_to_be_divided := input_value_to_be_divided; value_to_divide_by := input_value_to_divide_by)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_divide.h:83](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_divide.h#L83)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_6da1feb467611d74).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_6da1feb467611d74).
 
 - [`image\stb_div_floor`](../../docs/core_catalog/bindings/image.lm2#L68096)
 
@@ -146,11 +146,11 @@
   image\stb\stb_div_floor(value_to_be_divided := input_value_to_be_divided; value_to_divide_by := input_value_to_divide_by)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_divide.h:82](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_divide.h#L82)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_39ab95dbb7d5c659).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_39ab95dbb7d5c659).
 
 - [`image\stb_div_trunc`](../../docs/core_catalog/bindings/image.lm2#L68102)
 
@@ -160,11 +160,11 @@
   image\stb\stb_div_trunc(value_to_be_divided := input_value_to_be_divided; value_to_divide_by := input_value_to_divide_by)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_divide.h:81](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_divide.h#L81)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_39e65f8f6d8fb969).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_39e65f8f6d8fb969).
 
 - [`image\stb_mod_eucl`](../../docs/core_catalog/bindings/image.lm2#L68108)
 
@@ -174,11 +174,11 @@
   image\stb\stb_mod_eucl(value_to_be_divided := input_value_to_be_divided; value_to_divide_by := input_value_to_divide_by)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_divide.h:86](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_divide.h#L86)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_fb06337e95c622d7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_fb06337e95c622d7).
 
 - [`image\stb_mod_floor`](../../docs/core_catalog/bindings/image.lm2#L68114)
 
@@ -188,11 +188,11 @@
   image\stb\stb_mod_floor(value_to_be_divided := input_value_to_be_divided; value_to_divide_by := input_value_to_divide_by)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_divide.h:85](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_divide.h#L85)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_cf6cf2931639ebc3).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_cf6cf2931639ebc3).
 
 - [`image\stb_mod_trunc`](../../docs/core_catalog/bindings/image.lm2#L68120)
 
@@ -202,11 +202,11 @@
   image\stb\stb_mod_trunc(value_to_be_divided := input_value_to_be_divided; value_to_divide_by := input_value_to_divide_by)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_divide.h:84](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_divide.h#L84)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_5b1fcd9f44886e77).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_5b1fcd9f44886e77).
 
 <a id="example-capi_6da1feb467611d74"></a>
 #### Шаблон вызова: `image\stb_div_eucl`
@@ -267,11 +267,11 @@ Examples:
   /* Get the internal buffer of the finished PNG */
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
   Источник: [spng.h:530](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L530) · [example.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L39)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_62a2bb3ea6e3219e).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_62a2bb3ea6e3219e).
 
 - [`image\stbi_failure_reason`](../../docs/core_catalog/bindings/image.lm2#L70259)
 
@@ -281,11 +281,11 @@ Examples:
   image\stb\stbi_failure_reason()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [stb_image.h:530](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L530)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_9faf0fed717456d1).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_9faf0fed717456d1).
 
 <a id="family-utilities-memory"></a>
 ### Память и завершение работы
@@ -301,7 +301,7 @@ Examples:
 
 - [`image\WebPFree`](../../docs/core_catalog/bindings/image.lm2#L62918)
 
-  Releases memory returned by the WebPDecode*() functions (from decode.h).
+  Освобождает memory, возвращаемую function WebPDecode*() (из decode.h).
 
   **Фрагмент исходного примера:**
 
@@ -321,15 +321,15 @@ Examples:
   #define MAX_ARGC 16384
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN).
 
   Источник: [types.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/types.h#L86) · [types.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/types.h#L87)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_3cb9e938104f69fa).
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_3cb9e938104f69fa).
 
 - [`image\WebPMalloc`](../../docs/core_catalog/bindings/image.lm2#L63239)
 
-  Allocates 'size' bytes of memory. Returns NULL upon error. Memory must be deallocated by calling WebPFree(). This function is made available by the core 'libwebp' library.
+  Выделяет 'size' byte memory. Возвращает NULL в случае ошибки. memory необходимо освободить, вызвав WebPFree(). Эта function доступна в базовой библиотеке 'libwebp'.
 
   **Фрагмент исходного примера:**
 
@@ -349,15 +349,15 @@ Examples:
   for (cur = strtok((char*)args->argv_data.bytes, sep);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN).
 
   Источник: [utils.c:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/utils/utils.c#L224) · [types.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/types.h#L81)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_07bd0548b060a900).
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_07bd0548b060a900).
 
 - [`image\bmp_finalise`](../../docs/core_catalog/bindings/image.lm2#L59929)
 
-  Finalise a BMP prior to destruction.
+  Завершите BMP перед уничтожением.
 
   **Форма вызова:**
 
@@ -365,11 +365,11 @@ Examples:
   image\libnsbmp\bmp_finalise(bmp := input_bmp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [libnsbmp.c:1377](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1377) · [libnsbmp.h:234](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L234)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.md#method-capi_ddb85dd0680666f7).
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.ru.md#method-capi_ddb85dd0680666f7).
 
 - [`image\cp_free_indexed_png`](../../docs/core_catalog/bindings/image.lm2#L2174)
 
@@ -379,11 +379,11 @@ Examples:
   image\cute_png\cp_free_indexed_png(img := input_img)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cute_png.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L183)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_abf6533300e25000).
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.ru.md#method-capi_abf6533300e25000).
 
 - [`image\cp_free_png`](../../docs/core_catalog/bindings/image.lm2#L2148)
 
@@ -393,15 +393,15 @@ Examples:
   image\cute_png\cp_free_png(img := input_img)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cute_png.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L172)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_4f6ded70ef9f9e9e).
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.ru.md#method-capi_4f6ded70ef9f9e9e).
 
 - [`image\ico_finalise`](../../docs/core_catalog/bindings/image.lm2#L59939)
 
-  Finalise an ICO prior to destruction.
+  Завершите ICO перед уничтожением.
 
   **Форма вызова:**
 
@@ -409,15 +409,15 @@ Examples:
   image\libnsbmp\ico_finalise(ico := input_ico)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [libnsbmp.c:1389](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1389) · [libnsbmp.h:241](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L241)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.md#method-capi_84657458d9a27d69).
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.ru.md#method-capi_84657458d9a27d69).
 
 - [`image\lodepng_info_cleanup`](../../docs/core_catalog/bindings/image.lm2#L64460)
 
-  destructs the LodePNGInfo and brings it to invalid state, requiring lodepng_info_init again before reusing it
+  разрушает LodePNGInfo и переводит его в недопустимое состояние, снова требуя lodepng_info_init перед повторным использованием
 
   **Форма вызова:**
 
@@ -425,15 +425,15 @@ Examples:
   image\lodepng\lodepng_info_cleanup(info := input_info)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lodepng.h:774](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L774) · [lodepng.h:775](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L775)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_ca76d96009c1d12e).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_ca76d96009c1d12e).
 
 - [`image\lodepng_state_cleanup`](../../docs/core_catalog/bindings/image.lm2#L64476)
 
-  destructs the LodePNGState and brings it to invalid state, requiring lodepng_info_init again before reusing it
+  разрушает LodePNGState и переводит его в недопустимое состояние, снова требуя lodepng_info_init перед повторным использованием
 
   **Фрагмент исходного примера:**
 
@@ -453,15 +453,15 @@ Examples:
     decodeOneStep(filename);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
   Источник: [lodepng.h:973](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L973) · [lodepng.h:974](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L974)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_6d79e94d0697cc07).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_6d79e94d0697cc07).
 
 - [`image\njDone`](../../docs/core_catalog/bindings/image.lm2#L64809)
 
-  njDone: Uninitialize NanoJPEG. Resets NanoJPEG's internal state and frees all memory that has been allocated at run-time by NanoJPEG. It is still possible to decode another image after a njDone() call.
+  njDone: Деинициализировать NanoJPEG. Сбрасывает внутреннее состояние NanoJPEG и освобождает всю memory, выделенную NanoJPEG во время выполнения. После вызова njDone() все еще возможно декодировать другое изображение.
 
   **Форма вызова:**
 
@@ -469,11 +469,11 @@ Examples:
   image\nanojpeg\njDone()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [nanojpeg.c:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L167) · [nanojpeg.c:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L171)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nanojpeg.md#method-capi_7ebc52cc054eafed).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nanojpeg.ru.md#method-capi_7ebc52cc054eafed).
 
 - [`image\spng_ctx_free`](../../docs/core_catalog/bindings/image.lm2#L60897)
 
@@ -495,15 +495,15 @@ Examples:
       switch(color_type)
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
   Источник: [spng.h:444](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L444) · [example.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L59)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_c6d7dccb26ef706d).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_c6d7dccb26ef706d).
 
 - [`image\stb_include_free`](../../docs/core_catalog/bindings/image.lm2#L70457)
 
-  Free return values of stb_include_xxx
+  Бесплатные возвратные значения stb_include_xxx
 
   **Форма вызова:**
 
@@ -511,11 +511,11 @@ Examples:
   image\stb\stb_include_free(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_include.h:80](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L80) · [stb_include.h:81](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L81)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_2fc037672ca2e91b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_2fc037672ca2e91b).
 
 - [`image\stb_leakcheck_calloc`](../../docs/core_catalog/bindings/image.lm2#L70221)
 
@@ -525,11 +525,11 @@ Examples:
   image\stb\stb_leakcheck_calloc(nelem := input_nelem; sz := input_sz; file := input_file; line := input_line)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_leakcheck.h:158](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_leakcheck.h#L158)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a84a54298b712ddd).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_a84a54298b712ddd).
 
 - [`image\stb_leakcheck_dumpmem`](../../docs/core_catalog/bindings/image.lm2#L70275)
 
@@ -539,11 +539,11 @@ Examples:
   image\stb\stb_leakcheck_dumpmem()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [stb_leakcheck.h:161](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_leakcheck.h#L161)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_3cbc31fd45903c4e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_3cbc31fd45903c4e).
 
 - [`image\stb_leakcheck_free`](../../docs/core_catalog/bindings/image.lm2#L70284)
 
@@ -553,11 +553,11 @@ Examples:
   image\stb\stb_leakcheck_free(ptr := input_ptr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_leakcheck.h:160](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_leakcheck.h#L160)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_c2ebc08b984b8042).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_c2ebc08b984b8042).
 
 - [`image\stb_leakcheck_malloc`](../../docs/core_catalog/bindings/image.lm2#L70205)
 
@@ -567,11 +567,11 @@ Examples:
   image\stb\stb_leakcheck_malloc(sz := input_sz; file := input_file; line := input_line)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_leakcheck.h:157](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_leakcheck.h#L157)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_07a8956af23d230e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_07a8956af23d230e).
 
 - [`image\stb_leakcheck_realloc`](../../docs/core_catalog/bindings/image.lm2#L68893)
 
@@ -581,15 +581,15 @@ Examples:
   image\stb\stb_leakcheck_realloc(ptr := input_ptr; sz := input_sz; file := input_file; line := input_line)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_leakcheck.h:159](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_leakcheck.h#L159)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_fe7effb7d0d8e951).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_fe7effb7d0d8e951).
 
 - [`image\stbi_image_free`](../../docs/core_catalog/bindings/image.lm2#L70293)
 
-  free the loaded image -- this is just free()
+  освободите загруженное изображение -- это всего лишь free()
 
   **Форма вызова:**
 
@@ -597,11 +597,11 @@ Examples:
   image\stb\stbi_image_free(retval_from_stbi_load := input_retval_from_stbi_load)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_image.h:532](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L532) · [stb_image.h:533](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L533)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_9f0f827715e7044d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_9f0f827715e7044d).
 
 <a id="family-utilities-contexts"></a>
 ### Контексты и параметры
@@ -619,9 +619,9 @@ Examples:
 
 - [`image\bmp_create`](../../docs/core_catalog/bindings/image.lm2#L59847)
 
-  Initialises bitmap ready for analysing the bitmap.
+  Инициализирует растровое изображение, готовое к его анализу.
 
-  **Результат:** BMP_OK on success or appropriate error code.
+  **Результат:** BMP_OK в случае успеха или соответствующий error code.
 
   **Форма вызова:**
 
@@ -629,17 +629,17 @@ Examples:
   image\libnsbmp\bmp_create(bmp := input_bmp; callbacks := input_callbacks)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [libnsbmp.c:1213](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1213) · [libnsbmp.h:142](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L142)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.md#method-capi_34ba4595c35d5d30).
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.ru.md#method-capi_34ba4595c35d5d30).
 
 - [`image\ico_collection_create`](../../docs/core_catalog/bindings/image.lm2#L59892)
 
-  Initialises icon ready for analysing the icon
+  Инициализирует значок, готовый к анализу значка
 
-  **Результат:** BMP_OK on success or appropriate error code.
+  **Результат:** BMP_OK в случае успеха или соответствующий error code.
 
   **Форма вызова:**
 
@@ -647,15 +647,15 @@ Examples:
   image\libnsbmp\ico_collection_create(ico := input_ico; callbacks := input_callbacks)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [libnsbmp.c:1225](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1225) · [libnsbmp.h:151](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L151)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.md#method-capi_f46fc262fa2a4665).
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.ru.md#method-capi_f46fc262fa2a4665).
 
 - [`image\lodepng_clear_icc`](../../docs/core_catalog/bindings/image.lm2#L64442)
 
-  use this to clear the profile again after you filled it in
+  используйте это, чтобы снова очистить профиль после его заполнения
 
   **Форма вызова:**
 
@@ -663,15 +663,15 @@ Examples:
   image\lodepng\lodepng_clear_icc(info := input_info)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lodepng.h:789](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L789) · [lodepng.h:789](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L789)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_d39ce62e93cd2cf2).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_d39ce62e93cd2cf2).
 
 - [`image\lodepng_crc32`](../../docs/core_catalog/bindings/image.lm2#L63788)
 
-  Calculate CRC32 of buffer
+  Вычислить CRC32 buffer
 
   **Форма вызова:**
 
@@ -679,15 +679,15 @@ Examples:
   image\lodepng\lodepng_crc32(buf := input_buf; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lodepng.h:1111](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1111) · [lodepng.h:1112](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1112)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_4cc25f757019495a).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_4cc25f757019495a).
 
 - [`image\lodepng_info_init`](../../docs/core_catalog/bindings/image.lm2#L64466)
 
-  init, cleanup and copy functions to use with this struct
+  function инициализации, очистки и копирования для использования с этой структурой
 
   **Форма вызова:**
 
@@ -695,15 +695,15 @@ Examples:
   image\lodepng\lodepng_info_init(info := input_info)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lodepng.h:772](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L772) · [lodepng.h:773](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L773)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_ba40e23a73f71ee1).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_ba40e23a73f71ee1).
 
 - [`image\lodepng_inspect`](../../docs/core_catalog/bindings/image.lm2#L64346)
 
-  Read the PNG header, but not the actual data. This returns only the information that is in the IHDR chunk of the PNG, such as width, height and color type. The information is placed in the info_png field of the LodePNGState.
+  Прочтите заголовок PNG, но не сами данные. Это возвращает только ту информацию, которая находится в фрагменте IHDR PNG, например ширину, высоту и type цвета. Информация помещается в field info_png LodePNGState.
 
   **Форма вызова:**
 
@@ -711,15 +711,15 @@ Examples:
   image\lodepng\lodepng_inspect(w := input_w; h := input_h; state := input_state; in := input_in; insize := input_insize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lodepng.h:988](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L988) · [lodepng.h:993](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L993)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_3b6e607ec23b22e4).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_3b6e607ec23b22e4).
 
 - [`image\lodepng_set_icc`](../../docs/core_catalog/bindings/image.lm2#L64261)
 
-  replaces if exists
+  заменяет, если существует
 
   **Форма вызова:**
 
@@ -727,15 +727,15 @@ Examples:
   image\lodepng\lodepng_set_icc(info := input_info; name := input_name; profile := input_profile; profile_size := input_profile_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lodepng.h:787](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L787) · [lodepng.h:788](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L788)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_a2bd5d6cc416f4a3).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_a2bd5d6cc416f4a3).
 
 - [`image\lodepng_state_init`](../../docs/core_catalog/bindings/image.lm2#L64482)
 
-  init, cleanup and copy functions to use with this struct
+  function инициализации, очистки и копирования для использования с этой структурой
 
   **Фрагмент исходного примера:**
 
@@ -755,15 +755,15 @@ Examples:
   free(png);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
   Источник: [lodepng.h:971](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L971) · [lodepng.h:972](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L972)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_30e20f4112017807).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_30e20f4112017807).
 
 - [`image\njGetHeight`](../../docs/core_catalog/bindings/image.lm2#L64779)
 
-  njGetHeight: Return the height (in pixels) of the most recently decoded image. If njDecode() failed, the result of njGetHeight() is undefined.
+  njGetHeight: Возвращает высоту (в пикселях) последнего декодированного изображения. Если njDecode() завершился неудачно, результат njGetHeight() не определен.
 
   **Форма вызова:**
 
@@ -771,15 +771,15 @@ Examples:
   image\nanojpeg\njGetHeight()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [nanojpeg.c:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L144) · [nanojpeg.c:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L146)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nanojpeg.md#method-capi_37f50cffca86a3bb).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nanojpeg.ru.md#method-capi_37f50cffca86a3bb).
 
 - [`image\njGetImage`](../../docs/core_catalog/bindings/image.lm2#L64769)
 
-  njGetImage: Returns the decoded image data. Returns a pointer to the most recently image. The memory layout it byte- oriented, top-down, without any padding between lines. Pixels of color images will be stored as three consecutive bytes for the red, green and blue channels. This data format is thus compatible with the PGM or PPM file formats and the OpenGL texture formats GL_LUMINANCE8 or GL_RGB8. If njDecode() failed, the result of njGetImage() is undefined.
+  njGetImage: возвращает декодированные данные изображения. Возвращает pointer на последнее изображение. Расположение memory побайтовое, сверху вниз, без каких-либо дополнений между строками. Пиксели цветных изображений будут храниться в виде трех последовательных byte для красного, зеленого и синего каналов. Таким образом, этот format данных совместим с format файлов PGM или PPM и texture format OpenGL GL_LUMINANCE8 или GL_RGB8. Если njDecode() завершился неудачно, результат njGetImage() не определен.
 
   **Форма вызова:**
 
@@ -787,15 +787,15 @@ Examples:
   image\nanojpeg\njGetImage()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [nanojpeg.c:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L153) · [nanojpeg.c:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L160)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nanojpeg.md#method-capi_837502caa5cd4d3b).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nanojpeg.ru.md#method-capi_837502caa5cd4d3b).
 
 - [`image\njGetWidth`](../../docs/core_catalog/bindings/image.lm2#L64793)
 
-  njGetWidth: Return the width (in pixels) of the most recently decoded image. If njDecode() failed, the result of njGetWidth() is undefined.
+  njGetWidth: Возвращает ширину (в пикселях) последнего декодированного изображения. Если njDecode() завершился неудачно, результат njGetWidth() не определен.
 
   **Форма вызова:**
 
@@ -803,15 +803,15 @@ Examples:
   image\nanojpeg\njGetWidth()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [nanojpeg.c:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L140) · [nanojpeg.c:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L142)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nanojpeg.md#method-capi_ce856e10ad48ded1).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nanojpeg.ru.md#method-capi_ce856e10ad48ded1).
 
 - [`image\njInit`](../../docs/core_catalog/bindings/image.lm2#L64816)
 
-  njInit: Initialize NanoJPEG. For safety reasons, this should be called at least one time before using using any of the other NanoJPEG functions.
+  njInit: инициализировать NanoJPEG. По соображениям безопасности ее следует вызывать хотя бы один раз перед использованием любой другой function NanoJPEG.
 
   **Форма вызова:**
 
@@ -819,11 +819,11 @@ Examples:
   image\nanojpeg\njInit()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [nanojpeg.c:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L127) · [nanojpeg.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L130)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nanojpeg.md#method-capi_c0e83c8c0708b7a8).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nanojpeg.ru.md#method-capi_c0e83c8c0708b7a8).
 
 - [`image\spng_ctx_new`](../../docs/core_catalog/bindings/image.lm2#L60195)
 
@@ -845,11 +845,11 @@ Examples:
   /* Set image properties, this determines the destination image format */
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
   Источник: [spng.h:442](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L442) · [example.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L14)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_392bf2aedb4d1f23).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_392bf2aedb4d1f23).
 
 - [`image\spng_ctx_new2`](../../docs/core_catalog/bindings/image.lm2#L60207)
 
@@ -859,11 +859,11 @@ Examples:
   image\libspng\spng_ctx_new2(alloc := input_alloc; flags := input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [spng.h:443](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L443)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_88061e21f91406c0).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_88061e21f91406c0).
 
 - [`image\spng_get_ihdr`](../../docs/core_catalog/bindings/image.lm2#L60415)
 
@@ -885,11 +885,11 @@ Examples:
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
   Источник: [spng.h:484](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L484) · [example.c:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L118)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_4a54a57ee691bae0).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_4a54a57ee691bae0).
 
 - [`image\spng_get_image_limits`](../../docs/core_catalog/bindings/image.lm2#L60799)
 
@@ -899,15 +899,15 @@ Examples:
   image\libspng\spng_get_image_limits(ctx := input_ctx; width := input_width; height := input_height)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [spng.h:453](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L453)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_cec89e3e64ed8afe).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_cec89e3e64ed8afe).
 
 - [`image\spng_get_offs`](../../docs/core_catalog/bindings/image.lm2#L60434)
 
-  Official extensions
+  Официальные расширения
 
   **Форма вызова:**
 
@@ -915,11 +915,11 @@ Examples:
   image\libspng\spng_get_offs(ctx := input_ctx; offs := input_offs)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [spng.h:502](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L502) · [spng.h:503](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L503)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_4215e13185174e81).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_4215e13185174e81).
 
 - [`image\spng_get_option`](../../docs/core_catalog/bindings/image.lm2#L60235)
 
@@ -929,11 +929,11 @@ Examples:
   image\libspng\spng_get_option(ctx := input_ctx; option := input_option; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [spng.h:461](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L461)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_628c2043a9864fdc).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_628c2043a9864fdc).
 
 - [`image\spng_get_plte`](../../docs/core_catalog/bindings/image.lm2#L60471)
 
@@ -955,11 +955,11 @@ Examples:
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
   Источник: [spng.h:485](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L485) · [example.c:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L140)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_ea9cdf54a47dfa65).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_ea9cdf54a47dfa65).
 
 - [`image\spng_get_png_buffer`](../../docs/core_catalog/bindings/image.lm2#L60837)
 
@@ -981,15 +981,15 @@ Examples:
   /* User owns the buffer after a successful call */
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
   Источник: [spng.h:450](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L450) · [example.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L47)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_c452e85c0ac33785).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_c452e85c0ac33785).
 
 - [`image\spng_get_row_info`](../../docs/core_catalog/bindings/image.lm2#L60490)
 
-  Encode/decode
+  Кодировать/декодировать
 
   **Фрагмент исходного примера:**
 
@@ -1009,11 +1009,11 @@ Examples:
   if(ret != SPNG_EOI)
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
   Источник: [spng.h:473](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L473) · [spng.h:474](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L474)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_e04feba715e4063b).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_e04feba715e4063b).
 
 - [`image\spng_set_crc_action`](../../docs/core_catalog/bindings/image.lm2#L60692)
 
@@ -1035,11 +1035,11 @@ Examples:
   /* Set source PNG */
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
   Источник: [spng.h:458](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L458) · [example.c:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L107)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_3dbde7db46bafc02).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_3dbde7db46bafc02).
 
 - [`image\spng_set_ihdr`](../../docs/core_catalog/bindings/image.lm2#L60421)
 
@@ -1061,11 +1061,11 @@ Examples:
   ret = spng_encode_image(ctx, image, length, fmt, SPNG_ENCODE_FINALIZE);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
   Источник: [spng.h:507](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L507) · [example.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L28)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_f0c3d40e83d63d10).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_f0c3d40e83d63d10).
 
 - [`image\spng_set_image_limits`](../../docs/core_catalog/bindings/image.lm2#L60654)
 
@@ -1075,15 +1075,15 @@ Examples:
   image\libspng\spng_set_image_limits(ctx := input_ctx; width := input_width; height := input_height)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [spng.h:452](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L452)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_cce390d3e476e845).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_cce390d3e476e845).
 
 - [`image\spng_set_offs`](../../docs/core_catalog/bindings/image.lm2#L60441)
 
-  Official extensions
+  Официальные расширения
 
   **Форма вызова:**
 
@@ -1091,11 +1091,11 @@ Examples:
   image\libspng\spng_set_offs(ctx := input_ctx; offs := input_offs)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [spng.h:525](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L525) · [spng.h:526](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L526)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_1faf385647f51d00).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_1faf385647f51d00).
 
 - [`image\spng_set_option`](../../docs/core_catalog/bindings/image.lm2#L60221)
 
@@ -1117,11 +1117,11 @@ Examples:
   ihdr.color_type = color_type;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
   Источник: [spng.h:460](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L460) · [example.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L17)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_9f4f202d67e4017f).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_9f4f202d67e4017f).
 
 - [`image\spng_set_plte`](../../docs/core_catalog/bindings/image.lm2#L60477)
 
@@ -1131,11 +1131,11 @@ Examples:
   image\libspng\spng_set_plte(ctx := input_ctx; plte := input_plte)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [spng.h:508](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L508)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_67e9e850aeea4636).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_67e9e850aeea4636).
 
 - [`image\spng_set_png_buffer`](../../docs/core_catalog/bindings/image.lm2#L60249)
 
@@ -1145,11 +1145,11 @@ Examples:
   image\libspng\spng_set_png_buffer(ctx := input_ctx; buf := input_buf; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [spng.h:446](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L446)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_552c6bea3d2b8eb0).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_552c6bea3d2b8eb0).
 
 - [`image\spng_set_png_file`](../../docs/core_catalog/bindings/image.lm2#L60759)
 
@@ -1171,11 +1171,11 @@ Examples:
       printf("spng_get_ihdr() error: %s\n", spng_strerror(ret));
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
   Источник: [spng.h:448](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L448) · [example.c:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L115)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_134d31867d5e71c0).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_134d31867d5e71c0).
 
 - [`image\spng_set_png_stream`](../../docs/core_catalog/bindings/image.lm2#L60773)
 
@@ -1185,11 +1185,11 @@ Examples:
   image\libspng\spng_set_png_stream(ctx := input_ctx; rw_func := input_rw_func; user := input_user)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [spng.h:447](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L447)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_e907cbd398cc104f).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_e907cbd398cc104f).
 
 - [`image\spng_version_string`](../../docs/core_catalog/bindings/image.lm2#L60874)
 
@@ -1199,15 +1199,15 @@ Examples:
   image\libspng\spng_version_string()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [spng.h:531](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L531)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_d9df1417cdd8fcdb).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_d9df1417cdd8fcdb).
 
 - [`image\stb_c_lexer_get_location`](../../docs/core_catalog/bindings/image.lm2#L68511)
 
-  this function returns non-zero if a token is parsed, or 0 if at EOF Output: - lexer->token is the token ID, which is unicode code point for a single-char token, < 0 for a multichar or eof or error - lexer->real_number is a double constant value for CLEX_floatlit, or CLEX_intlit if STB_C_LEX_INTEGERS_AS_DOUBLES - lexer->int_number is an integer constant for CLEX_intlit if !STB_C_LEX_INTEGERS_AS_DOUBLES, or character for CLEX_charlit - lexer->string is a 0-terminated string for CLEX_dqstring or CLEX_sqstring or CLEX_id - lexer->string_len is the byte length of lexer->string
+  эта function возвращает ненулевое значение, если token анализируется, или 0, если он находится в EOF. Вывод: - lexer->token - это token ID, который является code point Unicode для одного token char, < 0 для многосимвольного или eof или ошибки - lexer->real_number — это константа double для CLEX_floatlit или CLEX_intlit, если STB_C_LEX_INTEGERS_AS_DOUBLES — lexer->int_number — integer константа для CLEX_intlit, если !STB_C_LEX_INTEGERS_AS_DOUBLES, или символ для CLEX_charlit - lexer->string — это string, завершающаяся 0, для CLEX_dqstring или CLEX_sqstring или CLEX_id — lexer->string_len — длина lexer->string в byte
 
   **Форма вызова:**
 
@@ -1215,15 +1215,15 @@ Examples:
   image\stb\stb_c_lexer_get_location(lexer := input_lexer; where := input_where; loc := input_loc)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_c_lexer.h:164](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L164) · [stb_c_lexer.h:172](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L172)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4b76c15cc15e2fe9).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_4b76c15cc15e2fe9).
 
 - [`image\stb_c_lexer_get_token`](../../docs/core_catalog/bindings/image.lm2#L70355)
 
-  this function initialize the 'lexer' structure Input: - input_stream points to the file to parse, loaded into memory - input_stream_end points to the end of the file, or NULL if you use 0-for-EOF - string_store is storage the lexer can use for storing parsed strings and identifiers - store_length is the length of that storage
+  эта function инициализирует structure 'lexer'. Входные данные: - input_stream указывает на файл для анализа, загруженный в memory - input_stream_end указывает на конец файла или NULL, если вы используете 0-for-EOF - string_store  - storage, которое лексер может использовать для хранения проанализированных string. и идентификаторы — store_length — длина этого storage
 
   **Форма вызова:**
 
@@ -1231,15 +1231,15 @@ Examples:
   image\stb\stb_c_lexer_get_token(lexer := input_lexer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_c_lexer.h:151](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L151) · [stb_c_lexer.h:163](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L163)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1afa0594bb19df85).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_1afa0594bb19df85).
 
 - [`image\stb_c_lexer_init`](../../docs/core_catalog/bindings/image.lm2#L69298)
 
-  API function
+  function API
 
   **Форма вызова:**
 
@@ -1247,11 +1247,11 @@ Examples:
   image\stb\stb_c_lexer_init(lexer := input_lexer; input_stream := input_input_stream; input_stream_end := input_input_stream_end; string_store := input_string_store; store_length := input_store_length)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_c_lexer.h:297](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L297) · [stb_c_lexer.h:150](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L150)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_66dcdec71640afa6).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_66dcdec71640afa6).
 
 <a id="example-capi_ce856e10ad48ded1"></a>
 #### Пример: `image\njGetWidth`
@@ -1296,7 +1296,7 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
 
 - [`image\stb_include_file`](../../docs/core_catalog/bindings/image.lm2#L68390)
 
-  Load the file 'filename' and do include-processing on the string therein. note that 'filename' is opened directly; 'path_to_includes' is not used. To free the return value, pass it to stb_include_free()
+  Загрузите файл 'filename' и выполните обработку включения string в нем. обратите внимание, что 'filename' открывается напрямую; 'path_to_includes' не используется. Чтобы освободить return value, передайте его в stb_include_free().
 
   **Форма вызова:**
 
@@ -1304,15 +1304,15 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
   image\stb\stb_include_file(filename := input_filename; inject := input_inject; path_to_includes := input_path_to_includes; error := input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_include.h:76](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L76) · [stb_include.h:78](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L78)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_10bb9e9335d8c255).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_10bb9e9335d8c255).
 
 - [`image\stb_include_string`](../../docs/core_catalog/bindings/image.lm2#L68372)
 
-  Do include-processing on the string 'str'. To free the return value, pass it to stb_include_free()
+  Выполните обработку включения string 'str'. Чтобы освободить return value, передайте его в stb_include_free().
 
   **Форма вызова:**
 
@@ -1320,15 +1320,15 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
   image\stb\stb_include_string(str := input_str; inject := input_inject; path_to_includes := input_path_to_includes; filename_for_line_directive := input_filename_for_line_directive; error := input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_include.h:70](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L70) · [stb_include.h:71](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L71)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_c5643ba4d958ca38).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_c5643ba4d958ca38).
 
 - [`image\stb_include_strings`](../../docs/core_catalog/bindings/image.lm2#L68468)
 
-  Concatenate the strings 'strs' and do include-processing on the result. To free the return value, pass it to stb_include_free()
+  Объедините string 'strs' и выполните обработку включения результата. Чтобы освободить return value, передайте его в stb_include_free().
 
   **Форма вызова:**
 
@@ -1336,11 +1336,11 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
   image\stb\stb_include_strings(strs := input_strs; count := input_count; inject := input_inject; path_to_includes := input_path_to_includes; filename_for_line_directive := input_filename_for_line_directive; error := input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_include.h:73](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L73) · [stb_include.h:74](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L74)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8d28245e2bee953e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_8d28245e2bee953e).
 
 <a id="family-utilities-info"></a>
 ### Формат изображения и выбор значка
@@ -1355,7 +1355,7 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
 
 - [`image\ico_find`](../../docs/core_catalog/bindings/image.lm2#L59878)
 
-  Finds the closest BMP within an ICO collection
+  Находит ближайший BMP в коллекции ICO.
 
   **Форма вызова:**
 
@@ -1363,11 +1363,11 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
   image\libnsbmp\ico_find(ico := input_ico; width := input_width; height := input_height)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [libnsbmp.c:1351](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1351) · [libnsbmp.h:222](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L222)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.md#method-capi_f7586062245cbde5).
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.ru.md#method-capi_f7586062245cbde5).
 
 - [`image\stbi_info`](../../docs/core_catalog/bindings/image.lm2#L68301)
 
@@ -1377,11 +1377,11 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
   image\stb\stbi_info(filename := input_filename; x := input_x; y := input_y; comp := input_comp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_image.h:564](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L564)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_924ba7fe92dcc409).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_924ba7fe92dcc409).
 
 - [`image\stbi_info2`](../../docs/core_catalog/bindings/image.lm2#L67943)
 
@@ -1391,11 +1391,11 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
   image\stb\stbi_info2(filename := input_filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_image.h:553](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L553)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8ffb8d0cef572122).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_8ffb8d0cef572122).
 
 - [`image\stbi_info2_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L68596)
 
@@ -1405,11 +1405,11 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
   image\stb\stbi_info2_from_callbacks(clbk := input_clbk; user := input_user)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_image.h:550](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L550)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_ed6f87da2f145640).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_ed6f87da2f145640).
 
 - [`image\stbi_info2_from_file`](../../docs/core_catalog/bindings/image.lm2#L70303)
 
@@ -1419,11 +1419,11 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
   image\stb\stbi_info2_from_file(f := input_f)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_image.h:554](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L554)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_0965de590fb48fb2).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_0965de590fb48fb2).
 
 - [`image\stbi_info2_from_memory`](../../docs/core_catalog/bindings/image.lm2#L68701)
 
@@ -1433,11 +1433,11 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
   image\stb\stbi_info2_from_memory(buffer := input_buffer; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_image.h:549](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L549)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_208e4a6c1cac3d19).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_208e4a6c1cac3d19).
 
 - [`image\stbi_info_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L68631)
 
@@ -1447,11 +1447,11 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
   image\stb\stbi_info_from_callbacks(clbk := input_clbk; user := input_user; x := input_x; y := input_y; comp := input_comp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_image.h:559](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L559)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_9c7079c3f82437d7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_9c7079c3f82437d7).
 
 - [`image\stbi_info_from_file`](../../docs/core_catalog/bindings/image.lm2#L68909)
 
@@ -1461,15 +1461,15 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
   image\stb\stbi_info_from_file(f := input_f; x := input_x; y := input_y; comp := input_comp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_image.h:565](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L565)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_70315afc7cd80d80).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_70315afc7cd80d80).
 
 - [`image\stbi_info_from_memory`](../../docs/core_catalog/bindings/image.lm2#L68737)
 
-  get image dimensions & components without fully decoding (old api)
+  получить размеры и компоненты изображения без полного декодирования (старый API)
 
   **Форма вызова:**
 
@@ -1477,11 +1477,11 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
   image\stb\stbi_info_from_memory(buffer := input_buffer; len := input_len; x := input_x; y := input_y; comp := input_comp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_image.h:557](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L557) · [stb_image.h:558](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L558)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_12797a4bed6a8c3c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_12797a4bed6a8c3c).
 
 - [`image\stbi_is_16_bit`](../../docs/core_catalog/bindings/image.lm2#L67952)
 
@@ -1491,11 +1491,11 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
   image\stb\stbi_is_16_bit(filename := input_filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_image.h:566](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L566)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_3889ece2565c1dea).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_3889ece2565c1dea).
 
 - [`image\stbi_is_16_bit_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L68607)
 
@@ -1505,11 +1505,11 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
   image\stb\stbi_is_16_bit_from_callbacks(clbk := input_clbk; user := input_user)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_image.h:561](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L561)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_d373e22fe50229ee).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_d373e22fe50229ee).
 
 - [`image\stbi_is_16_bit_from_file`](../../docs/core_catalog/bindings/image.lm2#L70312)
 
@@ -1519,11 +1519,11 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
   image\stb\stbi_is_16_bit_from_file(f := input_f)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_image.h:567](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L567)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_6360e5466c592f45).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_6360e5466c592f45).
 
 - [`image\stbi_is_16_bit_from_memory`](../../docs/core_catalog/bindings/image.lm2#L68712)
 
@@ -1533,11 +1533,11 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
   image\stb\stbi_is_16_bit_from_memory(buffer := input_buffer; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_image.h:560](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L560)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8bff1819179428f3).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_8bff1819179428f3).
 
 - [`image\stbi_is_hdr`](../../docs/core_catalog/bindings/image.lm2#L67957)
 
@@ -1547,11 +1547,11 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
   image\stb\stbi_is_hdr(filename := input_filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_image.h:523](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L523)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_5957a98128561320).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_5957a98128561320).
 
 - [`image\stbi_is_hdr_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L68613)
 
@@ -1561,11 +1561,11 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
   image\stb\stbi_is_hdr_from_callbacks(clbk := input_clbk; user := input_user)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_image.h:520](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L520)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8b9b91bed27dff0c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_8b9b91bed27dff0c).
 
 - [`image\stbi_is_hdr_from_file`](../../docs/core_catalog/bindings/image.lm2#L70317)
 
@@ -1575,11 +1575,11 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
   image\stb\stbi_is_hdr_from_file(f := input_f)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_image.h:524](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L524)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_aab5484293591037).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_aab5484293591037).
 
 - [`image\stbi_is_hdr_from_memory`](../../docs/core_catalog/bindings/image.lm2#L68718)
 
@@ -1589,11 +1589,11 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
   image\stb\stbi_is_hdr_from_memory(buffer := input_buffer; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_image.h:521](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L521)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8b38869fa315f23e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_8b38869fa315f23e).
 
 <a id="example-capi_f7586062245cbde5"></a>
 #### Шаблон вызова: `image\ico_find`
@@ -1655,10 +1655,10 @@ Examples:
   image\stb\strkey(n := input_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_ds.h:1672](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L1672)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_106a58ff7d7712fd).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_106a58ff7d7712fd).
 
 [Все группы операторов](../operators.ru.md) · [Изображения](image.ru.md)

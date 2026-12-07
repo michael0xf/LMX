@@ -35,15 +35,15 @@
   number\decimal\decnumber\decContextZeroStatus(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [decContext.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L252)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_8f521121c6d065f1).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_8f521121c6d065f1).
 
 - [`number\decimal\decContextClearStatus`](../../docs/core_catalog/bindings/number.lm2#L4243)
 
-  decContext routines
+  decContext подпрограммы
 
   **Форма вызова:**
 
@@ -51,11 +51,11 @@
   number\decimal\decnumber\decContextClearStatus(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [decContext.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L236) · [decContext.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L237)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_e168a2c7676bcdcf).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_e168a2c7676bcdcf).
 
 - [`number\decimal\decContextDefault`](../../docs/core_catalog/bindings/number.lm2#L4200)
 
@@ -65,11 +65,11 @@
   number\decimal\decnumber\decContextDefault(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [decContext.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L238)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_b25d302a4f4d2d32).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_b25d302a4f4d2d32).
 
 - [`number\decimal\decContextRestoreStatus`](../../docs/core_catalog/bindings/number.lm2#L4286)
 
@@ -79,11 +79,11 @@
   number\decimal\decnumber\decContextRestoreStatus(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [decContext.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L241)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_59fc33ed9502cdf6).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_59fc33ed9502cdf6).
 
 - [`number\decimal\decContextSaveStatus`](../../docs/core_catalog/bindings/number.lm2#L4266)
 
@@ -93,11 +93,11 @@
   number\decimal\decnumber\decContextSaveStatus(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [decContext.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L242)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_064ff5fc33edb5ac).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_064ff5fc33edb5ac).
 
 - [`number\decimal\decContextTestSavedStatus`](../../docs/core_catalog/bindings/number.lm2#L3690)
 
@@ -107,11 +107,11 @@
   number\decimal\decnumber\decContextTestSavedStatus(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [decContext.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L250)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_29b390a260c00729).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_29b390a260c00729).
 
 - [`number\decimal\decContextTestStatus`](../../docs/core_catalog/bindings/number.lm2#L4272)
 
@@ -121,11 +121,11 @@
   number\decimal\decnumber\decContextTestStatus(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [decContext.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L251)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_fe75137035c1e9cb).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_fe75137035c1e9cb).
 
 <a id="example-capi_29b390a260c00729"></a>
 #### Шаблон вызова: `number\decimal\decContextTestSavedStatus`
@@ -170,11 +170,11 @@ Examples:
   number\decimal\decnumber\decDoubleCopy(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [decDouble.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L122)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_62b186fcc3abcae4).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_62b186fcc3abcae4).
 
 - [`number\decimal\decDoubleCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L4685)
 
@@ -184,11 +184,11 @@ Examples:
   number\decimal\decnumber\decDoubleCopyAbs(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [decDouble.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L123)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_29bc7fb87f8142ad).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_29bc7fb87f8142ad).
 
 - [`number\decimal\decDoubleCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L4691)
 
@@ -198,11 +198,11 @@ Examples:
   number\decimal\decnumber\decDoubleCopyNegate(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [decDouble.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L124)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_7bf8ed02a46de527).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_7bf8ed02a46de527).
 
 - [`number\decimal\decDoubleDigits`](../../docs/core_catalog/bindings/number.lm2#L3426)
 
@@ -212,11 +212,11 @@ Examples:
   number\decimal\decnumber\decDoubleDigits(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [decDouble.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L130)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_7d69e9d849e87b9c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_7d69e9d849e87b9c).
 
 - [`number\decimal\decDoubleRadix`](../../docs/core_catalog/bindings/number.lm2#L3501)
 
@@ -226,11 +226,11 @@ Examples:
   number\decimal\decnumber\decDoubleRadix(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [decDouble.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L145)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_20fbfc867f74baea).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_20fbfc867f74baea).
 
 - [`number\decimal\decDoubleVersion`](../../docs/core_catalog/bindings/number.lm2#L5875)
 
@@ -240,11 +240,11 @@ Examples:
   number\decimal\decnumber\decDoubleVersion()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [decDouble.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L147)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_4f60a11ef1901a7d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_4f60a11ef1901a7d).
 
 <a id="family-precision"></a>
 ### Управляемая точность
@@ -265,11 +265,11 @@ Examples:
   number\decimal\decnumber\decNumberCopy(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [decNumber.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L153)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_567ad1de010d57de).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_567ad1de010d57de).
 
 - [`number\decimal\decNumberCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L4790)
 
@@ -279,11 +279,11 @@ Examples:
   number\decimal\decnumber\decNumberCopyAbs(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [decNumber.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L154)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_5a86896751c0e88c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_5a86896751c0e88c).
 
 - [`number\decimal\decNumberCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L4796)
 
@@ -293,11 +293,11 @@ Examples:
   number\decimal\decnumber\decNumberCopyNegate(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [decNumber.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L155)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_3b45f7cde7459643).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_3b45f7cde7459643).
 
 - [`number\decimal\decNumberVersion`](../../docs/core_catalog/bindings/number.lm2#L5880)
 
@@ -307,15 +307,15 @@ Examples:
   number\decimal\decnumber\decNumberVersion()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [decNumber.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L161)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_3ce24317240c3f25).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_3ce24317240c3f25).
 
 - [`number\decimal\alloc`](../../docs/core_catalog/bindings/number.lm2#L6671)
 
-  malloc with overflow checking
+  malloc с проверкой переполнения
 
   **Форма вызова:**
 
@@ -323,11 +323,11 @@ Examples:
   number\decimal\mpdecimal\alloc(nmemb := input_nmemb; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpalloc.c:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpalloc.c#L79) · [mpdecimal.h.in:780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L780)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_5b44749eaae8e04f).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_5b44749eaae8e04f).
 
 - [`number\decimal\basiccontext`](../../docs/core_catalog/bindings/number.lm2#L9755)
 
@@ -337,15 +337,15 @@ Examples:
   number\decimal\mpdecimal\basiccontext(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.h.in:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L273)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_1fa56f95eb64471d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_1fa56f95eb64471d).
 
 - [`number\decimal\calloc`](../../docs/core_catalog/bindings/number.lm2#L6678)
 
-  calloc with overflow checking
+  calloc с проверкой переполнения
 
   **Форма вызова:**
 
@@ -353,15 +353,15 @@ Examples:
   number\decimal\mpdecimal\calloc(nmemb := input_nmemb; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpalloc.c:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpalloc.c#L93) · [mpdecimal.h.in:781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L781)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c6b7d5595383d43f).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_c6b7d5595383d43f).
 
 - [`number\decimal\callocfunc_em`](../../docs/core_catalog/bindings/number.lm2#L9893)
 
-  emulate calloc if it is not available
+  эмулировать calloc, если он недоступен
 
   **Форма вызова:**
 
@@ -369,15 +369,15 @@ Examples:
   number\decimal\mpdecimal\callocfunc_em(nmemb := input_nmemb; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpalloc.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpalloc.c#L54) · [mpdecimal.h.in:778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L778)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_bedc06eac1fdc8ca).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_bedc06eac1fdc8ca).
 
 - [`number\decimal\clear_flags`](../../docs/core_catalog/bindings/number.lm2#L9794)
 
-  Clear flags, preserving memory attributes.
+  Очистить flag, сохранив атрибуты memory.
 
   **Форма вызова:**
 
@@ -385,11 +385,11 @@ Examples:
   number\decimal\mpdecimal\clear_flags(result := input_result)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.c:723](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L723) · [mpdecimal.h.in:749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L749)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_3ab4989bee4c367e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_3ab4989bee4c367e).
 
 - [`number\decimal\copy`](../../docs/core_catalog/bindings/number.lm2#L8913)
 
@@ -399,11 +399,11 @@ Examples:
   number\decimal\mpdecimal\copy(result := input_result; a := input_a; ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.h.in:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L582)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_b98bc7f7cfa2925c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_b98bc7f7cfa2925c).
 
 - [`number\decimal\copy_abs`](../../docs/core_catalog/bindings/number.lm2#L8920)
 
@@ -413,15 +413,15 @@ Examples:
   number\decimal\mpdecimal\copy_abs(result := input_result; a := input_a; ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.h.in:584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L584)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c9321b91f625da4d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_c9321b91f625da4d).
 
 - [`number\decimal\copy_flags`](../../docs/core_catalog/bindings/number.lm2#L7411)
 
-  Copy flags, preserving memory attributes of result.
+  Копировать flag, сохраняя атрибуты результата в memory.
 
   **Форма вызова:**
 
@@ -429,11 +429,11 @@ Examples:
   number\decimal\mpdecimal\copy_flags(result := input_result; a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.c:738](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L738) · [mpdecimal.h.in:751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L751)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_3e9e565af4d31c34).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_3e9e565af4d31c34).
 
 - [`number\decimal\copy_negate`](../../docs/core_catalog/bindings/number.lm2#L8927)
 
@@ -443,11 +443,11 @@ Examples:
   number\decimal\mpdecimal\copy_negate(result := input_result; a := input_a; ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.h.in:585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L585)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_547d9548bddad85a).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_547d9548bddad85a).
 
 - [`number\decimal\defaultcontext`](../../docs/core_catalog/bindings/number.lm2#L9760)
 
@@ -457,15 +457,15 @@ Examples:
   number\decimal\mpdecimal\defaultcontext(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.h.in:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L272)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_65243e90af971d6b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_65243e90af971d6b).
 
 - [`number\decimal\del`](../../docs/core_catalog/bindings/number.lm2#L9785)
 
-  Free a decimal
+  Бесплатная десятичная дробь
 
   **Форма вызова:**
 
@@ -473,11 +473,11 @@ Examples:
   number\decimal\mpdecimal\del(dec := input_dec)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.c:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L461) · [mpdecimal.h.in:788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L788)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_61aef8140fda7f80).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_61aef8140fda7f80).
 
 - [`number\decimal\dflt_traphandler`](../../docs/core_catalog/bindings/number.lm2#L9737)
 
@@ -487,15 +487,15 @@ Examples:
   number\decimal\mpdecimal\dflt_traphandler(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.h.in:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L266)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_89dbb5502f148d02).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_89dbb5502f148d02).
 
 - [`number\decimal\etiny`](../../docs/core_catalog/bindings/number.lm2#L6372)
 
-  Etiny
+  Этини
 
   **Форма вызова:**
 
@@ -503,15 +503,15 @@ Examples:
   number\decimal\mpdecimal\etiny(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.c:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L206) · [mpdecimal.h.in:679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L679)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_4d622cdac52ff6a9).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_4d622cdac52ff6a9).
 
 - [`number\decimal\etop`](../../docs/core_catalog/bindings/number.lm2#L6378)
 
-  Etop: used for folding down in IEEE clamping
+  Etop: используется для складывания с зажимом IEEE.
 
   **Форма вызова:**
 
@@ -519,11 +519,11 @@ Examples:
   number\decimal\mpdecimal\etop(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.c:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L213) · [mpdecimal.h.in:680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L680)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_9af891476ec58b63).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_9af891476ec58b63).
 
 - [`number\decimal\init`](../../docs/core_catalog/bindings/number.lm2#L7136)
 
@@ -533,15 +533,15 @@ Examples:
   number\decimal\mpdecimal\init(ctx := input_ctx; prec := input_prec)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.h.in:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L269)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_a6f52e7342ecca20).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_a6f52e7342ecca20).
 
 - [`number\decimal\lsd`](../../docs/core_catalog/bindings/number.lm2#L6745)
 
-  least significant digit of a word
+  младшая значащая цифра слова
 
   **Форма вызова:**
 
@@ -549,15 +549,15 @@ Examples:
   number\decimal\mpdecimal\lsd(word := input_word)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.c:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L238) · [mpdecimal.h.in:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L685)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_acb9bf6efca24a86).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_acb9bf6efca24a86).
 
 - [`number\decimal\msd`](../../docs/core_catalog/bindings/number.lm2#L6751)
 
-  most significant digit of a word
+  самая значащая цифра слова
 
   **Форма вызова:**
 
@@ -565,15 +565,15 @@ Examples:
   number\decimal\mpdecimal\msd(word := input_word)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L228) · [mpdecimal.h.in:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L683)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_751febe7d1019078).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_751febe7d1019078).
 
 - [`number\decimal\msword`](../../docs/core_catalog/bindings/number.lm2#L6498)
 
-  Most significant word
+  Самое значимое слово
 
   **Форма вызова:**
 
@@ -581,15 +581,15 @@ Examples:
   number\decimal\mpdecimal\msword(dec := input_dec)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.c:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L220) · [mpdecimal.h.in:681](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L681)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e04b279200f89c9e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_e04b279200f89c9e).
 
 - [`number\decimal\new`](../../docs/core_catalog/bindings/number.lm2#L9747)
 
-  Allocate new decimal. Caller can check for NULL or MPD_Malloc_error. Raises on error.
+  Выделите новую десятичную дробь. Вызывающий абонент может проверить NULL или MPD_Malloc_error. Вызывается при ошибке.
 
   **Форма вызова:**
 
@@ -597,15 +597,15 @@ Examples:
   number\decimal\mpdecimal\new(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpalloc.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpalloc.c#L186) · [mpdecimal.h.in:786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L786)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_a5ecc508be7676bd).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_a5ecc508be7676bd).
 
 - [`number\decimal\qcopy`](../../docs/core_catalog/bindings/number.lm2#L9054)
 
-  Copy a decimal. In case of an error, status is set to MPD_Malloc_error.
+  Скопируйте десятичную дробь. В случае ошибки статус устанавливается на MPD_Malloc_error.
 
   **Форма вызова:**
 
@@ -613,15 +613,15 @@ Examples:
   number\decimal\mpdecimal\qcopy(result := input_result; a := input_a; status := input_status)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.c:1997](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L1997) · [mpdecimal.h.in:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L438)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_9b320d3db0ab648d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_9b320d3db0ab648d).
 
 - [`number\decimal\qcopy_abs`](../../docs/core_catalog/bindings/number.lm2#L9062)
 
-  Copy a decimal and set the sign to positive. In case of an error, the status is set to MPD_Malloc_error.
+  Скопируйте десятичную дробь и установите положительный знак. В случае ошибки статус устанавливается на MPD_Malloc_error.
 
   **Форма вызова:**
 
@@ -629,15 +629,15 @@ Examples:
   number\decimal\mpdecimal\qcopy_abs(result := input_result; a := input_a; status := input_status)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.c:2075](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L2075) · [mpdecimal.h.in:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L441)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c5a62eca2e305b12).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_c5a62eca2e305b12).
 
 - [`number\decimal\qcopy_cxx`](../../docs/core_catalog/bindings/number.lm2#L7400)
 
-  Same as mpd_qcopy, but do not set the result to NaN on failure.
+  То же, что mpd_qcopy, но в случае ошибки не присваивайте результату значение NaN.
 
   **Форма вызова:**
 
@@ -645,15 +645,15 @@ Examples:
   number\decimal\mpdecimal\qcopy_cxx(result := input_result; a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.c:2018](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L2018) · [mpdecimal.h.in:439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L439)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_8659fee3d7ef72f3).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_8659fee3d7ef72f3).
 
 - [`number\decimal\qcopy_negate`](../../docs/core_catalog/bindings/number.lm2#L9070)
 
-  Copy a decimal and negate the sign. In case of an error, the status is set to MPD_Malloc_error.
+  Скопируйте десятичную дробь и отмените знак. В случае ошибки статус устанавливается на MPD_Malloc_error.
 
   **Форма вызова:**
 
@@ -661,15 +661,15 @@ Examples:
   number\decimal\mpdecimal\qcopy_negate(result := input_result; a := input_a; status := input_status)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.c:2089](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L2089) · [mpdecimal.h.in:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L442)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_75203af1e97af0bd).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_75203af1e97af0bd).
 
 - [`number\decimal\qcopy_sign`](../../docs/core_catalog/bindings/number.lm2#L7634)
 
-  Copy a decimal, setting the sign of the first operand to the sign of the second operand. In case of an error, the status is set to MPD_Malloc_error.
+  Скопируйте десятичную дробь, установив знак первого операнда на знак второго операнда. В случае ошибки статус устанавливается на MPD_Malloc_error.
 
   **Форма вызова:**
 
@@ -677,15 +677,15 @@ Examples:
   number\decimal\mpdecimal\qcopy_sign(result := input_result; a := input_a; b := input_b; status := input_status)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.c:2103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L2103) · [mpdecimal.h.in:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L443)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_149f4d77a49a1627).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_149f4d77a49a1627).
 
 - [`number\decimal\qncopy`](../../docs/core_catalog/bindings/number.lm2#L6447)
 
-  Return a newly allocated copy of the operand. In case of an error, status is set to MPD_Malloc_error and the return value is NULL.
+  Верните вновь выделенную копию операнда. В случае ошибки статус устанавливается на MPD_Malloc_error, а return value — NULL.
 
   **Форма вызова:**
 
@@ -693,15 +693,15 @@ Examples:
   number\decimal\mpdecimal\qncopy(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.c:2054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L2054) · [mpdecimal.h.in:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L440)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_19c3ecc32242fd28).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_19c3ecc32242fd28).
 
 - [`number\decimal\qnew`](../../docs/core_catalog/bindings/number.lm2#L9728)
 
-  Allocate a new decimal with a coefficient of length MPD_MINALLOC. In case of an error the return value is NULL.
+  Выделите новую десятичную дробь с коэффициентом длины MPD_MINALLOC. В случае ошибки return value — NULL.
 
   **Форма вызова:**
 
@@ -709,15 +709,15 @@ Examples:
   number\decimal\mpdecimal\qnew()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [mpalloc.c:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpalloc.c#L178) · [mpdecimal.h.in:785](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L785)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_b31e30c78061e850).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_b31e30c78061e850).
 
 - [`number\decimal\qnew_size`](../../docs/core_catalog/bindings/number.lm2#L6734)
 
-  Allocate a new decimal with a coefficient of length 'nwords'. In case of an error the return value is NULL.
+  Выделите новую десятичную дробь с коэффициентом длины 'nwords'. В случае ошибки return value — NULL.
 
   **Форма вызова:**
 
@@ -725,15 +725,15 @@ Examples:
   number\decimal\mpdecimal\qnew_size(nwords := input_nwords)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpalloc.c:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpalloc.c#L149) · [mpdecimal.h.in:787](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L787)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_745e861197f94930).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_745e861197f94930).
 
 - [`number\decimal\qresize`](../../docs/core_catalog/bindings/number.lm2#L9264)
 
-  Resize the coefficient. Existing data up to 'nwords' is left untouched. Return 1 on success, 0 otherwise.
+  Измените размер коэффициента. Существующие данные до 'nwords' остаются нетронутыми. В случае успеха верните 1, в противном случае — 0.
 
   **Форма вызова:**
 
@@ -741,15 +741,15 @@ Examples:
   number\decimal\mpdecimal\qresize(result := input_result; nwords := input_nwords; status := input_status)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.c:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L473) · [mpdecimal.h.in:791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L791)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_920e4c6e112d2fa5).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_920e4c6e112d2fa5).
 
 - [`number\decimal\qresize_zero`](../../docs/core_catalog/bindings/number.lm2#L9272)
 
-  Same as mpd_qresize, but the complete coefficient (including the old memory area!) is initialized to zero.
+  То же, что mpd_qresize, но полный коэффициент (включая старую область memory!) инициализируется нулем.
 
   **Форма вызова:**
 
@@ -757,15 +757,15 @@ Examples:
   number\decimal\mpdecimal\qresize_zero(result := input_result; nwords := input_nwords; status := input_status)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.c:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L540) · [mpdecimal.h.in:792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L792)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_3a751992f1d4af59).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_3a751992f1d4af59).
 
 - [`number\decimal\radix`](../../docs/core_catalog/bindings/number.lm2#L9719)
 
-  Radix
+  Радикс
 
   **Форма вызова:**
 
@@ -773,15 +773,15 @@ Examples:
   number\decimal\mpdecimal\radix()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [mpdecimal.c:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L396) · [mpdecimal.h.in:719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L719)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_f065b1982630f0cd).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_f065b1982630f0cd).
 
 - [`number\decimal\realloc`](../../docs/core_catalog/bindings/number.lm2#L7080)
 
-  realloc with overflow checking
+  realloc с проверкой переполнения
 
   **Форма вызова:**
 
@@ -789,11 +789,11 @@ Examples:
   number\decimal\mpdecimal\realloc(ptr := input_ptr; nmemb := input_nmemb; size := input_size; err := input_err)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpalloc.c:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpalloc.c#L107) · [mpdecimal.h.in:782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L782)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_7432ef6918014c08).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_7432ef6918014c08).
 
 - [`number\decimal\resize`](../../docs/core_catalog/bindings/number.lm2#L9242)
 
@@ -803,11 +803,11 @@ Examples:
   number\decimal\mpdecimal\resize(result := input_result; nwords := input_nwords; ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.h.in:795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L795)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_01ef105f22ef7c50).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_01ef105f22ef7c50).
 
 - [`number\decimal\resize_zero`](../../docs/core_catalog/bindings/number.lm2#L9249)
 
@@ -817,15 +817,15 @@ Examples:
   number\decimal\mpdecimal\resize_zero(result := input_result; nwords := input_nwords; ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.h.in:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L796)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_887ddb8c87d29948).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_887ddb8c87d29948).
 
 - [`number\decimal\sh_alloc`](../../docs/core_catalog/bindings/number.lm2#L6692)
 
-  struct hack malloc with overflow checking
+  struct hack malloc с проверкой переполнения
 
   **Форма вызова:**
 
@@ -833,15 +833,15 @@ Examples:
   number\decimal\mpdecimal\sh_alloc(struct_size := input_struct_size; nmemb := input_nmemb; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpalloc.c:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpalloc.c#L129) · [mpdecimal.h.in:783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L783)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_ff500135bebfbb6d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_ff500135bebfbb6d).
 
 - [`number\decimal\sizeinbase`](../../docs/core_catalog/bindings/number.lm2#L6890)
 
-  Space needed to represent an integer mpd_t in base 'base'.
+  Пространство, необходимое для представления integer mpd_t в базе 'base'.
 
   **Форма вызова:**
 
@@ -849,15 +849,15 @@ Examples:
   number\decimal\mpdecimal\sizeinbase(a := input_a; base := input_base)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.c:8223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L8223) · [mpdecimal.h.in:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L533)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_ec944a3a3d0217e0).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_ec944a3a3d0217e0).
 
 - [`number\decimal\trail_zeros`](../../docs/core_catalog/bindings/number.lm2#L6488)
 
-  Return number of trailing zeros. No errors are possible.
+  Возвращает количество конечных нулей. Никакие ошибки невозможны.
 
   **Форма вызова:**
 
@@ -865,11 +865,11 @@ Examples:
   number\decimal\mpdecimal\trail_zeros(dec := input_dec)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.c:925](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L925) · [mpdecimal.h.in:726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L726)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_d473c0bb2cc674ce).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_d473c0bb2cc674ce).
 
 - [`number\decimal\validate_lconv`](../../docs/core_catalog/bindings/number.lm2#L9775)
 
@@ -879,11 +879,11 @@ Examples:
   number\decimal\mpdecimal\validate_lconv(spec := input_spec)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.h.in:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L372)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_3f01da1f9709f10c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_3f01da1f9709f10c).
 
 - [`number\decimal\version`](../../docs/core_catalog/bindings/number.lm2#L9710)
 
@@ -893,15 +893,15 @@ Examples:
   number\decimal\mpdecimal\version()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [mpdecimal.h.in:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L76)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e8ef50354fd09630).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_e8ef50354fd09630).
 
 - [`number\decimal\word_digits`](../../docs/core_catalog/bindings/number.lm2#L6767)
 
-  Digits in a word, primarily useful for the most significant word.
+  Цифры в слове, в первую очередь, полезны для самого значимого слова.
 
   **Форма вызова:**
 
@@ -909,11 +909,11 @@ Examples:
   number\decimal\mpdecimal\word_digits(word := input_word)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpdecimal.c:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L140) · [mpdecimal.h.in:682](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L682)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_d105d3542d797f06).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_d105d3542d797f06).
 
 <a id="example-capi_f065b1982630f0cd"></a>
 #### Пример: `number\decimal\radix`
@@ -953,11 +953,11 @@ C99Help_base_mpdecimal\Examples\usage\run()
   number\decimal\decnumber\decQuadCopy(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [decQuad.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L144)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_311a1f9e2d2060e7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_311a1f9e2d2060e7).
 
 - [`number\decimal\decQuadCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L5273)
 
@@ -967,11 +967,11 @@ C99Help_base_mpdecimal\Examples\usage\run()
   number\decimal\decnumber\decQuadCopyAbs(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [decQuad.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L145)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_43990465891fc55e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_43990465891fc55e).
 
 - [`number\decimal\decQuadCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L5279)
 
@@ -981,11 +981,11 @@ C99Help_base_mpdecimal\Examples\usage\run()
   number\decimal\decnumber\decQuadCopyNegate(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [decQuad.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L146)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_c4d90fb21ebffe82).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_c4d90fb21ebffe82).
 
 - [`number\decimal\decQuadDigits`](../../docs/core_catalog/bindings/number.lm2#L3550)
 
@@ -995,11 +995,11 @@ C99Help_base_mpdecimal\Examples\usage\run()
   number\decimal\decnumber\decQuadDigits(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [decQuad.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L152)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_1614b84cbfc18272).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_1614b84cbfc18272).
 
 - [`number\decimal\decQuadRadix`](../../docs/core_catalog/bindings/number.lm2#L3625)
 
@@ -1009,11 +1009,11 @@ C99Help_base_mpdecimal\Examples\usage\run()
   number\decimal\decnumber\decQuadRadix(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [decQuad.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L167)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_588137a24a5c4945).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_588137a24a5c4945).
 
 - [`number\decimal\decQuadVersion`](../../docs/core_catalog/bindings/number.lm2#L5885)
 
@@ -1023,11 +1023,11 @@ C99Help_base_mpdecimal\Examples\usage\run()
   number\decimal\decnumber\decQuadVersion()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [decQuad.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L169)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_711a0c6df7239916).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_711a0c6df7239916).
 
 <a id="family-decimal32"></a>
 ### Формат decimal32
@@ -1036,7 +1036,7 @@ C99Help_base_mpdecimal\Examples\usage\run()
 
 - [`number\decimal\decSingleRadix`](../../docs/core_catalog/bindings/number.lm2#L3645)
 
-  Non-computational
+  Невычислительный
 
   **Форма вызова:**
 
@@ -1044,11 +1044,11 @@ C99Help_base_mpdecimal\Examples\usage\run()
   number\decimal\decnumber\decSingleRadix(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [decSingle.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L76) · [decSingle.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L77)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_795af580c465a8b8).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_795af580c465a8b8).
 
 - [`number\decimal\decSingleVersion`](../../docs/core_catalog/bindings/number.lm2#L5890)
 
@@ -1058,10 +1058,10 @@ C99Help_base_mpdecimal\Examples\usage\run()
   number\decimal\decnumber\decSingleVersion()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [decSingle.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L78)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_d3220ab9fa421e28).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_d3220ab9fa421e28).
 
 [Все группы операторов](../operators.ru.md) · [Десятичная арифметика](number-decimal.ru.md)

@@ -75,11 +75,11 @@
   net\lwip\netconn_recv_udp_raw_netbuf(conn := input_conn; new_buf := input_new_buf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [api.h:335](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/api.h#L335)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_6728fa767630c70f).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_6728fa767630c70f).
 
 - [`net\netconn_recv_udp_raw_netbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L17382)
 
@@ -89,18 +89,17 @@
   net\lwip\netconn_recv_udp_raw_netbuf_flags(conn := input_conn; new_buf := input_new_buf; apiflags := input_apiflags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [api.h:336](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/api.h#L336)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_39fa1bc4a67904cf).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_39fa1bc4a67904cf).
 
 - [`net\udp_bind`](../../docs/core_catalog/bindings/net.lm2#L19524)
 
-  **Результат:** lwIP error code.
-  - ERR_OK. Successful. No error occurred.
-  - ERR_USE. The specified ipaddr and port are already bound to by
-  another UDP PCB.
+  **Результат:** error code lwIP.
+  - ERR_OK. Успешный. Никакой ошибки не произошло.
+  - ERR_USE. Указанный ipaddr и порт уже привязаны к другому UDP PCB..
 
   **Форма вызова:**
 
@@ -108,19 +107,19 @@
   net\lwip\udp_bind(pcb := input_pcb; ipaddr := input_ipaddr; port := input_port)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [udp.c:914](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L914) · [udp.h:122](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L122)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e96c949063a35562).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e96c949063a35562).
 
 - [`net\udp_connect`](../../docs/core_catalog/bindings/net.lm2#L19533)
 
-  **Результат:** lwIP error code
+  **Результат:** error code lwIP
 
-  ipaddr & port are expected to be in the same byte order as in the pcb.
+  Ожидается, что ipaddr и порт будут иметь тот же byte order, что и в печатной плате.
 
-  The udp pcb is bound to a random local port if not already bound.
+  Плата udp привязана к случайному локальному порту, если она еще не привязана.
 
   **Форма вызова:**
 
@@ -128,15 +127,15 @@
   net\lwip\udp_connect(pcb := input_pcb; ipaddr := input_ipaddr; port := input_port)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [udp.c:1060](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L1060) · [udp.h:125](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L125)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f09cdadf09fb4ec6).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f09cdadf09fb4ec6).
 
 - [`net\udp_debug_print`](../../docs/core_catalog/bindings/net.lm2#L16142)
 
-  Print UDP header information for debug purposes.
+  Распечатайте информацию заголовка UDP для целей отладки.
 
   **Форма вызова:**
 
@@ -144,11 +143,11 @@
   net\lwip\udp_debug_print(udphdr := input_udphdr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [udp.c:1305](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L1305) · [udp.h:182](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L182)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_2bf2071efba9a608).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2bf2071efba9a608).
 
 - [`net\udp_disconnect`](../../docs/core_catalog/bindings/net.lm2#L16162)
 
@@ -158,15 +157,15 @@
   net\lwip\udp_disconnect(pcb := input_pcb)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [udp.c:1125](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L1125) · [udp.h:127](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L127)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_6c50bb06dc7e4bbf).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_6c50bb06dc7e4bbf).
 
 - [`net\udp_input`](../../docs/core_catalog/bindings/net.lm2#L18796)
 
-  The following functions are the lower layer interface to UDP.
+  Следующие function представляют собой интерфейс нижнего уровня для UDP.
 
   **Форма вызова:**
 
@@ -174,11 +173,11 @@
   net\lwip\udp_input(p := input_p; inp := input_inp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [udp.c:181](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L181) · [udp.h:162](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L162)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f0d4ff27fdfa45a1).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f0d4ff27fdfa45a1).
 
 - [`net\udp_recv`](../../docs/core_catalog/bindings/net.lm2#L19715)
 
@@ -188,11 +187,11 @@
   net\lwip\udp_recv(pcb := input_pcb; recv := input_recv; recv_arg := input_recv_arg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [udp.c:1155](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L1155) · [udp.h:128](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L128)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e558485fcdcbeccc).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e558485fcdcbeccc).
 
 - [`net\udp_remove`](../../docs/core_catalog/bindings/net.lm2#L16168)
 
@@ -202,20 +201,20 @@
   net\lwip\udp_remove(pcb := input_pcb)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [udp.c:1176](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L1176) · [udp.h:121](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L121)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e8ab36ff27849b98).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e8ab36ff27849b98).
 
 - [`net\udp_send`](../../docs/core_catalog/bindings/net.lm2#L19603)
 
-  **Результат:** lwIP error code.
-  - ERR_OK. Successful. No error occurred.
-  - ERR_MEM. Out of memory.
-  - ERR_RTE. Could not find route to destination address.
-  - ERR_VAL. No PCB or PCB is dual-stack
-  - More errors could be returned by lower protocol layers.
+  **Результат:** error code lwIP.
+  - ERR_OK. Успешный. Никакой ошибки не произошло.
+  - ERR_MEM. Из memory.
+  - ERR_RTE. Не удалось найти маршрут до адреса назначения.
+  - ERR_VAL. Никакие PCB или PCB не являются двухстековыми.
+  - Больше ошибок может быть возвращено нижними уровнями протокола.
 
   **Форма вызова:**
 
@@ -223,11 +222,11 @@
   net\lwip\udp_send(pcb := input_pcb; p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [udp.c:448](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L448) · [udp.h:138](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L138)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_fba1e764bd9b8982).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_fba1e764bd9b8982).
 
 - [`net\udp_send_chksum`](../../docs/core_catalog/bindings/net.lm2#L19587)
 
@@ -237,15 +236,15 @@
   net\lwip\udp_send_chksum(pcb := input_pcb; p := input_p; have_chksum := input_have_chksum; chksum := input_chksum)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [udp.h:148](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L148)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e8cdb8831a351295).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e8cdb8831a351295).
 
 - [`net\udp_sendto`](../../docs/core_catalog/bindings/net.lm2#L19571)
 
-  **Результат:** lwIP error code (@see udp_send for possible error codes)
+  **Результат:** error code lwIP (@возможные error code см. в udp_send)
 
   **Форма вызова:**
 
@@ -253,11 +252,11 @@
   net\lwip\udp_sendto(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; dst_port := input_dst_port)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [udp.c:504](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L504) · [udp.h:136](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L136)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_12c93c42cc5730e9).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_12c93c42cc5730e9).
 
 - [`net\udp_sendto_chksum`](../../docs/core_catalog/bindings/net.lm2#L19634)
 
@@ -267,15 +266,15 @@
   net\lwip\udp_sendto_chksum(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; dst_port := input_dst_port; have_chksum := input_have_chksum; chksum := input_chksum)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [udp.h:145](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L145)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d5b6ee42e005a972).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d5b6ee42e005a972).
 
 - [`net\udp_sendto_if`](../../docs/core_catalog/bindings/net.lm2#L19553)
 
-  **Результат:** lwIP error code (@see udp_send for possible error codes)
+  **Результат:** error code lwIP (@возможные error code см. в udp_send)
 
   **Форма вызова:**
 
@@ -283,15 +282,15 @@
   net\lwip\udp_sendto_if(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; dst_port := input_dst_port; netif := input_netif)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [udp.c:606](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L606) · [udp.h:130](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L130)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_705dcf3a60ad77b5).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_705dcf3a60ad77b5).
 
 - [`net\udp_sendto_if_chksum`](../../docs/core_catalog/bindings/net.lm2#L19657)
 
-  Same as udp_sendto_if(), but with checksum
+  То же, что udp_sendto_if(), но с контрольной суммой.
 
   **Форма вызова:**
 
@@ -299,11 +298,11 @@
   net\lwip\udp_sendto_if_chksum(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; dst_port := input_dst_port; netif := input_netif; have_chksum := input_have_chksum; chksum := input_chksum)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [udp.c:634](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L634) · [udp.h:141](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L141)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_2d2902bc5ddf8dad).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2d2902bc5ddf8dad).
 
 - [`net\udp_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L19677)
 
@@ -313,15 +312,15 @@
   net\lwip\udp_sendto_if_src(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; dst_port := input_dst_port; netif := input_netif; src_ip := input_src_ip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [udp.h:133](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L133)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_114f3e69e2b9cf65).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_114f3e69e2b9cf65).
 
 - [`net\udp_sendto_if_src_chksum`](../../docs/core_catalog/bindings/net.lm2#L19702)
 
-  Same as udp_sendto_if_src(), but with checksum
+  То же, что udp_sendto_if_src(), но с контрольной суммой.
 
   **Форма вызова:**
 
@@ -329,11 +328,11 @@
   net\lwip\udp_sendto_if_src_chksum(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; dst_port := input_dst_port; netif := input_netif; have_chksum := input_have_chksum; chksum := input_chksum; src_ip := input_src_ip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [udp.c:709](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L709) · [udp.h:150](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L150)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e4081ea1c771b898).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e4081ea1c771b898).
 
 ### Подготовка и сброс состояния
 
@@ -343,7 +342,7 @@
 
 - [`net\udp_init`](../../docs/core_catalog/bindings/net.lm2#L20898)
 
-  Initialize this module.
+  Инициализируйте этот модуль.
 
   **Форма вызова:**
 
@@ -351,15 +350,15 @@
   net\lwip\udp_init()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [udp.c:83](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L83) · [udp.h:165](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L165)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_01a3a4a6f191116d).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_01a3a4a6f191116d).
 
 - [`net\udp_new`](../../docs/core_catalog/bindings/net.lm2#L20657)
 
-  The following functions is the application layer interface to the UDP code.
+  Следующие function представляют собой интерфейс прикладного уровня для кода UDP.
 
   **Форма вызова:**
 
@@ -367,11 +366,11 @@
   net\lwip\udp_new()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [udp.h:117](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L117) · [udp.h:119](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L119)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_2e8dccff359f2ffa).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2e8dccff359f2ffa).
 
 <a id="purpose-multicast"></a>
 ## Multicast и группы узлов
@@ -387,7 +386,7 @@
 
 - [`net\mcast_hops`](../../docs/core_catalog/bindings/net.lm2#L148)
 
-  Set the Multicast Time to Live (ttl) for a multicast transmission. If the TTL is 0, packets will only be seen by sockets on the local machine, and only when multicast loopback is enabled.
+  Установите время жизни многоадресной рассылки (ttl) для многоадресной передачи. Если TTL равен 0, packet будут видны только socket на локальном компьютере и только тогда, когда включена многоадресная обратная связь.
 
   **Форма вызова:**
 
@@ -395,15 +394,15 @@
   net\apr\mcast_hops(sock := input_sock; ttl := input_ttl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_network_io.h:917](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L917) · [apr_network_io.h:924](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L924)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_48b2b3ca93f52e41).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_48b2b3ca93f52e41).
 
 - [`net\mcast_interface`](../../docs/core_catalog/bindings/net.lm2#L334)
 
-  Set the Interface to be used for outgoing Multicast Transmissions.
+  Установите интерфейс, который будет использоваться для исходящих многоадресных передач.
 
   **Форма вызова:**
 
@@ -411,15 +410,15 @@
   net\apr\mcast_interface(sock := input_sock; iface := input_iface)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_network_io.h:936](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L936) · [apr_network_io.h:941](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L941)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_dae6b0fe645c8d5b).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_dae6b0fe645c8d5b).
 
 - [`net\mcast_join`](../../docs/core_catalog/bindings/net.lm2#L409)
 
-  Join a Multicast Group
+  Присоединяйтесь к группе многоадресной рассылки
 
   **Форма вызова:**
 
@@ -427,15 +426,15 @@
   net\apr\mcast_join(sock := input_sock; join := input_join; iface := input_iface; source := input_source)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_network_io.h:888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L888) · [apr_network_io.h:897](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L897)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8c5fc94e10bc8139).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_8c5fc94e10bc8139).
 
 - [`net\mcast_leave`](../../docs/core_catalog/bindings/net.lm2#L391)
 
-  Leave a Multicast Group. All arguments must be the same as apr_mcast_join.
+  Выйдите из многоадресной группы. Все argument должны быть такими же, как apr_mcast_join.
 
   **Форма вызова:**
 
@@ -443,15 +442,15 @@
   net\apr\mcast_leave(sock := input_sock; addr := input_addr; iface := input_iface; source := input_source)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_network_io.h:902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L902) · [apr_network_io.h:912](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L912)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_98b532e76cbbeb59).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_98b532e76cbbeb59).
 
 - [`net\mcast_loopback`](../../docs/core_catalog/bindings/net.lm2#L135)
 
-  Toggle IP Multicast Loopback
+  Toggle IP Многоадресная петля
 
   **Форма вызова:**
 
@@ -459,11 +458,11 @@
   net\apr\mcast_loopback(sock := input_sock; opt := input_opt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_network_io.h:927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L927) · [apr_network_io.h:932](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L932)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ba2ca022e9b87077).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ba2ca022e9b87077).
 
 - [`net\netconn_join_leave_group`](../../docs/core_catalog/bindings/net.lm2#L17460)
 
@@ -473,11 +472,11 @@
   net\lwip\netconn_join_leave_group(conn := input_conn; multiaddr := input_multiaddr; netif_addr := input_netif_addr; join_or_leave := input_join_or_leave)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [api.h:354](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/api.h#L354)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_077b6ee95632a86f).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_077b6ee95632a86f).
 
 - [`net\netconn_join_leave_group_netif`](../../docs/core_catalog/bindings/net.lm2#L17543)
 
@@ -487,11 +486,11 @@
   net\lwip\netconn_join_leave_group_netif(conn := input_conn; multiaddr := input_multiaddr; if_idx := input_if_idx; join_or_leave := input_join_or_leave)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [api.h:356](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/api.h#L356)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5ff804526499c886).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5ff804526499c886).
 
 <a id="purpose-tls"></a>
 ## Защищённые соединения
@@ -511,7 +510,7 @@
 
 - [`net\altcp_tls_alloc`](../../docs/core_catalog/bindings/net.lm2#L20448)
 
-  altcp_allocator_t / `altcp_new`. 'arg' must contain a struct altcp_tls_config *.
+  altcp_allocator_t / `altcp_new`. 'arg'  должен содержать структуру altcp_tls_config *.
 
   **Форма вызова:**
 
@@ -519,11 +518,11 @@
   net\lwip\altcp_tls_alloc(arg := input_arg; ip_type := input_ip_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [altcp_alloc.c:77](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/altcp_alloc.c#L77) · [altcp_tls.h:139](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L139)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_ccbf318900e82b72).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_ccbf318900e82b72).
 
 - [`net\altcp_tls_create_config_client`](../../docs/core_catalog/bindings/net.lm2#L16951)
 
@@ -533,11 +532,11 @@
   net\lwip\altcp_tls_create_config_client(cert := input_cert; cert_len := input_cert_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [altcp_tls.h:92](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L92) · [altcp_tls.h:95](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L95)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_fcefb326e4b4cf56).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_fcefb326e4b4cf56).
 
 - [`net\altcp_tls_create_config_client_2wayauth`](../../docs/core_catalog/bindings/net.lm2#L16975)
 
@@ -547,11 +546,11 @@
   net\lwip\altcp_tls_create_config_client_2wayauth(ca := input_ca; ca_len := input_ca_len; privkey := input_privkey; privkey_len := input_privkey_len; privkey_pass := input_privkey_pass; privkey_pass_len := input_privkey_pass_len; cert := input_cert; cert_len := input_cert_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [altcp_tls.h:97](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L97) · [altcp_tls.h:100](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L100)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_0829e8439f9b638c).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_0829e8439f9b638c).
 
 - [`net\altcp_tls_create_config_server`](../../docs/core_catalog/bindings/net.lm2#L16286)
 
@@ -561,11 +560,11 @@
   net\lwip\altcp_tls_create_config_server(cert_count := input_cert_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [altcp_tls.h:70](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L70) · [altcp_tls.h:73](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L73)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_b6bf686c183d2aad).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b6bf686c183d2aad).
 
 - [`net\altcp_tls_create_config_server_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L16996)
 
@@ -577,11 +576,11 @@
   net\lwip\altcp_tls_create_config_server_privkey_cert(privkey := input_privkey; privkey_len := input_privkey_len; privkey_pass := input_privkey_pass; privkey_pass_len := input_privkey_pass_len; cert := input_cert; cert_len := input_cert_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [altcp_tls.h:83](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L83) · [altcp_tls.h:88](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L88)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_39413472d0a59ea1).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_39413472d0a59ea1).
 
 - [`net\altcp_tls_init_session`](../../docs/core_catalog/bindings/net.lm2#L15643)
 
@@ -591,15 +590,15 @@
   net\lwip\altcp_tls_init_session(dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [altcp_tls.h:164](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L164) · [altcp_tls.h:168](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L168)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_0881a614d35461ad).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_0881a614d35461ad).
 
 - [`net\altcp_tls_new`](../../docs/core_catalog/bindings/net.lm2#L17328)
 
-  This standard allocator function creates an altcp pcb for TLS over TCP
+  Эта стандартная function allocator создает плату altcp для TLS поверх TCP.
 
   **Форма вызова:**
 
@@ -607,15 +606,15 @@
   net\lwip\altcp_tls_new(config := input_config; ip_type := input_ip_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [altcp_alloc.c:58](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/altcp_alloc.c#L58) · [altcp_tls.h:134](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L134)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f6dab84e2a4e7cda).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f6dab84e2a4e7cda).
 
 - [`net\mbedtls_net_init`](../../docs/core_catalog/bindings/net.lm2#L22099)
 
-  Initialize a context Just makes the context ready to be used or freed safely.
+  Инициализировать context. Просто подготавливает context к безопасному использованию или освобождению.
 
   **Форма вызова:**
 
@@ -623,11 +622,11 @@
   net\mbedtls\mbedtls_net_init(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [net_sockets.c:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/net_sockets.c#L145) · [net_sockets.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L94)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8cd877f4e5b94e37).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8cd877f4e5b94e37).
 
 ### Настройки и обработчики
 
@@ -648,11 +647,11 @@
   net\lwip\altcp_tls_config_server_add_privkey_cert(config := input_config; privkey := input_privkey; privkey_len := input_privkey_len; privkey_pass := input_privkey_pass; privkey_pass_len := input_privkey_pass_len; cert := input_cert; cert_len := input_cert_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [altcp_tls.h:75](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L75) · [altcp_tls.h:78](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L78)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d6f4dec4153c00cf).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d6f4dec4153c00cf).
 
 - [`net\altcp_tls_configure_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L17293)
 
@@ -662,11 +661,11 @@
   net\lwip\altcp_tls_configure_alpn_protocols(conf := input_conf; protos := input_protos)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [altcp_tls.h:104](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L104) · [altcp_tls.h:111](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L111)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1eda2fe7a4e9d468).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1eda2fe7a4e9d468).
 
 - [`net\altcp_tls_set_session`](../../docs/core_catalog/bindings/net.lm2#L17107)
 
@@ -676,17 +675,17 @@
   net\lwip\altcp_tls_set_session(conn := input_conn; from := input_from)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [altcp_tls.h:177](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L177) · [altcp_tls.h:182](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L182)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_bd7fe033d1045c6b).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_bd7fe033d1045c6b).
 
 - [`net\mbedtls_net_set_block`](../../docs/core_catalog/bindings/net.lm2#L22071)
 
-  Set the socket blocking
+  Установить блокировку socket
 
-  **Результат:** 0 if successful, or a non-zero error code
+  **Результат:** 0 в случае успеха или ненулевой error code.
 
   **Форма вызова:**
 
@@ -694,17 +693,17 @@
   net\mbedtls\mbedtls_net_set_block(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [net_sockets.c:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/net_sockets.c#L422) · [net_sockets.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L188)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8d04b65ac68cfe7e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8d04b65ac68cfe7e).
 
 - [`net\mbedtls_net_set_nonblock`](../../docs/core_catalog/bindings/net.lm2#L22078)
 
-  Set the socket non-blocking
+  Установить socket неблокирующим
 
-  **Результат:** 0 if successful, or a non-zero error code
+  **Результат:** 0 в случае успеха или ненулевой error code.
 
   **Форма вызова:**
 
@@ -712,11 +711,11 @@
   net\mbedtls\mbedtls_net_set_nonblock(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [net_sockets.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L197) · [net_sockets.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L204)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f7828e60ef93aeca).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f7828e60ef93aeca).
 
 ### Операции над рабочим состоянием
 
@@ -739,11 +738,11 @@
   net\lwip\altcp_tls_context(conn := input_conn)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [altcp_tls.h:147](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L147) · [altcp_tls.h:151](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L151)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d84052a48628292d).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d84052a48628292d).
 
 - [`net\altcp_tls_wrap`](../../docs/core_catalog/bindings/net.lm2#L17281)
 
@@ -753,25 +752,25 @@
   net\lwip\altcp_tls_wrap(config := input_config; inner_pcb := input_inner_pcb)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [altcp_tls.h:129](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L129) · [altcp_tls.h:132](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L132)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_feac1cc97b36d2fd).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_feac1cc97b36d2fd).
 
 - [`net\cn_crypto_generate_key`](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_fcfea6b32cc1ad85)
 
-  Generates a cryptography key in a cryptographically secure way.
+  Генерирует криптографический ключ криптографически безопасным способом.
 
-  **Форма вызова:** C99 f() does not establish the argument contract
+  **Форма вызова:** Объявление f() в C99 не задаёт требования к argument
 
   Источник: [cute_net.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L287) · [cute_net.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L290)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_fcfea6b32cc1ad85).
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_fcfea6b32cc1ad85).
 
 - [`net\cn_crypto_sign_keygen`](../../docs/core_catalog/bindings/net.lm2#L3025)
 
-  Generates a cryptographically secure keypair, used for facilitating connect tokens.
+  Создает криптографически безопасную пару ключей, используемую для облегчения использования token подключения.
 
   **Форма вызова:**
 
@@ -779,23 +778,19 @@
   net\cute_net\cn_crypto_sign_keygen(public_key := input_public_key; secret_key := input_secret_key)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cute_net.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L297) · [cute_net.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L300)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_5fd95a1d11d639ca).
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_5fd95a1d11d639ca).
 
 - [`net\mbedtls_net_accept`](../../docs/core_catalog/bindings/net.lm2#L22059)
 
-  Accept a connection from a remote client
+  Принять соединение от удаленного клиента
 
-  **Результат:** 0 if successful, or
-  MBEDTLS_ERR_NET_SOCKET_FAILED,
+  **Результат:** 0 в случае успеха или MBEDTLS_ERR_NET_SOCKET_FAILED,
   MBEDTLS_ERR_NET_BIND_FAILED,
-  MBEDTLS_ERR_NET_ACCEPT_FAILED, or
-  MBEDTLS_ERR_NET_BUFFER_TOO_SMALL if buf_size is too small,
-  MBEDTLS_ERR_SSL_WANT_READ if bind_fd was set to
-  non-blocking and accept() would block.
+  MBEDTLS_ERR_NET_ACCEPT_FAILED, или MBEDTLS_ERR_NET_BUFFER_TOO_SMALL, если buf_size слишком мал, MBEDTLS_ERR_SSL_WANT_READ, если для bind_fd установлено значение неблокировки, и метод Accept() будет блокироваться.
 
   **Форма вызова:**
 
@@ -803,17 +798,17 @@
   net\mbedtls\mbedtls_net_accept(bind_ctx := input_bind_ctx; client_ctx := input_client_ctx; client_ip := input_client_ip; buf_size := input_buf_size; cip_len := input_cip_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [net_sockets.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L139) · [net_sockets.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L157)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a973079749e50d31).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a973079749e50d31).
 
 - [`net\mbedtls_net_bind`](../../docs/core_catalog/bindings/net.lm2#L21998)
 
-  Create a receiving socket on bind_ip:port in the chosen protocol. If bind_ip == NULL, all interfaces are bound.
+  Создайте принимающий socket на порту bind_ip:port в выбранном протоколе. Если bind_ip == NULL, all связаны интерфейсы.
 
-  **Результат:** 0 if successful, or one of:
+  **Результат:** 0 в случае успеха или одно из:
   MBEDTLS_ERR_NET_SOCKET_FAILED,
   MBEDTLS_ERR_NET_UNKNOWN_HOST,
   MBEDTLS_ERR_NET_BIND_FAILED,
@@ -825,17 +820,17 @@
   net\mbedtls\mbedtls_net_bind(ctx := input_ctx; bind_ip := input_bind_ip; port := input_port; proto := input_proto)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [net_sockets.c:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/net_sockets.c#L200) · [net_sockets.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L119)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_debfc513d1a2f0f0).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_debfc513d1a2f0f0).
 
 - [`net\mbedtls_net_connect`](../../docs/core_catalog/bindings/net.lm2#L22016)
 
-  Initiate a connection with host:port in the given protocol
+  Инициировать соединение с хостом: портом в данном протоколе.
 
-  **Результат:** 0 if successful, or one of:
+  **Результат:** 0 в случае успеха или одно из:
   MBEDTLS_ERR_NET_SOCKET_FAILED,
   MBEDTLS_ERR_NET_UNKNOWN_HOST,
   MBEDTLS_ERR_NET_CONNECT_FAILED
@@ -846,18 +841,18 @@
   net\mbedtls\mbedtls_net_connect(ctx := input_ctx; host := input_host; port := input_port; proto := input_proto)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [net_sockets.c:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/net_sockets.c#L153) · [net_sockets.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L102)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_42573b1194730912).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_42573b1194730912).
 
 - [`net\mbedtls_net_poll`](../../docs/core_catalog/bindings/net.lm2#L22037)
 
-  Check and wait for the context to be ready for read/write
+  Проверьте и подождите, пока context будет готов для чтения/записи.
 
-  **Результат:** Bitmask composed of MBEDTLS_NET_POLL_READ/WRITE
-  on success or timeout, or a negative return code otherwise.
+  **Результат:** bitmask, состоящая из MBEDTLS_NET_POLL_READ/WRITE
+  on, успеха или timeout, или отрицательного кода возврата в противном случае.
 
   **Форма вызова:**
 
@@ -865,19 +860,17 @@
   net\mbedtls\mbedtls_net_poll(ctx := input_ctx; rw := input_rw; timeout := input_timeout)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [net_sockets.c:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/net_sockets.c#L447) · [net_sockets.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L161)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_413f233c225db932).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_413f233c225db932).
 
 - [`net\mbedtls_net_recv`](../../docs/core_catalog/bindings/net.lm2#L21958)
 
-  Read at most 'len' characters. If no error occurs, the actual amount read is returned.
+  Прочитайте не более символов 'len'. Если ошибок не возникает, возвращается фактическая прочитанная сумма.
 
-  **Результат:** the number of bytes received,
-  or a non-zero error code; with a non-blocking socket,
-  MBEDTLS_ERR_SSL_WANT_READ indicates read() would block.
+  **Результат:** количество полученных byte или ненулевой error code; с неблокирующим socket MBEDTLS_ERR_SSL_WANT_READ указывает, что read() будет блокироваться.
 
   **Форма вызова:**
 
@@ -885,21 +878,20 @@
   net\mbedtls\mbedtls_net_recv(ctx := input_ctx; buf := input_buf; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [net_sockets.c:535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/net_sockets.c#L535) · [net_sockets.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L216)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d512b3e29e5dd99b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d512b3e29e5dd99b).
 
 - [`net\mbedtls_net_recv_timeout`](../../docs/core_catalog/bindings/net.lm2#L21979)
 
-  Read at most 'len' characters, blocking for at most 'timeout' seconds. If no error occurs, the actual amount read is returned.
+  Прочитайте не более символов 'len', блокируя не более 'timeout' секунд. Если ошибок не возникает, возвращается фактическая прочитанная сумма.
 
-  **Результат:** The number of bytes received if successful.
-  MBEDTLS_ERR_SSL_TIMEOUT if the operation timed out.
-  MBEDTLS_ERR_SSL_WANT_READ if interrupted by a signal.
-  Another negative error code (MBEDTLS_ERR_NET_xxx)
-  for other failures.
+  **Результат:** Количество byte, полученных в случае успеха.
+  MBEDTLS_ERR_SSL_TIMEOUT, если истекло время ожидания операции.
+  MBEDTLS_ERR_SSL_WANT_READ, если прерывается сигналом.
+  Еще один отрицательный error code (MBEDTLS_ERR_NET_xxx) для других сбоев.
 
   **Форма вызова:**
 
@@ -907,19 +899,17 @@
   net\mbedtls\mbedtls_net_recv_timeout(ctx := input_ctx; buf := input_buf; len := input_len; timeout := input_timeout)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [net_sockets.c:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/net_sockets.c#L576) · [net_sockets.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L244)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_70a01f87cb518a1c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_70a01f87cb518a1c).
 
 - [`net\mbedtls_net_send`](../../docs/core_catalog/bindings/net.lm2#L21941)
 
-  Write at most 'len' characters. If no error occurs, the actual amount written is returned.
+  Введите не более символов 'len'. Если ошибок не возникает, возвращается фактическая записанная сумма.
 
-  **Результат:** the number of bytes sent,
-  or a non-zero error code; with a non-blocking socket,
-  MBEDTLS_ERR_SSL_WANT_WRITE indicates write() would block.
+  **Результат:** количество отправленных byte или ненулевой error code; с неблокирующим socket MBEDTLS_ERR_SSL_WANT_WRITE указывает, что write() будет блокироваться.
 
   **Форма вызова:**
 
@@ -927,15 +917,15 @@
   net\mbedtls\mbedtls_net_send(ctx := input_ctx; buf := input_buf; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [net_sockets.c:624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/net_sockets.c#L624) · [net_sockets.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L230)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5fbedf1fd49f124c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5fbedf1fd49f124c).
 
 - [`net\mbedtls_net_usleep`](../../docs/core_catalog/bindings/net.lm2#L21924)
 
-  Portable usleep helper
+  Портативный помощник для сна
 
   **Форма вызова:**
 
@@ -943,11 +933,11 @@
   net\mbedtls\mbedtls_net_usleep(usec := input_usec)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [net_sockets.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L206) · [net_sockets.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L214)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_78e24bf05d300383).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_78e24bf05d300383).
 
 ### Завершение и освобождение
 
@@ -963,11 +953,11 @@
   net\lwip\altcp_tls_free_config(conf := input_conf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [altcp_tls.h:113](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L113) · [altcp_tls.h:116](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L116)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d2c8dc56eaa9a276).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d2c8dc56eaa9a276).
 
 - [`net\altcp_tls_free_entropy`](../../docs/core_catalog/bindings/net.lm2#L20721)
 
@@ -977,11 +967,11 @@
   net\lwip\altcp_tls_free_entropy()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [altcp_tls.h:118](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L118) · [altcp_tls.h:127](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L127)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_761a3fc95ad5e325).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_761a3fc95ad5e325).
 
 - [`net\altcp_tls_free_session`](../../docs/core_catalog/bindings/net.lm2#L15638)
 
@@ -991,15 +981,15 @@
   net\lwip\altcp_tls_free_session(dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [altcp_tls.h:184](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L184) · [altcp_tls.h:188](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L188)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f87be717a1d614d2).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f87be717a1d614d2).
 
 - [`net\mbedtls_net_close`](../../docs/core_catalog/bindings/net.lm2#L22087)
 
-  Closes down the connection and free associated data
+  Закрывает соединение и освобождает связанные данные
 
   **Форма вызова:**
 
@@ -1007,15 +997,15 @@
   net\mbedtls\mbedtls_net_close(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [net_sockets.c:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/net_sockets.c#L665) · [net_sockets.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L273)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ad7d4e7f6446a0bb).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ad7d4e7f6446a0bb).
 
 - [`net\mbedtls_net_free`](../../docs/core_catalog/bindings/net.lm2#L22093)
 
-  Gracefully shutdown the connection and free associated data
+  Грамотно закройте соединение и освободите связанные данные.
 
   **Форма вызова:**
 
@@ -1023,11 +1013,11 @@
   net\mbedtls\mbedtls_net_free(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [net_sockets.c:679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/net_sockets.c#L679) · [net_sockets.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L284)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6007b5bdcced1ee3).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6007b5bdcced1ee3).
 
 ### Чтение состояния и параметров
 
@@ -1046,15 +1036,15 @@
   net\lwip\altcp_tls_get_session(conn := input_conn; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [altcp_tls.h:170](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L170) · [altcp_tls.h:175](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L175)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_b1ba81215c310ac0).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b1ba81215c310ac0).
 
 - [`net\cn_crypto_random_bytes`](../../docs/core_catalog/bindings/net.lm2#L2919)
 
-  Fills a buffer in a cryptographically secure way (i.e. a slow way).
+  Заполняет buffer криптографически безопасным способом (т. е. медленным способом).
 
   **Форма вызова:**
 
@@ -1062,11 +1052,11 @@
   net\cute_net\cn_crypto_random_bytes(data := input_data; byte_count := input_byte_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cute_net.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L292) · [cute_net.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L295)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_289e8abe792de50c).
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_289e8abe792de50c).
 
 <a id="purpose-packet-coding"></a>
 ## Сжатие и контроль пакетов
@@ -1089,11 +1079,11 @@
   net\enet\enet_crc32(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [enet.h:565](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L565)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_b3a8b3aa63ccd350).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_b3a8b3aa63ccd350).
 
 - [`net\enet_protocol_command_size`](../../docs/core_catalog/bindings/net.lm2#L6481)
 
@@ -1103,11 +1093,11 @@
   net\enet\enet_protocol_command_size(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [enet.h:609](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L609)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_b5516530af5164eb).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_b5516530af5164eb).
 
 - [`net\enet_range_coder_compress`](../../docs/core_catalog/bindings/net.lm2#L6777)
 
@@ -1117,11 +1107,11 @@
   net\enet\enet_range_coder_compress(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [enet.h:606](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L606)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_b2897c3dec76974c).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_b2897c3dec76974c).
 
 - [`net\enet_range_coder_create`](../../docs/core_catalog/bindings/net.lm2#L7167)
 
@@ -1131,11 +1121,11 @@
   net\enet\enet_range_coder_create()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [enet.h:604](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L604)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_dec1cb83e989efbe).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_dec1cb83e989efbe).
 
 - [`net\enet_range_coder_decompress`](../../docs/core_catalog/bindings/net.lm2#L6795)
 
@@ -1145,11 +1135,11 @@
   net\enet\enet_range_coder_decompress(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [enet.h:607](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L607)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_4d9398543313e134).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_4d9398543313e134).
 
 - [`net\enet_range_coder_destroy`](../../docs/core_catalog/bindings/net.lm2#L7189)
 
@@ -1159,10 +1149,10 @@
   net\enet\enet_range_coder_destroy(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [enet.h:605](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L605)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_b425c33a8661a454).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_b425c33a8661a454).
 
 [Все группы операторов](../operators.ru.md)

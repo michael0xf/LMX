@@ -27,67 +27,67 @@
 
 - [`net\Wcurl_easy_getinfo_err_curl_certinfo`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_71867c21a4060fd2)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L384)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_71867c21a4060fd2).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_71867c21a4060fd2).
 
 - [`net\Wcurl_easy_getinfo_err_curl_off_t`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_46f10466f2814998)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L389)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_46f10466f2814998).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_46f10466f2814998).
 
 - [`net\Wcurl_easy_getinfo_err_curl_slist`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_5bd8bd198bc578b7)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L379)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_5bd8bd198bc578b7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_5bd8bd198bc578b7).
 
 - [`net\Wcurl_easy_getinfo_err_curl_socket`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_041bb469d3981de5)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L387)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_041bb469d3981de5).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_041bb469d3981de5).
 
 - [`net\Wcurl_easy_getinfo_err_curl_tlssessioninfo`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_1c543750085015d0)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L381)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_1c543750085015d0).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_1c543750085015d0).
 
 - [`net\Wcurl_easy_getinfo_err_double`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_24ad6ec9182dd704)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L377)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_24ad6ec9182dd704).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_24ad6ec9182dd704).
 
 - [`net\Wcurl_easy_getinfo_err_long`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cf6f10ba3fefb776)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L375)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cf6f10ba3fefb776).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_cf6f10ba3fefb776).
 
 - [`net\Wcurl_easy_getinfo_err_string`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_7b203014f78d8912)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L373)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_7b203014f78d8912).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_7b203014f78d8912).
 
 ### Настройка типизированных параметров
 
@@ -97,355 +97,355 @@
 
 - [`net\Wcurl_easy_setopt_err_CURLSH`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_02e8c04c6270368e)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L371)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_02e8c04c6270368e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_02e8c04c6270368e).
 
 - [`net\Wcurl_easy_setopt_err_FILE`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_a73dcead24380559)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L359)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_a73dcead24380559).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_a73dcead24380559).
 
 - [`net\Wcurl_easy_setopt_err_cb_data`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_39d6a2a49c67622e)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L327)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_39d6a2a49c67622e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_39d6a2a49c67622e).
 
 - [`net\Wcurl_easy_setopt_err_chunk_bgn_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2586e6260bf390c4)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L330)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2586e6260bf390c4).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_2586e6260bf390c4).
 
 - [`net\Wcurl_easy_setopt_err_chunk_end_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_62f13ac2eff6708f)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L332)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_62f13ac2eff6708f).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_62f13ac2eff6708f).
 
 - [`net\Wcurl_easy_setopt_err_close_socket_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_e42afc6b152f409e)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L334)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_e42afc6b152f409e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_e42afc6b152f409e).
 
 - [`net\Wcurl_easy_setopt_err_conv_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_92b588d04ba30ab4)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L323)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_92b588d04ba30ab4).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_92b588d04ba30ab4).
 
 - [`net\Wcurl_easy_setopt_err_curl`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_4abbf7a853f41760)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L357)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_4abbf7a853f41760).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_4abbf7a853f41760).
 
 - [`net\Wcurl_easy_setopt_err_curl_httpost`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ad73eb4bd142e7b3)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L363)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ad73eb4bd142e7b3).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_ad73eb4bd142e7b3).
 
 - [`net\Wcurl_easy_setopt_err_curl_mimepost`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_7c8e58db67765ab8)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L366)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_7c8e58db67765ab8).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_7c8e58db67765ab8).
 
 - [`net\Wcurl_easy_setopt_err_curl_off_t`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cb22c5eb1211a1a3)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L296)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cb22c5eb1211a1a3).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_cb22c5eb1211a1a3).
 
 - [`net\Wcurl_easy_setopt_err_curl_slist`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cd8c5be376c57fe5)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L369)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cd8c5be376c57fe5).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_cd8c5be376c57fe5).
 
 - [`net\Wcurl_easy_setopt_err_curlu`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_1faa1ea1b41eda07)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L355)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_1faa1ea1b41eda07).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_1faa1ea1b41eda07).
 
 - [`net\Wcurl_easy_setopt_err_debug_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_dddcfdf81bdd6edd)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L319)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_dddcfdf81bdd6edd).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_dddcfdf81bdd6edd).
 
 - [`net\Wcurl_easy_setopt_err_error_buffer`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2c770dc064774799)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L352)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2c770dc064774799).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_2c770dc064774799).
 
 - [`net\Wcurl_easy_setopt_err_fnmatch_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d1a8d3c433beab28)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L336)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d1a8d3c433beab28).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_d1a8d3c433beab28).
 
 - [`net\Wcurl_easy_setopt_err_hstsread_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_e183e38a563c16a1)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L338)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_e183e38a563c16a1).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_e183e38a563c16a1).
 
 - [`net\Wcurl_easy_setopt_err_hstswrite_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_42f6fb76f9a66ed1)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L340)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_42f6fb76f9a66ed1).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_42f6fb76f9a66ed1).
 
 - [`net\Wcurl_easy_setopt_err_interleave_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b62388d25c4691ec)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L346)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b62388d25c4691ec).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_b62388d25c4691ec).
 
 - [`net\Wcurl_easy_setopt_err_ioctl_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_eb3aaa15c7b77d2b)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L308)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_eb3aaa15c7b77d2b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_eb3aaa15c7b77d2b).
 
 - [`net\Wcurl_easy_setopt_err_long`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_4917216838ac4ff3)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L294)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_4917216838ac4ff3).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_4917216838ac4ff3).
 
 - [`net\Wcurl_easy_setopt_err_opensocket_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b9f3ab5aa48bb728)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L312)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b9f3ab5aa48bb728).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_b9f3ab5aa48bb728).
 
 - [`net\Wcurl_easy_setopt_err_postfields`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_df65aac35b6dd71d)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L361)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_df65aac35b6dd71d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_df65aac35b6dd71d).
 
 - [`net\Wcurl_easy_setopt_err_prereq_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_851ec29a8dbf6da2)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L348)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_851ec29a8dbf6da2).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_851ec29a8dbf6da2).
 
 - [`net\Wcurl_easy_setopt_err_progress_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f8c099c40fe319ba)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L315)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f8c099c40fe319ba).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_f8c099c40fe319ba).
 
 - [`net\Wcurl_easy_setopt_err_read_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_a84a3d416eff9faa)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L306)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_a84a3d416eff9faa).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_a84a3d416eff9faa).
 
 - [`net\Wcurl_easy_setopt_err_resolver_start_callback`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_bb21757badaa54e4)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L303)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_bb21757badaa54e4).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_bb21757badaa54e4).
 
 - [`net\Wcurl_easy_setopt_err_seek_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f66d72a3126c2e4c)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L325)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f66d72a3126c2e4c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_f66d72a3126c2e4c).
 
 - [`net\Wcurl_easy_setopt_err_sockopt_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_fff172a9e68896d7)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L310)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_fff172a9e68896d7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_fff172a9e68896d7).
 
 - [`net\Wcurl_easy_setopt_err_ssh_hostkey_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_1655242d77493420)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L344)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_1655242d77493420).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_1655242d77493420).
 
 - [`net\Wcurl_easy_setopt_err_ssh_key_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cba389d5d1d9133d)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L342)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cba389d5d1d9133d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_cba389d5d1d9133d).
 
 - [`net\Wcurl_easy_setopt_err_ssl_ctx_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_20bddeea57719574)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L321)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_20bddeea57719574).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_20bddeea57719574).
 
 - [`net\Wcurl_easy_setopt_err_string`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_979a7bf098201461)
 
-  **Форма вызова:** result: C type needs a resolved declaration
+  **Форма вызова:** Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [typecheck-gcc.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L298)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_979a7bf098201461).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_979a7bf098201461).
 
 - [`net\Wcurl_easy_setopt_err_trailer_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_fc270ae18b6eaf82)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L350)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_fc270ae18b6eaf82).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_fc270ae18b6eaf82).
 
 - [`net\Wcurl_easy_setopt_err_write_callback`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f3bffa7b9a42dd97)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L301)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f3bffa7b9a42dd97).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_f3bffa7b9a42dd97).
 
 - [`net\Wcurl_easy_setopt_err_xferinfo_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_7dc95a54224e822a)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L317)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_7dc95a54224e822a).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_7dc95a54224e822a).
 
 - [`net\Wcurl_multi_setopt_err_cb_data`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_6d10a95f27f1aaf7)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L281)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_6d10a95f27f1aaf7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_6d10a95f27f1aaf7).
 
 - [`net\Wcurl_multi_setopt_err_charpp`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_64fb6b4273df88e3)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L283)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_64fb6b4273df88e3).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_64fb6b4273df88e3).
 
 - [`net\Wcurl_multi_setopt_err_curl_off_t`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_190857a67dbf4492)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L279)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_190857a67dbf4492).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_190857a67dbf4492).
 
 - [`net\Wcurl_multi_setopt_err_long`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_0df37b342782d84a)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L277)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_0df37b342782d84a).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_0df37b342782d84a).
 
 - [`net\Wcurl_multi_setopt_err_notifycb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ff9b392e35f0d885)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L287)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ff9b392e35f0d885).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_ff9b392e35f0d885).
 
 - [`net\Wcurl_multi_setopt_err_pushcb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_c0d61211967ca896)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L285)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_c0d61211967ca896).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_c0d61211967ca896).
 
 - [`net\Wcurl_multi_setopt_err_socketcb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ee648cfb5e74f23a)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L289)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ee648cfb5e74f23a).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_ee648cfb5e74f23a).
 
 - [`net\Wcurl_multi_setopt_err_timercb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_43d9c9c1dd3b5942)
 
-  **Форма вызова:** result: unbalanced C declarator
+  **Форма вызова:** Результат: несбалансированное объявление C
 
   Источник: [typecheck-gcc.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L291)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_43d9c9c1dd3b5942).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_43d9c9c1dd3b5942).
 
 ### Символы, строки и преобразования
 
@@ -460,9 +460,9 @@
 
 - [`net\uri_parse`](../../docs/core_catalog/bindings/net.lm2#L865)
 
-  Parse a given URI, fill in all supplied fields of a apr_uri_t structure. This eliminates the necessity of extracting host, port, path, query info repeatedly in the modules.
+  Разберите заданный URI, заполните все предоставленные field structure apr_uri_t. Это устраняет необходимость многократного извлечения информации о хосте, порте, пути и запросе в модулях.
 
-  **Результат:** APR_SUCCESS for success or error code
+  **Результат:** APR_SUCCESS для кода успеха или ошибки.
 
   **Форма вызова:**
 
@@ -470,17 +470,17 @@
   net\apr_util\uri_parse(p := input_p; uri := input_uri; uptr := input_uptr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_uri.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_uri.h#L150) · [apr_uri.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_uri.h#L159)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3e5d83a8f4dbb99d).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_3e5d83a8f4dbb99d).
 
 - [`net\uri_parse_hostinfo`](../../docs/core_catalog/bindings/net.lm2#L849)
 
-  Special case for CONNECT parsing: it comes with the hostinfo part only
+  Особый случай для анализа CONNECT: он поставляется только с частью информации о хосте.
 
-  **Результат:** APR_SUCCESS for success or error code
+  **Результат:** APR_SUCCESS для кода успеха или ошибки.
 
   **Форма вызова:**
 
@@ -488,17 +488,17 @@
   net\apr_util\uri_parse_hostinfo(p := input_p; hostinfo := input_hostinfo; uptr := input_uptr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_uri.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_uri.h#L162) · [apr_uri.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_uri.h#L169)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_91c7f4fd77a10eaf).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_91c7f4fd77a10eaf).
 
 - [`net\uri_port_of_scheme`](../../docs/core_catalog/bindings/net.lm2#L813)
 
-  Return the default port for a given scheme. The schemes recognized are http, ftp, https, gopher, wais, nntp, snews, and prospero
+  Возвращает порт по умолчанию для данной схемы. Распознаваемые схемы: http, ftp, https, gopher, wais, nntp, snews и prospero.
 
-  **Результат:** The default port for this scheme
+  **Результат:** Порт по умолчанию для этой схемы
 
   **Форма вызова:**
 
@@ -506,17 +506,17 @@
   net\apr_util\uri_port_of_scheme(scheme_str := input_scheme_str)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_uri.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_uri.h#L121) · [apr_uri.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_uri.h#L127)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_83d297b6a90ebddd).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_83d297b6a90ebddd).
 
 - [`net\uri_unparse`](../../docs/core_catalog/bindings/net.lm2#L833)
 
-  Unparse a apr_uri_t structure to an URI string. Optionally suppress the password for security reasons.
+  Разобрать structure apr_uri_t на string URI. При необходимости отключите пароль из соображений безопасности.
 
-  **Результат:** The uri as a string
+  **Результат:** URI как string
 
   **Форма вызова:**
 
@@ -524,11 +524,11 @@
   net\apr_util\uri_unparse(p := input_p; uptr := input_uptr; flags := input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_uri.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_uri.h#L129) · [apr_uri.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_uri.h#L146)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_264d6a2fe0d67480).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_264d6a2fe0d67480).
 
 - [`net\curl_getdate`](../../docs/core_catalog/bindings/net.lm2#L1687)
 
@@ -540,11 +540,11 @@
   net\curl\curl_getdate(p := input_p; unused := input_unused)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [curl.h:2890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2890) · [curl.h:2899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2899)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_025e62202beef778).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_025e62202beef778).
 
 - [`net\curl_getenv`](../../docs/core_catalog/bindings/net.lm2#L1581)
 
@@ -556,51 +556,51 @@
   net\curl\curl_getenv(variable := input_variable)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [curl.h:2700](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2700) · [curl.h:2708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2708)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_c02ce1a818ab347d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_c02ce1a818ab347d).
 
 - [`net\curl_maprintf`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_c617cd188add3188)
 
-  **Форма вызова:** variadic arguments require a finite typed specialization
+  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [mprintf.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L74)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_c617cd188add3188).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_c617cd188add3188).
 
 - [`net\curl_mfprintf`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_edabcf503cdc9b8e)
 
-  **Форма вызова:** variadic arguments require a finite typed specialization
+  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [mprintf.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L58)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_edabcf503cdc9b8e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_edabcf503cdc9b8e).
 
 - [`net\curl_mprintf`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_861cfc914dec0395)
 
-  **Форма вызова:** variadic arguments require a finite typed specialization
+  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [mprintf.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L56)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_861cfc914dec0395).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_861cfc914dec0395).
 
 - [`net\curl_msnprintf`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_6e51b34b7b5738b3)
 
-  **Форма вызова:** variadic arguments require a finite typed specialization
+  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [mprintf.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L62)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_6e51b34b7b5738b3).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_6e51b34b7b5738b3).
 
 - [`net\curl_msprintf`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_33c81082a283eab3)
 
-  **Форма вызова:** variadic arguments require a finite typed specialization
+  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [mprintf.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L60)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_33c81082a283eab3).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_33c81082a283eab3).
 
 - [`net\curl_mvaprintf`](../../docs/core_catalog/bindings/net.lm2#L1710)
 
@@ -610,11 +610,11 @@
   net\curl\curl_mvaprintf(format := input_format; args := input_args)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mprintf.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L76)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b6cb9c4558a62f17).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_b6cb9c4558a62f17).
 
 - [`net\curl_mvfprintf`](../../docs/core_catalog/bindings/net.lm2#L2261)
 
@@ -624,11 +624,11 @@
   net\curl\curl_mvfprintf(fd := input_fd; format := input_format; args := input_args)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mprintf.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L67)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2c55277186ea4d38).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_2c55277186ea4d38).
 
 - [`net\curl_mvprintf`](../../docs/core_catalog/bindings/net.lm2#L1699)
 
@@ -638,11 +638,11 @@
   net\curl\curl_mvprintf(format := input_format; args := input_args)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mprintf.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L65)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b47b652328fdee2b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_b47b652328fdee2b).
 
 - [`net\curl_mvsnprintf`](../../docs/core_catalog/bindings/net.lm2#L2411)
 
@@ -652,11 +652,11 @@
   net\curl\curl_mvsnprintf(buffer := input_buffer; maxlength := input_maxlength; format := input_format; args := input_args)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mprintf.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L71)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d2cc9e88a0d69e8e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_d2cc9e88a0d69e8e).
 
 - [`net\curl_mvsprintf`](../../docs/core_catalog/bindings/net.lm2#L2395)
 
@@ -666,15 +666,15 @@
   net\curl\curl_mvsprintf(buffer := input_buffer; format := input_format; args := input_args)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mprintf.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L69)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_57feed99c313c3b5).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_57feed99c313c3b5).
 
 - [`net\curl_strequal`](../../docs/core_catalog/bindings/net.lm2#L1571)
 
-  curl_strequal() and curl_strnequal() are subject for removal in a future release
+  curl_strequal() и curl_strnequal() подлежат удалению в будущем выпуске.
 
   **Форма вызова:**
 
@@ -682,15 +682,15 @@
   net\curl\curl_strequal(s1 := input_s1; s2 := input_s2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [strequal.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/strequal.c#L75) · [curl.h:2451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2451)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_24a6fc47304e058f).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_24a6fc47304e058f).
 
 - [`net\curl_strnequal`](../../docs/core_catalog/bindings/net.lm2#L1674)
 
-  --- public function ---
+  --- общественная function ---
 
   **Форма вызова:**
 
@@ -698,11 +698,11 @@
   net\curl\curl_strnequal(s1 := input_s1; s2 := input_s2; n := input_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [strequal.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/strequal.c#L86) · [curl.h:2454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2454)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_fbbdc53a0aa06eeb).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_fbbdc53a0aa06eeb).
 
 - [`net\fread`](../../docs/core_catalog/bindings/net.lm2#L1821)
 
@@ -712,11 +712,11 @@
   net\curl\fread(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stdcheaders.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h#L29)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_0163eb10f6af60f4).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_0163eb10f6af60f4).
 
 - [`net\fwrite`](../../docs/core_catalog/bindings/net.lm2#L1746)
 
@@ -738,11 +738,11 @@
       "yourfile.bin", /* name to store the file as if successful */
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный SSH/SFTP-сервер, учётная запись и SSH-agent с поддерживаемым libssh2 ключом.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный SSH/SFTP-сервер, учётная запись и SSH-agent с ключом, поддерживаемым libssh2.
 
   Источник: [stdcheaders.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h#L30) · [sftpget.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/sftpget.c#L62)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_91398fd9669fc0ef).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_91398fd9669fc0ef).
 
 - [`net\strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L1540)
 
@@ -752,11 +752,11 @@
   net\curl\strcasecmp(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stdcheaders.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h#L32)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_1899621977d001ce).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_1899621977d001ce).
 
 - [`net\strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L1660)
 
@@ -766,11 +766,11 @@
   net\curl\strncasecmp(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stdcheaders.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h#L33)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b62ca0d2b02e9f8c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_b62ca0d2b02e9f8c).
 
 <a id="example-capi_24a6fc47304e058f"></a>
 #### Шаблон вызова: `net\curl_strequal`
@@ -819,7 +819,7 @@ Examples:
 
 - [`net\curl_easy_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2522)
 
-  curl_easy_cleanup() is the external interface to cleaning/freeing the given easy handle.
+  curl_easy_cleanup() — это внешний интерфейс для очистки/освобождения данного простого handle.
 
   **Фрагмент исходного примера:**
 
@@ -836,11 +836,11 @@ Examples:
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
 
   Источник: [easy.c:879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L879) · [easy.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L44)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_225046a52fbf3ea1).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_225046a52fbf3ea1).
 
 - [`net\curl_easy_duphandle`](../../docs/core_catalog/bindings/net.lm2#L2487)
 
@@ -852,17 +852,17 @@ Examples:
   net\curl\curl_easy_duphandle(curl := input_curl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [easy.c:997](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L997) · [easy.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L61)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_beaf9af516f52561).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_beaf9af516f52561).
 
 - [`net\curl_easy_getinfo`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_64e04b4d26bae66b)
 
   NAME curl_easy_getinfo()
 
-  **Форма вызова:** variadic arguments require a finite typed specialization
+  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   **Фрагмент исходного примера:**
 
@@ -882,15 +882,15 @@ Examples:
       fprintf(stderr, "TOTAL TIME: %" CURL_FORMAT_CURL_OFF_T
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
   Источник: [easy.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L46) · [easy.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L59)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_64e04b4d26bae66b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_64e04b4d26bae66b).
 
 - [`net\curl_easy_init`](../../docs/core_catalog/bindings/net.lm2#L2422)
 
-  curl_easy_init() is the external interface to alloc, setup and init an easy handle that is returned. If anything goes wrong, NULL is returned.
+  curl_easy_init() — это внешний интерфейс для выделения, настройки и инициализации возвращаемого простого handle. Если что-то пойдет не так, возвращается NULL.
 
   **Фрагмент исходного примера:**
 
@@ -910,11 +910,11 @@ Examples:
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
 
   Источник: [easy.c:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L364) · [easy.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L41)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_bb3a1e7def17c747).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_bb3a1e7def17c747).
 
 - [`net\curl_easy_option_by_id`](../../docs/core_catalog/bindings/net.lm2#L1505)
 
@@ -924,11 +924,11 @@ Examples:
   net\curl\curl_easy_option_by_id(id := input_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [options.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/options.h#L62)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d83f346608fa9c1c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_d83f346608fa9c1c).
 
 - [`net\curl_easy_option_by_name`](../../docs/core_catalog/bindings/net.lm2#L1559)
 
@@ -938,15 +938,15 @@ Examples:
   net\curl\curl_easy_option_by_name(name := input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [options.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/options.h#L59)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_aaf3d553857445ad).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_aaf3d553857445ad).
 
 - [`net\curl_easy_option_next`](../../docs/core_catalog/bindings/net.lm2#L1592)
 
-  Iterates over available options
+  Перебирает доступные параметры
 
   **Форма вызова:**
 
@@ -954,11 +954,11 @@ Examples:
   net\curl\curl_easy_option_next(prev := input_prev)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [easygetopt.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easygetopt.c#L64) · [options.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/options.h#L65)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_3631c6d89d8fbb87).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_3631c6d89d8fbb87).
 
 - [`net\curl_easy_pause`](../../docs/core_catalog/bindings/net.lm2#L2164)
 
@@ -970,11 +970,11 @@ Examples:
   net\curl\curl_easy_pause(curl := input_curl; action := input_action)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [easy.c:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L1181) · [curl.h:3273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3273)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ab559074f9c3151d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_ab559074f9c3151d).
 
 - [`net\curl_easy_recv`](../../docs/core_catalog/bindings/net.lm2#L2181)
 
@@ -986,11 +986,11 @@ Examples:
   net\curl\curl_easy_recv(curl := input_curl; buffer := input_buffer; buflen := input_buflen; n := input_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [easy.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L88) · [easy.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L96)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_92223f22e4fb4985).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_92223f22e4fb4985).
 
 - [`net\curl_easy_reset`](../../docs/core_catalog/bindings/net.lm2#L2528)
 
@@ -1002,11 +1002,11 @@ Examples:
   net\curl\curl_easy_reset(curl := input_curl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [easy.c:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L1138) · [easy.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L75)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_3a658951007c2916).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_3a658951007c2916).
 
 - [`net\curl_easy_send`](../../docs/core_catalog/bindings/net.lm2#L2151)
 
@@ -1018,15 +1018,15 @@ Examples:
   net\curl\curl_easy_send(curl := input_curl; buffer := input_buffer; buflen := input_buflen; n := input_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [easy.c:1367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L1367) · [easy.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L99)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b9ff88788ecc8aaf).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_b9ff88788ecc8aaf).
 
 - [`net\curl_easy_setopt`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_0aa67a0801ca23dc)
 
-  **Форма вызова:** variadic arguments require a finite typed specialization
+  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   **Фрагмент исходного примера:**
 
@@ -1046,11 +1046,11 @@ Examples:
     if(result != CURLE_OK)
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
 
   Источник: [easy.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L42) · [http-post.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/http-post.c#L47)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_0aa67a0801ca23dc).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_0aa67a0801ca23dc).
 
 - [`net\curl_easy_ssls_export`](../../docs/core_catalog/bindings/net.lm2#L2215)
 
@@ -1062,11 +1062,11 @@ Examples:
   net\curl\curl_easy_ssls_export(curl := input_curl; export_fn := input_export_fn; userptr := input_userptr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [curl.h:3322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3322) · [curl.h:3332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3332)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_fbe67489847645ac).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_fbe67489847645ac).
 
 - [`net\curl_easy_ssls_import`](../../docs/core_catalog/bindings/net.lm2#L2060)
 
@@ -1078,11 +1078,11 @@ Examples:
   net\curl\curl_easy_ssls_import(curl := input_curl; session_key := input_session_key; shmac := input_shmac; shmac_len := input_shmac_len; sdata := input_sdata; sdata_len := input_sdata_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [curl.h:3293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3293) · [curl.h:3301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3301)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b214fdcd95bfb5d9).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_b214fdcd95bfb5d9).
 
 - [`net\curl_easy_strerror`](../../docs/core_catalog/bindings/net.lm2#L1495)
 
@@ -1106,11 +1106,11 @@ Examples:
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
 
   Источник: [curl.h:3251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3251) · [curl.h:3260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3260)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2f7fae68b63fb233).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_2f7fae68b63fb233).
 
 - [`net\curl_easy_upkeep`](../../docs/core_catalog/bindings/net.lm2#L2503)
 
@@ -1122,11 +1122,11 @@ Examples:
   net\curl\curl_easy_upkeep(curl := input_curl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [easy.c:1393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L1393) · [easy.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L110)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_e4c4e2223f807aab).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_e4c4e2223f807aab).
 
 ### URL и заголовки
 
@@ -1149,15 +1149,15 @@ Examples:
   net\curl\curl_easy_escape(curl := input_curl; string := input_string; length := input_length)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [escape.c:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/escape.c#L153) · [curl.h:2719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2719)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d906f296f48c763b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_d906f296f48c763b).
 
 - [`net\curl_easy_header`](../../docs/core_catalog/bindings/net.lm2#L2113)
 
-  public API
+  общедоступный API
 
   **Фрагмент исходного примера:**
 
@@ -1177,15 +1177,15 @@ Examples:
     struct curl_header *prev = NULL;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
   Источник: [headers.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/headers.c#L55) · [header.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/header.h#L58)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d0c2ec1b38c6544e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_d0c2ec1b38c6544e).
 
 - [`net\curl_easy_nextheader`](../../docs/core_catalog/bindings/net.lm2#L2247)
 
-  public API
+  общедоступный API
 
   **Фрагмент исходного примера:**
 
@@ -1205,11 +1205,11 @@ Examples:
   curl_easy_cleanup(curl);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
   Источник: [headers.c:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/headers.c#L217) · [header.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/header.h#L65)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2a234657cd441322).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_2a234657cd441322).
 
 - [`net\curl_easy_unescape`](../../docs/core_catalog/bindings/net.lm2#L2092)
 
@@ -1221,15 +1221,15 @@ Examples:
   net\curl\curl_easy_unescape(curl := input_curl; string := input_string; inlength := input_inlength; outlength := input_outlength)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [escape.c:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/escape.c#L305) · [curl.h:2736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2736)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_31b6df92ceabde26).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_31b6df92ceabde26).
 
 - [`net\curl_escape`](../../docs/core_catalog/bindings/net.lm2#L1723)
 
-  the previous version:
+  предыдущая версия:
 
   **Форма вызова:**
 
@@ -1237,15 +1237,15 @@ Examples:
   net\curl\curl_escape(string := input_string; length := input_length)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [escape.c:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/escape.c#L35) · [curl.h:2732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2732)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_da64c0f3926c796e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_da64c0f3926c796e).
 
 - [`net\curl_pushheader_byname`](../../docs/core_catalog/bindings/net.lm2#L1759)
 
-  push header access function. Only to be used from within the push callback
+  function доступа к заголовку push. Используется только из callback push
 
   **Форма вызова:**
 
@@ -1253,11 +1253,11 @@ Examples:
   net\curl\curl_pushheader_byname(h := input_h; name := input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [http2.c:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/http2.c#L693) · [multi.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L513)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_3f88402d7ade763e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_3f88402d7ade763e).
 
 - [`net\curl_pushheader_bynum`](../../docs/core_catalog/bindings/net.lm2#L1771)
 
@@ -1267,11 +1267,11 @@ Examples:
   net\curl\curl_pushheader_bynum(h := input_h; num := input_num)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [multi.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L511)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_51bbd504ea7aa380).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_51bbd504ea7aa380).
 
 - [`net\curl_slist_append`](../../docs/core_catalog/bindings/net.lm2#L1784)
 
@@ -1295,11 +1295,11 @@ Examples:
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Локальный HTTP-сервер либо заменённый адрес localhost.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Локальный HTTP-сервер либо заменённый адрес localhost.
 
   Источник: [slist.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/slist.c#L78) · [curl.h:2870](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2870)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_77ed6ee7f7815598).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_77ed6ee7f7815598).
 
 - [`net\curl_slist_free_all`](../../docs/core_catalog/bindings/net.lm2#L1602)
 
@@ -1320,15 +1320,15 @@ Examples:
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Локальный HTTP-сервер либо заменённый адрес localhost.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Локальный HTTP-сервер либо заменённый адрес localhost.
 
   Источник: [slist.c:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/slist.c#L123) · [curl.h:2881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2881)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_92dbb5fb8e17cde2).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_92dbb5fb8e17cde2).
 
 - [`net\curl_unescape`](../../docs/core_catalog/bindings/net.lm2#L1730)
 
-  the previous version
+  предыдущая версия
 
   **Форма вызова:**
 
@@ -1336,15 +1336,15 @@ Examples:
   net\curl\curl_unescape(string := input_string; length := input_length)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [escape.c:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/escape.c#L41) · [curl.h:2752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2752)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_9c8f34182d0750e1).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_9c8f34182d0750e1).
 
 - [`net\curl_url`](../../docs/core_catalog/bindings/net.lm2#L2449)
 
-  curl_url() creates a new CURLU handle and returns a pointer to it. Must be freed with curl_url_cleanup().
+  curl_url() создает новый handle CURLU и возвращает pointer на него. Должен быть освобожден с помощью curl_url_cleanup().
 
   **Фрагмент исходного примера:**
 
@@ -1364,15 +1364,15 @@ Examples:
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
   Источник: [urlapi.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L110) · [urlapi.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L114)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_c6d8a63c6aafabe5).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_c6d8a63c6aafabe5).
 
 - [`net\curl_url_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2589)
 
-  curl_url_cleanup() frees the CURLU handle and related resources used for the URL parsing. It does not free strings previously returned with the URL API.
+  curl_url_cleanup() освобождает handle CURLU и связанные с ним ресурсы, используемые для анализа URL. Он не освобождает string, ранее возвращенные с помощью URL API..
 
   **Фрагмент исходного примера:**
 
@@ -1389,15 +1389,15 @@ Examples:
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
   Источник: [urlapi.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L116) · [urlapi.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L121)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_4c6a748e9b425ef1).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_4c6a748e9b425ef1).
 
 - [`net\curl_url_dup`](../../docs/core_catalog/bindings/net.lm2#L1528)
 
-  curl_url_dup() duplicates a CURLU handle and returns a new copy. The new handle must also be freed with curl_url_cleanup().
+  curl_url_dup() дублирует handle CURLU и возвращает новую копию. Новый handle также необходимо освободить с помощью curl_url_cleanup().
 
   **Форма вызова:**
 
@@ -1405,15 +1405,15 @@ Examples:
   net\curl\curl_url_dup(in := input_in)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [urlapi.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L123) · [urlapi.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L127)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d77164632747734a).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_d77164632747734a).
 
 - [`net\curl_url_get`](../../docs/core_catalog/bindings/net.lm2#L1646)
 
-  curl_url_get() extracts a specific part of the URL from a CURLU handle. Returns error code. The returned pointer MUST be freed with curl_free() afterwards.
+  curl_url_get() извлекает определенную часть URL из handle CURLU. Возвращает error code. Возвращенный pointer впоследствии необходимо освободить с помощью curl_free().
 
   **Форма вызова:**
 
@@ -1421,15 +1421,15 @@ Examples:
   net\curl\curl_url_get(u := input_u; what := input_what; part := input_part; flags := input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [urlapi.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L129) · [urlapi.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L134)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_9361f87c1683fde4).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_9361f87c1683fde4).
 
 - [`net\curl_url_set`](../../docs/core_catalog/bindings/net.lm2#L2039)
 
-  curl_url_set() sets a specific part of the URL in a CURLU handle. Returns error code. The passed in string is copied. Passing a NULL instead of a part string, clears that part.
+  curl_url_set() устанавливает определенную часть URL в handle CURLU. Возвращает error code. Переданная string копируется. Передача NULL вместо string части очищает эту часть.
 
   **Фрагмент исходного примера:**
 
@@ -1449,15 +1449,15 @@ Examples:
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
   Источник: [urlapi.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L137) · [urlapi.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L142)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f5e5d0ca05df4fe6).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_f5e5d0ca05df4fe6).
 
 - [`net\curl_url_strerror`](../../docs/core_catalog/bindings/net.lm2#L1484)
 
-  curl_url_strerror() turns a CURLUcode value into the equivalent human readable error string. This is useful for printing meaningful error messages.
+  curl_url_strerror() превращает значение CURLUcode в эквивалентную удобочитаемую string ошибки. Это полезно для печати значимых сообщений об ошибках.
 
   **Фрагмент исходного примера:**
 
@@ -1477,17 +1477,17 @@ Examples:
     /* set urlp to use as working URL */
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
   Источник: [urlapi.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L145) · [urlapi.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L150)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f8fddac1b197a527).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_f8fddac1b197a527).
 
 - [`net\pbuf_add_header`](../../docs/core_catalog/bindings/net.lm2#L19096)
 
-  Adjusts the payload pointer to reveal headers in the payload.
+  Корректирует pointer payload для отображения заголовков в payload.
 
-  **Результат:** non-zero on failure, zero on success.
+  **Результат:** ненулевое значение в случае неудачи, ноль в случае успеха.
 
   **Форма вызова:**
 
@@ -1495,15 +1495,15 @@ Examples:
   net\lwip\pbuf_add_header(p := input_p; header_size_increment := input_header_size_increment)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:535](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L535) · [pbuf.h:288](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L288)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_3673f12eb7816299).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_3673f12eb7816299).
 
 - [`net\pbuf_add_header_force`](../../docs/core_catalog/bindings/net.lm2#L19104)
 
-  Same as `pbuf_add_header` but does not check if 'header_size > 0' is allowed. This is used internally only, to allow PBUF_REF for RX.
+  То же, что `pbuf_add_header`, но не проверяет, разрешено ли «header_size > 0». Это используется только для внутреннего использования, чтобы разрешить PBUF_REF для RX.
 
   **Форма вызова:**
 
@@ -1511,17 +1511,17 @@ Examples:
   net\lwip\pbuf_add_header_force(p := input_p; header_size_increment := input_header_size_increment)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:561](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L561) · [pbuf.h:289](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L289)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f8a1dfc1fd2cd4bb).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f8a1dfc1fd2cd4bb).
 
 - [`net\pbuf_free_header`](../../docs/core_catalog/bindings/net.lm2#L18874)
 
-  Similar to pbuf_header(-size) but de-refs header pbufs for (size >= p->len)
+  Аналогично pbuf_header(-size), но удаляет ссылку на заголовок pbufs для (размер >= p->len)
 
-  **Результат:** the new head pbuf
+  **Результат:** новая голова, пбуф
 
   **Форма вызова:**
 
@@ -1529,17 +1529,17 @@ Examples:
   net\lwip\pbuf_free_header(q := input_q; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:666](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L666) · [pbuf.h:291](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L291)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_fa7f683291442755).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_fa7f683291442755).
 
 - [`net\pbuf_header`](../../docs/core_catalog/bindings/net.lm2#L18839)
 
-  Adjusts the payload pointer to hide or reveal headers in the payload.
+  Настраивает pointer payload, чтобы скрыть или показать заголовки в payload.
 
-  **Результат:** non-zero on failure, zero on success.
+  **Результат:** ненулевое значение в случае неудачи, ноль в случае успеха.
 
   **Форма вызова:**
 
@@ -1547,15 +1547,15 @@ Examples:
   net\lwip\pbuf_header(p := input_p; header_size := input_header_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:630](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L630) · [pbuf.h:286](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L286)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_893076b6f59346b4).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_893076b6f59346b4).
 
 - [`net\pbuf_header_force`](../../docs/core_catalog/bindings/net.lm2#L18847)
 
-  Same as pbuf_header but does not check if 'header_size > 0' is allowed. This is used internally only, to allow PBUF_REF for RX.
+  То же, что pbuf_header, но не проверяет, разрешено ли «header_size > 0». Это используется только для внутреннего использования, чтобы разрешить PBUF_REF для RX.
 
   **Форма вызова:**
 
@@ -1563,17 +1563,17 @@ Examples:
   net\lwip\pbuf_header_force(p := input_p; header_size := input_header_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:656](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L656) · [pbuf.h:287](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L287)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5c1d7fd536950af0).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5c1d7fd536950af0).
 
 - [`net\pbuf_remove_header`](../../docs/core_catalog/bindings/net.lm2#L19118)
 
-  Adjusts the payload pointer to hide headers in the payload.
+  Настраивает pointer payload, чтобы скрыть заголовки в payload.
 
-  **Результат:** non-zero on failure, zero on success.
+  **Результат:** ненулевое значение в случае неудачи, ноль в случае успеха.
 
   **Форма вызова:**
 
@@ -1581,11 +1581,11 @@ Examples:
   net\lwip\pbuf_remove_header(p := input_p; header_size := input_header_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pbuf.c:571](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L571) · [pbuf.h:290](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L290)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_3ad1a9c7b5b5781c).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_3ad1a9c7b5b5781c).
 
 ### Тело запроса и multipart
 
@@ -1600,7 +1600,7 @@ Examples:
 
 - [`net\curl_easy_perform`](../../docs/core_catalog/bindings/net.lm2#L2497)
 
-  curl_easy_perform() is the external interface that performs a blocking transfer as previously setup.
+  curl_easy_perform() — это внешний интерфейс, который выполняет блокирующую передачу, как было настроено ранее.
 
   **Фрагмент исходного примера:**
 
@@ -1620,39 +1620,39 @@ Examples:
   curl_easy_cleanup(curl);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
 
   Источник: [easy.c:845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L845) · [easy.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L43)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_e6f36bbff10761af).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_e6f36bbff10761af).
 
 - [`net\curl_formadd`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d7429ac70a754f82)
 
-  **Форма вызова:** variadic arguments require a finite typed specialization; the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.; Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [curl.h:2662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2662)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d7429ac70a754f82).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_d7429ac70a754f82).
 
 - [`net\curl_formfree`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ca5c02049f0b8508)
 
-  curl_formfree() is an external function to free up a whole form post chain
+  curl_formfree() — это внешняя function, позволяющая освободить всю цепочку сообщений формы.
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [formdata.c:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/formdata.c#L667) · [curl.h:2698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2698)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ca5c02049f0b8508).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_ca5c02049f0b8508).
 
 - [`net\curl_formget`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_5d96da4dee86cf7b)
 
-  curl_formget() Serialize a curl_httppost struct. Returns 0 on success.
+  curl_formget() Сериализуйте структуру curl_httppost. В случае успеха возвращает 0.
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [formdata.c:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/formdata.c#L626) · [curl.h:2688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2688)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_5d96da4dee86cf7b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_5d96da4dee86cf7b).
 
 - [`net\curl_mime_addpart`](../../docs/core_catalog/bindings/net.lm2#L2600)
 
@@ -1664,11 +1664,11 @@ Examples:
   net\curl\curl_mime_addpart(mime := input_mime)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mime.c:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1277) · [curl.h:2482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2482)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_9b1e48e1140819a7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_9b1e48e1140819a7).
 
 - [`net\curl_mime_data`](../../docs/core_catalog/bindings/net.lm2#L2353)
 
@@ -1680,11 +1680,11 @@ Examples:
   net\curl\curl_mime_data(part := input_part; data := input_data; datasize := input_datasize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mime.c:1336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1336) · [curl.h:2530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2530)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_6cc3058b3d13ee35).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_6cc3058b3d13ee35).
 
 - [`net\curl_mime_data_cb`](../../docs/core_catalog/bindings/net.lm2#L2282)
 
@@ -1696,11 +1696,11 @@ Examples:
   net\curl\curl_mime_data_cb(part := input_part; datasize := input_datasize; readfunc := input_readfunc; seekfunc := input_seekfunc; freefunc := input_freefunc; arg := input_arg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mime.c:1478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1478) · [curl.h:2550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2550)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_91ae41d0baab0760).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_91ae41d0baab0760).
 
 - [`net\curl_mime_encoder`](../../docs/core_catalog/bindings/net.lm2#L2295)
 
@@ -1712,11 +1712,11 @@ Examples:
   net\curl\curl_mime_encoder(part := input_part; encoding := input_encoding)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mime.c:1437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1437) · [curl.h:2520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2520)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_930fa55d6f440a7f).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_930fa55d6f440a7f).
 
 - [`net\curl_mime_filedata`](../../docs/core_catalog/bindings/net.lm2#L2307)
 
@@ -1728,11 +1728,11 @@ Examples:
   net\curl\curl_mime_filedata(part := input_part; filename := input_filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mime.c:1363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1363) · [curl.h:2540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2540)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_09ee675dbb504652).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_09ee675dbb504652).
 
 - [`net\curl_mime_filename`](../../docs/core_catalog/bindings/net.lm2#L2314)
 
@@ -1744,11 +1744,11 @@ Examples:
   net\curl\curl_mime_filename(part := input_part; filename := input_filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mime.c:1319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1319) · [curl.h:2501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2501)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_702a710aae35a2f4).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_702a710aae35a2f4).
 
 - [`net\curl_mime_free`](../../docs/core_catalog/bindings/net.lm2#L2609)
 
@@ -1760,11 +1760,11 @@ Examples:
   net\curl\curl_mime_free(mime := input_mime)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mime.c:1093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1093) · [curl.h:2473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2473)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b481787d032f339a).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_b481787d032f339a).
 
 - [`net\curl_mime_headers`](../../docs/core_catalog/bindings/net.lm2#L2368)
 
@@ -1776,11 +1776,11 @@ Examples:
   net\curl\curl_mime_headers(part := input_part; headers := input_headers; take_ownership := input_take_ownership)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mime.c:1460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1460) · [curl.h:2573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2573)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_830f31febd312f8f).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_830f31febd312f8f).
 
 - [`net\curl_mime_init`](../../docs/core_catalog/bindings/net.lm2#L2538)
 
@@ -1792,11 +1792,11 @@ Examples:
   net\curl\curl_mime_init(easy := input_easy)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mime.c:2233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L2233) · [curl.h:2463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2463)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_3632f1ce8af6a479).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_3632f1ce8af6a479).
 
 - [`net\curl_mime_name`](../../docs/core_catalog/bindings/net.lm2#L2338)
 
@@ -1808,11 +1808,11 @@ Examples:
   net\curl\curl_mime_name(part := input_part; name := input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mime.c:1302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1302) · [curl.h:2492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2492)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_e64a5792f2125256).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_e64a5792f2125256).
 
 - [`net\curl_mime_subparts`](../../docs/core_catalog/bindings/net.lm2#L2381)
 
@@ -1824,11 +1824,11 @@ Examples:
   net\curl\curl_mime_subparts(part := input_part; subparts := input_subparts)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [curl.h:2564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2564) · [curl.h:2571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2571)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_af47510b16345f1c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_af47510b16345f1c).
 
 - [`net\curl_mime_type`](../../docs/core_catalog/bindings/net.lm2#L2326)
 
@@ -1840,11 +1840,11 @@ Examples:
   net\curl\curl_mime_type(part := input_part; mimetype := input_mimetype)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mime.c:1411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1411) · [curl.h:2511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2511)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_09eb18e37e6575a5).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_09eb18e37e6575a5).
 
 ### Завершение и освобождение
 
@@ -1862,11 +1862,11 @@ Examples:
   net\curl\curl_free(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [escape.c:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/escape.c#L336) · [curl.h:2756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2756)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_570104005b07b024).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_570104005b07b024).
 
 ### Подготовка и сброс состояния
 
@@ -1895,11 +1895,11 @@ Examples:
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
 
   Источник: [easy.c:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L286) · [curl.h:2799](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2799)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_393d7668044fb391).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_393d7668044fb391).
 
 - [`net\curl_global_init`](../../docs/core_catalog/bindings/net.lm2#L1613)
 
@@ -1923,11 +1923,11 @@ Examples:
       /* First set the URL that is about to receive our POST. This URL can
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
 
   Источник: [easy.c:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L229) · [curl.h:2766](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2766)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_0f3b55fc07f96b64).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_0f3b55fc07f96b64).
 
 - [`net\curl_global_init_mem`](../../docs/core_catalog/bindings/net.lm2#L1805)
 
@@ -1939,15 +1939,15 @@ Examples:
   net\curl\curl_global_init_mem(flags := input_flags; m := input_m; f := input_f; r := input_r; s := input_s; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [easy.c:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L245) · [curl.h:2779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2779)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_963668ef3b257294).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_963668ef3b257294).
 
 - [`net\curl_global_sslset`](../../docs/core_catalog/bindings/net.lm2#L1628)
 
-  curl_global_sslset() globally initializes the SSL backend to use.
+  curl_global_sslset() глобально инициализирует используемый бэкэнд SSL.
 
   **Форма вызова:**
 
@@ -1955,11 +1955,11 @@ Examples:
   net\curl\curl_global_sslset(id := input_id; name := input_name; avail := input_avail)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [easy.c:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L347) · [curl.h:2867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2867)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_a4f0df4269109bcd).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_a4f0df4269109bcd).
 
 - [`net\curl_global_trace`](../../docs/core_catalog/bindings/net.lm2#L1550)
 
@@ -1971,11 +1971,11 @@ Examples:
   net\curl\curl_global_trace(config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [easy.c:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L327) · [curl.h:2809](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2809)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_9b1e58ae188d4e29).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_9b1e58ae188d4e29).
 
 - [`net\curl_version`](../../docs/core_catalog/bindings/net.lm2#L2458)
 
@@ -1987,11 +1987,11 @@ Examples:
   net\curl\curl_version()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [version.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/version.c#L130) · [curl.h:2710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2710)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_73b66e32017748d9).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_73b66e32017748d9).
 
 - [`net\curl_version_info`](../../docs/core_catalog/bindings/net.lm2#L1516)
 
@@ -2003,11 +2003,11 @@ Examples:
   net\curl\curl_version_info(stamp := input_stamp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [curl.h:3241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3241) · [curl.h:3249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3249)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_8de366afb6fc7876).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_8de366afb6fc7876).
 
 ### Несколько передач: multi
 
@@ -2023,9 +2023,9 @@ Multi объединяет передачи и сообщает, когда им
 
 - [`net\curl_multi_add_handle`](../../docs/core_catalog/bindings/net.lm2#L1932)
 
-  Name: curl_multi_add_handle()
+  Имя: curl_multi_add_handle()
 
-  **Результат:** CURLMcode type, general multi error code.
+  **Результат:** type CURLMcode, общий код нескольких ошибок.
 
   **Фрагмент исходного примера:**
 
@@ -2045,17 +2045,17 @@ Multi объединяет передачи и сообщает, когда им
         mresult = curl_multi_poll(multi, NULL, 0, 1000, NULL);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
   Источник: [multi.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L128) · [multi.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L135)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_6221abd410beecac).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_6221abd410beecac).
 
 - [`net\curl_multi_assign`](../../docs/core_catalog/bindings/net.lm2#L1869)
 
-  Name: curl_multi_assign()
+  Имя: curl_multi_assign()
 
-  **Результат:** CURLM error code.
+  **Результат:** error code CURLM.
 
   **Форма вызова:**
 
@@ -2063,17 +2063,17 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_multi_assign(m := input_m; sockfd := input_sockfd; sockp := input_sockp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [multi.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L441) · [multi.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L450)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cb05bf14aa944f2f).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_cb05bf14aa944f2f).
 
 - [`net\curl_multi_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2550)
 
-  Name: curl_multi_cleanup()
+  Имя: curl_multi_cleanup()
 
-  **Результат:** CURLMcode type, general multi error code.
+  **Результат:** type CURLMcode, общий код нескольких ошибок.
 
   **Фрагмент исходного примера:**
 
@@ -2093,17 +2093,17 @@ Multi объединяет передачи и сообщает, когда им
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
   Источник: [multi.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L219) · [multi.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L229)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2b628589caaae459).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_2b628589caaae459).
 
 - [`net\curl_multi_fdset`](../../docs/core_catalog/bindings/net.lm2#L1960)
 
-  Name: curl_multi_fdset()
+  Имя: curl_multi_fdset()
 
-  **Результат:** CURLMcode type, general multi error code.
+  **Результат:** type CURLMcode, общий код нескольких ошибок.
 
   **Форма вызова:**
 
@@ -2111,17 +2111,17 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_multi_fdset(m := input_m; read_fd_set := input_read_fd_set; write_fd_set := input_write_fd_set; exc_fd_set := input_exc_fd_set; max_fd := input_max_fd)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [multi.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L148) · [multi.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L157)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_6894d80b99b9bf51).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_6894d80b99b9bf51).
 
 - [`net\curl_multi_get_handles`](../../docs/core_catalog/bindings/net.lm2#L2568)
 
-  Name: curl_multi_get_handles()
+  Имя: curl_multi_get_handles()
 
-  **Результат:** NULL on failure, otherwise a CURL **array pointer
+  **Результат:** NULL при ошибке; иначе — pointer типа CURL ** на array.
 
   **Форма вызова:**
 
@@ -2129,17 +2129,17 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_multi_get_handles(m := input_m)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [multi.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L453) · [multi.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L463)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_8a04cab82b5f6cf5).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_8a04cab82b5f6cf5).
 
 - [`net\curl_multi_get_offt`](../../docs/core_catalog/bindings/net.lm2#L1837)
 
-  Name: curl_multi_get_offt()
+  Имя: curl_multi_get_offt()
 
-  **Результат:** CULRM_OK or error when value could not be obtained.
+  **Результат:** CULRM_OK или ошибка, когда значение невозможно получить.
 
   **Форма вызова:**
 
@@ -2147,20 +2147,17 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_multi_get_offt(m := input_m; info := input_info; pvalue := input_pvalue)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [multi.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L485) · [multi.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L492)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_76cacf19caab702f).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_76cacf19caab702f).
 
 - [`net\curl_multi_info_read`](../../docs/core_catalog/bindings/net.lm2#L1989)
 
-  Name: curl_multi_info_read()
+  Имя: curl_multi_info_read()
 
-  **Результат:** A pointer to a filled-in struct, or NULL if it failed or ran out
-  of structs. It also writes the number of messages left in the
-  queue (after this read) in the integer the second argument points
-  to.
+  **Результат:** pointer на заполненную структуру или NULL, если она не удалась или структуры закончились. Он также записывает количество сообщений, оставшихся в queue (после этого чтения) в виде integer, на которое указывает второй argument.
 
   **Форма вызова:**
 
@@ -2168,17 +2165,17 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_multi_info_read(m := input_m; msgs_in_queue := input_msgs_in_queue)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [multi.c:3087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/multi.c#L3087) · [multi.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L231)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_4f4cb555673f7a53).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_4f4cb555673f7a53).
 
 - [`net\curl_multi_init`](../../docs/core_catalog/bindings/net.lm2#L2432)
 
-  Name: curl_multi_init()
+  Имя: curl_multi_init()
 
-  **Результат:** a new CURLM handle to use in all 'curl_multi' functions.
+  **Результат:** новый handle CURLM для использования во всех function 'curl_multi'.
 
   **Фрагмент исходного примера:**
 
@@ -2198,11 +2195,11 @@ Multi объединяет передачи и сообщает, когда им
       CURLMcode mresult = curl_multi_perform(multi, &still_running);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
   Источник: [multi.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L119) · [multi.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L126)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_75f95689eb694736).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_75f95689eb694736).
 
 - [`net\curl_multi_notify_disable`](../../docs/core_catalog/bindings/net.lm2#L2015)
 
@@ -2212,11 +2209,11 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_multi_notify_disable(m := input_m; notification := input_notification)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [multi.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L551)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cbe9e8522921dcf7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_cbe9e8522921dcf7).
 
 - [`net\curl_multi_notify_enable`](../../docs/core_catalog/bindings/net.lm2#L2021)
 
@@ -2226,20 +2223,17 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_multi_notify_enable(m := input_m; notification := input_notification)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [multi.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L554)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_c0f53e28574d6bb9).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_c0f53e28574d6bb9).
 
 - [`net\curl_multi_perform`](../../docs/core_catalog/bindings/net.lm2#L2003)
 
-  Name: curl_multi_perform()
+  Имя: curl_multi_perform()
 
-  **Результат:** CURLMcode type, general multi error code. *NOTE* that this only
-  returns errors etc regarding the whole multi stack. There might
-  still have occurred problems on individual transfers even when
-  this returns OK.
+  **Результат:** type CURLMcode, общий код нескольких ошибок. *обратите внимание*, что это возвращает только ошибки и т.д., касающиеся всего мультистека. Проблемы при отдельных передачах все равно могли возникнуть, даже если возвращается OK.
 
   **Фрагмент исходного примера:**
 
@@ -2259,17 +2253,17 @@ Multi объединяет передачи и сообщает, когда им
       fprintf(stderr, "curl_multi_poll() failed, code %d.\n",
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
   Источник: [multi.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L200) · [multi.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L216)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_eaefb387b512de84).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_eaefb387b512de84).
 
 - [`net\curl_multi_poll`](../../docs/core_catalog/bindings/net.lm2#L1889)
 
-  Name: curl_multi_poll()
+  Имя: curl_multi_poll()
 
-  **Результат:** CURLMcode type, general multi error code.
+  **Результат:** type CURLMcode, общий код нескольких ошибок.
 
   **Фрагмент исходного примера:**
 
@@ -2289,17 +2283,17 @@ Multi объединяет передачи и сообщает, когда им
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
   Источник: [multi.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L177) · [multi.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L185)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d0627e579b718477).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_d0627e579b718477).
 
 - [`net\curl_multi_remove_handle`](../../docs/core_catalog/bindings/net.lm2#L1940)
 
-  Name: curl_multi_remove_handle()
+  Имя: curl_multi_remove_handle()
 
-  **Результат:** CURLMcode type, general multi error code.
+  **Результат:** type CURLMcode, общий код нескольких ошибок.
 
   **Фрагмент исходного примера:**
 
@@ -2319,33 +2313,33 @@ Multi объединяет передачи и сообщает, когда им
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
   Источник: [multi.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L138) · [multi.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L145)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_834406933edd29b2).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_834406933edd29b2).
 
 - [`net\curl_multi_setopt`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_e68ae901e3f85f95)
 
-  Name: curl_multi_setopt()
+  Имя: curl_multi_setopt()
 
-  **Результат:** CURLM error code.
+  **Результат:** error code CURLM.
 
-  **Форма вызова:** variadic arguments require a finite typed specialization
+  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [multi.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L431) · [multi.h:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L438)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_e68ae901e3f85f95).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_e68ae901e3f85f95).
 
 - [`net\curl_multi_socket`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_dcd9e803d8780000)
 
-  we define curl_multi_socket() in the public multi.h header
+  мы определяем curl_multi_socket() в общедоступном заголовке multi.h
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [multi.c:3461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/multi.c#L3461) · [multi.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L317)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_dcd9e803d8780000).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_dcd9e803d8780000).
 
 - [`net\curl_multi_socket_action`](../../docs/core_catalog/bindings/net.lm2#L1853)
 
@@ -2355,25 +2349,25 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_multi_socket_action(m := input_m; s := input_s; ev_bitmask := input_ev_bitmask; running_handles := input_running_handles)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [multi.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L319)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_522636ed3c383508).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_522636ed3c383508).
 
 - [`net\curl_multi_socket_all`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2f751f4889c267db)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [multi.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L325)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2f751f4889c267db).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_2f751f4889c267db).
 
 - [`net\curl_multi_strerror`](../../docs/core_catalog/bindings/net.lm2#L1461)
 
-  Name: curl_multi_strerror()
+  Имя: curl_multi_strerror()
 
-  **Результат:** A pointer to a null-terminated error message.
+  **Результат:** pointer на сообщение об ошибке, завершающееся нулем.
 
   **Форма вызова:**
 
@@ -2381,17 +2375,17 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_multi_strerror(error := input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [multi.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L262) · [multi.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L271)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_27f1032fcae3c447).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_27f1032fcae3c447).
 
 - [`net\curl_multi_timeout`](../../docs/core_catalog/bindings/net.lm2#L1974)
 
-  Name: curl_multi_timeout()
+  Имя: curl_multi_timeout()
 
-  **Результат:** CURLM error code.
+  **Результат:** error code CURLM.
 
   **Форма вызова:**
 
@@ -2399,17 +2393,17 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_multi_timeout(m := input_m; timeout_ms := input_timeout_ms)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [multi.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L334) · [multi.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L343)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_5ce1f93c1fee37d8).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_5ce1f93c1fee37d8).
 
 - [`net\curl_multi_wait`](../../docs/core_catalog/bindings/net.lm2#L1900)
 
-  Name: curl_multi_wait()
+  Имя: curl_multi_wait()
 
-  **Результат:** CURLMcode type, general multi error code.
+  **Результат:** type CURLMcode, общий код нескольких ошибок.
 
   **Форма вызова:**
 
@@ -2417,17 +2411,17 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_multi_wait(m := input_m; extra_fds := input_extra_fds; extra_nfds := input_extra_nfds; timeout_ms := input_timeout_ms; ret := input_ret)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [multi.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L163) · [multi.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L171)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ba9e42482d3e61cd).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_ba9e42482d3e61cd).
 
 - [`net\curl_multi_waitfds`](../../docs/core_catalog/bindings/net.lm2#L1918)
 
-  Name: curl_multi_waitfds()
+  Имя: curl_multi_waitfds()
 
-  **Результат:** CURLMcode type, general multi error code.
+  **Результат:** type CURLMcode, общий код нескольких ошибок.
 
   **Форма вызова:**
 
@@ -2435,17 +2429,17 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_multi_waitfds(m := input_m; ufds := input_ufds; size := input_size; fd_count := input_fd_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [multi.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L522) · [multi.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L531)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b5834e5ab3ef66e6).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_b5834e5ab3ef66e6).
 
 - [`net\curl_multi_wakeup`](../../docs/core_catalog/bindings/net.lm2#L2557)
 
-  Name: curl_multi_wakeup()
+  Имя: curl_multi_wakeup()
 
-  **Результат:** CURLMcode type, general multi error code.
+  **Результат:** type CURLMcode, общий код нескольких ошибок.
 
   **Форма вызова:**
 
@@ -2453,11 +2447,11 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_multi_wakeup(m := input_m)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [multi.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L191) · [multi.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L198)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_469c91b150b07d33).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_469c91b150b07d33).
 
 ### Общие данные передач
 
@@ -2473,11 +2467,11 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_share_cleanup(sh := input_sh)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [curl.h:3111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3111)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_688125b227f6fc79).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_688125b227f6fc79).
 
 - [`net\curl_share_init`](../../docs/core_catalog/bindings/net.lm2#L2440)
 
@@ -2487,19 +2481,19 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_share_init()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [curl.h:3109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3109)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d160282d49209f43).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_d160282d49209f43).
 
 - [`net\curl_share_setopt`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_81698f100422a8a8)
 
-  **Форма вызова:** variadic arguments require a finite typed specialization
+  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [curl.h:3110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3110)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_81698f100422a8a8).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_81698f100422a8a8).
 
 - [`net\curl_share_strerror`](../../docs/core_catalog/bindings/net.lm2#L1472)
 
@@ -2511,11 +2505,11 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_share_strerror(error := input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [curl.h:3262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3262) · [curl.h:3271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3271)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_1696662a194137b0).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_1696662a194137b0).
 
 ### Передача и приём данных
 
@@ -2528,7 +2522,7 @@ Multi объединяет передачи и сообщает, когда им
 
 - [`net\curl_ws_meta`](../../docs/core_catalog/bindings/net.lm2#L2513)
 
-  bits for the CURLOPT_WS_OPTIONS bitmask:
+  bit для bitmask CURLOPT_WS_OPTIONS:
 
   **Форма вызова:**
 
@@ -2536,11 +2530,11 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_ws_meta(curl := input_curl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [websockets.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L88) · [websockets.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L92)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_c968663621a573d8).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_c968663621a573d8).
 
 - [`net\curl_ws_recv`](../../docs/core_catalog/bindings/net.lm2#L2200)
 
@@ -2552,11 +2546,11 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_ws_recv(curl := input_curl; buffer := input_buffer; buflen := input_buflen; recv := input_recv; metap := input_metap)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [websockets.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L47) · [websockets.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L55)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_7269e28ba48a2bf5).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_7269e28ba48a2bf5).
 
 - [`net\curl_ws_send`](../../docs/core_catalog/bindings/net.lm2#L2134)
 
@@ -2568,11 +2562,11 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_ws_send(curl := input_curl; buffer_arg := input_buffer_arg; buflen := input_buflen; sent := input_sent; fragsize := input_fragsize; flags := input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [websockets.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L62) · [websockets.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L70)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_bf206ba5de51853b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_bf206ba5de51853b).
 
 - [`net\curl_ws_start_frame`](../../docs/core_catalog/bindings/net.lm2#L2230)
 
@@ -2584,10 +2578,10 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_ws_start_frame(curl := input_curl; flags := input_flags; frame_len := input_frame_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [websockets.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L75) · [websockets.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L84)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_9583a41df0c18242).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_9583a41df0c18242).
 
 [Все группы операторов](../operators.ru.md) · [Сетевые операции](net.ru.md)

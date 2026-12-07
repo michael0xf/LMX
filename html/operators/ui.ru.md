@@ -60,9 +60,9 @@
 
 - [`ui\GetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L9637)
 
-  Get the current assertion handler.
+  Получите текущий обработчик утверждений.
 
-  **Результат:** the SDL_AssertionHandler that is called when an assert triggers.
+  **Результат:** SDL_AssertionHandler, который вызывается, когда срабатывает утверждение.
 
   **Форма вызова:**
 
@@ -70,20 +70,17 @@
   ui\sdl\GetAssertionHandler(puserdata := input_puserdata)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_assert.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_assert.h#L627) · [SDL_assert.h:650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_assert.h#L650)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_73664eb88905c6fc).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_73664eb88905c6fc).
 
 - [`ui\GetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L9459)
 
-  Get a list of all assertion failures.
+  Получите список всех ошибок утверждений.
 
-  **Результат:** a list of all failed assertions or NULL if the list is empty. This
-  memory should not be modified or freed by the application. This
-  pointer remains valid until the next call to SDL_Quit() or
-  SDL_ResetAssertionReport().
+  **Результат:** список всех неудачных утверждений или NULL, если список пуст. Эта memory не должна изменяться или освобождаться приложением. Этот pointer остается действительным до следующего вызова SDL_Quit() или SDL_ResetAssertionReport().
 
   **Форма вызова:**
 
@@ -91,18 +88,17 @@
   ui\sdl\GetAssertionReport()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_assert.h:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_assert.h#L652) · [SDL_assert.h:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_assert.h#L684)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_544d63b3f2934987).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_544d63b3f2934987).
 
 - [`ui\GetDefaultAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L9423)
 
-  Get the default assertion handler.
+  Получите обработчик утверждений по умолчанию.
 
-  **Результат:** the default SDL_AssertionHandler that is called when an assert
-  triggers.
+  **Результат:** SDL_AssertionHandler по умолчанию, который вызывается при срабатывании утверждения.
 
   **Форма вызова:**
 
@@ -110,18 +106,17 @@
   ui\sdl\GetDefaultAssertionHandler()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_assert.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_assert.h#L608) · [SDL_assert.h:625](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_assert.h#L625)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3ccf9af9e3080c93).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3ccf9af9e3080c93).
 
 - [`ui\GetPlatform`](../../docs/core_catalog/bindings/ui.lm2#L9470)
 
-  Get the name of the platform.
+  Получите название платформы.
 
-  **Результат:** the name of the platform. If the correct platform name is not
-  available, returns a string beginning with the text "Unknown".
+  **Результат:** название платформы. Если правильное имя платформы недоступно, возвращает string, начинающуюся с текста "Unknown".
 
   **Форма вызова:**
 
@@ -129,11 +124,11 @@
   ui\sdl\GetPlatform()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL.c:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/SDL.c#L760) · [SDL_platform.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_platform.h#L40)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3160bae6e7be0a26).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3160bae6e7be0a26).
 
 - [`ui\mu_get_id`](../../docs/core_catalog/bindings/ui.lm2#L214)
 
@@ -143,11 +138,11 @@
   ui\microui\mu_get_id(ctx := input_ctx; data := input_data; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:224](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L224)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_e77b5d299ed23b20).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_e77b5d299ed23b20).
 
 - [`ui\mu_pool_get`](../../docs/core_catalog/bindings/ui.lm2#L527)
 
@@ -157,11 +152,11 @@
   ui\microui\mu_pool_get(ctx := input_ctx; items := input_items; len := input_len; id := input_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:236](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L236)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_8ba51ec2cbb04ab7).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_8ba51ec2cbb04ab7).
 
 ### Операции над рабочим состоянием
 
@@ -185,10 +180,9 @@
 
 - [`ui\OpenURL`](../../docs/core_catalog/bindings/ui.lm2#L9098)
 
-  Open a URL/URI in the browser or other appropriate external application.
+  Откройте URL/URI  в браузере или другом подходящем внешнем приложении.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -196,17 +190,17 @@
   ui\sdl\OpenURL(url := input_url)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_misc.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_misc.h#L41) · [SDL_misc.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_misc.h#L72)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b3a20e04451eefcd).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b3a20e04451eefcd).
 
 - [`ui\ReportAssertion`](../../docs/core_catalog/bindings/ui.lm2#L9290)
 
-  Never call this directly.
+  Никогда не звоните сюда напрямую.
 
-  **Результат:** assert state.
+  **Результат:** утверждать состояние.
 
   **Форма вызова:**
 
@@ -214,11 +208,11 @@
   ui\sdl\ReportAssertion(data := input_data; func := input_func; file := input_file; line := input_line)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_assert.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_assert.h#L348) · [SDL_assert.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_assert.h#L363)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8c59cc7769ad5c05).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8c59cc7769ad5c05).
 
 - [`ui\mu_next_command`](../../docs/core_catalog/bindings/ui.lm2#L625)
 
@@ -228,11 +222,11 @@
   ui\microui\mu_next_command(ctx := input_ctx; cmd := input_cmd)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:248](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L248)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_9f68b93aeeb0db4e).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_9f68b93aeeb0db4e).
 
 - [`ui\mu_pool_update`](../../docs/core_catalog/bindings/ui.lm2#L511)
 
@@ -242,11 +236,11 @@
   ui\microui\mu_pool_update(ctx := input_ctx; items := input_items; idx := input_idx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:237](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L237)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_0345c61b95e44f04).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_0345c61b95e44f04).
 
 - [`ui\mu_pop_id`](../../docs/core_catalog/bindings/ui.lm2#L707)
 
@@ -256,15 +250,15 @@
   ui\microui\mu_pop_id(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:226](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L226)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_2b3284adfe27f1ea).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_2b3284adfe27f1ea).
 
 - [`ui\mu_push_command`](../../docs/core_catalog/bindings/ui.lm2#L443)
 
-  ============================================================================ * commandlist *============================================================================
+  ========================================================================= * список команд *=========================================================================
 
   **Форма вызова:**
 
@@ -272,11 +266,11 @@
   ui\microui\mu_push_command(ctx := input_ctx; type := input_type; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.c:423](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.c#L423) · [microui.h:247](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L247)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_07cc2a8d0a5d8757).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_07cc2a8d0a5d8757).
 
 - [`ui\mu_push_id`](../../docs/core_catalog/bindings/ui.lm2#L226)
 
@@ -286,11 +280,11 @@
   ui\microui\mu_push_id(ctx := input_ctx; data := input_data; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:225](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L225)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_7665d6b05cc96eb8).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_7665d6b05cc96eb8).
 
 - [`ui\mu_vec2`](../../docs/core_catalog/bindings/ui.lm2#L34)
 
@@ -300,17 +294,17 @@
   ui\microui\mu_vec2(x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:216](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L216)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_1b7eb576f0330764).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_1b7eb576f0330764).
 
 - [`ui\nk__next`](../../docs/core_catalog/bindings/ui.lm2#L4488)
 
-  Returns draw command pointer pointing to the next command inside the draw command list
+  Возвращает pointer команды рисования, указывающий на следующую команду в списке команд рисования.
 
-  **Результат:** draw command pointer pointing to the next command inside the draw command list
+  **Результат:** pointer команды рисования, указывающий на следующую команду в списке команд рисования
 
   **Форма вызова:**
 
@@ -318,11 +312,11 @@
   ui\nuklear\nk__next(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:1241](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1241) · [nuklear.h:1254](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1254)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e1d2945d4acfb543).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e1d2945d4acfb543).
 
 - [`ui\nk_buffer_clear`](../../docs/core_catalog/bindings/ui.lm2#L1329)
 
@@ -332,11 +326,11 @@
   ui\nuklear\nk_buffer_clear(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4466](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4466)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e76474596bd4cfc3).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e76474596bd4cfc3).
 
 - [`ui\nk_buffer_info`](../../docs/core_catalog/bindings/ui.lm2#L7213)
 
@@ -346,11 +340,11 @@
   ui\nuklear\nk_buffer_info(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4462](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4462)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_99edc7a4026c9623).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_99edc7a4026c9623).
 
 - [`ui\nk_buffer_mark`](../../docs/core_catalog/bindings/ui.lm2#L2757)
 
@@ -360,11 +354,11 @@
   ui\nuklear\nk_buffer_mark(arg1 := input_arg1; type := input_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4464](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4464)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_89300d788921dd2e).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_89300d788921dd2e).
 
 - [`ui\nk_buffer_memory`](../../docs/core_catalog/bindings/ui.lm2#L1321)
 
@@ -374,11 +368,11 @@
   ui\nuklear\nk_buffer_memory(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4468](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4468)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_13e4844b579162fe).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_13e4844b579162fe).
 
 - [`ui\nk_buffer_memory_const`](../../docs/core_catalog/bindings/ui.lm2#L1036)
 
@@ -388,11 +382,11 @@
   ui\nuklear\nk_buffer_memory_const(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4469](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4469)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_64ee602cbaa3f5d6).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_64ee602cbaa3f5d6).
 
 - [`ui\nk_buffer_push`](../../docs/core_catalog/bindings/ui.lm2#L2746)
 
@@ -402,11 +396,11 @@
   ui\nuklear\nk_buffer_push(arg1 := input_arg1; type := input_type; memory := input_memory; size := input_size; align := input_align)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4463](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4463)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_fea6a344238ea4a7).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_fea6a344238ea4a7).
 
 - [`ui\nk_buffer_total`](../../docs/core_catalog/bindings/ui.lm2#L1045)
 
@@ -416,15 +410,15 @@
   ui\nuklear\nk_buffer_total(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4470](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4470)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e0d237b60e208c44).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e0d237b60e208c44).
 
 - [`ui\nk_clear`](../../docs/core_catalog/bindings/ui.lm2#L1447)
 
-  Resets the context state at the end of the frame.
+  Сбрасывает состояние context в конце frame.
 
   **Форма вызова:**
 
@@ -432,25 +426,20 @@
   ui\nuklear\nk_clear(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:667](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L667) · [nuklear.h:680](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L680)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_51d1989995c3a660).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_51d1989995c3a660).
 
 - [`ui\nk_convert`](../../docs/core_catalog/bindings/ui.lm2#L5751)
 
-  Converts all internal draw commands into vertex draw commands and fills three buffers with vertices, vertex draw commands and vertex indices.
+  Преобразует все внутренние команды рисования в команды рисования vertex и заполняет три buffer vertex, командами рисования vertex и index vertex.
 
-  **Результат:** one of enum nk_convert_result error codes
+  **Результат:** один из error code перечисления nk_convert_result
 
-  Parameter                       | Description
-  --------------------------------|-----------------------------------------------------------
-  NK_CONVERT_SUCCESS              | Signals a successful draw command to vertex buffer conversion
-  NK_CONVERT_INVALID_PARAM        | An invalid argument was passed in the function call
-  NK_CONVERT_COMMAND_BUFFER_FULL  | The provided buffer for storing draw commands is full or failed to allocate more memory
-  NK_CONVERT_VERTEX_BUFFER_FULL   | The provided buffer for storing vertices is full or failed to allocate more memory
-  NK_CONVERT_ELEMENT_BUFFER_FULL  | The provided buffer for storing indices is full or failed to allocate more memory
+  parameter | Описание
+  --------------------------------|----------------------------------------------------------- NK_CONVERT_SUCCESS | Сигнализирует об успешной команде рисования для преобразования vertex buffer NK_CONVERT_INVALID_PARAM | При вызове function NK_CONVERT_COMMAND_BUFFER_FULL был передан недопустимый argument | Предоставленный buffer для хранения команд рисования заполнен или не удалось выделить дополнительную memory NK_CONVERT_VERTEX_BUFFER_FULL | Предоставленный buffer для хранения vertex заполнен или не удалось выделить дополнительную memory NK_CONVERT_ELEMENT_BUFFER_FULL | Предоставленный buffer для хранения index заполнен или не удалось выделить дополнительную memory.
 
   **Форма вызова:**
 
@@ -458,11 +447,11 @@
   ui\nuklear\nk_convert(arg1 := input_arg1; cmds := input_cmds; vertices := input_vertices; elements := input_elements; arg5 := input_arg5)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:1270](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1270) · [nuklear.h:1299](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1299)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_1b1696673d6f64fd).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_1b1696673d6f64fd).
 
 - [`ui\nk_handle_id`](../../docs/core_catalog/bindings/ui.lm2#L1950)
 
@@ -472,11 +461,11 @@
   ui\nuklear\nk_handle_id(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4022](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4022)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ac516eef22e79533).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_ac516eef22e79533).
 
 - [`ui\nk_handle_ptr`](../../docs/core_catalog/bindings/ui.lm2#L8065)
 
@@ -486,11 +475,11 @@
   ui\nuklear\nk_handle_ptr(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4021](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4021)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e63e7ddb46512735).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e63e7ddb46512735).
 
 - [`ui\nk_murmur_hash`](../../docs/core_catalog/bindings/ui.lm2#L2716)
 
@@ -500,11 +489,11 @@
   ui\nuklear\nk_murmur_hash(key := input_key; len := input_len; seed := input_seed)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4047](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4047)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ab616455116cd9c1).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_ab616455116cd9c1).
 
 - [`ui\nk_vec2`](../../docs/core_catalog/bindings/ui.lm2#L1916)
 
@@ -526,11 +515,11 @@
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:4050](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4050) · [canvas.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/canvas.c#L19)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b428487a7d4e1d0f).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_b428487a7d4e1d0f).
 
 - [`ui\nk_vec2i`](../../docs/core_catalog/bindings/ui.lm2#L2017)
 
@@ -540,11 +529,11 @@
   ui\nuklear\nk_vec2i(x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4051](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4051)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_26d1a063be19cc6d).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_26d1a063be19cc6d).
 
 - [`ui\nk_vec2iv`](../../docs/core_catalog/bindings/ui.lm2#L980)
 
@@ -554,11 +543,11 @@
   ui\nuklear\nk_vec2iv(xy := input_xy)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4053](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4053)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_fa456cd26b908126).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_fa456cd26b908126).
 
 - [`ui\nk_vec2v`](../../docs/core_catalog/bindings/ui.lm2#L925)
 
@@ -568,11 +557,11 @@
   ui\nuklear\nk_vec2v(xy := input_xy)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4052](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4052)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_90960ed95cbdea23).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_90960ed95cbdea23).
 
 ### Подготовка и сброс состояния
 
@@ -592,7 +581,7 @@ ResetAssertionReport вызывается без аргументов и очи�
 
 - [`ui\ResetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L9497)
 
-  Clear the list of all assertion failures.
+  Очистите список всех ошибок утверждений.
 
   **Форма вызова:**
 
@@ -600,11 +589,11 @@ ResetAssertionReport вызывается без аргументов и очи�
   ui\sdl\ResetAssertionReport()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_assert.h:686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_assert.h#L686) · [SDL_assert.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_assert.h#L702)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_86308883e385fc95).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_86308883e385fc95).
 
 - [`ui\mu_init`](../../docs/core_catalog/bindings/ui.lm2#L687)
 
@@ -614,15 +603,15 @@ ResetAssertionReport вызывается без аргументов и очи�
   ui\microui\mu_init(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:220](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L220)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_1369b8d08ade99f6).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_1369b8d08ade99f6).
 
 - [`ui\mu_pool_init`](../../docs/core_catalog/bindings/ui.lm2#L537)
 
-  ============================================================================ * pool *============================================================================
+  ========================================================================= * пул *=========================================================================
 
   **Форма вызова:**
 
@@ -630,11 +619,11 @@ ResetAssertionReport вызывается без аргументов и очи�
   ui\microui\mu_pool_init(ctx := input_ctx; items := input_items; len := input_len; id := input_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.c:342](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.c#L342) · [microui.h:235](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L235)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_6e65f834d74a240c).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_6e65f834d74a240c).
 
 - [`ui\nk_buffer_init`](../../docs/core_catalog/bindings/ui.lm2#L2729)
 
@@ -644,11 +633,11 @@ ResetAssertionReport вызывается без аргументов и очи�
   ui\nuklear\nk_buffer_init(arg1 := input_arg1; arg2 := input_arg2; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4460](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4460)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_02a7b11c0ca4fdf3).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_02a7b11c0ca4fdf3).
 
 - [`ui\nk_buffer_init_default`](../../docs/core_catalog/bindings/ui.lm2#L1339)
 
@@ -658,11 +647,11 @@ ResetAssertionReport вызывается без аргументов и очи�
   ui\nuklear\nk_buffer_init_default(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4458](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4458)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5896db6b37bc2a1c).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_5896db6b37bc2a1c).
 
 - [`ui\nk_buffer_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L2776)
 
@@ -672,11 +661,11 @@ ResetAssertionReport вызывается без аргументов и очи�
   ui\nuklear\nk_buffer_init_fixed(arg1 := input_arg1; memory := input_memory; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4461](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4461)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_46ccd7f699686cfc).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_46ccd7f699686cfc).
 
 - [`ui\nk_buffer_reset`](../../docs/core_catalog/bindings/ui.lm2#L2763)
 
@@ -686,17 +675,17 @@ ResetAssertionReport вызывается без аргументов и очи�
   ui\nuklear\nk_buffer_reset(arg1 := input_arg1; type := input_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4465](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4465)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_73b1e58aecc9daae).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_73b1e58aecc9daae).
 
 - [`ui\nk_init`](../../docs/core_catalog/bindings/ui.lm2#L5041)
 
-  # nk_init Initializes a `nk_context` struct with memory allocation callbacks for nuklear to allocate memory from. Used internally for `nk_init_default` and provides a kitchen sink allocation interface to nuklear. Can be useful for cases like monitoring memory consumption.
+  # nk_init Инициализирует структуру `nk_context` с callback memory allocation, из которых nuklear может выделить memory. Используется внутри `nk_init_default` и обеспечивает интерфейс распределения кухонной мойки для nuklear. Может быть полезно для таких случаев, как мониторинг потребления memory.
 
-  **Результат:** either `false(0)` on failure or `true(1)` on success.
+  **Результат:** либо `false(0)` в случае неудачи, либо `true(1)` в случае успеха.
 
   **Форма вызова:**
 
@@ -704,17 +693,17 @@ ResetAssertionReport вызывается без аргументов и очи�
   ui\nuklear\nk_init(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:627](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L627) · [nuklear.h:645](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L645)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_49f6b38ad3558d85).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_49f6b38ad3558d85).
 
 - [`ui\nk_init_custom`](../../docs/core_catalog/bindings/ui.lm2#L3693)
 
-  Initializes a `nk_context` struct from two different either fixed or growing buffers.
+  Инициализирует структуру `nk_context` из двух разных фиксированных или растущих buffer.
 
-  **Результат:** either `false(0)` on failure or `true(1)` on success.
+  **Результат:** либо `false(0)` в случае неудачи, либо `true(1)` в случае успеха.
 
   **Форма вызова:**
 
@@ -722,17 +711,17 @@ ResetAssertionReport вызывается без аргументов и очи�
   ui\nuklear\nk_init_custom(arg1 := input_arg1; cmds := input_cmds; pool := input_pool; arg4 := input_arg4)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:647](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L647) · [nuklear.h:665](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L665)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_0d577a8be5aa08e0).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_0d577a8be5aa08e0).
 
 - [`ui\nk_init_default`](../../docs/core_catalog/bindings/ui.lm2#L4917)
 
-  # nk_init_default Initializes a `nk_context` struct with a default standard library allocator. Should be used if you don't want to be bothered with memory management in nuklear.
+  # nk_init_default Инициализирует структуру `nk_context` с помощью allocator стандартной библиотеки по умолчанию. Следует использовать, если вы не хотите возиться с управлением memory в nuklear.
 
-  **Результат:** either `false(0)` on failure or `true(1)` on success.
+  **Результат:** либо `false(0)` в случае неудачи, либо `true(1)` в случае успеха.
 
   **Форма вызова:**
 
@@ -740,17 +729,17 @@ ResetAssertionReport вызывается без аргументов и очи�
   ui\nuklear\nk_init_default(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:584](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L584) · [nuklear.h:600](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L600)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_24bfb7f80e50d418).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_24bfb7f80e50d418).
 
 - [`ui\nk_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L6614)
 
-  # nk_init_fixed Initializes a `nk_context` struct from single fixed size memory block Should be used if you want complete control over nuklear's memory management. Especially recommended for system with little memory or systems with virtual memory. For the later case you can just allocate for example 16MB of virtual memory and only the required amount of memory will actually be committed.
+  # nk_init_fixed Инициализирует структуру `nk_context` из одного блока memory фиксированного размера. Следует использовать, если вы хотите получить полный контроль над управлением memory nuklear. Особенно рекомендуется для систем с небольшим объемом memory или систем с виртуальной memory. В последнем случае вы можете просто выделить, например, 16 МБ виртуальной memory, и фактически будет выделен только необходимый объем memory.
 
-  **Результат:** either `false(0)` on failure or `true(1)` on success.
+  **Результат:** либо `false(0)` в случае неудачи, либо `true(1)` в случае успеха.
 
   **Форма вызова:**
 
@@ -758,11 +747,11 @@ ResetAssertionReport вызывается без аргументов и очи�
   ui\nuklear\nk_init_fixed(arg1 := input_arg1; memory := input_memory; size := input_size; arg4 := input_arg4)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:602](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L602) · [nuklear.h:625](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L625)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_08f70698b1f2d195).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_08f70698b1f2d195).
 
 ### Настройки и обработчики
 
@@ -775,7 +764,7 @@ ResetAssertionReport вызывается без аргументов и очи�
 
 - [`ui\SetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L9111)
 
-  Set an application-defined assertion handler.
+  Установите определяемый приложением обработчик утверждений.
 
   **Форма вызова:**
 
@@ -783,15 +772,15 @@ ResetAssertionReport вызывается без аргументов и очи�
   ui\sdl\SetAssertionHandler(handler := input_handler; userdata := input_userdata)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_assert.h:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_assert.h#L581) · [SDL_assert.h:604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_assert.h#L604)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ea4710800147be40).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ea4710800147be40).
 
 - [`ui\nk_set_user_data`](../../docs/core_catalog/bindings/ui.lm2#L6241)
 
-  Sets the currently passed userdata passed down into each draw command.
+  Устанавливает текущие переданные пользовательские данные, передаваемые в каждую команду рисования.
 
   **Форма вызова:**
 
@@ -799,11 +788,11 @@ ResetAssertionReport вызывается без аргументов и очи�
   ui\nuklear\nk_set_user_data(arg1 := input_arg1; handle := input_handle)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:695](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L695) · [nuklear.h:706](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L706)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a6ec798f94be84f4).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_a6ec798f94be84f4).
 
 ### Завершение и освобождение
 
@@ -819,15 +808,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_buffer_free(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4467](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4467)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_62b3da4a532fcdc9).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_62b3da4a532fcdc9).
 
 - [`ui\nk_free`](../../docs/core_catalog/bindings/ui.lm2#L1478)
 
-  Frees all memory allocated by nuklear; Not needed if context was initialized with `nk_init_fixed`.
+  Освобождает всю memory, выделенную nuklear; Не требуется, если context был инициализирован с помощью `nk_init_fixed`.
 
   **Форма вызова:**
 
@@ -835,11 +824,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_free(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:682](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L682) · [nuklear.h:692](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L692)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8d121012a0f9d66e).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_8d121012a0f9d66e).
 
 <a id="purpose-windows"></a>
 ## Окна, popup и фокус
@@ -867,11 +856,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\microui\mu_begin(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:221](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L221)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_cd5612ad9db98577).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_cd5612ad9db98577).
 
 - [`ui\mu_begin_popup`](../../docs/core_catalog/bindings/ui.lm2#L61)
 
@@ -881,11 +870,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\microui\mu_begin_popup(ctx := input_ctx; name := input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:291](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L291)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_7f2c7a678beb9097).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_7f2c7a678beb9097).
 
 - [`ui\mu_begin_window_ex`](../../docs/core_catalog/bindings/ui.lm2#L120)
 
@@ -895,11 +884,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\microui\mu_begin_window_ex(ctx := input_ctx; title := input_title; rect := input_rect; opt := input_opt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:288](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L288)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_b96ef646545a947b).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_b96ef646545a947b).
 
 - [`ui\mu_bring_to_front`](../../docs/core_catalog/bindings/ui.lm2#L498)
 
@@ -909,11 +898,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\microui\mu_bring_to_front(ctx := input_ctx; cnt := input_cnt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:233](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L233)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_b37e0f4a1dcce090).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_b37e0f4a1dcce090).
 
 - [`ui\mu_end`](../../docs/core_catalog/bindings/ui.lm2#L662)
 
@@ -923,11 +912,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\microui\mu_end(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:222](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L222)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_5aec43c5e9520547).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_5aec43c5e9520547).
 
 - [`ui\mu_end_popup`](../../docs/core_catalog/bindings/ui.lm2#L672)
 
@@ -937,11 +926,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\microui\mu_end_popup(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:292](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L292)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_78bd37124d0e84ff).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_78bd37124d0e84ff).
 
 - [`ui\mu_end_window`](../../docs/core_catalog/bindings/ui.lm2#L682)
 
@@ -951,11 +940,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\microui\mu_end_window(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:289](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L289)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_4c3ba45c0ba43af6).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_4c3ba45c0ba43af6).
 
 - [`ui\mu_open_popup`](../../docs/core_catalog/bindings/ui.lm2#L82)
 
@@ -965,17 +954,17 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\microui\mu_open_popup(ctx := input_ctx; name := input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:290](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L290)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_bacfa7b7bef63452).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_bacfa7b7bef63452).
 
 - [`ui\nk__begin`](../../docs/core_catalog/bindings/ui.lm2#L1394)
 
-  Returns a draw command list iterator to iterate all draw commands accumulated over one frame.
+  Возвращает iterator списка команд рисования для перебора всех команд рисования, накопленных за один frame.
 
-  **Результат:** draw command pointer pointing to the first command inside the draw command list
+  **Результат:** pointer команды рисования, указывающий на первую команду в списке команд рисования
 
   **Форма вызова:**
 
@@ -983,18 +972,17 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk__begin(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:1226](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1226) · [nuklear.h:1239](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1239)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_4751e2be561dd940).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_4751e2be561dd940).
 
 - [`ui\nk_begin`](../../docs/core_catalog/bindings/ui.lm2#L5488)
 
-  # # nk_begin Starts a new window; needs to be called every frame for every window (unless hidden) or otherwise the window gets removed
+  # # nk_begin Запускает новое окно; необходимо вызывать каждый frame для каждого окна (если оно не скрыто), иначе окно будет удалено
 
-  **Результат:** `true(1)` if the window can be filled up with widgets from this point
-  until `nk_end` or `false(0)` otherwise for example if minimized
+  **Результат:** `true(1)`, если окно может быть заполнено виджетами с этого момента до `nk_end` или `false(0)` в противном случае, например, если оно свернуто.
 
   **Фрагмент исходного примера:**
 
@@ -1013,18 +1001,17 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
           static double *current = &a;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:1539](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1539) · [nuklear.h:1559](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1559)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_1781e192a863ac77).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_1781e192a863ac77).
 
 - [`ui\nk_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L4213)
 
-  # # nk_begin_titled Extended window start with separated title and identifier to allow multiple windows with same title but not name
+  # # nk_begin_titled Расширенное окно начинается с отдельного заголовка и идентификатора, что позволяет разрешить несколько окон с одинаковым заголовком, но без имени.
 
-  **Результат:** `true(1)` if the window can be filled up with widgets from this point
-  until `nk_end` or `false(0)` otherwise for example if minimized
+  **Результат:** `true(1)`, если окно может быть заполнено виджетами с этого момента до `nk_end` или `false(0)` в противном случае, например, если оно свернуто.
 
   **Форма вызова:**
 
@@ -1032,15 +1019,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_begin_titled(ctx := input_ctx; name := input_name; title := input_title; bounds := input_bounds; flags := input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:1561](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1561) · [nuklear.h:1582](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1582)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_401c05d6bc0b40fc).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_401c05d6bc0b40fc).
 
 - [`ui\nk_end`](../../docs/core_catalog/bindings/ui.lm2#L1615)
 
-  # # nk_end Needs to be called at the end of the window building process to process scaling, scrollbars and general cleanup. All widget calls after this functions will result in asserts or no state changes
+  # # nk_end Необходимо вызывать в конце процесса создания окна для обработки масштабирования, полос прокрутки и общей очистки. Все вызовы виджетов после этих function приведут к утверждениям или отсутствию изменений состояния.
 
   **Фрагмент исходного примера:**
 
@@ -1055,17 +1042,17 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:1584](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1584) · [nuklear.h:1598](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1598)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_497ecf63b66acc89).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_497ecf63b66acc89).
 
 - [`ui\nk_group_begin`](../../docs/core_catalog/bindings/ui.lm2#L5210)
 
-  Starts a new widget group. Requires a previous layouting function to specify a pos/size. ```c nk_bool nk_group_begin(struct nk_context*, const char *title, nk_flags); ```
+  Запускает новую группу виджетов. Требуется предыдущая function макетирования для указания позиции/размера. ```c nk_bool nk_group_begin(struct nk_context*, const char *title, nk_flags); ```
 
-  **Результат:** `true(1)` if visible and fillable with widgets or `false(0)` otherwise
+  **Результат:** `true(1)`, если отображается и заполняется виджетами, или `false(0)` в противном случае.
 
   **Фрагмент исходного примера:**
 
@@ -1085,17 +1072,17 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
           nk_layout_space_rect_to_screen(ctx, node->bounds)))) &&
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:2889](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2889) · [nuklear.h:2903](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2903)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_cb04848447116e60).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_cb04848447116e60).
 
 - [`ui\nk_group_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L3853)
 
-  Starts a new widget group. Requires a previous layouting function to specify a pos/size. ```c nk_bool nk_group_begin_titled(struct nk_context*, const char *name, const char *title, nk_flags); ```
+  Запускает новую группу виджетов. Требуется предыдущая function макетирования для указания позиции/размера. ```c nk_bool nk_group_begin_titled(struct nk_context*, const char *name, const char *title, nk_flags); ```
 
-  **Результат:** `true(1)` if visible and fillable with widgets or `false(0)` otherwise
+  **Результат:** `true(1)`, если отображается и заполняется виджетами, или `false(0)` в противном случае.
 
   **Форма вызова:**
 
@@ -1103,15 +1090,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_group_begin_titled(arg1 := input_arg1; name := input_name; title := input_title; arg4 := input_arg4)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:2905](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2905) · [nuklear.h:2918](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2918)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e0cdf75283f456e4).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e0cdf75283f456e4).
 
 - [`ui\nk_group_end`](../../docs/core_catalog/bindings/ui.lm2#L1484)
 
-  # # nk_group_end Ends a widget group ```c void nk_group_end(struct nk_context*); ```
+  # # nk_group_end Завершает группу виджетов ```c void nk_group_end(struct nk_context*); ```
 
   **Фрагмент исходного примера:**
 
@@ -1131,15 +1118,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
       bounds.x += nodedit->scrolling.x;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:2920](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2920) · [nuklear.h:2931](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2931)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e72ff9a24cc37db1).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e72ff9a24cc37db1).
 
 - [`ui\nk_input_begin`](../../docs/core_catalog/bindings/ui.lm2#L1498)
 
-  Begins the input mirroring process by resetting text, scroll mouse, previous mouse position and movement as well as key state transitions.
+  Начинает процесс зеркального отображения ввода со сброса текста, прокрутки мыши, предыдущего положения и перемещения мыши, а также переходов между состояниями клавиш.
 
   **Форма вызова:**
 
@@ -1147,15 +1134,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_input_begin(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:835](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L835) · [nuklear.h:846](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L846)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ed63e76093658728).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_ed63e76093658728).
 
 - [`ui\nk_input_end`](../../docs/core_catalog/bindings/ui.lm2#L1505)
 
-  End the input mirroring process by resetting mouse grabbing state to ensure the mouse cursor is not grabbed indefinitely.
+  Завершите процесс зеркалирования ввода, сбросив состояние захвата мыши, чтобы гарантировать, что курсор мыши не будет захватываться бесконечно.
 
   **Форма вызова:**
 
@@ -1163,11 +1150,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_input_end(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:957](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L957) · [nuklear.h:968](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L968)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_21e730ebd98c38d0).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_21e730ebd98c38d0).
 
 - [`ui\nk_list_view_begin`](../../docs/core_catalog/bindings/ui.lm2#L3753)
 
@@ -1177,11 +1164,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_list_view_begin(arg1 := input_arg1; out := input_out; id := input_id; arg4 := input_arg4; row_height := input_row_height; row_count := input_row_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3302](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3302)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8351092d0cc2791f).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_8351092d0cc2791f).
 
 - [`ui\nk_list_view_end`](../../docs/core_catalog/bindings/ui.lm2#L1695)
 
@@ -1191,11 +1178,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_list_view_end(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3303](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3303)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_1a59149d7f1a8fbd).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_1a59149d7f1a8fbd).
 
 - [`ui\nk_popup_begin`](../../docs/core_catalog/bindings/ui.lm2#L3531)
 
@@ -1217,11 +1204,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
       } else show_app_about = nk_false;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:3780](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3780) · [overview.c:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L125)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_cb19a20e33be4fe6).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_cb19a20e33be4fe6).
 
 - [`ui\nk_popup_end`](../../docs/core_catalog/bindings/ui.lm2#L1568)
 
@@ -1243,11 +1230,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
           {
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:3782](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3782) · [overview.c:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L131)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ac5885985bc8ee3e).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_ac5885985bc8ee3e).
 
 - [`ui\nk_style_hide_cursor`](../../docs/core_catalog/bindings/ui.lm2#L1578)
 
@@ -1257,11 +1244,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_style_hide_cursor(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3937](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3937)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c5a0c684f76a5114).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_c5a0c684f76a5114).
 
 - [`ui\nk_style_item_hide`](../../docs/core_catalog/bindings/ui.lm2#L8046)
 
@@ -1271,11 +1258,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_style_item_hide()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [nuklear.h:5654](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L5654)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7db956857cc70ed3).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_7db956857cc70ed3).
 
 - [`ui\nk_style_show_cursor`](../../docs/core_catalog/bindings/ui.lm2#L1583)
 
@@ -1285,15 +1272,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_style_show_cursor(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3936](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3936)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_2442a1e628b1408d).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_2442a1e628b1408d).
 
 - [`ui\nk_window_collapse`](../../docs/core_catalog/bindings/ui.lm2#L4948)
 
-  # # nk_window_collapse Updates collapse state of a window with given name ```c void nk_window_collapse(struct nk_context*, const char *name, enum nk_collapse_states state); ```
+  # # nk_window_collapse Обновляет состояние свертывания окна с именем ```c void nk_window_collapse(struct nk_context*, const char *name, enum nk_collapse_states state); ```.
 
   **Форма вызова:**
 
@@ -1301,15 +1288,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_window_collapse(ctx := input_ctx; name := input_name; state := input_state)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:2086](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2086) · [nuklear.h:2100](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2100)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_01b1405ed6a0267e).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_01b1405ed6a0267e).
 
 - [`ui\nk_window_collapse_if`](../../docs/core_catalog/bindings/ui.lm2#L3995)
 
-  # # nk_window_collapse_if Updates collapse state of a window with given name if given condition is met ```c void nk_window_collapse_if(struct nk_context*, const char *name, enum nk_collapse_states, int cond); ```
+  # # nk_window_collapse_if Обновляет состояние свертывания окна с заданным именем, если данное условие выполняется ```c void nk_window_collapse_if(struct nk_context*, const char *name, enum nk_collapse_states, int cond); ```
 
   **Форма вызова:**
 
@@ -1317,18 +1304,17 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_window_collapse_if(ctx := input_ctx; name := input_name; state := input_state; cond := input_cond)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:2102](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2102) · [nuklear.h:2117](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2117)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b3372cc955e56e13).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_b3372cc955e56e13).
 
 - [`ui\nk_window_find`](../../docs/core_catalog/bindings/ui.lm2#L2253)
 
-  # # nk_window_find Finds and returns a window from passed name
+  # # nk_window_find Находит и возвращает окно по переданному имени
 
-  **Результат:** a `nk_window` struct pointing to the identified window or NULL if
-  no window with the given name was found
+  **Результат:** структура `nk_window`, указывающая на идентифицированное окно, или NULL, если окно с данным именем не найдено
 
   **Форма вызова:**
 
@@ -1336,15 +1322,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_window_find(ctx := input_ctx; name := input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:1600](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1600) · [nuklear.h:1616](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1616)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_39b2c246ebed4243).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_39b2c246ebed4243).
 
 - [`ui\nk_window_show`](../../docs/core_catalog/bindings/ui.lm2#L4516)
 
-  # # nk_window_show updates visibility state of a window with given name ```c void nk_window_show(struct nk_context*, const char *name, enum nk_show_states); ```
+  # # nk_window_show обновляет состояние видимости окна с именем ```c void nk_window_show(struct nk_context*, const char *name, enum nk_show_states); ```
 
   **Форма вызова:**
 
@@ -1352,15 +1338,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_window_show(ctx := input_ctx; name := input_name; state := input_state)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:2119](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2119) · [nuklear.h:2132](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2132)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_025f17053cb97ace).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_025f17053cb97ace).
 
 - [`ui\nk_window_show_if`](../../docs/core_catalog/bindings/ui.lm2#L3276)
 
-  # # nk_window_show_if Updates visibility state of a window with given name if a given condition is met ```c void nk_window_show_if(struct nk_context*, const char *name, enum nk_show_states, int cond); ```
+  # # nk_window_show_if Обновляет состояние видимости окна с заданным именем, если выполняется заданное условие ```c void nk_window_show_if(struct nk_context*, const char *name, enum nk_show_states, int cond); ```
 
   **Форма вызова:**
 
@@ -1368,11 +1354,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_window_show_if(ctx := input_ctx; name := input_name; state := input_state; cond := input_cond)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:2134](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2134) · [nuklear.h:2149](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2149)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5d38556863a2f341).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_5d38556863a2f341).
 
 ### Чтение состояния и параметров
 
@@ -1391,11 +1377,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\microui\mu_get_container(ctx := input_ctx; name := input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:232](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L232)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_d263b1f54cb7ebdf).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_d263b1f54cb7ebdf).
 
 - [`ui\mu_get_current_container`](../../docs/core_catalog/bindings/ui.lm2#L649)
 
@@ -1405,26 +1391,29 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\microui\mu_get_current_container(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:231](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L231)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_f3759cab1bd9548c).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_f3759cab1bd9548c).
 
 - [`ui\nk_item_is_any_active`](../../docs/core_catalog/bindings/ui.lm2#L1215)
 
   # # nk_item_is_any_active
 
-  **Результат:** if the any window is being hovered or any widget is currently active.
-  Can be used to decide if input should be processed by UI or your specific input handling.
-  Example could be UI and 3D camera to move inside a 3D space.
+  **Результат:** если какое-либо окно наведено или какой-либо виджет в данный момент активен.
+  Может использоваться, чтобы решить, должен ли ввод обрабатываться UI или вашей конкретной обработкой ввода.
+  Примером может быть UI и 3D-камера для перемещения внутри трехмерного пространства.
+
+
   ```c
   nk_bool nk_item_is_any_active(struct nk_context*);
   ```
 
-  Parameter   | Description
-  ------------|-----------------------------------------------------------
-  `true(1)` if any window is hovered or any item is active or `false(0)` otherwise
+
+
+  parameter | Описание
+  ------------|----------------------------------------------------------- `true(1)`, если какое-либо окно наведено или какой-либо элемент активен, или `false(0)` в противном случае
 
   **Форма вызова:**
 
@@ -1432,21 +1421,19 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_item_is_any_active(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:1972](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1972) · [nuklear.h:1988](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1988)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c39c3e6581821802).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_c39c3e6581821802).
 
 - [`ui\nk_window_get_content_region`](../../docs/core_catalog/bindings/ui.lm2#L1154)
 
   # # nk_window_get_content_region
 
-  **Результат:** the position and size of the currently visible and non-clipped space
-  inside the currently processed window.
+  **Результат:** положение и размер видимого в данный момент и необрезанного пространства внутри текущего обрабатываемого окна.
 
-  `nk_rect` struct with screen position and size (no scrollbar offset)
-  of the visible space inside the current window
+  Структура `nk_rect` с положением экрана и размером (без offset полосы прокрутки) видимого пространства внутри текущего окна.
 
   **Фрагмент исходного примера:**
 
@@ -1466,21 +1453,19 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:1733](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1733) · [nuklear.h:1752](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1752)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_2ff381b020e1590f).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_2ff381b020e1590f).
 
 - [`ui\nk_window_get_content_region_max`](../../docs/core_catalog/bindings/ui.lm2#L1167)
 
   # # nk_window_get_content_region_max
 
-  **Результат:** the lower right screen position of the currently visible and
-  non-clipped space inside the currently processed window.
+  **Результат:** нижняя правая позиция экрана видимого в данный момент и необрезанного пространства внутри текущего обрабатываемого окна.
 
-  `nk_vec2` struct with lower right screen position (no scrollbar offset)
-  of the visible space inside the current window
+  Структура `nk_vec2` с положением нижнего правого экрана (без offset полосы прокрутки) видимого пространства внутри текущего окна.
 
   **Форма вызова:**
 
@@ -1488,18 +1473,17 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_window_get_content_region_max(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:1775](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1775) · [nuklear.h:1794](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1794)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_9cc8bcbc39b46d05).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_9cc8bcbc39b46d05).
 
 - [`ui\nk_window_get_content_region_min`](../../docs/core_catalog/bindings/ui.lm2#L1177)
 
   # # nk_window_get_content_region_min
 
-  **Результат:** the upper left position of the currently visible and non-clipped
-  space inside the currently processed window.
+  **Результат:** верхняя левая позиция видимого в данный момент и необрезанного пространства внутри текущего обрабатываемого окна.
 
   **Форма вызова:**
 
@@ -1507,19 +1491,19 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_window_get_content_region_min(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:1754](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1754) · [nuklear.h:1773](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1773)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f57870da2e627d6c).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_f57870da2e627d6c).
 
 - [`ui\nk_window_get_height`](../../docs/core_catalog/bindings/ui.lm2#L1250)
 
   # # nk_window_get_height
 
-  **Результат:** the height of the currently processed window.
+  **Результат:** высота текущего обрабатываемого окна.
 
-  the current window height
+  текущая высота окна
 
   **Форма вызова:**
 
@@ -1527,19 +1511,19 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_window_get_height(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:1693](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1693) · [nuklear.h:1710](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1710)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_bdfa85cb93b0793e).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_bdfa85cb93b0793e).
 
 - [`ui\nk_window_get_width`](../../docs/core_catalog/bindings/ui.lm2#L1257)
 
   nk_window_get_width
 
-  **Результат:** the width of the currently processed window.
+  **Результат:** ширина текущего обрабатываемого окна.
 
-  the current window width
+  текущая ширина окна
 
   **Форма вызова:**
 
@@ -1547,18 +1531,17 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_window_get_width(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:1675](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1675) · [nuklear.h:1691](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1691)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7bec1053f7d2c881).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_7bec1053f7d2c881).
 
 - [`ui\nk_window_has_focus`](../../docs/core_catalog/bindings/ui.lm2#L1223)
 
   # # nk_window_has_focus
 
-  **Результат:** if the currently processed window is currently active
-  `false(0)` if current window is not active or `true(1)` if it is
+  **Результат:** если обрабатываемое в данный момент окно активно, `false(0)`, если текущее окно не активно, или `true(1)`, если оно активно
 
   **Форма вызова:**
 
@@ -1566,17 +1549,17 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_window_has_focus(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:1853](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1853) · [nuklear.h:1869](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1869)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_22bbcc1e9c6fa228).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_22bbcc1e9c6fa228).
 
 - [`ui\nk_window_is_active`](../../docs/core_catalog/bindings/ui.lm2#L2267)
 
-  # # nk_window_is_active Same as nk_window_has_focus for some reason ```c nk_bool nk_window_is_active(struct nk_context *ctx, const char *name); ```
+  # # nk_window_is_active По какой-то причине то же, что и nk_window_has_focus ```c nk_bool nk_window_is_active(struct nk_context *ctx, const char *name); ```
 
-  **Результат:** `true(1)` if current window is active or `false(0)` window not found or not active
+  **Результат:** `true(1)`, если текущее окно активно, или `false(0)` окно не найдено или не активно.
 
   **Форма вызова:**
 
@@ -1584,24 +1567,26 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_window_is_active(ctx := input_ctx; name := input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:1941](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1941) · [nuklear.h:1955](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1955)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_14f0c6c51a7d24c8).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_14f0c6c51a7d24c8).
 
 - [`ui\nk_window_is_any_hovered`](../../docs/core_catalog/bindings/ui.lm2#L1232)
 
   # # nk_window_is_any_hovered
 
-  **Результат:** if the any window is being hovered
+  **Результат:** если наведено любое окно
+
   ```c
   nk_bool nk_window_is_any_hovered(struct nk_context*);
   ```
 
-  Parameter   | Description
-  ------------|-----------------------------------------------------------
-  `true(1)` if any window is hovered or `false(0)` otherwise
+
+
+  parameter | Описание
+  ------------|----------------------------------------------------------- `true(1)`, если наведено какое-либо окно, или `false(0)` в противном случае
 
   **Форма вызова:**
 
@@ -1609,25 +1594,26 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_window_is_any_hovered(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:1957](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1957) · [nuklear.h:1970](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1970)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c15626a7b4bdf484).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_c15626a7b4bdf484).
 
 - [`ui\nk_window_is_collapsed`](../../docs/core_catalog/bindings/ui.lm2#L2289)
 
   # # nk_window_is_collapsed
 
-  **Результат:** if the window with given name is currently minimized/collapsed
+  **Результат:** если окно с данным именем в данный момент свернуто/свернуто
+
   ```c
   nk_bool nk_window_is_collapsed(struct nk_context *ctx, const char *name);
   ```
 
-  Parameter   | Description
-  ------------|-----------------------------------------------------------
-  `true(1)` if current window is minimized and `false(0)` if window not
-  found or is not minimized
+
+
+  parameter | Описание
+  ------------|----------------------------------------------------------- `true(1)`, если текущее окно свернуто, и `false(0)`, если окно не найдено или не свернуто
 
   **Форма вызова:**
 
@@ -1635,24 +1621,26 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_window_is_collapsed(ctx := input_ctx; name := input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:1889](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1889) · [nuklear.h:1905](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1905)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_46cda6dda97548c5).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_46cda6dda97548c5).
 
 - [`ui\nk_window_is_hidden`](../../docs/core_catalog/bindings/ui.lm2#L2300)
 
   # # nk_window_is_hidden
 
-  **Результат:** if the window with given name is hidden
+  **Результат:** если окно с данным именем скрыто
+
   ```c
   nk_bool nk_window_is_hidden(struct nk_context *ctx, const char *name);
   ```
 
-  Parameter   | Description
-  ------------|-----------------------------------------------------------
-  `true(1)` if current window is hidden or `false(0)` window not found or visible
+
+
+  parameter | Описание
+  ------------|----------------------------------------------------------- `true(1)`, если текущее окно скрыто или окно `false(0)` не найдено или не видно
 
   **Форма вызова:**
 
@@ -1660,17 +1648,17 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_window_is_hidden(ctx := input_ctx; name := input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:1924](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1924) · [nuklear.h:1939](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1939)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a5c0017a31a4ea13).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_a5c0017a31a4ea13).
 
 - [`ui\nk_window_is_hovered`](../../docs/core_catalog/bindings/ui.lm2#L1239)
 
-  # # nk_window_is_hovered Return if the current window is being hovered
+  # # nk_window_is_hovered Возврат, если текущее окно наведено
 
-  **Результат:** `true(1)` if current window is hovered or `false(0)` otherwise
+  **Результат:** `true(1)`, если текущее окно наведено, или `false(0)` в противном случае.
 
   **Форма вызова:**
 
@@ -1678,11 +1666,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_window_is_hovered(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:1871](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1871) · [nuklear.h:1887](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1887)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d1653c6c04ea3c32).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_d1653c6c04ea3c32).
 
 ### Настройки и обработчики
 
@@ -1701,15 +1689,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\microui\mu_set_focus(ctx := input_ctx; id := input_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:223](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L223)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_df77cc2472027e23).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_df77cc2472027e23).
 
 - [`ui\nk_window_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L5996)
 
-  # # nk_window_set_focus Sets the window with given name as active ```c void nk_window_set_focus(struct nk_context*, const char *name); ```
+  # # nk_window_set_focus Устанавливает окно с заданным именем как активное ```c void nk_window_set_focus(struct nk_context*, const char *name); ```
 
   **Форма вызова:**
 
@@ -1717,11 +1705,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_window_set_focus(ctx := input_ctx; name := input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:2038](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2038) · [nuklear.h:2051](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2051)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8ffda1c85d951b9d).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_8ffda1c85d951b9d).
 
 ### Завершение и освобождение
 
@@ -1752,15 +1740,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   } else popup_active = nk_false;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:3781](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3781) · [overview.c:867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L867)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f25c3740b48aa74f).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_f25c3740b48aa74f).
 
 - [`ui\nk_window_close`](../../docs/core_catalog/bindings/ui.lm2#L5988)
 
-  # # nk_window_close Closes a window and marks it for being freed at the end of the frame ```c void nk_window_close(struct nk_context *ctx, const char *name); ```
+  # # nk_window_close Закрывает окно и помечает его для освобождения в конце frame ```c void nk_window_close(struct nk_context *ctx, const char *name); ```
 
   **Форма вызова:**
 
@@ -1768,24 +1756,27 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_window_close(ctx := input_ctx; name := input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:2071](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2071) · [nuklear.h:2084](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2084)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_81682c171170f2e5).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_81682c171170f2e5).
 
 - [`ui\nk_window_is_closed`](../../docs/core_catalog/bindings/ui.lm2#L2278)
 
   # # nk_window_is_closed
 
-  **Результат:** if the window with given name was closed by calling `nk_close`
+  **Результат:** если окно с данным именем было закрыто вызовом `nk_close`
+
+
   ```c
   nk_bool nk_window_is_closed(struct nk_context *ctx, const char *name);
   ```
 
-  Parameter   | Description
-  ------------|-----------------------------------------------------------
-  `true(1)` if current window was closed or `false(0)` window not found or not closed
+
+
+  Parameter | Описание
+  ------------|------------------------------------------------------------ `true(1)`, если текущее окно было закрыто или `false(0)` окно не найдено или не закрыто
 
   **Фрагмент исходного примера:**
 
@@ -1800,11 +1791,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:1907](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1907) · [nuklear.h:1922](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1922)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_76a3eaa3ba1ebda7).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_76a3eaa3ba1ebda7).
 
 <a id="purpose-input"></a>
 ## Мышь, клавиатура и ввод
@@ -1831,11 +1822,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\microui\mu_input_keydown(ctx := input_ctx; key := input_key)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:243](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L243)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_eedd50edf66365f2).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_eedd50edf66365f2).
 
 - [`ui\mu_input_keyup`](../../docs/core_catalog/bindings/ui.lm2#L387)
 
@@ -1845,11 +1836,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\microui\mu_input_keyup(ctx := input_ctx; key := input_key)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:244](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L244)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_042c8cf174be87d0).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_042c8cf174be87d0).
 
 - [`ui\mu_input_mousedown`](../../docs/core_catalog/bindings/ui.lm2#L479)
 
@@ -1859,15 +1850,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\microui\mu_input_mousedown(ctx := input_ctx; x := input_x; y := input_y; btn := input_btn)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:240](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L240)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_8613e02d94caf006).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_8613e02d94caf006).
 
 - [`ui\mu_input_mousemove`](../../docs/core_catalog/bindings/ui.lm2#L457)
 
-  ============================================================================ * input handlers *============================================================================
+  ========================================================================= * обработчики ввода *=========================================================================
 
   **Форма вызова:**
 
@@ -1875,11 +1866,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\microui\mu_input_mousemove(ctx := input_ctx; x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.c:376](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.c#L376) · [microui.h:239](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L239)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_1d0c0b2ac3a89ace).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_1d0c0b2ac3a89ace).
 
 - [`ui\mu_input_mouseup`](../../docs/core_catalog/bindings/ui.lm2#L487)
 
@@ -1889,11 +1880,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\microui\mu_input_mouseup(ctx := input_ctx; x := input_x; y := input_y; btn := input_btn)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:241](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L241)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_82c3ed0e056e3cf9).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_82c3ed0e056e3cf9).
 
 - [`ui\mu_mouse_over`](../../docs/core_catalog/bindings/ui.lm2#L311)
 
@@ -1903,15 +1894,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\microui\mu_mouse_over(ctx := input_ctx; rect := input_rect)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:265](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L265)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_c0803dc311e54d6c).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_c0803dc311e54d6c).
 
 - [`ui\nk_input_char`](../../docs/core_catalog/bindings/ui.lm2#L6307)
 
-  Copies a single ASCII character into an internal text buffer
+  Копирует один символ ASCII во внутренний текстовый buffer.
 
   **Форма вызова:**
 
@@ -1919,15 +1910,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_input_char(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:908](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L908) · [nuklear.h:924](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L924)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_97c6f2dfbb6c9b56).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_97c6f2dfbb6c9b56).
 
 - [`ui\nk_input_key`](../../docs/core_catalog/bindings/ui.lm2#L4009)
 
-  Mirrors the state of a specific key to nuklear
+  Отражает состояние определенного ключа в Nuklear
 
   **Форма вызова:**
 
@@ -1935,15 +1926,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_input_key(arg1 := input_arg1; arg2 := input_arg2; down := input_down)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:862](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L862) · [nuklear.h:874](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L874)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_9aa49e8dcd45ec22).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_9aa49e8dcd45ec22).
 
 - [`ui\nk_input_motion`](../../docs/core_catalog/bindings/ui.lm2#L6535)
 
-  Mirrors current mouse position to nuklear
+  Отражает текущую позицию мыши в Nuklear
 
   **Форма вызова:**
 
@@ -1951,11 +1942,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_input_motion(arg1 := input_arg1; x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:848](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L848) · [nuklear.h:860](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L860)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_4c23222a9cbe76be).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_4c23222a9cbe76be).
 
 - [`ui\nk_input_mouse_clicked`](../../docs/core_catalog/bindings/ui.lm2#L2584)
 
@@ -1977,15 +1968,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:4974](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4974) · [node_editor.c:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L197)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c75069b08a92e28c).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_c75069b08a92e28c).
 
 - [`ui\nk_input_unicode`](../../docs/core_catalog/bindings/ui.lm2#L6253)
 
-  Converts a unicode rune into UTF-8 and copies the result into an internal text buffer.
+  Преобразует руну Юникода в UTF-8  и копирует результат во внутренний текстовый buffer.
 
   **Форма вызова:**
 
@@ -1993,11 +1984,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_input_unicode(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:941](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L941) · [nuklear.h:955](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L955)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_588a399f23546598).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_588a399f23546598).
 
 ### Чтение состояния и параметров
 
@@ -2016,11 +2007,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_input_has_mouse_click(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4960](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4960)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f583d75d667aab78).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_f583d75d667aab78).
 
 - [`ui\nk_input_is_key_down`](../../docs/core_catalog/bindings/ui.lm2#L2506)
 
@@ -2030,11 +2021,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_input_is_key_down(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4980](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4980)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_4e8dd2f6a89c5a4a).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_4e8dd2f6a89c5a4a).
 
 - [`ui\nk_input_is_key_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2512)
 
@@ -2044,11 +2035,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_input_is_key_pressed(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4978](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4978)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_9e704cbe91da003f).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_9e704cbe91da003f).
 
 - [`ui\nk_input_is_key_released`](../../docs/core_catalog/bindings/ui.lm2#L2518)
 
@@ -2058,11 +2049,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_input_is_key_released(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4979](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4979)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_9d2de3c33ee982fd).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_9d2de3c33ee982fd).
 
 - [`ui\nk_input_is_mouse_down`](../../docs/core_catalog/bindings/ui.lm2#L2482)
 
@@ -2084,11 +2075,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:4975](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4975) · [node_editor.c:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L335)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_74362c17943e7200).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_74362c17943e7200).
 
 - [`ui\nk_input_is_mouse_moved`](../../docs/core_catalog/bindings/ui.lm2#L1277)
 
@@ -2098,11 +2089,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_input_is_mouse_moved(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4973](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4973)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_528c2ca2d5124a46).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_528c2ca2d5124a46).
 
 - [`ui\nk_input_is_mouse_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2488)
 
@@ -2124,11 +2115,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
           nk_label(ctx, "Up", NK_TEXT_LEFT);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:4976](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4976) · [overview.c:1498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L1498)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_68c2fd4c63cab2fa).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_68c2fd4c63cab2fa).
 
 - [`ui\nk_input_is_mouse_released`](../../docs/core_catalog/bindings/ui.lm2#L2494)
 
@@ -2150,11 +2141,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:4977](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4977) · [node_editor.c:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L259)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_6c29172f4ff28a2b).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_6c29172f4ff28a2b).
 
 <a id="purpose-dialogs"></a>
 ## Диалоги
@@ -2177,7 +2168,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 - [`ui\ShowFileDialogWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L9224)
 
-  Create and launch a file dialog with the specified properties.
+  Создайте и запустите диалог файла с указанными свойствами.
 
   **Форма вызова:**
 
@@ -2185,18 +2176,17 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\sdl\ShowFileDialogWithProperties(type := input_type; callback := input_callback; userdata := input_userdata; props := input_props)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_dialog.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_dialog.h#L279) · [SDL_dialog.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_dialog.h#L326)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c8badd6c6b18d578).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c8badd6c6b18d578).
 
 - [`ui\ShowMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L9257)
 
-  Create a modal message box.
+  Создайте модальное окно сообщения.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -2204,15 +2194,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\sdl\ShowMessageBox(messageboxdata := input_messageboxdata; buttonid := input_buttonid)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_messagebox.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_messagebox.h#L141) · [SDL_messagebox.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_messagebox.h#L177)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_02c36f684424171f).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_02c36f684424171f).
 
 - [`ui\ShowOpenFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L9207)
 
-  Displays a dialog that lets the user select a file on their filesystem.
+  Отображает диалоговое окно, позволяющее пользователю выбрать файл в своей файловой системе.
 
   **Форма вызова:**
 
@@ -2220,15 +2210,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\sdl\ShowOpenFileDialog(callback := input_callback; userdata := input_userdata; window := input_window; filters := input_filters; nfilters := input_nfilters; default_location := input_default_location; allow_many := input_allow_many)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_dialog.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_dialog.h#L115) · [SDL_dialog.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_dialog.h#L166)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2287105fb45b2c39).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2287105fb45b2c39).
 
 - [`ui\ShowOpenFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L9153)
 
-  Displays a dialog that lets the user select a folder on their filesystem.
+  Отображает диалоговое окно, позволяющее пользователю выбрать папку в своей файловой системе.
 
   **Форма вызова:**
 
@@ -2236,15 +2226,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\sdl\ShowOpenFolderDialog(callback := input_callback; userdata := input_userdata; window := input_window; default_location := input_default_location; allow_many := input_allow_many)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_dialog.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_dialog.h#L217) · [SDL_dialog.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_dialog.h#L260)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7d1bdfdf185259ed).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7d1bdfdf185259ed).
 
 - [`ui\ShowSaveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L9178)
 
-  Displays a dialog that lets the user choose a new or existing file on their filesystem.
+  Отображает диалоговое окно, позволяющее пользователю выбрать новый или существующий файл в своей файловой системе.
 
   **Форма вызова:**
 
@@ -2252,18 +2242,17 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\sdl\ShowSaveFileDialog(callback := input_callback; userdata := input_userdata; window := input_window; filters := input_filters; nfilters := input_nfilters; default_location := input_default_location)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_dialog.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_dialog.h#L168) · [SDL_dialog.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_dialog.h#L215)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d899c41dee1cde08).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d899c41dee1cde08).
 
 - [`ui\ShowSimpleMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L9242)
 
-  Display a simple modal message box.
+  Отображение простого модального окна сообщения.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -2271,15 +2260,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\sdl\ShowSimpleMessageBox(flags := input_flags; title := input_title; message := input_message; window := input_window)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_messagebox.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_messagebox.h#L179) · [SDL_messagebox.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_messagebox.h#L221)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_faab0f52fdcc3ee2).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_faab0f52fdcc3ee2).
 
 - [`ui\tinyfd_beep`](../../docs/core_catalog/bindings/ui.lm2#L12145)
 
-  if you pass "tinyfd_query" as aTitle, the functions will not display the dialogs but will return 0 for console mode, 1 for graphic mode. tinyfd_response is then filled with the retain solution. possible values for tinyfd_response are (all lowercase) for graphic mode: windows_wchar windows applescript kdialog zenity zenity3 yad matedialog shellementary qarma shanty boxer python2-tkinter python3-tkinter python-dbus perl-dbus gxmessage gmessage xmessage xdialog gdialog dunst for console mode: dialog whiptail basicinput no_solution
+  если вы передадите "tinyfd_query" как aTitle, function не будут отображать диалоговые окна, но вернут 0 для консольного режима, 1 для графического режима. Затем tinyfd_response заполняется удерживающим раствором. возможные значения для tinyfd_response (все строчные) для графического режима: windows_wchar windows applescript kdialog zenity zenity3 yad matedialog shelementary qarma shanty boxer python2-tkinter python3-tkinter python-dbus perl-dbus gxmessage gmessage xmessage xdialog gdialog dunst для режима консоли: диалог Whiptail базовый ввод no_solution
 
   **Фрагмент исходного примера:**
 
@@ -2299,15 +2288,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   wcscat(lBuffer, lWcharBuff);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
   Источник: [tinyfiledialogs.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L120) · [tinyfiledialogs.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L132)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_b0dfe54c34813926).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_b0dfe54c34813926).
 
 - [`ui\tinyfd_colorChooser`](../../docs/core_catalog/bindings/ui.lm2#L12044)
 
-  returns NULL on cancel
+  возвращает NULL при отмене
 
   **Фрагмент исходного примера:**
 
@@ -2327,15 +2316,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   {
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
   Источник: [tinyfiledialogs.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L175) · [tinyfiledialogs.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L177)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_e09d422fd0a1f36f).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_e09d422fd0a1f36f).
 
 - [`ui\tinyfd_colorChooserW`](../../docs/core_catalog/bindings/ui.lm2#L12133)
 
-  windows only - utf-16 version
+  только для Windows — версия utf-16
 
   **Фрагмент исходного примера:**
 
@@ -2355,15 +2344,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   {
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
   Источник: [tinyfiledialogs.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L239) · [tinyfiledialogs.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L240)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_21a08e64e3f97f8b).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_21a08e64e3f97f8b).
 
 - [`ui\tinyfd_inputBox`](../../docs/core_catalog/bindings/ui.lm2#L11880)
 
-  0 for cancel/no , 1 for ok/yes , 2 for no in yesnocancel
+  0 для отмены/нет, 1 для ок/да, 2 для нет в YesnoCancel
 
   **Фрагмент исходного примера:**
 
@@ -2383,15 +2372,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
           }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
   Источник: [tinyfiledialogs.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L146) · [tinyfiledialogs.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L148)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_bcc1bd1be52c7ed5).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_bcc1bd1be52c7ed5).
 
 - [`ui\tinyfd_inputBoxW`](../../docs/core_catalog/bindings/ui.lm2#L11940)
 
-  windows only - utf-16 version
+  только для Windows — версия utf-16
 
   **Фрагмент исходного примера:**
 
@@ -2411,11 +2400,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
           wcscat(lBuffer, L"\ngraphic mode: ");
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
   Источник: [tinyfiledialogs.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L207) · [tinyfiledialogs.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L208)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_4353dd9aa618a7a4).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_4353dd9aa618a7a4).
 
 - [`ui\tinyfd_mbcsTo16`](../../docs/core_catalog/bindings/ui.lm2#L11845)
 
@@ -2425,11 +2414,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\tinyfiledialogs\tinyfd_mbcsTo16(aMbcsString := input_aMbcsString)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tinyfiledialogs.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L81)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_20fbeff760ac15fe).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_20fbeff760ac15fe).
 
 - [`ui\tinyfd_mbcsTo8`](../../docs/core_catalog/bindings/ui.lm2#L11854)
 
@@ -2439,15 +2428,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\tinyfiledialogs\tinyfd_mbcsTo8(aMbcsString := input_aMbcsString)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tinyfiledialogs.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L82)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_2c675eb71d39ace1).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_2c675eb71d39ace1).
 
 - [`ui\tinyfd_messageBox`](../../docs/core_catalog/bindings/ui.lm2#L12006)
 
-  return has only meaning for tinyfd_query
+  return имеет значение только для tinyfd_query
 
   **Фрагмент исходного примера:**
 
@@ -2467,15 +2456,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
                   lIntValue = tinyfd_messageBox("Hello World", "\
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
   Источник: [tinyfiledialogs.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L138) · [tinyfiledialogs.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L140)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_02ea26d88014973f).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_02ea26d88014973f).
 
 - [`ui\tinyfd_messageBoxW`](../../docs/core_catalog/bindings/ui.lm2#L12076)
 
-  windows only - utf-16 version
+  только для Windows — версия utf-16
 
   **Фрагмент исходного примера:**
 
@@ -2495,11 +2484,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   if (!lPassword) return 1;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
   Источник: [tinyfiledialogs.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L198) · [tinyfiledialogs.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L199)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_f5ec86f33f5034dc).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_f5ec86f33f5034dc).
 
 - [`ui\tinyfd_notifyPopup`](../../docs/core_catalog/bindings/ui.lm2#L11894)
 
@@ -2523,15 +2512,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   console mode [No]\n\
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
   Источник: [tinyfiledialogs.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L134) · [tinyfiledialogs.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L134)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_e012504a5eed87b3).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_e012504a5eed87b3).
 
 - [`ui\tinyfd_notifyPopupW`](../../docs/core_catalog/bindings/ui.lm2#L11954)
 
-  windows only - utf-16 version
+  только для Windows — версия utf-16
 
   **Фрагмент исходного примера:**
 
@@ -2551,15 +2540,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   lTheSaveFileName = tinyfd_saveFileDialogW(
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
   Источник: [tinyfiledialogs.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L192) · [tinyfiledialogs.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L193)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_d760b37f9c1e3d0a).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_d760b37f9c1e3d0a).
 
 - [`ui\tinyfd_openFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L12027)
 
-  returns NULL on cancel
+  возвращает NULL при отмене
 
   **Фрагмент исходного примера:**
 
@@ -2579,15 +2568,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
   Источник: [tinyfiledialogs.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L160) · [tinyfiledialogs.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L162)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_41c6386fe1198ce8).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_41c6386fe1198ce8).
 
 - [`ui\tinyfd_openFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L12116)
 
-  windows only - utf-16 version
+  только для Windows — версия utf-16
 
   **Фрагмент исходного примера:**
 
@@ -2607,15 +2596,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
   Источник: [tinyfiledialogs.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L222) · [tinyfiledialogs.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L223)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_333133fe17df35b0).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_333133fe17df35b0).
 
 - [`ui\tinyfd_saveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L11987)
 
-  returns NULL on cancel
+  возвращает NULL при отмене
 
   **Фрагмент исходного примера:**
 
@@ -2635,15 +2624,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   if (! lTheSaveFileName)
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
   Источник: [tinyfiledialogs.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L152) · [tinyfiledialogs.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L154)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_e20e409a0e200ba2).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_e20e409a0e200ba2).
 
 - [`ui\tinyfd_saveFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L12095)
 
-  windows only - utf-16 version
+  только для Windows — версия utf-16
 
   **Фрагмент исходного примера:**
 
@@ -2663,15 +2652,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   if (! lTheSaveFileName)
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
   Источник: [tinyfiledialogs.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L213) · [tinyfiledialogs.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L214)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_29af67c2bc7f1e25).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_29af67c2bc7f1e25).
 
 - [`ui\tinyfd_selectFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L11866)
 
-  returns NULL on cancel
+  возвращает NULL при отмене
 
   **Фрагмент исходного примера:**
 
@@ -2691,15 +2680,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
                   "Select folder name is NULL",
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
   Источник: [tinyfiledialogs.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L170) · [tinyfiledialogs.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L172)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_b64f9f1d81d3e561).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_b64f9f1d81d3e561).
 
 - [`ui\tinyfd_selectFolderDialogW`](../../docs/core_catalog/bindings/ui.lm2#L11926)
 
-  windows only - utf-16 version
+  только для Windows — версия utf-16
 
   **Фрагмент исходного примера:**
 
@@ -2719,11 +2708,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
                   L"Select folder name is NULL",
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
   Источник: [tinyfiledialogs.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L233) · [tinyfiledialogs.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L234)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_36a58701e7a7ff56).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_36a58701e7a7ff56).
 
 - [`ui\tinyfd_utf16to8`](../../docs/core_catalog/bindings/ui.lm2#L11963)
 
@@ -2733,11 +2722,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\tinyfiledialogs\tinyfd_utf16to8(aUtf16string := input_aUtf16string)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tinyfiledialogs.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L84)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_9747372ede1a9e45).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_9747372ede1a9e45).
 
 - [`ui\tinyfd_utf16toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L11968)
 
@@ -2747,11 +2736,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\tinyfiledialogs\tinyfd_utf16toMbcs(aUtf16string := input_aUtf16string)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tinyfiledialogs.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L80)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_fc4e34a691923208).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_fc4e34a691923208).
 
 - [`ui\tinyfd_utf8to16`](../../docs/core_catalog/bindings/ui.lm2#L11903)
 
@@ -2773,15 +2762,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
                   tinyfd_messageBox(
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
   Источник: [tinyfiledialogs.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L83) · [hello.c:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello.c#L176)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_a20e1a759424b96a).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_a20e1a759424b96a).
 
 - [`ui\tinyfd_utf8toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L11913)
 
-  Here are some functions to help you convert between UTF-16 UTF-8 MBSC
+  Вот несколько function, которые помогут вам конвертировать UTF-16 UTF-8 MBSC
 
   **Форма вызова:**
 
@@ -2789,11 +2778,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\tinyfiledialogs\tinyfd_utf8toMbcs(aUtf8string := input_aUtf8string)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tinyfiledialogs.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L78) · [tinyfiledialogs.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L79)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_a2874539e7fd246d).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_a2874539e7fd246d).
 
 ### Чтение состояния и параметров
 
@@ -2803,7 +2792,7 @@ ACharVariableName или aIntVariableName — имя глобального ст
 
 - [`ui\tinyfd_getGlobalChar`](../../docs/core_catalog/bindings/ui.lm2#L11826)
 
-  ********** 3 funtions for C# (you don't need this in C or C++) :
+  ********** Функции 3 для C# (вам это не нужно в C или C++):
 
   **Форма вызова:**
 
@@ -2811,15 +2800,15 @@ ACharVariableName или aIntVariableName — имя глобального ст
   ui\tinyfiledialogs\tinyfd_getGlobalChar(aCharVariableName := input_aCharVariableName)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tinyfiledialogs.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L90) · [tinyfiledialogs.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L91)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_2f500e747cc363d4).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_2f500e747cc363d4).
 
 - [`ui\tinyfd_getGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L11836)
 
-  returns -1 on error
+  возвращает -1 при ошибке
 
   **Форма вызова:**
 
@@ -2827,11 +2816,11 @@ ACharVariableName или aIntVariableName — имя глобального ст
   ui\tinyfiledialogs\tinyfd_getGlobalInt(aIntVariableName := input_aIntVariableName)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tinyfiledialogs.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L92) · [tinyfiledialogs.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L92)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_5ac89950768b6cae).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_5ac89950768b6cae).
 
 <a id="example-capi_5ac89950768b6cae"></a>
 #### Шаблон вызова: `ui\tinyfd_getGlobalInt`
@@ -2869,7 +2858,7 @@ AIntVariableName — имя глобального целочисленного 
 
 - [`ui\tinyfd_setGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L12057)
 
-  returns -1 on error
+  возвращает -1 при ошибке
 
   **Форма вызова:**
 
@@ -2877,11 +2866,11 @@ AIntVariableName — имя глобального целочисленного 
   ui\tinyfiledialogs\tinyfd_setGlobalInt(aIntVariableName := input_aIntVariableName; aValue := input_aValue)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tinyfiledialogs.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L93) · [tinyfiledialogs.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L93)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_320c029b6afce95d).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_320c029b6afce95d).
 
 <a id="purpose-clipboard"></a>
 ## Буфер обмена
@@ -2897,10 +2886,9 @@ AIntVariableName — имя глобального целочисленного 
 
 - [`ui\ClearClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L9433)
 
-  Clear the clipboard data.
+  Очистите данные буфера обмена.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -2908,19 +2896,17 @@ AIntVariableName — имя глобального целочисленного 
   ui\sdl\ClearClipboardData()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_clipboard.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L257) · [SDL_clipboard.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L269)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9fea59071df487bc).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9fea59071df487bc).
 
 - [`ui\GetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L9272)
 
-  Get the data from the clipboard for a given mime type.
+  Получите данные из буфера обмена для данного type mime.
 
-  **Результат:** the retrieved data buffer or NULL on failure; call SDL_GetError()
-  for more information. This should be freed with SDL_free() when it
-  is no longer needed.
+  **Результат:** извлеченный buffer данных или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
   **Форма вызова:**
 
@@ -2928,19 +2914,17 @@ AIntVariableName — имя глобального целочисленного 
   ui\sdl\GetClipboardData(mime_type := input_mime_type; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_clipboard.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L271) · [SDL_clipboard.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L290)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d4626bc4f00b44b4).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d4626bc4f00b44b4).
 
 - [`ui\GetClipboardMimeTypes`](../../docs/core_catalog/bindings/ui.lm2#L9650)
 
-  Retrieve the list of mime types available in the clipboard.
+  Получите список type mime, доступных в буфере обмена.
 
-  **Результат:** a null-terminated array of strings with mime types, or NULL on
-  failure; call SDL_GetError() for more information. This should be
-  freed with SDL_free() when it is no longer needed.
+  **Результат:** array string с нулевым завершением type mime или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
   **Форма вызова:**
 
@@ -2948,19 +2932,17 @@ AIntVariableName — имя глобального целочисленного 
   ui\sdl\GetClipboardMimeTypes(num_mime_types := input_num_mime_types)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_clipboard.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L308) · [SDL_clipboard.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L323)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0661b3006e44e296).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0661b3006e44e296).
 
 - [`ui\GetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L9481)
 
-  Get UTF-8 text from the clipboard.
+  Получите текст UTF-8  из буфера обмена.
 
-  **Результат:** the clipboard text on success or an empty string on failure; call
-  SDL_GetError() for more information. This should be freed with
-  SDL_free() when it is no longer needed.
+  **Результат:** текст буфера обмена в случае успеха или пустая string в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
   **Форма вызова:**
 
@@ -2968,19 +2950,17 @@ AIntVariableName — имя глобального целочисленного 
   ui\sdl\GetClipboardText()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_clipboard.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L106) · [SDL_clipboard.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L123)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a9544d9e73ce07f5).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a9544d9e73ce07f5).
 
 - [`ui\GetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L9489)
 
-  Get UTF-8 text from the primary selection.
+  Получите UTF-8 text из основного выбора.
 
-  **Результат:** the primary selection text on success or an empty string on
-  failure; call SDL_GetError() for more information. This should be
-  freed with SDL_free() when it is no longer needed.
+  **Результат:** основной текст выбора в случае успеха или пустая string в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
   **Форма вызова:**
 
@@ -2988,18 +2968,17 @@ AIntVariableName — имя глобального целочисленного 
   ui\sdl\GetPrimarySelectionText()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_clipboard.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L155) · [SDL_clipboard.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L172)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ab9496296345ea8).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8ab9496296345ea8).
 
 - [`ui\HasClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L9069)
 
-  Query whether there is data in the clipboard for the provided mime type.
+  Запросить, есть ли в буфере обмена данные для указанного type mime.
 
-  **Результат:** true if data exists in the clipboard for the provided mime type,
-  false if it does not.
+  **Результат:** true, если в буфере обмена существуют данные для указанного type mime, и false, если нет.
 
   **Форма вызова:**
 
@@ -3007,17 +2986,17 @@ AIntVariableName — имя глобального целочисленного 
   ui\sdl\HasClipboardData(mime_type := input_mime_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_clipboard.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L292) · [SDL_clipboard.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L306)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e638e5dbaeef4456).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e638e5dbaeef4456).
 
 - [`ui\HasClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L9440)
 
-  Query whether the clipboard exists and contains a non-empty text string.
+  Запросить, существует ли буфер обмена и содержит ли он непустую текстовую string.
 
-  **Результат:** true if the clipboard has text, or false if it does not.
+  **Результат:** true, если в буфере обмена есть текст, или false, если его нет.
 
   **Форма вызова:**
 
@@ -3025,17 +3004,17 @@ AIntVariableName — имя глобального целочисленного 
   ui\sdl\HasClipboardText()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_clipboard.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L125) · [SDL_clipboard.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L137)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e8c0e017ed255deb).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e8c0e017ed255deb).
 
 - [`ui\HasPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L9447)
 
-  Query whether the primary selection exists and contains a non-empty text string.
+  Запросить, существует ли основной выбор и содержит ли он непустую текстовую string.
 
-  **Результат:** true if the primary selection has text, or false if it does not.
+  **Результат:** true, если основной выбор содержит текст, или false, если его нет.
 
   **Форма вызова:**
 
@@ -3043,18 +3022,17 @@ AIntVariableName — имя глобального целочисленного 
   ui\sdl\HasPrimarySelectionText()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_clipboard.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L174) · [SDL_clipboard.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L187)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5b3ee6e4002f4dbd).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5b3ee6e4002f4dbd).
 
 - [`ui\SetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L9131)
 
-  Offer clipboard data to the OS.
+  Предоставьте данные буфера обмена OS.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -3062,18 +3040,17 @@ AIntVariableName — имя глобального целочисленного 
   ui\sdl\SetClipboardData(callback := input_callback; cleanup := input_cleanup; userdata := input_userdata; mime_types := input_mime_types; num_mime_types := input_num_mime_types)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_clipboard.h:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L224) · [SDL_clipboard.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L255)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9ada8f6ba9992000).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9ada8f6ba9992000).
 
 - [`ui\SetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L9080)
 
-  Put UTF-8 text into the clipboard.
+  Поместите UTF-8 text в буфер обмена.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -3081,18 +3058,17 @@ AIntVariableName — имя глобального целочисленного 
   ui\sdl\SetClipboardText(text := input_text)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_clipboard.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L90) · [SDL_clipboard.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L104)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_970dffee0f3123f1).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_970dffee0f3123f1).
 
 - [`ui\SetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L9087)
 
-  Put UTF-8 text into the primary selection.
+  Поместите UTF-8 text в основной выбор.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -3100,11 +3076,11 @@ AIntVariableName — имя глобального целочисленного 
   ui\sdl\SetPrimarySelectionText(text := input_text)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_clipboard.c:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_clipboard.c#L419) · [SDL_clipboard.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L139)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d8a3eff3adfa3d1c).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d8a3eff3adfa3d1c).
 
 <a id="purpose-tray"></a>
 ## Область уведомлений
@@ -3122,7 +3098,7 @@ AIntVariableName — имя глобального целочисленного 
 
 - [`ui\ClickTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L9595)
 
-  Simulate a click on a tray entry.
+  Имитировать щелчок по входу в лоток.
 
   **Форма вызова:**
 
@@ -3130,17 +3106,17 @@ AIntVariableName — имя глобального целочисленного 
   ui\sdl\ClickTrayEntry(entry := input_entry)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_tray.h:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L443) · [SDL_tray.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L453)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_230a5b09d3b76da9).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_230a5b09d3b76da9).
 
 - [`ui\InsertTrayEntryAt`](../../docs/core_catalog/bindings/ui.lm2#L9373)
 
-  Insert a tray entry at a given position.
+  Вставьте запись лотка в заданное положение.
 
-  **Результат:** the newly created entry, or NULL if pos is out of bounds.
+  **Результат:** вновь созданная запись или NULL, если pos выходит за пределы.
 
   **Форма вызова:**
 
@@ -3148,15 +3124,15 @@ AIntVariableName — имя глобального целочисленного 
   ui\sdl\InsertTrayEntryAt(menu := input_menu; pos := input_pos; label := input_label; flags := input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_tray.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L284) · [SDL_tray.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L310)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_308f7972024f983d).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_308f7972024f983d).
 
 - [`ui\RemoveTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L9601)
 
-  Removes a tray entry.
+  Удаляет запись в лотке.
 
   **Форма вызова:**
 
@@ -3164,15 +3140,15 @@ AIntVariableName — имя глобального целочисленного 
   ui\sdl\RemoveTrayEntry(entry := input_entry)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_tray.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L269) · [SDL_tray.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L282)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fa29e6af81bb8d3c).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fa29e6af81bb8d3c).
 
 - [`ui\UpdateTrays`](../../docs/core_catalog/bindings/ui.lm2#L9503)
 
-  Update the trays.
+  Обновите лотки.
 
   **Форма вызова:**
 
@@ -3180,11 +3156,11 @@ AIntVariableName — имя глобального целочисленного 
   ui\sdl\UpdateTrays()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [SDL_tray.h:526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L526) · [SDL_tray.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L536)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0c1910ac07e6f653).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0c1910ac07e6f653).
 
 ### Подготовка и сброс состояния
 
@@ -3197,9 +3173,9 @@ AIntVariableName — имя глобального целочисленного 
 
 - [`ui\CreateTray`](../../docs/core_catalog/bindings/ui.lm2#L9305)
 
-  Create an icon to be placed in the operating system's tray, or equivalent.
+  Создайте значок для размещения на панели задач операционной системы или аналогичный.
 
-  **Результат:** The newly created system tray icon.
+  **Результат:** Недавно созданный значок на панели задач.
 
   **Форма вызова:**
 
@@ -3207,17 +3183,17 @@ AIntVariableName — имя глобального целочисленного 
   ui\sdl\CreateTray(icon := input_icon; tooltip := input_tooltip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_tray.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L99) · [SDL_tray.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L121)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a15d25fef74406e3).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a15d25fef74406e3).
 
 - [`ui\CreateTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L9515)
 
-  Create a menu for a system tray.
+  Создайте меню для системного трея.
 
-  **Результат:** the newly created menu.
+  **Результат:** вновь созданное меню.
 
   **Форма вызова:**
 
@@ -3225,17 +3201,17 @@ AIntVariableName — имя глобального целочисленного 
   ui\sdl\CreateTrayMenu(tray := input_tray)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_tray.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L153) · [SDL_tray.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L175)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_edf31518af32e891).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_edf31518af32e891).
 
 - [`ui\CreateTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L9572)
 
-  Create a submenu for a system tray entry.
+  Создайте подменю для записи на панели задач.
 
-  **Результат:** the newly created menu.
+  **Результат:** вновь созданное меню.
 
   **Форма вызова:**
 
@@ -3243,11 +3219,11 @@ AIntVariableName — имя глобального целочисленного 
   ui\sdl\CreateTraySubmenu(entry := input_entry)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_tray.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L177) · [SDL_tray.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L199)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d8a61631a186ff30).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d8a61631a186ff30).
 
 ### Завершение и освобождение
 
@@ -3257,7 +3233,7 @@ Tray — значок системного tray; DestroyTray освобожда�
 
 - [`ui\DestroyTray`](../../docs/core_catalog/bindings/ui.lm2#L9531)
 
-  Destroys a tray object.
+  Уничтожает object лотка.
 
   **Форма вызова:**
 
@@ -3265,11 +3241,11 @@ Tray — значок системного tray; DestroyTray освобожда�
   ui\sdl\DestroyTray(tray := input_tray)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_tray.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L455) · [SDL_tray.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L469)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3799887095b125bf).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3799887095b125bf).
 
 ### Чтение состояния и параметров
 
@@ -3282,11 +3258,9 @@ Tray — значок системного tray; DestroyTray освобожда�
 
 - [`ui\GetTrayEntries`](../../docs/core_catalog/bindings/ui.lm2#L9388)
 
-  Returns a list of entries in the menu, in order.
+  Возвращает список записей в меню по порядку.
 
-  **Результат:** a NULL-terminated list of entries within the given menu. The
-  pointer becomes invalid when any function that inserts or deletes
-  entries in the menu is called.
+  **Результат:** список записей в данном меню, завершающийся NULL. pointer становится недействительным при вызове любой function, которая вставляет или удаляет записи в меню.
 
   **Форма вызова:**
 
@@ -3294,17 +3268,17 @@ Tray — значок системного tray; DestroyTray освобожда�
   ui\sdl\GetTrayEntries(menu := input_menu; count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_tray.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L249) · [SDL_tray.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L267)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_52d5000c1990d9ef).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_52d5000c1990d9ef).
 
 - [`ui\GetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L9543)
 
-  Gets whether or not an entry is checked.
+  Проверяет, проверена ли запись.
 
-  **Результат:** true if the entry is checked; false otherwise.
+  **Результат:** true, если запись проверена; ложь в противном случае.
 
   **Форма вызова:**
 
@@ -3312,17 +3286,17 @@ Tray — значок системного tray; DestroyTray освобожда�
   ui\sdl\GetTrayEntryChecked(entry := input_entry)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_tray.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L372) · [SDL_tray.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L389)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0a2d477ff57362d6).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0a2d477ff57362d6).
 
 - [`ui\GetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L9550)
 
-  Gets whether or not an entry is enabled.
+  Проверяет, включена ли запись.
 
-  **Результат:** true if the entry is enabled; false otherwise.
+  **Результат:** true, если запись включена; ложь в противном случае.
 
   **Форма вызова:**
 
@@ -3330,17 +3304,17 @@ Tray — значок системного tray; DestroyTray освобожда�
   ui\sdl\GetTrayEntryEnabled(entry := input_entry)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_tray.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L408) · [SDL_tray.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L423)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_40961cf49c36b7c3).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_40961cf49c36b7c3).
 
 - [`ui\GetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L9561)
 
-  Gets the label of an entry.
+  Получает метку записи.
 
-  **Результат:** the label of the entry in UTF-8 encoding.
+  **Результат:** метка записи в UTF-8 encoding.
 
   **Форма вызова:**
 
@@ -3348,17 +3322,17 @@ Tray — значок системного tray; DestroyTray освобожда�
   ui\sdl\GetTrayEntryLabel(entry := input_entry)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_tray.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L334) · [SDL_tray.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L351)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1dca80692455025f).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1dca80692455025f).
 
 - [`ui\GetTrayEntryParent`](../../docs/core_catalog/bindings/ui.lm2#L9579)
 
-  Gets the menu containing a certain tray entry.
+  Получает меню, содержащее определенную запись в трее.
 
-  **Результат:** the parent menu.
+  **Результат:** родительское меню.
 
   **Форма вызова:**
 
@@ -3366,17 +3340,17 @@ Tray — значок системного tray; DestroyTray освобожда�
   ui\sdl\GetTrayEntryParent(entry := input_entry)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_tray.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L471) · [SDL_tray.h:484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L484)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_17ab70f30e0d21c8).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_17ab70f30e0d21c8).
 
 - [`ui\GetTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L9522)
 
-  Gets a previously created tray menu.
+  Получает ранее созданное меню панели задач.
 
-  **Результат:** the newly created menu.
+  **Результат:** вновь созданное меню.
 
   **Форма вызова:**
 
@@ -3384,17 +3358,17 @@ Tray — значок системного tray; DestroyTray освобожда�
   ui\sdl\GetTrayMenu(tray := input_tray)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_tray.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L201) · [SDL_tray.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L223)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eb0e8ad859b8d7cb).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_eb0e8ad859b8d7cb).
 
 - [`ui\GetTrayMenuParentEntry`](../../docs/core_catalog/bindings/ui.lm2#L9624)
 
-  Gets the entry for which the menu is a submenu, if the current menu is a submenu.
+  Получает запись, для которой меню является подменю, если текущее меню является подменю.
 
-  **Результат:** the parent entry, or NULL if this menu is not a submenu.
+  **Результат:** родительская запись или NULL, если это меню не является подменю.
 
   **Форма вызова:**
 
@@ -3402,17 +3376,17 @@ Tray — значок системного tray; DestroyTray освобожда�
   ui\sdl\GetTrayMenuParentEntry(menu := input_menu)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_tray.h:486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L486) · [SDL_tray.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L504)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4ec22f6f28c236c1).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4ec22f6f28c236c1).
 
 - [`ui\GetTrayMenuParentTray`](../../docs/core_catalog/bindings/ui.lm2#L9613)
 
-  Gets the tray for which this menu is the first-level menu, if the current menu isn't a submenu.
+  Получает область, для которой это меню является меню первого уровня, если текущее меню не является подменю.
 
-  **Результат:** the parent tray, or NULL if this menu is a submenu.
+  **Результат:** родительский лоток или NULL, если это меню является подменю.
 
   **Форма вызова:**
 
@@ -3420,17 +3394,17 @@ Tray — значок системного tray; DestroyTray освобожда�
   ui\sdl\GetTrayMenuParentTray(menu := input_menu)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_tray.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L506) · [SDL_tray.h:524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L524)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b669bef41cb8cf07).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b669bef41cb8cf07).
 
 - [`ui\GetTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L9586)
 
-  Gets a previously created tray entry submenu.
+  Получает ранее созданное подменю записи лотка.
 
-  **Результат:** the newly created menu.
+  **Результат:** вновь созданное меню.
 
   **Форма вызова:**
 
@@ -3438,11 +3412,11 @@ Tray — значок системного tray; DestroyTray освобожда�
   ui\sdl\GetTraySubmenu(entry := input_entry)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_tray.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L225) · [SDL_tray.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L247)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d7490c721bb8c01b).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d7490c721bb8c01b).
 
 ### Настройки и обработчики
 
@@ -3456,7 +3430,7 @@ Tray — значок системного tray; DestroyTray освобожда�
 
 - [`ui\SetTrayEntryCallback`](../../docs/core_catalog/bindings/ui.lm2#L9319)
 
-  Sets a callback to be invoked when the entry is selected.
+  Устанавливает callback, который будет вызываться при выборе записи.
 
   **Форма вызова:**
 
@@ -3464,15 +3438,15 @@ Tray — значок системного tray; DestroyTray освобожда�
   ui\sdl\SetTrayEntryCallback(entry := input_entry; callback := input_callback; userdata := input_userdata)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_tray.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L425) · [SDL_tray.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L441)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d14e02d37a6d4bb7).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d14e02d37a6d4bb7).
 
 - [`ui\SetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L9331)
 
-  Sets whether or not an entry is checked.
+  Устанавливает, проверяется ли запись.
 
   **Форма вызова:**
 
@@ -3480,15 +3454,15 @@ Tray — значок системного tray; DestroyTray освобожда�
   ui\sdl\SetTrayEntryChecked(entry := input_entry; checked := input_checked)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_tray.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L353) · [SDL_tray.h:370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L370)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_389d3166311dabee).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_389d3166311dabee).
 
 - [`ui\SetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L9342)
 
-  Sets whether or not an entry is enabled.
+  Устанавливает, включена ли запись.
 
   **Форма вызова:**
 
@@ -3496,15 +3470,15 @@ Tray — значок системного tray; DestroyTray освобожда�
   ui\sdl\SetTrayEntryEnabled(entry := input_entry; enabled := input_enabled)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_tray.h:391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L391) · [SDL_tray.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L406)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4f4937470efccb31).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4f4937470efccb31).
 
 - [`ui\SetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L9354)
 
-  Sets the label of an entry.
+  Устанавливает метку записи.
 
   **Форма вызова:**
 
@@ -3512,15 +3486,15 @@ Tray — значок системного tray; DestroyTray освобожда�
   ui\sdl\SetTrayEntryLabel(entry := input_entry; label := input_label)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_tray.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L312) · [SDL_tray.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L332)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ee54994fe95c8c01).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ee54994fe95c8c01).
 
 - [`ui\SetTrayIcon`](../../docs/core_catalog/bindings/ui.lm2#L9412)
 
-  Updates the system tray icon's icon.
+  Обновляет значок значка на панели задач.
 
   **Форма вызова:**
 
@@ -3528,15 +3502,15 @@ Tray — значок системного tray; DestroyTray освобожда�
   ui\sdl\SetTrayIcon(tray := input_tray; icon := input_icon)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_tray.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L123) · [SDL_tray.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L136)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_18d42047e0c17b7c).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_18d42047e0c17b7c).
 
 - [`ui\SetTrayTooltip`](../../docs/core_catalog/bindings/ui.lm2#L9400)
 
-  Updates the system tray icon's tooltip.
+  Обновляет подсказку значка на панели задач.
 
   **Форма вызова:**
 
@@ -3544,10 +3518,10 @@ Tray — значок системного tray; DestroyTray освобожда�
   ui\sdl\SetTrayTooltip(tray := input_tray; tooltip := input_tooltip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_tray.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L138) · [SDL_tray.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L151)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_80281af0ef82c1a7).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_80281af0ef82c1a7).
 
 [Все группы операторов](../operators.ru.md)

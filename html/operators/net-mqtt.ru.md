@@ -50,11 +50,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropAdd_SessionExpiry(pPropertyBuilder := input_pPropertyBuilder; sessionExpiry := input_sessionExpiry; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2116](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2116) · [core_mqtt_serializer.h:2117](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2117)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_020adaadf5d8cbec).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_020adaadf5d8cbec).
 
 - [`net\mqtt\MQTTPropAdd_WillDelayInterval`](../../docs/core_catalog/bindings/net.lm2#L24215)
 
@@ -66,11 +66,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropAdd_WillDelayInterval(pPropertyBuilder := input_pPropertyBuilder; willDelayInterval := input_willDelayInterval; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2341](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2341) · [core_mqtt_serializer.h:2342](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2342)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_5d34096de6257af0).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_5d34096de6257af0).
 
 - [`net\mqtt\MQTT_CheckConnectStatus`](../../docs/core_catalog/bindings/net.lm2#L22710)
 
@@ -82,11 +82,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_CheckConnectStatus(pContext := input_pContext)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt.h:735](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L735) · [core_mqtt.h:736](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L736)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_df2fdfdc9ff9f04e).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_df2fdfdc9ff9f04e).
 
 - [`net\mqtt\MQTT_Connect`](../../docs/core_catalog/bindings/net.lm2#L23842)
 
@@ -98,11 +98,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_Connect(pContext := input_pContext; pConnectInfo := input_pConnectInfo; pWillInfo := input_pWillInfo; timeoutMs := input_timeoutMs; pSessionPresent := input_pSessionPresent; pPropertyBuilder := input_pPropertyBuilder; pWillPropertyBuilder := input_pWillPropertyBuilder)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt.h:897](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L897) · [core_mqtt.h:898](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L898)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_9c0abddd63d2f0e4).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_9c0abddd63d2f0e4).
 
 - [`net\mqtt\MQTT_DeserializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L23018)
 
@@ -114,11 +114,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_DeserializeDisconnect(pPacket := input_pPacket; maxPacketSize := input_maxPacketSize; pDisconnectInfo := input_pDisconnectInfo; pPropBuffer := input_pPropBuffer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:3208](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3208) · [core_mqtt_serializer.h:3209](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3209)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_bd30f87c1b39ba8a).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_bd30f87c1b39ba8a).
 
 - [`net\mqtt\MQTT_Disconnect`](../../docs/core_catalog/bindings/net.lm2#L23857)
 
@@ -130,11 +130,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_Disconnect(pContext := input_pContext; pPropertyBuilder := input_pPropertyBuilder; pReasonCode := input_pReasonCode)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt.h:1222](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1222) · [core_mqtt.h:1223](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1223)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_8afa7f80f26697ca).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_8afa7f80f26697ca).
 
 - [`net\mqtt\MQTT_ProcessLoop`](../../docs/core_catalog/bindings/net.lm2#L24300)
 
@@ -146,11 +146,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_ProcessLoop(pContext := input_pContext)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt.h:1293](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1293) · [core_mqtt.h:1294](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1294)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_1a5922107cc84476).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_1a5922107cc84476).
 
 - [`net\mqtt\MQTT_ReceiveLoop`](../../docs/core_catalog/bindings/net.lm2#L24306)
 
@@ -162,11 +162,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_ReceiveLoop(pContext := input_pContext)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt.h:1368](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1368) · [core_mqtt.h:1369](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1369)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_0d2932f6e9ac996c).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_0d2932f6e9ac996c).
 
 - [`net\mqtt\MQTT_SerializeConnect`](../../docs/core_catalog/bindings/net.lm2#L22834)
 
@@ -178,11 +178,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_SerializeConnect(pConnectInfo := input_pConnectInfo; pWillInfo := input_pWillInfo; pConnectProperties := input_pConnectProperties; pWillProperties := input_pWillProperties; remainingLength := input_remainingLength; pFixedBuffer := input_pFixedBuffer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:931](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L931) · [core_mqtt_serializer.h:932](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L932)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_a2636d6222da806e).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_a2636d6222da806e).
 
 - [`net\mqtt\MQTT_SerializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L23527)
 
@@ -194,11 +194,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_SerializeDisconnect(pDisconnectProperties := input_pDisconnectProperties; pReasonCode := input_pReasonCode; remainingLength := input_remainingLength; pFixedBuffer := input_pFixedBuffer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:1641](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1641) · [core_mqtt_serializer.h:1642](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1642)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_9ee650ab19994f55).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_9ee650ab19994f55).
 
 - [`net\mqtt\MQTT_ValidateConnectProperties`](../../docs/core_catalog/bindings/net.lm2#L23510)
 
@@ -210,11 +210,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_ValidateConnectProperties(pPropertyBuilder := input_pPropertyBuilder; isRequestProblemInfoSet := input_isRequestProblemInfoSet; pPacketMaxSizeValue := input_pPacketMaxSizeValue)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2027](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2027) · [core_mqtt_serializer.h:2028](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2028)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_538191ebd0e4a50f).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_538191ebd0e4a50f).
 
 - [`net\mqtt\MQTT_ValidateDisconnectProperties`](../../docs/core_catalog/bindings/net.lm2#L23802)
 
@@ -226,11 +226,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_ValidateDisconnectProperties(connectSessionExpiry := input_connectSessionExpiry; pPropertyBuilder := input_pPropertyBuilder)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:3166](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3166) · [core_mqtt_serializer.h:3167](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3167)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_9c32cba12688eeba).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_9c32cba12688eeba).
 
 - [`net\mqtt\MQTT_ValidateWillProperties`](../../docs/core_catalog/bindings/net.lm2#L22744)
 
@@ -242,21 +242,21 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_ValidateWillProperties(pPropertyBuilder := input_pPropertyBuilder)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2010](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2010) · [core_mqtt_serializer.h:2011](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2011)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_de7bafee284594c3).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_de7bafee284594c3).
 
 - [`net\mqtt\updateContextWithConnectProps`](../../docs/core_catalog/bindings/net.lm2#L23353)
 
-  Updates the MQTT context with connect properties from the property builder.
+  Обновляет context MQTT свойствами подключения из конструктора свойств.
 
-  **Результат:** Returns one of the following:
-  - #MQTTSuccess if properties were successfully updated
-  - #MQTTBadParameter, MQTTBadResponse if invalid parameters are passed
+  **Результат:** Возвращает одно из следующих значений:
+  - #MQTTSuccess, если свойства были успешно обновлены
+  - #MQTTBadParameter, MQTTBadResponse, если переданы недопустимые parameter.
 
-  Example
+  Пример
 
   **Пример из документации:**
 
@@ -278,11 +278,11 @@ MQTT передаёт сообщения через broker по именован
   }
   ```
 
-  Example included in the pinned source documentation; not executed here.
+  Пример из документации закреплённой версии исходников; здесь не запускался.
 
   Источник: [core_mqtt_serializer.h:2481](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2481) · [core_mqtt_serializer.h:2517](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2517)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_67837a5665a0b094).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_67837a5665a0b094).
 
 ### Чтение состояния и параметров
 
@@ -304,11 +304,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropGet_SessionExpiry(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pSessionExpiry := input_pSessionExpiry)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2640](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2640) · [core_mqtt_serializer.h:2641](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2641)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_37af41d7ad40d16b).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_37af41d7ad40d16b).
 
 - [`net\mqtt\MQTT_GetConnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L22855)
 
@@ -320,11 +320,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_GetConnectPacketSize(pConnectInfo := input_pConnectInfo; pWillInfo := input_pWillInfo; pConnectProperties := input_pConnectProperties; pWillProperties := input_pWillProperties; pRemainingLength := input_pRemainingLength; pPacketSize := input_pPacketSize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:860](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L860) · [core_mqtt_serializer.h:861](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L861)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_1c723857b704eeea).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_1c723857b704eeea).
 
 - [`net\mqtt\MQTT_GetDisconnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L23191)
 
@@ -336,11 +336,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_GetDisconnectPacketSize(pDisconnectProperties := input_pDisconnectProperties; pRemainingLength := input_pRemainingLength; pPacketSize := input_pPacketSize; maxPacketSize := input_maxPacketSize; pReasonCode := input_pReasonCode)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:1579](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1579) · [core_mqtt_serializer.h:1580](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1580)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_1c3e6a9551739f29).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_1c3e6a9551739f29).
 
 ### Подготовка и сброс состояния
 
@@ -358,11 +358,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_InitConnect(pConnectProperties := input_pConnectProperties)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:1981](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1981) · [core_mqtt_serializer.h:1982](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1982)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_113d7732d9142bd0).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_113d7732d9142bd0).
 
 <a id="purpose-security"></a>
 ## Идентификация и защищённый канал
@@ -385,11 +385,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropAdd_AuthData(pPropertyBuilder := input_pPropertyBuilder; authData := input_authData; authDataLength := input_authDataLength; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2274](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2274) · [core_mqtt_serializer.h:2275](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2275)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_9590823e0c0b715a).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_9590823e0c0b715a).
 
 - [`net\mqtt\MQTTPropAdd_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L24021)
 
@@ -401,11 +401,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropAdd_AuthMethod(pPropertyBuilder := input_pPropertyBuilder; authMethod := input_authMethod; authMethodLength := input_authMethodLength; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2250](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2250) · [core_mqtt_serializer.h:2251](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2251)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_d36690a449e2d66d).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_d36690a449e2d66d).
 
 - [`net\mqtt\MQTTPropGet_AuthData`](../../docs/core_catalog/bindings/net.lm2#L23208)
 
@@ -417,11 +417,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropGet_AuthData(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pAuthData := input_pAuthData; pAuthDataLen := input_pAuthDataLen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2891](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2891) · [core_mqtt_serializer.h:2892](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2892)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_f5d4a3ead5ec06ac).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_f5d4a3ead5ec06ac).
 
 - [`net\mqtt\MQTTPropGet_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L23224)
 
@@ -433,11 +433,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropGet_AuthMethod(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pAuthMethod := input_pAuthMethod; pAuthMethodLen := input_pAuthMethodLen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2873](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2873) · [core_mqtt_serializer.h:2874](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2874)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_66dfc5b4549f9771).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_66dfc5b4549f9771).
 
 <a id="purpose-subscription"></a>
 ## Подписки
@@ -461,11 +461,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropAdd_SubscriptionId(pPropertyBuilder := input_pPropertyBuilder; subscriptionId := input_subscriptionId; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2073](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2073) · [core_mqtt_serializer.h:2074](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2074)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_f2eeb239943134d3).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_f2eeb239943134d3).
 
 - [`net\mqtt\MQTTPropGet_SubscriptionId`](../../docs/core_catalog/bindings/net.lm2#L23157)
 
@@ -477,11 +477,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropGet_SubscriptionId(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pSubscriptionId := input_pSubscriptionId)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2992](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2992) · [core_mqtt_serializer.h:2993](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2993)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_c647db9401085c99).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_c647db9401085c99).
 
 - [`net\mqtt\MQTT_GetSubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L23701)
 
@@ -493,11 +493,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_GetSubscribePacketSize(pSubscriptionList := input_pSubscriptionList; subscriptionCount := input_subscriptionCount; pSubscribeProperties := input_pSubscribeProperties; pRemainingLength := input_pRemainingLength; pPacketSize := input_pPacketSize; maxPacketSize := input_maxPacketSize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:1006](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1006) · [core_mqtt_serializer.h:1007](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1007)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_9a79bd3e8d2cd692).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_9a79bd3e8d2cd692).
 
 - [`net\mqtt\MQTT_GetUnsubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L23721)
 
@@ -509,11 +509,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_GetUnsubscribePacketSize(pSubscriptionList := input_pSubscriptionList; subscriptionCount := input_subscriptionCount; pUnsubscribeProperties := input_pUnsubscribeProperties; pRemainingLength := input_pRemainingLength; pPacketSize := input_pPacketSize; maxPacketSize := input_maxPacketSize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:1146](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1146) · [core_mqtt_serializer.h:1147](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1147)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_a7215df37926e9d2).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_a7215df37926e9d2).
 
 - [`net\mqtt\MQTT_SerializeSubscribe`](../../docs/core_catalog/bindings/net.lm2#L23660)
 
@@ -525,11 +525,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_SerializeSubscribe(pSubscriptionList := input_pSubscriptionList; subscriptionCount := input_subscriptionCount; pSubscribeProperties := input_pSubscribeProperties; packetId := input_packetId; remainingLength := input_remainingLength; pFixedBuffer := input_pFixedBuffer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:1081](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1081) · [core_mqtt_serializer.h:1082](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1082)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_265485ba9a9cc30f).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_265485ba9a9cc30f).
 
 - [`net\mqtt\MQTT_SerializeUnsubscribe`](../../docs/core_catalog/bindings/net.lm2#L23680)
 
@@ -541,11 +541,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_SerializeUnsubscribe(pSubscriptionList := input_pSubscriptionList; subscriptionCount := input_subscriptionCount; pUnsubscribeProperties := input_pUnsubscribeProperties; packetId := input_packetId; remainingLength := input_remainingLength; pFixedBuffer := input_pFixedBuffer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:1231](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1231) · [core_mqtt_serializer.h:1232](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1232)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_c4646e035c9f179a).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_c4646e035c9f179a).
 
 - [`net\mqtt\MQTT_Subscribe`](../../docs/core_catalog/bindings/net.lm2#L23893)
 
@@ -557,11 +557,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_Subscribe(pContext := input_pContext; pSubscriptionList := input_pSubscriptionList; subscriptionCount := input_subscriptionCount; packetId := input_packetId; pPropertyBuilder := input_pPropertyBuilder)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt.h:972](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L972) · [core_mqtt.h:974](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L974)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_03699fb2de384032).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_03699fb2de384032).
 
 - [`net\mqtt\MQTT_Unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L23903)
 
@@ -573,11 +573,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_Unsubscribe(pContext := input_pContext; pSubscriptionList := input_pSubscriptionList; subscriptionCount := input_subscriptionCount; packetId := input_packetId; pPropertyBuilder := input_pPropertyBuilder)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt.h:1168](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1168) · [core_mqtt.h:1169](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1169)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_24bb9501aa341744).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_24bb9501aa341744).
 
 - [`net\mqtt\MQTT_ValidateSubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L22813)
 
@@ -589,11 +589,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_ValidateSubscribeProperties(isSubscriptionIdAvailable := input_isSubscriptionIdAvailable; propBuilder := input_propBuilder)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2476](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2476) · [core_mqtt_serializer.h:2477](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2477)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_b0dfb4fc79c2b83c).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_b0dfb4fc79c2b83c).
 
 - [`net\mqtt\MQTT_ValidateUnsubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L22738)
 
@@ -605,11 +605,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(pPropertyBuilder := input_pPropertyBuilder)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:3106](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3106) · [core_mqtt_serializer.h:3107](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3107)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_3e23495357a397c9).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_3e23495357a397c9).
 
 <a id="purpose-messages"></a>
 ## Публикация и сообщения
@@ -639,11 +639,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropAdd_MessageExpiry(pPropertyBuilder := input_pPropertyBuilder; messageExpiry := input_messageExpiry; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2319](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2319) · [core_mqtt_serializer.h:2320](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2320)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_2c930bdfdfc96837).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_2c930bdfdfc96837).
 
 - [`net\mqtt\MQTTPropAdd_PayloadFormat`](../../docs/core_catalog/bindings/net.lm2#L23960)
 
@@ -655,11 +655,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropAdd_PayloadFormat(pPropertyBuilder := input_pPropertyBuilder; payloadFormat := input_payloadFormat; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2297](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2297) · [core_mqtt_serializer.h:2298](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2298)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_b7dfa846bf6e3535).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_b7dfa846bf6e3535).
 
 - [`net\mqtt\MQTTPropAdd_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L24069)
 
@@ -671,11 +671,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropAdd_ResponseTopic(pPropertyBuilder := input_pPropertyBuilder; responseTopic := input_responseTopic; responseTopicLength := input_responseTopicLength; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2386](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2386) · [core_mqtt_serializer.h:2387](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2387)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_62aad1d266c3c4bf).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_62aad1d266c3c4bf).
 
 - [`net\mqtt\MQTTPropAdd_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L24144)
 
@@ -687,11 +687,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropAdd_TopicAlias(pPropertyBuilder := input_pPropertyBuilder; topicAlias := input_topicAlias; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2363](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2363) · [core_mqtt_serializer.h:2364](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2364)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_ad3351b550a5c591).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_ad3351b550a5c591).
 
 - [`net\mqtt\MQTTPropAdd_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L24130)
 
@@ -703,15 +703,15 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropAdd_TopicAliasMax(pPropertyBuilder := input_pPropertyBuilder; topicAliasMax := input_topicAliasMax; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2183](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2183) · [core_mqtt_serializer.h:2184](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2184)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_c776ab01a844035e).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_c776ab01a844035e).
 
 - [`net\mqtt\MQTT_CalculateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L22785)
 
-  DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
+  DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
   **Форма вызова:**
 
@@ -719,11 +719,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_CalculateStatePublish(opType := input_opType; qos := input_qos)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_state.h:96](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L96) · [core_mqtt_state.h:100](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L100)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_a4fb5bb74c01c85d).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_a4fb5bb74c01c85d).
 
 - [`net\mqtt\MQTT_DeserializePublish`](../../docs/core_catalog/bindings/net.lm2#L23001)
 
@@ -735,21 +735,21 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_DeserializePublish(pIncomingPacket := input_pIncomingPacket; pPacketId := input_pPacketId; pPublishInfo := input_pPublishInfo; propBuffer := input_propBuffer; maxPacketSize := input_maxPacketSize; topicAliasMax := input_topicAliasMax)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:1785](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1785) · [core_mqtt_serializer.h:1786](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1786)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_69ffa011f7f90bc5).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_69ffa011f7f90bc5).
 
 - [`net\mqtt\MQTT_MatchTopic`](../../docs/core_catalog/bindings/net.lm2#L23759)
 
-  A utility function that determines whether the passed topic filter and topic name match according to the MQTT 5.0 protocol specification.
+  Вспомогательная function, определяющая соответствие переданного фильтра темы и имени темы спецификации протокола MQTT 5.0 .
 
-  **Результат:** Returns one of the following:
-  - #MQTTBadParameter, if any of the input parameters is invalid.
-  - #MQTTSuccess, if the matching operation was performed.
+  **Результат:** Возвращает одно из следующих значений:
+  - #MQTTBadParameter, если какой-либо из входных parameter недействителен.
+  - #MQTTSuccess, если операция сопоставления была выполнена.
 
-  Example
+  Пример
 
   **Пример из документации:**
 
@@ -773,11 +773,11 @@ MQTT передаёт сообщения через broker по именован
   }
   ```
 
-  Example included in the pinned source documentation; not executed here.
+  Пример из документации закреплённой версии исходников; здесь не запускался.
 
   Источник: [core_mqtt.h:1383](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1383) · [core_mqtt.h:1431](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1431)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_629031c47f1f59fa).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_629031c47f1f59fa).
 
 - [`net\mqtt\MQTT_Publish`](../../docs/core_catalog/bindings/net.lm2#L23874)
 
@@ -789,11 +789,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_Publish(pContext := input_pContext; pPublishInfo := input_pPublishInfo; packetId := input_packetId; pPropertyBuilder := input_pPropertyBuilder)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt.h:1052](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1052) · [core_mqtt.h:1053](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1053)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_e77f66c41ce981fa).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_e77f66c41ce981fa).
 
 - [`net\mqtt\MQTT_PublishToResend`](../../docs/core_catalog/bindings/net.lm2#L22902)
 
@@ -805,11 +805,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_PublishToResend(pMqttContext := input_pMqttContext; pCursor := input_pCursor)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_state.h:283](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L283) · [core_mqtt_state.h:284](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L284)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_c7ab69fbaf6e928b).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_c7ab69fbaf6e928b).
 
 - [`net\mqtt\MQTT_SerializePublish`](../../docs/core_catalog/bindings/net.lm2#L23599)
 
@@ -821,11 +821,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_SerializePublish(pPublishInfo := input_pPublishInfo; pPublishProperties := input_pPublishProperties; packetId := input_packetId; remainingLength := input_remainingLength; pFixedBuffer := input_pFixedBuffer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:1374](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1374) · [core_mqtt_serializer.h:1375](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1375)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_6aa76bec08a441b6).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_6aa76bec08a441b6).
 
 - [`net\mqtt\MQTT_SerializePublishHeader`](../../docs/core_catalog/bindings/net.lm2#L23639)
 
@@ -837,11 +837,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_SerializePublishHeader(pPublishInfo := input_pPublishInfo; pPublishProperties := input_pPublishProperties; packetId := input_packetId; remainingLength := input_remainingLength; pFixedBuffer := input_pFixedBuffer; pHeaderSize := input_pHeaderSize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:1479](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1479) · [core_mqtt_serializer.h:1480](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1480)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_ea8ea10bc5c8b4b6).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_ea8ea10bc5c8b4b6).
 
 - [`net\mqtt\MQTT_SerializePublishHeaderWithoutTopic`](../../docs/core_catalog/bindings/net.lm2#L23580)
 
@@ -853,11 +853,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_SerializePublishHeaderWithoutTopic(pPublishInfo := input_pPublishInfo; remainingLength := input_remainingLength; pBuffer := input_pBuffer; headerSize := input_headerSize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:1395](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1395) · [core_mqtt_serializer.h:1396](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1396)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_938530d19bceb4f7).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_938530d19bceb4f7).
 
 - [`net\mqtt\MQTT_UpdateDuplicatePublishFlag`](../../docs/core_catalog/bindings/net.lm2#L24260)
 
@@ -869,15 +869,15 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_UpdateDuplicatePublishFlag(pHeader := input_pHeader; set := input_set)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:1963](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1963) · [core_mqtt_serializer.h:1964](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1964)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_bcd4ef9be2a65be0).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_bcd4ef9be2a65be0).
 
 - [`net\mqtt\MQTT_UpdateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L22889)
 
-  DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
+  DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
   **Форма вызова:**
 
@@ -885,11 +885,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_UpdateStatePublish(pMqttContext := input_pMqttContext; packetId := input_packetId; opType := input_opType; qos := input_qos; pNewState := input_pNewState)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_state.h:118](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L118) · [core_mqtt_state.h:122](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L122)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_1e182755fee5f5cd).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_1e182755fee5f5cd).
 
 - [`net\mqtt\MQTT_ValidatePublishAckProperties`](../../docs/core_catalog/bindings/net.lm2#L22732)
 
@@ -901,11 +901,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_ValidatePublishAckProperties(pPropertyBuilder := input_pPropertyBuilder)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:3094](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3094) · [core_mqtt_serializer.h:3095](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3095)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_d0381a9f9e922e05).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_d0381a9f9e922e05).
 
 - [`net\mqtt\MQTT_ValidatePublishParams`](../../docs/core_catalog/bindings/net.lm2#L23618)
 
@@ -917,11 +917,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_ValidatePublishParams(pPublishInfo := input_pPublishInfo; retainAvailable := input_retainAvailable; maxQos := input_maxQos; topicAlias := input_topicAlias; maxPacketSize := input_maxPacketSize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:3078](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3078) · [core_mqtt_serializer.h:3079](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3079)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_b41a2e035354b90f).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_b41a2e035354b90f).
 
 - [`net\mqtt\MQTT_ValidatePublishProperties`](../../docs/core_catalog/bindings/net.lm2#L23789)
 
@@ -933,11 +933,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_ValidatePublishProperties(serverTopicAliasMax := input_serverTopicAliasMax; propBuilder := input_propBuilder; topicAlias := input_topicAlias)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:3035](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3035) · [core_mqtt_serializer.h:3036](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3036)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_3be22df7f6a27719).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_3be22df7f6a27719).
 
 ### Чтение состояния и параметров
 
@@ -959,11 +959,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropGet_MessageExpiryInterval(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pMessageExpiry := input_pMessageExpiry)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2924](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2924) · [core_mqtt_serializer.h:2925](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2925)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_6c4768da95a75b52).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_6c4768da95a75b52).
 
 - [`net\mqtt\MQTTPropGet_PayloadFormatIndicator`](../../docs/core_catalog/bindings/net.lm2#L23439)
 
@@ -975,11 +975,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropGet_PayloadFormatIndicator(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pPayloadFormat := input_pPayloadFormat)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2908](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2908) · [core_mqtt_serializer.h:2909](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2909)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_8b36683648f32e7d).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_8b36683648f32e7d).
 
 - [`net\mqtt\MQTTPropGet_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L23320)
 
@@ -991,11 +991,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropGet_ResponseTopic(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pResponseTopic := input_pResponseTopic; pResponseTopicLength := input_pResponseTopicLength)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2957](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2957) · [core_mqtt_serializer.h:2958](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2958)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_718501402e74148a).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_718501402e74148a).
 
 - [`net\mqtt\MQTTPropGet_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L23410)
 
@@ -1007,11 +1007,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropGet_TopicAlias(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pTopicAlias := input_pTopicAlias)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2940](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2940) · [core_mqtt_serializer.h:2941](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2941)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_51b14ea12f0a4d41).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_51b14ea12f0a4d41).
 
 - [`net\mqtt\MQTTPropGet_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L23396)
 
@@ -1023,11 +1023,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropGet_TopicAliasMax(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pTopicAliasMax := input_pTopicAliasMax)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2738](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2738) · [core_mqtt_serializer.h:2739](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2739)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_50ab2678c1a342fa).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_50ab2678c1a342fa).
 
 - [`net\mqtt\MQTT_GetPublishPacketSize`](../../docs/core_catalog/bindings/net.lm2#L23563)
 
@@ -1039,11 +1039,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_GetPublishPacketSize(pPublishInfo := input_pPublishInfo; pPublishProperties := input_pPublishProperties; pRemainingLength := input_pRemainingLength; pPacketSize := input_pPacketSize; maxPacketSize := input_maxPacketSize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:1299](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1299) · [core_mqtt_serializer.h:1300](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1300)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_61316868c9086e7e).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_61316868c9086e7e).
 
 <a id="purpose-configuration"></a>
 ## Свойства, callback и диагностика
@@ -1074,11 +1074,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropAdd_ContentType(pPropertyBuilder := input_pPropertyBuilder; contentType := input_contentType; contentTypeLength := input_contentTypeLength; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2433](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2433) · [core_mqtt_serializer.h:2434](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2434)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_2a3ca48202837f0b).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_2a3ca48202837f0b).
 
 - [`net\mqtt\MQTTPropAdd_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L24101)
 
@@ -1090,11 +1090,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropAdd_CorrelationData(pPropertyBuilder := input_pPropertyBuilder; pCorrelationData := input_pCorrelationData; correlationLength := input_correlationLength; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2409](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2409) · [core_mqtt_serializer.h:2410](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2410)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_d743d891e5e74115).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_d743d891e5e74115).
 
 - [`net\mqtt\MQTTPropAdd_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L24159)
 
@@ -1106,11 +1106,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(pPropertyBuilder := input_pPropertyBuilder; maxPacketSize := input_maxPacketSize; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2161](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2161) · [core_mqtt_serializer.h:2162](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2162)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_8ff26d4df14604b6).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_8ff26d4df14604b6).
 
 - [`net\mqtt\MQTTPropAdd_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L24053)
 
@@ -1122,11 +1122,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropAdd_ReasonString(pPropertyBuilder := input_pPropertyBuilder; pReasonString := input_pReasonString; reasonStringLength := input_reasonStringLength; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2457](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2457) · [core_mqtt_serializer.h:2458](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2458)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_a6358408d2ebaee5).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_a6358408d2ebaee5).
 
 - [`net\mqtt\MQTTPropAdd_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L24116)
 
@@ -1138,11 +1138,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropAdd_ReceiveMax(pPropertyBuilder := input_pPropertyBuilder; receiveMax := input_receiveMax; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2139](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2139) · [core_mqtt_serializer.h:2140](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2140)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_2f2fc5cf39ceddfb).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_2f2fc5cf39ceddfb).
 
 - [`net\mqtt\MQTTPropAdd_RequestProbInfo`](../../docs/core_catalog/bindings/net.lm2#L23974)
 
@@ -1154,11 +1154,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropAdd_RequestProbInfo(pPropertyBuilder := input_pPropertyBuilder; requestProblemInfo := input_requestProblemInfo; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2227](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2227) · [core_mqtt_serializer.h:2228](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2228)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_b537bf9daa59358a).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_b537bf9daa59358a).
 
 - [`net\mqtt\MQTTPropAdd_RequestRespInfo`](../../docs/core_catalog/bindings/net.lm2#L23988)
 
@@ -1170,11 +1170,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropAdd_RequestRespInfo(pPropertyBuilder := input_pPropertyBuilder; requestResponseInfo := input_requestResponseInfo; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2205](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2205) · [core_mqtt_serializer.h:2206](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2206)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_0e6d8357c5b44597).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_0e6d8357c5b44597).
 
 - [`net\mqtt\MQTTPropAdd_UserProp`](../../docs/core_catalog/bindings/net.lm2#L24084)
 
@@ -1186,15 +1186,15 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropAdd_UserProp(pPropertyBuilder := input_pPropertyBuilder; userProperty := input_userProperty; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2095](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2095) · [core_mqtt_serializer.h:2096](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2096)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_30ec8b5e42c644d0).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_30ec8b5e42c644d0).
 
 - [`net\mqtt\MQTT_CalculateStateAck`](../../docs/core_catalog/bindings/net.lm2#L22772)
 
-  DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
+  DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
   **Форма вызова:**
 
@@ -1202,11 +1202,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_CalculateStateAck(packetType := input_packetType; opType := input_opType; qos := input_qos)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_state.h:158](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L158) · [core_mqtt_state.h:162](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L162)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_7c8d14d19559ee84).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_7c8d14d19559ee84).
 
 - [`net\mqtt\MQTT_DeserializeAck`](../../docs/core_catalog/bindings/net.lm2#L23066)
 
@@ -1218,11 +1218,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_DeserializeAck(pIncomingPacket := input_pIncomingPacket; pPacketId := input_pPacketId; pReasonCode := input_pReasonCode; pPropBuffer := input_pPropBuffer; pConnectProperties := input_pConnectProperties)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:1837](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1837) · [core_mqtt_serializer.h:1838](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1838)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_9364256606c4f124).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_9364256606c4f124).
 
 - [`net\mqtt\MQTT_DeserializeConnAck`](../../docs/core_catalog/bindings/net.lm2#L23083)
 
@@ -1234,11 +1234,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_DeserializeConnAck(pIncomingPacket := input_pIncomingPacket; pSessionPresent := input_pSessionPresent; pPropBuffer := input_pPropBuffer; pConnectProperties := input_pConnectProperties)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:1857](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1857) · [core_mqtt_serializer.h:1858](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1858)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_c2e44f110d6ae810).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_c2e44f110d6ae810).
 
 - [`net\mqtt\MQTT_Ping`](../../docs/core_catalog/bindings/net.lm2#L24294)
 
@@ -1250,11 +1250,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_Ping(pContext := input_pContext)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt.h:1094](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1094) · [core_mqtt.h:1095](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1095)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_a331a14a130a92ab).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_a331a14a130a92ab).
 
 - [`net\mqtt\MQTT_ProcessIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L23774)
 
@@ -1266,15 +1266,15 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_ProcessIncomingPacketTypeAndLength(pBuffer := input_pBuffer; pIndex := input_pIndex; pIncomingPacket := input_pIncomingPacket)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:1948](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1948) · [core_mqtt_serializer.h:1949](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1949)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_c7d4d4533a225913).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_c7d4d4533a225913).
 
 - [`net\mqtt\MQTT_PubrelToResend`](../../docs/core_catalog/bindings/net.lm2#L22961)
 
-  DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
+  DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
   **Форма вызова:**
 
@@ -1282,15 +1282,15 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_PubrelToResend(pMqttContext := input_pMqttContext; pCursor := input_pCursor; pState := input_pState)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_state.h:208](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L208) · [core_mqtt_state.h:212](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L212)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_33f9218425ddcd0c).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_33f9218425ddcd0c).
 
 - [`net\mqtt\MQTT_RemoveStateRecord`](../../docs/core_catalog/bindings/net.lm2#L22946)
 
-  DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
+  DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
   **Форма вызова:**
 
@@ -1298,15 +1298,15 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_RemoveStateRecord(pMqttContext := input_pMqttContext; packetId := input_packetId)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_state.h:139](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L139) · [core_mqtt_state.h:143](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L143)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_e79566c946346920).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_e79566c946346920).
 
 - [`net\mqtt\MQTT_ReserveState`](../../docs/core_catalog/bindings/net.lm2#L22870)
 
-  DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
+  DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
   **Форма вызова:**
 
@@ -1314,11 +1314,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_ReserveState(pMqttContext := input_pMqttContext; packetId := input_packetId; qos := input_qos)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_state.h:77](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L77) · [core_mqtt_state.h:81](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L81)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_25cd881128422a01).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_25cd881128422a01).
 
 - [`net\mqtt\MQTT_SerializeAck`](../../docs/core_catalog/bindings/net.lm2#L22980)
 
@@ -1330,11 +1330,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_SerializeAck(pFixedBuffer := input_pFixedBuffer; packetType := input_packetType; packetId := input_packetId; pAckProperties := input_pAckProperties; pReasonCode := input_pReasonCode)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:1534](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1534) · [core_mqtt_serializer.h:1535](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1535)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_444d9d9c84ecc699).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_444d9d9c84ecc699).
 
 - [`net\mqtt\MQTT_SerializeMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L24272)
 
@@ -1346,11 +1346,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_SerializeMQTTVec(pAllocatedMem := input_pAllocatedMem; pVec := input_pVec)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt.h:1664](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1664) · [core_mqtt.h:1665](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1665)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_27b90dde8054491a).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_27b90dde8054491a).
 
 - [`net\mqtt\MQTT_SerializePingreq`](../../docs/core_catalog/bindings/net.lm2#L22721)
 
@@ -1362,22 +1362,21 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_SerializePingreq(pFixedBuffer := input_pFixedBuffer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:1714](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1714) · [core_mqtt_serializer.h:1715](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1715)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_0689370d10704bef).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_0689370d10704bef).
 
 - [`net\mqtt\MQTT_SkipNextProperty`](../../docs/core_catalog/bindings/net.lm2#L23100)
 
-  Skip the next property in the property builder without extracting its value.
+  Пропустите следующее свойство в конструкторе свойств, не извлекая его значение.
 
-  **Результат:** #MQTTSuccess if the property is successfully skipped;
-  #MQTTBadParameter if parameters are invalid, property ID is unknown, or
-  the property data extends beyond the buffer bounds;
-  #MQTTEndOfProperties if currentIndex is already at or past the end of properties.
+  **Результат:** #MQTTSuccess, если свойство успешно пропущено;
+  #MQTTBadParameter, если parameter недопустимы, свойство ID неизвестно или данные свойства выходят за пределы buffer;
+  #MQTTEndOfProperties, если currentIndex уже находится в конце свойств или за ним.
 
-  Example
+  Пример
 
   **Пример из документации:**
 
@@ -1424,15 +1423,15 @@ MQTT передаёт сообщения через broker по именован
   }
   ```
 
-  Example included in the pinned source documentation; not executed here.
+  Пример из документации закреплённой версии исходников; здесь не запускался.
 
   Источник: [core_mqtt_serializer.h:2545](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2545) · [core_mqtt_serializer.h:2611](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2611)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_4d65f54fae9159ac).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_4d65f54fae9159ac).
 
 - [`net\mqtt\MQTT_State_strerror`](../../docs/core_catalog/bindings/net.lm2#L22688)
 
-  DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
+  DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
   **Форма вызова:**
 
@@ -1440,11 +1439,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_State_strerror(state := input_state)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_state.h:297](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L297) · [core_mqtt_state.h:301](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L301)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_bda955c889a987e4).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_bda955c889a987e4).
 
 - [`net\mqtt\MQTT_Status_strerror`](../../docs/core_catalog/bindings/net.lm2#L22699)
 
@@ -1456,15 +1455,15 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_Status_strerror(status := input_status)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt.h:1633](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1633) · [core_mqtt.h:1634](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1634)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_e18f22aa6bc5b44f).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_e18f22aa6bc5b44f).
 
 - [`net\mqtt\MQTT_UpdateStateAck`](../../docs/core_catalog/bindings/net.lm2#L22921)
 
-  DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
+  DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
   **Форма вызова:**
 
@@ -1472,11 +1471,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_UpdateStateAck(pMqttContext := input_pMqttContext; packetId := input_packetId; packetType := input_packetType; opType := input_opType; pNewState := input_pNewState)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_state.h:183](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L183) · [core_mqtt_state.h:187](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L187)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_636a1cb2ae4111e0).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_636a1cb2ae4111e0).
 
 ### Чтение состояния и параметров
 
@@ -1501,11 +1500,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropGet_AssignedClientId(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pClientId := input_pClientId; pClientIdLength := input_pClientIdLength)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2721](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2721) · [core_mqtt_serializer.h:2722](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2722)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_4df13b8cc858d3dd).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_4df13b8cc858d3dd).
 
 - [`net\mqtt\MQTTPropGet_ContentType`](../../docs/core_catalog/bindings/net.lm2#L23256)
 
@@ -1517,11 +1516,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropGet_ContentType(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pContentType := input_pContentType; pContentTypeLength := input_pContentTypeLength)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:3014](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3014) · [core_mqtt_serializer.h:3015](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3015)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_1bce9e276fbf2c61).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_1bce9e276fbf2c61).
 
 - [`net\mqtt\MQTTPropGet_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L23272)
 
@@ -1533,11 +1532,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropGet_CorrelationData(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pCorrelationData := input_pCorrelationData; pCorrelationDataLength := input_pCorrelationDataLength)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2975](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2975) · [core_mqtt_serializer.h:2976](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2976)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_994fcabe5bca3fc0).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_994fcabe5bca3fc0).
 
 - [`net\mqtt\MQTTPropGet_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L23115)
 
@@ -1549,11 +1548,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropGet_MaxPacketSize(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pMaxPacketSize := input_pMaxPacketSize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2704](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2704) · [core_mqtt_serializer.h:2705](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2705)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_313dd111494ea9cf).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_313dd111494ea9cf).
 
 - [`net\mqtt\MQTTPropGet_MaxQos`](../../docs/core_catalog/bindings/net.lm2#L23425)
 
@@ -1565,11 +1564,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropGet_MaxQos(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pMaxQos := input_pMaxQos)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2672](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2672) · [core_mqtt_serializer.h:2673](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2673)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_afeb82016f0cac8d).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_afeb82016f0cac8d).
 
 - [`net\mqtt\MQTTPropGet_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L23288)
 
@@ -1581,11 +1580,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropGet_ReasonString(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pReasonString := input_pReasonString; pReasonStringLength := input_pReasonStringLength)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2755](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2755) · [core_mqtt_serializer.h:2756](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2756)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_af2ceab6c9c14cd1).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_af2ceab6c9c14cd1).
 
 - [`net\mqtt\MQTTPropGet_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L23368)
 
@@ -1597,11 +1596,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropGet_ReceiveMax(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pReceiveMax := input_pReceiveMax)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2656](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2656) · [core_mqtt_serializer.h:2657](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2657)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_ceb36551d122890d).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_ceb36551d122890d).
 
 - [`net\mqtt\MQTTPropGet_ResponseInfo`](../../docs/core_catalog/bindings/net.lm2#L23304)
 
@@ -1613,11 +1612,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropGet_ResponseInfo(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pResponseInfo := input_pResponseInfo; pResponseInfoLength := input_pResponseInfoLength)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2837](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2837) · [core_mqtt_serializer.h:2838](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2838)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_7085adc8c382cab7).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_7085adc8c382cab7).
 
 - [`net\mqtt\MQTTPropGet_RetainAvailable`](../../docs/core_catalog/bindings/net.lm2#L23453)
 
@@ -1629,11 +1628,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropGet_RetainAvailable(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pRetainAvailable := input_pRetainAvailable)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2688](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2688) · [core_mqtt_serializer.h:2689](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2689)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_4df11d3c4cb3970e).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_4df11d3c4cb3970e).
 
 - [`net\mqtt\MQTTPropGet_ServerKeepAlive`](../../docs/core_catalog/bindings/net.lm2#L23382)
 
@@ -1645,11 +1644,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropGet_ServerKeepAlive(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pServerKeepAlive := input_pServerKeepAlive)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2820](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2820) · [core_mqtt_serializer.h:2821](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2821)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_de796e6810948947).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_de796e6810948947).
 
 - [`net\mqtt\MQTTPropGet_ServerRef`](../../docs/core_catalog/bindings/net.lm2#L23336)
 
@@ -1661,11 +1660,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropGet_ServerRef(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pServerRef := input_pServerRef; pServerRefLength := input_pServerRefLength)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2855](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2855) · [core_mqtt_serializer.h:2856](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2856)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_fa824fe3a138a975).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_fa824fe3a138a975).
 
 - [`net\mqtt\MQTTPropGet_SharedSubAvailable`](../../docs/core_catalog/bindings/net.lm2#L23467)
 
@@ -1677,11 +1676,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropGet_SharedSubAvailable(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pSharedSubAvailable := input_pSharedSubAvailable)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2804](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2804) · [core_mqtt_serializer.h:2805](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2805)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_223da0a4e30d4087).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_223da0a4e30d4087).
 
 - [`net\mqtt\MQTTPropGet_SubsIdAvailable`](../../docs/core_catalog/bindings/net.lm2#L23481)
 
@@ -1693,11 +1692,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropGet_SubsIdAvailable(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pSubsIdAvailable := input_pSubsIdAvailable)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2788](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2788) · [core_mqtt_serializer.h:2789](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2789)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_aa57318c129bd9f3).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_aa57318c129bd9f3).
 
 - [`net\mqtt\MQTTPropGet_UserProp`](../../docs/core_catalog/bindings/net.lm2#L23172)
 
@@ -1709,11 +1708,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropGet_UserProp(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pUserProperty := input_pUserProperty)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2624](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2624) · [core_mqtt_serializer.h:2625](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2625)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_49382cee898c331d).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_49382cee898c331d).
 
 - [`net\mqtt\MQTTPropGet_WildcardId`](../../docs/core_catalog/bindings/net.lm2#L23495)
 
@@ -1725,11 +1724,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTTPropGet_WildcardId(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pWildcardAvailable := input_pWildcardAvailable)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2772](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2772) · [core_mqtt_serializer.h:2773](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2773)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_7bce458e30f97dc3).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_7bce458e30f97dc3).
 
 - [`net\mqtt\MQTT_GetAckPacketSize`](../../docs/core_catalog/bindings/net.lm2#L24247)
 
@@ -1741,11 +1740,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_GetAckPacketSize(pRemainingLength := input_pRemainingLength; pPacketSize := input_pPacketSize; maxPacketSize := input_maxPacketSize; ackPropertyLength := input_ackPropertyLength)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:3147](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3147) · [core_mqtt_serializer.h:3148](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3148)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_9a52b004f97be573).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_9a52b004f97be573).
 
 - [`net\mqtt\MQTT_GetBytesInMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L23734)
 
@@ -1757,11 +1756,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_GetBytesInMQTTVec(pVec := input_pVec; pOutput := input_pOutput)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt.h:1650](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1650) · [core_mqtt.h:1651](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1651)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_268ae07e5f160dd7).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_268ae07e5f160dd7).
 
 - [`net\mqtt\MQTT_GetIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L22800)
 
@@ -1773,19 +1772,18 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_GetIncomingPacketTypeAndLength(readFunc := input_readFunc; pNetworkContext := input_pNetworkContext; pIncomingPacket := input_pIncomingPacket)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:1924](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1924) · [core_mqtt_serializer.h:1925](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1925)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_507192d317d912c5).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_507192d317d912c5).
 
 - [`net\mqtt\MQTT_GetNextPropertyType`](../../docs/core_catalog/bindings/net.lm2#L23544)
 
-  Get the property type at the current index in the property builder.
+  Получите type свойства по текущему index в конструкторе свойств.
 
-  **Результат:** #MQTTSuccess if property type is retrieved and valid;
-  #MQTTBadParameter if invalid parameters are passed, index is out of bounds,
-  or the property type is not recognized.
+  **Результат:** #MQTTSuccess, если type свойства получен и действителен;
+  #MQTTBadParameter, если переданы недопустимые parameter, index выходит за пределы или type свойства не распознан.
 
   **Форма вызова:**
 
@@ -1793,11 +1791,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_GetNextPropertyType(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; property := input_property)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:2520](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2520) · [core_mqtt_serializer.h:2541](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2541)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_b1fbea9814f0582d).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_b1fbea9814f0582d).
 
 - [`net\mqtt\MQTT_GetPacketId`](../../docs/core_catalog/bindings/net.lm2#L24316)
 
@@ -1809,18 +1807,18 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_GetPacketId(pContext := input_pContext)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt.h:1379](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1379) · [core_mqtt.h:1380](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1380)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_587391547ed397fb).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_587391547ed397fb).
 
 - [`net\mqtt\MQTT_GetPacketTypeString`](../../docs/core_catalog/bindings/net.lm2#L22757)
 
-  Get a human-readable string representation of an MQTT packet type.
+  Получите удобочитаемое строковое представление type packet MQTT.
 
-  **Результат:** A pointer to a constant string containing the packet type name.
-  Returns "UNKNOWN" if the packet type is not recognized.
+  **Результат:** pointer на константную string, содержащую имя type packet.
+  Возвращает "UNKNOWN", если type packet не распознан.
 
   **Пример из документации:**
 
@@ -1830,11 +1828,11 @@ MQTT передаёт сообщения через broker по именован
   printf( "Received packet: %s\n", packetName ); // Prints "Received packet: PUBLISH"
   ```
 
-  Example included in the pinned source documentation; not executed here.
+  Пример из документации закреплённой версии исходников; здесь не запускался.
 
   Источник: [core_mqtt.h:1669](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1669) · [core_mqtt.h:1691](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1691)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_7f8485c0a53372a9).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_7f8485c0a53372a9).
 
 - [`net\mqtt\MQTT_GetPingreqPacketSize`](../../docs/core_catalog/bindings/net.lm2#L24327)
 
@@ -1846,11 +1844,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_GetPingreqPacketSize(pPacketSize := input_pPacketSize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:1672](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1672) · [core_mqtt_serializer.h:1673](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1673)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_f145150c079a04d4).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_f145150c079a04d4).
 
 - [`net\mqtt\MQTT_GetSubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L23033)
 
@@ -1862,11 +1860,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_GetSubAckStatusCodes(pSubackPacket := input_pSubackPacket; pPayloadStart := input_pPayloadStart; pPayloadSize := input_pPayloadSize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt.h:1544](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1544) · [core_mqtt.h:1545](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1545)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_3871823bbc064420).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_3871823bbc064420).
 
 - [`net\mqtt\MQTT_GetUnsubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L23047)
 
@@ -1878,11 +1876,11 @@ MQTT передаёт сообщения через broker по именован
   net\mqtt\coremqtt\MQTT_GetUnsubAckStatusCodes(pUnsubackPacket := input_pUnsubackPacket; pPayloadStart := input_pPayloadStart; pPayloadSize := input_pPayloadSize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt.h:1620](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1620) · [core_mqtt.h:1621](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1621)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_f53d371c4c9ebf5d).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_f53d371c4c9ebf5d).
 
 <a id="example-capi_587391547ed397fb"></a>
 #### Шаблон вызова: `net\mqtt\MQTT_GetPacketId`
@@ -1943,11 +1941,11 @@ Examples:
   net\mqtt\coremqtt\MQTTPropertyBuilder_Init(pPropertyBuilder := input_pPropertyBuilder; buffer := input_buffer; length := input_length)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt_serializer.h:1996](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1996) · [core_mqtt_serializer.h:1997](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1997)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_496dc9102fa575a2).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_496dc9102fa575a2).
 
 - [`net\mqtt\MQTT_Init`](../../docs/core_catalog/bindings/net.lm2#L23922)
 
@@ -1959,11 +1957,11 @@ Examples:
   net\mqtt\coremqtt\MQTT_Init(pContext := input_pContext; pTransportInterface := input_pTransportInterface; getTimeFunction := input_getTimeFunction; userCallback := input_userCallback; pNetworkBuffer := input_pNetworkBuffer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt.h:532](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L532) · [core_mqtt.h:533](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L533)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_9490d2c3e51fdb36).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_9490d2c3e51fdb36).
 
 - [`net\mqtt\MQTT_InitRetransmits`](../../docs/core_catalog/bindings/net.lm2#L23819)
 
@@ -1975,11 +1973,11 @@ Examples:
   net\mqtt\coremqtt\MQTT_InitRetransmits(pContext := input_pContext; storeFunction := input_storeFunction; retrieveFunction := input_retrieveFunction; clearFunction := input_clearFunction)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt.h:718](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L718) · [core_mqtt.h:719](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L719)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_415dc71e34f909ca).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_415dc71e34f909ca).
 
 - [`net\mqtt\MQTT_InitStatefulQoS`](../../docs/core_catalog/bindings/net.lm2#L23945)
 
@@ -1991,11 +1989,11 @@ Examples:
   net\mqtt\coremqtt\MQTT_InitStatefulQoS(pContext := input_pContext; pOutgoingPublishRecords := input_pOutgoingPublishRecords; outgoingPublishCount := input_outgoingPublishCount; pIncomingPublishRecords := input_pIncomingPublishRecords; incomingPublishCount := input_incomingPublishCount; pAckPropsBuf := input_pAckPropsBuf; ackPropsBufLength := input_ackPropsBufLength)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt.h:619](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L619) · [core_mqtt.h:620](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L620)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_0121c0739081b371).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_0121c0739081b371).
 
 ### Настройки и обработчики
 
@@ -2013,10 +2011,10 @@ Examples:
   net\mqtt\coremqtt\MQTT_CancelCallback(pContext := input_pContext; packetId := input_packetId)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [core_mqtt.h:1076](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1076) · [core_mqtt.h:1077](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1077)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_199a2d89cd1ea87e).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_199a2d89cd1ea87e).
 
 [Все группы операторов](../operators.ru.md)

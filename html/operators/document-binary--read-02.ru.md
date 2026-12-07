@@ -28,7 +28,7 @@
 
 - [`document\binary\mpack_expect_map`](../../docs/core_catalog/bindings/document.lm2#L6095)
 
-  Reads the start of a map, returning its element count.
+  Считывает начало карты, возвращая количество ее элементов.
 
   **Форма вызова:**
 
@@ -36,15 +36,15 @@
   document\binary\mpack\mpack_expect_map(reader := input_reader)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.c:367](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.c#L367) · [mpack-expect.h:631](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L631)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_2695176d71d17b37).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2695176d71d17b37).
 
 - [`document\binary\mpack_expect_map_match`](../../docs/core_catalog/bindings/document.lm2#L4184)
 
-  Reads the start of a map of the exact size given.
+  Считывает начало карты точного заданного размера.
 
   **Форма вызова:**
 
@@ -52,15 +52,15 @@
   document\binary\mpack\mpack_expect_map_match(reader := input_reader; count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:695](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L695) · [mpack-expect.h:709](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L709)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ebcda0a4de06fc59).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ebcda0a4de06fc59).
 
 - [`document\binary\mpack_expect_map_max`](../../docs/core_catalog/bindings/document.lm2#L4211)
 
-  Reads the start of a map with a number of elements at most `max_count`, returning its element count.
+  Считывает начало карты с количеством элементов не более `max_count`, возвращая количество элементов.
 
   **Форма вызова:**
 
@@ -68,18 +68,17 @@
   document\binary\mpack\mpack_expect_map_max(reader := input_reader; max_count := input_max_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:674](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L674) · [mpack-expect.h:691](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L691)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a9c8835183203dd0).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a9c8835183203dd0).
 
 - [`document\binary\mpack_expect_map_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4307)
 
-  Reads a nil node or the start of a map with a number of elements at most max_count, returning whether a map was read and placing its number of key/value pairs in count.
+  Считывает нулевой узел или начало карты с числом элементов не более max_count, возвращая информацию о том, была ли карта прочитана, и подсчитывает количество пар ключ/значение.
 
-  **Результат:** `true` if a map was read successfully; `false` if nil was read
-  or an error occurred.
+  **Результат:** `true`, если карта была прочитана успешно; `false`, если было прочитано ноль или произошла ошибка.
 
   **Форма вызова:**
 
@@ -87,18 +86,17 @@
   document\binary\mpack\mpack_expect_map_max_or_nil(reader := input_reader; max_count := input_max_count; count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:738](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L738) · [mpack-expect.h:756](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L756)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_83f1122d9b0e9f9f).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_83f1122d9b0e9f9f).
 
 - [`document\binary\mpack_expect_map_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4564)
 
-  Reads a nil node or the start of a map, returning whether a map was read and placing its number of key/value pairs in count.
+  Считывает нулевой узел или начало карты, возвращая информацию о том, была ли карта прочитана, и подсчитывает количество пар ключ/значение.
 
-  **Результат:** `true` if a map was read successfully; `false` if nil was read
-  or an error occurred.
+  **Результат:** `true`, если карта была прочитана успешно; `false`, если было прочитано ноль или произошла ошибка.
 
   **Форма вызова:**
 
@@ -106,15 +104,15 @@
   document\binary\mpack\mpack_expect_map_or_nil(reader := input_reader; count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:711](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L711) · [mpack-expect.h:736](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L736)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_e6daeed1dae0a129).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e6daeed1dae0a129).
 
 - [`document\binary\mpack_expect_map_range`](../../docs/core_catalog/bindings/document.lm2#L4266)
 
-  Reads the start of a map with a number of elements in the given range, returning its element count.
+  Считывает начало карты с количеством элементов в заданном диапазоне, возвращая количество элементов.
 
   **Форма вызова:**
 
@@ -122,11 +120,11 @@
   document\binary\mpack\mpack_expect_map_range(reader := input_reader; min_count := input_min_count; max_count := input_max_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:655](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L655) · [mpack-expect.h:672](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L672)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fe34f26774ae497e).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_fe34f26774ae497e).
 
 - [`document\binary\pb_close_string_substream`](../../docs/core_catalog/bindings/document.lm2#L7734)
 
@@ -136,11 +134,11 @@
   document\binary\nanopb\pb_close_string_substream(stream := input_stream; substream := input_substream)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pb_decode.h:210](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L210)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_1695c2b640333caa).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_1695c2b640333caa).
 
 ### Числа и логические значения
 
@@ -153,7 +151,7 @@
 
 - [`document\binary\mpack_expect_int`](../../docs/core_catalog/bindings/document.lm2#L6185)
 
-  Reads a signed int.
+  Читает подписанный int.
 
   **Форма вызова:**
 
@@ -161,15 +159,15 @@
   document\binary\mpack\mpack_expect_int(reader := input_reader)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:520](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L520) · [mpack-expect.h:528](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L528)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f2bf8284f9403728).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f2bf8284f9403728).
 
 - [`document\binary\mpack_expect_int_match`](../../docs/core_catalog/bindings/document.lm2#L3850)
 
-  Reads a signed integer, ensuring that it exactly matches the given value.
+  Считывает integer со знаком, гарантируя, что оно точно соответствует заданному значению.
 
   **Форма вызова:**
 
@@ -177,15 +175,15 @@
   document\binary\mpack\mpack_expect_int_match(reader := input_reader; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:558](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L558) · [mpack-expect.h:564](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L564)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a081dd9a25a06bbd).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a081dd9a25a06bbd).
 
 - [`document\binary\mpack_expect_int_max`](../../docs/core_catalog/bindings/document.lm2#L4419)
 
-  Reads an int, ensuring that it is at least zero and at most `max_value.`
+  Считывает int, гарантируя, что оно равно как минимум нулю и максимум `max_value.`.
 
   **Форма вызова:**
 
@@ -193,15 +191,15 @@
   document\binary\mpack\mpack_expect_int_max(reader := input_reader; max_value := input_max_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:448](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L448) · [mpack-expect.h:456](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L456)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_25ec711bdab9964b).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_25ec711bdab9964b).
 
 - [`document\binary\mpack_expect_int_range`](../../docs/core_catalog/bindings/document.lm2#L4434)
 
-  Reads a signed integer, ensuring that it falls within the given range.
+  Считывает integer со знаком, гарантируя, что оно попадает в заданный диапазон.
 
   **Форма вызова:**
 
@@ -209,15 +207,15 @@
   document\binary\mpack\mpack_expect_int_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:380](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L380) · [mpack-expect.h:388](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L388)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_00ca852fbe767f76).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_00ca852fbe767f76).
 
 - [`document\binary\mpack_expect_key_uint`](../../docs/core_catalog/bindings/document.lm2#L3909)
 
-  Expects an unsigned integer map key between 0 and count-1, marking it as found in the given bool array and returning it.
+  Ожидает unsigned integer ключ сопоставления между 0 и count-1, помечая его как найденный в заданном array bool и возвращая его.
 
   **Форма вызова:**
 
@@ -225,15 +223,15 @@
   document\binary\mpack\mpack_expect_key_uint(reader := input_reader; found := input_found; count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:1418](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1418) · [mpack-expect.h:1443](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1443)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ffe428eb0d09b6d3).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ffe428eb0d09b6d3).
 
 - [`document\binary\mpack_expect_raw_double`](../../docs/core_catalog/bindings/document.lm2#L6123)
 
-  Reads a double as a raw uint64_t. The underlying value must be a double, not a float or an integer.
+  Считывает double как необработанный uint64_t. Базовое значение должно быть double, а не float или integer.
 
   **Форма вызова:**
 
@@ -241,15 +239,15 @@
   document\binary\mpack\mpack_expect_raw_double(reader := input_reader)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:206](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L206) · [mpack-expect.h:212](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L212)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_2d6645d0c452875a).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2d6645d0c452875a).
 
 - [`document\binary\mpack_expect_raw_float`](../../docs/core_catalog/bindings/document.lm2#L6101)
 
-  Reads a float as a raw uint32_t. The underlying value must be a float, not a double or an integer.
+  Считывает float как необработанный uint32_t. Базовое значение должно быть float, а не double или integer.
 
   **Форма вызова:**
 
@@ -257,15 +255,15 @@
   document\binary\mpack\mpack_expect_raw_float(reader := input_reader)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:196](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L196) · [mpack-expect.h:202](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L202)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a4c9af48cacde3dd).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a4c9af48cacde3dd).
 
 - [`document\binary\mpack_expect_u16`](../../docs/core_catalog/bindings/document.lm2#L6073)
 
-  Reads a 16-bit unsigned integer.
+  Считывает 16-битное integer без знака.
 
   **Форма вызова:**
 
@@ -273,15 +271,15 @@
   document\binary\mpack\mpack_expect_u16(reader := input_reader)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:79](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L79) · [mpack-expect.h:87](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L87)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_09bab1f53ec43ac3).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_09bab1f53ec43ac3).
 
 - [`document\binary\mpack_expect_u16_max`](../../docs/core_catalog/bindings/document.lm2#L4143)
 
-  Reads a 16-bit unsigned integer, ensuring that it is at most `max_value.`
+  Считывает 16-битное unsigned integer, гарантируя, что оно не превышает `max_value.`.
 
   **Форма вызова:**
 
@@ -289,15 +287,15 @@
   document\binary\mpack\mpack_expect_u16_max(reader := input_reader; max_value := input_max_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:292](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L292) · [mpack-expect.h:300](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L300)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_47fd46011a639476).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_47fd46011a639476).
 
 - [`document\binary\mpack_expect_u16_range`](../../docs/core_catalog/bindings/document.lm2#L4158)
 
-  Reads a 16-bit unsigned integer, ensuring that it falls within the given range.
+  Считывает 16-битное unsigned integer, гарантируя, что оно попадает в заданный диапазон.
 
   **Форма вызова:**
 
@@ -305,15 +303,15 @@
   document\binary\mpack\mpack_expect_u16_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:234](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L234) · [mpack-expect.h:242](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L242)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_4bac13dc6229960b).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_4bac13dc6229960b).
 
 - [`document\binary\mpack_expect_u32`](../../docs/core_catalog/bindings/document.lm2#L6113)
 
-  Reads a 32-bit unsigned integer.
+  Считывает 32-битное integer без знака.
 
   **Форма вызова:**
 
@@ -321,15 +319,15 @@
   document\binary\mpack\mpack_expect_u32(reader := input_reader)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:89](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L89) · [mpack-expect.h:97](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L97)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_75d3b006576e23e5).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_75d3b006576e23e5).
 
 - [`document\binary\mpack_expect_u32_max`](../../docs/core_catalog/bindings/document.lm2#L4223)
 
-  Reads a 32-bit unsigned integer, ensuring that it is at most `max_value.`
+  Считывает 32-битное unsigned integer, гарантируя, что оно не превышает `max_value.`.
 
   **Форма вызова:**
 
@@ -337,15 +335,15 @@
   document\binary\mpack\mpack_expect_u32_max(reader := input_reader; max_value := input_max_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:304](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L304) · [mpack-expect.h:312](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L312)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_84737ce81f332b69).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_84737ce81f332b69).
 
 - [`document\binary\mpack_expect_u32_range`](../../docs/core_catalog/bindings/document.lm2#L4280)
 
-  Reads a 32-bit unsigned integer, ensuring that it falls within the given range.
+  Считывает 32-битное unsigned integer, гарантируя, что оно попадает в заданный диапазон.
 
   **Форма вызова:**
 
@@ -353,15 +351,15 @@
   document\binary\mpack\mpack_expect_u32_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:244](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L244) · [mpack-expect.h:252](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L252)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f72275830625a29c).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f72275830625a29c).
 
 - [`document\binary\mpack_expect_u64`](../../docs/core_catalog/bindings/document.lm2#L6129)
 
-  Reads a 64-bit unsigned integer.
+  Считывает 64-битное integer без знака.
 
   **Форма вызова:**
 
@@ -369,15 +367,15 @@
   document\binary\mpack\mpack_expect_u64(reader := input_reader)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:99](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L99) · [mpack-expect.h:107](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L107)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a84ea7f7ebec7c62).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a84ea7f7ebec7c62).
 
 - [`document\binary\mpack_expect_u64_max`](../../docs/core_catalog/bindings/document.lm2#L4320)
 
-  Reads a 64-bit unsigned integer, ensuring that it is at most `max_value.`
+  Считывает 64-битное unsigned integer, гарантируя, что оно не превышает `max_value.`.
 
   **Форма вызова:**
 
@@ -385,15 +383,15 @@
   document\binary\mpack\mpack_expect_u64_max(reader := input_reader; max_value := input_max_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:316](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L316) · [mpack-expect.h:324](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L324)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_b750c55b3350c29e).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_b750c55b3350c29e).
 
 - [`document\binary\mpack_expect_u64_range`](../../docs/core_catalog/bindings/document.lm2#L4346)
 
-  Reads a 64-bit unsigned integer, ensuring that it falls within the given range.
+  Считывает 64-битное unsigned integer, гарантируя, что оно попадает в заданный диапазон.
 
   **Форма вызова:**
 
@@ -401,15 +399,15 @@
   document\binary\mpack\mpack_expect_u64_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:254](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L254) · [mpack-expect.h:262](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L262)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f7491fc550158fc5).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f7491fc550158fc5).
 
 - [`document\binary\mpack_expect_u8`](../../docs/core_catalog/bindings/document.lm2#L6139)
 
-  Reads an 8-bit unsigned integer.
+  Считывает 8-битное unsigned integer.
 
   **Форма вызова:**
 
@@ -417,15 +415,15 @@
   document\binary\mpack\mpack_expect_u8(reader := input_reader)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.c:74](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.c#L74) · [mpack-expect.h:69](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L69)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d570d5884efe3c5d).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_d570d5884efe3c5d).
 
 - [`document\binary\mpack_expect_u8_max`](../../docs/core_catalog/bindings/document.lm2#L4359)
 
-  Reads an 8-bit unsigned integer, ensuring that it is at most `max_value.`
+  Считывает 8-битное unsigned integer, гарантируя, что оно не превышает `max_value.`.
 
   **Форма вызова:**
 
@@ -433,15 +431,15 @@
   document\binary\mpack\mpack_expect_u8_max(reader := input_reader; max_value := input_max_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:280](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L280) · [mpack-expect.h:288](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L288)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_6403a3d0fc9843b4).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_6403a3d0fc9843b4).
 
 - [`document\binary\mpack_expect_u8_range`](../../docs/core_catalog/bindings/document.lm2#L4374)
 
-  Reads an 8-bit unsigned integer, ensuring that it falls within the given range.
+  Считывает 8-битное unsigned integer, гарантируя, что оно попадает в заданный диапазон.
 
   **Форма вызова:**
 
@@ -449,15 +447,15 @@
   document\binary\mpack\mpack_expect_u8_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:224](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L224) · [mpack-expect.h:232](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L232)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_9054a6c98d5921b6).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_9054a6c98d5921b6).
 
 - [`document\binary\mpack_expect_uint`](../../docs/core_catalog/bindings/document.lm2#L6205)
 
-  Reads an unsigned int.
+  Считывает unsigned int.
 
   **Форма вызова:**
 
@@ -465,15 +463,15 @@
   document\binary\mpack\mpack_expect_uint(reader := input_reader)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:501](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L501) · [mpack-expect.h:509](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L509)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fc299a26c547ba2b).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_fc299a26c547ba2b).
 
 - [`document\binary\mpack_expect_uint_match`](../../docs/core_catalog/bindings/document.lm2#L4331)
 
-  Reads an unsigned integer, ensuring that it exactly matches the given value.
+  Считывает integer без знака, гарантируя, что оно точно соответствует заданному значению.
 
   **Форма вызова:**
 
@@ -481,15 +479,15 @@
   document\binary\mpack\mpack_expect_uint_match(reader := input_reader; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.c:307](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.c#L307) · [mpack-expect.h:550](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L550)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_628b53b4d678f805).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_628b53b4d678f805).
 
 - [`document\binary\mpack_expect_uint_max`](../../docs/core_catalog/bindings/document.lm2#L4910)
 
-  Reads an unsigned integer, ensuring that it is at most `max_value.`
+  Считывает unsigned integer, гарантируя, что оно не превышает `max_value.`.
 
   **Форма вызова:**
 
@@ -497,15 +495,15 @@
   document\binary\mpack\mpack_expect_uint_max(reader := input_reader; max_value := input_max_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:328](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L328) · [mpack-expect.h:336](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L336)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_02a4967853584783).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_02a4967853584783).
 
 - [`document\binary\mpack_expect_uint_range`](../../docs/core_catalog/bindings/document.lm2#L4925)
 
-  Reads an unsigned integer, ensuring that it falls within the given range.
+  Считывает integer без знака, гарантируя, что оно попадает в заданный диапазон.
 
   **Форма вызова:**
 
@@ -513,11 +511,11 @@
   document\binary\mpack\mpack_expect_uint_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:264](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L264) · [mpack-expect.h:272](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L272)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_9304db0c9d430523).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_9304db0c9d430523).
 
 - [`document\binary\mpack_load_double`](../../docs/core_catalog/bindings/document.lm2#L2625)
 
@@ -527,11 +525,11 @@
   document\binary\mpack\mpack_load_double(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-common.h:961](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L961)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ac084f2e86f8c33d).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ac084f2e86f8c33d).
 
 - [`document\binary\mpack_load_float`](../../docs/core_catalog/bindings/document.lm2#L2634)
 
@@ -541,11 +539,11 @@
   document\binary\mpack\mpack_load_float(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-common.h:948](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L948)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d6ad5b8b18ae7ae7).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_d6ad5b8b18ae7ae7).
 
 - [`document\binary\mpack_load_u16`](../../docs/core_catalog/bindings/document.lm2#L2587)
 
@@ -555,11 +553,11 @@
   document\binary\mpack\mpack_load_u16(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-common.h:851](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L851)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ee5b3617036a9f8a).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ee5b3617036a9f8a).
 
 - [`document\binary\mpack_load_u32`](../../docs/core_catalog/bindings/document.lm2#L2596)
 
@@ -569,11 +567,11 @@
   document\binary\mpack\mpack_load_u32(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-common.h:862](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L862)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fabc9d138d370636).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_fabc9d138d370636).
 
 - [`document\binary\mpack_load_u64`](../../docs/core_catalog/bindings/document.lm2#L2605)
 
@@ -583,15 +581,15 @@
   document\binary\mpack\mpack_load_u64(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-common.h:875](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L875)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ea2de03725d4048e).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ea2de03725d4048e).
 
 - [`document\binary\mpack_load_u8`](../../docs/core_catalog/bindings/document.lm2#L2616)
 
-  Helpers to perform unaligned network-endian loads and stores at arbitrary addresses. Byte-swapping builtins are used if they are available and if they improve performance.
+  Помощники для выполнения невыровненных сетевых загрузок и сохранений по произвольным address. Встроенные функции подкачки byte используются, если они доступны и повышают производительность.
 
   **Форма вызова:**
 
@@ -599,15 +597,15 @@
   document\binary\mpack\mpack_load_u8(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-common.h:838](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L838) · [mpack-common.h:847](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L847)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_64e6d84257f9a2fe).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_64e6d84257f9a2fe).
 
 - [`document\binary\mpack_print`](../../docs/core_catalog/bindings/document.lm2#L3187)
 
-  Deprecated.
+  Устарело.
 
   **Форма вызова:**
 
@@ -615,15 +613,15 @@
   document\binary\mpack\mpack_print(data := input_data; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:874](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L874) · [mpack-reader.h:879](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L879)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_5adc8578eaba33c6).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_5adc8578eaba33c6).
 
 - [`document\binary\mpack_print_data_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3268)
 
-  Converts a blob of MessagePack to a pseudo-JSON string for debugging purposes, placing the result in the given buffer with a null-terminator.
+  Преобразует большой двоичный объект MessagePack в string псевдо-JSON для целей отладки, помещая результат в заданный buffer с нулевым завершающим элементом.
 
   **Форма вызова:**
 
@@ -631,15 +629,15 @@
   document\binary\mpack\mpack_print_data_to_buffer(data := input_data; data_size := input_data_size; buffer := input_buffer; buffer_size := input_buffer_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:830](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L830) · [mpack-reader.h:840](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L840)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_0dfc6ec159c6765e).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_0dfc6ec159c6765e).
 
 - [`document\binary\mpack_print_data_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3237)
 
-  Converts a node to pseudo-JSON for debugging purposes, calling the given callback as many times as is necessary to output the character data.
+  Преобразует узел в псевдо-JSON в целях отладки, вызывая заданный callback столько раз, сколько необходимо для вывода символьных данных.
 
   **Форма вызова:**
 
@@ -647,15 +645,15 @@
   document\binary\mpack\mpack_print_data_to_callback(data := input_data; size := input_size; callback := input_callback; context := input_context)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:842](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L842) · [mpack-reader.h:851](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L851)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_e4ff647658d9177c).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e4ff647658d9177c).
 
 - [`document\binary\mpack_print_data_to_file`](../../docs/core_catalog/bindings/document.lm2#L3251)
 
-  Converts a blob of MessagePack to pseudo-JSON for debugging purposes and pretty-prints it to the given file.
+  Преобразует большой объект MessagePack в псевдо-JSON для целей отладки и аккуратно печатает его в заданный файл.
 
   **Форма вызова:**
 
@@ -663,15 +661,15 @@
   document\binary\mpack\mpack_print_data_to_file(data := input_data; len := input_len; file := input_file)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:853](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L853) · [mpack-reader.h:857](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L857)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ec8e994b6b825516).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ec8e994b6b825516).
 
 - [`document\binary\mpack_print_data_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L3194)
 
-  Converts a blob of MessagePack to pseudo-JSON for debugging purposes and pretty-prints it to stdout.
+  Преобразует большой объект MessagePack в псевдо-JSON для целей отладки и аккуратно выводит его на стандартный вывод.
 
   **Форма вызова:**
 
@@ -679,15 +677,15 @@
   document\binary\mpack\mpack_print_data_to_stdout(data := input_data; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:859](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L859) · [mpack-reader.h:863](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L863)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_1f760cb728faa6ab).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_1f760cb728faa6ab).
 
 - [`document\binary\mpack_print_stdfile_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3746)
 
-  Converts the MessagePack contained in the given `FILE*` to pseudo-JSON for debugging purposes, calling the given callback as many times as is necessary to output the character data.
+  Преобразует MessagePack, содержащийся в заданном `FILE*`, в псевдо-JSON в целях отладки, вызывая заданный callback столько раз, сколько необходимо для вывода символьных данных.
 
   **Форма вызова:**
 
@@ -695,15 +693,15 @@
   document\binary\mpack\mpack_print_stdfile_to_callback(file := input_file; callback := input_callback; context := input_context)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:867](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L867) · [mpack-reader.h:872](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L872)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_de464fa28dbcde42).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_de464fa28dbcde42).
 
 - [`document\binary\pb_decode_bool`](../../docs/core_catalog/bindings/document.lm2#L7426)
 
-  Decode a bool value in varint format.
+  Декодируйте значение bool в format varint.
 
   **Форма вызова:**
 
@@ -711,15 +709,15 @@
   document\binary\nanopb\pb_decode_bool(stream := input_stream; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pb_decode.c:1448](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.c#L1448) · [pb_decode.h:182](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L182)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_d09f8c7bad46bb3c).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_d09f8c7bad46bb3c).
 
 - [`document\binary\pb_decode_double_as_float`](../../docs/core_catalog/bindings/document.lm2#L7526)
 
-  Decode a double value into float variable.
+  Декодируйте значение double в переменную float.
 
   **Форма вызова:**
 
@@ -727,15 +725,15 @@
   document\binary\nanopb\pb_decode_double_as_float(stream := input_stream; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pb_decode.h:204](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L204) · [pb_decode.h:205](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L205)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_ec49aebf299e2229).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_ec49aebf299e2229).
 
 - [`document\binary\pb_decode_svarint`](../../docs/core_catalog/bindings/document.lm2#L7439)
 
-  Decode an integer in the zig-zagged svarint format. This works for sint32 and sint64.
+  Декодируйте integer в format зигзагообразного сваринта. Это работает для sint32 и sint64.
 
   **Форма вызова:**
 
@@ -743,15 +741,15 @@
   document\binary\nanopb\pb_decode_svarint(stream := input_stream; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pb_decode.h:185](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L185) · [pb_decode.h:188](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L188)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_d9aadb871499d889).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_d9aadb871499d889).
 
 - [`document\binary\pb_decode_varint`](../../docs/core_catalog/bindings/document.lm2#L7513)
 
-  Decode an integer in the varint format. This works for enum, int32, int64, uint32 and uint64 field types.
+  Декодируйте integer в format varint. Это работает для type field enum, int32, int64, uint32 и uint64.
 
   **Форма вызова:**
 
@@ -759,15 +757,15 @@
   document\binary\nanopb\pb_decode_varint(stream := input_stream; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pb_decode.h:170](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L170) · [pb_decode.h:173](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L173)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_d4b0434a59cbbe38).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_d4b0434a59cbbe38).
 
 - [`document\binary\pb_decode_varint32`](../../docs/core_catalog/bindings/document.lm2#L7500)
 
-  Decode an integer in the varint format. This works for enum, int32, and uint32 field types.
+  Декодируйте integer в format varint. Это работает для type field enum, int32 и uint32.
 
   **Форма вызова:**
 
@@ -775,11 +773,11 @@
   document\binary\nanopb\pb_decode_varint32(stream := input_stream; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pb_decode.h:178](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L178) · [pb_decode.h:180](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L180)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_332269acbc6c4581).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_332269acbc6c4581).
 
 ### Строки, байты и специальные значения
 
@@ -792,7 +790,7 @@
 
 - [`document\binary\mpack_expect_key_cstr`](../../docs/core_catalog/bindings/document.lm2#L3999)
 
-  Expects a string map key matching one of the strings in the given key list, marking it as found in the given bool array and returning its index.
+  Ожидает ключ сопоставления string, соответствующий одной из string в заданном списке ключей, помечая его как найденный в заданном array bool и возвращая его index.
 
   **Форма вызова:**
 
@@ -800,15 +798,15 @@
   document\binary\mpack\mpack_expect_key_cstr(reader := input_reader; keys := input_keys; found := input_found; count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:1445](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1445) · [mpack-expect.h:1471](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1471)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_728bef234dd6cd2e).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_728bef234dd6cd2e).
 
 - [`document\binary\mpack_expect_nil`](../../docs/core_catalog/bindings/document.lm2#L6257)
 
-  Reads a nil, raising `mpack_error_type` if the value is not nil.
+  Считывает ноль, повышая `mpack_error_type`, если значение не равно нулю.
 
   **Форма вызова:**
 
@@ -816,15 +814,15 @@
   document\binary\mpack\mpack_expect_nil(reader := input_reader)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.c:320](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.c#L320) · [mpack-expect.h:575](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L575)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_8e8b572be8ba15ca).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_8e8b572be8ba15ca).
 
 - [`document\binary\mpack_expect_str`](../../docs/core_catalog/bindings/document.lm2#L6107)
 
-  Reads the start of a string, returning its size in bytes.
+  Считывает начало string, возвращая ее размер в byte.
 
   **Форма вызова:**
 
@@ -832,15 +830,15 @@
   document\binary\mpack\mpack_expect_str(reader := input_reader)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.c:489](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.c#L489) · [mpack-expect.h:925](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L925)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_53a88264dfa354b5).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_53a88264dfa354b5).
 
 - [`document\binary\mpack_expect_str_buf`](../../docs/core_catalog/bindings/document.lm2#L4593)
 
-  Reads a string of at most the given size, writing it into the given buffer and returning its size in bytes.
+  Считывает string не более заданного размера, записывает ее в заданный buffer и возвращает ее размер в byte.
 
   **Форма вызова:**
 
@@ -848,15 +846,15 @@
   document\binary\mpack\mpack_expect_str_buf(reader := input_reader; buf := input_buf; bufsize := input_bufsize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:938](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L938) · [mpack-expect.h:947](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L947)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_af21388162d283a7).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_af21388162d283a7).
 
 - [`document\binary\mpack_expect_str_length`](../../docs/core_catalog/bindings/document.lm2#L4192)
 
-  Reads the start of a string, raising an error if its length is not exactly the given number of bytes (not including any null-terminator.)
+  Считывает начало string, вызывая ошибку, если ее длина не равна точно заданному количеству byte (без учета null terminator-терминатора).
 
   **Форма вызова:**
 
@@ -864,15 +862,15 @@
   document\binary\mpack\mpack_expect_str_length(reader := input_reader; count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:986](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L986) · [mpack-expect.h:997](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L997)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_b74af754eae42b81).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_b74af754eae42b81).
 
 - [`document\binary\mpack_expect_str_match`](../../docs/core_catalog/bindings/document.lm2#L3981)
 
-  Reads a string, ensuring it exactly matches the given string.
+  Считывает string, гарантируя, что она точно соответствует заданной string.
 
   **Форма вызова:**
 
@@ -880,15 +878,15 @@
   document\binary\mpack\mpack_expect_str_match(reader := input_reader; str := input_str; length := input_length)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:1002](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1002) · [mpack-expect.h:1008](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1008)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_bae4a17def543ac5).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_bae4a17def543ac5).
 
 - [`document\binary\mpack_expect_str_max`](../../docs/core_catalog/bindings/document.lm2#L4243)
 
-  Reads the start of a string, raising an error if its length is not at most the given number of bytes (not including any null-terminator.)
+  Считывает начало string, вызывая ошибку, если ее длина не превышает заданного количества byte (не включая нуль-терминатор).
 
   **Форма вызова:**
 
@@ -896,15 +894,15 @@
   document\binary\mpack\mpack_expect_str_max(reader := input_reader; maxsize := input_maxsize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:966](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L966) · [mpack-expect.h:977](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L977)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_566153917c9bf9ac).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_566153917c9bf9ac).
 
 - [`document\binary\mpack_expect_tag`](../../docs/core_catalog/bindings/document.lm2#L4118)
 
-  Reads a MessagePack object header (an MPack tag), expecting it to exactly match the given tag.
+  Считывает заголовок object MessagePack (тег MPack), ожидая, что он точно соответствует данному тегу.
 
   **Форма вызова:**
 
@@ -912,15 +910,15 @@
   document\binary\mpack\mpack_expect_tag(reader := input_reader; tag := input_tag)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:1330](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1330) · [mpack-expect.h:1347](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1347)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_5fa7a2d8d2b5f434).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_5fa7a2d8d2b5f434).
 
 - [`document\binary\mpack_expect_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4637)
 
-  Reads a string into the given buffer, ensures it is a valid UTF-8 string without NUL characters, and adds a null-terminator at the end.
+  Считывает string в заданный buffer, проверяет, является ли она допустимой string UTF-8  без символов NUL, и добавляет в конец нулевой знак завершения.
 
   **Форма вызова:**
 
@@ -928,15 +926,15 @@
   document\binary\mpack\mpack_expect_utf8_cstr(reader := input_reader; buf := input_buf; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:1019](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1019) · [mpack-expect.h:1030](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1030)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fe8a49510e768682).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_fe8a49510e768682).
 
 - [`document\binary\mpack_expect_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4836)
 
-  Reads a string with the given total maximum size (including space for a null-terminator), allocates storage for it, ensures it is valid UTF-8 with no null-bytes, and adds a null-terminator at the end. You assume ownership of the returned pointer if reading succeeds.
+  Считывает string с заданным общим максимальным размером (включая место для нулевого терминатора), выделяет для нее память, проверяет ее правильность UTF-8  без null terminator и добавляет нулевой терминатор в конец. Вы принимаете на себя владение возвращенным pointer, если чтение прошло успешно.
 
   **Форма вызова:**
 
@@ -944,15 +942,15 @@
   document\binary\mpack\mpack_expect_utf8_cstr_alloc(reader := input_reader; maxsize := input_maxsize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:1047](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1047) · [mpack-expect.h:1069](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1069)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_56d5a1ef07d611bb).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_56d5a1ef07d611bb).
 
 - [`document\binary\mpack_peek_tag`](../../docs/core_catalog/bindings/document.lm2#L6047)
 
-  Parses the next MessagePack object header (an MPack tag) without advancing the reader.
+  Анализирует следующий заголовок object MessagePack (тег MPack), не перемещая средство чтения.
 
   **Форма вызова:**
 
@@ -960,15 +958,15 @@
   document\binary\mpack\mpack_peek_tag(reader := input_reader)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:467](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L467) · [mpack-reader.h:482](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L482)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_863d677abecce32f).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_863d677abecce32f).
 
 - [`document\binary\mpack_read_bytes`](../../docs/core_catalog/bindings/document.lm2#L4663)
 
-  Reads bytes from a string, binary blob or extension object, copying them into the given buffer.
+  Считывает byte из string, двоичного object или object расширения, копируя их в заданный buffer.
 
   **Форма вызова:**
 
@@ -976,15 +974,15 @@
   document\binary\mpack\mpack_read_bytes(reader := input_reader; p := input_p; count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:499](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L499) · [mpack-reader.h:517](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L517)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_675fd5820161b808).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_675fd5820161b808).
 
 - [`document\binary\mpack_read_bytes_alloc`](../../docs/core_catalog/bindings/document.lm2#L4801)
 
-  Reads bytes from a string, binary blob or extension object, allocating storage for them and returning the allocated pointer.
+  Считывает byte из string, двоичного object большого двоичного object или object расширения, выделяя для них память и возвращая выделенный pointer.
 
   **Форма вызова:**
 
@@ -992,15 +990,15 @@
   document\binary\mpack\mpack_read_bytes_alloc(reader := input_reader; count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:612](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L612) · [mpack-reader.h:621](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L621)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a1ec6f051041eb91).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a1ec6f051041eb91).
 
 - [`document\binary\mpack_read_bytes_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4864)
 
-  This can optionally add a null-terminator, but it does not check whether the data contains null bytes. This must be done separately in a cstring read function (possibly as part of a UTF-8 check.)
+  При этом можно дополнительно добавить нулевой терминатор, но при этом не проверяется, содержат ли данные null terminator. Это необходимо сделать отдельно в function чтения cstring (возможно, как часть проверки UTF-8 ).
 
   **Форма вызова:**
 
@@ -1008,15 +1006,15 @@
   document\binary\mpack\mpack_read_bytes_alloc_impl(reader := input_reader; count := input_count; null_terminated := input_null_terminated)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:606](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L606) · [mpack-reader.h:609](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L609)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a4699eac5684a223).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a4699eac5684a223).
 
 - [`document\binary\mpack_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4763)
 
-  Reads bytes from a string, binary blob or extension object in-place in the buffer. This can be used to avoid copying the data.
+  Считывает byte из string, двоичного object или object расширения прямо в buffer. Это можно использовать, чтобы избежать копирования данных.
 
   **Форма вызова:**
 
@@ -1024,15 +1022,15 @@
   document\binary\mpack\mpack_read_bytes_inplace(reader := input_reader; count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:626](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L626) · [mpack-reader.h:656](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L656)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_b39737ed81988f2d).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_b39737ed81988f2d).
 
 - [`document\binary\mpack_read_cstr`](../../docs/core_catalog/bindings/document.lm2#L4697)
 
-  Reads bytes from a string, ensures that the string contains no NUL bytes, copies the bytes into the given buffer and adds a null-terminator.
+  Считывает byte из string, проверяет, что string не содержит byte NUL, копирует byte в заданный buffer и добавляет нулевой терминатор.
 
   **Форма вызова:**
 
@@ -1040,15 +1038,15 @@
   document\binary\mpack\mpack_read_cstr(reader := input_reader; buf := input_buf; buffer_size := input_buffer_size; byte_count := input_byte_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:544](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L544) · [mpack-reader.h:570](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L570)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_9615a53f959fe922).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_9615a53f959fe922).
 
 - [`document\binary\mpack_read_native_straddle`](../../docs/core_catalog/bindings/document.lm2#L4680)
 
-  Reads count bytes into p. Used when there are not enough bytes left in the buffer to satisfy a read.
+  Считывает счетчик byte в p. Используется, когда в buffer осталось недостаточно byte для чтения.
 
   **Форма вызова:**
 
@@ -1056,15 +1054,15 @@
   document\binary\mpack\mpack_read_native_straddle(reader := input_reader; p := input_p; count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.c:292](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.c#L292) · [mpack-reader.h:914](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L914)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_41edf4a40ada7cae).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_41edf4a40ada7cae).
 
 - [`document\binary\mpack_read_tag`](../../docs/core_catalog/bindings/document.lm2#L6053)
 
-  Reads a MessagePack object header (an MPack tag.)
+  Считывает заголовок object MessagePack (тег MPack).
 
   **Форма вызова:**
 
@@ -1072,15 +1070,15 @@
   document\binary\mpack\mpack_read_tag(reader := input_reader)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:443](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L443) · [mpack-reader.h:465](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L465)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_927f3a2034dcf784).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_927f3a2034dcf784).
 
 - [`document\binary\mpack_read_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4707)
 
-  Reads bytes from a string, ensures that the string is valid UTF-8 with no NUL bytes, copies the bytes into the given buffer and adds a null-terminator.
+  Считывает byte из string, проверяет, что string действительна UTF-8  без byte NUL, копирует byte в заданный buffer и добавляет нулевой терминатор.
 
   **Форма вызова:**
 
@@ -1088,15 +1086,15 @@
   document\binary\mpack\mpack_read_utf8_cstr(reader := input_reader; buf := input_buf; buffer_size := input_buffer_size; byte_count := input_byte_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:572](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L572) · [mpack-reader.h:602](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L602)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_7bb9e3119a3a22ba).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_7bb9e3119a3a22ba).
 
 - [`document\binary\mpack_reader_context`](../../docs/core_catalog/bindings/document.lm2#L6195)
 
-  Returns the custom context for reader callbacks.
+  Возвращает пользовательский context для callback чтения.
 
   **Форма вызова:**
 
@@ -1104,15 +1102,15 @@
   document\binary\mpack\mpack_reader_context(reader := input_reader)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:298](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L298) · [mpack-reader.h:305](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L305)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d54be581eb873cb0).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_d54be581eb873cb0).
 
 - [`document\binary\mpack_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L6021)
 
-  Cleans up the MPack reader, ensuring that all compound elements have been completely read. Returns the final error state of the reader.
+  Очищает программу чтения MPack, гарантируя, что все составные элементы будут полностью прочитаны. Возвращает окончательное состояние ошибки считывателя.
 
   **Форма вызова:**
 
@@ -1120,11 +1118,11 @@
   document\binary\mpack\mpack_reader_destroy(reader := input_reader)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:260](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L260) · [mpack-reader.h:274](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L274)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f0a8fe877c8a9bdb).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f0a8fe877c8a9bdb).
 
 - [`document\binary\mpack_reader_ensure_straddle`](../../docs/core_catalog/bindings/document.lm2#L4743)
 
@@ -1134,15 +1132,15 @@
   document\binary\mpack\mpack_reader_ensure_straddle(reader := input_reader; count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:898](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L898)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_455c9ae42eac5e70).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_455c9ae42eac5e70).
 
 - [`document\binary\mpack_reader_set_context`](../../docs/core_catalog/bindings/document.lm2#L4446)
 
-  Sets the custom pointer to pass to the reader callbacks, such as fill or teardown.
+  Устанавливает пользовательский pointer для передачи в callback средства чтения, такие как заполнение или удаление.
 
   **Форма вызова:**
 
@@ -1150,11 +1148,11 @@
   document\binary\mpack\mpack_reader_set_context(reader := input_reader; context := input_context)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:285](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L285) · [mpack-reader.h:294](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L294)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_8e4db64feb283ff9).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_8e4db64feb283ff9).
 
 - [`document\binary\mpack_reader_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4782)
 
@@ -1164,11 +1162,11 @@
   document\binary\mpack\mpack_reader_track_bytes(reader := input_reader; count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:944](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L944)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_4de283f9ad930ecc).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_4de283f9ad930ecc).
 
 - [`document\binary\mpack_reader_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4788)
 
@@ -1178,15 +1176,15 @@
   document\binary\mpack\mpack_reader_track_str_bytes_all(reader := input_reader; count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:949](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L949)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_c31a2eef012734fe).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_c31a2eef012734fe).
 
 - [`document\binary\mpack_should_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4750)
 
-  Returns true if it's a good idea to read the given number of bytes in-place.
+  Возвращает true, если прочитать заданное количество byte на месте — хорошая идея.
 
   **Форма вызова:**
 
@@ -1194,15 +1192,15 @@
   document\binary\mpack\mpack_should_read_bytes_inplace(reader := input_reader; count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:694](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L694) · [mpack-reader.h:708](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L708)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_c61408ee6c15329f).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_c61408ee6c15329f).
 
 - [`document\binary\mpack_skip_bytes`](../../docs/core_catalog/bindings/document.lm2#L4813)
 
-  Skips bytes from the underlying stream. This is used only to skip the contents of a string, binary blob or extension object.
+  Пропускает byte из базового stream. Используется только для пропуска содержимого string, двоичного object или object расширения.
 
   **Форма вызова:**
 
@@ -1210,15 +1208,15 @@
   document\binary\mpack\mpack_skip_bytes(reader := input_reader; count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:493](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L493) · [mpack-reader.h:497](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L497)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_8a3379c356e9cefb).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_8a3379c356e9cefb).
 
 - [`document\binary\pb_decode_tag`](../../docs/core_catalog/bindings/document.lm2#L7487)
 
-  Decode the tag for the next field in the stream. Gives the wire type and field tag. At end of the message, returns false and sets eof to true.
+  Раскодируйте тег для следующего field в stream. Указывает type провода и тег field. В конце сообщения возвращает false и присваивает eof значение true.
 
   **Форма вызова:**
 
@@ -1226,15 +1224,15 @@
   document\binary\nanopb\pb_decode_tag(stream := input_stream; wire_type := input_wire_type; tag := input_tag; eof := input_eof)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pb_decode.h:163](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L163) · [pb_decode.h:165](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L165)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_bc02e1b443fd3ecf).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_bc02e1b443fd3ecf).
 
 - [`document\binary\pb_istream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7249)
 
-  Create an input stream for reading from a memory buffer.
+  Создайте input stream для чтения из buffer memory.
 
   **Форма вызова:**
 
@@ -1242,15 +1240,15 @@
   document\binary\nanopb\pb_istream_from_buffer(buf := input_buf; msglen := input_msglen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pb_decode.h:143](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L143) · [pb_decode.h:151](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L151)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_749724f6a09cbfc0).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_749724f6a09cbfc0).
 
 - [`document\binary\pb_make_string_substream`](../../docs/core_catalog/bindings/document.lm2#L7741)
 
-  Make a limited-length substream for reading a PB_WT_STRING field.
+  Создайте подпоток ограниченной длины для чтения field PB_WT_STRING.
 
   **Форма вызова:**
 
@@ -1258,11 +1256,11 @@
   document\binary\nanopb\pb_make_string_substream(stream := input_stream; substream := input_substream)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pb_decode.c:362](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.c#L362) · [pb_decode.h:208](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L208)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_310818ad93097060).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_310818ad93097060).
 
 ### Состояние, буферы и завершение
 
@@ -1275,7 +1273,7 @@
 
 - [`document\binary\mpack_expect_timestamp`](../../docs/core_catalog/bindings/document.lm2#L6063)
 
-  Reads a timestamp.
+  Считывает метку времени.
 
   **Форма вызова:**
 
@@ -1283,15 +1281,15 @@
   document\binary\mpack\mpack_expect_timestamp(reader := input_reader)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:607](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L607) · [mpack-expect.h:612](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L612)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_e1b2d28b4599b0a6).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e1b2d28b4599b0a6).
 
 - [`document\binary\mpack_expect_timestamp_truncate`](../../docs/core_catalog/bindings/document.lm2#L6000)
 
-  Reads a timestamp in seconds, truncating the nanoseconds (if any).
+  Считывает метку времени в секундах, усекая наносекунды (если есть).
 
   **Форма вызова:**
 
@@ -1299,15 +1297,15 @@
   document\binary\mpack\mpack_expect_timestamp_truncate(reader := input_reader)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:614](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L614) · [mpack-expect.h:619](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L619)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_3fc710510143c7a5).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_3fc710510143c7a5).
 
 - [`document\binary\mpack_expect_true`](../../docs/core_catalog/bindings/document.lm2#L6263)
 
-  Reads a boolean, raising `mpack_error_type` if its value is not `true.`
+  Считывает boolean значение, повышая `mpack_error_type`, если его значение не `true.`.
 
   **Форма вызова:**
 
@@ -1315,15 +1313,15 @@
   document\binary\mpack\mpack_expect_true(reader := input_reader)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:587](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L587) · [mpack-expect.h:590](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L590)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_79f2e7587c7af157).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_79f2e7587c7af157).
 
 - [`document\binary\mpack_expect_utf8`](../../docs/core_catalog/bindings/document.lm2#L4601)
 
-  Reads a string into the given buffer, ensuring it is a valid UTF-8 string and returning its size in bytes.
+  Считывает string в заданный buffer, проверяя, что она является допустимой string UTF-8 , и возвращает ее размер в byte.
 
   **Форма вызова:**
 
@@ -1331,11 +1329,11 @@
   document\binary\mpack\mpack_expect_utf8(reader := input_reader; buf := input_buf; bufsize := input_bufsize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-expect.h:949](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L949) · [mpack-expect.h:964](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L964)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d6ca39c32a2b0212).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_d6ca39c32a2b0212).
 
 - [`document\binary\mpack_load_i16`](../../docs/core_catalog/bindings/document.lm2#L2551)
 
@@ -1345,11 +1343,11 @@
   document\binary\mpack\mpack_load_i16(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-common.h:939](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L939)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ea1d35da5185199d).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ea1d35da5185199d).
 
 - [`document\binary\mpack_load_i32`](../../docs/core_catalog/bindings/document.lm2#L2560)
 
@@ -1359,11 +1357,11 @@
   document\binary\mpack\mpack_load_i32(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-common.h:940](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L940)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_81dc0dbe66d1c079).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_81dc0dbe66d1c079).
 
 - [`document\binary\mpack_load_i64`](../../docs/core_catalog/bindings/document.lm2#L2569)
 
@@ -1373,11 +1371,11 @@
   document\binary\mpack\mpack_load_i64(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-common.h:941](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L941)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_807438a07dbf2212).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_807438a07dbf2212).
 
 - [`document\binary\mpack_load_i8`](../../docs/core_catalog/bindings/document.lm2#L2578)
 
@@ -1387,15 +1385,15 @@
   document\binary\mpack\mpack_load_i8(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-common.h:938](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L938)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_596d455ce88dd80c).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_596d455ce88dd80c).
 
 - [`document\binary\mpack_read_native`](../../docs/core_catalog/bindings/document.lm2#L4672)
 
-  Reads count bytes into p, deferring to mpack_read_native_straddle() if more bytes are needed than are available in the buffer.
+  Считывает счетчик byte в p, откладывая выполнение mpack_read_native_straddle(), если требуется больше byte, чем доступно в buffer.
 
   **Форма вызова:**
 
@@ -1403,15 +1401,15 @@
   document\binary\mpack\mpack_read_native(reader := input_reader; p := input_p; count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:916](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L916) · [mpack-reader.h:918](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L918)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f6cc7b7f97944949).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f6cc7b7f97944949).
 
 - [`document\binary\mpack_read_timestamp`](../../docs/core_catalog/bindings/document.lm2#L4848)
 
-  Reads a timestamp contained in an ext object of the given size, closing the ext type.
+  Считывает метку времени, содержащуюся в object ext заданного размера, закрывая type ext.
 
   **Форма вызова:**
 
@@ -1419,15 +1417,15 @@
   document\binary\mpack\mpack_read_timestamp(reader := input_reader; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:713](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L713) · [mpack-reader.h:729](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L729)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fdf53eb3fd9766f4).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_fdf53eb3fd9766f4).
 
 - [`document\binary\mpack_read_utf8`](../../docs/core_catalog/bindings/document.lm2#L4650)
 
-  Reads bytes from a string, ensures that the string is valid UTF-8, and copies the bytes into the given buffer.
+  Считывает byte из string, проверяет правильность string UTF-8,  и копирует byte в заданный buffer.
 
   **Форма вызова:**
 
@@ -1435,15 +1433,15 @@
   document\binary\mpack\mpack_read_utf8(reader := input_reader; p := input_p; byte_count := input_byte_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:519](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L519) · [mpack-reader.h:542](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L542)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_cf8a083eca503f7d).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_cf8a083eca503f7d).
 
 - [`document\binary\mpack_read_utf8_inplace`](../../docs/core_catalog/bindings/document.lm2#L4771)
 
-  Reads bytes from a string in-place in the buffer and ensures they are valid UTF-8. This can be used to avoid copying the data.
+  Считывает byte из string в buffer и проверяет их корректность. UTF-8. Это можно использовать, чтобы избежать копирования данных.
 
   **Форма вызова:**
 
@@ -1451,15 +1449,15 @@
   document\binary\mpack\mpack_read_utf8_inplace(reader := input_reader; count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:658](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L658) · [mpack-reader.h:692](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L692)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ee785aa1eca1d1da).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ee785aa1eca1d1da).
 
 - [`document\binary\mpack_reader_ensure`](../../docs/core_catalog/bindings/document.lm2#L4737)
 
-  Ensures there are at least `count` bytes left in the data, raising an error and returning false if more data cannot be made available.
+  Гарантирует, что в данных осталось не менее `count` byte, выдает ошибку и возвращает false, если дополнительные данные не могут быть доступны.
 
   **Форма вызова:**
 
@@ -1467,15 +1465,15 @@
   document\binary\mpack\mpack_reader_ensure(reader := input_reader; count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:900](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L900) · [mpack-reader.h:905](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L905)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_02d8d75f5a0de138).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_02d8d75f5a0de138).
 
 - [`document\binary\mpack_reader_error`](../../docs/core_catalog/bindings/document.lm2#L6027)
 
-  Queries the error state of the MPack reader.
+  Запрашивает состояние ошибки устройства чтения MPack.
 
   **Форма вызова:**
 
@@ -1483,15 +1481,15 @@
   document\binary\mpack\mpack_reader_error(reader := input_reader)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:385](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L385) · [mpack-reader.h:391](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L391)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f54528396792673e).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f54528396792673e).
 
 - [`document\binary\mpack_reader_flag_error`](../../docs/core_catalog/bindings/document.lm2#L4050)
 
-  Places the reader in the given error state, calling the error callback if one is set.
+  Переводит считыватель в заданное состояние ошибки, вызывая callback ошибки, если он установлен.
 
   **Форма вызова:**
 
@@ -1499,15 +1497,15 @@
   document\binary\mpack\mpack_reader_flag_error(reader := input_reader; error := input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:395](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L395) · [mpack-reader.h:405](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L405)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a251d440ae43e8b5).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a251d440ae43e8b5).
 
 - [`document\binary\mpack_reader_flag_if_error`](../../docs/core_catalog/bindings/document.lm2#L4039)
 
-  Places the reader in the given error state if the given error is not mpack_ok, returning the resulting error state of the reader.
+  Переводит устройство чтения в заданное состояние ошибки, если данная ошибка не mpack_ok, возвращая результирующее состояние ошибки устройства чтения.
 
   **Форма вызова:**
 
@@ -1515,15 +1513,15 @@
   document\binary\mpack\mpack_reader_flag_if_error(reader := input_reader; error := input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:407](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L407) · [mpack-reader.h:417](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L417)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_c5c353a24a8ce9ee).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_c5c353a24a8ce9ee).
 
 - [`document\binary\mpack_reader_init`](../../docs/core_catalog/bindings/document.lm2#L4723)
 
-  Initializes an MPack reader with the given buffer. The reader does not assume ownership of the buffer, but the buffer must be writeable if a fill function will be used to refill it.
+  Инициализирует программу чтения MPack с заданным buffer. Считыватель не принимает на себя владение buffer, но buffer должен быть доступен для записи, если для его пополнения будет использоваться function заполнения.
 
   **Форма вызова:**
 
@@ -1531,15 +1529,15 @@
   document\binary\mpack\mpack_reader_init(reader := input_reader; buffer := input_buffer; size := input_size; count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:176](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L176) · [mpack-reader.h:186](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L186)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_2e6b4f7e3f7d3a65).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2e6b4f7e3f7d3a65).
 
 - [`document\binary\mpack_reader_init_data`](../../docs/core_catalog/bindings/document.lm2#L3968)
 
-  Initializes an MPack reader to parse a pre-loaded contiguous chunk of data. The reader does not assume ownership of the data.
+  Инициализирует средство чтения MPack для анализа предварительно загруженного непрерывного фрагмента данных. Читатель не берет на себя ответственность за данные.
 
   **Форма вызова:**
 
@@ -1547,15 +1545,15 @@
   document\binary\mpack\mpack_reader_init_data(reader := input_reader; data := input_data; count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:194](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L194) · [mpack-reader.h:202](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L202)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_e21b7ebab4e06978).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e21b7ebab4e06978).
 
 - [`document\binary\mpack_reader_init_error`](../../docs/core_catalog/bindings/document.lm2#L4058)
 
-  Initializes an MPack reader directly into an error state. Use this if you are writing a wrapper to mpack_reader_init() which can fail its setup.
+  Инициализирует устройство чтения MPack непосредственно в состоянии ошибки. Используйте это, если вы пишете оболочку для mpack_reader_init(), которая может привести к сбою при настройке.
 
   **Форма вызова:**
 
@@ -1563,15 +1561,15 @@
   document\binary\mpack\mpack_reader_init_error(reader := input_reader; error := input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:188](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L188) · [mpack-reader.h:192](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L192)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_1d1b2b0177d3cd17).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_1d1b2b0177d3cd17).
 
 - [`document\binary\mpack_reader_init_file`](../../docs/core_catalog/bindings/document.lm2#L3946)
 
-  Deprecated.
+  Устарело.
 
   **Форма вызова:**
 
@@ -1579,15 +1577,15 @@
   document\binary\mpack\mpack_reader_init_file(reader := input_reader; filename := input_filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:212](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L212) · [mpack-reader.h:217](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L217)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ddea6cdbba07c56b).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ddea6cdbba07c56b).
 
 - [`document\binary\mpack_reader_init_filename`](../../docs/core_catalog/bindings/document.lm2#L3953)
 
-  Initializes an MPack reader that reads from a file.
+  Инициализирует программу чтения MPack, которая читает из файла.
 
   **Форма вызова:**
 
@@ -1595,15 +1593,15 @@
   document\binary\mpack\mpack_reader_init_filename(reader := input_reader; filename := input_filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:205](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L205) · [mpack-reader.h:210](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L210)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a09420e7a56f0e54).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a09420e7a56f0e54).
 
 - [`document\binary\mpack_reader_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L4462)
 
-  Initializes an MPack reader that reads from a libc FILE. This can be used to read from stdin, or from a file opened separately.
+  Инициализирует программу чтения MPack, которая читает из библиотеки libc FILE. Это можно использовать для чтения со стандартного ввода или из файла, открытого отдельно.
 
   **Форма вызова:**
 
@@ -1611,17 +1609,17 @@
   document\binary\mpack\mpack_reader_init_stdfile(reader := input_reader; stdfile := input_stdfile; close_when_done := input_close_when_done)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:221](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L221) · [mpack-reader.h:235](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L235)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_eb42b1da50ca6f79).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_eb42b1da50ca6f79).
 
 - [`document\binary\mpack_reader_remaining`](../../docs/core_catalog/bindings/document.lm2#L3923)
 
-  Returns bytes left in the reader's buffer.
+  Возвращает byte, оставшиеся в buffer читателя.
 
-  **Результат:** The number of bytes remaining in the buffer.
+  **Результат:** Количество byte, оставшихся в buffer.
 
   **Форма вызова:**
 
@@ -1629,15 +1627,15 @@
   document\binary\mpack\mpack_reader_remaining(reader := input_reader; data := input_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:423](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L423) · [mpack-reader.h:441](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L441)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_2ecef6c77da38e70).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2ecef6c77da38e70).
 
 - [`document\binary\mpack_reader_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L4070)
 
-  Sets the error function to call when an error is flagged on the reader.
+  Устанавливает function ошибки, которая будет вызываться при обнаружении ошибки на считывателе.
 
   **Форма вызова:**
 
@@ -1645,15 +1643,15 @@
   document\binary\mpack\mpack_reader_set_error_handler(reader := input_reader; error_fn := input_error_fn)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:346](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L346) · [mpack-reader.h:359](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L359)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_87144ef21b8a653b).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_87144ef21b8a653b).
 
 - [`document\binary\mpack_reader_set_fill`](../../docs/core_catalog/bindings/document.lm2#L4082)
 
-  Sets the fill function to refill the data buffer when it runs out of data.
+  Устанавливает function заполнения для пополнения buffer данных, когда в нем заканчиваются данные.
 
   **Форма вызова:**
 
@@ -1661,15 +1659,15 @@
   document\binary\mpack\mpack_reader_set_fill(reader := input_reader; fill := input_fill)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:309](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L309) · [mpack-reader.h:326](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L326)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_03394e2272c173ed).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_03394e2272c173ed).
 
 - [`document\binary\mpack_reader_set_skip`](../../docs/core_catalog/bindings/document.lm2#L4094)
 
-  Sets the skip function to discard bytes from the source stream.
+  Устанавливает function пропуска для удаления byte из исходного stream.
 
   **Форма вызова:**
 
@@ -1677,15 +1675,15 @@
   document\binary\mpack\mpack_reader_set_skip(reader := input_reader; skip := input_skip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:328](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L328) · [mpack-reader.h:344](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L344)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_c2ba0969be333332).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_c2ba0969be333332).
 
 - [`document\binary\mpack_reader_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L4106)
 
-  Sets the teardown function to call when the reader is destroyed.
+  Устанавливает function удаления, которая будет вызываться при уничтожении устройства чтения.
 
   **Форма вызова:**
 
@@ -1693,11 +1691,11 @@
   document\binary\mpack\mpack_reader_set_teardown(reader := input_reader; teardown := input_teardown)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:363](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L363) · [mpack-reader.h:372](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L372)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_4809df38bfd0bd91).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_4809df38bfd0bd91).
 
 - [`document\binary\mpack_reader_track_element`](../../docs/core_catalog/bindings/document.lm2#L6032)
 
@@ -1707,11 +1705,11 @@
   document\binary\mpack\mpack_reader_track_element(reader := input_reader)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:936](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L936)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ba9f4684e5afe6a4).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ba9f4684e5afe6a4).
 
 - [`document\binary\mpack_reader_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L6037)
 
@@ -1721,15 +1719,15 @@
   document\binary\mpack\mpack_reader_track_peek_element(reader := input_reader)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpack-reader.h:940](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L940)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_61a9de2112d48bf1).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_61a9de2112d48bf1).
 
 - [`document\binary\pb_decode`](../../docs/core_catalog/bindings/document.lm2#L7380)
 
-  Decode a single protocol buffers message from input stream into a C structure. Returns true on success, false on any failure. The actual struct pointed to by dest must match the description in fields. Callback fields of the destination structure must be initialized by caller. All other fields will be initialized by this function.
+  Декодируйте сообщение buffer одного протокола из input stream в structure C. Возвращает true в случае успеха и false в случае неудачи. Фактическая structure, на которую указывает dest, должна соответствовать описанию в field. field callback целевой structure должны быть инициализированы вызывающей стороной. Все остальные field будут инициализированы этой function.
 
   **Форма вызова:**
 
@@ -1737,15 +1735,15 @@
   document\binary\nanopb\pb_decode(stream := input_stream; fields := input_fields; dest_struct := input_dest_struct)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pb_decode.h:81](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L81) · [pb_decode.h:97](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L97)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_eacca447bf380600).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_eacca447bf380600).
 
 - [`document\binary\pb_decode_ex`](../../docs/core_catalog/bindings/document.lm2#L7363)
 
-  Extended version of pb_decode, with several options to control the decoding process:
+  Расширенная версия pb_decode, с несколькими опциями управления процессом декодирования:
 
   **Форма вызова:**
 
@@ -1753,15 +1751,15 @@
   document\binary\nanopb\pb_decode_ex(stream := input_stream; fields := input_fields; dest_struct := input_dest_struct; flags := input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pb_decode.h:99](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L99) · [pb_decode.h:125](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L125)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_fa118257211c9d67).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_fa118257211c9d67).
 
 - [`document\binary\pb_decode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7406)
 
-  Decode a fixed32, sfixed32 or float value. You need to pass a pointer to a 4-byte wide C variable.
+  Декодировать значение fixed32, sfixed32 или float. Нужно передать pointer на C variable размером 4 byte.
 
   **Форма вызова:**
 
@@ -1769,15 +1767,15 @@
   document\binary\nanopb\pb_decode_fixed32(stream := input_stream; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pb_decode.h:193](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L193) · [pb_decode.h:195](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L195)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_442a0972c3731f98).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_442a0972c3731f98).
 
 - [`document\binary\pb_decode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7413)
 
-  Decode a fixed64, sfixed64 or double value. You need to pass a pointer to a 8-byte wide C variable.
+  Декодируйте значение fixed64, sfixed64 или double. Вам нужно передать pointer на переменную C размером 8 bytes.
 
   **Форма вызова:**
 
@@ -1785,15 +1783,15 @@
   document\binary\nanopb\pb_decode_fixed64(stream := input_stream; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pb_decode.h:198](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L198) · [pb_decode.h:200](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L200)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_840a79ecd2f52735).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_840a79ecd2f52735).
 
 - [`document\binary\pb_read`](../../docs/core_catalog/bindings/document.lm2#L7455)
 
-  Function to read from a pb_istream_t. You can use this if you need to read some custom header data, or to read data in field callbacks.
+  function для чтения из pb_istream_t. Вы можете использовать это, если вам нужно прочитать некоторые данные пользовательского заголовка или прочитать данные в callback field.
 
   **Форма вызова:**
 
@@ -1801,15 +1799,15 @@
   document\binary\nanopb\pb_read(stream := input_stream; buf := input_buf; count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pb_decode.h:153](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L153) · [pb_decode.h:156](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L156)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_82670cb00e26698b).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_82670cb00e26698b).
 
 - [`document\binary\pb_release`](../../docs/core_catalog/bindings/document.lm2#L7263)
 
-  Release any allocated pointer fields. If you use dynamic allocation, you should call this for any successfully decoded message when you are done with it. If pb_decode() returns with an error, the message is already released.
+  Освободите все выделенные field pointer. Если вы используете динамическое размещение, вам следует вызывать это для любого успешно декодированного сообщения, когда вы закончите с ним. Если pb_decode() возвращает ошибку, сообщение уже выпущено.
 
   **Форма вызова:**
 
@@ -1817,15 +1815,15 @@
   document\binary\nanopb\pb_release(fields := input_fields; dest_struct := input_dest_struct)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pb_decode.h:133](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L133) · [pb_decode.h:137](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L137)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_e214601120be9049).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_e214601120be9049).
 
 - [`document\binary\pb_skip_field`](../../docs/core_catalog/bindings/document.lm2#L7393)
 
-  Skip the field payload data, given the wire type.
+  Пропустите данные payload field, учитывая type провода.
 
   **Форма вызова:**
 
@@ -1833,10 +1831,10 @@
   document\binary\nanopb\pb_skip_field(stream := input_stream; wire_type := input_wire_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pb_decode.h:167](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L167) · [pb_decode.h:168](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L168)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_ce05218773a74065).
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_ce05218773a74065).
 
 [Все группы операторов](../operators.ru.md) · [Бинарные форматы данных](document-binary.ru.md)

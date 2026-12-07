@@ -1,0 +1,4993 @@
+# archives:cmp — справка по методам
+
+Закреплённая версия исходников: `v20`. Лицензия: MIT.
+
+После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+
+<a id="method-capi_3fede6602bf80f33"></a>
+## `cmp_init`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `buf` | `void *` | Параметр исходного C-объявления. |
+| `read` | `cmp_reader` | Параметр исходного C-объявления. |
+| `skip` | `cmp_skipper` | Параметр исходного C-объявления. |
+| `write` | `cmp_writer` | Параметр исходного C-объявления. |
+
+```c
+void cmp_init ( cmp_ctx_t * ctx , void * buf , cmp_reader read , cmp_skipper skip , cmp_writer write )
+```
+
+Инициализирует context CMP.
+
+Если вы не собираетесь читать, `read` может быть NULL, но вызов function `*read*` приведет к сбою; чека нет.
+
+`skip` может быть NULL, и в этом случае function пропуска будут использовать `read`.
+
+Если вы не собираетесь писать, `write` может быть NULL, но вызов function `*write*` приведет к сбою; чека нет.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_init(ctx := input_ctx; buf := input_buf; read := input_read; skip := input_skip; write := input_write)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:126](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L126) · [cmp.h:137](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L137)
+
+
+<a id="method-capi_08f8746b69de6589"></a>
+## `cmp_mp_version`
+
+### Аргументы
+
+Без аргументов.
+
+```c
+uint32_t cmp_mp_version ( void )
+```
+
+Возвращает версию MessagePack, используемую CMP.
+
+**Native result:** `uint32_t`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_mp_version()
+```
+
+У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+
+Источник: [cmp.h:144](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L144) · [cmp.h:145](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L145)
+
+
+<a id="method-capi_a349d6df85ff3434"></a>
+## `cmp_object_as_array`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_as_array ( const cmp_object_t * obj , uint32_t * size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_as_array(obj := input_obj; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:546](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L546)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_3f4e9f8a777e8c8f"></a>
+## `cmp_object_as_bin`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_as_bin ( const cmp_object_t * obj , uint32_t * size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_as_bin(obj := input_obj; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:545](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L545)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_20e4b5ec0be71f3b"></a>
+## `cmp_object_as_bool`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+| `b` | `bool *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_as_bool ( const cmp_object_t * obj , bool * b )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_as_bool(obj := input_obj; b := input_b)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:543](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L543)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_b55fc75e15ec4e10"></a>
+## `cmp_object_as_char`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+| `c` | `int8_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_as_char ( const cmp_object_t * obj , int8_t * c )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_as_char(obj := input_obj; c := input_c)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:531](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L531)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_f663c09d77551222"></a>
+## `cmp_object_as_double`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+| `d` | `double *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_as_double ( const cmp_object_t * obj , double * d )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_as_double(obj := input_obj; d := input_d)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:542](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L542)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_099616cade140962"></a>
+## `cmp_object_as_ext`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_as_ext ( const cmp_object_t * obj , int8_t * type , uint32_t * size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_as_ext(obj := input_obj; type := input_type; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:548](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L548)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_6b360e7e2776082f"></a>
+## `cmp_object_as_float`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+| `f` | `float *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_as_float ( const cmp_object_t * obj , float * f )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_as_float(obj := input_obj; f := input_f)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:541](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L541)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_d80f076aa2057ba9"></a>
+## `cmp_object_as_int`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+| `i` | `int32_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_as_int ( const cmp_object_t * obj , int32_t * i )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_as_int(obj := input_obj; i := input_i)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:533](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L533)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_0fc31368ad0faa54"></a>
+## `cmp_object_as_long`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+| `d` | `int64_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_as_long ( const cmp_object_t * obj , int64_t * d )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_as_long(obj := input_obj; d := input_d)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:534](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L534)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_1b573a2e8fa7660f"></a>
+## `cmp_object_as_map`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_as_map ( const cmp_object_t * obj , uint32_t * size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_as_map(obj := input_obj; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:547](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L547)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_d654b1afb8f02b91"></a>
+## `cmp_object_as_short`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+| `s` | `int16_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_as_short ( const cmp_object_t * obj , int16_t * s )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_as_short(obj := input_obj; s := input_s)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:532](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L532)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_442eb744dfa1c7d2"></a>
+## `cmp_object_as_sinteger`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+| `d` | `int64_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_as_sinteger ( const cmp_object_t * obj , int64_t * d )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_as_sinteger(obj := input_obj; d := input_d)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:535](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L535)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_fa39518565586329"></a>
+## `cmp_object_as_str`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_as_str ( const cmp_object_t * obj , uint32_t * size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_as_str(obj := input_obj; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:544](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L544)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_3007fc834a02c3ff"></a>
+## `cmp_object_as_uchar`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+| `c` | `uint8_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_as_uchar ( const cmp_object_t * obj , uint8_t * c )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_as_uchar(obj := input_obj; c := input_c)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:536](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L536)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_883053314cf11aa8"></a>
+## `cmp_object_as_uint`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+| `i` | `uint32_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_as_uint ( const cmp_object_t * obj , uint32_t * i )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_as_uint(obj := input_obj; i := input_i)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:538](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L538)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_fdcd079d931ab1d3"></a>
+## `cmp_object_as_uinteger`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+| `u` | `uint64_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_as_uinteger ( const cmp_object_t * obj , uint64_t * u )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_as_uinteger(obj := input_obj; u := input_u)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:540](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L540)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_6d6babbc95cdf40b"></a>
+## `cmp_object_as_ulong`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+| `u` | `uint64_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_as_ulong ( const cmp_object_t * obj , uint64_t * u )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_as_ulong(obj := input_obj; u := input_u)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:539](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L539)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_6a6599d19c1ae86e"></a>
+## `cmp_object_as_ushort`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+| `s` | `uint16_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_as_ushort ( const cmp_object_t * obj , uint16_t * s )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_as_ushort(obj := input_obj; s := input_s)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:537](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L537)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_91b77528e98c2eed"></a>
+## `cmp_object_is_array`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_is_array ( const cmp_object_t * obj )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_is_array(obj := input_obj)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:527](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L527)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_f72b4aa6c9a1cfce"></a>
+## `cmp_object_is_bin`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_is_bin ( const cmp_object_t * obj )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_is_bin(obj := input_obj)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:526](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L526)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_00fbcc382aa185d3"></a>
+## `cmp_object_is_bool`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_is_bool ( const cmp_object_t * obj )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_is_bool(obj := input_obj)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:524](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L524)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_ad8d08967e7cc141"></a>
+## `cmp_object_is_char`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_is_char ( const cmp_object_t * obj )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_is_char(obj := input_obj)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:511](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L511)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_56eefb40807336ef"></a>
+## `cmp_object_is_double`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_is_double ( const cmp_object_t * obj )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_is_double(obj := input_obj)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:522](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L522)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_01aefe347850432f"></a>
+## `cmp_object_is_ext`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_is_ext ( const cmp_object_t * obj )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_is_ext(obj := input_obj)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:529](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L529)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_92faedb4bd201a55"></a>
+## `cmp_object_is_float`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_is_float ( const cmp_object_t * obj )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_is_float(obj := input_obj)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:521](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L521)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_17b1de9630b7c7c5"></a>
+## `cmp_object_is_int`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_is_int ( const cmp_object_t * obj )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_is_int(obj := input_obj)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:513](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L513)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_46221a274e9be8e1"></a>
+## `cmp_object_is_long`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | pointer на инициализированный cmp_object_t, тег type которого проверяется. object не изменен. |
+
+```c
+bool cmp_object_is_long ( const cmp_object_t * obj )
+```
+
+Проверьте тег type уже декодированного object MessagePack. Предикат принимает integer кодировки со знаком NEGATIVE_FIXNUM, SINT8, SINT16, SINT32  и SINT64. Он не считывает byte из stream и не преобразует сохраненное значение.
+
+**Результат:** true для пяти кодировок целых чисел со знаком, перечисленных выше; false для всех остальных тегов type, включая unsigned кодировки.
+
+**Пример использования C:**
+
+```c
+cmp_object_t object = {0};
+object.type = CMP_TYPE_SINT32;
+object.as.s32 = 42;
+bool is_signed = cmp_object_is_long(&object); /* true */
+```
+
+Пример использования на основе закреплённой реализации и открытого описания field object. Все читаемые field инициализированы. В рамках проверок адаптеров LMX пример не запускался.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_is_long(obj := input_obj)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.c:3066](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.c#L3066) · [cmp.h:514](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L514)
+
+
+<a id="method-capi_21d879cc75dcaa27"></a>
+## `cmp_object_is_map`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_is_map ( const cmp_object_t * obj )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_is_map(obj := input_obj)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:528](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L528)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_6a53fb22002fd686"></a>
+## `cmp_object_is_nil`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_is_nil ( const cmp_object_t * obj )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_is_nil(obj := input_obj)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:523](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L523)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_b1f5869b26b1c635"></a>
+## `cmp_object_is_short`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_is_short ( const cmp_object_t * obj )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_is_short(obj := input_obj)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:512](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L512)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_41246de74ca34323"></a>
+## `cmp_object_is_sinteger`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_is_sinteger ( const cmp_object_t * obj )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_is_sinteger(obj := input_obj)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:515](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L515)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_1ac5dff37f26a81e"></a>
+## `cmp_object_is_str`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_is_str ( const cmp_object_t * obj )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_is_str(obj := input_obj)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:525](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L525)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_7bba487c44e95017"></a>
+## `cmp_object_is_uchar`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_is_uchar ( const cmp_object_t * obj )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_is_uchar(obj := input_obj)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:516](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L516)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_b0b69161659ae720"></a>
+## `cmp_object_is_uint`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_is_uint ( const cmp_object_t * obj )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_is_uint(obj := input_obj)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:518](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L518)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_a63029ee591e75fe"></a>
+## `cmp_object_is_uinteger`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_is_uinteger ( const cmp_object_t * obj )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_is_uinteger(obj := input_obj)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:520](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L520)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_ff0157105cb8d1d3"></a>
+## `cmp_object_is_ulong`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_is_ulong ( const cmp_object_t * obj )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_is_ulong(obj := input_obj)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:519](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L519)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_d1e4a15e0b84f446"></a>
+## `cmp_object_is_ushort`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_is_ushort ( const cmp_object_t * obj )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_is_ushort(obj := input_obj)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:517](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L517)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_e546ee344773b4e7"></a>
+## `cmp_object_to_bin`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+| `data` | `void *` | Параметр исходного C-объявления. |
+| `buf_size` | `uint32_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_to_bin ( cmp_ctx_t * ctx , const cmp_object_t * obj , void * data , uint32_t buf_size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_to_bin(ctx := input_ctx; obj := input_obj; data := input_data; buf_size := input_buf_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:551](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L551)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_052002edec359ef7"></a>
+## `cmp_object_to_str`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+| `data` | `char *` | Параметр исходного C-объявления. |
+| `buf_size` | `uint32_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_object_to_str ( cmp_ctx_t * ctx , const cmp_object_t * obj , char * data , uint32_t buf_size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_object_to_str(ctx := input_ctx; obj := input_obj; data := input_data; buf_size := input_buf_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:550](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L550)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_22f8817c61e3d3ba"></a>
+## `cmp_read_array`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_array ( cmp_ctx_t * ctx , uint32_t * size )
+```
+
+Считывает array из бэкэнда
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_array(ctx := input_ctx; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:311](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L311) · [cmp.h:312](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L312)
+
+
+<a id="method-capi_7220f2a38690864d"></a>
+## `cmp_read_bin`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `data` | `void *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_bin ( cmp_ctx_t * ctx , void * data , uint32_t * size )
+```
+
+Считывает упакованные двоичные данные с серверной части.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_bin(ctx := input_ctx; data := input_data; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:308](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L308) · [cmp.h:309](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L309)
+
+
+<a id="method-capi_84ad69c964891e61"></a>
+## `cmp_read_bin_size`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_bin_size ( cmp_ctx_t * ctx , uint32_t * size )
+```
+
+Считывает размер упакованных двоичных данных с серверной части.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_bin_size(ctx := input_ctx; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:305](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L305) · [cmp.h:306](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L306)
+
+
+<a id="method-capi_84d40b2abdd0f6e5"></a>
+## `cmp_read_bool`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `b` | `bool *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_bool ( cmp_ctx_t * ctx , bool * b )
+```
+
+Считывает boolean значение из бэкэнда
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_bool(ctx := input_ctx; b := input_b)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:287](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L287) · [cmp.h:288](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L288)
+
+
+<a id="method-capi_83de7996539440de"></a>
+## `cmp_read_bool_as_u8`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `b` | `uint8_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_bool_as_u8 ( cmp_ctx_t * ctx , uint8_t * b )
+```
+
+Считывает boolean значение как unsigned char из серверной части; это полезно, если ваше приложение использует другой boolean type.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_bool_as_u8(ctx := input_ctx; b := input_b)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:290](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L290) · [cmp.h:294](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L294)
+
+
+<a id="method-capi_10dc3be6cc15a17a"></a>
+## `cmp_read_char`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `c` | `int8_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_char ( cmp_ctx_t * ctx , int8_t * c )
+```
+
+Считывает integer со знаком, которое помещается в число char со знаком.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_char(ctx := input_ctx; c := input_c)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:246](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L246) · [cmp.h:247](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L247)
+
+
+<a id="method-capi_cd203e526f8457d0"></a>
+## `cmp_read_decimal`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `d` | `double *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_decimal ( cmp_ctx_t * ctx , double * d )
+```
+
+Считывает значение с плавающей запятой (одинарной или с точностью double) из серверной части.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_decimal(ctx := input_ctx; d := input_d)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:276](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L276) · [cmp.h:281](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L281)
+
+
+<a id="method-capi_3d74fceccddab0d3"></a>
+## `cmp_read_double`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `d` | `double *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_double ( cmp_ctx_t * ctx , double * d )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_double(ctx := input_ctx; d := input_d)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:484](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L484)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_8a0537806914a32c"></a>
+## `cmp_read_ext`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t *` | Параметр исходного C-объявления. |
+| `data` | `void *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_ext ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size , void * data )
+```
+
+Считывает расширенный type из серверной части
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_ext(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:320](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L320) · [cmp.h:321](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L321)
+
+
+<a id="method-capi_2bb7e4a7d205b27a"></a>
+## `cmp_read_ext16`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t *` | Параметр исходного C-объявления. |
+| `size` | `uint16_t *` | Параметр исходного C-объявления. |
+| `data` | `void *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_ext16 ( cmp_ctx_t * ctx , int8_t * type , uint16_t * size , void * data )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_ext16(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:501](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L501)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_b59c60a9923f76a9"></a>
+## `cmp_read_ext16_marker`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t *` | Параметр исходного C-объявления. |
+| `size` | `uint16_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_ext16_marker ( cmp_ctx_t * ctx , int8_t * type , uint16_t * size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_ext16_marker(ctx := input_ctx; type := input_type; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:500](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L500)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_129ac3d148b97f9c"></a>
+## `cmp_read_ext32`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t *` | Параметр исходного C-объявления. |
+| `data` | `void *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_ext32 ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size , void * data )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_ext32(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:503](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L503)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_3cee855ee91387f2"></a>
+## `cmp_read_ext32_marker`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_ext32_marker ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_ext32_marker(ctx := input_ctx; type := input_type; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:502](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L502)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_60f435cd58d7a79c"></a>
+## `cmp_read_ext8`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t *` | Параметр исходного C-объявления. |
+| `size` | `uint8_t *` | Параметр исходного C-объявления. |
+| `data` | `void *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_ext8 ( cmp_ctx_t * ctx , int8_t * type , uint8_t * size , void * data )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_ext8(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:499](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L499)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_54b7c40f758854bd"></a>
+## `cmp_read_ext8_marker`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t *` | Параметр исходного C-объявления. |
+| `size` | `uint8_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_ext8_marker ( cmp_ctx_t * ctx , int8_t * type , uint8_t * size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_ext8_marker(ctx := input_ctx; type := input_type; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:498](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L498)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_fef7bf9cb72772a6"></a>
+## `cmp_read_ext_marker`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_ext_marker ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size )
+```
+
+Считывает маркер расширенного type из серверной части.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_ext_marker(ctx := input_ctx; type := input_type; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:317](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L317) · [cmp.h:318](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L318)
+
+
+<a id="method-capi_2926223a009f50f0"></a>
+## `cmp_read_fixext1`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t *` | Параметр исходного C-объявления. |
+| `data` | `void *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_fixext1 ( cmp_ctx_t * ctx , int8_t * type , void * data )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_fixext1(ctx := input_ctx; type := input_type; data := input_data)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:488](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L488)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_8f2b5e983bb08fc5"></a>
+## `cmp_read_fixext16`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t *` | Параметр исходного C-объявления. |
+| `data` | `void *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_fixext16 ( cmp_ctx_t * ctx , int8_t * type , void * data )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_fixext16(ctx := input_ctx; type := input_type; data := input_data)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:496](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L496)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_a90b7bcad1e71f92"></a>
+## `cmp_read_fixext16_marker`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_fixext16_marker ( cmp_ctx_t * ctx , int8_t * type )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_fixext16_marker(ctx := input_ctx; type := input_type)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:495](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L495)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_d079766e66ff1e7e"></a>
+## `cmp_read_fixext1_marker`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_fixext1_marker ( cmp_ctx_t * ctx , int8_t * type )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_fixext1_marker(ctx := input_ctx; type := input_type)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:487](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L487)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_7ba8c85e586a504e"></a>
+## `cmp_read_fixext2`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t *` | Параметр исходного C-объявления. |
+| `data` | `void *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_fixext2 ( cmp_ctx_t * ctx , int8_t * type , void * data )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_fixext2(ctx := input_ctx; type := input_type; data := input_data)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:490](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L490)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_849012147dd26c29"></a>
+## `cmp_read_fixext2_marker`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_fixext2_marker ( cmp_ctx_t * ctx , int8_t * type )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_fixext2_marker(ctx := input_ctx; type := input_type)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:489](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L489)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_6b913f724dc83d07"></a>
+## `cmp_read_fixext4`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t *` | Параметр исходного C-объявления. |
+| `data` | `void *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_fixext4 ( cmp_ctx_t * ctx , int8_t * type , void * data )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_fixext4(ctx := input_ctx; type := input_type; data := input_data)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:492](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L492)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_2e2daa0b1e32d56f"></a>
+## `cmp_read_fixext4_marker`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_fixext4_marker ( cmp_ctx_t * ctx , int8_t * type )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_fixext4_marker(ctx := input_ctx; type := input_type)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:491](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L491)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_a53d847888eb325b"></a>
+## `cmp_read_fixext8`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t *` | Параметр исходного C-объявления. |
+| `data` | `void *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_fixext8 ( cmp_ctx_t * ctx , int8_t * type , void * data )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_fixext8(ctx := input_ctx; type := input_type; data := input_data)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:494](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L494)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_2e4ec09e597106dd"></a>
+## `cmp_read_fixext8_marker`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_fixext8_marker ( cmp_ctx_t * ctx , int8_t * type )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_fixext8_marker(ctx := input_ctx; type := input_type)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:493](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L493)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_91e58b5bb6d7beff"></a>
+## `cmp_read_float`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `f` | `float *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_float ( cmp_ctx_t * ctx , float * f )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_float(ctx := input_ctx; f := input_f)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:483](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L483)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_3514fd0c28e1008c"></a>
+## `cmp_read_int`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `i` | `int32_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_int ( cmp_ctx_t * ctx , int32_t * i )
+```
+
+Считывает integer со знаком, которое помещается в число int со знаком.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_int(ctx := input_ctx; i := input_i)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:252](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L252) · [cmp.h:253](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L253)
+
+
+<a id="method-capi_1b54c8c3fd10a8d6"></a>
+## `cmp_read_integer`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `d` | `int64_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_integer ( cmp_ctx_t * ctx , int64_t * d )
+```
+
+Читает integer со знаком
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_integer(ctx := input_ctx; d := input_d)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:258](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L258) · [cmp.h:259](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L259)
+
+
+<a id="method-capi_66826444ede93677"></a>
+## `cmp_read_long`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `d` | `int64_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_long ( cmp_ctx_t * ctx , int64_t * d )
+```
+
+Считывает integer со знаком, которое помещается внутри длинного числа со знаком.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_long(ctx := input_ctx; d := input_d)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:255](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L255) · [cmp.h:256](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L256)
+
+
+<a id="method-capi_2240241f04c0eaf3"></a>
+## `cmp_read_map`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_map ( cmp_ctx_t * ctx , uint32_t * size )
+```
+
+Считывает карту из бэкэнда
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_map(ctx := input_ctx; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:314](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L314) · [cmp.h:315](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L315)
+
+
+<a id="method-capi_8f813f73ae5de48f"></a>
+## `cmp_read_nfix`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `c` | `int8_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_nfix ( cmp_ctx_t * ctx , int8_t * c )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_nfix(ctx := input_ctx; c := input_c)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:468](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L468)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_3a911def11096667"></a>
+## `cmp_read_nil`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_nil ( cmp_ctx_t * ctx )
+```
+
+"Reads" (больше похоже на "skips") значение NULL из серверной части.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_nil(ctx := input_ctx)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:284](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L284) · [cmp.h:285](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L285)
+
+
+<a id="method-capi_a9b0ed096c10b257"></a>
+## `cmp_read_object`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `obj` | `cmp_object_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_object ( cmp_ctx_t * ctx , cmp_object_t * obj )
+```
+
+Считывает object из бэкэнда
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_object(ctx := input_ctx; obj := input_obj)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:323](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L323) · [cmp.h:324](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L324)
+
+
+<a id="method-capi_cec189b9f883e14b"></a>
+## `cmp_read_pfix`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `c` | `uint8_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_pfix ( cmp_ctx_t * ctx , uint8_t * c )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_pfix(ctx := input_ctx; c := input_c)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:467](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L467)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_27a175e70d4ebdf1"></a>
+## `cmp_read_s16`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `s` | `int16_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_s16 ( cmp_ctx_t * ctx , int16_t * s )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_s16(ctx := input_ctx; s := input_s)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:472](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L472)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_cbc8f9742152c0c4"></a>
+## `cmp_read_s32`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `i` | `int32_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_s32 ( cmp_ctx_t * ctx , int32_t * i )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_s32(ctx := input_ctx; i := input_i)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:473](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L473)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_0d3ffc3d55f93dea"></a>
+## `cmp_read_s64`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `l` | `int64_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_s64 ( cmp_ctx_t * ctx , int64_t * l )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_s64(ctx := input_ctx; l := input_l)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:474](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L474)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_0b04e0e93a8b6347"></a>
+## `cmp_read_s8`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `c` | `int8_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_s8 ( cmp_ctx_t * ctx , int8_t * c )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_s8(ctx := input_ctx; c := input_c)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:471](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L471)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_9f5da3766fb9eceb"></a>
+## `cmp_read_sfix`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `c` | `int8_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_sfix ( cmp_ctx_t * ctx , int8_t * c )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_sfix(ctx := input_ctx; c := input_c)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:470](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L470)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_d523b9e2044b9340"></a>
+## `cmp_read_short`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `s` | `int16_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_short ( cmp_ctx_t * ctx , int16_t * s )
+```
+
+Считывает integer со знаком, которое помещается внутри короткого числа со знаком.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_short(ctx := input_ctx; s := input_s)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:249](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L249) · [cmp.h:250](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L250)
+
+
+<a id="method-capi_504de11b9f9bc047"></a>
+## `cmp_read_str`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `data` | `char *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_str ( cmp_ctx_t * ctx , char * data , uint32_t * size )
+```
+
+Считывает string из серверной части; согласно спецификации, данные string должны быть закодированы с помощью UTF-8,.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_str(ctx := input_ctx; data := input_data; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:299](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L299) · [cmp.h:303](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L303)
+
+
+<a id="method-capi_9bb4d90b6f6703fd"></a>
+## `cmp_read_str_size`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_str_size ( cmp_ctx_t * ctx , uint32_t * size )
+```
+
+Считывает размер string из серверной части
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_str_size(ctx := input_ctx; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:296](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L296) · [cmp.h:297](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L297)
+
+
+<a id="method-capi_1b61211407a14d2e"></a>
+## `cmp_read_u16`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `s` | `uint16_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_u16 ( cmp_ctx_t * ctx , uint16_t * s )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_u16(ctx := input_ctx; s := input_s)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:478](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L478)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_1445d21b573fe3c2"></a>
+## `cmp_read_u32`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `i` | `uint32_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_u32 ( cmp_ctx_t * ctx , uint32_t * i )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_u32(ctx := input_ctx; i := input_i)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:479](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L479)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_f8486ef0446b8ffb"></a>
+## `cmp_read_u64`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `l` | `uint64_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_u64 ( cmp_ctx_t * ctx , uint64_t * l )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_u64(ctx := input_ctx; l := input_l)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:480](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L480)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_40373d7d56baa04c"></a>
+## `cmp_read_u8`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `c` | `uint8_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_u8 ( cmp_ctx_t * ctx , uint8_t * c )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_u8(ctx := input_ctx; c := input_c)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:477](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L477)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_92e1efb8f0fc47e9"></a>
+## `cmp_read_uchar`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `c` | `uint8_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_uchar ( cmp_ctx_t * ctx , uint8_t * c )
+```
+
+Считывает unsigned integer, которое помещается в unsigned char.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_uchar(ctx := input_ctx; c := input_c)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:261](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L261) · [cmp.h:262](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L262)
+
+
+<a id="method-capi_c857101430b93cef"></a>
+## `cmp_read_ufix`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `c` | `uint8_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_ufix ( cmp_ctx_t * ctx , uint8_t * c )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_ufix(ctx := input_ctx; c := input_c)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:476](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L476)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_c2464ea62f5b12dc"></a>
+## `cmp_read_uint`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `i` | `uint32_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_uint ( cmp_ctx_t * ctx , uint32_t * i )
+```
+
+Считывает unsigned integer, которое помещается в unsigned int.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_uint(ctx := input_ctx; i := input_i)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:267](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L267) · [cmp.h:268](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L268)
+
+
+<a id="method-capi_2392dc9b597689fa"></a>
+## `cmp_read_uinteger`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `u` | `uint64_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_uinteger ( cmp_ctx_t * ctx , uint64_t * u )
+```
+
+Читает unsigned integer
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_uinteger(ctx := input_ctx; u := input_u)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:273](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L273) · [cmp.h:274](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L274)
+
+
+<a id="method-capi_ce937626b4f2408a"></a>
+## `cmp_read_ulong`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `u` | `uint64_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_ulong ( cmp_ctx_t * ctx , uint64_t * u )
+```
+
+Считывает unsigned integer, которое помещается внутри unsigned длинного числа.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_ulong(ctx := input_ctx; u := input_u)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:270](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L270) · [cmp.h:271](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L271)
+
+
+<a id="method-capi_3565f87b8344c943"></a>
+## `cmp_read_ushort`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `s` | `uint16_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_read_ushort ( cmp_ctx_t * ctx , uint16_t * s )
+```
+
+Считывает unsigned integer, которое помещается внутри unsigned короткого числа.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_read_ushort(ctx := input_ctx; s := input_s)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:264](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L264) · [cmp.h:265](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L265)
+
+
+<a id="method-capi_5b63fc542c28038f"></a>
+## `cmp_skip_object`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `obj` | `cmp_object_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_skip_object ( cmp_ctx_t * ctx , cmp_object_t * obj )
+```
+
+Пропускает следующий object из серверной части. Если этот object является array или картой, эта function: - Если `obj` не `NULL`, заполните `obj` этим object - Установите для `ctx->error` значение `SKIP_DEPTH_LIMIT_EXCEEDED_ERROR` - Верните `false` В противном случае: - (Не трогайте `obj`) - Верните `true`
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_skip_object(ctx := input_ctx; obj := input_obj)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:326](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L326) · [cmp.h:336](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L336)
+
+
+<a id="method-capi_493d9dc6212d2306"></a>
+## `cmp_skip_object_flat`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `obj` | `cmp_object_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_skip_object_flat ( cmp_ctx_t * ctx , cmp_object_t * obj )
+```
+
+Это похоже на `cmp_skip_object`, за исключением того, что он допускает плоские array и карты. Если при пропуске такого array или карты эта function встретит другой array/карту, она: - Если `obj` не `NULL`, заполните `obj` этим (вложенным) object - Установите для `ctx->error` значение `SKIP_DEPTH_LIMIT_EXCEEDED_ERROR` - Верните `false` В противном случае: - (Не трогайте `obj`) - Возврат `true`
+
+предупреждение: это может привести к тому, что ваше приложение потратит неограниченное количество времени на чтение вложенных structure данных.  Если вы полностью не доверяете источнику данных, вам следует использовать `cmp_skip_object`.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_skip_object_flat(ctx := input_ctx; obj := input_obj)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:338](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L338) · [cmp.h:353](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L353)
+
+
+<a id="method-capi_9526864fafb9fcc2"></a>
+## `cmp_skip_object_limit`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `obj` | `cmp_object_t *` | Параметр исходного C-объявления. |
+| `limit` | `uint32_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_skip_object_limit ( cmp_ctx_t * ctx , cmp_object_t * obj , uint32_t limit ) __attribute__ ( ( deprecated ) )
+```
+
+предупреждение: этот FUNCTION IS  устарел AND WILL BE REMOVED IN A FUTURE RELEASE
+
+Без allocation невозможно отслеживать depth при переходе между elements.
+Например, array `[ [] [] [] [] [] [] [] [] [] [] ]` должен допускать пропуск
+через `cmp_skip_object_limit(&cmp, &obj, 2)`. Но без отслеживания depth между
+elements невозможно сбрасывать его после спуска в каждый element.
+
+Работает подобно `cmp_skip_object`, но допускает до `limit` уровней вложенности.
+Например, чтобы пропустить array, содержащий map, вызовите
+`cmp_skip_object_limit(ctx, &obj, 2)`. Вызов `cmp_skip_object(ctx, &obj)`
+действует подобно `cmp_skip_object_limit(ctx, &obj, 0)`.
+
+`limit` задаёт depth, а не breadth. Для array, содержащего два array по 3 strings,
+вызывается `cmp_skip_object_limit(ctx, &obj, 2)`. Для array, содержащего
+4 arrays по 1 string, вызывается тот же `cmp_skip_object_limit(ctx, &obj, 2)`.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_skip_object_limit(ctx := input_ctx; obj := input_obj; limit := input_limit)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:365](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L365) · [cmp.h:386](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L386)
+
+
+<a id="method-capi_0db799b62e5aa7c1"></a>
+## `cmp_skip_object_no_limit`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_skip_object_no_limit ( cmp_ctx_t * ctx )
+```
+
+Это похоже на `cmp_skip_object`, за исключением того, что он постоянно пропускает вложенные structure данных.
+
+предупреждение: это может привести к тому, что ваше приложение потратит неограниченное количество времени на чтение вложенных structure данных.  Если вы полностью не доверяете источнику данных, вам следует использовать `cmp_skip_object`.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_skip_object_no_limit(ctx := input_ctx)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:355](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L355) · [cmp.h:363](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L363)
+
+
+<a id="method-capi_09dcba533d2ecf6b"></a>
+## `cmp_strerror`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+
+```c
+const char * cmp_strerror ( cmp_ctx_t * ctx )
+```
+
+Возвращает строковое описание ошибки context CMP.
+
+**Native result:** `const char *`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_strerror(ctx := input_ctx)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:147](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L147) · [cmp.h:148](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L148)
+
+
+<a id="method-capi_481dd9eb7c705fb6"></a>
+## `cmp_version`
+
+### Аргументы
+
+Без аргументов.
+
+```c
+uint32_t cmp_version ( void )
+```
+
+Возвращает версию CMP.
+
+**Native result:** `uint32_t`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_version()
+```
+
+У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+
+Источник: [cmp.h:141](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L141) · [cmp.h:142](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L142)
+
+
+<a id="method-capi_798f82f9d92ebb39"></a>
+## `cmp_write_array`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_array ( cmp_ctx_t * ctx , uint32_t size )
+```
+
+Записывает array на серверную часть.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_array(ctx := input_ctx; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:220](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L220) · [cmp.h:221](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L221)
+
+
+<a id="method-capi_aa08e38259e058c3"></a>
+## `cmp_write_array16`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `size` | `uint16_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_array16 ( cmp_ctx_t * ctx , uint16_t size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_array16(ctx := input_ctx; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:439](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L439)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_c7c04a6f37dcd583"></a>
+## `cmp_write_array32`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_array32 ( cmp_ctx_t * ctx , uint32_t size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_array32(ctx := input_ctx; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:440](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L440)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_f7319ee4b9eb8076"></a>
+## `cmp_write_bin`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `data` | `const void *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_bin ( cmp_ctx_t * ctx , const void * data , uint32_t size )
+```
+
+Записывает двоичные данные на серверную часть
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_bin(ctx := input_ctx; data := input_data; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:211](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L211) · [cmp.h:212](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L212)
+
+
+<a id="method-capi_cd257871b9acd186"></a>
+## `cmp_write_bin16`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `data` | `const void *` | Параметр исходного C-объявления. |
+| `size` | `uint16_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_bin16 ( cmp_ctx_t * ctx , const void * data , uint16_t size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_bin16(ctx := input_ctx; data := input_data; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:434](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L434)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_d69dafc0201525dd"></a>
+## `cmp_write_bin16_marker`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `size` | `uint16_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_bin16_marker ( cmp_ctx_t * ctx , uint16_t size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_bin16_marker(ctx := input_ctx; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:433](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L433)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_cab43d4d75b94f6b"></a>
+## `cmp_write_bin32`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `data` | `const void *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_bin32 ( cmp_ctx_t * ctx , const void * data , uint32_t size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_bin32(ctx := input_ctx; data := input_data; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:436](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L436)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_529e6dbe75ce9b71"></a>
+## `cmp_write_bin32_marker`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_bin32_marker ( cmp_ctx_t * ctx , uint32_t size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_bin32_marker(ctx := input_ctx; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:435](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L435)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_ddb1239a2dd62fc1"></a>
+## `cmp_write_bin8`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `data` | `const void *` | Параметр исходного C-объявления. |
+| `size` | `uint8_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_bin8 ( cmp_ctx_t * ctx , const void * data , uint8_t size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_bin8(ctx := input_ctx; data := input_data; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:432](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L432)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_c450b79a4cd29f78"></a>
+## `cmp_write_bin8_marker`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `size` | `uint8_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_bin8_marker ( cmp_ctx_t * ctx , uint8_t size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_bin8_marker(ctx := input_ctx; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:431](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L431)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_47d19190a37e840b"></a>
+## `cmp_write_bin_marker`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_bin_marker ( cmp_ctx_t * ctx , uint32_t size )
+```
+
+Записывает маркер двоичных данных на серверную часть. Это полезно, если вы записываете данные порциями, а не по одному.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_bin_marker(ctx := input_ctx; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:214](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L214) · [cmp.h:218](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L218)
+
+
+<a id="method-capi_b784a2e284b05fc3"></a>
+## `cmp_write_bool`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `b` | `bool` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_bool ( cmp_ctx_t * ctx , bool b )
+```
+
+Записывает boolean значение в серверную часть
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_bool(ctx := input_ctx; b := input_b)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:173](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L173) · [cmp.h:174](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L174)
+
+
+<a id="method-capi_28824b8a4487b1d1"></a>
+## `cmp_write_decimal`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `d` | `double` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_decimal ( cmp_ctx_t * ctx , double d )
+```
+
+Записывает значение с плавающей запятой (одинарной точности или точности double) на серверную часть.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_decimal(ctx := input_ctx; d := input_d)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:156](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L156) · [cmp.h:161](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L161)
+
+
+<a id="method-capi_bcd5e61b1a8445df"></a>
+## `cmp_write_double`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `d` | `double` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_double ( cmp_ctx_t * ctx , double d )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_double(ctx := input_ctx; d := input_d)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:419](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L419)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_3831e1bf4c984107"></a>
+## `cmp_write_ext`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t` | Параметр исходного C-объявления. |
+| `size` | `uint32_t` | Параметр исходного C-объявления. |
+| `data` | `const void *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_ext ( cmp_ctx_t * ctx , int8_t type , uint32_t size , const void * data )
+```
+
+Записывает расширенный type в бэкэнд
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_ext(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:226](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L226) · [cmp.h:227](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L227)
+
+
+<a id="method-capi_7e9e698e49a5f143"></a>
+## `cmp_write_ext16`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t` | Параметр исходного C-объявления. |
+| `size` | `uint16_t` | Параметр исходного C-объявления. |
+| `data` | `const void *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_ext16 ( cmp_ctx_t * ctx , int8_t type , uint16_t size , const void * data )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_ext16(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:461](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L461)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_c06d5d9cbbb366bf"></a>
+## `cmp_write_ext16_marker`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t` | Параметр исходного C-объявления. |
+| `size` | `uint16_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_ext16_marker ( cmp_ctx_t * ctx , int8_t type , uint16_t size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_ext16_marker(ctx := input_ctx; type := input_type; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:460](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L460)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_616527daebee7c3d"></a>
+## `cmp_write_ext32`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t` | Параметр исходного C-объявления. |
+| `size` | `uint32_t` | Параметр исходного C-объявления. |
+| `data` | `const void *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_ext32 ( cmp_ctx_t * ctx , int8_t type , uint32_t size , const void * data )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_ext32(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:464](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L464)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_b0ab43f7200f8dfb"></a>
+## `cmp_write_ext32_marker`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t` | Параметр исходного C-объявления. |
+| `size` | `uint32_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_ext32_marker ( cmp_ctx_t * ctx , int8_t type , uint32_t size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_ext32_marker(ctx := input_ctx; type := input_type; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:463](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L463)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_6bae142263d72eed"></a>
+## `cmp_write_ext8`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t` | Параметр исходного C-объявления. |
+| `size` | `uint8_t` | Параметр исходного C-объявления. |
+| `data` | `const void *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_ext8 ( cmp_ctx_t * ctx , int8_t type , uint8_t size , const void * data )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_ext8(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:458](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L458)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_2e618ed425a6381b"></a>
+## `cmp_write_ext8_marker`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t` | Параметр исходного C-объявления. |
+| `size` | `uint8_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_ext8_marker ( cmp_ctx_t * ctx , int8_t type , uint8_t size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_ext8_marker(ctx := input_ctx; type := input_type; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:457](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L457)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_abf4f14fe8d5eb9b"></a>
+## `cmp_write_ext_marker`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t` | Параметр исходного C-объявления. |
+| `size` | `uint32_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_ext_marker ( cmp_ctx_t * ctx , int8_t type , uint32_t size )
+```
+
+Записывает маркер расширенного type в серверную часть. Это полезно, если вы хотите записывать данные type порциями, а не по одному.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_ext_marker(ctx := input_ctx; type := input_type; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:230](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L230) · [cmp.h:234](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L234)
+
+
+<a id="method-capi_a983a6e7bdc377da"></a>
+## `cmp_write_false`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_false ( cmp_ctx_t * ctx )
+```
+
+Записывает false на серверную часть
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_false(ctx := input_ctx)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:170](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L170) · [cmp.h:171](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L171)
+
+
+<a id="method-capi_5591b46df7cfe23f"></a>
+## `cmp_write_fixarray`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `size` | `uint8_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_fixarray ( cmp_ctx_t * ctx , uint8_t size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_fixarray(ctx := input_ctx; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:438](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L438)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_8a2bfaef832b60d8"></a>
+## `cmp_write_fixext1`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t` | Параметр исходного C-объявления. |
+| `data` | `const void *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_fixext1 ( cmp_ctx_t * ctx , int8_t type , const void * data )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_fixext1(ctx := input_ctx; type := input_type; data := input_data)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:447](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L447)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_b1b62887f7b19663"></a>
+## `cmp_write_fixext16`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t` | Параметр исходного C-объявления. |
+| `data` | `const void *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_fixext16 ( cmp_ctx_t * ctx , int8_t type , const void * data )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_fixext16(ctx := input_ctx; type := input_type; data := input_data)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:455](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L455)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_b4e503628c013b0a"></a>
+## `cmp_write_fixext16_marker`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_fixext16_marker ( cmp_ctx_t * ctx , int8_t type )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_fixext16_marker(ctx := input_ctx; type := input_type)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:454](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L454)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_ba41197947096747"></a>
+## `cmp_write_fixext1_marker`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_fixext1_marker ( cmp_ctx_t * ctx , int8_t type )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_fixext1_marker(ctx := input_ctx; type := input_type)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:446](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L446)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_2a800ce247d9cbdc"></a>
+## `cmp_write_fixext2`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t` | Параметр исходного C-объявления. |
+| `data` | `const void *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_fixext2 ( cmp_ctx_t * ctx , int8_t type , const void * data )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_fixext2(ctx := input_ctx; type := input_type; data := input_data)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:449](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L449)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_7af59ec3d236ee05"></a>
+## `cmp_write_fixext2_marker`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_fixext2_marker ( cmp_ctx_t * ctx , int8_t type )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_fixext2_marker(ctx := input_ctx; type := input_type)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:448](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L448)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_bbaa73d8af176a04"></a>
+## `cmp_write_fixext4`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t` | Параметр исходного C-объявления. |
+| `data` | `const void *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_fixext4 ( cmp_ctx_t * ctx , int8_t type , const void * data )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_fixext4(ctx := input_ctx; type := input_type; data := input_data)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:451](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L451)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_f799e18d25c89f2f"></a>
+## `cmp_write_fixext4_marker`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_fixext4_marker ( cmp_ctx_t * ctx , int8_t type )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_fixext4_marker(ctx := input_ctx; type := input_type)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:450](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L450)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_d4609ac2e34c47af"></a>
+## `cmp_write_fixext8`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t` | Параметр исходного C-объявления. |
+| `data` | `const void *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_fixext8 ( cmp_ctx_t * ctx , int8_t type , const void * data )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_fixext8(ctx := input_ctx; type := input_type; data := input_data)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:453](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L453)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_1a28b87a4ad856e7"></a>
+## `cmp_write_fixext8_marker`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `type` | `int8_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_fixext8_marker ( cmp_ctx_t * ctx , int8_t type )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_fixext8_marker(ctx := input_ctx; type := input_type)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:452](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L452)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_36a44cbd4e0e9502"></a>
+## `cmp_write_fixmap`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `size` | `uint8_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_fixmap ( cmp_ctx_t * ctx , uint8_t size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_fixmap(ctx := input_ctx; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:442](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L442)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_4d65966295a18e77"></a>
+## `cmp_write_fixstr`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `data` | `const char *` | Параметр исходного C-объявления. |
+| `size` | `uint8_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_fixstr ( cmp_ctx_t * ctx , const char * data , uint8_t size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_fixstr(ctx := input_ctx; data := input_data; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:423](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L423)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_cee901a9b04e0b15"></a>
+## `cmp_write_fixstr_marker`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `size` | `uint8_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_fixstr_marker ( cmp_ctx_t * ctx , uint8_t size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_fixstr_marker(ctx := input_ctx; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:422](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L422)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_03a5dad719bd7c3b"></a>
+## `cmp_write_float`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `f` | `float` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_float ( cmp_ctx_t * ctx , float f )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_float(ctx := input_ctx; f := input_f)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:418](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L418)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_c92bc0c0b3b53402"></a>
+## `cmp_write_integer`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `d` | `int64_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_integer ( cmp_ctx_t * ctx , int64_t d )
+```
+
+Записывает integer со знаком в серверную часть
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_integer(ctx := input_ctx; d := input_d)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:150](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L150) · [cmp.h:151](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L151)
+
+
+<a id="method-capi_587d1535266d2638"></a>
+## `cmp_write_map`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_map ( cmp_ctx_t * ctx , uint32_t size )
+```
+
+Записывает карту в бэкэнд.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_map(ctx := input_ctx; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:223](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L223) · [cmp.h:224](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L224)
+
+
+<a id="method-capi_24493c349a6ed228"></a>
+## `cmp_write_map16`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `size` | `uint16_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_map16 ( cmp_ctx_t * ctx , uint16_t size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_map16(ctx := input_ctx; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:443](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L443)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_dd7be8ae41042fa6"></a>
+## `cmp_write_map32`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_map32 ( cmp_ctx_t * ctx , uint32_t size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_map32(ctx := input_ctx; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:444](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L444)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_d96adb997b6fc456"></a>
+## `cmp_write_nfix`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `c` | `int8_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_nfix ( cmp_ctx_t * ctx , int8_t c )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_nfix(ctx := input_ctx; c := input_c)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:403](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L403)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_8a6b8dfd0594c33f"></a>
+## `cmp_write_nil`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_nil ( cmp_ctx_t * ctx )
+```
+
+Записывает NULL на серверную часть.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_nil(ctx := input_ctx)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:164](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L164) · [cmp.h:165](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L165)
+
+
+<a id="method-capi_d9ddecef8467c90d"></a>
+## `cmp_write_object`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_object ( cmp_ctx_t * ctx , const cmp_object_t * obj )
+```
+
+Записывает object в бэкэнд
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_object(ctx := input_ctx; obj := input_obj)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:236](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L236) · [cmp.h:237](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L237)
+
+
+<a id="method-capi_48b11c380099c404"></a>
+## `cmp_write_object_v4`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `obj` | `const cmp_object_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_object_v4 ( cmp_ctx_t * ctx , const cmp_object_t * obj )
+```
+
+Записывает object на серверную часть. Это позволяет избежать использования маркера STR8, который не поддерживается MessagePack v4, версией, реализованной многими другими библиотеками MessagePack.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_object_v4(ctx := input_ctx; obj := input_obj)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:239](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L239) · [cmp.h:244](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L244)
+
+
+<a id="method-capi_eedd40dad7a83583"></a>
+## `cmp_write_pfix`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `c` | `uint8_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_pfix ( cmp_ctx_t * ctx , uint8_t c )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_pfix(ctx := input_ctx; c := input_c)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:402](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L402)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_1fbec8cea52790c4"></a>
+## `cmp_write_s16`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `s` | `int16_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_s16 ( cmp_ctx_t * ctx , int16_t s )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_s16(ctx := input_ctx; s := input_s)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:407](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L407)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_25953c1b0b0d750b"></a>
+## `cmp_write_s32`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `i` | `int32_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_s32 ( cmp_ctx_t * ctx , int32_t i )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_s32(ctx := input_ctx; i := input_i)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:408](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L408)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_3d24718fc35f3030"></a>
+## `cmp_write_s64`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `l` | `int64_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_s64 ( cmp_ctx_t * ctx , int64_t l )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_s64(ctx := input_ctx; l := input_l)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:409](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L409)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_50867ca57f36e0f1"></a>
+## `cmp_write_s8`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `c` | `int8_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_s8 ( cmp_ctx_t * ctx , int8_t c )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_s8(ctx := input_ctx; c := input_c)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:406](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L406)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_c8ff0112bfdd724f"></a>
+## `cmp_write_sfix`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `c` | `int8_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_sfix ( cmp_ctx_t * ctx , int8_t c )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_sfix(ctx := input_ctx; c := input_c)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:405](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L405)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_d98cbbd83f8b4c6f"></a>
+## `cmp_write_str`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `data` | `const char *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_str ( cmp_ctx_t * ctx , const char * data , uint32_t size )
+```
+
+Записывает string в серверную часть; согласно спецификации MessagePack, это должно быть закодировано с использованием UTF-8, , но CMP оставляет эту работу программисту.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_str(ctx := input_ctx; data := input_data; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:182](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L182) · [cmp.h:186](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L186)
+
+
+<a id="method-capi_82f40d3ba4b38e2a"></a>
+## `cmp_write_str16`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `data` | `const char *` | Параметр исходного C-объявления. |
+| `size` | `uint16_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_str16 ( cmp_ctx_t * ctx , const char * data , uint16_t size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_str16(ctx := input_ctx; data := input_data; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:427](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L427)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_9345929c8d49aee0"></a>
+## `cmp_write_str16_marker`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `size` | `uint16_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_str16_marker ( cmp_ctx_t * ctx , uint16_t size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_str16_marker(ctx := input_ctx; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:426](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L426)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_3313000eb1c39f14"></a>
+## `cmp_write_str32`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `data` | `const char *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_str32 ( cmp_ctx_t * ctx , const char * data , uint32_t size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_str32(ctx := input_ctx; data := input_data; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:429](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L429)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_9b05a96305eddb4b"></a>
+## `cmp_write_str32_marker`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_str32_marker ( cmp_ctx_t * ctx , uint32_t size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_str32_marker(ctx := input_ctx; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:428](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L428)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_c63e11c28651fd46"></a>
+## `cmp_write_str8`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `data` | `const char *` | Параметр исходного C-объявления. |
+| `size` | `uint8_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_str8 ( cmp_ctx_t * ctx , const char * data , uint8_t size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_str8(ctx := input_ctx; data := input_data; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:425](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L425)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_8096cbc1ca38e988"></a>
+## `cmp_write_str8_marker`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `size` | `uint8_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_str8_marker ( cmp_ctx_t * ctx , uint8_t size )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_str8_marker(ctx := input_ctx; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:424](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L424)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_43010949c1792447"></a>
+## `cmp_write_str_marker`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_str_marker ( cmp_ctx_t * ctx , uint32_t size )
+```
+
+Записывает строковый маркер в серверную часть. Это полезно, если вы записываете данные порциями, а не по одному.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_str_marker(ctx := input_ctx; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:196](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L196) · [cmp.h:200](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L200)
+
+
+<a id="method-capi_1eeba44b5b193d99"></a>
+## `cmp_write_str_marker_v4`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_str_marker_v4 ( cmp_ctx_t * ctx , uint32_t size )
+```
+
+Записывает строковый маркер в серверную часть. Это полезно, если вы записываете данные порциями, а не по одному. Это позволяет избежать использования маркера STR8, который не поддерживается MessagePack v4, версией, реализованной многими другими библиотеками MessagePack. В этом случае не предполагается никакого кодирования, но это не имеет значения.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_str_marker_v4(ctx := input_ctx; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:202](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L202) · [cmp.h:209](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L209)
+
+
+<a id="method-capi_49aca786596f7d3c"></a>
+## `cmp_write_str_v4`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `data` | `const char *` | Параметр исходного C-объявления. |
+| `size` | `uint32_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_str_v4 ( cmp_ctx_t * ctx , const char * data , uint32_t size )
+```
+
+Записывает string в серверную часть. Это позволяет избежать использования маркера STR8, который не поддерживается MessagePack v4, версией, реализованной многими другими библиотеками MessagePack. В этом случае не предполагается никакого кодирования, но это не имеет значения.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_str_v4(ctx := input_ctx; data := input_data; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:188](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L188) · [cmp.h:194](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L194)
+
+
+<a id="method-capi_b8a09e70b3398efd"></a>
+## `cmp_write_true`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_true ( cmp_ctx_t * ctx )
+```
+
+Пишет правду на серверную часть
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_true(ctx := input_ctx)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:167](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L167) · [cmp.h:168](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L168)
+
+
+<a id="method-capi_58d3858325613e12"></a>
+## `cmp_write_u16`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `s` | `uint16_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_u16 ( cmp_ctx_t * ctx , uint16_t s )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_u16(ctx := input_ctx; s := input_s)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:413](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L413)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_21fdd4ba2f3b4552"></a>
+## `cmp_write_u32`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `i` | `uint32_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_u32 ( cmp_ctx_t * ctx , uint32_t i )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_u32(ctx := input_ctx; i := input_i)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:414](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L414)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_043abc8fada47c4b"></a>
+## `cmp_write_u64`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `l` | `uint64_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_u64 ( cmp_ctx_t * ctx , uint64_t l )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_u64(ctx := input_ctx; l := input_l)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:415](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L415)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_cb8543a1759378ee"></a>
+## `cmp_write_u8`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `c` | `uint8_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_u8 ( cmp_ctx_t * ctx , uint8_t c )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_u8(ctx := input_ctx; c := input_c)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:412](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L412)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_ddda511c45fb181c"></a>
+## `cmp_write_u8_as_bool`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `b` | `uint8_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_u8_as_bool ( cmp_ctx_t * ctx , uint8_t b )
+```
+
+Записывает unsigned значение char на серверную часть как boolean значение. Это полезно, если вы используете в своем приложении другой boolean type.
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_u8_as_bool(ctx := input_ctx; b := input_b)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:176](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L176) · [cmp.h:180](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L180)
+
+
+<a id="method-capi_2ac5310d4e9e3df0"></a>
+## `cmp_write_ufix`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `c` | `uint8_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_ufix ( cmp_ctx_t * ctx , uint8_t c )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_ufix(ctx := input_ctx; c := input_c)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:411](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L411)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_5ad8b72c153de5cf"></a>
+## `cmp_write_uinteger`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `cmp_ctx_t *` | Параметр исходного C-объявления. |
+| `u` | `uint64_t` | Параметр исходного C-объявления. |
+
+```c
+bool cmp_write_uinteger ( cmp_ctx_t * ctx , uint64_t u )
+```
+
+Записывает integer без знака на серверную часть
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\cmp\cmp_write_uinteger(ctx := input_ctx; u := input_u)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cmp.h:153](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L153) · [cmp.h:154](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L154)

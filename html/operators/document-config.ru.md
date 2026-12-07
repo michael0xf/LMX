@@ -41,11 +41,11 @@ INI передаёт найденные пары обработчику. TOML в
   document\config\gb\ini_error_string(err := input_err)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [gb_ini.h:245](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb_ini.h#L245)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_f7a5b65cecd0b080).
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_f7a5b65cecd0b080).
 
 - [`document\config\ini_parse`](../../docs/core_catalog/bindings/document.lm2#L21209)
 
@@ -55,11 +55,11 @@ INI передаёт найденные пары обработчику. TOML в
   document\config\gb\ini_parse(filename := input_filename; handler_func := input_handler_func; data := input_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [gb_ini.h:242](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb_ini.h#L242)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_1c8fd6913e4e8f25).
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_1c8fd6913e4e8f25).
 
 - [`document\config\ini_parse_file`](../../docs/core_catalog/bindings/document.lm2#L21223)
 
@@ -69,15 +69,15 @@ INI передаёт найденные пары обработчику. TOML в
   document\config\gb\ini_parse_file(file := input_file; handler_func := input_handler_func; data := input_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [gb_ini.h:243](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb_ini.h#L243)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_475832fbac434872).
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_475832fbac434872).
 
 - [`document\config\inih\ini_parse`](../../docs/core_catalog/bindings/document.lm2#L21265)
 
-  Parse given INI-style file. May have [section]s, name=value pairs (whitespace stripped), and comments starting with ';' (semicolon). Section is "" if name=value pair parsed before any section heading. name:value pairs are also supported as a concession to Python's configparser.
+  Разобрать файл в стиле INI. Может содержать [разделы], пары имя=значение (пробелы удалены) и комментарии, начинающиеся с ';' (точка с запятой). Раздел имеет вид "", если пара имя=значение анализируется перед любым заголовком раздела. Пары имя:значение также поддерживаются в качестве уступки configparser Python.
 
   **Форма вызова:**
 
@@ -85,15 +85,15 @@ INI передаёт найденные пары обработчику. TOML в
   document\config\inih\ini_parse(filename := input_filename; handler := input_handler; user := input_user)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ini.c:279](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L279) · [ini.h:69](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L69)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_inih.md#method-capi_a7d97347b980a1f3).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_inih.ru.md#method-capi_a7d97347b980a1f3).
 
 - [`document\config\inih\ini_parse_file`](../../docs/core_catalog/bindings/document.lm2#L21314)
 
-  Same as ini_parse(), but takes a FILE* instead of filename. This doesn't close the file when it's finished -- the caller must do that.
+  То же, что ini_parse(), но вместо имени файла принимает FILE*. Это не закрывает файл после его завершения — это должен сделать вызывающий объект.
 
   **Форма вызова:**
 
@@ -101,15 +101,15 @@ INI передаёт найденные пары обработчику. TOML в
   document\config\inih\ini_parse_file(file := input_file; handler := input_handler; user := input_user)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ini.c:272](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L272) · [ini.h:84](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L84)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_inih.md#method-capi_9a260b6f922c351c).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_inih.ru.md#method-capi_9a260b6f922c351c).
 
 - [`document\config\ini_parse_stream`](../../docs/core_catalog/bindings/document.lm2#L21248)
 
-  Same as ini_parse(), but takes an ini_reader function pointer instead of filename. Used for implementing custom or string-based I/O (see also ini_parse_string).
+  То же, что ini_parse(), но вместо имени файла принимает function pointer ini_reader. Используется для реализации пользовательского или строкового ввода-вывода (см. также ini_parse_string).
 
   **Форма вызова:**
 
@@ -117,15 +117,15 @@ INI передаёт найденные пары обработчику. TOML в
   document\config\inih\ini_parse_stream(reader := input_reader; stream := input_stream; handler := input_handler; user := input_user)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ini.c:94](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L94) · [ini.h:88](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L88)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_inih.md#method-capi_40fc52218d9c1768).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_inih.ru.md#method-capi_40fc52218d9c1768).
 
 - [`document\config\ini_parse_string`](../../docs/core_catalog/bindings/document.lm2#L21280)
 
-  Same as ini_parse(), but takes a zero-terminated string with the INI data instead of a file. Useful for parsing INI data from a network socket or which is already in memory.
+  То же, что ini_parse(), но вместо файла принимает string с нулевым завершением и данными INI. Полезно для анализа данных INI из сетевого socket или тех, которые уже находятся в memory.
 
   **Форма вызова:**
 
@@ -133,15 +133,15 @@ INI передаёт найденные пары обработчику. TOML в
   document\config\inih\ini_parse_string(string := input_string; handler := input_handler; user := input_user)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ini.c:320](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L320) · [ini.h:94](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L94)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_inih.md#method-capi_1117ef09b39579e4).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_inih.ru.md#method-capi_1117ef09b39579e4).
 
 - [`document\config\ini_parse_string_length`](../../docs/core_catalog/bindings/document.lm2#L21298)
 
-  Same as ini_parse_string(), but takes a string and its length, avoiding strlen(). Useful for parsing INI data from a network socket or which is already in memory, or interfacing with C++ std::string_view.
+  То же, что ini_parse_string(), но принимает string и ее длину, исключая strlen(). Полезно для анализа данных INI из сетевого socket или тех, которые уже находятся в memory, или для взаимодействия с C++ std::string_view.
 
   **Форма вызова:**
 
@@ -149,15 +149,15 @@ INI передаёт найденные пары обработчику. TOML в
   document\config\inih\ini_parse_string_length(string := input_string; length := input_length; handler := input_handler; user := input_user)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ini.c:325](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L325) · [ini.h:99](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L99)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_inih.md#method-capi_9e33c6ee265ffd85).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_inih.ru.md#method-capi_9e33c6ee265ffd85).
 
 - [`document\config\toml_parse`](../../docs/core_catalog/bindings/document.lm2#L22385)
 
-  Parse a string containing the full config. Return a table on success, or 0 otherwise. Caller must toml_free(the-return-value) after use.
+  Разберите string, содержащую полную конфигурацию. Вернуть таблицу в случае успеха или 0 в противном случае. Вызывающий должен после использования toml_free(возвращаемое значение).
 
   **Форма вызова:**
 
@@ -165,15 +165,15 @@ INI передаёт найденные пары обработчику. TOML в
   document\config\tomlc99\toml_parse(conf := input_conf; errbuf := input_errbuf; errbufsz := input_errbufsz)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [toml.h:51](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L51) · [toml.h:55](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L55)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_e9da4580c34079bf).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_e9da4580c34079bf).
 
 - [`document\config\toml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L22369)
 
-  Parse a file. Return a table on success, or 0 otherwise. Caller must toml_free(the-return-value) after use.
+  Разобрать файл. Вернуть таблицу в случае успеха или 0 в противном случае. Вызывающий должен после использования toml_free(возвращаемое значение).
 
   **Фрагмент исходного примера:**
 
@@ -193,11 +193,11 @@ INI передаёт найденные пары обработчику. TOML в
     printf("\n");
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
   Источник: [toml.h:46](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L46) · [toml.h:49](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L49)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_a7e2c8a4373ace87).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_a7e2c8a4373ace87).
 
 - [`document\config\yaml_parser_delete`](../../docs/core_catalog/bindings/document.lm2#L21880)
 
@@ -219,11 +219,11 @@ INI передаёт найденные пары обработчику. TOML в
       /* Display a parser error message. */
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
   Источник: [yaml.h:1332](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1332) · [example-reformatter.c:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libyaml/tests/example-reformatter.c#L106)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_ff77ab45a161a1e3).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_ff77ab45a161a1e3).
 
 - [`document\config\yaml_parser_initialize`](../../docs/core_catalog/bindings/document.lm2#L21872)
 
@@ -245,11 +245,11 @@ INI передаёт найденные пары обработчику. TOML в
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
   Источник: [yaml.h:1323](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1323) · [example-reformatter.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libyaml/tests/example-reformatter.c#L68)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_0b9aafe4da5a38ce).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_0b9aafe4da5a38ce).
 
 - [`document\config\yaml_parser_load`](../../docs/core_catalog/bindings/document.lm2#L21729)
 
@@ -259,11 +259,11 @@ INI передаёт найденные пары обработчику. TOML в
   document\config\libyaml\yaml_parser_load(parser := input_parser; document := input_document)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:1457](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1457)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_123d0afba056685c).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_123d0afba056685c).
 
 - [`document\config\yaml_parser_parse`](../../docs/core_catalog/bindings/document.lm2#L21741)
 
@@ -285,11 +285,11 @@ INI передаёт найденные пары обработчику. TOML в
       }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
   Источник: [yaml.h:1432](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1432) · [example-reformatter.c:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libyaml/tests/example-reformatter.c#L91)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_3c71e56ca4bb5cc4).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_3c71e56ca4bb5cc4).
 
 - [`document\config\yaml_parser_scan`](../../docs/core_catalog/bindings/document.lm2#L21766)
 
@@ -299,11 +299,11 @@ INI передаёт найденные пары обработчику. TOML в
   document\config\libyaml\yaml_parser_scan(parser := input_parser; token := input_token)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:1408](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1408)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_1d61867547553cc2).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_1d61867547553cc2).
 
 - [`document\config\yaml_parser_set_encoding`](../../docs/core_catalog/bindings/document.lm2#L21706)
 
@@ -313,11 +313,11 @@ INI передаёт найденные пары обработчику. TOML в
   document\config\libyaml\yaml_parser_set_encoding(parser := input_parser; encoding := input_encoding)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:1384](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1384)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_4fd6a018efd7f0d5).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_4fd6a018efd7f0d5).
 
 - [`document\config\yaml_parser_set_input`](../../docs/core_catalog/bindings/document.lm2#L21754)
 
@@ -327,11 +327,11 @@ INI передаёт найденные пары обработчику. TOML в
   document\config\libyaml\yaml_parser_set_input(parser := input_parser; handler := input_handler; data := input_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:1373](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1373)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_1c3463a2b87c72db).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_1c3463a2b87c72db).
 
 - [`document\config\yaml_parser_set_input_file`](../../docs/core_catalog/bindings/document.lm2#L21717)
 
@@ -353,11 +353,11 @@ INI передаёт найденные пары обработчику. TOML в
   yaml_emitter_set_unicode(&emitter, unicode);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
   Источник: [yaml.h:1361](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1361) · [example-reformatter.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libyaml/tests/example-reformatter.c#L76)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_4cb66fe9f4078aed).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_4cb66fe9f4078aed).
 
 - [`document\config\yaml_parser_set_input_string`](../../docs/core_catalog/bindings/document.lm2#L21695)
 
@@ -367,11 +367,11 @@ INI передаёт найденные пары обработчику. TOML в
   document\config\libyaml\yaml_parser_set_input_string(parser := input_parser; input := input_input; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:1347](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1347)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_a8565292d2ff7967).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_a8565292d2ff7967).
 
 <a id="example-capi_1117ef09b39579e4"></a>
 ### Шаблон вызова: `document\config\ini_parse_string`
@@ -423,7 +423,7 @@ TOML различает поиск по ключу таблицы и по инд
 
 - [`document\config\toml_array_at`](../../docs/core_catalog/bindings/document.lm2#L22158)
 
-  ... retrieve array or table using index.
+  ... получить array или таблицу по index.
 
   **Фрагмент исходного примера:**
 
@@ -443,15 +443,15 @@ TOML различает поиск по ключу таблицы и по инд
       continue;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
   Источник: [toml.h:102](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L102) · [toml.h:103](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L103)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_9210f89c0c483df3).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_9210f89c0c483df3).
 
 - [`document\config\toml_array_type`](../../docs/core_catalog/bindings/document.lm2#L22026)
 
-  For array kind 'v'alue, return the type of values i:int, d:double, b:bool, s:string, t:time, D:date, T:timestamp, 'm'ixed 0 if unknown
+  Для type array 'v'alue верните type значений i:int, d:double, b:bool, s:string, t:time, D:date, T:timestamp, 'm'ixed 0, если неизвестно.
 
   **Форма вызова:**
 
@@ -459,11 +459,11 @@ TOML различает поиск по ключу таблицы и по инд
   document\config\tomlc99\toml_array_type(arr := input_arr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [toml.h:132](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L132) · [toml.h:136](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L136)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_637e536d5d965baf).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_637e536d5d965baf).
 
 - [`document\config\toml_bool_at`](../../docs/core_catalog/bindings/document.lm2#L22110)
 
@@ -485,11 +485,11 @@ TOML различает поиск по ключу таблицы и по инд
   d = toml_int_at(curarr, i);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
   Источник: [toml.h:98](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L98) · [toml_cat.c:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L246)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_b4e770b49faa2f07).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_b4e770b49faa2f07).
 
 - [`document\config\toml_double_at`](../../docs/core_catalog/bindings/document.lm2#L22116)
 
@@ -511,11 +511,11 @@ TOML различает поиск по ключу таблицы и по инд
   d = toml_timestamp_at(curarr, i);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
   Источник: [toml.h:100](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L100) · [toml_cat.c:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L260)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_f21c5d51df147b8d).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_f21c5d51df147b8d).
 
 - [`document\config\toml_int_at`](../../docs/core_catalog/bindings/document.lm2#L22122)
 
@@ -537,15 +537,15 @@ TOML различает поиск по ключу таблицы и по инд
   d = toml_double_at(curarr, i);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
   Источник: [toml.h:99](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L99) · [toml_cat.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L253)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_4374b2a1f03ccada).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_4374b2a1f03ccada).
 
 - [`document\config\toml_key_exists`](../../docs/core_catalog/bindings/document.lm2#L22229)
 
-  ... returns 1 if key exists in tab, 0 otherwise
+  ... возвращает 1, если ключ существует на вкладке, 0 в противном случае.
 
   **Форма вызова:**
 
@@ -553,11 +553,11 @@ TOML различает поиск по ключу таблицы и по инд
   document\config\tomlc99\toml_key_exists(tab := input_tab; key := input_key)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [toml.h:109](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L109) · [toml.h:110](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L110)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_59e49fa8ca06d773).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_59e49fa8ca06d773).
 
 - [`document\config\toml_raw_at`](../../docs/core_catalog/bindings/document.lm2#L22146)
 
@@ -579,15 +579,15 @@ TOML различает поиск по ключу таблицы и по инд
   fprintf(stderr, "ERROR: unable to decode value in array\n");
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
   Источник: [toml.h:167](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L167) · [toml_json.c:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L178)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_ac66702396f1ee0a).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_ac66702396f1ee0a).
 
 - [`document\config\toml_string_at`](../../docs/core_catalog/bindings/document.lm2#L22129)
 
-  ... retrieve values using index.
+  ... получить значения с помощью index.
 
   **Фрагмент исходного примера:**
 
@@ -607,11 +607,11 @@ TOML различает поиск по ключу таблицы и по инд
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
   Источник: [toml.h:96](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L96) · [toml.h:97](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L97)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_01b0211771c2d7b3).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_01b0211771c2d7b3).
 
 - [`document\config\toml_table_at`](../../docs/core_catalog/bindings/document.lm2#L22169)
 
@@ -633,11 +633,11 @@ TOML различает поиск по ключу таблицы и по инд
   static void print_array(toml_array_t *curarr) {
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
   Источник: [toml.h:104](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L104) · [toml_json.c:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L145)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_84c3a3ce64cc9632).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_84c3a3ce64cc9632).
 
 - [`document\config\toml_timestamp_at`](../../docs/core_catalog/bindings/document.lm2#L22135)
 
@@ -659,11 +659,11 @@ TOML различает поиск по ключу таблицы и по инд
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
   Источник: [toml.h:101](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L101) · [toml_cat.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L267)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_c38484a05faf165c).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_c38484a05faf165c).
 
 - [`document\config\yaml_alias_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21640)
 
@@ -673,11 +673,11 @@ TOML различает поиск по ключу таблицы и по инд
   document\config\libyaml\yaml_alias_event_initialize(event := input_event; anchor := input_anchor)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:555](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L555)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_aa8772a89603b566).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_aa8772a89603b566).
 
 - [`document\config\yaml_document_get_node`](../../docs/core_catalog/bindings/document.lm2#L21392)
 
@@ -687,11 +687,11 @@ TOML различает поиск по ключу таблицы и по инд
   document\config\libyaml\yaml_document_get_node(document := input_document; index := input_index)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:862](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L862)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_374859ede9aab319).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_374859ede9aab319).
 
 - [`document\config\yaml_document_get_root_node`](../../docs/core_catalog/bindings/document.lm2#L21793)
 
@@ -701,11 +701,11 @@ TOML различает поиск по ключу таблицы и по инд
   document\config\libyaml\yaml_document_get_root_node(document := input_document)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:881](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L881)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_407a4af8de805eae).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_407a4af8de805eae).
 
 - [`document\config\yaml_get_max_nest_level`](../../docs/core_catalog/bindings/document.lm2#L21783)
 
@@ -715,11 +715,11 @@ TOML различает поиск по ключу таблицы и по инд
   document\config\libyaml\yaml_get_max_nest_level()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [yaml.h:1477](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1477)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_1a91736824a0826b).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_1a91736824a0826b).
 
 - [`document\config\yaml_get_version`](../../docs/core_catalog/bindings/document.lm2#L21902)
 
@@ -729,11 +729,11 @@ TOML различает поиск по ключу таблицы и по инд
   document\config\libyaml\yaml_get_version(major := input_major; minor := input_minor; patch := input_patch)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:70](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L70)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_c51473f694120975).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_c51473f694120975).
 
 - [`document\config\yaml_get_version_string`](../../docs/core_catalog/bindings/document.lm2#L21775)
 
@@ -743,11 +743,11 @@ TOML различает поиск по ключу таблицы и по инд
   document\config\libyaml\yaml_get_version_string()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [yaml.h:59](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L59)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_fe32af449fdb6bfb).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_fe32af449fdb6bfb).
 
 <a id="example-capi_1a91736824a0826b"></a>
 ### Пример: `document\config\yaml_get_max_nest_level`
@@ -798,11 +798,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\tomlc99\toml_set_memutil(xxmalloc := input_xxmalloc; xxfree := input_xxfree)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [toml.h:158](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L158)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_6addb3a4df304d5a).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_6addb3a4df304d5a).
 
 - [`document\config\yaml_document_add_mapping`](../../docs/core_catalog/bindings/document.lm2#L21348)
 
@@ -812,11 +812,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_document_add_mapping(document := input_document; tag := input_tag; style := input_style)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:931](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L931)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_d208e0a9f6c2cf40).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_d208e0a9f6c2cf40).
 
 - [`document\config\yaml_document_add_scalar`](../../docs/core_catalog/bindings/document.lm2#L21366)
 
@@ -826,11 +826,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_document_add_scalar(document := input_document; tag := input_tag; value := input_value; length := input_length; style := input_style)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:898](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L898)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_75203c21606f8642).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_75203c21606f8642).
 
 - [`document\config\yaml_document_add_sequence`](../../docs/core_catalog/bindings/document.lm2#L21380)
 
@@ -840,11 +840,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_document_add_sequence(document := input_document; tag := input_tag; style := input_style)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:915](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L915)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_616ae835c8c7f099).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_616ae835c8c7f099).
 
 - [`document\config\yaml_document_delete`](../../docs/core_catalog/bindings/document.lm2#L21801)
 
@@ -854,11 +854,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_document_delete(document := input_document)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:847](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L847)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_2d3a77310999549b).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_2d3a77310999549b).
 
 - [`document\config\yaml_emitter_delete`](../../docs/core_catalog/bindings/document.lm2#L21834)
 
@@ -880,11 +880,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
   Источник: [yaml.h:1833](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1833) · [example-reformatter.c:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libyaml/tests/example-reformatter.c#L107)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_026502298859ccb8).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_026502298859ccb8).
 
 - [`document\config\yaml_emitter_dump`](../../docs/core_catalog/bindings/document.lm2#L21543)
 
@@ -894,11 +894,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_emitter_dump(emitter := input_emitter; document := input_document)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:1999](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1999)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_519ad1ebd882cc1f).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_519ad1ebd882cc1f).
 
 - [`document\config\yaml_emitter_set_break`](../../docs/core_catalog/bindings/document.lm2#L21468)
 
@@ -908,11 +908,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_emitter_set_break(emitter := input_emitter; line_break := input_line_break)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:1939](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1939)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_47cd6092b191ed54).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_47cd6092b191ed54).
 
 - [`document\config\yaml_emitter_set_canonical`](../../docs/core_catalog/bindings/document.lm2#L21490)
 
@@ -934,11 +934,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
       /* Get the next event. */
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
   Источник: [yaml.h:1899](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1899) · [example-reformatter.c:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libyaml/tests/example-reformatter.c#L82)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_0daf0d54090aca0e).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_0daf0d54090aca0e).
 
 - [`document\config\yaml_emitter_set_encoding`](../../docs/core_catalog/bindings/document.lm2#L21479)
 
@@ -948,11 +948,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_emitter_set_encoding(emitter := input_emitter; encoding := input_encoding)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:1888](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1888)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_2f7502fa4e4616bc).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_2f7502fa4e4616bc).
 
 - [`document\config\yaml_emitter_set_indent`](../../docs/core_catalog/bindings/document.lm2#L21500)
 
@@ -962,11 +962,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_emitter_set_indent(emitter := input_emitter; indent := input_indent)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:1909](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1909)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_3ef51ff19062bd6d).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_3ef51ff19062bd6d).
 
 - [`document\config\yaml_emitter_set_output`](../../docs/core_catalog/bindings/document.lm2#L21568)
 
@@ -976,11 +976,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_emitter_set_output(emitter := input_emitter; handler := input_handler; data := input_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:1877](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1877)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_a3553ff50ea31b1a).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_a3553ff50ea31b1a).
 
 - [`document\config\yaml_emitter_set_output_file`](../../docs/core_catalog/bindings/document.lm2#L21531)
 
@@ -1002,11 +1002,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   while (!done)
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
   Источник: [yaml.h:1865](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1865) · [example-reformatter.c:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libyaml/tests/example-reformatter.c#L80)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_298c088b0780f441).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_298c088b0780f441).
 
 - [`document\config\yaml_emitter_set_output_string`](../../docs/core_catalog/bindings/document.lm2#L21457)
 
@@ -1016,11 +1016,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_emitter_set_output_string(emitter := input_emitter; output := input_output; size := input_size; size_written := input_size_written)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:1851](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1851)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_b87d3db75bc675f6).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_b87d3db75bc675f6).
 
 - [`document\config\yaml_emitter_set_unicode`](../../docs/core_catalog/bindings/document.lm2#L21510)
 
@@ -1042,11 +1042,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
   Источник: [yaml.h:1929](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1929) · [example-reformatter.c:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libyaml/tests/example-reformatter.c#L83)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_d7e71f1a79311bca).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_d7e71f1a79311bca).
 
 - [`document\config\yaml_emitter_set_width`](../../docs/core_catalog/bindings/document.lm2#L21520)
 
@@ -1056,11 +1056,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_emitter_set_width(emitter := input_emitter; width := input_width)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:1919](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1919)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_f3e7d40768469049).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_f3e7d40768469049).
 
 - [`document\config\yaml_event_delete`](../../docs/core_catalog/bindings/document.lm2#L21862)
 
@@ -1070,11 +1070,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_event_delete(event := input_event)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:657](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L657)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_5adb1a7fb7cbbba3).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_5adb1a7fb7cbbba3).
 
 - [`document\config\yaml_set_max_nest_level`](../../docs/core_catalog/bindings/document.lm2#L21334)
 
@@ -1084,11 +1084,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_set_max_nest_level(max := input_max)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:1491](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1491)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_b61e8c0853d4a3dc).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_b61e8c0853d4a3dc).
 
 - [`document\config\yaml_token_delete`](../../docs/core_catalog/bindings/document.lm2#L21889)
 
@@ -1098,11 +1098,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_token_delete(token := input_token)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:345](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L345)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_41d5ade9f8a89567).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_41d5ade9f8a89567).
 
 <a id="purpose-structure"></a>
 ## Объекты, массивы и ресурсы
@@ -1118,7 +1118,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
 - [`document\config\toml_array_in`](../../docs/core_catalog/bindings/document.lm2#L22241)
 
-  .. retrieve array or table using key.
+  .. получить array или таблицу с помощью ключа.
 
   **Фрагмент исходного примера:**
 
@@ -1138,15 +1138,15 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
   Источник: [toml.h:120](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L120) · [toml.h:121](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L121)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_77e21fd890345d6b).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_77e21fd890345d6b).
 
 - [`document\config\toml_array_key`](../../docs/core_catalog/bindings/document.lm2#L22009)
 
-  Return the key of an array
+  Вернуть ключ array
 
   **Форма вызова:**
 
@@ -1154,15 +1154,15 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\tomlc99\toml_array_key(arr := input_arr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [toml.h:138](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L138) · [toml.h:139](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L139)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_9f74ed88731bde31).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_9f74ed88731bde31).
 
 - [`document\config\toml_array_kind`](../../docs/core_catalog/bindings/document.lm2#L22019)
 
-  Return the array kind: 't'able, 'a'rray, 'v'alue, 'm'ixed
+  Возвращает тип array: 't'able, 'a'rray, 'v'alue, 'm'ixed.
 
   **Фрагмент исходного примера:**
 
@@ -1182,15 +1182,15 @@ YAML-документ строят из scalar, sequence и mapping, затем 
     const char *raw;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
   Источник: [toml.h:129](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L129) · [toml.h:130](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L130)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_6bac848a8e56de2f).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_6bac848a8e56de2f).
 
 - [`document\config\toml_array_nelem`](../../docs/core_catalog/bindings/document.lm2#L22036)
 
-  ... retrieve size of array.
+  ... получить размер array.
 
   **Фрагмент исходного примера:**
 
@@ -1210,11 +1210,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
     }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
   Источник: [toml.h:94](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L94) · [toml.h:95](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L95)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_f17a05b71ce615c8).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_f17a05b71ce615c8).
 
 - [`document\config\toml_bool_in`](../../docs/core_catalog/bindings/document.lm2#L22181)
 
@@ -1236,11 +1236,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   d = toml_int_in(curtab, key);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
   Источник: [toml.h:114](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L114) · [toml_cat.c:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L170)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_ea0cd8ac819a0185).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_ea0cd8ac819a0185).
 
 - [`document\config\toml_double_in`](../../docs/core_catalog/bindings/document.lm2#L22187)
 
@@ -1262,15 +1262,15 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   d = toml_timestamp_in(curtab, key);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
   Источник: [toml.h:116](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L116) · [toml_cat.c:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L184)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_730875c89f027077).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_730875c89f027077).
 
 - [`document\config\toml_free`](../../docs/core_catalog/bindings/document.lm2#L22396)
 
-  Free the table returned by toml_parse() or toml_parse_file(). Once this function is called, any handles accessed through this tab directly or indirectly are no longer valid.
+  Освободите таблицу, возвращенную function toml_parse() или toml_parse_file(). После вызова этой function любые handle, к которым осуществляется прямой или косвенный доступ через эту вкладку, перестают быть действительными.
 
   **Фрагмент исходного примера:**
 
@@ -1290,11 +1290,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
     } else {
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
   Источник: [toml.h:58](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L58) · [toml.h:62](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L62)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_7a6fd6cc0cb8d1f7).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_7a6fd6cc0cb8d1f7).
 
 - [`document\config\toml_int_in`](../../docs/core_catalog/bindings/document.lm2#L22193)
 
@@ -1316,15 +1316,15 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   d = toml_double_in(curtab, key);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
   Источник: [toml.h:115](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L115) · [toml_cat.c:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L177)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_bb64740d2b42fc09).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_bb64740d2b42fc09).
 
 - [`document\config\toml_key_in`](../../docs/core_catalog/bindings/document.lm2#L22265)
 
-  ... retrieve the key in table at keyidx. Return 0 if out of range.
+  ... получить ключ в таблице keyidx. Верните 0, если оно выходит за пределы диапазона.
 
   **Фрагмент исходного примера:**
 
@@ -1344,11 +1344,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
       print_raw(raw);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
   Источник: [toml.h:107](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L107) · [toml.h:108](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L108)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_013ef6d12a9986db).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_013ef6d12a9986db).
 
 - [`document\config\toml_raw_in`](../../docs/core_catalog/bindings/document.lm2#L22217)
 
@@ -1370,15 +1370,15 @@ YAML-документ строят из scalar, sequence и mapping, затем 
     abort();
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
   Источник: [toml.h:166](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L166) · [toml_json.c:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L127)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_84c69666f59c6af0).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_84c69666f59c6af0).
 
 - [`document\config\toml_rtob`](../../docs/core_catalog/bindings/document.lm2#L22342)
 
-  Raw to boolean
+  Необработанное значение в boolean значение
 
   **Фрагмент исходного примера:**
 
@@ -1398,11 +1398,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
       sprintf(millisec, ".%03d", *ts.millisec);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
   Источник: [toml.c:2054](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.c#L2054) · [toml.h:169](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L169)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_e50847cc2583c521).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_e50847cc2583c521).
 
 - [`document\config\toml_rtod`](../../docs/core_catalog/bindings/document.lm2#L22313)
 
@@ -1412,11 +1412,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\tomlc99\toml_rtod(s := input_s; ret := input_ret)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [toml.h:171](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L171)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_3b2dc3718998dc4e).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_3b2dc3718998dc4e).
 
 - [`document\config\toml_rtod_ex`](../../docs/core_catalog/bindings/document.lm2#L22329)
 
@@ -1438,15 +1438,15 @@ YAML-документ строят из scalar, sequence и mapping, затем 
       millisec[0] = 0;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
   Источник: [toml.h:172](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L172) · [toml_json.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L85)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_8568099e3eb2b62c).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_8568099e3eb2b62c).
 
 - [`document\config\toml_rtoi`](../../docs/core_catalog/bindings/document.lm2#L22289)
 
-  Raw to integer
+  Необработанное значение до integer
 
   **Фрагмент исходного примера:**
 
@@ -1466,11 +1466,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
     char millisec[10];
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
   Источник: [toml.c:2072](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.c#L2072) · [toml.h:170](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L170)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_aa4ef7b1d4a1edb2).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_aa4ef7b1d4a1edb2).
 
 - [`document\config\toml_rtos`](../../docs/core_catalog/bindings/document.lm2#L22354)
 
@@ -1492,11 +1492,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   } else if (0 == toml_rtob(s, &bval)) {
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
   Источник: [toml.h:168](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L168) · [toml_json.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L76)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_67f34b1f9c2c77e8).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_67f34b1f9c2c77e8).
 
 - [`document\config\toml_rtots`](../../docs/core_catalog/bindings/document.lm2#L22301)
 
@@ -1518,15 +1518,15 @@ YAML-документ строят из scalar, sequence и mapping, затем 
       printf("{\"type\":\"%s\",\"value\":\"%04d-%02d-%02dT%02d:%02d:%02d%"
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
   Источник: [toml.h:173](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L173) · [toml_json.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L87)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_27222b4a885694a1).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_27222b4a885694a1).
 
 - [`document\config\toml_string_in`](../../docs/core_catalog/bindings/document.lm2#L22200)
 
-  ... retrieve values using key.
+  ... получить значения с помощью ключа.
 
   **Фрагмент исходного примера:**
 
@@ -1546,11 +1546,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
     continue;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
   Источник: [toml.h:111](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L111) · [toml.h:112](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L112)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_0094f31730766ec6).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_0094f31730766ec6).
 
 - [`document\config\toml_table_in`](../../docs/core_catalog/bindings/document.lm2#L22252)
 
@@ -1572,15 +1572,15 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
   Источник: [toml.h:123](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L123) · [toml_json.c:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L131)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_75f98c4e30a945af).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_75f98c4e30a945af).
 
 - [`document\config\toml_table_key`](../../docs/core_catalog/bindings/document.lm2#L22047)
 
-  Return the key of a table
+  Вернуть ключ таблицы
 
   **Форма вызова:**
 
@@ -1588,15 +1588,15 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\tomlc99\toml_table_key(tab := input_tab)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [toml.h:150](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L150) · [toml.h:151](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L151)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_1161bfb9f7724054).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_1161bfb9f7724054).
 
 - [`document\config\toml_table_narr`](../../docs/core_catalog/bindings/document.lm2#L22057)
 
-  Return the number of arrays in a table
+  Возвращает количество array в таблице
 
   **Форма вызова:**
 
@@ -1604,15 +1604,15 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\tomlc99\toml_table_narr(tab := input_tab)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [toml.h:144](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L144) · [toml.h:145](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L145)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_68b9cbed05e47c9a).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_68b9cbed05e47c9a).
 
 - [`document\config\toml_table_nkval`](../../docs/core_catalog/bindings/document.lm2#L22063)
 
-  Return the number of key-values in a table
+  Вернуть количество значений ключа в таблице
 
   **Форма вызова:**
 
@@ -1620,15 +1620,15 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\tomlc99\toml_table_nkval(tab := input_tab)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [toml.h:141](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L141) · [toml.h:142](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L142)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_378a55c6d3ed52a8).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_378a55c6d3ed52a8).
 
 - [`document\config\toml_table_ntab`](../../docs/core_catalog/bindings/document.lm2#L22069)
 
-  Return the number of sub-tables in a table
+  Возвращает количество подтаблиц в таблице
 
   **Форма вызова:**
 
@@ -1636,11 +1636,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\tomlc99\toml_table_ntab(tab := input_tab)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [toml.h:147](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L147) · [toml.h:148](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L148)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_0eade40fe32480b6).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_0eade40fe32480b6).
 
 - [`document\config\toml_timestamp_in`](../../docs/core_catalog/bindings/document.lm2#L22206)
 
@@ -1662,15 +1662,15 @@ YAML-документ строят из scalar, sequence и mapping, затем 
     continue;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
   Источник: [toml.h:118](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L118) · [toml_cat.c:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L191)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_17a10be1d9259004).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_17a10be1d9259004).
 
 - [`document\config\toml_ucs_to_utf8`](../../docs/core_catalog/bindings/document.lm2#L22083)
 
-  Convert a UCS char to utf8 code, and return it in buf. Return #bytes used in buf to encode the char, or -1 on error.
+  Преобразуйте код UCS char  в код utf8 и верните его в buf. Возвращает #byte, использованных в buf для кодирования char или -1 в случае ошибки.
 
   **Форма вызова:**
 
@@ -1678,15 +1678,15 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\tomlc99\toml_ucs_to_utf8(code := input_code; buf := input_buf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [toml.c:193](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.c#L193) · [toml.h:157](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L157)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_47901208b90c119c).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_47901208b90c119c).
 
 - [`document\config\toml_utf8_to_ucs`](../../docs/core_catalog/bindings/document.lm2#L22098)
 
-  Convert a char in utf8 into UCS, and store it in *ret. Return #bytes consumed or -1 on failure.
+  Преобразуйте char в utf8 в UCS и сохраните его в *ret. Возвращает количество использованных byte или -1 в случае сбоя.
 
   **Форма вызова:**
 
@@ -1694,11 +1694,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\tomlc99\toml_utf8_to_ucs(orig := input_orig; len := input_len; ret := input_ret)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [toml.c:93](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.c#L93) · [toml.h:156](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L156)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_d2ce916e8e035c7e).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_d2ce916e8e035c7e).
 
 - [`document\config\yaml_document_append_mapping_pair`](../../docs/core_catalog/bindings/document.lm2#L21422)
 
@@ -1708,11 +1708,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_document_append_mapping_pair(document := input_document; mapping := input_mapping; key := input_key; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:960](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L960)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_e8549628be11afe1).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_e8549628be11afe1).
 
 - [`document\config\yaml_document_append_sequence_item`](../../docs/core_catalog/bindings/document.lm2#L21406)
 
@@ -1722,11 +1722,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_document_append_sequence_item(document := input_document; sequence := input_sequence; item := input_item)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:945](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L945)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_f828f9735d289732).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_f828f9735d289732).
 
 - [`document\config\yaml_document_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21664)
 
@@ -1736,11 +1736,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_document_end_event_initialize(event := input_event; implicit := input_implicit)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:543](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L543)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_e4b0bb01db806874).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_e4b0bb01db806874).
 
 - [`document\config\yaml_document_initialize`](../../docs/core_catalog/bindings/document.lm2#L21442)
 
@@ -1750,11 +1750,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_document_initialize(document := input_document; version_directive := input_version_directive; tag_directives_start := input_tag_directives_start; tag_directives_end := input_tag_directives_end; start_implicit := input_start_implicit; end_implicit := input_end_implicit)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:834](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L834)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_2bdee284069d4a92).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_2bdee284069d4a92).
 
 - [`document\config\yaml_document_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21682)
 
@@ -1764,11 +1764,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_document_start_event_initialize(event := input_event; version_directive := input_version_directive; tag_directives_start := input_tag_directives_start; tag_directives_end := input_tag_directives_end; implicit := input_implicit)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:524](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L524)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_34a292517f1964a0).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_34a292517f1964a0).
 
 - [`document\config\yaml_emitter_close`](../../docs/core_catalog/bindings/document.lm2#L21811)
 
@@ -1778,11 +1778,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_emitter_close(emitter := input_emitter)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:1982](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1982)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_1470938906b3d461).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_1470938906b3d461).
 
 - [`document\config\yaml_emitter_emit`](../../docs/core_catalog/bindings/document.lm2#L21555)
 
@@ -1804,11 +1804,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   return 0;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
   Источник: [yaml.h:1956](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1956) · [example-reformatter.c:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libyaml/tests/example-reformatter.c#L102)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_db07db0376b5f832).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_db07db0376b5f832).
 
 - [`document\config\yaml_emitter_flush`](../../docs/core_catalog/bindings/document.lm2#L21816)
 
@@ -1818,11 +1818,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_emitter_flush(emitter := input_emitter)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:2010](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L2010)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_b31cc29627ac10a0).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_b31cc29627ac10a0).
 
 - [`document\config\yaml_emitter_initialize`](../../docs/core_catalog/bindings/document.lm2#L21821)
 
@@ -1844,11 +1844,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   /* Set the emitter parameters. */
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
   Источник: [yaml.h:1824](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1824) · [example-reformatter.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libyaml/tests/example-reformatter.c#L71)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_146a6e56f19d81ea).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_146a6e56f19d81ea).
 
 - [`document\config\yaml_emitter_open`](../../docs/core_catalog/bindings/document.lm2#L21826)
 
@@ -1858,11 +1858,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_emitter_open(emitter := input_emitter)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:1969](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1969)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_dfee24bf8ae67038).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_dfee24bf8ae67038).
 
 - [`document\config\yaml_mapping_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21844)
 
@@ -1872,11 +1872,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_mapping_end_event_initialize(event := input_event)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:648](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L648)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_bafafde262dd29cf).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_bafafde262dd29cf).
 
 - [`document\config\yaml_mapping_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21586)
 
@@ -1886,11 +1886,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_mapping_start_event_initialize(event := input_event; anchor := input_anchor; tag := input_tag; implicit := input_implicit; style := input_style)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:635](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L635)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_eab280842ec8bc29).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_eab280842ec8bc29).
 
 - [`document\config\yaml_scalar_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21628)
 
@@ -1900,11 +1900,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_scalar_event_initialize(event := input_event; anchor := input_anchor; tag := input_tag; value := input_value; length := input_length; plain_implicit := input_plain_implicit; quoted_implicit := input_quoted_implicit; style := input_style)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:580](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L580)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_9349c36760223bc5).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_9349c36760223bc5).
 
 - [`document\config\yaml_sequence_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21849)
 
@@ -1914,11 +1914,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_sequence_end_event_initialize(event := input_event)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:616](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L616)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_88cb000880398ea7).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_88cb000880398ea7).
 
 - [`document\config\yaml_sequence_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21604)
 
@@ -1928,11 +1928,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_sequence_start_event_initialize(event := input_event; anchor := input_anchor; tag := input_tag; implicit := input_implicit; style := input_style)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:603](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L603)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_d7175f78dfe9b20f).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_d7175f78dfe9b20f).
 
 - [`document\config\yaml_stream_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21854)
 
@@ -1942,11 +1942,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_stream_end_event_initialize(event := input_event)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:502](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L502)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_f94ec5d9acb59493).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_f94ec5d9acb59493).
 
 - [`document\config\yaml_stream_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21652)
 
@@ -1956,11 +1956,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   document\config\libyaml\yaml_stream_start_event_initialize(event := input_event; encoding := input_encoding)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [yaml.h:490](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L490)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_388ac85491bb65b4).
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_388ac85491bb65b4).
 
 <a id="example-capi_f17a05b71ce615c8"></a>
 ### Шаблон вызова: `document\config\toml_array_nelem`

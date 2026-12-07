@@ -41,11 +41,11 @@
   ui\microui\mu_begin_panel_ex(ctx := input_ctx; name := input_name; opt := input_opt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:293](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L293)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_ec41f61be4d8bbee).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_ec41f61be4d8bbee).
 
 - [`ui\mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L667)
 
@@ -55,11 +55,11 @@
   ui\microui\mu_end_panel(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:294](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L294)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_534a833699627fa8).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_534a833699627fa8).
 
 - [`ui\mu_layout_begin_column`](../../docs/core_catalog/bindings/ui.lm2#L692)
 
@@ -69,11 +69,11 @@
   ui\microui\mu_layout_begin_column(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:258](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L258)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_d64874a26056620f).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_d64874a26056620f).
 
 - [`ui\mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L697)
 
@@ -83,11 +83,11 @@
   ui\microui\mu_layout_end_column(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:259](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L259)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_69e944b2876d0f5c).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_69e944b2876d0f5c).
 
 - [`ui\mu_layout_height`](../../docs/core_catalog/bindings/ui.lm2#L371)
 
@@ -97,11 +97,11 @@
   ui\microui\mu_layout_height(ctx := input_ctx; height := input_height)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:257](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L257)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_fa663b6afbd37dc8).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_fa663b6afbd37dc8).
 
 - [`ui\mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L640)
 
@@ -111,11 +111,11 @@
   ui\microui\mu_layout_next(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:261](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L261)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_9de6aa3e7a91dd8d).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_9de6aa3e7a91dd8d).
 
 - [`ui\mu_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L412)
 
@@ -125,11 +125,11 @@
   ui\microui\mu_layout_row(ctx := input_ctx; items := input_items; widths := input_widths; height := input_height)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:255](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L255)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_d0157644497f8dfb).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_d0157644497f8dfb).
 
 - [`ui\mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L360)
 
@@ -139,11 +139,11 @@
   ui\microui\mu_layout_set_next(ctx := input_ctx; r := input_r; relative := input_relative)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:260](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L260)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_dcddca99f811ef86).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_dcddca99f811ef86).
 
 - [`ui\mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L397)
 
@@ -153,17 +153,17 @@
   ui\microui\mu_layout_width(ctx := input_ctx; width := input_width)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:256](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L256)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_bbe8a353d1a86430).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_bbe8a353d1a86430).
 
 - [`ui\nk_layout_ratio_from_pixel`](../../docs/core_catalog/bindings/ui.lm2#L2376)
 
-  Utility functions to calculate window ratio from pixel size
+  Служебные function для расчета соотношения окон по размеру пикселей
 
-  **Результат:** `nk_rect` with both position and size of the next row
+  **Результат:** `nk_rect` с позицией и размером следующей строки
 
   **Форма вызова:**
 
@@ -171,15 +171,15 @@
   ui\nuklear\nk_layout_ratio_from_pixel(ctx := input_ctx; pixel_width := input_pixel_width)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:2490](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2490) · [nuklear.h:2503](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2503)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c93a3845fd63d1c1).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_c93a3845fd63d1c1).
 
 - [`ui\nk_layout_reset_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L1512)
 
-  Reset the currently used minimum row height back to `font_height + text_padding + padding` ```c void nk_layout_reset_min_row_height(struct nk_context*); ```
+  Сбросьте используемую в данный момент минимальную высоту строки обратно на `font_height + text_padding + padding` ```c void nk_layout_reset_min_row_height(struct nk_context*); ```.
 
   **Форма вызова:**
 
@@ -187,15 +187,15 @@
   ui\nuklear\nk_layout_reset_min_row_height(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:2466](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2466) · [nuklear.h:2474](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2474)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_0dc5b9531e1e6563).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_0dc5b9531e1e6563).
 
 - [`ui\nk_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L5266)
 
-  Specifies row columns in array as either window ratio or size
+  Указывает столбцы строк в array как соотношение сторон или размер окна.
 
   **Фрагмент исходного примера:**
 
@@ -215,15 +215,15 @@
   nk_progress(ctx, &prog_value, 100, NK_MODIFIABLE);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:2578](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2578) · [nuklear.h:2591](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2591)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8c322fbaed76900a).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_8c322fbaed76900a).
 
 - [`ui\nk_layout_row_begin`](../../docs/core_catalog/bindings/ui.lm2#L4188)
 
-  Starts a new dynamic or fixed row with given height and columns.
+  Начинает новую динамическую или фиксированную строку с заданной высотой и столбцами.
 
   **Фрагмент исходного примера:**
 
@@ -243,15 +243,15 @@
       nk_layout_row_dynamic(ctx, 25, 1);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:2538](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2538) · [nuklear.h:2551](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2551)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_64c50adda544caa5).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_64c50adda544caa5).
 
 - [`ui\nk_layout_row_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L6452)
 
-  Sets current row layout to share horizontal space between @cols number of widgets evenly. Once called all subsequent widget calls greater than @cols will allocate a new row with same layout.
+  Устанавливает текущий макет строки для равномерного распределения горизонтального пространства между количеством виджетов @cols. После вызова все последующие вызовы виджетов, превышающие @cols, будут выделять новую строку с тем же макетом.
 
   **Фрагмент исходного примера:**
 
@@ -271,15 +271,15 @@
   for (i = 0; i < 16; ++i) {
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:2505](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2505) · [nuklear.h:2519](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2519)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_9ab58dae79083606).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_9ab58dae79083606).
 
 - [`ui\nk_layout_row_end`](../../docs/core_catalog/bindings/ui.lm2#L1518)
 
-  Finished previously started row
+  Завершен ранее начатый ряд
 
   **Фрагмент исходного примера:**
 
@@ -299,15 +299,15 @@
   int c4 = (int)((float)c / 4);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:2566](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2566) · [nuklear.h:2576](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2576)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_483b2ca832fbd497).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_483b2ca832fbd497).
 
 - [`ui\nk_layout_row_push`](../../docs/core_catalog/bindings/ui.lm2#L6366)
 
-  Specifies either window ratio or width of a single column
+  Указывает либо соотношение окон, либо ширину одного столбца.
 
   **Фрагмент исходного примера:**
 
@@ -327,15 +327,15 @@
       if (nk_menu_item_label(ctx, "Hide", NK_TEXT_LEFT))
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:2553](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2553) · [nuklear.h:2564](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2564)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e924f453a39a8dcf).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e924f453a39a8dcf).
 
 - [`ui\nk_layout_row_static`](../../docs/core_catalog/bindings/ui.lm2#L6470)
 
-  Sets current row layout to fill @cols number of widgets in row with same @item_width horizontal size. Once called all subsequent widget calls greater than @cols will allocate a new row with same layout.
+  Устанавливает текущий макет строки для заполнения количества @cols виджетов в строке одинакового горизонтального размера @item_width. После вызова все последующие вызовы виджетов, превышающие @cols, будут выделять новую строку с тем же макетом.
 
   **Фрагмент исходного примера:**
 
@@ -355,15 +355,15 @@
   if (nk_tree_push(ctx, NK_TREE_NODE, "Link", NK_MINIMIZED))
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:2521](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2521) · [nuklear.h:2536](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2536)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d61d31e1c212e3d2).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_d61d31e1c212e3d2).
 
 - [`ui\nk_layout_row_template_begin`](../../docs/core_catalog/bindings/ui.lm2#L6354)
 
-  # # nk_layout_row_template_begin Begins the row template declaration ```c void nk_layout_row_template_begin(struct nk_context*, float row_height); ```
+  # # nk_layout_row_template_begin Начинает объявление шаблона строки ```c void nk_layout_row_template_begin(struct nk_context*, float row_height); ```
 
   **Фрагмент исходного примера:**
 
@@ -383,15 +383,15 @@
   nk_button_label(ctx, "button");
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:2593](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2593) · [nuklear.h:2605](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2605)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_aedf8f97e4515b68).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_aedf8f97e4515b68).
 
 - [`ui\nk_layout_row_template_end`](../../docs/core_catalog/bindings/ui.lm2#L1525)
 
-  # # nk_layout_row_template_end Marks the end of the row template ```c void nk_layout_row_template_end(struct nk_context*); ```
+  # # nk_layout_row_template_end Отмечает конец шаблона строки ```c void nk_layout_row_template_end(struct nk_context*); ```
 
   **Фрагмент исходного примера:**
 
@@ -411,15 +411,15 @@
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:2649](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2649) · [nuklear.h:2660](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2660)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f38025e5bebf887d).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_f38025e5bebf887d).
 
 - [`ui\nk_layout_row_template_push_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L1532)
 
-  # # nk_layout_row_template_push_dynamic Adds a dynamic column that dynamically grows and can go to zero if not enough space ```c void nk_layout_row_template_push_dynamic(struct nk_context*); ```
+  # # nk_layout_row_template_push_dynamic Добавляет динамический столбец, который динамически увеличивается и может обнулиться, если недостаточно места ```c void nk_layout_row_template_push_dynamic(struct nk_context*); ```
 
   **Фрагмент исходного примера:**
 
@@ -439,15 +439,15 @@
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:2607](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2607) · [nuklear.h:2619](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2619)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_96d583d0b18f9b8a).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_96d583d0b18f9b8a).
 
 - [`ui\nk_layout_row_template_push_static`](../../docs/core_catalog/bindings/ui.lm2#L6389)
 
-  # # nk_layout_row_template_push_static Adds a static column that does not grow and will always have the same size ```c void nk_layout_row_template_push_static(struct nk_context*, float width); ```
+  # # nk_layout_row_template_push_static Добавляет статический столбец, который не увеличивается и всегда будет иметь одинаковый размер ```c void nk_layout_row_template_push_static(struct nk_context*, float width); ```.
 
   **Фрагмент исходного примера:**
 
@@ -467,15 +467,15 @@
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:2635](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2635) · [nuklear.h:2647](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2647)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5e47731525dc6e69).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_5e47731525dc6e69).
 
 - [`ui\nk_layout_row_template_push_variable`](../../docs/core_catalog/bindings/ui.lm2#L6342)
 
-  # # nk_layout_row_template_push_variable Adds a variable column that dynamically grows but does not shrink below specified pixel width ```c void nk_layout_row_template_push_variable(struct nk_context*, float min_width); ```
+  # # nk_layout_row_template_push_variable Добавляет переменный столбец, который динамически увеличивается, но не сжимается ниже указанной ширины в пикселях ```c void nk_layout_row_template_push_variable(struct nk_context*, float min_width); ```
 
   **Фрагмент исходного примера:**
 
@@ -495,15 +495,15 @@
   nk_tree_pop(ctx);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:2621](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2621) · [nuklear.h:2633](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2633)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_4a052d8a50d0914a).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_4a052d8a50d0914a).
 
 - [`ui\nk_layout_set_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L6330)
 
-  Sets the currently used minimum row height.
+  Устанавливает используемую в данный момент минимальную высоту строки.
 
   **Форма вызова:**
 
@@ -511,15 +511,15 @@
   ui\nuklear\nk_layout_set_min_row_height(arg1 := input_arg1; height := input_height)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:2452](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2452) · [nuklear.h:2464](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2464)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_2b39f40fca9905e4).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_2b39f40fca9905e4).
 
 - [`ui\nk_layout_space_begin`](../../docs/core_catalog/bindings/ui.lm2#L4172)
 
-  # # nk_layout_space_begin Begins a new layouting space that allows to specify each widgets position and size. ```c void nk_layout_space_begin(struct nk_context*, enum nk_layout_format, float height, int widget_count); ```
+  # # nk_layout_space_begin Начинает новое пространство макета, которое позволяет указать положение и размер каждого виджета. ```c void nk_layout_space_begin(struct nk_context*, enum nk_layout_format, float height, int widget_count); ```
 
   **Фрагмент исходного примера:**
 
@@ -539,17 +539,17 @@
               /* display grid */
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:2662](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2662) · [nuklear.h:2676](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2676)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f3ec732a44bcf670).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_f3ec732a44bcf670).
 
 - [`ui\nk_layout_space_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1129)
 
-  # # nk_layout_space_bounds Utility function to calculate total space allocated for `nk_layout_space` ```c struct nk_rect nk_layout_space_bounds(struct nk_context*); ```
+  # # nk_layout_space_bounds Служебная function для расчета общего пространства, выделенного для `nk_layout_space` ```c struct nk_rect nk_layout_space_bounds(struct nk_context*); ```
 
-  **Результат:** `nk_rect` holding the total space allocated
+  **Результат:** `nk_rect` содержит общее выделенное пространство.
 
   **Фрагмент исходного примера:**
 
@@ -569,15 +569,15 @@
           const struct nk_color grid_color = nk_rgb(50, 50, 50);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:2705](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2705) · [nuklear.h:2718](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2718)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e36226d25a3be3ff).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e36226d25a3be3ff).
 
 - [`ui\nk_layout_space_end`](../../docs/core_catalog/bindings/ui.lm2#L1538)
 
-  # # nk_layout_space_end Marks the end of the layout space ```c void nk_layout_space_end(struct nk_context*); ```
+  # # nk_layout_space_end Отмечает конец пространства макета ```c void nk_layout_space_end(struct nk_context*); ```
 
   **Фрагмент исходного примера:**
 
@@ -597,15 +597,15 @@
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:2692](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2692) · [nuklear.h:2703](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2703)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_9371993d4c5c4296).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_9371993d4c5c4296).
 
 - [`ui\nk_layout_space_push`](../../docs/core_catalog/bindings/ui.lm2#L3798)
 
-  # # nk_layout_space_push Pushes position and size of the next widget in own coordinate space either as pixel or ratio ```c void nk_layout_space_push(struct nk_context *ctx, struct nk_rect bounds); ```
+  # # nk_layout_space_push Перемещает положение и размер следующего виджета в собственном пространстве координат либо в пикселях, либо в формате ```c void nk_layout_space_push(struct nk_context *ctx, struct nk_rect bounds); ```.
 
   **Фрагмент исходного примера:**
 
@@ -625,17 +625,17 @@
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:2678](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2678) · [nuklear.h:2690](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2690)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a9695fa654c36aa6).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_a9695fa654c36aa6).
 
 - [`ui\nk_layout_space_to_local`](../../docs/core_catalog/bindings/ui.lm2#L2228)
 
-  # # nk_layout_space_to_local Converts vector from layout space into screen space ```c struct nk_vec2 nk_layout_space_to_local(struct nk_context*, struct nk_vec2); ```
+  # # nk_layout_space_to_local Преобразует вектор из пространства макета в пространство экрана ```c struct nk_vec2 nk_layout_space_to_local(struct nk_context*, struct nk_vec2); ```
 
-  **Результат:** transformed `nk_vec2` in layout space coordinates
+  **Результат:** преобразован `nk_vec2` в координаты пространства макета
 
   **Форма вызова:**
 
@@ -643,17 +643,17 @@
   ui\nuklear\nk_layout_space_to_local(ctx := input_ctx; vec := input_vec)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:2736](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2736) · [nuklear.h:2750](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2750)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_337d25efc26bb5b1).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_337d25efc26bb5b1).
 
 - [`ui\nk_layout_space_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L2238)
 
-  # # nk_layout_space_to_screen Converts vector from nk_layout_space coordinate space into screen space ```c struct nk_vec2 nk_layout_space_to_screen(struct nk_context*, struct nk_vec2); ```
+  # # nk_layout_space_to_screen Преобразует вектор из координатного пространства nk_layout_space в экранное пространство ```c struct nk_vec2 nk_layout_space_to_screen(struct nk_context*, struct nk_vec2); ```
 
-  **Результат:** transformed `nk_vec2` in screen space coordinates
+  **Результат:** преобразован `nk_vec2` в координаты экранного пространства
 
   **Фрагмент исходного примера:**
 
@@ -673,17 +673,17 @@
   l1.x -= nodedit->scrolling.x;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:2720](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2720) · [nuklear.h:2734](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2734)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c5538d4193524ca5).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_c5538d4193524ca5).
 
 - [`ui\nk_layout_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1137)
 
-  Returns the width of the next row allocate by one of the layouting functions
+  Возвращает ширину следующей строки, выделенной одной из function макетирования.
 
-  **Результат:** `nk_rect` with both position and size of the next row
+  **Результат:** `nk_rect` с позицией и размером следующей строки
 
   **Форма вызова:**
 
@@ -691,11 +691,11 @@
   ui\nuklear\nk_layout_widget_bounds(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:2476](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2476) · [nuklear.h:2488](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2488)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b92f234577a874cc).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_b92f234577a874cc).
 
 - [`ui\nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L2963)
 
@@ -705,15 +705,15 @@
   ui\nuklear\nk_push_scissor(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4918](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4918)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f052dc2bc48cc29e).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_f052dc2bc48cc29e).
 
 - [`ui\nk_spacer`](../../docs/core_catalog/bindings/ui.lm2#L1623)
 
-  # # nk_spacer Spacer is a dummy widget that consumes space as usual but doesn't draw anything ```c void nk_spacer(struct nk_context* ); ```
+  # # nk_spacer Spacer — виджет-пустышка, который как обычно занимает место, но ничего не рисует ```c void nk_spacer(struct nk_context* ); ```
 
   **Форма вызова:**
 
@@ -721,11 +721,11 @@
   ui\nuklear\nk_spacer(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:2784](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2784) · [nuklear.h:2796](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2796)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ef408c5dbef63637).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_ef408c5dbef63637).
 
 - [`ui\nk_spacing`](../../docs/core_catalog/bindings/ui.lm2#L6521)
 
@@ -747,11 +747,11 @@
   }}
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:3335](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3335) · [overview.c:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L607)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_fe7314f11e816f4e).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_fe7314f11e816f4e).
 
 - [`ui\nk_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1055)
 
@@ -773,11 +773,11 @@
       nk_layout_row_dynamic(ctx, 25, 1);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:3327](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3327) · [overview.c:810](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L810)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f82a5e7873553b85).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_f82a5e7873553b85).
 
 - [`ui\nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L1064)
 
@@ -787,11 +787,11 @@
   ui\nuklear\nk_widget_position(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3328](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3328)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_38b1d80646c68ca9).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_38b1d80646c68ca9).
 
 - [`ui\nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L1069)
 
@@ -801,19 +801,19 @@
   ui\nuklear\nk_widget_size(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3329](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3329)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5c324c5388a17c3c).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_5c324c5388a17c3c).
 
 - [`ui\nk_window_get_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1145)
 
   # # nk_window_get_bounds
 
-  **Результат:** a rectangle with screen position and size of the currently processed window
+  **Результат:** прямоугольник с положением экрана и размером текущего обрабатываемого окна
 
-  a `nk_rect` struct with window upper left window position and size
+  структура `nk_rect` с положением и размером верхнего левого окна.
 
   **Фрагмент исходного примера:**
 
@@ -833,20 +833,19 @@
           nodedit->show_grid = !nodedit->show_grid;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:1618](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1618) · [nuklear.h:1635](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1635)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e626cb3cee8535f9).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e626cb3cee8535f9).
 
 - [`ui\nk_window_get_content_region_size`](../../docs/core_catalog/bindings/ui.lm2#L1185)
 
   # # nk_window_get_content_region_size
 
-  **Результат:** the size of the currently visible and non-clipped space inside the
-  currently processed window
+  **Результат:** размер видимого в данный момент и необрезанного пространства внутри текущего обрабатываемого окна
 
-  `nk_vec2` struct with size the visible space inside the current window
+  `nk_vec2` структура с размером видимого пространства внутри текущего окна.
 
   **Форма вызова:**
 
@@ -854,19 +853,19 @@
   ui\nuklear\nk_window_get_content_region_size(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:1796](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1796) · [nuklear.h:1814](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1814)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_cf18c435182968e4).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_cf18c435182968e4).
 
 - [`ui\nk_window_get_panel`](../../docs/core_catalog/bindings/ui.lm2#L1116)
 
   # # nk_window_get_panel
 
-  **Результат:** the underlying panel which contains all processing state of the current window.
+  **Результат:** базовая панель, которая содержит все состояние обработки текущего окна.
 
-  a pointer to window internal `nk_panel` state.
+  pointer на внутреннее состояние окна `nk_panel`.
 
   **Фрагмент исходного примера:**
 
@@ -886,19 +885,19 @@
       }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
   Источник: [nuklear.h:1712](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1712) · [nuklear.h:1731](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1731)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c526e77ab4497639).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_c526e77ab4497639).
 
 - [`ui\nk_window_get_position`](../../docs/core_catalog/bindings/ui.lm2#L1192)
 
   # # nk_window_get_position
 
-  **Результат:** the position of the currently processed window.
+  **Результат:** положение текущего обрабатываемого окна.
 
-  a `nk_vec2` struct with window upper left position
+  структура `nk_vec2` с верхним левым положением окна
 
   **Форма вызова:**
 
@@ -906,19 +905,19 @@
   ui\nuklear\nk_window_get_position(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:1637](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1637) · [nuklear.h:1654](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1654)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7b960735a66dcc12).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_7b960735a66dcc12).
 
 - [`ui\nk_window_get_size`](../../docs/core_catalog/bindings/ui.lm2#L1200)
 
   # # nk_window_get_size
 
-  **Результат:** the size with width and height of the currently processed window.
+  **Результат:** размер с шириной и высотой обрабатываемого в данный момент окна.
 
-  a `nk_vec2` struct with window width and height
+  структура `nk_vec2` с шириной и высотой окна
 
   **Форма вызова:**
 
@@ -926,15 +925,15 @@
   ui\nuklear\nk_window_get_size(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:1656](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1656) · [nuklear.h:1673](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1673)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_101be88a5c4fdcf0).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_101be88a5c4fdcf0).
 
 - [`ui\nk_window_set_bounds`](../../docs/core_catalog/bindings/ui.lm2#L5812)
 
-  # # nk_window_set_bounds Updates position and size of window with passed in name ```c void nk_window_set_bounds(struct nk_context*, const char *name, struct nk_rect bounds); ```
+  # # nk_window_set_bounds Обновляет положение и размер окна с переданным именем ```c void nk_window_set_bounds(struct nk_context*, const char *name, struct nk_rect bounds); ```.
 
   **Форма вызова:**
 
@@ -942,15 +941,15 @@
   ui\nuklear\nk_window_set_bounds(ctx := input_ctx; name := input_name; bounds := input_bounds)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:1990](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1990) · [nuklear.h:2004](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2004)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a3e72a3af5d11adc).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_a3e72a3af5d11adc).
 
 - [`ui\nk_window_set_position`](../../docs/core_catalog/bindings/ui.lm2#L3633)
 
-  # # nk_window_set_position Updates position of window with passed name ```c void nk_window_set_position(struct nk_context*, const char *name, struct nk_vec2 pos); ```
+  # # nk_window_set_position Обновляет положение окна с переданным именем ```c void nk_window_set_position(struct nk_context*, const char *name, struct nk_vec2 pos); ```.
 
   **Форма вызова:**
 
@@ -958,15 +957,15 @@
   ui\nuklear\nk_window_set_position(ctx := input_ctx; name := input_name; pos := input_pos)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:2006](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2006) · [nuklear.h:2020](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2020)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ea9cbae9607ba08c).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_ea9cbae9607ba08c).
 
 - [`ui\nk_window_set_size`](../../docs/core_catalog/bindings/ui.lm2#L3647)
 
-  # # nk_window_set_size Updates size of window with passed in name ```c void nk_window_set_size(struct nk_context*, const char *name, struct nk_vec2); ```
+  # # nk_window_set_size Обновляет размер окна с переданным именем ```c void nk_window_set_size(struct nk_context*, const char *name, struct nk_vec2); ```.
 
   **Форма вызова:**
 
@@ -974,11 +973,11 @@
   ui\nuklear\nk_window_set_size(ctx := input_ctx; name := input_name; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:2022](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2022) · [nuklear.h:2036](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2036)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_01ccb98dda8c1abc).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_01ccb98dda8c1abc).
 
 ### Видимая область и прокрутка
 
@@ -1000,11 +999,11 @@
   ui\microui\mu_check_clip(ctx := input_ctx; r := input_r)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:230](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L230)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_05763b940ffc14fe).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_05763b940ffc14fe).
 
 - [`ui\mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L464)
 
@@ -1014,11 +1013,11 @@
   ui\microui\mu_input_scroll(ctx := input_ctx; x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:242](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L242)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_02fc9a66167c1c0b).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_02fc9a66167c1c0b).
 
 - [`ui\mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L327)
 
@@ -1028,15 +1027,15 @@
   ui\microui\mu_set_clip(ctx := input_ctx; rect := input_rect)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [microui.h:249](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L249)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_237fcdcb8275707e).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_237fcdcb8275707e).
 
 - [`ui\nk_group_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4717)
 
-  # # nk_group_get_scroll Gets the scroll position of the given group. ```c void nk_group_get_scroll(struct nk_context*, const char *id, nk_uint *x_offset, nk_uint *y_offset); ```
+  # # nk_group_get_scroll Получает позицию прокрутки данной группы. ```c void nk_group_get_scroll(struct nk_context*, const char *id, nk_uint *x_offset, nk_uint *y_offset); ```
 
   **Форма вызова:**
 
@@ -1044,17 +1043,17 @@
   ui\nuklear\nk_group_get_scroll(arg1 := input_arg1; id := input_id; x_offset := input_x_offset; y_offset := input_y_offset)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:2985](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2985) · [nuklear.h:2999](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2999)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_eefeb4575f6b0fd7).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_eefeb4575f6b0fd7).
 
 - [`ui\nk_group_scrolled_begin`](../../docs/core_catalog/bindings/ui.lm2#L3818)
 
-  # # nk_group_scrolled_begin Starts a new widget group. requires a previous layouting function to specify a size. Does not keep track of scrollbar. ```c nk_bool nk_group_scrolled_begin(struct nk_context*, struct nk_scroll *off, const char *title, nk_flags); ```
+  # # nk_group_scrolled_begin Запускает новую группу виджетов. требуется предыдущая function макетирования для указания размера. Не отслеживает полосу прокрутки. ```c nk_bool nk_group_scrolled_begin(struct nk_context*, struct nk_scroll *off, const char *title, nk_flags); ```
 
-  **Результат:** `true(1)` if visible and fillable with widgets or `false(0)` otherwise
+  **Результат:** `true(1)`, если отображается и заполняется виджетами, или `false(0)` в противном случае.
 
   **Форма вызова:**
 
@@ -1062,15 +1061,15 @@
   ui\nuklear\nk_group_scrolled_begin(arg1 := input_arg1; off := input_off; title := input_title; arg4 := input_arg4)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:2953](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2953) · [nuklear.h:2970](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2970)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_81bce14f63f5e337).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_81bce14f63f5e337).
 
 - [`ui\nk_group_scrolled_end`](../../docs/core_catalog/bindings/ui.lm2#L1491)
 
-  # # nk_group_scrolled_end Ends a widget group after calling nk_group_scrolled_offset_begin or nk_group_scrolled_begin. ```c void nk_group_scrolled_end(struct nk_context*); ```
+  # # nk_group_scrolled_end Завершает группу виджетов после вызова nk_group_scrolled_offset_begin или nk_group_scrolled_begin. ```c void nk_group_scrolled_end(struct nk_context*); ```.
 
   **Форма вызова:**
 
@@ -1078,17 +1077,17 @@
   ui\nuklear\nk_group_scrolled_end(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:2972](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2972) · [nuklear.h:2983](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2983)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_45c6dd959d26dcf9).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_45c6dd959d26dcf9).
 
 - [`ui\nk_group_scrolled_offset_begin`](../../docs/core_catalog/bindings/ui.lm2#L6666)
 
-  # # nk_group_scrolled_offset_begin starts a new widget group. requires a previous layouting function to specify a size. Does not keep track of scrollbar. ```c nk_bool nk_group_scrolled_offset_begin(struct nk_context*, nk_uint *x_offset, nk_uint *y_offset, const char *title, nk_flags flags); ```
+  # # nk_group_scrolled_offset_begin запускает новую группу виджетов. требуется предыдущая function макетирования для указания размера. Не отслеживает полосу прокрутки. ```c nk_bool nk_group_scrolled_offset_begin(struct nk_context*, nk_uint *x_offset, nk_uint *y_offset, const char *title, nk_flags flags); ```
 
-  **Результат:** `true(1)` if visible and fillable with widgets or `false(0)` otherwise
+  **Результат:** `true(1)`, если отображается и заполняется виджетами, или `false(0)` в противном случае.
 
   **Форма вызова:**
 
@@ -1096,15 +1095,15 @@
   ui\nuklear\nk_group_scrolled_offset_begin(arg1 := input_arg1; x_offset := input_x_offset; y_offset := input_y_offset; title := input_title; flags := input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:2933](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2933) · [nuklear.h:2951](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2951)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f4373d9ab0a3625d).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_f4373d9ab0a3625d).
 
 - [`ui\nk_group_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L3293)
 
-  # # nk_group_set_scroll Sets the scroll position of the given group. ```c void nk_group_set_scroll(struct nk_context*, const char *id, nk_uint x_offset, nk_uint y_offset); ```
+  # # nk_group_set_scroll Устанавливает положение прокрутки данной группы. ```c void nk_group_set_scroll(struct nk_context*, const char *id, nk_uint x_offset, nk_uint y_offset); ```
 
   **Форма вызова:**
 
@@ -1112,15 +1111,15 @@
   ui\nuklear\nk_group_set_scroll(arg1 := input_arg1; id := input_id; x_offset := input_x_offset; y_offset := input_y_offset)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3001](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3001) · [nuklear.h:3015](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3015)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_441e904cfc04e35a).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_441e904cfc04e35a).
 
 - [`ui\nk_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4106)
 
-  Copies the last mouse scroll value to nuklear.
+  Копирует последнее значение прокрутки мыши в nuklear.
 
   **Форма вызова:**
 
@@ -1128,11 +1127,11 @@
   ui\nuklear\nk_input_scroll(arg1 := input_arg1; val := input_val)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:892](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L892) · [nuklear.h:906](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L906)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a5ea3929d14bdd72).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_a5ea3929d14bdd72).
 
 - [`ui\nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2389)
 
@@ -1142,11 +1141,11 @@
   ui\nuklear\nk_popup_get_scroll(arg1 := input_arg1; offset_x := input_offset_x; offset_y := input_offset_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3783](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3783)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b7b46ecc70909937).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_b7b46ecc70909937).
 
 - [`ui\nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6282)
 
@@ -1156,15 +1155,15 @@
   ui\nuklear\nk_popup_set_scroll(arg1 := input_arg1; offset_x := input_offset_x; offset_y := input_offset_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:3784](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3784)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_3a89a06565b455d3).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_3a89a06565b455d3).
 
 - [`ui\nk_window_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2402)
 
-  # # nk_window_get_scroll Gets the scroll offset for the current window
+  # # nk_window_get_scroll Получает offset прокрутки для текущего окна.
 
   **Форма вызова:**
 
@@ -1172,15 +1171,15 @@
   ui\nuklear\nk_window_get_scroll(ctx := input_ctx; offset_x := input_offset_x; offset_y := input_offset_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:1835](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1835) · [nuklear.h:1851](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1851)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_bca3f8c9d8469224).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_bca3f8c9d8469224).
 
 - [`ui\nk_window_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6295)
 
-  # # nk_window_set_scroll Sets the scroll offset for the current window
+  # # nk_window_set_scroll Устанавливает offset прокрутки для текущего окна.
 
   **Форма вызова:**
 
@@ -1188,11 +1187,11 @@
   ui\nuklear\nk_window_set_scroll(ctx := input_ctx; offset_x := input_offset_x; offset_y := input_offset_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:2053](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2053) · [nuklear.h:2069](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2069)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_493d51c4b21bc0a8).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_493d51c4b21bc0a8).
 
 <a id="example-capi_05763b940ffc14fe"></a>
 #### Шаблон вызова: `ui\mu_check_clip`

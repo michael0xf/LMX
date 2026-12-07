@@ -45,11 +45,9 @@ Red:
 
 - [`image\CreatePalette`](../../docs/core_catalog/bindings/image.lm2#L66201)
 
-  Create a palette structure with the specified number of color entries.
+  Создайте structure палитры с указанным количеством записей цвета.
 
-  **Результат:** a new SDL_Palette structure on success or NULL on failure (e.g. if
-  there wasn't enough memory); call SDL_GetError() for more
-  information.
+  **Результат:** новая structure SDL_Palette в случае успеха или NULL в случае неудачи (например, если не хватило memory); позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -57,19 +55,17 @@ Red:
   image\sdl\CreatePalette(ncolors := input_ncolors)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_pixels.h:1246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1246) · [SDL_pixels.h:1264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1264)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7dda4db35d658cee).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7dda4db35d658cee).
 
 - [`image\CreateSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L67478)
 
-  Create a palette and associate it with a surface.
+  Создайте палитру и свяжите ее с поверхностью.
 
-  **Результат:** a new SDL_Palette structure on success or NULL on failure (e.g. if
-  the surface didn't have an index format); call SDL_GetError() for
-  more information.
+  **Результат:** новая structure SDL_Palette в случае успеха или NULL в случае неудачи (например, если поверхность не имела индексного format); позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -77,15 +73,15 @@ Red:
   image\sdl\CreateSurfacePalette(surface := input_surface)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_surface.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L309) · [SDL_surface.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L338)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d04bb859fa5eb67b).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d04bb859fa5eb67b).
 
 - [`image\DestroyPalette`](../../docs/core_catalog/bindings/image.lm2#L67387)
 
-  Free a palette created with SDL_CreatePalette().
+  Освободите палитру, созданную с помощью SDL_CreatePalette().
 
   **Форма вызова:**
 
@@ -93,18 +89,17 @@ Red:
   image\sdl\DestroyPalette(palette := input_palette)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_pixels.h:1283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1283) · [SDL_pixels.h:1295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1295)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4959884ef39a8f6f).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4959884ef39a8f6f).
 
 - [`image\GetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L67485)
 
-  Get the palette used by a surface.
+  Получите палитру, используемую поверхностью.
 
-  **Результат:** a pointer to the palette used by the surface, or NULL if there is
-  no palette used.
+  **Результат:** pointer на палитру, используемую поверхностью, или NULL, если палитра не используется.
 
   **Форма вызова:**
 
@@ -112,18 +107,17 @@ Red:
   image\sdl\GetSurfacePalette(surface := input_surface)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_surface.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L363) · [SDL_surface.h:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L376)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6b04dc56627df119).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6b04dc56627df119).
 
 - [`image\SetPaletteColors`](../../docs/core_catalog/bindings/image.lm2#L66685)
 
-  Set a range of colors in a palette.
+  Установите диапазон цветов в палитре.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -131,18 +125,17 @@ Red:
   image\sdl\SetPaletteColors(palette := input_palette; colors := input_colors; firstcolor := input_firstcolor; ncolors := input_ncolors)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_pixels.h:1266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1266) · [SDL_pixels.h:1281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1281)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dc593b0ce3b0ddad).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dc593b0ce3b0ddad).
 
 - [`image\SetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L67302)
 
-  Set the palette used by a surface.
+  Установите палитру, используемую поверхностью.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -150,15 +143,15 @@ Red:
   image\sdl\SetSurfacePalette(surface := input_surface; palette := input_palette)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_surface.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L340) · [SDL_surface.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L361)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eaf1c6c6cb2a0346).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_eaf1c6c6cb2a0346).
 
 - [`image\cp_depallete_indexed_image`](../../docs/core_catalog/bindings/image.lm2#L2166)
 
-  converts paletted image into a standard RGBA image call free on cp_image_t::pix when done
+  конвертирует изображение из палитры в стандартное изображение RGBA, бесплатно вызывая cp_image_t::pix после завершения
 
   **Форма вызова:**
 
@@ -166,15 +159,15 @@ Red:
   image\cute_png\cp_depallete_indexed_image(img := input_img)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cute_png.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L185) · [cute_png.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L187)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_97f6352b0124b7f7).
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.ru.md#method-capi_97f6352b0124b7f7).
 
 - [`image\lodepng_has_palette_alpha`](../../docs/core_catalog/bindings/image.lm2#L63545)
 
-  only returns true if there is a palette and there is a value in the palette with alpha < 255. Loops through the palette to check this.
+  возвращает true только в том случае, если существует палитра и в палитре есть значение с альфа < 255. Просматривает палитру, чтобы проверить это.
 
   **Форма вызова:**
 
@@ -182,15 +175,15 @@ Red:
   image\lodepng\lodepng_has_palette_alpha(info := input_info)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lodepng.h:450](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L450) · [lodepng.h:452](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L452)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_6e0d2b2b7b32df77).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_6e0d2b2b7b32df77).
 
 - [`image\lodepng_is_palette_type`](../../docs/core_catalog/bindings/image.lm2#L63563)
 
-  has it got a palette? (only colortype 3)
+  у него есть палитра? (только цветотип 3)
 
   **Форма вызова:**
 
@@ -198,15 +191,15 @@ Red:
   image\lodepng\lodepng_is_palette_type(info := input_info)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lodepng.h:448](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L448) · [lodepng.h:449](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L449)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_e83b982bac299758).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_e83b982bac299758).
 
 - [`image\lodepng_palette_add`](../../docs/core_catalog/bindings/image.lm2#L64177)
 
-  add 1 color to the palette
+  добавить цвет 1 в палитру
 
   **Форма вызова:**
 
@@ -214,11 +207,11 @@ Red:
   image\lodepng\lodepng_palette_add(info := input_info; r := input_r; g := input_g; b := input_b; a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lodepng.h:435](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L435) · [lodepng.h:436](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L436)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_88412c455afefd04).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_88412c455afefd04).
 
 - [`image\lodepng_palette_clear`](../../docs/core_catalog/bindings/image.lm2#L64381)
 
@@ -228,11 +221,11 @@ Red:
   image\lodepng\lodepng_palette_clear(info := input_info)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lodepng.h:434](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L434)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_ac0d0dc6a5142870).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_ac0d0dc6a5142870).
 
 <a id="family-colors-layout"></a>
 ### Каналы и формат пикселя
@@ -248,10 +241,9 @@ Red:
 
 - [`image\GetMasksForPixelFormat`](../../docs/core_catalog/bindings/image.lm2#L66223)
 
-  Convert one of the enumerated pixel formats to a bpp value and RGBA masks.
+  Преобразуйте один из перечисленных format пикселей в значение bpp и mask RGBA.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -259,18 +251,17 @@ Red:
   image\sdl\GetMasksForPixelFormat(format := input_format; bpp := input_bpp; Rmask := input_Rmask; Gmask := input_Gmask; Bmask := input_Bmask; Amask := input_Amask)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_pixels.h:1187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1187) · [SDL_pixels.h:1205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1205)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_26c17346633e4a81).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_26c17346633e4a81).
 
 - [`image\GetPixelFormatDetails`](../../docs/core_catalog/bindings/image.lm2#L66074)
 
-  Create an SDL_PixelFormatDetails structure corresponding to a pixel format.
+  Создайте structure SDL_PixelFormatDetails, соответствующую format пикселей.
 
-  **Результат:** a pointer to a SDL_PixelFormatDetails structure or NULL on
-  failure; call SDL_GetError() for more information.
+  **Результат:** pointer на structure SDL_PixelFormatDetails или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -278,18 +269,17 @@ Red:
   image\sdl\GetPixelFormatDetails(format := input_format)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_pixels.h:1229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1229) · [SDL_pixels.h:1244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1244)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e495d56dd825924f).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e495d56dd825924f).
 
 - [`image\GetPixelFormatForMasks`](../../docs/core_catalog/bindings/image.lm2#L66510)
 
-  Convert a bpp value and RGBA masks to an enumerated pixel format.
+  Преобразуйте значение bpp и mask RGBA в перечислимый format пикселей.
 
-  **Результат:** the SDL_PixelFormat value corresponding to the format masks, or
-  SDL_PIXELFORMAT_UNKNOWN if there isn't a match.
+  **Результат:** значение SDL_PixelFormat, соответствующее mask format, или SDL_PIXELFORMAT_UNKNOWN, если совпадений нет.
 
   **Форма вызова:**
 
@@ -297,18 +287,17 @@ Red:
   image\sdl\GetPixelFormatForMasks(bpp := input_bpp; Rmask := input_Rmask; Gmask := input_Gmask; Bmask := input_Bmask; Amask := input_Amask)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_pixels.h:1207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1207) · [SDL_pixels.h:1227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1227)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a43aebb44abde1e0).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a43aebb44abde1e0).
 
 - [`image\GetPixelFormatName`](../../docs/core_catalog/bindings/image.lm2#L66086)
 
-  Get the human readable name of a pixel format.
+  Получите удобочитаемое имя format пикселей.
 
-  **Результат:** the human readable name of the specified pixel format or
-  "SDL_PIXELFORMAT_UNKNOWN" if the format isn't recognized.
+  **Результат:** удобочитаемое имя указанного format пикселей или "SDL_PIXELFORMAT_UNKNOWN", если format не распознается.
 
   **Форма вызова:**
 
@@ -316,11 +305,11 @@ Red:
   image\sdl\GetPixelFormatName(format := input_format)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_pixels.h:1174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1174) · [SDL_pixels.h:1185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1185)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_008137ac04619b58).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_008137ac04619b58).
 
 - [`image\lodepng_color_mode_cleanup`](../../docs/core_catalog/bindings/image.lm2#L64370)
 
@@ -330,15 +319,15 @@ Red:
   image\lodepng\lodepng_color_mode_cleanup(info := input_info)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lodepng.h:428](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L428)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_fc57ef08b0f98dba).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_fc57ef08b0f98dba).
 
 - [`image\lodepng_color_mode_copy`](../../docs/core_catalog/bindings/image.lm2#L64158)
 
-  return value is error code (0 means no error)
+  return value — это error code (0 означает отсутствие ошибки)
 
   **Форма вызова:**
 
@@ -346,15 +335,15 @@ Red:
   image\lodepng\lodepng_color_mode_copy(dest := input_dest; source := input_source)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lodepng.h:429](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L429) · [lodepng.h:430](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L430)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_18d4416629671d8e).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_18d4416629671d8e).
 
 - [`image\lodepng_color_mode_init`](../../docs/core_catalog/bindings/image.lm2#L64376)
 
-  init, cleanup and copy functions to use with this struct
+  function инициализации, очистки и копирования для использования с этой структурой
 
   **Форма вызова:**
 
@@ -362,15 +351,15 @@ Red:
   image\lodepng\lodepng_color_mode_init(info := input_info)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lodepng.h:426](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L426) · [lodepng.h:427](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L427)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_55414170957336cc).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_55414170957336cc).
 
 - [`image\lodepng_color_mode_make`](../../docs/core_catalog/bindings/image.lm2#L63671)
 
-  Makes a temporary LodePNGColorMode that does not need cleanup (no palette)
+  Создает временный LodePNGColorMode, который не требует очистки (без палитры).
 
   **Форма вызова:**
 
@@ -378,15 +367,15 @@ Red:
   image\lodepng\lodepng_color_mode_make(colortype := input_colortype; bitdepth := input_bitdepth)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lodepng.h:431](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L431) · [lodepng.h:432](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L432)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_e327dbdff60bc235).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_e327dbdff60bc235).
 
 - [`image\lodepng_get_bpp`](../../docs/core_catalog/bindings/image.lm2#L63531)
 
-  get the total amount of bits per pixel, based on colortype and bitdepth in the struct
+  получить общее количество bit на пиксель на основе типа цвета и глубины цвета в структуре
 
   **Форма вызова:**
 
@@ -394,15 +383,15 @@ Red:
   image\lodepng\lodepng_get_bpp(info := input_info)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lodepng.h:439](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L439) · [lodepng.h:440](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L440)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_40c443e47b01356f).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_40c443e47b01356f).
 
 - [`image\lodepng_get_channels`](../../docs/core_catalog/bindings/image.lm2#L63538)
 
-  get the amount of color channels used, based on colortype in the struct. If a palette is used, it counts as 1 channel.
+  получить количество используемых цветовых каналов на основе типа цвета в структуре. Если используется палитра, она считается каналом 1.
 
   **Форма вызова:**
 
@@ -410,15 +399,15 @@ Red:
   image\lodepng\lodepng_get_channels(info := input_info)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lodepng.h:441](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L441) · [lodepng.h:443](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L443)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_37cb345e892fbf98).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_37cb345e892fbf98).
 
 - [`image\lodepng_get_raw_size`](../../docs/core_catalog/bindings/image.lm2#L64361)
 
-  Returns the byte size of a raw image buffer with given width, height and color mode
+  Возвращает размер в byte buffer необработанного изображения с заданной шириной, высотой и цветовым режимом.
 
   **Форма вызова:**
 
@@ -426,11 +415,11 @@ Red:
   image\lodepng\lodepng_get_raw_size(w := input_w; h := input_h; color := input_color)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lodepng.h:461](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L461) · [lodepng.h:462](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L462)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_0038fb10a1c85897).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_0038fb10a1c85897).
 
 <a id="example-capi_40c443e47b01356f"></a>
 #### Шаблон вызова: `image\lodepng_get_bpp`
@@ -484,10 +473,9 @@ Examples:
 
 - [`image\ConvertPixels`](../../docs/core_catalog/bindings/image.lm2#L66616)
 
-  Copy a block of pixels of one format to another format.
+  Скопируйте блок пикселей одного format в другой format.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -495,18 +483,17 @@ Examples:
   image\sdl\ConvertPixels(width := input_width; height := input_height; src_format := input_src_format; src := input_src; src_pitch := input_src_pitch; dst_format := input_dst_format; dst := input_dst; dst_pitch := input_dst_pitch)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_surface.h:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1151) · [SDL_surface.h:1173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1173)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fe149d9bb052e4a7).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fe149d9bb052e4a7).
 
 - [`image\ConvertPixelsAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L66561)
 
-  Copy a block of pixels of one format and colorspace to another format and colorspace.
+  Скопируйте блок пикселей одного format и цветового пространства в другой format и цветовое пространство.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -514,18 +501,17 @@ Examples:
   image\sdl\ConvertPixelsAndColorspace(width := input_width; height := input_height; src_format := input_src_format; src_colorspace := input_src_colorspace; src_properties := input_src_properties; src := input_src; src_pitch := input_src_pitch; dst_format := input_dst_format; dst_colorspace := input_dst_colorspace; dst_properties := input_dst_properties; dst := input_dst; dst_pitch := input_dst_pitch)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_surface.h:1175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1175) · [SDL_surface.h:1206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1206)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a81003e6ab2cf3c9).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a81003e6ab2cf3c9).
 
 - [`image\ConvertSurface`](../../docs/core_catalog/bindings/image.lm2#L66742)
 
-  Copy an existing surface to a new surface of the specified format.
+  Скопируйте существующую поверхность на новую поверхность указанного format.
 
-  **Результат:** the new SDL_Surface structure that is created or NULL on failure;
-  call SDL_GetError() for more information.
+  **Результат:** новая structure SDL_Surface, которая создается, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -533,18 +519,17 @@ Examples:
   image\sdl\ConvertSurface(surface := input_surface; format := input_format)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_surface.h:1093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1093) · [SDL_surface.h:1120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1120)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ce4c5477724a807).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8ce4c5477724a807).
 
 - [`image\ConvertSurfaceAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L66763)
 
-  Copy an existing surface to a new surface of the specified format and colorspace.
+  Скопируйте существующую поверхность на новую поверхность указанного format и цветового пространства.
 
-  **Результат:** the new SDL_Surface structure that is created or NULL on failure;
-  call SDL_GetError() for more information.
+  **Результат:** новая structure SDL_Surface, которая создается, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова:**
 
@@ -552,15 +537,15 @@ Examples:
   image\sdl\ConvertSurfaceAndColorspace(surface := input_surface; format := input_format; palette := input_palette; colorspace := input_colorspace; props := input_props)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_surface.h:1122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1122) · [SDL_surface.h:1149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1149)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_283ca5c4b407141f).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_283ca5c4b407141f).
 
 - [`image\GetRGB`](../../docs/core_catalog/bindings/image.lm2#L66243)
 
-  Get RGB values from a pixel in the specified format.
+  Получите значения RGB из пикселя в указанном format.
 
   **Форма вызова:**
 
@@ -568,15 +553,15 @@ Examples:
   image\sdl\GetRGB(pixelvalue := input_pixelvalue; format := input_format; palette := input_palette; r := input_r; g := input_g; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_pixels.h:1374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1374) · [SDL_pixels.h:1400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1400)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8f68912f09d1ab75).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8f68912f09d1ab75).
 
 - [`image\GetRGBA`](../../docs/core_catalog/bindings/image.lm2#L66265)
 
-  Get RGBA values from a pixel in the specified format.
+  Получите значения RGBA из пикселя в указанном format.
 
   **Форма вызова:**
 
@@ -584,18 +569,17 @@ Examples:
   image\sdl\GetRGBA(pixelvalue := input_pixelvalue; format := input_format; palette := input_palette; r := input_r; g := input_g; b := input_b; a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_pixels.h:1402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1402) · [SDL_pixels.h:1432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1432)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_826202c117b8e394).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_826202c117b8e394).
 
 - [`image\GetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L67344)
 
-  Get the additional alpha value used in blit operations.
+  Получите дополнительное значение альфа, используемое в операциях блитирования.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -603,17 +587,17 @@ Examples:
   image\sdl\GetSurfaceAlphaMod(surface := input_surface; alpha := input_alpha)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_surface.h:906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L906) · [SDL_surface.h:921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L921)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0e652e8a40cc5f4f).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0e652e8a40cc5f4f).
 
 - [`image\MapRGB`](../../docs/core_catalog/bindings/image.lm2#L66378)
 
-  Map an RGB triple to an opaque pixel value for a given pixel format.
+  Сопоставьте тройку RGB со значением непрозрачного пикселя для данного format пикселей.
 
-  **Результат:** a pixel value.
+  **Результат:** значение пикселя.
 
   **Форма вызова:**
 
@@ -621,17 +605,17 @@ Examples:
   image\sdl\MapRGB(format := input_format; palette := input_palette; r := input_r; g := input_g; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_pixels.c:1348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_pixels.c#L1348) · [SDL_pixels.h:1297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1297)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4b8f5135dfe28497).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4b8f5135dfe28497).
 
 - [`image\MapRGBA`](../../docs/core_catalog/bindings/image.lm2#L66400)
 
-  Map an RGBA quadruple to a pixel value for a given pixel format.
+  Сопоставьте четверку RGBA со значением пикселя для данного format пикселей.
 
-  **Результат:** a pixel value.
+  **Результат:** значение пикселя.
 
   **Форма вызова:**
 
@@ -639,17 +623,17 @@ Examples:
   image\sdl\MapRGBA(format := input_format; palette := input_palette; r := input_r; g := input_g; b := input_b; a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_pixels.c:1377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_pixels.c#L1377) · [SDL_pixels.h:1335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1335)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6d3f241d5ad0b7d0).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6d3f241d5ad0b7d0).
 
 - [`image\MapSurfaceRGB`](../../docs/core_catalog/bindings/image.lm2#L66795)
 
-  Map an RGB triple to an opaque pixel value for a surface.
+  Сопоставьте тройку RGB со значением непрозрачного пикселя поверхности.
 
-  **Результат:** a pixel value.
+  **Результат:** значение пикселя.
 
   **Форма вызова:**
 
@@ -657,17 +641,17 @@ Examples:
   image\sdl\MapSurfaceRGB(surface := input_surface; r := input_r; g := input_g; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_surface.h:1590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1590) · [SDL_surface.h:1621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1621)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9e602f718773fd47).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9e602f718773fd47).
 
 - [`image\MapSurfaceRGBA`](../../docs/core_catalog/bindings/image.lm2#L66832)
 
-  Map an RGBA quadruple to a pixel value for a surface.
+  Сопоставьте четверку RGBA со значением пикселя поверхности.
 
-  **Результат:** a pixel value.
+  **Результат:** значение пикселя.
 
   **Форма вызова:**
 
@@ -675,18 +659,17 @@ Examples:
   image\sdl\MapSurfaceRGBA(surface := input_surface; r := input_r; g := input_g; b := input_b; a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_surface.h:1623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1623) · [SDL_surface.h:1655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1655)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_79d8e5a08e1d55f9).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_79d8e5a08e1d55f9).
 
 - [`image\PremultiplyAlpha`](../../docs/core_catalog/bindings/image.lm2#L66590)
 
-  Premultiply the alpha on a block of pixels.
+  Предварительно умножьте альфу на блок пикселей.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -694,18 +677,17 @@ Examples:
   image\sdl\PremultiplyAlpha(width := input_width; height := input_height; src_format := input_src_format; src := input_src; src_pitch := input_src_pitch; dst_format := input_dst_format; dst := input_dst; dst_pitch := input_dst_pitch; linear := input_linear)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_surface.h:1208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1208) · [SDL_surface.h:1232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1232)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b87bf489a29ced97).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b87bf489a29ced97).
 
 - [`image\PremultiplySurfaceAlpha`](../../docs/core_catalog/bindings/image.lm2#L66860)
 
-  Premultiply the alpha in a surface.
+  Предварительно умножьте альфу на поверхности.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -713,18 +695,17 @@ Examples:
   image\sdl\PremultiplySurfaceAlpha(surface := input_surface; linear := input_linear)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_surface.h:1234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1234) · [SDL_surface.h:1250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1250)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_04f73bf5d9c2c249).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_04f73bf5d9c2c249).
 
 - [`image\SetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L66777)
 
-  Set an additional alpha value used in blit operations.
+  Установите дополнительное значение альфа, используемое в операциях копирования.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -732,15 +713,15 @@ Examples:
   image\sdl\SetSurfaceAlphaMod(surface := input_surface; alpha := input_alpha)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_surface.h:883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L883) · [SDL_surface.h:904](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L904)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_61457c8ba6505295).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_61457c8ba6505295).
 
 - [`image\SharpYuvComputeConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L61161)
 
-  Fills in 'matrix' for the given YUVColorSpace.
+  Заполняет 'matrix' для данного YUVColorSpace.
 
   **Форма вызова:**
 
@@ -748,15 +729,15 @@ Examples:
   image\libwebp\SharpYuvComputeConversionMatrix(yuv_color_space := input_yuv_color_space; matrix := input_matrix)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sharpyuv_csp.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv_csp.h#L37) · [sharpyuv_csp.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv_csp.h#L38)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_17429466862cc877).
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_17429466862cc877).
 
 - [`image\SharpYuvConvert`](../../docs/core_catalog/bindings/image.lm2#L62179)
 
-  Converts RGB to YUV420 using a downsampling algorithm that minimizes artefacts caused by chroma subsampling. This is slower than standard downsampling (averaging of 4 UV values). Assumes that the image will be upsampled using a bilinear filter. If nearest neighbor is used instead, the upsampled image might look worse than with standard downsampling. r_ptr, g_ptr, b_ptr: pointers to the source r, g and b channels. Should point to uint8_t buffers if rgb_bit_depth is 8, or uint16_t buffers otherwise. r, g and b channels. If rgb_bit_depth is > 8, it should be a multiple of 2. r, g, and b channels. If rgb_bit_depth is > 8, it should be a multiple of 2. Note: 16 bit input is truncated to 14 bits before conversion to yuv. y_ptr, u_ptr, v_ptr: pointers to the destination y, u and v channels. Should point to uint8_t buffers if yuv_bit_depth is 8, or uint16_t buffers otherwise. y_stride, u_stride, v_stride: distance in bytes between two vertically adjacent pixels on the y, u and v channels. If yuv_bit_depth > 8, they should be multiples of 2. width, height: width and height of the image in pixels depend on the input's rgb_bit_depth. This function calls SharpYuvConvertWithOptions with a default transfer function of kSharpYuvTransferFunctionSrgb.
+  Преобразует RGB в YUV420 с использованием алгоритма понижающей дискретизации, который минимизирует артефакты, вызванные субдискретизацией цветности. Это медленнее, чем стандартная понижающая дискретизация (усреднение значений 4 UV ). Предполагается, что изображение будет подвергнуто повышению дискретизации с использованием билинейного фильтра. Если вместо этого используется ближайший сосед, изображение с повышенным разрешением может выглядеть хуже, чем при стандартном понижении разрешения. r_ptr, g_ptr, b_ptr:  pointer на исходные каналы r, g и b. Должен указывать на buffer uint8_t, если rgb_bit_depth — это 8, или на buffer uint16_t в противном случае. каналы r, g и b. Если rgb_bit_depth > 8, оно должно быть кратно 2. каналы r, g и b. Если rgb_bit_depth > 8, оно должно быть кратно 2. Примечание. Входной bit 16 усекается до bit 14 перед преобразованием в yuv. y_ptr, u_ptr, v_ptr: pointer на каналы назначения y, u и v. Должен указывать на buffer uint8_t, если yuv_bit_depth — это 8, или на buffer uint16_t в противном случае. y_stride, u_stride, v_stride: Расстояние в byte между двумя соседними по вертикали пикселями в каналах y, u и v. Если yuv_bit_depth > 8, , они должны быть кратны 2. ширина, высота: ширина и высота изображения в пикселях зависят от входного rgb_bit_depth. Эта function вызывает SharpYuvConvertWithOptions с function передачи по умолчанию kSharpYuvTransferFunctionSrgb.
 
   **Форма вызова:**
 
@@ -764,11 +745,11 @@ Examples:
   image\libwebp\SharpYuvConvert(r_ptr := input_r_ptr; g_ptr := input_g_ptr; b_ptr := input_b_ptr; rgb_step := input_rgb_step; rgb_stride := input_rgb_stride; rgb_bit_depth := input_rgb_bit_depth; y_ptr := input_y_ptr; y_stride := input_y_stride; u_ptr := input_u_ptr; u_stride := input_u_stride; v_ptr := input_v_ptr; v_stride := input_v_stride; yuv_bit_depth := input_yuv_bit_depth; width := input_width; height := input_height; yuv_matrix := input_yuv_matrix)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sharpyuv.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L113) · [sharpyuv.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L141)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_aa936809a761bd06).
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_aa936809a761bd06).
 
 - [`image\SharpYuvConvertWithOptions`](../../docs/core_catalog/bindings/image.lm2#L62219)
 
@@ -778,15 +759,15 @@ Examples:
   image\libwebp\SharpYuvConvertWithOptions(r_ptr := input_r_ptr; g_ptr := input_g_ptr; b_ptr := input_b_ptr; rgb_step := input_rgb_step; rgb_stride := input_rgb_stride; rgb_bit_depth := input_rgb_bit_depth; y_ptr := input_y_ptr; y_stride := input_y_stride; u_ptr := input_u_ptr; u_stride := input_u_stride; v_ptr := input_v_ptr; v_stride := input_v_stride; yuv_bit_depth := input_yuv_bit_depth; width := input_width; height := input_height; options := input_options)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sharpyuv.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L168)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_a3f16b6895972261).
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_a3f16b6895972261).
 
 - [`image\SharpYuvGetConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L61022)
 
-  Returns a pointer to a matrix for one of the predefined colorspaces.
+  Возвращает pointer на матрицу для одного из предопределенных цветовых пространств.
 
   **Форма вызова:**
 
@@ -794,15 +775,15 @@ Examples:
   image\libwebp\SharpYuvGetConversionMatrix(matrix_type := input_matrix_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sharpyuv_csp.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv_csp.h#L57) · [sharpyuv_csp.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv_csp.h#L58)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_5306b2a0a522c21d).
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_5306b2a0a522c21d).
 
 - [`image\SharpYuvGetVersion`](../../docs/core_catalog/bindings/image.lm2#L62882)
 
-  Returns the library's version number, packed in hexadecimal. See SHARPYUV_VERSION.
+  Возвращает номер версии библиотеки, упакованный в шестнадцатеричном формате. См. SHARPYUV_VERSION.
 
   **Форма вызова:**
 
@@ -810,15 +791,15 @@ Examples:
   image\libwebp\SharpYuvGetVersion()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [sharpyuv.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L64) · [sharpyuv.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L66)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_923c374bd2f7b612).
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_923c374bd2f7b612).
 
 - [`image\SharpYuvOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L61190)
 
-  Should always be called, to initialize a fresh SharpYuvOptions structure before modification. SharpYuvOptionsInit() must have succeeded before using the 'options' object.
+  Всегда следует вызывать для инициализации новой structure SharpYuvOptions перед изменением. Перед использованием object 'options' необходимо, чтобы функция SharpYuvOptionsInit() завершилась успешно.
 
   **Форма вызова:**
 
@@ -826,15 +807,15 @@ Examples:
   image\libwebp\SharpYuvOptionsInit(yuv_matrix := input_yuv_matrix; options := input_options)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sharpyuv.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L160) · [sharpyuv.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L163)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_59aa25eea6cdbcaa).
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_59aa25eea6cdbcaa).
 
 - [`image\SharpYuvOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L61176)
 
-  Internal, version-checked, entry point
+  Внутренняя, с проверкой версии, точка входа
 
   **Форма вызова:**
 
@@ -842,15 +823,15 @@ Examples:
   image\libwebp\SharpYuvOptionsInitInternal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sharpyuv.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L156) · [sharpyuv.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L157)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_ec3ae1364141ef06).
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_ec3ae1364141ef06).
 
 - [`image\cp_premultiply`](../../docs/core_catalog/bindings/image.lm2#L2155)
 
-  Pre-process the pixels to transform the image data to a premultiplied alpha format. Resource: http://www.essentialmath.com/GDC2015/VanVerth_Jim_DoingMathwRGB.pdf
+  Предварительно обработайте пиксели, чтобы преобразовать данные изображения в предварительно умноженный альфа-format. Ресурс: http://www.essentialmath.com/GDC2015/VanVerth_Jim_DoingMathwRGB.pdf
 
   **Форма вызова:**
 
@@ -858,15 +839,15 @@ Examples:
   image\cute_png\cp_premultiply(img := input_img)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cute_png.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L189) · [cute_png.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L191)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_1a750512c208ee2c).
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.ru.md#method-capi_1a750512c208ee2c).
 
 - [`image\lodepng_can_have_alpha`](../../docs/core_catalog/bindings/image.lm2#L63525)
 
-  Check if the given color info indicates the possibility of having non-opaque pixels in the PNG image. Returns true if the image can have translucent or invisible pixels (it still be opaque if it doesn't use such pixels). Returns false if the image can only have opaque pixels. In detail, it returns true only if it's a color type with alpha, or has a palette with non-opaque values, or if "key_defined" is true.
+  Проверьте, указывает ли данная информация о цвете на возможность наличия непрозрачных пикселей в изображении PNG. Возвращает true, если изображение может иметь полупрозрачные или невидимые пиксели (оно все равно будет непрозрачным, если такие пиксели не используются). Возвращает false, если изображение может иметь только непрозрачные пиксели. Более подробно, он возвращает true только в том случае, если это type цвета с альфа-каналом или палитра с непрозрачными значениями, или если "key_defined" имеет значение true.
 
   **Форма вызова:**
 
@@ -874,15 +855,15 @@ Examples:
   image\lodepng\lodepng_can_have_alpha(info := input_info)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lodepng.h:453](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L453) · [lodepng.h:460](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L460)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_c16e3d5f567de123).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_c16e3d5f567de123).
 
 - [`image\lodepng_convert`](../../docs/core_catalog/bindings/image.lm2#L63827)
 
-  Converts raw buffer from one color type to another color type, based on LodePNGColorMode structs to describe the input and output color type. See the reference manual at the end of this header file to see which color conversions are supported. return value = LodePNG error code (0 if all went ok, an error if the conversion isn't supported) The out buffer must have size (w * h * bpp + 7) / 8, where bpp is the bits per pixel of the output color type (lodepng_get_bpp). For < 8 bpp images, there should not be padding bits at the end of scanlines. For 16-bit per channel colors, uses big endian format like PNG does. Return value is LodePNG error code
+  Преобразует необработанный buffer из одного type цвета в другой type цвета на основе структур LodePNGColorMode для описания type входного и выходного цвета. См. справочное руководство в конце этого заголовочного файла, чтобы узнать, какие преобразования цветов поддерживаются. return value = error code LodePNG (0, если все прошло нормально, ошибка, если преобразование не поддерживается). Выходной buffer должен иметь размер (w * h * bpp + 7) / 8, , где bpp — это количество bit на пиксель выходного цветового type (lodepng_get_bpp). Для изображений < 8 bpp в конце не должно быть bit заполнения. Для 16-bit на цвет канала используется format с прямым порядком байтов, как это делает PNG. return value — это error code LodePNG.
 
   **Форма вызова:**
 
@@ -890,15 +871,15 @@ Examples:
   image\lodepng\lodepng_convert(out := input_out; in := input_in; mode_out := input_mode_out; mode_in := input_mode_in; w := input_w; h := input_h)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lodepng.h:796](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L796) · [lodepng.h:807](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L807)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_332d60c1ae3fab47).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_332d60c1ae3fab47).
 
 - [`image\lodepng_is_alpha_type`](../../docs/core_catalog/bindings/image.lm2#L63551)
 
-  has it got an alpha channel? (only colortype 2 or 6)
+  у него есть альфа-канал? (только цветотип 2 или 6)
 
   **Форма вызова:**
 
@@ -906,15 +887,15 @@ Examples:
   image\lodepng\lodepng_is_alpha_type(info := input_info)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lodepng.h:446](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L446) · [lodepng.h:447](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L447)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_30f6ba5737c95875).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_30f6ba5737c95875).
 
 - [`image\stbi_convert_iphone_png_to_rgb`](../../docs/core_catalog/bindings/image.lm2#L67994)
 
-  indicate whether we should process iphone images back to canonical format, or just pass them through "as-is"
+  указать, следует ли нам обрабатывать изображения iPhone обратно в канонический format или просто передавать их через "as-is"
 
   **Форма вызова:**
 
@@ -922,11 +903,11 @@ Examples:
   image\stb\stbi_convert_iphone_png_to_rgb(flag_true_if_should_convert := input_flag_true_if_should_convert)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_image.h:577](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L577) · [stb_image.h:579](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L579)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_0648a58f911d6bc7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_0648a58f911d6bc7).
 
 - [`image\stbi_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L70167)
 
@@ -936,11 +917,11 @@ Examples:
   image\stb\stbi_convert_wchar_to_utf8(buffer := input_buffer; bufferlen := input_bufferlen; input := input_input)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_image.h:479](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L479)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_da7cb34b0f3634d0).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_da7cb34b0f3634d0).
 
 - [`image\stbi_hdr_to_ldr_gamma`](../../docs/core_catalog/bindings/image.lm2#L67966)
 
@@ -950,11 +931,11 @@ Examples:
   image\stb\stbi_hdr_to_ldr_gamma(gamma := input_gamma)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_image.h:510](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L510)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_b1abc6016d0def3c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_b1abc6016d0def3c).
 
 - [`image\stbi_ldr_to_hdr_gamma`](../../docs/core_catalog/bindings/image.lm2#L67971)
 
@@ -964,15 +945,15 @@ Examples:
   image\stb\stbi_ldr_to_hdr_gamma(gamma := input_gamma)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_image.h:515](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L515)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_e788f47e5c5540ce).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_e788f47e5c5540ce).
 
 - [`image\stbvox_get_fragment_shader_alpha_only`](../../docs/core_catalog/bindings/image.lm2#L70238)
 
-  Returns the (currently GLSL-only) fragment shader. You can override the lighting and fogging calculations by appending data to the end of these; see the #define documentation for more information.
+  Возвращает фрагментный shader (в настоящее время только для GLSL). Вы можете переопределить расчеты освещения и запотевания, добавив данные в конец этих расчетов; дополнительную информацию см. в документации #define.
 
   **Форма вызова:**
 
@@ -980,15 +961,15 @@ Examples:
   image\stb\stbvox_get_fragment_shader_alpha_only()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [stb_voxel_render.h:520](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L520) · [stb_voxel_render.h:525](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L525)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_6e1739c7604a1c10).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_6e1739c7604a1c10).
 
 - [`image\tpng_get_rgba`](../../docs/core_catalog/bindings/image.lm2#L73416)
 
-  Returns a raw data buffer containing 32-bit RGBA data buffer. Must be freed.
+  Возвращает buffer необработанных данных, содержащий 32-битный buffer данных RGBA. Должно быть освобождено.
 
   **Форма вызова:**
 
@@ -996,11 +977,11 @@ Examples:
   image\tpng\tpng_get_rgba(rawData := input_rawData; rawSize := input_rawSize; w := input_w; h := input_h)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tpng.h:43](https://github.com/jcorks/tPNG/blob/6fed937e35b17fb888f9b14461a55641dac972be/tpng.h#L43) · [tpng.h:45](https://github.com/jcorks/tPNG/blob/6fed937e35b17fb888f9b14461a55641dac972be/tpng.h#L45)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_tpng.md#method-capi_fccffc9fb2add23b).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_tpng.ru.md#method-capi_fccffc9fb2add23b).
 
 - [`image\stbi_convert_iphone_png_to_rgb_thread`](../../docs/core_catalog/bindings/image.lm2#L67999)
 
@@ -1010,11 +991,11 @@ Examples:
   image\stb\stbi_convert_iphone_png_to_rgb_thread(flag_true_if_should_convert := input_flag_true_if_should_convert)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stb_image.h:588](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L588)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_69a41aa08169ad1b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_69a41aa08169ad1b).
 
 <a id="example-capi_fccffc9fb2add23b"></a>
 #### Шаблон вызова: `image\tpng_get_rgba`
@@ -1071,10 +1052,9 @@ Examples:
 
 - [`image\GetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L67330)
 
-  Get the color key (transparent pixel) for a surface.
+  Получите ключ цвета (прозрачный пиксель) для поверхности.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -1082,18 +1062,17 @@ Examples:
   image\sdl\GetSurfaceColorKey(surface := input_surface; key := input_key)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_surface.h:814](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L814) · [SDL_surface.h:834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L834)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e5e96ff883299726).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e5e96ff883299726).
 
 - [`image\GetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L67362)
 
-  Get the additional color value multiplied into blit operations.
+  Получите дополнительное значение цвета, умноженное на операции блитирования.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -1101,18 +1080,17 @@ Examples:
   image\sdl\GetSurfaceColorMod(surface := input_surface; r := input_r; g := input_g; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_surface.h:863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L863) · [SDL_surface.h:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L881)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6939738bc43bed99).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6939738bc43bed99).
 
 - [`image\GetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L67423)
 
-  Get the colorspace used by a surface.
+  Получите цветовое пространство, используемое поверхностью.
 
-  **Результат:** the colorspace used by the surface, or SDL_COLORSPACE_UNKNOWN if
-  the surface is NULL.
+  **Результат:** цветовое пространство, используемое поверхностью, или SDL_COLORSPACE_UNKNOWN, если поверхность — NULL.
 
   **Форма вызова:**
 
@@ -1120,18 +1098,17 @@ Examples:
   image\sdl\GetSurfaceColorspace(surface := input_surface)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_surface.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L289) · [SDL_surface.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L307)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6c3ab4c95a4639b4).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6c3ab4c95a4639b4).
 
 - [`image\SetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L66876)
 
-  Set the color key (transparent pixel) in a surface.
+  Установите цветовой ключ (прозрачный пиксель) на поверхности.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -1139,18 +1116,17 @@ Examples:
   image\sdl\SetSurfaceColorKey(surface := input_surface; enabled := input_enabled; key := input_key)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_surface.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L770) · [SDL_surface.h:795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L795)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_083bae8c26e20b08).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_083bae8c26e20b08).
 
 - [`image\SetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L66812)
 
-  Set an additional color value multiplied into blit operations.
+  Установите дополнительное значение цвета, умноженное на операции блитирования.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -1158,18 +1134,17 @@ Examples:
   image\sdl\SetSurfaceColorMod(surface := input_surface; r := input_r; g := input_g; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_surface.h:836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L836) · [SDL_surface.h:860](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L860)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e859034e21feb6a8).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e859034e21feb6a8).
 
 - [`image\SetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L66713)
 
-  Set the colorspace used by a surface.
+  Установите цветовое пространство, используемое поверхностью.
 
-  **Результат:** true on success or false on failure; call SDL_GetError() for more
-  information.
+  **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова:**
 
@@ -1177,17 +1152,17 @@ Examples:
   image\sdl\SetSurfaceColorspace(surface := input_surface; colorspace := input_colorspace)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_surface.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L268) · [SDL_surface.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L287)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aebb3ef3ec4d3d37).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_aebb3ef3ec4d3d37).
 
 - [`image\SurfaceHasColorKey`](../../docs/core_catalog/bindings/image.lm2#L67459)
 
-  Returns whether the surface has a color key.
+  Возвращает, имеет ли поверхность цветовой ключ.
 
-  **Результат:** true if the surface has a color key, false otherwise.
+  **Результат:** true, если поверхность имеет цветовой ключ, в противном случае — false.
 
   **Форма вызова:**
 
@@ -1195,11 +1170,11 @@ Examples:
   image\sdl\SurfaceHasColorKey(surface := input_surface)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [SDL_surface.h:797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L797) · [SDL_surface.h:812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L812)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3ca8508bb4e2012a).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3ca8508bb4e2012a).
 
 <a id="family-colors-statistics"></a>
 ### Состав цвета и статистика изображения
@@ -1220,15 +1195,15 @@ Examples:
   image\lodepng\lodepng_color_stats_init(stats := input_stats)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lodepng.h:897](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L897)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_9d4781193cb53721).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_9d4781193cb53721).
 
 - [`image\lodepng_compute_color_stats`](../../docs/core_catalog/bindings/image.lm2#L64197)
 
-  Get a LodePNGColorStats of the image. The stats must already have been inited. Returns error code (e.g. alloc fail) or 0 if ok.
+  Получите LodePNGColorStats изображения. Статистика уже должна быть запущена. Возвращает error code (например, сбой выделения) или 0, если все в порядке.
 
   **Форма вызова:**
 
@@ -1236,15 +1211,15 @@ Examples:
   image\lodepng\lodepng_compute_color_stats(stats := input_stats; image := input_image; w := input_w; h := input_h; mode_in := input_mode_in)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lodepng.h:899](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L899) · [lodepng.h:901](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L901)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_e1ee1c6a5ff07ba3).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_e1ee1c6a5ff07ba3).
 
 - [`image\njIsColor`](../../docs/core_catalog/bindings/image.lm2#L64800)
 
-  njIsColor: Return 1 if the most recently decoded image is a color image (RGB) or 0 if it is a grayscale image. If njDecode() failed, the result of njGetWidth() is undefined.
+  njIsColor: Возвращает 1, если последнее декодированное изображение является цветным (RGB), или 0, если это изображение в оттенках серого. Если njDecode() завершился неудачно, результат njGetWidth() не определен.
 
   **Форма вызова:**
 
@@ -1252,15 +1227,15 @@ Examples:
   image\nanojpeg\njIsColor()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [nanojpeg.c:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L148) · [nanojpeg.c:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L151)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nanojpeg.md#method-capi_782971db28315e2c).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nanojpeg.ru.md#method-capi_782971db28315e2c).
 
 - [`image\lodepng_is_greyscale_type`](../../docs/core_catalog/bindings/image.lm2#L63557)
 
-  is it a grayscale type? (only colortype 0 or 4)
+  это type оттенков серого? (только цветотип 0 или 4)
 
   **Форма вызова:**
 
@@ -1268,11 +1243,11 @@ Examples:
   image\lodepng\lodepng_is_greyscale_type(info := input_info)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lodepng.h:444](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L444) · [lodepng.h:445](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L445)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_d1be6f62220fd214).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_d1be6f62220fd214).
 
 <a id="family-colors-blend"></a>
 ### Смешивание цветов
@@ -1286,7 +1261,7 @@ Examples:
 
 - [`image\olivec_blend_color`](../../docs/core_catalog/bindings/image.lm2#L65252)
 
-  TODO: custom pixel formats Maybe we can store pixel format info in Olivec_Canvas
+  TODO: пользовательские format пикселей. Возможно, мы сможем хранить информацию о format пикселей в Olivec_Canvas.
 
   **Фрагмент исходного примера:**
 
@@ -1305,10 +1280,10 @@ Examples:
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
 
   Источник: [olive.c:527](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L527) · [olive.c:418](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L418)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_b8fc14b5872f4673).
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_b8fc14b5872f4673).
 
 [Все группы операторов](../operators.ru.md) · [Изображения](image.ru.md)

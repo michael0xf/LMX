@@ -37,7 +37,7 @@ QR можно построить из текста, бинарных данны�
 
 - [`image\code\qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/image.lm2#L1764)
 
-  Encodes the given binary data to a QR Code, returning true if successful. If the data is too long to fit in any version in the given range at the given ECC level, then false is returned.
+  Кодирует заданные двоичные данные в код QR, возвращая true в случае успеха. Если данные слишком длинные, чтобы поместиться в любую версию в заданном диапазоне на данном уровне ECC, возвращается false.
 
   **Форма вызова:**
 
@@ -45,15 +45,15 @@ QR можно построить из текста, бинарных данны�
   image\code\qrcodegen\qrcodegen_encodeBinary(dataAndTemp := input_dataAndTemp; dataLen := input_dataLen; qrcode := input_qrcode; ecl := input_ecl; minVersion := input_minVersion; maxVersion := input_maxVersion; mask := input_mask; boostEcl := input_boostEcl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [qrcodegen.c:166](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L166) · [qrcodegen.h:191](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L191)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_65187046eaffcf92).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_65187046eaffcf92).
 
 - [`image\code\qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1705)
 
-  Encodes the given segments to a QR Code, returning true if successful. If the data is too long to fit in any version at the given ECC level, then false is returned.
+  Кодирует данные сегменты в код QR, возвращая true в случае успеха. Если данные слишком длинные, чтобы поместиться в любую версию на данном уровне ECC, возвращается false.
 
   **Фрагмент исходного примера:**
 
@@ -73,15 +73,15 @@ QR можно построить из текста, бинарных данны�
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
   Источник: [qrcodegen.c:195](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L195) · [qrcodegen.h:232](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L232)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_d3a76b5635b38a20).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_d3a76b5635b38a20).
 
 - [`image\code\qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L1685)
 
-  Encodes the given segments to a QR Code, returning true if successful. If the data is too long to fit in any version in the given range at the given ECC level, then false is returned.
+  Кодирует данные сегменты в код QR, возвращая true в случае успеха. Если данные слишком длинные, чтобы поместиться в любую версию в заданном диапазоне на данном уровне ECC, возвращается false.
 
   **Форма вызова:**
 
@@ -89,15 +89,15 @@ QR можно построить из текста, бинарных данны�
   image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(segs := input_segs; len := input_len; ecl := input_ecl; minVersion := input_minVersion; maxVersion := input_maxVersion; mask := input_mask; boostEcl := input_boostEcl; tempBuffer := input_tempBuffer; qrcode := input_qrcode)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [qrcodegen.c:203](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L203) · [qrcodegen.h:267](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L267)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_7f218d1787f90060).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_7f218d1787f90060).
 
 - [`image\code\qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L1631)
 
-  Encodes the given text string to a QR Code, returning true if successful. If the data is too long to fit in any version in the given range at the given ECC level, then false is returned.
+  Кодирует данную текстовую string в код QR, возвращая true в случае успеха. Если данные слишком длинные, чтобы поместиться в любую версию в заданном диапазоне на данном уровне ECC, возвращается false.
 
   **Фрагмент исходного примера:**
 
@@ -117,15 +117,15 @@ QR можно построить из текста, бинарных данны�
   // Creates a variety of QR Codes that exercise different features of the library, and prints each one to the console.
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
   Источник: [qrcodegen.c:128](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L128) · [qrcodegen.h:150](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L150)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_8accdad006b01311).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_8accdad006b01311).
 
 - [`image\code\qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1657)
 
-  Returns a segment representing the given text string encoded in alphanumeric mode. The characters allowed are: 0 to 9, A to Z (uppercase only), space, dollar, percent, asterisk, plus, hyphen, period, slash, colon.
+  Возвращает сегмент, представляющий данную текстовую string, закодированную в буквенно-цифровом режиме. Допустимые символы: от 0 до 9, от A до Z (только заглавные буквы), пробел, доллар, процент, звездочка, плюс, дефис, точка, косая черта, двоеточие.
 
   **Фрагмент исходного примера:**
 
@@ -145,15 +145,15 @@ QR можно построить из текста, бинарных данны�
           printQr(qrcode);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
   Источник: [qrcodegen.c:924](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L924) · [qrcodegen.h:349](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L349)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_b8f00c94c4a07583).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_b8f00c94c4a07583).
 
 - [`image\code\qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L1738)
 
-  Returns a segment representing the given binary data encoded in byte mode. All input byte arrays are acceptable. Any text string can be converted to UTF-8 bytes and encoded as a byte mode segment.
+  Возвращает сегмент, представляющий заданные двоичные данные, закодированные в байтовом режиме. Все входные array byte приемлемы. Любая текстовая string может быть преобразована в UTF-8 bytes и закодирована как сегмент байтового режима.
 
   **Фрагмент исходного примера:**
 
@@ -173,15 +173,15 @@ QR можно построить из текста, бинарных данны�
   free(segBuf1);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
   Источник: [qrcodegen.c:875](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L875) · [qrcodegen.h:335](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L335)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_0fd95e0845734005).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_0fd95e0845734005).
 
 - [`image\code\qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L1778)
 
-  Returns a segment representing an Extended Channel Interpretation (ECI) designator with the given assignment value.
+  Возвращает сегмент, представляющий указатель расширенной интерпретации канала (ECI) с заданным значением назначения.
 
   **Форма вызова:**
 
@@ -189,15 +189,15 @@ QR можно построить из текста, бинарных данны�
   image\code\qrcodegen\qrcodegen_makeEci(assignVal := input_assignVal; buf := input_buf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [qrcodegen.c:958](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L958) · [qrcodegen.h:357](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L357)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_56f12dbc5a34ae1f).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_56f12dbc5a34ae1f).
 
 - [`image\code\qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L1644)
 
-  Returns a segment representing the given string of decimal digits encoded in numeric mode.
+  Возвращает сегмент, представляющий заданную string десятичных цифр, закодированную в числовом режиме.
 
   **Фрагмент исходного примера:**
 
@@ -217,11 +217,11 @@ QR можно построить из текста, бинарных данны�
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
   Источник: [qrcodegen.c:890](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L890) · [qrcodegen.h:343](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L343)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_d61d105219a1b755).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_d61d105219a1b755).
 
 <a id="purpose-modules"></a>
 ## Модули и геометрия кода
@@ -240,7 +240,7 @@ QR можно построить из текста, бинарных данны�
 
 - [`image\code\qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L1605)
 
-  Returns the number of bytes (uint8_t) needed for the data buffer of a segment containing the given number of characters using the given mode. Notes: - Returns SIZE_MAX on failure, i.e. numChars > INT16_MAX or the internal calculation of the number of needed bits exceeds INT16_MAX (i.e. 32767). - Otherwise, all valid results are in the range [0, ceil(INT16_MAX / 8)], i.e. at most 4096. - It is okay for the user to allocate more bytes for the buffer than needed. - For byte mode, numChars measures the number of bytes, not Unicode code points. - For ECI mode, numChars must be 0, and the worst-case number of bytes is returned. An actual ECI segment can have shorter data. For non-ECI modes, the result is exact.
+  Возвращает количество byte (uint8_t), необходимое для buffer данных сегмента, содержащего заданное количество символов, в данном режиме. Примечания: - В случае ошибки возвращает SIZE_MAX, т. е. numChars > INT16_MAX , или внутренний расчет количества необходимых bit превышает INT16_MAX (т. е. 32767). - В противном случае все действительные результаты находятся в диапазоне [0, ceil(INT16_MAX / 8)], i.e. не более 4096. - Пользователь может выделить для buffer больше byte, чем необходимо. - Для байтового режима numChars измеряет количество byte, а не кодовых точек Unicode. - Для В режиме ECI numChars должен быть 0, и возвращается наихудшее количество byte. Фактический сегмент ECI может иметь более короткие данные. Для режимов, отличных от ECI, результат будет точным.
 
   **Фрагмент исходного примера:**
 
@@ -260,15 +260,15 @@ QR можно построить из текста, бинарных данны�
                   qrcodegen_makeAlphanumeric(silver0, segBuf0),
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
   Источник: [qrcodegen.c:831](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L831) · [qrcodegen.h:321](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L321)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_32335b1553244aae).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_32335b1553244aae).
 
 - [`image\code\qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L1722)
 
-  Returns the color of the module (pixel) at the given coordinates, which is false for light or true for dark. The top left corner has the coordinates (x=0, y=0). If the given coordinates are out of bounds, then false (light) is returned.
+  Возвращает цвет модуля (пикселя) по заданным координатам, который является ложным для светлого или истинным для темного. В верхнем левом углу указаны координаты (x=0, y=0). Если данные координаты выходят за пределы, возвращается false (свет).
 
   **Фрагмент исходного примера:**
 
@@ -286,15 +286,15 @@ QR можно построить из текста, бинарных данны�
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
   Источник: [qrcodegen.c:761](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L761) · [qrcodegen.h:375](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L375)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_a122e965b5e2274b).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_a122e965b5e2274b).
 
 - [`image\code\qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L1589)
 
-  Returns the side length of the given QR Code, assuming that encoding succeeded. The result is in the range [21, 177]. Note that the length of the array buffer is related to the side length - every 'uint8_t qrcode[]' must have length at least qrcodegen_BUFFER_LEN_FOR_VERSION(version), which equals ceil(size^2 / 8 + 1).
+  Возвращает длину стороны заданного кода QR, предполагая, что кодирование прошло успешно. Результат находится в диапазоне [21, 177]. . Обратите внимание, что длина buffer array связана с длиной стороны: каждый 'uint8_t qrcode[]' должен иметь длину не менее qrcodegen_BUFFER_LEN_FOR_VERSION(версия), что равно ceil(size^2 / 8 + 1).
 
   **Фрагмент исходного примера:**
 
@@ -314,15 +314,15 @@ QR можно построить из текста, бинарных данны�
           }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
   Источник: [qrcodegen.c:751](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L751) · [qrcodegen.h:366](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L366)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_be22a293de9daf6d).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_be22a293de9daf6d).
 
 - [`image\code\quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L1893)
 
-  Resize the QR-code recognizer. The size of an image must be specified before codes can be analyzed.
+  Измените размер распознавателя кода QR. Размер изображения должен быть указан перед анализом кодов.
 
   **Форма вызова:**
 
@@ -330,11 +330,11 @@ QR можно построить из текста, бинарных данны�
   image\code\quirc\quirc_resize(q := input_q; w := input_w; h := input_h)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [quirc.h:39](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L39) · [quirc.h:45](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L45)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_b1a990fe277e9878).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_b1a990fe277e9878).
 
 <a id="purpose-configuration"></a>
 ## Данные и параметры
@@ -352,7 +352,7 @@ QR можно построить из текста, бинарных данны�
 
 - [`image\code\qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1569)
 
-  Tests whether the given string can be encoded as a segment in alphanumeric mode. A string is encodable iff each character is in the following set: 0 to 9, A to Z (uppercase only), space, dollar, percent, asterisk, plus, hyphen, period, slash, colon.
+  Проверяет, может ли данная string быть закодирована как сегмент в буквенно-цифровом режиме. string является кодируемой, если каждый символ находится в следующем наборе: от 0 до 9, от A до Z (только заглавные буквы), пробел, доллар, процент, звездочка, плюс, дефис, точка, косая черта, двоеточие.
 
   **Форма вызова:**
 
@@ -360,15 +360,15 @@ QR можно построить из текста, бинарных данны�
   image\code\qrcodegen\qrcodegen_isAlphanumeric(text := input_text)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [qrcodegen.c:820](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L820) · [qrcodegen.h:313](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L313)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_afdcdccab64f388a).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_afdcdccab64f388a).
 
 - [`image\code\qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L1576)
 
-  Tests whether the given string can be encoded as a segment in numeric mode. A string is encodable iff each character is in the range 0 to 9.
+  Проверяет, может ли данная string быть закодирована как сегмент в числовом режиме. string является кодируемой, если каждый символ находится в диапазоне от 0 до 9.
 
   **Форма вызова:**
 
@@ -376,15 +376,15 @@ QR можно построить из текста, бинарных данны�
   image\code\qrcodegen\qrcodegen_isNumeric(text := input_text)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [qrcodegen.c:809](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L809) · [qrcodegen.h:306](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L306)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_4768e115539dce6b).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_4768e115539dce6b).
 
 - [`image\code\quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L1910)
 
-  These functions are used to process images for QR-code recognition. quirc_begin() must first be called to obtain access to a buffer into which the input image should be placed. Optionally, the current width and height may be returned.
+  Эти function используются для обработки изображений для распознавания QR-кода. Сначала необходимо вызвать quirc_begin(), чтобы получить доступ к buffer, в который должно быть помещено входное изображение. При желании можно вернуть текущую ширину и высоту.
 
   **Форма вызова:**
 
@@ -392,15 +392,15 @@ QR можно построить из текста, бинарных данны�
   image\code\quirc\quirc_begin(q := input_q; w := input_w; h := input_h)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [quirc.h:47](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L47) · [quirc.h:56](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L56)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_03f6ef7bc55621cb).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_03f6ef7bc55621cb).
 
 - [`image\code\quirc_count`](../../docs/core_catalog/bindings/image.lm2#L1815)
 
-  Return the number of QR-codes identified in the last processed image.
+  Возвращает количество QR-кодов, идентифицированных в последнем обработанном изображении.
 
   **Форма вызова:**
 
@@ -408,15 +408,15 @@ QR можно построить из текста, бинарных данны�
   image\code\quirc\quirc_count(q := input_q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [quirc.h:158](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L158) · [quirc.h:161](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L161)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_ec93b02db9ed6c17).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_ec93b02db9ed6c17).
 
 - [`image\code\quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L1878)
 
-  Decode a QR-code, returning the payload data.
+  Декодируйте код QR, возвращая payload.
 
   **Форма вызова:**
 
@@ -424,15 +424,15 @@ QR можно построить из текста, бинарных данны�
   image\code\quirc\quirc_decode(code := input_code; data := input_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [quirc.h:167](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L167) · [quirc.h:168](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L168)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_e61edb7fe7deb593).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_e61edb7fe7deb593).
 
 - [`image\code\quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L1825)
 
-  Destroy a QR-code recognizer.
+  Уничтожьте распознаватель кода QR.
 
   **Форма вызова:**
 
@@ -440,11 +440,11 @@ QR можно построить из текста, бинарных данны�
   image\code\quirc\quirc_destroy(q := input_q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [quirc.h:36](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L36) · [quirc.h:37](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L37)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_4138438764bdc40f).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_4138438764bdc40f).
 
 - [`image\code\quirc_end`](../../docs/core_catalog/bindings/image.lm2#L1830)
 
@@ -454,15 +454,15 @@ QR можно построить из текста, бинарных данны�
   image\code\quirc\quirc_end(q := input_q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [quirc.h:57](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L57)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_8de134e55c0f39b8).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_8de134e55c0f39b8).
 
 - [`image\code\quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L1865)
 
-  Extract the QR-code specified by the given index.
+  Извлеките код QR, указанный по данному index.
 
   **Форма вызова:**
 
@@ -470,15 +470,15 @@ QR можно построить из текста, бинарных данны�
   image\code\quirc\quirc_extract(q := input_q; index := input_index; code := input_code)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [quirc.h:163](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L163) · [quirc.h:164](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L164)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_924cbcce0b44151b).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_924cbcce0b44151b).
 
 - [`image\code\quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L1840)
 
-  Flip a QR-code according to optional mirror feature of ISO 18004:2015
+  Переверните код QR в соответствии с дополнительной функцией зеркала ISO 18004:2015.
 
   **Форма вызова:**
 
@@ -486,15 +486,15 @@ QR можно построить из текста, бинарных данны�
   image\code\quirc\quirc_flip(code := input_code)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [quirc.h:171](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L171) · [quirc.h:172](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L172)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_8965102ceee75c04).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_8965102ceee75c04).
 
 - [`image\code\quirc_new`](../../docs/core_catalog/bindings/image.lm2#L1929)
 
-  Construct a new QR-code recognizer. This function will return NULL if sufficient memory could not be allocated.
+  Создайте новый распознаватель кода QR. Эта function вернет NULL, если не удалось выделить достаточно memory.
 
   **Форма вызова:**
 
@@ -502,15 +502,15 @@ QR можно построить из текста, бинарных данны�
   image\code\quirc\quirc_new()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [quirc.h:31](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L31) · [quirc.h:34](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L34)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_10f25b8a0ab13248).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_10f25b8a0ab13248).
 
 - [`image\code\quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L1851)
 
-  Return a string error message for an error code.
+  Возвращает строковое сообщение об ошибке для error code.
 
   **Форма вызова:**
 
@@ -518,15 +518,15 @@ QR можно построить из текста, бинарных данны�
   image\code\quirc\quirc_strerror(err := input_err)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [quirc.h:77](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L77) · [quirc.h:78](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L78)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_b0acb2607813b0a1).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_b0acb2607813b0a1).
 
 - [`image\code\quirc_version`](../../docs/core_catalog/bindings/image.lm2#L1920)
 
-  Obtain the library version string.
+  Получите string версии библиотеки.
 
   **Форма вызова:**
 
@@ -534,11 +534,11 @@ QR можно построить из текста, бинарных данны�
   image\code\quirc\quirc_version()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [quirc.h:28](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L28) · [quirc.h:29](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L29)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_8f7438bdf0f21bf5).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_8f7438bdf0f21bf5).
 
 <a id="example-capi_4768e115539dce6b"></a>
 ### Шаблон вызова: `image\code\qrcodegen_isNumeric`

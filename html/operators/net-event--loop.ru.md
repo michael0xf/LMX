@@ -30,7 +30,7 @@
 
 - [`net\event\poll`](../../docs/core_catalog/bindings/net.lm2#L7533)
 
-  Poll the descriptors in the poll structure The number of descriptors signalled is returned in the third argument. This is a blocking call, and it will not return until either a descriptor has been signalled or the timeout has expired. The rtnevents field in the apr_pollfd_t array will only be filled- in if the return value is APR_SUCCESS.
+  Опрос descriptor в structure опроса. Число сигнализированных descriptor возвращается в третьем argument. Это блокирующий вызов, и он не вернется до тех пор, пока не будет сигнализирован descriptor или не истечет timeout. field rtnevents в array apr_pollfd_t будет заполнено только в том случае, если return value равно APR_SUCCESS.
 
   **Форма вызова:**
 
@@ -38,15 +38,15 @@
   net\event\apr\poll(aprset := input_aprset; numsock := input_numsock; nsds := input_nsds; timeout := input_timeout)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_poll.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L284) · [apr_poll.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L300)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fbbcb3cf99ab7549).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_fbbcb3cf99ab7549).
 
 - [`net\event\poll_method_defname`](../../docs/core_catalog/bindings/net.lm2#L7676)
 
-  Return a printable representation of the default pollset method (APR_POLLSET_DEFAULT).
+  Верните печатное представление method опроса по умолчанию (APR_POLLSET_DEFAULT).
 
   **Форма вызова:**
 
@@ -54,15 +54,15 @@
   net\event\apr\poll_method_defname()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [apr_poll.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L310) · [apr_poll.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L314)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_565872ba9edffc6f).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_565872ba9edffc6f).
 
 - [`net\event\pollcb_add`](../../docs/core_catalog/bindings/net.lm2#L7502)
 
-  Add a socket or file descriptor to a pollcb If you set client_data in the descriptor, that value will be returned in the client_data field whenever this descriptor is signalled in apr_pollcb_poll(). Unlike the apr_pollset API, the descriptor is not copied, and users must retain the memory used by descriptor, as the same pointer will be returned to them from apr_pollcb_poll. Do not add the same socket or file descriptor to the same pollcb multiple times, even if the requested events differ for the different calls to apr_pollcb_add(). If the events of interest for a descriptor change, you must first remove the descriptor from the pollcb with apr_pollcb_remove(), then add it again specifying all requested events.
+  Добавьте descriptor socket или файла в pollcb. Если вы установили client_data в descriptor, это значение будет возвращаться в field client_data всякий раз, когда этот descriptor сигнализируется в apr_pollcb_poll(). В отличие от apr_pollset API, , descriptor не копируется, и пользователи должны сохранить memory, используемую descriptor, так как из apr_pollcb_poll им будет возвращен тот же pointer. Не добавляйте один и тот же descriptor socket или файла в один и тот же pollcb несколько раз, даже если запрошенные события различаются для разных вызовов apr_pollcb_add(). Если события, представляющие интерес для descriptor, изменяются, необходимо сначала удалить descriptor из pollcb с помощью apr_pollcb_remove(), а затем добавить его снова, указав все запрошенные события.
 
   **Форма вызова:**
 
@@ -70,15 +70,15 @@
   net\event\apr\pollcb_add(pollcb := input_pollcb; descriptor := input_descriptor)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_poll.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L361) · [apr_poll.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L378)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5d33fd3aa0ac3aba).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_5d33fd3aa0ac3aba).
 
 - [`net\event\pollcb_create`](../../docs/core_catalog/bindings/net.lm2#L7623)
 
-  Set up a pollcb object If flags contains APR_POLLSET_WAKEABLE, then a pollcb is created with an additional internal pipe object used for the apr_pollcb_wakeup() call. The actual size of pollcb is in that case `size` + 1. Pollcb is only supported on some platforms; the apr_pollcb_create() call will fail with APR_ENOTIMPL on platforms where it is not supported.
+  Настройка object pollcb Если flags содержит APR_POLLSET_WAKEABLE, тогда создается pollcb с дополнительным внутренним object канала, используемым для вызова apr_pollcb_wakeup(). Фактический размер pollcb в этом случае равен `size` + 1. Pollcb и поддерживается только на некоторых платформах; вызов apr_pollcb_create() завершится с ошибкой APR_ENOTIMPL на платформах, где он не поддерживается.
 
   **Форма вызова:**
 
@@ -86,15 +86,15 @@
   net\event\apr\pollcb_create(pollcb := input_pollcb; size := input_size; p := input_p; flags := input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_poll.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L319) · [apr_poll.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L333)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_848f4f22b877663a).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_848f4f22b877663a).
 
 - [`net\event\pollcb_create_ex`](../../docs/core_catalog/bindings/net.lm2#L7603)
 
-  Set up a pollcb object If flags contains APR_POLLSET_WAKEABLE, then a pollcb is created with an additional internal pipe object used for the apr_pollcb_wakeup() call. The actual size of pollcb is in that case `size` + 1. Pollcb is only supported on some platforms; the apr_pollcb_create_ex() call will fail with APR_ENOTIMPL on platforms where it is not supported.
+  Настройка object pollcb Если flags содержит APR_POLLSET_WAKEABLE, тогда создается pollcb с дополнительным внутренним object канала, используемым для вызова apr_pollcb_wakeup(). Фактический размер pollcb в этом случае равен `size` + 1. Pollcb и поддерживается только на некоторых платформах; вызов apr_pollcb_create_ex() завершится с ошибкой APR_ENOTIMPL на платформах, где он не поддерживается.
 
   **Форма вызова:**
 
@@ -102,15 +102,15 @@
   net\event\apr\pollcb_create_ex(pollcb := input_pollcb; size := input_size; p := input_p; flags := input_flags; method := input_method)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_poll.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L338) · [apr_poll.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L355)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0185c22b8fd3ccd9).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0185c22b8fd3ccd9).
 
 - [`net\event\pollcb_method_name`](../../docs/core_catalog/bindings/net.lm2#L7698)
 
-  Return a printable representation of the pollcb method.
+  Верните печатное представление method pollcb.
 
   **Форма вызова:**
 
@@ -118,15 +118,15 @@
   net\event\apr\pollcb_method_name(pollcb := input_pollcb)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_poll.h:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L433) · [apr_poll.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L437)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1cec3b7b8348c78f).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_1cec3b7b8348c78f).
 
 - [`net\event\pollcb_poll`](../../docs/core_catalog/bindings/net.lm2#L7486)
 
-  Block for activity on the descriptor(s) in a pollcb Multiple signalled conditions for the same descriptor may be reported in one or more calls to the callback function, depending on the implementation. APR_EINTR will be returned if the pollset has been created with APR_POLLSET_WAKEABLE and apr_pollcb_wakeup() has been called while waiting for activity.
+  Блокировка активности descriptor(ов) в pollcb. О нескольких сигнализированных условиях для одного и того же descriptor можно сообщить в одном или нескольких вызовах callback, в зависимости от реализации. APR_EINTR будет возвращен, если набор опросов был создан с помощью APR_POLLSET_WAKEABLE и apr_pollcb_wakeup() был вызван во время ожидания активности.
 
   **Форма вызова:**
 
@@ -134,15 +134,15 @@
   net\event\apr\pollcb_poll(pollcb := input_pollcb; timeout := input_timeout; func := input_func; baton := input_baton)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_poll.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L403) · [apr_poll.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L420)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a890da2b8f3e6d30).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a890da2b8f3e6d30).
 
 - [`net\event\pollcb_remove`](../../docs/core_catalog/bindings/net.lm2#L7511)
 
-  Remove a descriptor from a pollcb If the descriptor is not found, APR_NOTFOUND is returned. apr_pollcb_remove() cannot be used to remove a subset of requested events for a descriptor. The reqevents field in the apr_pollfd_t parameter must contain the same value when removing as when adding.
+  Удалить descriptor из pollcb. Если descriptor не найден, возвращается APR_NOTFOUND. apr_pollcb_remove() нельзя использовать для удаления подмножества запрошенных событий для descriptor. field reqevents в parameter apr_pollfd_t должно содержать то же значение при удалении, что и при добавлении.
 
   **Форма вызова:**
 
@@ -150,15 +150,15 @@
   net\event\apr\pollcb_remove(pollcb := input_pollcb; descriptor := input_descriptor)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_poll.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L380) · [apr_poll.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L389)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_612dda35d37ee29b).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_612dda35d37ee29b).
 
 - [`net\event\pollcb_wakeup`](../../docs/core_catalog/bindings/net.lm2#L7688)
 
-  Interrupt the blocked apr_pollcb_poll() call. If the pollcb was not created with APR_POLLSET_WAKEABLE the return value is APR_EINIT.
+  Прервите заблокированный вызов apr_pollcb_poll(). Если pollcb не был создан с помощью APR_POLLSET_WAKEABLE, return value — APR_EINIT.
 
   **Форма вызова:**
 
@@ -166,15 +166,15 @@
   net\event\apr\pollcb_wakeup(pollcb := input_pollcb)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_poll.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L425) · [apr_poll.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L431)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8693b60fab130aa4).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_8693b60fab130aa4).
 
 - [`net\event\pollset_add`](../../docs/core_catalog/bindings/net.lm2#L7571)
 
-  Add a socket or file descriptor to a pollset If you set client_data in the descriptor, that value will be returned in the client_data field whenever this descriptor is signalled in apr_pollset_poll(). If the pollset has been created with APR_POLLSET_THREADSAFE and thread T1 is blocked in a call to apr_pollset_poll() for this same pollset that is being modified via apr_pollset_add() in thread T2, the currently executing apr_pollset_poll() call in T1 will either: (1) automatically include the newly added descriptor in the set of descriptors it is watching or (2) return immediately with APR_EINTR. Option (1) is recommended, but option (2) is allowed for implementations where option (1) is impossible or impractical. If the pollset has been created with APR_POLLSET_NOCOPY, the apr_pollfd_t structure referenced by descriptor will not be copied and must have a lifetime at least as long as the pollset. Do not add the same socket or file descriptor to the same pollset multiple times, even if the requested events differ for the different calls to apr_pollset_add(). If the events of interest for a descriptor change, you must first remove the descriptor from the pollset with apr_pollset_remove(), then add it again specifying all requested events.
+  Добавьте descriptor socket или файла в набор опросов. Если вы установили client_data в descriptor, это значение будет возвращаться в field client_data каждый раз, когда этот descriptor сигнализируется в apr_pollset_poll(). Если набор опросов был создан с помощью APR_POLLSET_THREADSAFE и thread T1 заблокирован при вызове apr_pollset_poll() для этого же набора опросов, который модифицируется с помощью apr_pollset_add() в thread T2, текущий выполняющийся вызов apr_pollset_poll() в T1 либо: (1) автоматически включит вновь добавленный descriptor в набор просматриваемых descriptor, либо (2) немедленно вернется с APR_EINTR. Опция (1) рекомендуется, но опция (2) разрешена для реализаций, где опция (1) невозможна или непрактична. Если набор опросов был создан с помощью APR_POLLSET_NOCOPY, structure apr_pollfd_t, на которую ссылается descriptor, не будет скопирована и должна иметь lifetime, по крайней мере, такое же, как и набор опросов. Не добавляйте один и тот же descriptor socket или файла в один и тот же набор опросов несколько раз, даже если запрошенные события различаются для разных вызовов apr_pollset_add(). Если события, представляющие интерес для descriptor, изменяются, необходимо сначала удалить descriptor из набора опросов с помощью apr_pollset_remove(), а затем добавить его снова, указав все запрошенные события.
 
   **Форма вызова:**
 
@@ -182,15 +182,15 @@
   net\event\apr\pollset_add(pollset := input_pollset; descriptor := input_descriptor)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_poll.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L203) · [apr_poll.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L229)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_404ae28788c9ec88).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_404ae28788c9ec88).
 
 - [`net\event\pollset_create`](../../docs/core_catalog/bindings/net.lm2#L7666)
 
-  Set up a pollset object If flags contains APR_POLLSET_THREADSAFE, then a pollset is created on which it is safe to make concurrent calls to apr_pollset_add(), apr_pollset_remove() and apr_pollset_poll() from separate threads. This feature is only supported on some platforms; the apr_pollset_create() call will fail with APR_ENOTIMPL on platforms where it is not supported. If flags contains APR_POLLSET_WAKEABLE, then a pollset is created with an additional internal pipe object used for the apr_pollset_wakeup() call. The actual size of pollset is in that case `size` + 1. This feature is only supported on some platforms; the apr_pollset_create() call will fail with APR_ENOTIMPL on platforms where it is not supported. If flags contains APR_POLLSET_NOCOPY, then the apr_pollfd_t structures passed to apr_pollset_add() are not copied and must have a lifetime at least as long as the pollset. Some poll methods (including APR_POLLSET_KQUEUE, APR_POLLSET_PORT, and APR_POLLSET_EPOLL) do not have a fixed limit on the size of the pollset. For these methods, the size parameter controls the maximum number of descriptors that will be returned by a single call to apr_pollset_poll().
+  Настройка object набора опросов. Если flags содержит APR_POLLSET_THREADSAFE, то создается набор опросов, в котором можно безопасно выполнять одновременные вызовы apr_pollset_add(), apr_pollset_remove()  и apr_pollset_poll() из отдельных thread. Эта функция поддерживается только на некоторых платформах; вызов apr_pollset_create() завершится с ошибкой APR_ENOTIMPL на платформах, где он не поддерживается. Если flags содержит APR_POLLSET_WAKEABLE, то создается набор опросов с дополнительным внутренним object канала, используемым для вызова apr_pollset_wakeup(). Фактический размер набора опросов в этом случае равен `size` + 1. . Эта функция поддерживается только на некоторых платформах; вызов apr_pollset_create() завершится ошибкой с APR_ENOTIMPL на платформах, где он не поддерживается. Если flags содержит APR_POLLSET_NOCOPY, то structure apr_pollfd_t, переданные в apr_pollset_add(), не копируются и должны иметь lifetime, по крайней мере, такое же, как и набор опросов. Некоторые method опроса (включая APR_POLLSET_KQUEUE, APR_POLLSET_PORT,  и APR_POLLSET_EPOLL) не имеют фиксированного ограничения на размер набора опросов. Для этих method parameter size управляет максимальным количеством descriptor, которые будут возвращены одним вызовом apr_pollset_poll().
 
   **Форма вызова:**
 
@@ -198,15 +198,15 @@
   net\event\apr\pollset_create(pollset := input_pollset; size := input_size; p := input_p; flags := input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_poll.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L125) · [apr_poll.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L154)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c6f73288fc413dbb).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c6f73288fc413dbb).
 
 - [`net\event\pollset_create_ex`](../../docs/core_catalog/bindings/net.lm2#L7646)
 
-  Set up a pollset object If flags contains APR_POLLSET_THREADSAFE, then a pollset is created on which it is safe to make concurrent calls to apr_pollset_add(), apr_pollset_remove() and apr_pollset_poll() from separate threads. This feature is only supported on some platforms; the apr_pollset_create_ex() call will fail with APR_ENOTIMPL on platforms where it is not supported. If flags contains APR_POLLSET_WAKEABLE, then a pollset is created with additional internal pipe object used for the apr_pollset_wakeup() call. The actual size of pollset is in that case size + 1. This feature is only supported on some platforms; the apr_pollset_create_ex() call will fail with APR_ENOTIMPL on platforms where it is not supported. If flags contains APR_POLLSET_NOCOPY, then the apr_pollfd_t structures passed to apr_pollset_add() are not copied and must have a lifetime at least as long as the pollset. Some poll methods (including APR_POLLSET_KQUEUE, APR_POLLSET_PORT, and APR_POLLSET_EPOLL) do not have a fixed limit on the size of the pollset. For these methods, the size parameter controls the maximum number of descriptors that will be returned by a single call to apr_pollset_poll().
+  Настройка object набора опросов. Если flags содержит APR_POLLSET_THREADSAFE, то создается набор опросов, в котором можно безопасно выполнять одновременные вызовы apr_pollset_add(), apr_pollset_remove()  и apr_pollset_poll() из отдельных thread. Эта функция поддерживается только на некоторых платформах; вызов apr_pollset_create_ex() завершится с ошибкой APR_ENOTIMPL на платформах, где он не поддерживается. Если flags содержит APR_POLLSET_WAKEABLE, то создается набор опросов с дополнительным внутренним object канала, используемым для вызова apr_pollset_wakeup(). Фактический размер набора опросов в этом случае равен размеру + 1. Эта функция поддерживается только на некоторых платформах; вызов apr_pollset_create_ex() завершится ошибкой с APR_ENOTIMPL на платформах, где он не поддерживается. Если flags содержит APR_POLLSET_NOCOPY, то structure apr_pollfd_t, переданные в apr_pollset_add(), не копируются и должны иметь lifetime, по крайней мере, такое же, как и набор опросов. Некоторые method опроса (включая APR_POLLSET_KQUEUE, APR_POLLSET_PORT,  и APR_POLLSET_EPOLL) не имеют фиксированного ограничения на размер набора опросов. Для этих method parameter размера контролирует максимальное количество descriptor, которые будут возвращены одним вызовом apr_pollset_poll().
 
   **Форма вызова:**
 
@@ -214,15 +214,15 @@
   net\event\apr\pollset_create_ex(pollset := input_pollset; size := input_size; p := input_p; flags := input_flags; method := input_method)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_poll.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L159) · [apr_poll.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L191)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7543601591e1a4f9).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_7543601591e1a4f9).
 
 - [`net\event\pollset_destroy`](../../docs/core_catalog/bindings/net.lm2#L7709)
 
-  Destroy a pollset object
+  Уничтожить object опроса
 
   **Форма вызова:**
 
@@ -230,15 +230,15 @@
   net\event\apr\pollset_destroy(pollset := input_pollset)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_poll.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L197) · [apr_poll.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L201)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2943a4e815559b68).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2943a4e815559b68).
 
 - [`net\event\pollset_method_name`](../../docs/core_catalog/bindings/net.lm2#L7726)
 
-  Return a printable representation of the pollset method.
+  Возвращает печатное представление method опроса.
 
   **Форма вызова:**
 
@@ -246,15 +246,15 @@
   net\event\apr\pollset_method_name(pollset := input_pollset)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_poll.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L304) · [apr_poll.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L308)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_93bf8456bc63757f).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_93bf8456bc63757f).
 
 - [`net\event\pollset_poll`](../../docs/core_catalog/bindings/net.lm2#L7555)
 
-  Block for activity on the descriptor(s) in a pollset APR_EINTR will be returned if the pollset has been created with APR_POLLSET_WAKEABLE, apr_pollset_wakeup() has been called while waiting for activity, and there were no signalled descriptors at the time of the wakeup call. Multiple signalled conditions for the same descriptor may be reported in one or more returned apr_pollfd_t structures, depending on the implementation.
+  Блокировка активности descriptor(ов) в наборе опросов APR_EINTR будет возвращена, если набор опросов был создан с помощью APR_POLLSET_WAKEABLE, apr_pollset_wakeup() , был вызван во время ожидания активности, и во время пробуждающего вызова не было никаких сигнальных descriptor. О нескольких сигнализированных условиях для одного и того же descriptor можно сообщить в одной или нескольких возвращаемых structure apr_pollfd_t, в зависимости от реализации.
 
   **Форма вызова:**
 
@@ -262,15 +262,15 @@
   net\event\apr\pollset_poll(pollset := input_pollset; timeout := input_timeout; num := input_num; descriptors := input_descriptors)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_poll.h:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L253) · [apr_poll.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L271)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_860d9c2027098f28).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_860d9c2027098f28).
 
 - [`net\event\pollset_remove`](../../docs/core_catalog/bindings/net.lm2#L7581)
 
-  Remove a descriptor from a pollset If the descriptor is not found, APR_NOTFOUND is returned. If the pollset has been created with APR_POLLSET_THREADSAFE and thread T1 is blocked in a call to apr_pollset_poll() for this same pollset that is being modified via apr_pollset_remove() in thread T2, the currently executing apr_pollset_poll() call in T1 will either: (1) automatically exclude the newly added descriptor in the set of descriptors it is watching or (2) return immediately with APR_EINTR. Option (1) is recommended, but option (2) is allowed for implementations where option (1) is impossible or impractical. apr_pollset_remove() cannot be used to remove a subset of requested events for a descriptor. The reqevents field in the apr_pollfd_t parameter must contain the same value when removing as when adding.
+  Удаление descriptor из набора опросов. Если descriptor не найден, возвращается APR_NOTFOUND. Если набор опросов был создан с помощью APR_POLLSET_THREADSAFE и thread T1 заблокирован при вызове apr_pollset_poll() для этого же набора опросов, который модифицируется с помощью apr_pollset_remove() в thread T2, текущий выполняющийся вызов apr_pollset_poll() в T1 либо: (1) автоматически исключит вновь добавленный descriptor из набора descriptor, которые он просматривает, либо (2) немедленно вернется с APR_EINTR. Опция (1) рекомендуется, но опция (2) разрешена для реализаций, где опция (1) невозможна или непрактична. apr_pollset_remove() нельзя использовать для удаления подмножества запрошенных событий для descriptor. field reqevents в parameter apr_pollfd_t должно содержать то же значение при удалении, что и при добавлении.
 
   **Форма вызова:**
 
@@ -278,15 +278,15 @@
   net\event\apr\pollset_remove(pollset := input_pollset; descriptor := input_descriptor)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_poll.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L232) · [apr_poll.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L250)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_66ebe91fdc60e200).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_66ebe91fdc60e200).
 
 - [`net\event\pollset_wakeup`](../../docs/core_catalog/bindings/net.lm2#L7716)
 
-  Interrupt the blocked apr_pollset_poll() call. If the pollset was not created with APR_POLLSET_WAKEABLE the return value is APR_EINIT.
+  Прервите заблокированный вызов apr_pollset_poll(). Если набор опросов не был создан с помощью APR_POLLSET_WAKEABLE, return value — APR_EINIT.
 
   **Форма вызова:**
 
@@ -294,11 +294,11 @@
   net\event\apr\pollset_wakeup(pollset := input_pollset)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_poll.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L276) · [apr_poll.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L282)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e2cd60cd48fc85d7).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_e2cd60cd48fc85d7).
 
 ### Регистрация и выполнение событий
 
@@ -314,7 +314,7 @@
 
 - [`net\event\active`](../../docs/core_catalog/bindings/net.lm2#L11469)
 
-  Make an event active.
+  Сделайте событие активным.
 
   **Форма вызова:**
 
@@ -322,17 +322,17 @@
   net\event\libevent\active(ev := input_ev; res := input_res; ncalls := input_ncalls)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1276) · [event.h:1291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1291)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_aa37703d68629e10).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_aa37703d68629e10).
 
 - [`net\event\add`](../../docs/core_catalog/bindings/net.lm2#L11441)
 
-  Add an event to the set of pending events.
+  Добавьте событие в набор ожидающих событий.
 
-  **Результат:** 0 if successful, or -1 if an error occurred
+  **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
   **Форма вызова:**
 
@@ -340,17 +340,17 @@
   net\event\libevent\add(ev := input_ev; timeout := input_timeout)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1211) · [event.h:1233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1233)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2778bef8bf38c4f4).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_2778bef8bf38c4f4).
 
 - [`net\event\assign`](../../docs/core_catalog/bindings/net.lm2#L11427)
 
-  Prepare a new, already-allocated event structure to be added.
+  Подготовьте новую, уже выделенную structure событий для добавления.
 
-  **Результат:** 0 if success, or -1 on invalid arguments.
+  **Результат:** 0 в случае успеха или -1 в случае недопустимых argument.
 
   **Форма вызова:**
 
@@ -358,17 +358,17 @@
   net\event\libevent\assign(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1093) · [event.h:1132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1132)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_51b37fa35eef5070).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_51b37fa35eef5070).
 
 - [`net\event\config_avoid_method`](../../docs/core_catalog/bindings/net.lm2#L11931)
 
-  Enters an event method that should be avoided into the configuration.
+  Вводит method события, которого следует избегать в конфигурации.
 
-  **Результат:** 0 on success, -1 on failure.
+  **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
   **Форма вызова:**
 
@@ -376,15 +376,15 @@
   net\event\libevent\config_avoid_method(cfg := input_cfg; method := input_method)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L477) · [event.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L490)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_eb8d012952d41e6d).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_eb8d012952d41e6d).
 
 - [`net\event\config_free`](../../docs/core_catalog/bindings/net.lm2#L8899)
 
-  Deallocates all memory associated with an event configuration object
+  Освобождает всю memory, связанную с object конфигурации события.
 
   **Форма вызова:**
 
@@ -392,18 +392,17 @@
   net\event\libevent\config_free(cfg := input_cfg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L469) · [event.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L475)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ac141703798839e9).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_ac141703798839e9).
 
 - [`net\event\config_new`](../../docs/core_catalog/bindings/net.lm2#L13328)
 
-  Allocates a new event configuration object.
+  Выделяет новый object конфигурации событий.
 
-  **Результат:** an event_config object that can be used to store configuration, or
-  NULL if an error is encountered.
+  **Результат:** object event_config, который можно использовать для хранения конфигурации, или NULL, если возникла ошибка.
 
   **Форма вызова:**
 
@@ -411,17 +410,17 @@
   net\event\libevent\config_new()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [event.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L456) · [event.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L467)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_112cf53faa61fce1).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_112cf53faa61fce1).
 
 - [`net\event\config_require_features`](../../docs/core_catalog/bindings/net.lm2#L11985)
 
-  Enters a required event method feature that the application demands.
+  Вводит обязательную функцию method события, необходимую приложению.
 
-  **Результат:** 0 on success, -1 on failure.
+  **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
   **Форма вызова:**
 
@@ -429,15 +428,15 @@
   net\event\libevent\config_require_features(cfg := input_cfg; feature := input_feature)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L586) · [event.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L609)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5e070aac9bcbdc0f).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_5e070aac9bcbdc0f).
 
 - [`net\event\config_set_flag`](../../docs/core_catalog/bindings/net.lm2#L11998)
 
-  Sets one or more flags to configure what parts of the eventual event_base will be initialized, and how they'll work.
+  Устанавливает один или несколько flag для настройки того, какие части конечного event_base будут инициализированы и как они будут работать.
 
   **Форма вызова:**
 
@@ -445,17 +444,17 @@
   net\event\libevent\config_set_flag(cfg := input_cfg; flag := input_flag)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L611) · [event.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L618)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0caeb88ecdeb45ba).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_0caeb88ecdeb45ba).
 
 - [`net\event\config_set_max_dispatch_interval`](../../docs/core_catalog/bindings/net.lm2#L11956)
 
-  Record an interval and/or a number of callbacks after which the event base should check for new events. By default, the event base will run as many events are as activated at the highest activated priority before checking for new events. If you configure it by setting max_interval, it will check the time after each callback, and not allow more than max_interval to elapse before checking for new events. If you configure it by setting max_callbacks to a value >= 0, it will run no more than max_callbacks callbacks before checking for new events.
+  Запишите интервал и/или количество callback, после которых база событий должна проверить наличие новых событий. По умолчанию база событий будет запускать столько событий, сколько активировано с наивысшим активированным приоритетом, прежде чем проверять наличие новых событий. Если вы настроите его, установив max_interval, он будет проверять время после каждого callback и не позволит пройти более max_interval перед проверкой новых событий. Если вы настроите его, установив для max_callbacks значение >= 0, перед проверкой новых событий он будет выполнять не более callback max_callbacks.
 
-  **Результат:** 0 on success, -1 on failure.
+  **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
   **Форма вызова:**
 
@@ -463,17 +462,17 @@
   net\event\libevent\config_set_max_dispatch_interval(cfg := input_cfg; max_interval := input_max_interval; max_callbacks := input_max_callbacks; min_priority := input_min_priority)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L632) · [event.h:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L661)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f9bfeda706c15992).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_f9bfeda706c15992).
 
 - [`net\event\config_set_num_cpus_hint`](../../docs/core_catalog/bindings/net.lm2#L11971)
 
-  Records a hint for the number of CPUs in the system. This is used for tuning thread pools, etc, for optimal performance. In Libevent 2.0, it is only on Windows, and only when IOCP is in use.
+  Записывает подсказку о количестве процессоров в системе. Это используется для настройки thread pool и т. д. для достижения оптимальной производительности. В Libevent 2.0 он есть только в Windows и только тогда, когда используется IOCP.
 
-  **Результат:** 0 on success, -1 on failure.
+  **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
   **Форма вызова:**
 
@@ -481,15 +480,15 @@
   net\event\libevent\config_set_num_cpus_hint(cfg := input_cfg; cpus := input_cpus)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L620) · [event.h:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L630)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_04f0409438304710).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_04f0409438304710).
 
 - [`net\event\debug_unassign`](../../docs/core_catalog/bindings/net.lm2#L8734)
 
-  When debugging mode is enabled, informs Libevent that an event should no longer be considered as assigned. When debugging mode is not enabled, does nothing.
+  Когда режим отладки включен, сообщает Libevent, что событие больше не следует считать назначенным. Когда режим отладки не включен, ничего не делает.
 
   **Форма вызова:**
 
@@ -497,17 +496,17 @@
   net\event\libevent\debug_unassign(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L324) · [event.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L334)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_119b9432b55ba9d2).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_119b9432b55ba9d2).
 
 - [`net\event\del`](../../docs/core_catalog/bindings/net.lm2#L8724)
 
-  Remove an event from the set of monitored events.
+  Удалить событие из набора отслеживаемых событий.
 
-  **Результат:** 0 if successful, or -1 if an error occurred
+  **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
   **Форма вызова:**
 
@@ -515,15 +514,15 @@
   net\event\libevent\del(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1247) · [event.h:1259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1259)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ed45d876d0d16da8).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_ed45d876d0d16da8).
 
 - [`net\event\del_block`](../../docs/core_catalog/bindings/net.lm2#L8751)
 
-  As event_del(), but always blocks while the event's callback is running in another thread, even if the event was constructed with the EV_FINALIZE flag.
+  Аналогично event_del(), но всегда блокируется, пока callback события выполняется в другом thread, даже если событие было создано с flag EV_FINALIZE.
 
   **Форма вызова:**
 
@@ -531,15 +530,15 @@
   net\event\libevent\del_block(ev := input_ev)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1268) · [event.h:1274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1274)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_18d4867401e46262).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_18d4867401e46262).
 
 - [`net\event\del_noblock`](../../docs/core_catalog/bindings/net.lm2#L8758)
 
-  As event_del(), but never blocks while the event's callback is running in another thread, even if the event was constructed without the EV_FINALIZE flag.
+  Как event_del(), но никогда не блокируется, пока callback события выполняется в другом thread, даже если событие было создано без flag EV_FINALIZE.
 
   **Форма вызова:**
 
@@ -547,15 +546,15 @@
   net\event\libevent\del_noblock(ev := input_ev)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1261) · [event.h:1267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1267)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_bdf387f0cc5f561c).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_bdf387f0cc5f561c).
 
 - [`net\event\dispatch`](../../docs/core_catalog/bindings/net.lm2#L13357)
 
-  Loop to process events.
+  Цикл обработки событий.
 
   **Форма вызова:**
 
@@ -563,15 +562,15 @@
   net\event\libevent\dispatch()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [event.c:1818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1818) · [event_compat.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L77)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_714cab424469dae7).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_714cab424469dae7).
 
 - [`net\event\enable_debug_logging`](../../docs/core_catalog/bindings/net.lm2#L7772)
 
-  Turn on debugging logs and have them sent to the default log handler.
+  Включите журналы отладки и отправьте их обработчику журналов по умолчанию.
 
   **Форма вызова:**
 
@@ -579,15 +578,15 @@
   net\event\libevent\enable_debug_logging(which := input_which)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L760) · [event.h:775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L775)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_efc3bbd289e3c4ab).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_efc3bbd289e3c4ab).
 
 - [`net\event\enable_debug_mode`](../../docs/core_catalog/bindings/net.lm2#L13447)
 
-  Enable some relatively expensive debugging checks in Libevent that would normally be turned off. Generally, these checks cause code that would otherwise crash mysteriously to fail earlier with an assertion failure. Note that this method MUST be called before any events or event_bases have been created.
+  Включите в Libevent некоторые относительно дорогостоящие проверки отладки, которые обычно отключаются. Как правило, эти проверки приводят к тому, что код, который в противном случае загадочным образом вышел бы из строя, раньше терпит неудачу с ошибкой утверждения. Обратите внимание, что этот method необходимо вызывать до создания каких-либо событий или event_bases.
 
   **Форма вызова:**
 
@@ -595,11 +594,11 @@
   net\event\libevent\enable_debug_mode()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [event.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L301) · [event.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L322)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e9b803f2008e5ae7).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_e9b803f2008e5ae7).
 
 - [`net\event\finalize`](../../docs/core_catalog/bindings/net.lm2#L13239)
 
@@ -609,15 +608,15 @@
   net\event\libevent\finalize(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1179)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_1f6439cc0eccf628).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_1f6439cc0eccf628).
 
 - [`net\event\free`](../../docs/core_catalog/bindings/net.lm2#L8740)
 
-  Deallocate a struct event * returned by event_new().
+  Освободить событие структуры, * возвращенное функцией event_new().
 
   **Форма вызова:**
 
@@ -625,11 +624,11 @@
   net\event\libevent\free(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1134) · [event.h:1141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1141)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_bc8d1f5cbcad48ff).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_bc8d1f5cbcad48ff).
 
 - [`net\event\free_finalize`](../../docs/core_catalog/bindings/net.lm2#L13246)
 
@@ -639,15 +638,15 @@
   net\event\libevent\free_finalize(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1181)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_746a868276127e3e).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_746a868276127e3e).
 
 - [`net\event\get_assignment`](../../docs/core_catalog/bindings/net.lm2#L9598)
 
-  Extract _all_ of arguments given to construct a given event. The event_base is copied into *base_out, the fd is copied into *fd_out, and so on.
+  Извлеките _all_ argument, данных для создания данного события. event_base копируется в *base_out, fd копируется в *fd_out и так далее.
 
   **Форма вызова:**
 
@@ -655,15 +654,15 @@
   net\event\libevent\get_assignment(event := input_event; base_out := input_base_out; fd_out := input_fd_out; events_out := input_events_out; callback_out := input_callback_out; arg_out := input_arg_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1379) · [event.h:1387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1387)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b312bc72d410bb17).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_b312bc72d410bb17).
 
 - [`net\event\get_base`](../../docs/core_catalog/bindings/net.lm2#L8040)
 
-  Get the event_base associated with an event.
+  Получите event_base, связанный с событием.
 
   **Форма вызова:**
 
@@ -671,15 +670,15 @@
   net\event\libevent\get_base(ev := input_ev)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1348) · [event.h:1352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1352)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_876d5ec66524be9a).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_876d5ec66524be9a).
 
 - [`net\event\get_callback`](../../docs/core_catalog/bindings/net.lm2#L8020)
 
-  Return the callback assigned to an event.
+  Верните callback, назначенный событию.
 
   **Форма вызова:**
 
@@ -687,15 +686,15 @@
   net\event\libevent\get_callback(ev := input_ev)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1360) · [event.h:1364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1364)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2754c559ffe777be).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_2754c559ffe777be).
 
 - [`net\event\get_callback_arg`](../../docs/core_catalog/bindings/net.lm2#L8077)
 
-  Return the callback argument assigned to an event.
+  Верните argument callback, назначенный событию.
 
   **Форма вызова:**
 
@@ -703,15 +702,15 @@
   net\event\libevent\get_callback_arg(ev := input_ev)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1366) · [event.h:1370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1370)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_af6efc3fea85cb56).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_af6efc3fea85cb56).
 
 - [`net\event\get_events`](../../docs/core_catalog/bindings/net.lm2#L8050)
 
-  Return the events (EV_READ, EV_WRITE, etc) assigned to an event.
+  Возвращает события (EV_READ, EV_WRITE, etc), назначенные событию.
 
   **Форма вызова:**
 
@@ -719,15 +718,15 @@
   net\event\libevent\get_events(ev := input_ev)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1354) · [event.h:1358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1358)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_04636c34fce4a57e).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_04636c34fce4a57e).
 
 - [`net\event\get_fd`](../../docs/core_catalog/bindings/net.lm2#L8030)
 
-  Get the socket or signal assigned to an event, or -1 if the event has no socket.
+  Получите socket или сигнал, назначенный событию, или -1, если у события нет socket.
 
   **Форма вызова:**
 
@@ -735,15 +734,15 @@
   net\event\libevent\get_fd(ev := input_ev)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1341) · [event.h:1346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1346)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_02b8e224202ffb03).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_02b8e224202ffb03).
 
 - [`net\event\get_method`](../../docs/core_catalog/bindings/net.lm2#L13265)
 
-  Get the kernel event notification mechanism used by Libevent.
+  Получите механизм уведомления о событиях ядра, используемый Libevent.
 
   **Форма вызова:**
 
@@ -751,15 +750,15 @@
   net\event\libevent\get_method()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [event.c:3481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L3481) · [event_compat.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L151)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8de02d7f0609a3eb).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_8de02d7f0609a3eb).
 
 - [`net\event\get_priority`](../../docs/core_catalog/bindings/net.lm2#L8060)
 
-  Return the priority of an event.
+  Возвращает приоритет события.
 
   **Форма вызова:**
 
@@ -767,15 +766,15 @@
   net\event\libevent\get_priority(ev := input_ev)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1372) · [event.h:1377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1377)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_eedf035434ef784a).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_eedf035434ef784a).
 
 - [`net\event\get_struct_event_size`](../../docs/core_catalog/bindings/net.lm2#L13437)
 
-  Return the size of struct event that the Libevent library was compiled with.
+  Возвращает размер события структуры, с которым была скомпилирована библиотека Libevent.
 
   **Форма вызова:**
 
@@ -783,19 +782,18 @@
   net\event\libevent\get_struct_event_size()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [event.h:1391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1391) · [event.h:1405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1405)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ccce22e58de3d749).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_ccce22e58de3d749).
 
 - [`net\event\get_supported_methods`](../../docs/core_catalog/bindings/net.lm2#L13283)
 
-  Gets all event notification mechanisms supported by Libevent.
+  Получает все механизмы уведомления о событиях, поддерживаемые Libevent.
 
-  **Результат:** an array with pointers to the names of support methods.
-  The end of the array is indicated by a NULL pointer.  If an
-  error is encountered NULL is returned.
+  **Результат:** array с pointer на имена method поддержки.
+  Конец array обозначается pointer NULL.  При возникновении ошибки возвращается NULL.
 
   **Форма вызова:**
 
@@ -803,17 +801,17 @@
   net\event\libevent\get_supported_methods()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [event.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L384) · [event.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L397)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_565dea319d22dc70).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_565dea319d22dc70).
 
 - [`net\event\get_version`](../../docs/core_catalog/bindings/net.lm2#L13272)
 
-  Get the Libevent version.
+  Получите версию Libevent.
 
-  **Результат:** a string containing the version number of Libevent
+  **Результат:** string, содержащая номер версии Libevent
 
   **Форма вызова:**
 
@@ -821,15 +819,15 @@
   net\event\libevent\get_version()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [event.c:3467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L3467) · [event.h:1407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1407)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_282483f696452efa).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_282483f696452efa).
 
 - [`net\event\get_version_number`](../../docs/core_catalog/bindings/net.lm2#L13256)
 
-  Return a numeric representation of Libevent's version.
+  Возвращает числовое представление версии Либевента.
 
   **Форма вызова:**
 
@@ -837,15 +835,15 @@
   net\event\libevent\get_version_number()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [event.h:1419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1419) · [event.h:1431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1431)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b2418429c3610cc0).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_b2418429c3610cc0).
 
 - [`net\event\init`](../../docs/core_catalog/bindings/net.lm2#L13318)
 
-  Initialize the event API.
+  Инициализируйте событие API.
 
   **Форма вызова:**
 
@@ -853,18 +851,17 @@
   net\event\libevent\init()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [event_compat.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L61) · [event_compat.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L75)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_69f3cf2b2df44ac0).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_69f3cf2b2df44ac0).
 
 - [`net\event\initialized`](../../docs/core_catalog/bindings/net.lm2#L8067)
 
-  Test if an event structure might be initialized.
+  Проверьте, может ли быть инициализирована structure событий.
 
-  **Результат:** 1 if the structure might be initialized, or 0 if it has not been
-  initialized
+  **Результат:** 1, если structure может быть инициализирована, или 0, если она не была инициализирована.
 
   **Форма вызова:**
 
@@ -872,15 +869,15 @@
   net\event\libevent\initialized(ev := input_ev)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1318) · [event.h:1334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1334)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9ac9ba8148ed8528).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_9ac9ba8148ed8528).
 
 - [`net\event\loop`](../../docs/core_catalog/bindings/net.lm2#L9258)
 
-  Handle events.
+  Обрабатывать события.
 
   **Форма вызова:**
 
@@ -888,15 +885,15 @@
   net\event\libevent\loop(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.c:1928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1928) · [event_compat.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L91)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b78a67b32c0d5076).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_b78a67b32c0d5076).
 
 - [`net\event\loopbreak`](../../docs/core_catalog/bindings/net.lm2#L13418)
 
-  Abort the active event_loop() immediately.
+  Немедленно прервите активную функцию event_loop().
 
   **Форма вызова:**
 
@@ -904,15 +901,15 @@
   net\event\libevent\loopbreak()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [event_compat.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L122) · [event_compat.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L135)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c53d66998a1b17a8).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_c53d66998a1b17a8).
 
 - [`net\event\loopexit`](../../docs/core_catalog/bindings/net.lm2#L8247)
 
-  Exit the event loop after the specified time.
+  Выйдите из event loop по истечении указанного времени.
 
   **Форма вызова:**
 
@@ -920,18 +917,17 @@
   net\event\libevent\loopexit(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event_compat.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L106) · [event_compat.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L119)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3431ed0ada413295).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_3431ed0ada413295).
 
 - [`net\event\new`](../../docs/core_catalog/bindings/net.lm2#L11553)
 
-  Allocate and assign a new event structure, ready to be added.
+  Выделите и назначьте новую structure событий, готовую к добавлению.
 
-  **Результат:** a newly allocated struct event that must later be freed with
-  event_free() or NULL if an error occurred.
+  **Результат:** вновь выделенное событие структуры, которое позже должно быть освобождено с помощью event_free() или NULL, если произошла ошибка.
 
   **Форма вызова:**
 
@@ -939,15 +935,15 @@
   net\event\libevent\new(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1041) · [event.h:1090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1090)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_accc9cbe27e2fbae).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_accc9cbe27e2fbae).
 
 - [`net\event\once`](../../docs/core_catalog/bindings/net.lm2#L9341)
 
-  Schedule a one-time event to occur.
+  Запланируйте одноразовое событие.
 
   **Форма вызова:**
 
@@ -955,18 +951,17 @@
   net\event\libevent\once(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.c:2054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L2054) · [event_compat.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L137)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f3a71d0a07fff951).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_f3a71d0a07fff951).
 
 - [`net\event\pending`](../../docs/core_catalog/bindings/net.lm2#L9616)
 
-  Checks if a specific event is pending or scheduled.
+  Проверяет, ожидается ли определенное событие или запланировано.
 
-  **Результат:** true if the event is pending on any of the events in 'what', (that
-  is to say, it has been added), or 0 if the event is not added.
+  **Результат:** true, если событие ожидает какого-либо события в 'what' (то есть оно было добавлено) или 0, если событие не добавлено.
 
   **Форма вызова:**
 
@@ -974,15 +969,15 @@
   net\event\libevent\pending(ev := input_ev; events := input_events; tv := input_tv)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1293) · [event.h:1307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1307)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3d029b55a8ce4e45).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_3d029b55a8ce4e45).
 
 - [`net\event\priority_init`](../../docs/core_catalog/bindings/net.lm2#L9264)
 
-  Set the number of different event priorities.
+  Установите количество различных приоритетов событий.
 
   **Форма вызова:**
 
@@ -990,17 +985,17 @@
   net\event\libevent\priority_init(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event_compat.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L164) · [event_compat.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L174)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_fce1877ea7d570ea).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_fce1877ea7d570ea).
 
 - [`net\event\priority_set`](../../docs/core_catalog/bindings/net.lm2#L11455)
 
-  Assign a priority to an event.
+  Назначьте приоритет событию.
 
-  **Результат:** 0 if successful, or -1 if an error occurred
+  **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
   **Форма вызова:**
 
@@ -1008,17 +1003,17 @@
   net\event\libevent\priority_set(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.c:2364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L2364) · [event.h:1481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1481)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b4a6eecfbab6efc9).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_b4a6eecfbab6efc9).
 
 - [`net\event\reinit`](../../docs/core_catalog/bindings/net.lm2#L8878)
 
-  Reinitialize the event base after a fork
+  Повторная инициализация базы событий после разветвления
 
-  **Результат:** 0 if successful, or -1 if some events could not be re-added.
+  **Результат:** 0 в случае успеха или -1, если некоторые события не удалось добавить повторно.
 
   **Форма вызова:**
 
@@ -1026,18 +1021,17 @@
   net\event\libevent\reinit(base := input_base)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.c:979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L979) · [event.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L346)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_98430fd82ca93f36).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_98430fd82ca93f36).
 
 - [`net\event\self_cbarg`](../../docs/core_catalog/bindings/net.lm2#L13428)
 
-  Return a value used to specify that the event itself must be used as the callback argument.
+  Возвращает значение, используемое для указания того, что само событие должно использоваться в качестве argument callback.
 
-  **Результат:** a value to be passed as the callback argument to event_new() or
-  event_assign().
+  **Результат:** значение, которое будет передано в качестве argument callback в event_new() или event_assign().
 
   **Форма вызова:**
 
@@ -1045,15 +1039,15 @@
   net\event\libevent\self_cbarg()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [event.h:1016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1016) · [event.h:1039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1039)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0c0a9029fd0d6ad0).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_0c0a9029fd0d6ad0).
 
 - [`net\event\set`](../../docs/core_catalog/bindings/net.lm2#L11405)
 
-  Prepare an event structure to be added.
+  Подготовьте structure события для добавления.
 
   **Форма вызова:**
 
@@ -1061,15 +1055,15 @@
   net\event\libevent\set(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event_compat.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L176) · [event_compat.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L184)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f3df4d48eb089c26).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_f3df4d48eb089c26).
 
 - [`net\event\set_fatal_callback`](../../docs/core_catalog/bindings/net.lm2#L7793)
 
-  Override Libevent's behavior in the event of a fatal internal error.
+  Переопределить поведение Libevent в случае фатальной внутренней ошибки.
 
   **Форма вызова:**
 
@@ -1077,15 +1071,15 @@
   net\event\libevent\set_fatal_callback(cb := input_cb)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L742) · [event.h:755](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L755)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_13e00eb557254393).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_13e00eb557254393).
 
 - [`net\event\set_log_callback`](../../docs/core_catalog/bindings/net.lm2#L7805)
 
-  Redirect Libevent's log messages.
+  Перенаправить сообщения журнала Libevent.
 
   **Форма вызова:**
 
@@ -1093,15 +1087,15 @@
   net\event\libevent\set_log_callback(cb := input_cb)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L722) · [event.h:733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L733)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5140adb135a0dd90).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_5140adb135a0dd90).
 
 - [`net\event\set_mem_functions`](../../docs/core_catalog/bindings/net.lm2#L12960)
 
-  Override the functions that Libevent uses for memory management.
+  Переопределить function, которые Libevent использует для управления memory.
 
   **Форма вызова:**
 
@@ -1109,15 +1103,15 @@
   net\event\libevent\set_mem_functions(malloc_fn := input_malloc_fn; realloc_fn := input_realloc_fn; free_fn := input_free_fn)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1516) · [event.h:1539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1539)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3581fd1e57f8cde2).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_3581fd1e57f8cde2).
 
 - [`net\event\libevent_global_shutdown`](../../docs/core_catalog/bindings/net.lm2#L13479)
 
-  Release up all globally-allocated resources allocated by Libevent.
+  Освободите все глобально распределенные ресурсы, выделенные Libevent.
 
   **Форма вызова:**
 
@@ -1125,11 +1119,11 @@
   net\event\libevent\libevent_global_shutdown()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [event.h:1651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1651) · [event.h:1666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1666)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_713545821f884f86).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_713545821f884f86).
 
 ### База и цикл событий
 
@@ -1143,7 +1137,7 @@
 
 - [`net\event\base_active_by_fd`](../../docs/core_catalog/bindings/net.lm2#L11567)
 
-  Activates all pending events for the given fd and event mask.
+  Активирует все ожидающие события для данного fd и mask событий.
 
   **Форма вызова:**
 
@@ -1151,18 +1145,17 @@
   net\event\libevent\base_active_by_fd(base := input_base; fd := input_fd; events := input_events)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1562) · [event.h:1573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1573)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_cfa23c3fd857adaf).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_cfa23c3fd857adaf).
 
 - [`net\event\base_dispatch`](../../docs/core_catalog/bindings/net.lm2#L8777)
 
-  Event dispatching loop
+  Цикл диспетчеризации событий
 
-  **Результат:** 0 if successful, -1 if an error occurred, or 1 if we exited because
-  no events were pending or active.
+  **Результат:** 0 в случае успеха, -1, если произошла ошибка, или 1, если мы вышли из-за отсутствия ожидающих или активных событий.
 
   **Форма вызова:**
 
@@ -1170,15 +1163,15 @@
   net\event\libevent\base_dispatch(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L359) · [event.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L373)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_32409816402c5b1f).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_32409816402c5b1f).
 
 - [`net\event\base_dump_events`](../../docs/core_catalog/bindings/net.lm2#L11887)
 
-  Writes a human-readable description of all inserted and/or active events to a provided stdio stream.
+  Записывает удобочитаемое описание всех вставленных и/или активных событий в предоставленный stream stdio.
 
   **Форма вызова:**
 
@@ -1186,18 +1179,17 @@
   net\event\libevent\base_dump_events(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1548) · [event.h:1559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1559)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c84316023cb6570f).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_c84316023cb6570f).
 
 - [`net\event\base_foreach_event`](../../docs/core_catalog/bindings/net.lm2#L11533)
 
-  Iterate over all added or active events events in an event loop, and invoke a given callback on each one.
+  Перебирайте все добавленные или активные события в event loop и вызывайте заданный callback для каждого из них.
 
-  **Результат:** 0 if we iterated over every event, or the value returned by the
-  callback function if the loop exited early.
+  **Результат:** 0, если мы перебирали каждое событие, или значение, возвращаемое callback, если цикл завершился досрочно.
 
   **Форма вызова:**
 
@@ -1205,15 +1197,15 @@
   net\event\libevent\base_foreach_event(base := input_base; fn := input_fn; arg := input_arg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1592) · [event.h:1618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1618)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_16e4f7480de8b912).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_16e4f7480de8b912).
 
 - [`net\event\base_free`](../../docs/core_catalog/bindings/net.lm2#L8814)
 
-  Deallocate all memory associated with an event_base, and free the base.
+  Освободите всю memory, связанную с event_base, и освободите базу.
 
   **Форма вызова:**
 
@@ -1221,15 +1213,15 @@
   net\event\libevent\base_free(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L680) · [event.h:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L692)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4a48b24cff169686).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_4a48b24cff169686).
 
 - [`net\event\base_free_nofinalize`](../../docs/core_catalog/bindings/net.lm2#L8820)
 
-  As event_base_free, but do not run finalizers.
+  Как event_base_free, но не запускать финализаторы.
 
   **Форма вызова:**
 
@@ -1237,15 +1229,15 @@
   net\event\libevent\base_free_nofinalize(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L694) · [event.h:698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L698)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_09bd217470e59479).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_09bd217470e59479).
 
 - [`net\event\base_get_features`](../../docs/core_catalog/bindings/net.lm2#L8100)
 
-  Return a bitmask of the features implemented by an event base. This will be a bitwise OR of one or more of the values of event_method_feature
+  Возвращает bitmask функций, реализованных базой событий. Это будет побитовое OR одного или нескольких значений event_method_feature.
 
   **Форма вызова:**
 
@@ -1253,17 +1245,17 @@
   net\event\libevent\base_get_features(base := input_base)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L576) · [event.h:584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L584)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_92c9cde96a6fb1d2).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_92c9cde96a6fb1d2).
 
 - [`net\event\base_get_max_events`](../../docs/core_catalog/bindings/net.lm2#L11917)
 
-  Get the maximum number of events in a given event_base as specified in the flags.
+  Получите максимальное количество событий в заданном event_base, как указано в flag.
 
-  **Результат:** the number of events specified in the flags
+  **Результат:** количество событий, указанное во flag
 
   **Форма вызова:**
 
@@ -1271,17 +1263,17 @@
   net\event\libevent\base_get_max_events(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L443) · [event.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L454)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2b7b0bbd45a3ad46).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_2b7b0bbd45a3ad46).
 
 - [`net\event\base_get_method`](../../docs/core_catalog/bindings/net.lm2#L8089)
 
-  Get the kernel event notification mechanism used by Libevent.
+  Получите механизм уведомления о событиях ядра, используемый Libevent.
 
-  **Результат:** a string identifying the kernel event mechanism (kqueue, epoll, etc.)
+  **Результат:** string, идентифицирующая механизм событий ядра (kqueue, epoll и т. д.).
 
   **Форма вызова:**
 
@@ -1289,17 +1281,17 @@
   net\event\libevent\base_get_method(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L375) · [event.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L382)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_59469cea266f6a57).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_59469cea266f6a57).
 
 - [`net\event\base_get_npriorities`](../../docs/core_catalog/bindings/net.lm2#L8889)
 
-  Get the number of different event priorities.
+  Получите количество различных приоритетов событий.
 
-  **Результат:** Number of different event priorities
+  **Результат:** Количество различных приоритетов событий
 
   **Форма вызова:**
 
@@ -1307,17 +1299,17 @@
   net\event\libevent\base_get_npriorities(eb := input_eb)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1471) · [event.h:1479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1479)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_908f177a39f2cda5).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_908f177a39f2cda5).
 
 - [`net\event\base_get_num_events`](../../docs/core_catalog/bindings/net.lm2#L11901)
 
-  Gets the number of events in event_base, as specified in the flags.
+  Получает количество событий в event_base, указанное в flag.
 
-  **Результат:** the number of events specified in the flags
+  **Результат:** количество событий, указанное во flag
 
   **Форма вызова:**
 
@@ -1325,15 +1317,15 @@
   net\event\libevent\base_get_num_events(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L422) · [event.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L441)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f39065169f2b00fa).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_f39065169f2b00fa).
 
 - [`net\event\base_get_running_event`](../../docs/core_catalog/bindings/net.lm2#L8830)
 
-  If called from within the callback for an event, returns that event.
+  Если вызывается из callback для события, возвращает это событие.
 
   **Форма вызова:**
 
@@ -1341,15 +1333,15 @@
   net\event\libevent\base_get_running_event(base := input_base)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1309) · [event.h:1316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1316)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6dda938c70b4c28b).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_6dda938c70b4c28b).
 
 - [`net\event\base_gettimeofday_cached`](../../docs/core_catalog/bindings/net.lm2#L11780)
 
-  Sets 'tv' to the current time (as returned by gettimeofday()), looking at the cached value in 'base' if possible, and calling gettimeofday() or clock_gettime() as appropriate if there is no cached time.
+  Устанавливает 'tv' в текущее время (возвращенное функцией gettimeofday()), просматривая кэшированное значение в 'base', если это возможно, и вызывая gettimeofday() или clock_gettime() в зависимости от ситуации, если кэшированного времени нет.
 
   **Форма вызова:**
 
@@ -1357,18 +1349,17 @@
   net\event\libevent\base_gettimeofday_cached(base := input_base; tv := input_tv)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1621) · [event.h:1633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1633)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_1076e3ce8a395c35).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_1076e3ce8a395c35).
 
 - [`net\event\base_got_break`](../../docs/core_catalog/bindings/net.lm2#L8784)
 
-  Checks if the event loop was told to abort immediately by event_base_loopbreak().
+  Проверяет, было ли указание event_base_loopbreak() немедленно прервать event loop.
 
-  **Результат:** true if event_base_loopbreak() was called on this event base,
-  or 0 otherwise
+  **Результат:** true, если event_base_loopbreak() был вызван в этой базе событий, или 0 в противном случае
 
   **Форма вызова:**
 
@@ -1376,18 +1367,17 @@
   net\event\libevent\base_got_break(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:897](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L897) · [event.h:910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L910)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f4c02001c59e8b83).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_f4c02001c59e8b83).
 
 - [`net\event\base_got_exit`](../../docs/core_catalog/bindings/net.lm2#L8791)
 
-  Checks if the event loop was told to exit by event_base_loopexit().
+  Проверяет, получил ли event loop команду event_base_loopexit() на выход.
 
-  **Результат:** true if event_base_loopexit() was called on this event base,
-  or 0 otherwise
+  **Результат:** true, если event_base_loopexit() был вызван в этой базе событий, или 0 в противном случае
 
   **Форма вызова:**
 
@@ -1395,18 +1385,17 @@
   net\event\libevent\base_got_exit(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L882) · [event.h:895](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L895)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_31fd4ec49747bbb6).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_31fd4ec49747bbb6).
 
 - [`net\event\base_loop`](../../docs/core_catalog/bindings/net.lm2#L11826)
 
-  Wait for events to become active, and run their callbacks.
+  Подождите, пока события станут активными, и запустите их callback.
 
-  **Результат:** 0 if successful, -1 if an error occurred, or 1 if we exited because
-  no events were pending or active.
+  **Результат:** 0 в случае успеха, -1, если произошла ошибка, или 1, если мы вышли из-за отсутствия ожидающих или активных событий.
 
   **Форма вызова:**
 
@@ -1414,17 +1403,17 @@
   net\event\libevent\base_loop(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L807) · [event.h:826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L826)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_078414b9fe964ae4).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_078414b9fe964ae4).
 
 - [`net\event\base_loopbreak`](../../docs/core_catalog/bindings/net.lm2#L8798)
 
-  Abort the active event_base_loop() immediately.
+  Немедленно прервите активную функцию event_base_loop().
 
-  **Результат:** 0 if successful, or -1 if an error occurred
+  **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
   **Форма вызова:**
 
@@ -1432,17 +1421,17 @@
   net\event\libevent\base_loopbreak(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L846) · [event.h:860](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L860)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_484f1091a0b8b1ba).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_484f1091a0b8b1ba).
 
 - [`net\event\base_loopcontinue`](../../docs/core_catalog/bindings/net.lm2#L8805)
 
-  Tell the active event_base_loop() to scan for new events immediately.
+  Прикажите активному event_base_loop() немедленно выполнить поиск новых событий.
 
-  **Результат:** 0 if successful, or -1 if an error occurred
+  **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
   **Форма вызова:**
 
@@ -1450,17 +1439,17 @@
   net\event\libevent\base_loopcontinue(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L862) · [event.h:880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L880)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_cfa33e90186fe5db).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_cfa33e90186fe5db).
 
 - [`net\event\base_loopexit`](../../docs/core_catalog/bindings/net.lm2#L11684)
 
-  Exit the event loop after the specified time
+  Выйти из event loop через указанное время
 
-  **Результат:** 0 if successful, or -1 if an error occurred
+  **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
   **Форма вызова:**
 
@@ -1468,17 +1457,17 @@
   net\event\libevent\base_loopexit(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L828) · [event.h:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L844)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6198be5e3c1b5d10).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_6198be5e3c1b5d10).
 
 - [`net\event\base_new`](../../docs/core_catalog/bindings/net.lm2#L13312)
 
-  Create and return a new event_base to use with the rest of Libevent.
+  Создайте и верните новый event_base для использования с остальной частью Libevent.
 
-  **Результат:** a new event_base on success, or NULL on failure.
+  **Результат:** новый event_base в случае успеха или NULL в случае неудачи.
 
   **Форма вызова:**
 
@@ -1486,18 +1475,17 @@
   net\event\libevent\base_new()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [event.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L336) · [event.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L344)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_085861865ad929fa).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_085861865ad929fa).
 
 - [`net\event\base_new_with_config`](../../docs/core_catalog/bindings/net.lm2#L8113)
 
-  Initialize the event API.
+  Инициализируйте событие API.
 
-  **Результат:** an initialized event_base that can be used to registering events,
-  or NULL if no event base can be created with the requested event_config.
+  **Результат:** инициализированный event_base, который можно использовать для регистрации событий, или NULL, если с помощью запрошенного event_config невозможно создать базу событий.
 
   **Форма вызова:**
 
@@ -1505,17 +1493,17 @@
   net\event\libevent\base_new_with_config(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L665) · [event.h:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L678)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ee64172afe9db741).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_ee64172afe9db741).
 
 - [`net\event\base_once`](../../docs/core_catalog/bindings/net.lm2#L11516)
 
-  Schedule a one-time event
+  Запланируйте разовое мероприятие
 
-  **Результат:** 0 if successful, or -1 if an error occurred
+  **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
   **Форма вызова:**
 
@@ -1523,17 +1511,17 @@
   net\event\libevent\base_once(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1184) · [event.h:1209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1209)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_cc31fc81ea9fdc12).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_cc31fc81ea9fdc12).
 
 - [`net\event\base_priority_init`](../../docs/core_catalog/bindings/net.lm2#L11834)
 
-  Set the number of different event priorities
+  Установите количество различных приоритетов событий
 
-  **Результат:** 0 if successful, or -1 if an error occurred
+  **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
   **Форма вызова:**
 
@@ -1541,17 +1529,17 @@
   net\event\libevent\base_priority_init(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1441) · [event.h:1469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1469)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3477461d34689354).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_3477461d34689354).
 
 - [`net\event\base_set`](../../docs/core_catalog/bindings/net.lm2#L11794)
 
-  Associate a different event base with an event.
+  Свяжите другую базу событий с событием.
 
-  **Результат:** 0 on success, -1 on failure.
+  **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
   **Форма вызова:**
 
@@ -1559,17 +1547,17 @@
   net\event\libevent\base_set(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L777) · [event.h:787](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L787)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_fcecdccc8b9e7b79).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_fcecdccc8b9e7b79).
 
 - [`net\event\base_update_cache_time`](../../docs/core_catalog/bindings/net.lm2#L8864)
 
-  Update cached_tv in the 'base' to the current time
+  Обновите cached_tv в 'base' до текущего времени.
 
-  **Результат:** 0 on success, -1 on failure
+  **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
   **Форма вызова:**
 
@@ -1577,11 +1565,11 @@
   net\event\libevent\base_update_cache_time(base := input_base)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event.h:1636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1636) · [event.h:1649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1649)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3ab997edb248fb3a).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_3ab997edb248fb3a).
 
 ### Ошибки и возможности
 
@@ -1603,15 +1591,15 @@
   net\event\libevent\evtag_consume(evbuf := input_evbuf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tag.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L123)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a2cba449e9673969).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_a2cba449e9673969).
 
 - [`net\event\evtag_encode_int`](../../docs/core_catalog/bindings/net.lm2#L10325)
 
-  Encode an integer and store it in an evbuffer.
+  Закодируйте integer и сохраните его в evbuffer.
 
   **Форма вызова:**
 
@@ -1619,11 +1607,11 @@
   net\event\libevent\evtag_encode_int(evbuf := input_evbuf; number := input_number)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tag.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L83) · [tag.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L94)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b7cd4437c24492f5).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_b7cd4437c24492f5).
 
 - [`net\event\evtag_encode_int64`](../../docs/core_catalog/bindings/net.lm2#L10388)
 
@@ -1633,15 +1621,15 @@
   net\event\libevent\evtag_encode_int64(evbuf := input_evbuf; number := input_number)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tag.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L96)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_1b1a87f01fbe8f37).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_1b1a87f01fbe8f37).
 
 - [`net\event\evtag_init`](../../docs/core_catalog/bindings/net.lm2#L13460)
 
-  Marshaling tagged data - We assume that all tags are inserted in their numeric order - so that unknown tags will always be higher than the known ones - and we can just ignore the end of an event buffer.
+  Маршалинг тегированных данных. Мы предполагаем, что все теги вставляются в их числовом порядке, так что неизвестные теги всегда будут выше известных, и мы можем просто игнорировать конец buffer событий.
 
   **Форма вызова:**
 
@@ -1649,15 +1637,15 @@
   net\event\libevent\evtag_init()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [tag.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L55) · [tag.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L62)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a73f5289c9bd4bbe).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_a73f5289c9bd4bbe).
 
 - [`net\event\evtag_marshal`](../../docs/core_catalog/bindings/net.lm2#L10233)
 
-  Marshal a data type, the general format is as follows:
+  Маршалируйте datatype, общий format следующий:
 
   **Форма вызова:**
 
@@ -1665,15 +1653,15 @@
   net\event\libevent\evtag_marshal(evbuf := input_evbuf; tag := input_tag; data := input_data; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event_tagging.c:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event_tagging.c#L255) · [tag.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L77)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9ffa2d161d62a649).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_9ffa2d161d62a649).
 
 - [`net\event\evtag_marshal_int`](../../docs/core_catalog/bindings/net.lm2#L10287)
 
-  Marshaling for integers
+  Маршалинг для целых чисел
 
   **Форма вызова:**
 
@@ -1681,11 +1669,11 @@
   net\event\libevent\evtag_marshal_int(evbuf := input_evbuf; tag := input_tag; integer := input_integer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event_tagging.c:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event_tagging.c#L280) · [tag.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L99)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_205b92e1bfef11a5).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_205b92e1bfef11a5).
 
 - [`net\event\evtag_marshal_int64`](../../docs/core_catalog/bindings/net.lm2#L10217)
 
@@ -1695,11 +1683,11 @@
   net\event\libevent\evtag_marshal_int64(evbuf := input_evbuf; tag := input_tag; integer := input_integer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tag.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L102)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_583aff84de5e9be8).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_583aff84de5e9be8).
 
 - [`net\event\evtag_marshal_string`](../../docs/core_catalog/bindings/net.lm2#L10300)
 
@@ -1709,11 +1697,11 @@
   net\event\libevent\evtag_marshal_string(buf := input_buf; tag := input_tag; string := input_string)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tag.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L106)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9c1736aaab7c3899).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_9c1736aaab7c3899).
 
 - [`net\event\evtag_payload_length`](../../docs/core_catalog/bindings/net.lm2#L10898)
 
@@ -1723,11 +1711,11 @@
   net\event\libevent\evtag_payload_length(evbuf := input_evbuf; plength := input_plength)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tag.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L121)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_396d7e2fcea19f09).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_396d7e2fcea19f09).
 
 - [`net\event\evtag_peek`](../../docs/core_catalog/bindings/net.lm2#L10915)
 
@@ -1737,11 +1725,11 @@
   net\event\libevent\evtag_peek(evbuf := input_evbuf; ptag := input_ptag)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tag.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L117)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e67709c695dad17d).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_e67709c695dad17d).
 
 - [`net\event\evtag_peek_length`](../../docs/core_catalog/bindings/net.lm2#L10904)
 
@@ -1751,15 +1739,15 @@
   net\event\libevent\evtag_peek_length(evbuf := input_evbuf; plength := input_plength)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tag.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L119)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ac889936f575ba73).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_ac889936f575ba73).
 
 - [`net\event\evtag_unmarshal`](../../docs/core_catalog/bindings/net.lm2#L10886)
 
-  Reads the data type from an event buffer
+  Считывает datatype из buffer событий.
 
   **Форма вызова:**
 
@@ -1767,15 +1755,15 @@
   net\event\libevent\evtag_unmarshal(src := input_src; ptag := input_ptag; dst := input_dst)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event_tagging.c:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event_tagging.c#L469) · [tag.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L114)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7ed65270cfd88c85).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_7ed65270cfd88c85).
 
 - [`net\event\evtag_unmarshal_fixed`](../../docs/core_catalog/bindings/net.lm2#L10342)
 
-  Unmarshal a fixed length tag
+  Демаршалирование тега фиксированной длины
 
   **Форма вызова:**
 
@@ -1783,17 +1771,17 @@
   net\event\libevent\evtag_unmarshal_fixed(src := input_src; need_tag := input_need_tag; data := input_data; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event_tagging.c:541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event_tagging.c#L541) · [tag.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L133)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_aaa3fafd20049ab4).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_aaa3fafd20049ab4).
 
 - [`net\event\evtag_unmarshal_header`](../../docs/core_catalog/bindings/net.lm2#L10923)
 
-  Unmarshals the header and returns the length of the payload
+  Демаршалирует заголовок и возвращает длину payload.
 
-  **Результат:** -1 on failure or the number of bytes in the remaining payload.
+  **Результат:** -1 в случае сбоя или количество byte в оставшейся payload.
 
   **Форма вызова:**
 
@@ -1801,15 +1789,15 @@
   net\event\libevent\evtag_unmarshal_header(evbuf := input_evbuf; ptag := input_ptag)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event_tagging.c:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event_tagging.c#L440) · [tag.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L64)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6362a3562a053ec0).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_6362a3562a053ec0).
 
 - [`net\event\evtag_unmarshal_int`](../../docs/core_catalog/bindings/net.lm2#L10204)
 
-  Marshaling for integers
+  Маршалинг для целых чисел
 
   **Форма вызова:**
 
@@ -1817,11 +1805,11 @@
   net\event\libevent\evtag_unmarshal_int(evbuf := input_evbuf; need_tag := input_need_tag; pinteger := input_pinteger)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [event_tagging.c:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event_tagging.c#L487) · [tag.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L126)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a2d7f8083964ed9e).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_a2d7f8083964ed9e).
 
 - [`net\event\evtag_unmarshal_int64`](../../docs/core_catalog/bindings/net.lm2#L10247)
 
@@ -1831,11 +1819,11 @@
   net\event\libevent\evtag_unmarshal_int64(evbuf := input_evbuf; need_tag := input_need_tag; pinteger := input_pinteger)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tag.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L129)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a43c772f8437fa95).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_a43c772f8437fa95).
 
 - [`net\event\evtag_unmarshal_string`](../../docs/core_catalog/bindings/net.lm2#L10356)
 
@@ -1845,15 +1833,15 @@
   net\event\libevent\evtag_unmarshal_string(evbuf := input_evbuf; need_tag := input_need_tag; pstring := input_pstring)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tag.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L137)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2abf4d6ab3cef78f).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_2abf4d6ab3cef78f).
 
 - [`net\event\evthread_enable_lock_debugging`](../../docs/core_catalog/bindings/net.lm2#L13467)
 
-  Enable debugging wrappers around the current lock callbacks. If Libevent makes one of several common locking errors, exit with an assertion failure.
+  Включите отладочные оболочки вокруг текущих callback lock. Если Libevent совершает одну из нескольких распространенных ошибок lock, завершите работу с ошибкой утверждения.
 
   **Форма вызова:**
 
@@ -1861,15 +1849,15 @@
   net\event\libevent\evthread_enable_lock_debugging()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [thread.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L221) · [thread.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L228)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8b61b0d604a29379).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_8b61b0d604a29379).
 
 - [`net\event\evthread_enable_lock_debuging`](../../docs/core_catalog/bindings/net.lm2#L13473)
 
-  Old (misspelled) version: This is deprecated; use evthread_enable_log_debugging instead.
+  Старая версия (с ошибкой): она устарела; вместо этого используйте evthread_enable_log_debugging.
 
   **Форма вызова:**
 
@@ -1877,17 +1865,17 @@
   net\event\libevent\evthread_enable_lock_debuging()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [evthread.c:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evthread.c#L310) · [thread.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L230)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_47e9edb4d787db76).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_47e9edb4d787db76).
 
 - [`net\event\evthread_make_base_notifiable`](../../docs/core_catalog/bindings/net.lm2#L8871)
 
-  Make sure it's safe to tell an event base to wake up from another thread or a signal handler.
+  Убедитесь, что безопасно сообщить базе событий о необходимости пробуждения из другого thread или обработчика сигналов.
 
-  **Результат:** 0 on success, -1 on failure.
+  **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
   **Форма вызова:**
 
@@ -1895,15 +1883,15 @@
   net\event\libevent\evthread_make_base_notifiable(base := input_base)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [thread.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L238) · [thread.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L247)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8fbd39dd6cbf1134).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_8fbd39dd6cbf1134).
 
 - [`net\event\evthread_set_condition_callbacks`](../../docs/core_catalog/bindings/net.lm2#L8224)
 
-  Sets a group of functions that Libevent should use for condition variables. For full information on the required callback API, see the documentation for the individual members of evthread_condition_callbacks.
+  Устанавливает группу function, которые Libevent должен использовать для условных переменных. Полную информацию о требуемом callback API см. в документации для отдельных member evthread_condition_callbacks.
 
   **Форма вызова:**
 
@@ -1911,15 +1899,15 @@
   net\event\libevent\evthread_set_condition_callbacks(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [thread.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L172) · [thread.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L181)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a556fca136a85654).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_a556fca136a85654).
 
 - [`net\event\evthread_set_id_callback`](../../docs/core_catalog/bindings/net.lm2#L9235)
 
-  Sets the function for determining the thread id.
+  Устанавливает function для определения идентификатора thread.
 
   **Форма вызова:**
 
@@ -1927,15 +1915,15 @@
   net\event\libevent\evthread_set_id_callback(id_fn := input_id_fn)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [thread.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L184) · [thread.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L192)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_709ef3674d9f9dea).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_709ef3674d9f9dea).
 
 - [`net\event\evthread_set_lock_callbacks`](../../docs/core_catalog/bindings/net.lm2#L8236)
 
-  Sets a group of functions that Libevent should use for locking. For full information on the required callback API, see the documentation for the individual members of evthread_lock_callbacks.
+  Устанавливает группу function, которые Libevent должен использовать для блокировки. Полную информацию о требуемом callback API см. в документации для отдельных member evthread_lock_callbacks.
 
   **Форма вызова:**
 
@@ -1943,17 +1931,17 @@
   net\event\libevent\evthread_set_lock_callbacks(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [thread.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L121) · [thread.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L130)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2d81d102dbff6eb1).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_2d81d102dbff6eb1).
 
 - [`net\event\evthread_use_pthreads`](../../docs/core_catalog/bindings/net.lm2#L13398)
 
-  Sets up Libevent for use with Pthreads locking and thread ID functions. Unavailable if Libevent is not build for use with pthreads. Requires libraries to link against Libevent_pthreads as well as Libevent.
+  Настраивает Libevent для использования с function блокировки Pthreads и thread ID. Недоступно, если Libevent не предназначен для использования с pthreads. Требуются библиотеки для связи с Libevent_pthreads, а также с Libevent.
 
-  **Результат:** 0 on success, -1 on failure.
+  **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
   **Форма вызова:**
 
@@ -1961,17 +1949,17 @@
   net\event\libevent\evthread_use_pthreads()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [thread.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L209) · [thread.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L215)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_092cf97bd2a20bdf).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_092cf97bd2a20bdf).
 
 - [`net\event\evthread_use_windows_threads`](../../docs/core_catalog/bindings/net.lm2#L13406)
 
-  Sets up Libevent for use with Windows builtin locking and thread ID functions. Unavailable if Libevent is not built for Windows.
+  Настраивает Libevent для использования со встроенными function блокировки и thread Windows ID. Недоступно, если Libevent не создан для Windows.
 
-  **Результат:** 0 on success, -1 on failure.
+  **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
   **Форма вызова:**
 
@@ -1979,15 +1967,15 @@
   net\event\libevent\evthread_use_windows_threads()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [thread.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L196) · [thread.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L201)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4dbe4e7338806cf5).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_4dbe4e7338806cf5).
 
 - [`net\event\evutil_ascii_strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L7934)
 
-  As strcasecmp, but always compares the characters in locale-independent ASCII. That's useful if you're handling data in ASCII-based protocols.
+  Как strcasecmp, но всегда сравнивает символы в независимом от локали ASCII. Это полезно, если вы обрабатываете данные в протоколах на основе ASCII.
 
   **Форма вызова:**
 
@@ -1995,15 +1983,15 @@
   net\event\libevent\evutil_ascii_strcasecmp(str1 := input_str1; str2 := input_str2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L658) · [util.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L662)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7a38afe9be0d1fcf).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_7a38afe9be0d1fcf).
 
 - [`net\event\evutil_ascii_strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L9473)
 
-  As strncasecmp, but always compares the characters in locale-independent ASCII. That's useful if you're handling data in ASCII-based protocols.
+  Как и strncasecmp, но всегда сравнивает символы в независимом от локали ASCII. Это полезно, если вы обрабатываете данные в протоколах на основе ASCII.
 
   **Форма вызова:**
 
@@ -2011,15 +1999,15 @@
   net\event\libevent\evutil_ascii_strncasecmp(str1 := input_str1; str2 := input_str2; n := input_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L663) · [util.h:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L667)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_83d0fce86cd0ec42).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_83d0fce86cd0ec42).
 
 - [`net\event\evutil_date_rfc1123`](../../docs/core_catalog/bindings/net.lm2#L13186)
 
-  Format a date string using RFC 1123 format (used in HTTP). If `tm` is NULL, current system's time will be used. The number of characters written will be returned. One should check if the return value is smaller than `datelen` to check if the result is truncated or not.
+  Отформатируйте string даты, используя format RFC 1123  (используется в HTTP). Если `tm` равен NULL, будет использоваться текущее системное время. Будет возвращено количество записанных символов. Следует проверить, меньше ли return value, чем `datelen`, чтобы проверить, усечен ли результат или нет.
 
   **Форма вызова:**
 
@@ -2027,11 +2015,11 @@
   net\event\libevent\evutil_date_rfc1123(date := input_date; datelen := input_datelen; tm := input_tm)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L334) · [util.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L341)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_91ea42019e662938).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_91ea42019e662938).
 
 - [`net\event\evutil_gai_strerror`](../../docs/core_catalog/bindings/net.lm2#L9280)
 
@@ -2041,25 +2029,25 @@
   net\event\libevent\evutil_gai_strerror(err := input_err)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:816](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L816)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6270ba290809579f).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_6270ba290809579f).
 
 - [`net\event\evutil_snprintf`](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ea967dcaf7a05d6e)
 
-  Replacement for snprintf to get consistent behavior on platforms for which the return value of snprintf does not conform to C99.
+  Замена snprintf для обеспечения согласованного поведения на платформах, для которых return value snprintf не соответствует C99.
 
-  **Форма вызова:** variadic arguments require a finite typed specialization
+  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [util.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L593) · [util.h:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L597)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ea967dcaf7a05d6e).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_ea967dcaf7a05d6e).
 
 - [`net\event\evutil_strtoll`](../../docs/core_catalog/bindings/net.lm2#L9551)
 
-  Parse a 64-bit value from a string. Arguments are as for strtol.
+  Анализируйте битовое значение 64 из string. argument такие же, как и для стртола.
 
   **Форма вызова:**
 
@@ -2067,15 +2055,15 @@
   net\event\libevent\evutil_strtoll(s := input_s; endptr := input_endptr; base := input_base)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L580) · [util.h:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L582)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b0a116c36fc022a4).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_b0a116c36fc022a4).
 
 - [`net\event\evutil_vsnprintf`](../../docs/core_catalog/bindings/net.lm2#L13204)
 
-  Replacement for vsnprintf to get consistent behavior on platforms for which the return value of snprintf does not conform to C99.
+  Замена vsnprintf для обеспечения согласованного поведения на платформах, для которых return value snprintf не соответствует C99.
 
   **Форма вызова:**
 
@@ -2083,11 +2071,11 @@
   net\event\libevent\evutil_vsnprintf(buf := input_buf; buflen := input_buflen; format := input_format; ap := input_ap)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L602) · [util.h:606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L606)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b363b678e23e8c46).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_b363b678e23e8c46).
 
 ### Таймеры и время
 
@@ -2100,7 +2088,7 @@
 
 - [`net\event\evutil_configure_monotonic_time`](../../docs/core_catalog/bindings/net.lm2#L12918)
 
-  Set up a struct evutil_monotonic_timer; flags can include EV_MONOT_PRECISE and EV_MONOT_FALLBACK.
+  Настройте структуру evutil_monotonic_timer; flag могут включать EV_MONOT_PRECISE и EV_MONOT_FALLBACK.
 
   **Форма вызова:**
 
@@ -2108,11 +2096,11 @@
   net\event\libevent\evutil_configure_monotonic_time(timer := input_timer; flags := input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [evutil_time.c:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evutil_time.c#L275) · [util.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L357)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_bce747e11186a060).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_bce747e11186a060).
 
 - [`net\event\evutil_gettimeofday`](../../docs/core_catalog/bindings/net.lm2#L12946)
 
@@ -2122,11 +2110,11 @@
   net\event\libevent\evutil_gettimeofday(tv := input_tv; tz := input_tz)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L590)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c6c93794ab16fb9c).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_c6c93794ab16fb9c).
 
 ### Соединение и его состояние
 
@@ -2139,7 +2127,7 @@
 
 - [`net\event\evutil_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L13056)
 
-  Replacement for inet_ntop for platforms which lack it.
+  Замена inet_ntop для платформ, на которых он отсутствует.
 
   **Форма вызова:**
 
@@ -2147,15 +2135,15 @@
   net\event\libevent\evutil_inet_ntop(af := input_af; src := input_src; dst := input_dst; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L612) · [util.h:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L614)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_83122e5f5e694a8f).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_83122e5f5e694a8f).
 
 - [`net\event\evutil_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L13008)
 
-  Replacement for inet_pton for platforms which lack it.
+  Замена inet_pton для платформ, на которых он отсутствует.
 
   **Форма вызова:**
 
@@ -2163,15 +2151,15 @@
   net\event\libevent\evutil_inet_pton(af := input_af; src := input_src; dst := input_dst)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L621) · [util.h:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L623)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0f48d0187b6062ec).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_0f48d0187b6062ec).
 
 - [`net\event\evutil_inet_pton_scope`](../../docs/core_catalog/bindings/net.lm2#L13025)
 
-  Variation of inet_pton that also parses IPv6 scopes. Public for unit tests. No reason to call this directly.
+  Вариант inet_pton, который также анализирует области IPv6. Публичный для модульных тестов. Нет причин звонить сюда напрямую.
 
   **Форма вызова:**
 
@@ -2179,19 +2167,17 @@
   net\event\libevent\evutil_inet_pton_scope(af := input_af; src := input_src; dst := input_dst; indexp := input_indexp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L615) · [util.h:619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L619)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8b3421b0ba1e7d23).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_8b3421b0ba1e7d23).
 
 - [`net\event\evutil_parse_sockaddr_port`](../../docs/core_catalog/bindings/net.lm2#L9492)
 
-  Parse an IPv4 or IPv6 address, with optional port, from a string.
+  Анализируйте адрес IPv4 или IPv6 с необязательным портом из string.
 
-  **Результат:** -1 if the address is not well-formed, if the port is out of range,
-  or if out is not large enough to hold the result.  Otherwise returns
-  0 on success.
+  **Результат:** -1, если адрес сформирован неправильно, если порт находится вне диапазона или если out недостаточно велик для хранения результата.  В противном случае в случае успеха возвращается 0.
 
   **Форма вызова:**
 
@@ -2199,15 +2185,15 @@
   net\event\libevent\evutil_parse_sockaddr_port(str := input_str; out := input_out; outlen := input_outlen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L626) · [util.h:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L647)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_581fac0b0e0521b3).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_581fac0b0e0521b3).
 
 - [`net\event\evutil_sockaddr_cmp`](../../docs/core_catalog/bindings/net.lm2#L9683)
 
-  Compare two sockaddrs; return 0 if they are equal, or less than 0 if sa1 preceeds sa2, or greater than 0 if sa1 follows sa2. If include_port is true, consider the port as well as the address. Only implemented for AF_INET and AF_INET6 addresses. The ordering is not guaranteed to remain the same between Libevent versions.
+  Сравните два sockaddr; верните 0, если они равны, или меньше 0, если sa1 предшествует sa2, или больше 0, если sa1 следует за sa2. Если include_port соответствует истине, учитывайте не только address, но и порт. Реализовано только для address AF_INET и AF_INET6. Не гарантируется, что порядок будет оставаться одинаковым в разных версиях Libevent.
 
   **Форма вызова:**
 
@@ -2215,11 +2201,11 @@
   net\event\libevent\evutil_sockaddr_cmp(sa1 := input_sa1; sa2 := input_sa2; include_port := input_include_port)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L649) · [util.h:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L655)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_24c991a7dcfeb968).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_24c991a7dcfeb968).
 
 ### Настройки и обработчики
 
@@ -2229,7 +2215,7 @@
 
 - [`net\event\evutil_secure_rng_add_bytes`](../../docs/core_catalog/bindings/net.lm2#L9563)
 
-  Seed the random number generator with extra random bytes.
+  Заполните генератор случайных чисел дополнительными случайными byte.
 
   **Форма вызова:**
 
@@ -2237,15 +2223,15 @@
   net\event\libevent\evutil_secure_rng_add_bytes(dat := input_dat; datlen := input_datlen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L866) · [util.h:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L881)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2d53deee1c94b84f).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_2d53deee1c94b84f).
 
 - [`net\event\evutil_secure_rng_get_bytes`](../../docs/core_catalog/bindings/net.lm2#L13169)
 
-  Generate n bytes of secure pseudorandom data, and store them in buf.
+  Сгенерируйте n byte защищенных псевдослучайных данных и сохраните их в buf.
 
   **Форма вызова:**
 
@@ -2253,15 +2239,15 @@
   net\event\libevent\evutil_secure_rng_get_bytes(buf := input_buf; n := input_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L818) · [util.h:828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L828)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7ea7fc027bff4e9c).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_7ea7fc027bff4e9c).
 
 - [`net\event\evutil_secure_rng_init`](../../docs/core_catalog/bindings/net.lm2#L13412)
 
-  Seed the secure random number generator if needed, and return 0 on success or -1 on failure.
+  При необходимости заполните безопасный генератор случайных чисел и верните 0 в случае успеха или -1 в случае неудачи.
 
   **Форма вызова:**
 
@@ -2269,15 +2255,15 @@
   net\event\libevent\evutil_secure_rng_init()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [util.h:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L830) · [util.h:847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L847)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6ce38afd1989eccb).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_6ce38afd1989eccb).
 
 - [`net\event\evutil_secure_rng_set_urandom_device_file`](../../docs/core_catalog/bindings/net.lm2#L13502)
 
-  Set a filename to use in place of /dev/urandom for seeding the secure PRNG. Return 0 on success, -1 on failure.
+  Задайте имя файла, которое будет использоваться вместо /dev/urandom для заполнения безопасного PRNG. Возвращает 0 в случае успеха и -1 в случае неудачи.
 
   **Форма вызова:**
 
@@ -2285,10 +2271,10 @@
   net\event\libevent\evutil_secure_rng_set_urandom_device_file(fname := input_fname)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [evutil_rand.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evutil_rand.c#L27) · [util.h:849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L849)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_57a86b6e7f97c3ea).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_57a86b6e7f97c3ea).
 
 [Все группы операторов](../operators.ru.md) · [Сетевые события](net-event.ru.md)

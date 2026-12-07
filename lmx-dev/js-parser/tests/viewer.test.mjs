@@ -421,6 +421,104 @@ test('reader URLs preserve project source paths and line anchors through the rea
   ]) assert.equal(api.projectText(source), false);
 });
 
+test('back navigation uses history for ordinary clicks and retains a usable direct-entry link', () => {
+  const catalogUrl = new URL('https://example.test/LMX/html/catalog.html?lang=ru');
+  let wentBack = 0;
+  const history = { length: 2, back() { wentBack++; } };
+  const api = runInNewContext(
+    between(readerSource, '  function backDestination(', '  for (const link of document.querySelectorAll(".back-link"))')
+      + '\n({ backDestination, followBack });',
+    { URL, catalogUrl, history },
+  );
+  const referrer = 'https://example.test/LMX/html/operators.html?lang=ru#math';
+  assert.equal(api.backDestination(referrer).href, referrer);
+  for (const invalid of ['', 'not a URL', 'javascript:alert(1)', 'data:text/html,test']) {
+    assert.equal(api.backDestination(invalid).href, catalogUrl.href);
+  }
+  const click = overrides => ({ button: 0, preventDefault() { this.prevented = true; }, ...overrides });
+  const normal = click();
+  api.followBack(normal);
+  assert.equal(wentBack, 1);
+  assert.equal(normal.prevented, true);
+  for (const override of [{ button: 1 }, { ctrlKey: true }, { metaKey: true }, { shiftKey: true }, { altKey: true }, { defaultPrevented: true }]) {
+    const event = click(override);
+    api.followBack(event);
+    assert.equal(event.prevented, undefined);
+  }
+  assert.equal(wentBack, 1);
+  history.length = 1;
+  const direct = click();
+  api.followBack(direct);
+  assert.equal(direct.prevented, undefined);
+  assert.equal(wentBack, 1);
+});
+
+function methodHelpFixture(lang, requested) {
+  const site = new URL('https://example.test/LMX/');
+  const htmlDir = new URL('html/', site);
+  const methodHelpDir = new URL('docs/core_catalog/bindings/help/', site);
+  let fetched;
+  let shown;
+  const api = runInNewContext(
+    between(readerSource, '  const sourceExtensions =', '  let patternDocuments =')
+      + between(readerSource, '  function documentUrl(', '  function operatorPath(')
+      + between(readerSource, '  function methodHelpPath(', '  const searchDescriptions =')
+      + between(readerSource, '  function linkUrl(', '  let highlighting;')
+      + between(readerSource, '  async function load(', '  load().catch(')
+      + '\n({ methodHelpPath, methodHelpSource, methodHelpReaderUrl, linkUrl, load });',
+    {
+      URL, site, htmlDir, methodHelpDir, lang, requested, known: false, key: requested,
+      entries: {}, document: {}, patternsDir: new URL('docs/spec/patterns/', site),
+      patternPath: () => null, operatorPath: () => null,
+      fetch: async source => {
+        fetched = source;
+        return { ok: true, text: async () => '# translated reference', headers: { get: () => null } };
+      },
+      show: async (text, source) => { shown = { text, source }; },
+    },
+  );
+  return { ...api, site, methodHelpDir, fetched: () => fetched, shown: () => shown };
+}
+
+test('method help resolves both legacy and translated URLs to the selected language', async () => {
+  for (const lang of ['ru', 'en']) {
+    for (const requested of [
+      'docs/core_catalog/bindings/help/platform_extra_sdl3.md',
+      'docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md',
+      '../docs/core_catalog/bindings/help/platform_extra_sdl3.md',
+    ]) {
+      const api = methodHelpFixture(lang, requested);
+      await api.load();
+      const suffix = lang === 'ru' ? '.ru.md' : '.md';
+      assert.equal(api.fetched().pathname, '/LMX/docs/core_catalog/bindings/help/platform_extra_sdl3' + suffix);
+      assert.equal(api.shown().source.href, api.fetched().href);
+    }
+  }
+});
+
+test('method help links and language switches keep method anchors and the English base filename', () => {
+  const hash = '#method-capi_9cb12c8871cecc3c';
+  for (const lang of ['ru', 'en']) {
+    const api = methodHelpFixture(lang, 'docs/core_catalog/bindings/help/platform_extra_sdl3.md');
+    const suffix = lang === 'ru' ? '.ru.md' : '.md';
+    for (const original of ['platform_extra_sdl3.md', 'platform_extra_sdl3.ru.md']) {
+      const target = new URL(original + hash, api.methodHelpDir);
+      const routed = new URL(api.linkUrl(target.href, api.site));
+      assert.equal(routed.searchParams.get('doc'), 'docs/core_catalog/bindings/help/platform_extra_sdl3' + suffix);
+      assert.equal(routed.searchParams.get('lang'), lang);
+      assert.equal(routed.hash, hash);
+      const alternate = api.methodHelpReaderUrl('platform_extra_sdl3', lang, hash);
+      assert.equal(alternate.href, routed.href);
+    }
+    for (const other of [
+      new URL('https://outside.test/LMX/docs/core_catalog/bindings/help/platform_extra_sdl3.md'),
+      new URL('docs/core_catalog/bindings/help-other/platform_extra_sdl3.md', api.site),
+      new URL('docs/core_catalog/bindings/help/subdir/file.md', api.site),
+      new URL('docs/core_catalog/bindings/help/index.json.gz', api.site),
+    ]) assert.equal(api.methodHelpPath(other), null);
+  }
+});
+
 test('DOM adapter: a large source keeps its text and line sequence across asynchronous batches', async () => {
   const fixture = readerFixture();
   const text = 'int: value 42\n'.repeat(1001);

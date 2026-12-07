@@ -29,7 +29,7 @@
 
 - [`geo\tessellation\tessAddContour`](../../docs/core_catalog/bindings/geo.lm2#L4663)
 
-  tessAddContour() - Adds a contour to be tesselated. The type of the vertex coordinates is assumed to be TESSreal. Parameters: tess - pointer to tesselator object. size - number of coordinates per vertex. Must be 2 or 3. pointer - pointer to the first coordinate of the first vertex in the array. stride - defines offset in bytes between consecutive vertices. count - number of vertices in contour.
+  tessAddContour() — добавляет контур для мозаики. type координат vertex предполагается TESSreal. parameter: tess — pointer на object тесселятора. размер - количество координат на vertex. Должен быть 2 или 3. pointer - pointer на первую координату первой vertex array. stride — определяет offset в byte между последовательными vertex. count - количество vertex в контуре.
 
   **Форма вызова:**
 
@@ -37,15 +37,15 @@
   geo\tessellation\libtess2\tessAddContour(tess := input_tess; size := input_size; pointer := input_pointer; stride := input_stride; count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tesselator.h:200](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L200) · [tesselator.h:208](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L208)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_978eb2430789b8f5).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_978eb2430789b8f5).
 
 - [`geo\tessellation\tessDeleteTess`](../../docs/core_catalog/bindings/geo.lm2#L4780)
 
-  tessDeleteTess() - Deletes a tesselator. Parameters: tess - pointer to tesselator object to be deleted.
+  tessDeleteTess() — удаляет тесселятор. parameter: tess - pointer на удаляемый object тесселятора.
 
   **Форма вызова:**
 
@@ -53,15 +53,15 @@
   geo\tessellation\libtess2\tessDeleteTess(tess := input_tess)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tesselator.h:195](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L195) · [tesselator.h:198](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L198)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_5e43d201f0e80eea).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_5e43d201f0e80eea).
 
 - [`geo\tessellation\tessGetElementCount`](../../docs/core_catalog/bindings/geo.lm2#L4765)
 
-  tessGetElementCount() - Returns number of elements in the the tesselated output.
+  tessGetElementCount() — возвращает количество элементов в мозаичном выводе.
 
   **Форма вызова:**
 
@@ -69,15 +69,15 @@
   geo\tessellation\libtess2\tessGetElementCount(tess := input_tess)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tesselator.h:241](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L241) · [tesselator.h:242](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L242)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_91d3e09bf582cb8b).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_91d3e09bf582cb8b).
 
 - [`geo\tessellation\tessGetElements`](../../docs/core_catalog/bindings/geo.lm2#L4737)
 
-  tessGetElements() - Returns pointer to the first element.
+  tessGetElements() — возвращает pointer на первый элемент.
 
   **Форма вызова:**
 
@@ -85,15 +85,15 @@
   geo\tessellation\libtess2\tessGetElements(tess := input_tess)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tesselator.h:244](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L244) · [tesselator.h:245](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L245)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_79947d17440aa25a).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_79947d17440aa25a).
 
 - [`geo\tessellation\tessGetStatus`](../../docs/core_catalog/bindings/geo.lm2#L4727)
 
-  Return the success or failure status. If tessTesselate fails (or will fail, e.g. after invalid data is passed to tessAddContour), this can indicate more specifically why. It can also be checked after tessAddContour to see whether to bail out early.
+  Верните статус успеха или неудачи. Если tessTesselate дает сбой (или произойдет сбой, например, после передачи неверных данных в tessAddContour), это может более конкретно указать причину. Его также можно проверить после tessAddContour, чтобы узнать, нужно ли выходить из системы досрочно.
 
   **Форма вызова:**
 
@@ -101,15 +101,15 @@
   geo\tessellation\libtess2\tessGetStatus(tess := input_tess)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tesselator.h:253](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L253) · [tesselator.h:257](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L257)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_491fe1e976dbd214).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_491fe1e976dbd214).
 
 - [`geo\tessellation\tessGetVertexCount`](../../docs/core_catalog/bindings/geo.lm2#L4771)
 
-  tessGetVertexCount() - Returns number of vertices in the tesselated output.
+  tessGetVertexCount() — возвращает количество vertex в мозаичном выводе.
 
   **Форма вызова:**
 
@@ -117,15 +117,15 @@
   geo\tessellation\libtess2\tessGetVertexCount(tess := input_tess)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tesselator.h:229](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L229) · [tesselator.h:230](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L230)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_26428dc780dcabde).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_26428dc780dcabde).
 
 - [`geo\tessellation\tessGetVertexIndices`](../../docs/core_catalog/bindings/geo.lm2#L4745)
 
-  tessGetVertexIndices() - Returns pointer to first vertex index. Vertex indices can be used to map the generated vertices to the original vertices. Every point added using tessAddContour() will get a new index starting at 0. New vertices generated at the intersections of segments are assigned value TESS_UNDEF.
+  tessGetVertexIndices() — возвращает pointer на index первой vertex. index vertex можно использовать для сопоставления сгенерированных vertex с исходными vertex. Каждая точка, добавленная с помощью tessAddContour(), получит новый index, начинающийся с 0. Новым vertex, сгенерированным на пересечениях отрезков, присваивается значение TESS_UNDEF.
 
   **Форма вызова:**
 
@@ -133,15 +133,15 @@
   geo\tessellation\libtess2\tessGetVertexIndices(tess := input_tess)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tesselator.h:235](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L235) · [tesselator.h:239](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L239)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_23b1ed6ae05fe9de).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_23b1ed6ae05fe9de).
 
 - [`geo\tessellation\tessGetVertices`](../../docs/core_catalog/bindings/geo.lm2#L4755)
 
-  tessGetVertices() - Returns pointer to first coordinate of first vertex.
+  tessGetVertices() — Возвращает pointer на первую координату первой vertex.
 
   **Форма вызова:**
 
@@ -149,17 +149,17 @@
   geo\tessellation\libtess2\tessGetVertices(tess := input_tess)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tesselator.h:232](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L232) · [tesselator.h:233](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L233)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_837d0492d29616a5).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_837d0492d29616a5).
 
 - [`geo\tessellation\tessNewTess`](../../docs/core_catalog/bindings/geo.lm2#L4714)
 
-  Example use:
+  Пример использования:
 
-  **Результат:** new tesselator object.
+  **Результат:** новый object тесселятора.
 
   **Форма вызова:**
 
@@ -167,15 +167,15 @@
   geo\tessellation\libtess2\tessNewTess(alloc := input_alloc)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tesselator.h:180](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L180) · [tesselator.h:193](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L193)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_0523c7767eee8e2b).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_0523c7767eee8e2b).
 
 - [`geo\tessellation\tessSetOption`](../../docs/core_catalog/bindings/geo.lm2#L4678)
 
-  tessSetOption() - Toggles optional tessellation parameters Parameters: option - one of TessOption value - 1 if enabled, 0 if disabled.
+  tessSetOption() — переключает дополнительные parameter тесселяции. parameter: option — одно из значений TessOption — 1, если включено, 0, если отключено.
 
   **Форма вызова:**
 
@@ -183,18 +183,17 @@
   geo\tessellation\libtess2\tessSetOption(tess := input_tess; option := input_option; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tesselator.h:210](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L210) · [tesselator.h:214](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L214)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_62ed488404da0ee2).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_62ed488404da0ee2).
 
 - [`geo\tessellation\tessTesselate`](../../docs/core_catalog/bindings/geo.lm2#L4702)
 
-  tessTesselate() - tesselate contours. Parameters: tess - pointer to tesselator object. windingRule - winding rules used for tesselation, must be one of TessWindingRule. elementType - defines the tesselation result element type, must be one of TessElementType. polySize - defines maximum vertices per polygons if output is polygons. vertexSize - defines the number of coordinates in tesselation result vertex, must be 2 or 3. normal - defines the normal of the input contours, of null the normal is calculated automatically.
+  tessTesselate() — мозаичные контуры. parameter: tess — pointer на object тесселятора. windingRule — правила намотки, используемые для тесселяции, должны быть одним из TessWindingRule. elementType — определяет type элемента результата тесселяции, должен быть одним из TessElementType. polySize — определяет максимальное количество vertex на полигоны, если выходные данные представляют собой полигоны. vertexSize - определяет количество координат в vertex результата тесселяции, должно быть 2 или 3. нормальный - определяет нормаль входных контуров, при нулевом значении нормаль рассчитывается автоматически.
 
-  **Результат:** 1 if succeed, 0 if failed (tessGetStatus can be used after to get a more
-  specific failure status)
+  **Результат:** 1 в случае успеха, 0 в случае неудачи (tessGetStatus можно использовать после, чтобы получить более конкретный статус ошибки)
 
   **Форма вызова:**
 
@@ -202,11 +201,11 @@
   geo\tessellation\libtess2\tessTesselate(tess := input_tess; windingRule := input_windingRule; elementType := input_elementType; polySize := input_polySize; vertexSize := input_vertexSize; normal := input_normal)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tesselator.h:216](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L216) · [tesselator.h:227](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L227)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_c8e1f5868b0f5b0f).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_c8e1f5868b0f5b0f).
 
 <a id="example-capi_91d3e09bf582cb8b"></a>
 ### Шаблон вызова: `geo\tessellation\tessGetElementCount`

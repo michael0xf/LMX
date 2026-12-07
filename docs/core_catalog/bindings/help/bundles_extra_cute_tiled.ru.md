@@ -1,0 +1,277 @@
+# bundles_extra:cute_tiled — справка по методам
+
+Закреплённая версия исходников: `1.06`. Лицензия: zlib (выбранный вариант; вариант с передачей в общественное достояние также сохранён).
+
+После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+
+<a id="method-capi_e09e1a54bf4a5f1f"></a>
+## `cute_tiled_free_external_tileset`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `tileset` | `cute_tiled_tileset_t *` | Параметр исходного C-объявления. |
+
+```c
+void cute_tiled_free_external_tileset ( cute_tiled_tileset_t * tileset )
+```
+
+Освободите всю динамическую memory, связанную с этим внешним набором плиток.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+document\map\cute_tiled\cute_tiled_free_external_tileset(tileset := input_tileset)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_tiled.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L186) · [cute_tiled.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L189)
+
+
+<a id="method-capi_b46b2bb3d9a209b6"></a>
+## `cute_tiled_free_map`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `map` | `cute_tiled_map_t *` | Параметр исходного C-объявления. |
+
+```c
+void cute_tiled_free_map ( cute_tiled_map_t * map )
+```
+
+Освободите всю динамическую memory, связанную с этой картой.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+document\map\cute_tiled\cute_tiled_free_map(map := input_map)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_tiled.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L162) · [cute_tiled.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L165)
+
+
+<a id="method-capi_0a9c35c8175b407f"></a>
+## `cute_tiled_get_flags`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `tile_data_gid` | `int` | Параметр исходного C-объявления. |
+| `flip_horizontal` | `int *` | Параметр исходного C-объявления. |
+| `flip_vertical` | `int *` | Параметр исходного C-объявления. |
+| `flip_diagonal` | `int *` | Параметр исходного C-объявления. |
+
+```c
+static CUTE_TILED_INLINE void cute_tiled_get_flags ( int tile_data_gid , int * flip_horizontal , int * flip_vertical , int * flip_diagonal )
+```
+
+Помощник для обработки данных тайла в /ref `cute_tiled_layer_t` `data`. flag хранятся в array GID `data` для переворачивания изображения. Получает все три type flag.
+
+**Native result:** `CUTE_TILED_INLINE void`.
+
+**Форма вызова:**
+
+```lm2
+document\map\cute_tiled\cute_tiled_get_flags(tile_data_gid := input_tile_data_gid; flip_horizontal := input_flip_horizontal; flip_vertical := input_flip_vertical; flip_diagonal := input_flip_diagonal)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_tiled.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L324) · [cute_tiled.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L328)
+
+
+<a id="method-capi_bacd8d415d2c5c6e"></a>
+## `cute_tiled_load_external_tileset`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `path` | `const char *` | Параметр исходного C-объявления. |
+| `mem_ctx` | `void *` | Параметр исходного C-объявления. |
+
+```c
+cute_tiled_tileset_t * cute_tiled_load_external_tileset ( const char * path , void * mem_ctx )
+```
+
+Загрузите внешний набор тайлов с диска, помещенный в выделенную heap memory. `mem_ctx` может быть NULL. Он используется для пользовательских распределений.
+
+Обратите внимание, что эта function *совершенно необязательна* и полезна только в том случае, если вы хотите намеренно загружать наборы тайлов извне с вашей карты. Если да, рассмотрите возможность определения `CUTE_TILED_NO_EXTERNAL_TILESET_WARNING`, чтобы отключить предупреждения об отсутствии встроенных наборов плиток.
+
+**Native result:** `cute_tiled_tileset_t *`.
+
+**Форма вызова:**
+
+```lm2
+document\map\cute_tiled\cute_tiled_load_external_tileset(path := input_path; mem_ctx := input_mem_ctx)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_tiled.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L167) · [cute_tiled.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L175)
+
+
+<a id="method-capi_f7d52b32b7b8e664"></a>
+## `cute_tiled_load_external_tileset_from_memory`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `memory` | `const void *` | Параметр исходного C-объявления. |
+| `size_in_bytes` | `int` | Параметр исходного C-объявления. |
+| `mem_ctx` | `void *` | Параметр исходного C-объявления. |
+
+```c
+cute_tiled_tileset_t * cute_tiled_load_external_tileset_from_memory ( const void * memory , int size_in_bytes , void * mem_ctx )
+```
+
+Загрузите внешний набор тайлов из memory. `mem_ctx` может быть NULL. Он используется для пользовательских распределений.
+
+Обратите внимание, что эта function *совершенно необязательна* и полезна только в том случае, если вы хотите намеренно загружать наборы тайлов извне с вашей карты. Если да, рассмотрите возможность определения `CUTE_TILED_NO_EXTERNAL_TILESET_WARNING`, чтобы отключить предупреждения об отсутствии встроенных наборов плиток.
+
+**Native result:** `cute_tiled_tileset_t *`.
+
+**Форма вызова:**
+
+```lm2
+document\map\cute_tiled\cute_tiled_load_external_tileset_from_memory(memory := input_memory; size_in_bytes := input_size_in_bytes; mem_ctx := input_mem_ctx)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_tiled.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L177) · [cute_tiled.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L184)
+
+
+<a id="method-capi_30a34d217c53af01"></a>
+## `cute_tiled_load_map_from_file`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `path` | `const char *` | Параметр исходного C-объявления. |
+| `mem_ctx` | `void *` | Параметр исходного C-объявления. |
+
+```c
+cute_tiled_map_t * cute_tiled_load_map_from_file ( const char * path , void * mem_ctx )
+```
+
+Загрузите карту с диска, помещенную в выделенную heap memory. `mem_ctx` может быть NULL. Он используется для пользовательских распределений.
+
+**Native result:** `cute_tiled_map_t *`.
+
+**Форма вызова:**
+
+```lm2
+document\map\cute_tiled\cute_tiled_load_map_from_file(path := input_path; mem_ctx := input_mem_ctx)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_tiled.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L146) · [cute_tiled.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L150)
+
+
+<a id="method-capi_597aeaa91faaf2d4"></a>
+## `cute_tiled_load_map_from_memory`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `memory` | `const void *` | Параметр исходного C-объявления. |
+| `size_in_bytes` | `int` | Параметр исходного C-объявления. |
+| `mem_ctx` | `void *` | Параметр исходного C-объявления. |
+
+```c
+cute_tiled_map_t * cute_tiled_load_map_from_memory ( const void * memory , int size_in_bytes , void * mem_ctx )
+```
+
+Загрузите карту из memory. `mem_ctx` может быть NULL. Он используется для пользовательских распределений.
+
+**Native result:** `cute_tiled_map_t *`.
+
+**Форма вызова:**
+
+```lm2
+document\map\cute_tiled\cute_tiled_load_map_from_memory(memory := input_memory; size_in_bytes := input_size_in_bytes; mem_ctx := input_mem_ctx)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_tiled.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L152) · [cute_tiled.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L155)
+
+
+<a id="method-capi_62d9235ce830da8d"></a>
+## `cute_tiled_reverse_layers`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `map` | `cute_tiled_map_t *` | Параметр исходного C-объявления. |
+
+```c
+void cute_tiled_reverse_layers ( cute_tiled_map_t * map )
+```
+
+Меняет порядок слоев на обратный, поэтому они отображаются в порядке, обратном тому, который отображается в редакторе плиток.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+document\map\cute_tiled\cute_tiled_reverse_layers(map := input_map)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_tiled.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L157) · [cute_tiled.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L160)
+
+
+<a id="method-capi_1ff8f679298e1845"></a>
+## `cute_tiled_unset_flags`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `tile_data_gid` | `int` | Параметр исходного C-объявления. |
+
+```c
+static CUTE_TILED_INLINE int cute_tiled_unset_flags ( int tile_data_gid )
+```
+
+Помощник для обработки данных фрагмента в /ref `cute_tiled_layer_t` `data`. Снимает все flag переворачивания изображения в старшем bit /p `tile_data_gid`.
+
+**Native result:** `CUTE_TILED_INLINE int`.
+
+**Пример LMX:**
+
+```lm2
+document\map\cute_tiled\cute_tiled_unset_flags(1073741831)
+```
+
+Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 7. Пример не запускался (NOT_RUN).
+
+**Форма вызова:**
+
+```lm2
+document\map\cute_tiled\cute_tiled_unset_flags(tile_data_gid := input_tile_data_gid)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_tiled.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L314) · [cute_tiled.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L318)

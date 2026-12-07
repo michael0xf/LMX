@@ -1,0 +1,2762 @@
+# storage_extra:tinycbor — справка по методам
+
+Закреплённая версия исходников: `CMake project 7.2, library VERSION 0.7.2; pinned snapshot`. Лицензия: MIT.
+
+После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+
+<a id="method-capi_fd9b235559a8a400"></a>
+## `cbor_encode_boolean`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
+| `value` | `bool` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_encode_boolean ( CborEncoder * encoder , bool value )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_encode_boolean(encoder := input_encoder; value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:255](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L255)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_9897ab74852ae1c3"></a>
+## `cbor_encode_byte_string`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
+| `string` | `const uint8_t *` | Параметр исходного C-объявления. |
+| `length` | `size_t` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_encode_byte_string ( CborEncoder * encoder , const uint8_t * string , size_t length )
+```
+
+Добавляет string byte `string` длиной `length` к stream CBOR, предоставленному `encoder.` CBOR . string byte представляют собой произвольные необработанные данные.
+
+**Native result:** `CborError`.
+
+са: cbor_encode_text_stringz, cbor_encode_text_string
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_encode_byte_string(encoder := input_encoder; string := input_string; length := input_length)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborencoder.c:457](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L457) · [cbor.h:251](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L251)
+
+
+<a id="method-capi_2ec45fef08afa3c8"></a>
+## `cbor_encode_double`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
+| `value` | `double` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_encode_double ( CborEncoder * encoder , double value )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_encode_double(encoder := input_encoder; value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:267](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L267)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_667e2f5d3be5a8fa"></a>
+## `cbor_encode_float`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
+| `value` | `float` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_encode_float ( CborEncoder * encoder , float value )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_encode_float(encoder := input_encoder; value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:265](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L265)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_5ad9e83294d022bc"></a>
+## `cbor_encode_float_as_half_float`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
+| `value` | `float` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_encode_float_as_half_float ( CborEncoder * encoder , float value )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_encode_float_as_half_float(encoder := input_encoder; value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:264](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L264)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_7a72603aae96a3cf"></a>
+## `cbor_encode_floating_point`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
+| `fpType` | `CborType` | Параметр исходного C-объявления. |
+| `value` | `const void *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_encode_floating_point ( CborEncoder * encoder , CborType fpType , const void * value )
+```
+
+Добавляет значение с плавающей запятой type `fpType`, на которое указывает значение \a, к stream CBOR, предоставленному `encoder.`. Значение `fpType` должно быть одним из CborHalfFloatType, CborFloatType или CborDoubleType, в противном случае поведение этой function не определено.
+
+Эта function полезна для кода, который должен передавать значения с плавающей запятой, но не желает иметь фактический код с плавающей запятой.
+
+**Native result:** `CborError`.
+
+са: cbor_encode_half_float, cbor_encode_float_as_half_float, cbor_encode_float, cbor_encode_double
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_encode_floating_point(encoder := input_encoder; fpType := input_fpType; value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborencoder.c:398](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L398) · [cbor.h:252](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L252)
+
+
+<a id="method-capi_516d0e40f68be172"></a>
+## `cbor_encode_half_float`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
+| `value` | `const void *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_encode_half_float ( CborEncoder * encoder , const void * value )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_encode_half_float(encoder := input_encoder; value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:262](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L262)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_870a3e6cf75adef5"></a>
+## `cbor_encode_int`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
+| `value` | `int64_t` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_encode_int ( CborEncoder * encoder , int64_t value )
+```
+
+Добавляет подписанное битовое integer 64 `value` к stream CBOR, предоставленному кодировщиком.
+
+**Native result:** `CborError`.
+
+са: cbor_encode_negative_int, cbor_encode_uint
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_encode_int(encoder := input_encoder; value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborencoder.c:366](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L366) · [cbor.h:244](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L244)
+
+
+<a id="method-capi_804ef0db8e4520bf"></a>
+## `cbor_encode_negative_int`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
+| `absolute_value` | `uint64_t` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_encode_negative_int ( CborEncoder * encoder , uint64_t absolute_value )
+```
+
+Добавляет отрицательное integer 64, абсолютное значение которого равно \a absolute_value, к stream CBOR, предоставленному `encoder.`.
+
+Если значение `absolute_value` равно нулю, эта function кодирует -2^64.
+
+**Native result:** `CborError`.
+
+са: cbor_encode_uint, cbor_encode_int
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_encode_negative_int(encoder := input_encoder; absolute_value := input_absolute_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborencoder.c:353](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L353) · [cbor.h:245](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L245)
+
+
+<a id="method-capi_0c319438c6713f6e"></a>
+## `cbor_encode_null`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_encode_null ( CborEncoder * encoder )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_encode_null(encoder := input_encoder)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:257](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L257)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_19d3364e050caf23"></a>
+## `cbor_encode_raw`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
+| `raw` | `const uint8_t *` | Параметр исходного C-объявления. |
+| `length` | `size_t` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_encode_raw ( CborEncoder * encoder , const uint8_t * raw , size_t length )
+```
+
+Помещает данные длиной `length` из `raw` в buffer кодирования \a encoder. Эту function можно использовать, если вы сохранили данные в кодировке CBOR и хотите поместить их в текущий buffer кодирования. Помните, что вы несете ответственность за достоверность данных в `raw` и за то, чтобы достоверность результирующего stream после этой операции оставалась действительной.
+
+**Native result:** `CborError`.
+
+sa: CborError cbor_encode_byte_string
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_encode_raw(encoder := input_encoder; raw := input_raw; length := input_length)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborencoder.c:480](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L480) · [cbor.h:253](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L253)
+
+
+<a id="method-capi_f09bcc52bab29783"></a>
+## `cbor_encode_simple_value`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
+| `value` | `uint8_t` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_encode_simple_value ( CborEncoder * encoder , uint8_t value )
+```
+
+Добавляет значение CBOR Simple Type `value` к stream CBOR, предоставленному кодировщиком.
+
+Эта function может вернуть ошибку CborErrorIllegalSimpleType, если переменная `value` содержит число, которое не является допустимым простым type.
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_encode_simple_value(encoder := input_encoder; value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborencoder.c:381](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L381) · [cbor.h:246](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L246)
+
+
+<a id="method-capi_3c731a0a6687cfab"></a>
+## `cbor_encode_tag`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
+| `tag` | `CborTag` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_encode_tag ( CborEncoder * encoder , CborTag tag )
+```
+
+Добавляет тег CBOR `tag` к stream CBOR, предоставленному `encoder.`.
+
+**Native result:** `CborError`.
+
+sa: CborTag
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_encode_tag(encoder := input_encoder; tag := input_tag)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborencoder.c:427](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L427) · [cbor.h:247](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L247)
+
+
+<a id="method-capi_0a4e4e1df444fd28"></a>
+## `cbor_encode_text_string`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
+| `string` | `const char *` | Параметр исходного C-объявления. |
+| `length` | `size_t` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_encode_text_string ( CborEncoder * encoder , const char * string , size_t length )
+```
+
+Добавляет текстовую string `string` длины `length` к stream CBOR, предоставленному `encoder.` CBOR , требуется, чтобы `string` был действительным UTF-8, , но TinyCBOR не выполняет проверку правильности.
+
+**Native result:** `CborError`.
+
+sa: CborError cbor_encode_text_stringz, cbor_encode_byte_string
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_encode_text_string(encoder := input_encoder; string := input_string; length := input_length)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborencoder.c:468](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L468) · [cbor.h:248](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L248)
+
+
+<a id="method-capi_2c514d2518f2afbb"></a>
+## `cbor_encode_text_stringz`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
+| `string` | `const char *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_encode_text_stringz ( CborEncoder * encoder , const char * string )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_encode_text_stringz(encoder := input_encoder; string := input_string)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:249](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L249)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_0b001572144f2387"></a>
+## `cbor_encode_uint`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
+| `value` | `uint64_t` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_encode_uint ( CborEncoder * encoder , uint64_t value )
+```
+
+Добавляет unsigned битовое integer 64 `value` к stream CBOR, предоставленному кодировщиком.
+
+**Native result:** `CborError`.
+
+са: cbor_encode_negative_int, cbor_encode_int
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_encode_uint(encoder := input_encoder; value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborencoder.c:342](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L342) · [cbor.h:243](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L243)
+
+
+<a id="method-capi_e7f2f7406fd20a8b"></a>
+## `cbor_encode_undefined`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_encode_undefined ( CborEncoder * encoder )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_encode_undefined(encoder := input_encoder)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:259](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L259)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_ff38cfdaaceea25a"></a>
+## `cbor_encoder_close_container`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `parentEncoder` | `CborEncoder *` | Параметр исходного C-объявления. |
+| `containerEncoder` | `const CborEncoder *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_encoder_close_container ( CborEncoder * parentEncoder , const CborEncoder * containerEncoder )
+```
+
+Закрывает контейнер CBOR (array or map), предоставленный `containerEncoder`, и обновляет stream CBOR, предоставленный `encoder.`. Оба parameter должны быть такими же, как были переданы в cbor_encoder_create_array() или cbor_encoder_create_map().
+
+Начиная с версии 0.5, эта function проверяет правильность количества элементов (или пар элементов, в случае карты). Вместо этого больше нет необходимости вызывать cbor_encoder_close_container_checked().
+
+**Native result:** `CborError`.
+
+са: cbor_encoder_create_array(), cbor_encoder_create_map()
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_encoder_close_container(parentEncoder := input_parentEncoder; containerEncoder := input_containerEncoder)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborencoder.c:568](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L568) · [cbor.h:272](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L272)
+
+
+<a id="method-capi_3be371876f420812"></a>
+## `cbor_encoder_close_container_checked`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `parentEncoder` | `CborEncoder *` | Параметр исходного C-объявления. |
+| `containerEncoder` | `const CborEncoder *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_encoder_close_container_checked ( CborEncoder * parentEncoder , const CborEncoder * containerEncoder )
+```
+
+**Native result:** `CborError`.
+
+устарел:
+
+Закрывает контейнер CBOR (array or map), предоставленный `containerEncoder`, и обновляет stream CBOR, предоставленный `encoder.`. Оба parameter должны быть такими же, как были переданы в cbor_encoder_create_array() или cbor_encoder_create_map().
+
+До версии 0.5, cbor_encoder_close_container()  не проверял количество добавленных элементов. Начиная с этой версии, это так, и теперь cbor_encoder_close_container_checked() больше не нужен.
+
+са: cbor_encoder_create_array(), cbor_encoder_create_map()
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_encoder_close_container_checked(parentEncoder := input_parentEncoder; containerEncoder := input_containerEncoder)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborencoder_close_container_checked.c:34](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder_close_container_checked.c#L34) · [cbor.h:273](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L273)
+
+
+<a id="method-capi_b6416bcee224a875"></a>
+## `cbor_encoder_create_array`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `parentEncoder` | `CborEncoder *` | Параметр исходного C-объявления. |
+| `arrayEncoder` | `CborEncoder *` | Параметр исходного C-объявления. |
+| `length` | `size_t` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_encoder_create_array ( CborEncoder * parentEncoder , CborEncoder * arrayEncoder , size_t length )
+```
+
+Создает array CBOR в stream CBOR, предоставленном `parentEncoder`, и инициализирует `arrayEncoder`, чтобы элементы можно было добавлять в array с помощью function CborEncoder. array необходимо завершить вызовом cbor_encoder_close_container() или cbor_encoder_close_container_checked() с теми же parameter `encoder` и `arrayEncoder`.
+
+Количество элементов, вставленных в array, должно быть ровно `length` элементов, иначе stream недействителен. Если при создании array количество элементов неизвестно, вместо длины можно передать константу `CborIndefiniteLength`, и будет создан array неопределенной длины.
+
+**Native result:** `CborError`.
+
+са: cbor_encoder_create_map
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_encoder_create_array(parentEncoder := input_parentEncoder; arrayEncoder := input_arrayEncoder; length := input_length)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborencoder.c:523](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L523) · [cbor.h:270](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L270)
+
+
+<a id="method-capi_51dca7d4afcb8b06"></a>
+## `cbor_encoder_create_map`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `parentEncoder` | `CborEncoder *` | Параметр исходного C-объявления. |
+| `mapEncoder` | `CborEncoder *` | Параметр исходного C-объявления. |
+| `length` | `size_t` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_encoder_create_map ( CborEncoder * parentEncoder , CborEncoder * mapEncoder , size_t length )
+```
+
+Создает карту CBOR в stream CBOR, предоставленном `parentEncoder`, и инициализирует `mapEncoder`, чтобы элементы можно было добавлять на карту с помощью function CborEncoder. Сопоставление должно быть завершено путем вызова cbor_encoder_close_container() или cbor_encoder_close_container_checked() с теми же parameter `encoder` и `mapEncoder`.
+
+Количество пар элементов, вставленных в карту, должно быть ровно `length` элементов, иначе stream недействителен. Если при создании карты число неизвестно, вместо длины можно передать константу `CborIndefiniteLength`, и будет создана карта неопределенной длины.
+
+Ограничение реализации: TinyCBOR не может кодировать в stream более SIZE_MAX/2
+ пар ключ-значение. Если длина `length` больше этого значения (и не равна `CborIndefiniteLength`), эта function возвращает ошибку CborErrorDataTooLarge.
+
+**Native result:** `CborError`.
+
+са: cbor_encoder_create_array
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_encoder_create_map(parentEncoder := input_parentEncoder; mapEncoder := input_mapEncoder; length := input_length)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborencoder.c:542](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L542) · [cbor.h:271](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L271)
+
+
+<a id="method-capi_b4614a8ac8da2f6c"></a>
+## `cbor_encoder_get_buffer_size`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `encoder` | `const CborEncoder *` | Параметр исходного C-объявления. |
+| `buffer` | `const uint8_t *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API size_t cbor_encoder_get_buffer_size ( const CborEncoder * encoder , const uint8_t * buffer )
+```
+
+**Native result:** `size_t`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_encoder_get_buffer_size(encoder := input_encoder; buffer := input_buffer)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:280](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L280)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_a902960495df5f9d"></a>
+## `cbor_encoder_get_extra_bytes_needed`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `encoder` | `const CborEncoder *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API size_t cbor_encoder_get_extra_bytes_needed ( const CborEncoder * encoder )
+```
+
+**Native result:** `size_t`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_encoder_get_extra_bytes_needed(encoder := input_encoder)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:285](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L285)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_1cbc8a834cc08c9e"></a>
+## `cbor_encoder_init`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
+| `buffer` | `uint8_t *` | Параметр исходного C-объявления. |
+| `size` | `size_t` | Параметр исходного C-объявления. |
+| `flags` | `int` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API void cbor_encoder_init ( CborEncoder * encoder , uint8_t * buffer , size_t size , int flags )
+```
+
+Инициализирует structure CborEncoder `encoder`, указывая ее на buffer \a buffer размера `size.`. field `flags` в настоящее время не используется и должно быть равно нулю.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_encoder_init(encoder := input_encoder; buffer := input_buffer; size := input_size; flags := input_flags)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborencoder.c:190](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L190) · [cbor.h:241](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L241)
+
+
+<a id="method-capi_0c0b86380a757226"></a>
+## `cbor_encoder_init_writer`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
+| `writer` | `CborEncoderWriteFunction` | Параметр исходного C-объявления. |
+| `arg3` | `void *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API void cbor_encoder_init_writer ( CborEncoder * encoder , CborEncoderWriteFunction writer , void * )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_encoder_init_writer(encoder := input_encoder; writer := input_writer; arg3 := input_arg3)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:242](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L242)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_af53907239dc3b15"></a>
+## `cbor_error_string`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `error` | `CborError` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API const char * cbor_error_string ( CborError error )
+```
+
+**Native result:** `const char *`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_error_string(error := input_error)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:206](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L206)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_7bc3525d35c88fd2"></a>
+## `cbor_parser_init`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `buffer` | `const uint8_t *` | Параметр исходного C-объявления. |
+| `size` | `size_t` | Параметр исходного C-объявления. |
+| `flags` | `uint32_t` | Параметр исходного C-объявления. |
+| `parser` | `CborParser *` | Параметр исходного C-объявления. |
+| `it` | `CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_parser_init ( const uint8_t * buffer , size_t size , uint32_t flags , CborParser * parser , CborValue * it )
+```
+
+Инициализирует анализатор CBOR для анализа byte `size`, начинающихся с buffer \a. При анализе будут использоваться flag, установленные в `flags.`. iterator для первого элемента возвращается в `it.`.
+
+structure `parser` должна оставаться допустимой на протяжении всего процесса декодирования. Совместное использование одного CborParser несколькими thread, выполняющими итерацию одновременно, не является thread-safe, но object можно скопировать, чтобы несколько thread могли выполнять итерацию.
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_parser_init(buffer := input_buffer; size := input_size; flags := input_flags; parser := input_parser; it := input_it)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborparser.c:326](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L326) · [cbor.h:355](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L355)
+
+
+<a id="method-capi_f644a2459f438ebc"></a>
+## `cbor_parser_init_reader`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ops` | `const struct CborParserOperations *` | Параметр исходного C-объявления. |
+| `parser` | `CborParser *` | Параметр исходного C-объявления. |
+| `it` | `CborValue *` | Параметр исходного C-объявления. |
+| `token` | `void *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_parser_init_reader ( const struct CborParserOperations * ops , CborParser * parser , CborValue * it , void * token )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_parser_init_reader(ops := input_ops; parser := input_parser; it := input_it; token := input_token)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:356](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L356)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_2937b388cc5104b3"></a>
+## `cbor_value_advance`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `it` | `CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_value_advance ( CborValue * it )
+```
+
+Перемещает значение CBOR `it` на один элемент, пропуская контейнеры. В отличие от cbor_value_advance_fixed(), эту function можно вызвать для значения CBOR любого type. Однако, если type является контейнер (карта или array) или string с фрагментированной payload, эта function не будет выполняться за постоянное время и будет рекурсивно обращаться к самой себе (она будет выполняться за время O(n) для количества элементов или фрагментов и будет использовать memory O(n) для количества вложенных контейнеров).
+
+Количество рекурсий может быть ограничено во время компиляции, чтобы избежать исчерпания stack в системах с ограничениями.
+
+**Native result:** `CborError`.
+
+са: cbor_value_at_end(), cbor_value_advance_fixed(), cbor_value_enter_container(), cbor_value_leave_container()
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_advance(it := input_it)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborparser.c:492](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L492) · [cbor.h:366](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L366)
+
+
+<a id="method-capi_784ecb09187f3ec5"></a>
+## `cbor_value_advance_fixed`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `it` | `CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_value_advance_fixed ( CborValue * it )
+```
+
+Перемещает значение CBOR `it` на одну позицию фиксированного размера. К type фиксированного размера относятся: integer, теги, простые type (включая boolean, нулевые и неопределенные значения) и type с плавающей запятой.
+
+Если type не имеет фиксированного размера, эта function имеет неопределенное поведение. Перед вызовом этой function код должен быть уверен, что текущий type является одним из type фиксированного размера. Эта function предусмотрена, поскольку она может гарантировать, что она выполняется за постоянное время (O(1)).
+
+Если вызывающая сторона не может определить, является ли type фиксированным или нет, вместо этого код может использовать function cbor_value_advance().
+
+**Native result:** `CborError`.
+
+са: cbor_value_at_end(), cbor_value_advance(), cbor_value_enter_container(), cbor_value_leave_container()
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_advance_fixed(it := input_it)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborparser.c:439](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L439) · [cbor.h:365](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L365)
+
+
+<a id="method-capi_1af0653482f65322"></a>
+## `cbor_value_at_end`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `it` | `const CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API bool cbor_value_at_end ( const CborValue * it )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_at_end(it := input_it)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:360](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L360)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_aad7518bc060bdde"></a>
+## `cbor_value_begin_string_iteration`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_value_begin_string_iteration ( CborValue * value )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_begin_string_iteration(value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:533](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L533)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_096c8c82958c03c6"></a>
+## `cbor_value_calculate_string_length`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `length` | `size_t *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_value_calculate_string_length ( const CborValue * value , size_t * length )
+```
+
+Вычисляет длину byte или текстовой string, на которую указывает `value`, и сохраняет ее в `len.`. Если iterator `value` не указывает на текстовую string или string byte, поведение не определено, поэтому проверка осуществляется с помощью \ref cbor_value_get_type, с помощью `cbor_value_is_text_string` или \ref. Рекомендуется cbor_value_is_byte_string.
+
+Эта function отличается от cbor_value_get_string_length() тем, что она вычисляет длину даже для string, отправленных частями. По этой причине эта function не может выполняться за постоянное время (она будет выполняться за время O(n) в зависимости от количества фрагментов). Он использует постоянную memory (O(1)).
+
+**Native result:** `CborError`.
+
+Примечание. На платформах с bit 32 эта function вернет состояние ошибки \ref CborErrorDataTooLarge, если stream указывает длину, которая слишком велика для размещения в bit 32.
+
+са: cbor_value_get_string_length(), cbor_value_copy_text_string(), cbor_value_copy_byte_string(), cbor_value_is_length_known()
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_calculate_string_length(value := input_value; length := input_length)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborparser.c:936](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L936) · [cbor.h:491](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L491)
+
+
+<a id="method-capi_05cab97bd7031e86"></a>
+## `cbor_value_copy_byte_string`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `buffer` | `uint8_t *` | Параметр исходного C-объявления. |
+| `buflen` | `size_t *` | Параметр исходного C-объявления. |
+| `next` | `CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_value_copy_byte_string ( const CborValue * value , uint8_t * buffer , size_t * buflen , CborValue * next )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_copy_byte_string(value := input_value; buffer := input_buffer; buflen := input_buflen; next := input_next)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:499](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L499)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_d0c93f6cd720fd8a"></a>
+## `cbor_value_copy_text_string`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `buffer` | `char *` | Параметр исходного C-объявления. |
+| `buflen` | `size_t *` | Параметр исходного C-объявления. |
+| `next` | `CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_value_copy_text_string ( const CborValue * value , char * buffer , size_t * buflen , CborValue * next )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_copy_text_string(value := input_value; buffer := input_buffer; buflen := input_buflen; next := input_next)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:493](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L493)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_e9508f1d1f19ca9e"></a>
+## `cbor_value_dup_byte_string`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `buffer` | `uint8_t * *` | Параметр исходного C-объявления. |
+| `buflen` | `size_t *` | Параметр исходного C-объявления. |
+| `next` | `CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_value_dup_byte_string ( const CborValue * value , uint8_t * * buffer , size_t * buflen , CborValue * next )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_dup_byte_string(value := input_value; buffer := input_buffer; buflen := input_buflen; next := input_next)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:512](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L512)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_02b53f8dda3c1959"></a>
+## `cbor_value_dup_text_string`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `buffer` | `char * *` | Параметр исходного C-объявления. |
+| `buflen` | `size_t *` | Параметр исходного C-объявления. |
+| `next` | `CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_value_dup_text_string ( const CborValue * value , char * * buffer , size_t * buflen , CborValue * next )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_dup_text_string(value := input_value; buffer := input_buffer; buflen := input_buflen; next := input_next)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:506](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L506)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_2c632f573490ee80"></a>
+## `cbor_value_enter_container`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `it` | `const CborValue *` | Параметр исходного C-объявления. |
+| `recursed` | `CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_value_enter_container ( const CborValue * it , CborValue * recursed )
+```
+
+Создает iterator CborValue, указывающий на первый элемент контейнера, представленный `it`, и сохраняет его в `recursed.`. object контейнера `it` необходимо сохранить и снова передать в cbor_value_leave_container(), чтобы продолжить обход этого контейнера.
+
+iterator `it` CborValue должен указывать на контейнер.
+
+**Native result:** `CborError`.
+
+са: cbor_value_is_container(), cbor_value_leave_container(), cbor_value_advance()
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_enter_container(it := input_it; recursed := input_recursed)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborparser.c:559](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L559) · [cbor.h:369](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L369)
+
+
+<a id="method-capi_fe4672b56ff872cf"></a>
+## `cbor_value_finish_string_iteration`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_value_finish_string_iteration ( CborValue * value )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_finish_string_iteration(value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:541](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L541)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_f3637be11f866796"></a>
+## `cbor_value_get_array_length`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `length` | `size_t *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_value_get_array_length ( const CborValue * value , size_t * length )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_get_array_length(value := input_value; length := input_length)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:570](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L570)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_a607f29694608a30"></a>
+## `cbor_value_get_boolean`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `result` | `bool *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_value_get_boolean ( const CborValue * value , bool * result )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_get_boolean(value := input_value; result := input_result)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:393](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L393)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_745d8feb8134ec17"></a>
+## `cbor_value_get_byte_string_chunk`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `bufferptr` | `const uint8_t * *` | Параметр исходного C-объявления. |
+| `len` | `size_t *` | Параметр исходного C-объявления. |
+| `next` | `CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_value_get_byte_string_chunk ( const CborValue * value , const uint8_t * * bufferptr , size_t * len , CborValue * next )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_get_byte_string_chunk(value := input_value; bufferptr := input_bufferptr; len := input_len; next := input_next)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:555](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L555)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_f4720e281781dbf1"></a>
+## `cbor_value_get_double`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `result` | `double *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_value_get_double ( const CborValue * value , double * result )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_get_double(value := input_value; result := input_result)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:626](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L626)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_b567ed393663c1b9"></a>
+## `cbor_value_get_float`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `result` | `float *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_value_get_float ( const CborValue * value , float * result )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_get_float(value := input_value; result := input_result)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:614](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L614)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_92141182197db987"></a>
+## `cbor_value_get_half_float`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `result` | `void *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_value_get_half_float ( const CborValue * value , void * result )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_get_half_float(value := input_value; result := input_result)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:602](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L602)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_05129816d65d6dbc"></a>
+## `cbor_value_get_half_float_as_float`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `result` | `float *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_value_get_half_float_as_float ( const CborValue * value , float * result )
+```
+
+Извлекает значение CBOR с плавающей запятой половинной точности (bit 16), на которое указывает значение \a, преобразует его в float и сохраняет в `result.`. Если iterator `value` не указывает на значение с плавающей запятой половинной точности, поведение не определено, поэтому проверка с помощью \ref Рекомендуется cbor_value_get_type или `cbor_value_is_half_float`.
+
+**Native result:** `CborError`.
+
+са: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_half_float(), cbor_value_get_half_float(), cbor_value_get_float()
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_get_half_float_as_float(value := input_value; result := input_result)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborparser_float.c:32](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser_float.c#L32) · [cbor.h:601](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L601)
+
+
+<a id="method-capi_0b05eaa3e1907afb"></a>
+## `cbor_value_get_int`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `result` | `int *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_value_get_int ( const CborValue * value , int * result )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_get_int(value := input_value; result := input_result)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:441](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L441)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_2094ede705034a7d"></a>
+## `cbor_value_get_int64`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `result` | `int64_t *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_value_get_int64 ( const CborValue * value , int64_t * result )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_get_int64(value := input_value; result := input_result)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:432](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L432)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_0a8987391e21c175"></a>
+## `cbor_value_get_int64_checked`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `result` | `int64_t *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_value_get_int64_checked ( const CborValue * value , int64_t * result )
+```
+
+Извлекает integer значение CBOR, на которое указывает `value`, и сохраняет его в \a result. Если iterator `value` не указывает на integer значение, поведение не определено, поэтому рекомендуется проверить с помощью `cbor_value_get_type` или cbor_value_is_integer.
+
+В отличие от `cbor_value_get_int64`(), эта function проверяет, помещается ли сохраненное integer в `result` без потери данных. Если число находится за пределами допустимого диапазона для datatype, эта function возвращает исправимую ошибку CborErrorDataTooLarge. В этом случае используйте либо cbor_value_get_uint64() (если число положительное), либо cbor_value_get_raw_integer().
+
+**Native result:** `CborError`.
+
+са: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_integer(), cbor_value_get_int64()
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_get_int64_checked(value := input_value; result := input_result)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborparser.c:788](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L788) · [cbor.h:450](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L450)
+
+
+<a id="method-capi_15184935148ab459"></a>
+## `cbor_value_get_int_checked`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `result` | `int *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_value_get_int_checked ( const CborValue * value , int * result )
+```
+
+Извлекает integer значение CBOR, на которое указывает `value`, и сохраняет его в \a result. Если iterator `value` не указывает на integer значение, поведение не определено, поэтому рекомендуется проверить с помощью `cbor_value_get_type` или cbor_value_is_integer.
+
+В отличие от `cbor_value_get_int`(), эта function проверяет, помещается ли сохраненное integer в `result` без потери данных. Если число находится за пределами допустимого диапазона для datatype, эта function возвращает исправимую ошибку CborErrorDataTooLarge. В этом случае для получения значения используйте одну из других integer function.
+
+**Native result:** `CborError`.
+
+са: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_integer(), cbor_value_get_int64(),
+cbor_value_get_uint64(), cbor_value_get_int64_checked(), cbor_value_get_raw_integer()
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_get_int_checked(value := input_value; result := input_result)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborparser.c:828](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L828) · [cbor.h:451](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L451)
+
+
+<a id="method-capi_8136ee58bd80c5ba"></a>
+## `cbor_value_get_map_length`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `length` | `size_t *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_value_get_map_length ( const CborValue * value , size_t * length )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_get_map_length(value := input_value; length := input_length)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:583](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L583)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_50ebc140b4cc9e85"></a>
+## `cbor_value_get_next_byte`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `it` | `const CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API const uint8_t * cbor_value_get_next_byte ( const CborValue * it )
+```
+
+**Native result:** `const uint8_t *`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_get_next_byte(it := input_it)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:362](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L362)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_70abbdab3e416886"></a>
+## `cbor_value_get_raw_integer`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `result` | `uint64_t *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_value_get_raw_integer ( const CborValue * value , uint64_t * result )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_get_raw_integer(value := input_value; result := input_result)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:418](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L418)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_b5abf7e95ffd8633"></a>
+## `cbor_value_get_simple_type`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `result` | `uint8_t *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_value_get_simple_type ( const CborValue * value , uint8_t * result )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_get_simple_type(value := input_value; result := input_result)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:403](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L403)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_2346d1c8bc5f4324"></a>
+## `cbor_value_get_string_chunk_size`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `len` | `size_t *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_value_get_string_chunk_size ( const CborValue * value , size_t * len )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_get_string_chunk_size(value := input_value; len := input_len)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:520](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L520)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_c2df0e994bc29db2"></a>
+## `cbor_value_get_string_length`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `length` | `size_t *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_value_get_string_length ( const CborValue * value , size_t * length )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_get_string_length(value := input_value; length := input_length)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:473](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L473)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_475fe9fe7f66dbfe"></a>
+## `cbor_value_get_tag`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `result` | `CborTag *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_value_get_tag ( const CborValue * value , CborTag * result )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_get_tag(value := input_value; result := input_result)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:459](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L459)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_7bd60831b10373ad"></a>
+## `cbor_value_get_text_string_chunk`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `bufferptr` | `const char * *` | Параметр исходного C-объявления. |
+| `len` | `size_t *` | Параметр исходного C-объявления. |
+| `next` | `CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_value_get_text_string_chunk ( const CborValue * value , const char * * bufferptr , size_t * len , CborValue * next )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_get_text_string_chunk(value := input_value; bufferptr := input_bufferptr; len := input_len; next := input_next)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:549](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L549)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_e5c03f8959c5fb01"></a>
+## `cbor_value_get_type`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborType cbor_value_get_type ( const CborValue * value )
+```
+
+**Native result:** `CborType`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_get_type(value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:381](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L381)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_466b0b88fb304026"></a>
+## `cbor_value_get_uint64`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `result` | `uint64_t *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_value_get_uint64 ( const CborValue * value , uint64_t * result )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_get_uint64(value := input_value; result := input_result)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:425](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L425)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_8f3aa4c4a6a23c81"></a>
+## `cbor_value_is_array`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API bool cbor_value_is_array ( const CborValue * value )
+```
+
+Карты и array
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_is_array(value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:564](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L564) · [cbor.h:565](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L565)
+
+
+<a id="method-capi_2ac31514c16c4bb6"></a>
+## `cbor_value_is_boolean`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API bool cbor_value_is_boolean ( const CborValue * value )
+```
+
+логические значения
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_is_boolean(value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:390](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L390) · [cbor.h:391](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L391)
+
+
+<a id="method-capi_a67b2cea9c83f642"></a>
+## `cbor_value_is_byte_string`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API bool cbor_value_is_byte_string ( const CborValue * value )
+```
+
+Струны
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_is_byte_string(value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:467](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L467) · [cbor.h:468](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L468)
+
+
+<a id="method-capi_3aa2c0b16a842617"></a>
+## `cbor_value_is_container`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `it` | `const CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API bool cbor_value_is_container ( const CborValue * it )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_is_container(it := input_it)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:367](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L367)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_32d87554f8cac0c0"></a>
+## `cbor_value_is_double`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API bool cbor_value_is_double ( const CborValue * value )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_is_double(value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:624](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L624)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_f2ffd961da556af2"></a>
+## `cbor_value_is_float`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API bool cbor_value_is_float ( const CborValue * value )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_is_float(value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:612](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L612)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_0f41aa2e09f7fe52"></a>
+## `cbor_value_is_half_float`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API bool cbor_value_is_half_float ( const CborValue * value )
+```
+
+floating point
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_is_half_float(value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:598](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L598) · [cbor.h:599](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L599)
+
+
+<a id="method-capi_774c9801f967b7b7"></a>
+## `cbor_value_is_integer`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API bool cbor_value_is_integer ( const CborValue * value )
+```
+
+integer
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_is_integer(value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:410](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L410) · [cbor.h:411](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L411)
+
+
+<a id="method-capi_c1957140e474c03a"></a>
+## `cbor_value_is_length_known`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API bool cbor_value_is_length_known ( const CborValue * value )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_is_length_known(value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:453](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L453)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_abfe3251c653b054"></a>
+## `cbor_value_is_map`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API bool cbor_value_is_map ( const CborValue * value )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_is_map(value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:567](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L567)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_21099cffbce46150"></a>
+## `cbor_value_is_negative_integer`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API bool cbor_value_is_negative_integer ( const CborValue * value )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_is_negative_integer(value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:415](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L415)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_af63011461e99dd4"></a>
+## `cbor_value_is_null`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API bool cbor_value_is_null ( const CborValue * value )
+```
+
+Нулевой и неопределенный type
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_is_null(value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:384](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L384) · [cbor.h:385](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L385)
+
+
+<a id="method-capi_ebcbf7e0173784de"></a>
+## `cbor_value_is_simple_type`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API bool cbor_value_is_simple_type ( const CborValue * value )
+```
+
+Простые type
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_is_simple_type(value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:400](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L400) · [cbor.h:401](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L401)
+
+
+<a id="method-capi_71b4abcc695ccfdd"></a>
+## `cbor_value_is_tag`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API bool cbor_value_is_tag ( const CborValue * value )
+```
+
+Теги
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_is_tag(value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:456](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L456) · [cbor.h:457](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L457)
+
+
+<a id="method-capi_ca664bb3647a78a4"></a>
+## `cbor_value_is_text_string`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API bool cbor_value_is_text_string ( const CborValue * value )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_is_text_string(value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:470](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L470)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_c9809536c609ebe4"></a>
+## `cbor_value_is_undefined`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API bool cbor_value_is_undefined ( const CborValue * value )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_is_undefined(value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:387](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L387)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_a152960d8960cc9f"></a>
+## `cbor_value_is_unsigned_integer`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API bool cbor_value_is_unsigned_integer ( const CborValue * value )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_is_unsigned_integer(value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:413](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L413)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_e5d715e8e5b394f8"></a>
+## `cbor_value_is_valid`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API bool cbor_value_is_valid ( const CborValue * value )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_is_valid(value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:379](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L379)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_76f4677539275bad"></a>
+## `cbor_value_leave_container`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `it` | `CborValue *` | Параметр исходного C-объявления. |
+| `recursed` | `const CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_value_leave_container ( CborValue * it , const CborValue * recursed )
+```
+
+Обновляет `it`, чтобы он указывал на следующий элемент после контейнера. Рекурсивный object \a должен указывать на элемент, полученный либо путем перемещения последнего элемента контейнера (через cbor_value_advance(), cbor_value_advance_fixed(), a, вложенный cbor_value_leave_container(), либо pointer \c next из cbor_value_copy_string() или cbor_value_dup_string()).
+
+parameter `it` и `recursed` должны быть точно такими же, как переданные в cbor_value_enter_container().
+
+**Native result:** `CborError`.
+
+са: cbor_value_enter_container(), cbor_value_at_end()
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_leave_container(it := input_it; recursed := input_recursed)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborparser.c:606](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L606) · [cbor.h:370](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L370)
+
+
+<a id="method-capi_1d91494299aeb24a"></a>
+## `cbor_value_map_find_value`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `map` | `const CborValue *` | Параметр исходного C-объявления. |
+| `string` | `const char *` | Параметр исходного C-объявления. |
+| `element` | `CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_value_map_find_value ( const CborValue * map , const char * string , CborValue * element )
+```
+
+Пытается найти значение в карте `map`, соответствующее записи текстовой string `string.`. Если iterator `value` не указывает на карту CBOR, поведение не определено, поэтому рекомендуется выполнить проверку с помощью `cbor_value_get_type` или \ref cbor_value_is_map.
+
+Если элемент найден, он сохраняется в `element.`. Если элемент, соответствующий ключу, не найден, `element` будет содержать элемент type \ref CborInvalidType. Сопоставление выполняется с помощью cbor_value_text_string_equals(), поэтому string с тегами также будут совпадать.
+
+Эта function имеет временную сложность O(n), где n — количество элементов на карте, которые необходимо найти. Кроме того, эта function требует O(n) memory в зависимости от количества вложенных контейнеров (карт или array), найденных в качестве элементов этой карты.
+
+**Native result:** `CborError`.
+
+са: cbor_value_is_valid(), cbor_value_text_string_equals(), cbor_value_advance()
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_map_find_value(map := input_map; string := input_string; element := input_element)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborparser.c:1384](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L1384) · [cbor.h:596](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L596)
+
+
+<a id="method-capi_fe7dea9d4c6a1870"></a>
+## `cbor_value_reparse`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `it` | `CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_value_reparse ( CborValue * it )
+```
+
+const uint8_t *cbor_value_get_next_byte(const CborValue *it)
+
+Возвращает pointer на следующий byte, который был бы декодирован, если бы этот object CborValue был расширен.
+
+Эта function полезна, если cbor_value_at_end() возвращает true для самого внешнего значения CborValue: возвращаемый pointer представляет собой первый byte данных, оставшихся в buffer, если таковой имеется. Код может решить, начинать ли декодирование нового stream данных CBOR с этой точки или анализировать некоторые другие данные, добавленные в тот же buffer.
+
+Эту function можно использовать даже после ошибки синтаксического анализа. Если это произошло, то эта function возвращает pointer на место, где произошла ошибка синтаксического анализа.
+Обратите внимание, что восстановление ошибок не является точным, и pointer может не указывать точный byte, содержащий неверные данные.
+
+Эта function имеет смысл только при использовании линейного buffer (то есть, когда parser инициализируется с помощью cbor_parser_init()). При использовании внешнего источника эта function может возвращать мусор; вместо этого обратитесь к самому внешнему источнику, чтобы узнать более подробную информацию о наличии дополнительных данных.
+
+**Native result:** `CborError`.
+
+са: cbor_value_at_end()
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_reparse(it := input_it)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborparser.c:372](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L372) · [cbor.h:364](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L364)
+
+
+<a id="method-capi_87b6c7149ae690cc"></a>
+## `cbor_value_skip_tag`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `it` | `CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_value_skip_tag ( CborValue * it )
+```
+
+Перемещает значение CBOR `it` до тех пор, пока оно не перестанет указывать на тег. Если `it` уже не указывает на тег, то эта function возвращает его без изменений.
+
+Эта function не работает за постоянное время: она будет работать за O(n), где n — количество тегов. Он использует постоянную memory (требования к memory O(1)).
+
+**Native result:** `CborError`.
+
+са: cbor_value_advance_fixed(), cbor_value_advance()
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_skip_tag(it := input_it)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborparser.c:533](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L533) · [cbor.h:465](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L465)
+
+
+<a id="method-capi_015f229ff25f7b26"></a>
+## `cbor_value_string_iteration_at_end`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API bool cbor_value_string_iteration_at_end ( const CborValue * value )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_string_iteration_at_end(value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:526](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L526)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_71903a288229a3c0"></a>
+## `cbor_value_text_string_equals`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `string` | `const char *` | Параметр исходного C-объявления. |
+| `result` | `bool *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_value_text_string_equals ( const CborValue * value , const char * string , bool * result )
+```
+
+Сравнивает запись `value` со string `string` и сохраняет результат в `result.`. Если значение отличается от `string` `result` , будет содержать `false.`.
+
+Запись по адресу `value` может быть string с тегами. Если `value` не является string или string с тегами, результат сравнения будет ложным.
+
+CBOR требует, чтобы текстовые string были закодированы в UTF-8, , но эта function не проверяет соответствие ни string в stream, ни string `string`. Более того, сравнение выполняется при строгом сравнении кодовых точек без какой-либо нормализации Unicode.
+
+Эта function не может выполняться за постоянное время (она будет выполняться за время O(n) в зависимости от количества фрагментов). Для этого требуется постоянная memory (O(1)).
+
+**Native result:** `CborError`.
+
+са: cbor_value_skip_tag(), cbor_value_copy_text_string()
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_text_string_equals(value := input_value; string := input_string; result := input_result)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborparser.c:1296](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L1296) · [cbor.h:562](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L562)
+
+
+<a id="method-capi_49b1d2618442d29d"></a>
+## `cbor_value_to_pretty`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `out` | `FILE *` | Параметр исходного C-объявления. |
+| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_INLINE_API CborError cbor_value_to_pretty ( FILE * out , const CborValue * value )
+```
+
+**Native result:** `CborError`.
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_to_pretty(out := input_out; value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cbor.h:712](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L712)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_e28bd8f6a1c33db7"></a>
+## `cbor_value_to_pretty_advance`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `out` | `FILE *` | Параметр исходного C-объявления. |
+| `value` | `CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_value_to_pretty_advance ( FILE * out , CborValue * value )
+```
+
+Преобразует текущий type CBOR, на который указывает `value`, в его текстовое представление и записывает его в stream `out`. Если возникает ошибка, эта function возвращает error code, аналогичный CborParsing.
+
+Если ошибок не произошло, эта function перемещает `value` к следующему элементу.
+Часто объединение текстового представления нескольких элементов можно выполнить путем добавления запятой к output stream между вызовами этой function.
+
+**Native result:** `CborError`.
+
+са: cbor_value_to_pretty(), cbor_value_to_pretty_stream(), cbor_value_to_json_advance()
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_to_pretty_advance(out := input_out; value := input_value)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborpretty_stdio.c:51](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborpretty_stdio.c#L51) · [cbor.h:711](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L711)
+
+
+<a id="method-capi_4a8e7fb84e3628b4"></a>
+## `cbor_value_to_pretty_advance_flags`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `out` | `FILE *` | Параметр исходного C-объявления. |
+| `value` | `CborValue *` | Параметр исходного C-объявления. |
+| `flags` | `int` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_value_to_pretty_advance_flags ( FILE * out , CborValue * value , int flags )
+```
+
+Для следующего API требуется размещенная реализация C (используется FILE*).
+
+Преобразует текущий type CBOR, на который указывает `value`, в его текстовое представление и записывает его в stream `out`. Если возникает ошибка, эта function возвращает error code, аналогичный CborParsing.
+
+Текстовым представлением можно управлять с помощью parameter `flags` (дополнительную информацию см. в разделе CborPrettyFlags).
+
+Если ошибок не произошло, эта function перемещает `value` к следующему элементу.
+Часто объединение текстового представления нескольких элементов можно выполнить путем добавления запятой к output stream между вызовами этой function.
+
+**Native result:** `CborError`.
+
+са: cbor_value_to_pretty_stream(), cbor_value_to_pretty(), cbor_value_to_json_advance()
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_to_pretty_advance_flags(out := input_out; value := input_value; flags := input_flags)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborpretty_stdio.c:68](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborpretty_stdio.c#L68) · [cbor.h:708](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L708) · [cbor.h:710](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L710)
+
+
+<a id="method-capi_2074081b3bf81f81"></a>
+## `cbor_value_to_pretty_stream`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `streamFunction` | `CborStreamFunction` | Параметр исходного C-объявления. |
+| `token` | `void *` | Параметр исходного C-объявления. |
+| `value` | `CborValue *` | Параметр исходного C-объявления. |
+| `flags` | `int` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_value_to_pretty_stream ( CborStreamFunction streamFunction , void * token , CborValue * value , int flags )
+```
+
+Преобразует текущий type CBOR, на который указывает `value`, в его текстовое представление и записывает его в stream, вызывая `streamFunction.`. В случае возникновения ошибки эта function возвращает error code, аналогичный CborParsing.
+
+Текстовым представлением можно управлять с помощью parameter `flags` (дополнительную информацию см. в разделе CborPrettyFlags).
+
+Если ошибок не произошло, эта function перемещает `value` к следующему элементу.
+Часто объединение текстового представления нескольких элементов можно выполнить путем добавления запятой к output stream между вызовами этой function.
+
+function `streamFunction` будет вызываться со значением `token` в качестве первого parameter и string format в стиле printf в качестве второго, с переменным количеством дополнительных parameter.
+
+**Native result:** `CborError`.
+
+са: cbor_value_to_pretty(), cbor_value_to_json_advance()
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_to_pretty_stream(streamFunction := input_streamFunction; token := input_token; value := input_value; flags := input_flags)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborpretty.c:558](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborpretty.c#L558) · [cbor.h:706](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L706)
+
+
+<a id="method-capi_d1d1b3736292a29c"></a>
+## `cbor_value_validate`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `it` | `const CborValue *` | Параметр исходного C-объявления. |
+| `flags` | `uint32_t` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_value_validate ( const CborValue * it , uint32_t flags )
+```
+
+Выполняет полную проверку, управляемую параметрами `flags`, stream CBOR, на который указывает `it`, и возвращает найденную ошибку. Если ошибка не обнаружена, возвращается CborNoError, и приложение может перебирать элементы с уверенностью, что во время анализа не возникнет никаких ошибок.
+
+Если `flags` — CborValidateBasic, результат должен быть таким же, как cbor_value_validate_basic().
+
+Эта function имеет те же требования к времени и memory, что и cbor_value_advance() и cbor_value_validate_basic().
+
+**Native result:** `CborError`.
+
+sa: CborValidationFlags, cbor_value_validate_basic(), cbor_value_advance()
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_validate(it := input_it; flags := input_flags)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborvalidation.c:626](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborvalidation.c#L626) · [cbor.h:680](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L680)
+
+
+<a id="method-capi_f6842a0b06e031f2"></a>
+## `cbor_value_validate_basic`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `it` | `const CborValue *` | Параметр исходного C-объявления. |
+
+```c
+CBOR_API CborError cbor_value_validate_basic ( const CborValue * it )
+```
+
+Выполняет базовую проверку stream CBOR, на который указывает `it`, и возвращает найденную ошибку. Если ошибка не обнаружена, возвращается CborNoError, и приложение может перебирать элементы с уверенностью, что во время анализа не возникнет никаких других ошибок.
+
+Базовая проверка проверяет:
+- отсутствие неопределенных byte дополнительной информации;
+- правильность формирования всех чисел, длин и простых значений;
+- содержимое string соответствует заявленным размерам;
+- array и карты содержат количество элементов, о которых они сообщают;
+
+Дополнительные проверки см. в cbor_value_validate().
+
+Эта function имеет те же требования к времени и memory, что и cbor_value_advance().
+
+**Native result:** `CborError`.
+
+са: cbor_value_validate(), cbor_value_advance()
+
+**Форма вызова:**
+
+```lm2
+document\binary\tinycbor\cbor_value_validate_basic(it := input_it)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cborparser.c:414](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L414) · [cbor.h:358](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L358)

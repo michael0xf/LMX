@@ -41,11 +41,11 @@
   math\fit\cminpack\lmstr1(fcnderstr_mn := input_fcnderstr_mn; p := input_p; m := input_m; n := input_n; x := input_x; fvec := input_fvec; fjac := input_fjac; ldfjac := input_ldfjac; tol := input_tol; ipvt := input_ipvt; wa := input_wa; lwa := input_lwa)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cminpack.h:294](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L294)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_0bc0c6425b59a728).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_0bc0c6425b59a728).
 
 - [`math\fit\lmstr`](../../docs/core_catalog/bindings/math.lm2#L2292)
 
@@ -55,11 +55,11 @@
   math\fit\cminpack\lmstr(fcnderstr_mn := input_fcnderstr_mn; p := input_p; m := input_m; n := input_n; x := input_x; fvec := input_fvec; fjac := input_fjac; ldfjac := input_ldfjac; ftol := input_ftol; xtol := input_xtol; gtol := input_gtol; maxfev := input_maxfev; diag := input_diag; mode := input_mode; factor := input_factor; nprint := input_nprint; nfev := input_nfev; njev := input_njev; ipvt := input_ipvt; qtf := input_qtf; wa1 := input_wa1; wa2 := input_wa2; wa3 := input_wa3; wa4 := input_wa4)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cminpack.h:302](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L302)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_b23100bb9a977a8d).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_b23100bb9a977a8d).
 
 - [`math\fit\hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2236)
 
@@ -69,11 +69,11 @@
   math\fit\cminpack\hybrj1(fcnder_nn := input_fcnder_nn; p := input_p; n := input_n; x := input_x; fvec := input_fvec; fjac := input_fjac; ldfjac := input_ldfjac; tol := input_tol; wa := input_wa; lwa := input_lwa)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cminpack.h:233](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L233)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_7369ca7ac0515fd8).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_7369ca7ac0515fd8).
 
 - [`math\fit\hybrj`](../../docs/core_catalog/bindings/math.lm2#L2208)
 
@@ -83,11 +83,11 @@
   math\fit\cminpack\hybrj(fcnder_nn := input_fcnder_nn; p := input_p; n := input_n; x := input_x; fvec := input_fvec; fjac := input_fjac; ldfjac := input_ldfjac; xtol := input_xtol; maxfev := input_maxfev; diag := input_diag; mode := input_mode; factor := input_factor; nprint := input_nprint; nfev := input_nfev; njev := input_njev; r := input_r; lr := input_lr; qtf := input_qtf; wa1 := input_wa1; wa2 := input_wa2; wa3 := input_wa3; wa4 := input_wa4)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cminpack.h:241](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L241)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_8171e2837f370054).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_8171e2837f370054).
 
 - [`math\fit\hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2068)
 
@@ -97,11 +97,11 @@
   math\fit\cminpack\hybrd1(fcn_nn := input_fcn_nn; p := input_p; n := input_n; x := input_x; fvec := input_fvec; tol := input_tol; wa := input_wa; lwa := input_lwa)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cminpack.h:215](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L215)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_2ba09feffb6cabc4).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_2ba09feffb6cabc4).
 
 - [`math\fit\hybrd`](../../docs/core_catalog/bindings/math.lm2#L2044)
 
@@ -111,11 +111,11 @@
   math\fit\cminpack\hybrd(fcn_nn := input_fcn_nn; p := input_p; n := input_n; x := input_x; fvec := input_fvec; xtol := input_xtol; maxfev := input_maxfev; ml := input_ml; mu := input_mu; epsfcn := input_epsfcn; diag := input_diag; mode := input_mode; factor := input_factor; nprint := input_nprint; nfev := input_nfev; fjac := input_fjac; ldfjac := input_ldfjac; r := input_r; lr := input_lr; qtf := input_qtf; wa1 := input_wa1; wa2 := input_wa2; wa3 := input_wa3; wa4 := input_wa4)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cminpack.h:223](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L223)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_ac25b6f8d8f3096c).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_ac25b6f8d8f3096c).
 
 - [`math\fit\lmder`](../../docs/core_catalog/bindings/math.lm2#L2156)
 
@@ -125,11 +125,11 @@
   math\fit\cminpack\lmder(fcnder_mn := input_fcnder_mn; p := input_p; m := input_m; n := input_n; x := input_x; fvec := input_fvec; fjac := input_fjac; ldfjac := input_ldfjac; ftol := input_ftol; xtol := input_xtol; gtol := input_gtol; maxfev := input_maxfev; diag := input_diag; mode := input_mode; factor := input_factor; nprint := input_nprint; nfev := input_nfev; njev := input_njev; ipvt := input_ipvt; qtf := input_qtf; wa1 := input_wa1; wa2 := input_wa2; wa3 := input_wa3; wa4 := input_wa4)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cminpack.h:282](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L282)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_145d7be088dce97c).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_145d7be088dce97c).
 
 - [`math\fit\lmder1`](../../docs/core_catalog/bindings/math.lm2#L2100)
 
@@ -139,11 +139,11 @@
   math\fit\cminpack\lmder1(fcnder_mn := input_fcnder_mn; p := input_p; m := input_m; n := input_n; x := input_x; fvec := input_fvec; fjac := input_fjac; ldfjac := input_ldfjac; tol := input_tol; ipvt := input_ipvt; wa := input_wa; lwa := input_lwa)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cminpack.h:273](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L273)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_426e4f1dc54bb345).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_426e4f1dc54bb345).
 
 - [`math\fit\lmdif`](../../docs/core_catalog/bindings/math.lm2#L1928)
 
@@ -153,11 +153,11 @@
   math\fit\cminpack\lmdif(fcn_mn := input_fcn_mn; p := input_p; m := input_m; n := input_n; x := input_x; fvec := input_fvec; ftol := input_ftol; xtol := input_xtol; gtol := input_gtol; maxfev := input_maxfev; epsfcn := input_epsfcn; diag := input_diag; mode := input_mode; factor := input_factor; nprint := input_nprint; nfev := input_nfev; fjac := input_fjac; ldfjac := input_ldfjac; ipvt := input_ipvt; qtf := input_qtf; wa1 := input_wa1; wa2 := input_wa2; wa3 := input_wa3; wa4 := input_wa4)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cminpack.h:261](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L261)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_ebba22cf594ca118).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_ebba22cf594ca118).
 
 - [`math\fit\lmdif1`](../../docs/core_catalog/bindings/math.lm2#L1956)
 
@@ -167,15 +167,15 @@
   math\fit\cminpack\lmdif1(fcn_mn := input_fcn_mn; p := input_p; m := input_m; n := input_n; x := input_x; fvec := input_fvec; tol := input_tol; iwa := input_iwa; wa := input_wa; lwa := input_lwa)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cminpack.h:252](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L252)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_cedcb3f6954005a6).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_cedcb3f6954005a6).
 
 - [`math\fit\mpfit`](../../docs/core_catalog/bindings/math.lm2#L2672)
 
-  External function prototype declarations
+  Объявления прототипов внешних function
 
   **Форма вызова:**
 
@@ -183,11 +183,11 @@
   math\fit\cmpfit\mpfit(funct := input_funct; m := input_m; npar := input_npar; xall := input_xall; pars := input_pars; config := input_config; private_data := input_private_data; result := input_result)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mpfit.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cmpfit/mpfit.c#L62) · [mpfit.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cmpfit/mpfit.h#L171)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_cmpfit.md#method-capi_093ab4309a828439).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_cmpfit.ru.md#method-capi_093ab4309a828439).
 
 <a id="example-capi_093ab4309a828439"></a>
 ### Шаблон вызова: `math\fit\mpfit`
@@ -256,11 +256,11 @@ Examples:
   math\fit\cminpack\chkder(m := input_m; n := input_n; x := input_x; fvec := input_fvec; fjac := input_fjac; ldfjac := input_ldfjac; xp := input_xp; fvecp := input_fvecp; mode := input_mode; err := input_err)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cminpack.h:311](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L311)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_7774c65c31c0e1dd).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_7774c65c31c0e1dd).
 
 - [`math\fit\covar`](../../docs/core_catalog/bindings/math.lm2#L2596)
 
@@ -270,11 +270,11 @@ Examples:
   math\fit\cminpack\covar(n := input_n; r := input_r; ldr := input_ldr; ipvt := input_ipvt; tol := input_tol; wa := input_wa)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cminpack.h:343](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L343)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_124d7695c502971c).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_124d7695c502971c).
 
 - [`math\fit\covar1`](../../docs/core_catalog/bindings/math.lm2#L2412)
 
@@ -284,11 +284,11 @@ Examples:
   math\fit\cminpack\covar1(m := input_m; n := input_n; fsumsq := input_fsumsq; r := input_r; ldr := input_ldr; ipvt := input_ipvt; tol := input_tol; wa := input_wa)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cminpack.h:354](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L354)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_87fc9bbdeb00a280).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_87fc9bbdeb00a280).
 
 - [`math\fit\dogleg`](../../docs/core_catalog/bindings/math.lm2#L2361)
 
@@ -298,11 +298,11 @@ Examples:
   math\fit\cminpack\dogleg(n := input_n; r := input_r; lr := input_lr; diag := input_diag; qtb := input_qtb; delta := input_delta; x := input_x; wa1 := input_wa1; wa2 := input_wa2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cminpack.h:359](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L359)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_cdfb1223f9c4875b).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_cdfb1223f9c4875b).
 
 - [`math\fit\dpmpar`](../../docs/core_catalog/bindings/math.lm2#L1844)
 
@@ -312,11 +312,11 @@ Examples:
   math\fit\cminpack\dpmpar(i := input_i)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cminpack.h:316](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L316)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_aa549ecdc1e6355d).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_aa549ecdc1e6355d).
 
 - [`math\fit\enorm`](../../docs/core_catalog/bindings/math.lm2#L2336)
 
@@ -326,11 +326,11 @@ Examples:
   math\fit\cminpack\enorm(n := input_n; x := input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cminpack.h:319](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L319)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_a3b86c2a6774e584).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_a3b86c2a6774e584).
 
 - [`math\fit\fdjac1`](../../docs/core_catalog/bindings/math.lm2#L1988)
 
@@ -340,11 +340,11 @@ Examples:
   math\fit\cminpack\fdjac1(fcn_nn := input_fcn_nn; p := input_p; n := input_n; x := input_x; fvec := input_fvec; fjac := input_fjac; ldfjac := input_ldfjac; ml := input_ml; mu := input_mu; epsfcn := input_epsfcn; wa1 := input_wa1; wa2 := input_wa2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cminpack.h:334](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L334)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_0938c6c6897a4a61).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_0938c6c6897a4a61).
 
 - [`math\fit\fdjac2`](../../docs/core_catalog/bindings/math.lm2#L1872)
 
@@ -354,11 +354,11 @@ Examples:
   math\fit\cminpack\fdjac2(fcn_mn := input_fcn_mn; p := input_p; m := input_m; n := input_n; x := input_x; fvec := input_fvec; fjac := input_fjac; ldfjac := input_ldfjac; epsfcn := input_epsfcn; wa := input_wa)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cminpack.h:325](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L325)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_6597ddabd45c6292).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_6597ddabd45c6292).
 
 - [`math\fit\lmpar`](../../docs/core_catalog/bindings/math.lm2#L2552)
 
@@ -368,11 +368,11 @@ Examples:
   math\fit\cminpack\lmpar(n := input_n; r := input_r; ldr := input_ldr; ipvt := input_ipvt; diag := input_diag; qtb := input_qtb; delta := input_delta; par := input_par; x := input_x; sdiag := input_sdiag; wa1 := input_wa1; wa2 := input_wa2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cminpack.h:380](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L380)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_18d5e629fc8b1c52).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_18d5e629fc8b1c52).
 
 - [`math\fit\qform`](../../docs/core_catalog/bindings/math.lm2#L2498)
 
@@ -382,11 +382,11 @@ Examples:
   math\fit\cminpack\qform(m := input_m; n := input_n; q := input_q; ldq := input_ldq; wa := input_wa)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cminpack.h:371](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L371)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_c2c36b97ffc4f9f5).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_c2c36b97ffc4f9f5).
 
 - [`math\fit\qrfac`](../../docs/core_catalog/bindings/math.lm2#L2481)
 
@@ -396,11 +396,11 @@ Examples:
   math\fit\cminpack\qrfac(m := input_m; n := input_n; a := input_a; lda := input_lda; pivot := input_pivot; ipvt := input_ipvt; lipvt := input_lipvt; rdiag := input_rdiag; acnorm := input_acnorm; wa := input_wa)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cminpack.h:363](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L363)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_a50d792843e5bdbb).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_a50d792843e5bdbb).
 
 - [`math\fit\qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2577)
 
@@ -410,11 +410,11 @@ Examples:
   math\fit\cminpack\qrsolv(n := input_n; r := input_r; ldr := input_ldr; ipvt := input_ipvt; diag := input_diag; qtb := input_qtb; x := input_x; sdiag := input_sdiag; wa := input_wa)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cminpack.h:367](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L367)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_1c4b0c1a60bf29d9).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_1c4b0c1a60bf29d9).
 
 - [`math\fit\r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2431)
 
@@ -424,11 +424,11 @@ Examples:
   math\fit\cminpack\r1mpyq(m := input_m; n := input_n; a := input_a; lda := input_lda; v := input_v; w := input_w)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cminpack.h:377](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L377)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_51818d7d8ba22d95).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_51818d7d8ba22d95).
 
 - [`math\fit\r1updt`](../../docs/core_catalog/bindings/math.lm2#L2454)
 
@@ -438,11 +438,11 @@ Examples:
   math\fit\cminpack\r1updt(m := input_m; n := input_n; s := input_s; ls := input_ls; u := input_u; v := input_v; w := input_w; sing := input_sing)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cminpack.h:374](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L374)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_714df8fa0032c0f6).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_714df8fa0032c0f6).
 
 - [`math\fit\rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2521)
 
@@ -452,11 +452,11 @@ Examples:
   math\fit\cminpack\rwupdt(n := input_n; r := input_r; ldr := input_ldr; w := input_w; b := input_b; alpha := input_alpha; cos := input_cos; sin := input_sin)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cminpack.h:385](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L385)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_0ae54311ed6ae7be).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_0ae54311ed6ae7be).
 
 <a id="example-capi_a3b86c2a6774e584"></a>
 ### Шаблон вызова: `math\fit\enorm`

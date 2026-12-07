@@ -34,11 +34,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_insert(bulk := input_bulk; document := input_document)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:48](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L48)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_42d5be3fd3c6bf32).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_42d5be3fd3c6bf32).
 
 - [`db\document\mongoc_bulk_operation_insert_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5105)
 
@@ -50,11 +50,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_insert_with_opts(bulk := input_bulk; document := input_document; opts := input_opts; error := input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:51](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L51) · [mongoc-bulk-operation.h:51](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L51)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_da2432f8a5064318).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_da2432f8a5064318).
 
 - [`db\document\mongoc_bulkwrite_append_insertone`](../../docs/core_catalog/bindings/db.lm2#L5442)
 
@@ -64,11 +64,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_append_insertone(self := input_self; ns := input_ns; document := input_document; opts := input_opts; error := input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:137](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L137)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7117f841b2b20a32).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_7117f841b2b20a32).
 
 - [`db\document\mongoc_bulkwrite_insertoneopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9742)
 
@@ -78,11 +78,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_insertoneopts_destroy(self := input_self)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:135](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L135)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f5ef983af2926004).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_f5ef983af2926004).
 
 - [`db\document\mongoc_bulkwrite_insertoneopts_new`](../../docs/core_catalog/bindings/db.lm2#L9358)
 
@@ -92,11 +92,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_insertoneopts_new()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [mongoc-bulkwrite.h:133](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L133)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_88b3d88b43f38841).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_88b3d88b43f38841).
 
 - [`db\document\mongoc_bulkwriteresult_insertedcount`](../../docs/core_catalog/bindings/db.lm2#L1865)
 
@@ -106,11 +106,11 @@
   db\document\mongo_c_driver\mongoc_bulkwriteresult_insertedcount(self := input_self)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:55](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L55)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5c72df15ab284453).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_5c72df15ab284453).
 
 - [`db\document\mongoc_bulkwriteresult_insertresults`](../../docs/core_catalog/bindings/db.lm2#L1894)
 
@@ -120,11 +120,11 @@
   db\document\mongo_c_driver\mongoc_bulkwriteresult_insertresults(self := input_self)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:72](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L72)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c8a16311bbddd278).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_c8a16311bbddd278).
 
 ### Модели обновления и замены
 
@@ -144,11 +144,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_replace_one(bulk := input_bulk; selector := input_selector; document := input_document; upsert := input_upsert)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:75](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L75)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7cd7f0f769f8fa7d).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_7cd7f0f769f8fa7d).
 
 - [`db\document\mongoc_bulk_operation_replace_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5149)
 
@@ -160,11 +160,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_replace_one_with_opts(bulk := input_bulk; selector := input_selector; document := input_document; opts := input_opts; error := input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:81](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L81) · [mongoc-bulk-operation.h:81](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L81)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d5219155d236cc9f).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_d5219155d236cc9f).
 
 - [`db\document\mongoc_bulk_operation_update`](../../docs/core_catalog/bindings/db.lm2#L5224)
 
@@ -174,11 +174,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_update(bulk := input_bulk; selector := input_selector; document := input_document; upsert := input_upsert)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:88](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L88)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e43cb420b8f50afa).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_e43cb420b8f50afa).
 
 - [`db\document\mongoc_bulk_operation_update_many_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5159)
 
@@ -190,11 +190,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_update_many_with_opts(bulk := input_bulk; selector := input_selector; document := input_document; opts := input_opts; error := input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:94](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L94) · [mongoc-bulk-operation.h:94](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L94)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c444ac463c20022f).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_c444ac463c20022f).
 
 - [`db\document\mongoc_bulk_operation_update_one`](../../docs/core_catalog/bindings/db.lm2#L5232)
 
@@ -204,11 +204,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_update_one(bulk := input_bulk; selector := input_selector; document := input_document; upsert := input_upsert)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:101](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L101)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2f9dd483254a0c0f).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_2f9dd483254a0c0f).
 
 - [`db\document\mongoc_bulk_operation_update_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5169)
 
@@ -220,11 +220,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_update_one_with_opts(bulk := input_bulk; selector := input_selector; document := input_document; opts := input_opts; error := input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:107](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L107) · [mongoc-bulk-operation.h:107](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L107)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5e79b322e8750dee).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_5e79b322e8750dee).
 
 - [`db\document\mongoc_bulkwrite_append_replaceone`](../../docs/core_catalog/bindings/db.lm2#L5424)
 
@@ -234,11 +234,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_append_replaceone(self := input_self; ns := input_ns; filter := input_filter; replacement := input_replacement; opts := input_opts; error := input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:201](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L201)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_397cefc82eb90be5).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_397cefc82eb90be5).
 
 - [`db\document\mongoc_bulkwrite_append_updatemany`](../../docs/core_catalog/bindings/db.lm2#L5404)
 
@@ -248,11 +248,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_append_updatemany(self := input_self; ns := input_ns; filter := input_filter; update := input_update; opts := input_opts; error := input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:180](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L180)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_19d256f3583b2a3b).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_19d256f3583b2a3b).
 
 - [`db\document\mongoc_bulkwrite_append_updateone`](../../docs/core_catalog/bindings/db.lm2#L5480)
 
@@ -262,11 +262,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_append_updateone(self := input_self; ns := input_ns; filter := input_filter; update := input_update; opts := input_opts; error := input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:159](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L159)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2888158c9f8b17da).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_2888158c9f8b17da).
 
 - [`db\document\mongoc_bulkwrite_replaceoneopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9751)
 
@@ -276,11 +276,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_destroy(self := input_self)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:199](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L199)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_40b6e77a5a8a49ad).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_40b6e77a5a8a49ad).
 
 - [`db\document\mongoc_bulkwrite_replaceoneopts_new`](../../docs/core_catalog/bindings/db.lm2#L9366)
 
@@ -290,11 +290,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_new()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [mongoc-bulkwrite.h:189](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L189)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_346f90ad5b8ac457).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_346f90ad5b8ac457).
 
 - [`db\document\mongoc_bulkwrite_replaceoneopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L5345)
 
@@ -304,11 +304,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_collation(self := input_self; collation := input_collation)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:191](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L191)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2ba7e46e918e8ce5).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_2ba7e46e918e8ce5).
 
 - [`db\document\mongoc_bulkwrite_replaceoneopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L5366)
 
@@ -318,11 +318,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_hint(self := input_self; hint := input_hint)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:193](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L193)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_4a004eec19b4c76a).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_4a004eec19b4c76a).
 
 - [`db\document\mongoc_bulkwrite_replaceoneopts_set_sort`](../../docs/core_catalog/bindings/db.lm2#L5355)
 
@@ -332,11 +332,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_sort(self := input_self; sort := input_sort)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:197](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L197)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2bc40077bc854df1).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_2bc40077bc854df1).
 
 - [`db\document\mongoc_bulkwrite_replaceoneopts_set_upsert`](../../docs/core_catalog/bindings/db.lm2#L5334)
 
@@ -346,11 +346,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_upsert(self := input_self; upsert := input_upsert)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:195](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L195)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_445dd06d20a9ca4b).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_445dd06d20a9ca4b).
 
 - [`db\document\mongoc_bulkwrite_updatemanyopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9769)
 
@@ -360,11 +360,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_destroy(self := input_self)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:178](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L178)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_77f09d182d5460ef).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_77f09d182d5460ef).
 
 - [`db\document\mongoc_bulkwrite_updatemanyopts_new`](../../docs/core_catalog/bindings/db.lm2#L9382)
 
@@ -374,11 +374,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_new()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [mongoc-bulkwrite.h:168](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L168)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6fb9314c256dbd2f).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_6fb9314c256dbd2f).
 
 - [`db\document\mongoc_bulkwrite_updatemanyopts_set_arrayfilters`](../../docs/core_catalog/bindings/db.lm2#L5536)
 
@@ -388,11 +388,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_arrayfilters(self := input_self; arrayfilters := input_arrayfilters)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:170](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L170)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b026df6d255f75fc).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_b026df6d255f75fc).
 
 - [`db\document\mongoc_bulkwrite_updatemanyopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L5546)
 
@@ -402,11 +402,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_collation(self := input_self; collation := input_collation)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:172](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L172)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c0a07592b8b779c0).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_c0a07592b8b779c0).
 
 - [`db\document\mongoc_bulkwrite_updatemanyopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L5557)
 
@@ -416,11 +416,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_hint(self := input_self; hint := input_hint)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:174](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L174)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_506389e138accd2b).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_506389e138accd2b).
 
 - [`db\document\mongoc_bulkwrite_updatemanyopts_set_upsert`](../../docs/core_catalog/bindings/db.lm2#L5525)
 
@@ -430,11 +430,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_upsert(self := input_self; upsert := input_upsert)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:176](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L176)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_323e3c40d8794ae4).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_323e3c40d8794ae4).
 
 - [`db\document\mongoc_bulkwrite_updateoneopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9778)
 
@@ -444,11 +444,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_destroy(self := input_self)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:157](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L157)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2fac7edf8785682a).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_2fac7edf8785682a).
 
 - [`db\document\mongoc_bulkwrite_updateoneopts_new`](../../docs/core_catalog/bindings/db.lm2#L9390)
 
@@ -458,11 +458,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_new()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [mongoc-bulkwrite.h:145](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L145)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_82f7ddec09ed9d32).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_82f7ddec09ed9d32).
 
 - [`db\document\mongoc_bulkwrite_updateoneopts_set_arrayfilters`](../../docs/core_catalog/bindings/db.lm2#L5590)
 
@@ -472,11 +472,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_arrayfilters(self := input_self; arrayfilters := input_arrayfilters)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:147](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L147)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d1f2b9a88b11a86a).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_d1f2b9a88b11a86a).
 
 - [`db\document\mongoc_bulkwrite_updateoneopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L5600)
 
@@ -486,11 +486,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_collation(self := input_self; collation := input_collation)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:149](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L149)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_782fd16bca5eecea).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_782fd16bca5eecea).
 
 - [`db\document\mongoc_bulkwrite_updateoneopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L5579)
 
@@ -500,11 +500,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_hint(self := input_self; hint := input_hint)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:151](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L151)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cfc5a6cf29de938c).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_cfc5a6cf29de938c).
 
 - [`db\document\mongoc_bulkwrite_updateoneopts_set_sort`](../../docs/core_catalog/bindings/db.lm2#L5610)
 
@@ -514,11 +514,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_sort(self := input_self; sort := input_sort)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:155](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L155)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_71cb6977ded61187).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_71cb6977ded61187).
 
 - [`db\document\mongoc_bulkwrite_updateoneopts_set_upsert`](../../docs/core_catalog/bindings/db.lm2#L5568)
 
@@ -528,11 +528,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_upsert(self := input_self; upsert := input_upsert)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:153](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L153)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6f63d20beb712d0e).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_6f63d20beb712d0e).
 
 - [`db\document\mongoc_bulkwriteresult_updateresults`](../../docs/core_catalog/bindings/db.lm2#L1899)
 
@@ -542,21 +542,21 @@
   db\document\mongo_c_driver\mongoc_bulkwriteresult_updateresults(self := input_self)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:81](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L81)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f9175ffa1b817a75).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_f9175ffa1b817a75).
 
 - [`db\document\mongoc_collection_find_and_modify`](../../docs/core_catalog/bindings/db.lm2#L7006)
 
   --------------------------------------------------------------------------
 
-  **Результат:** true on success; false on failure.
+  **Результат:** правда при успехе; false в случае неудачи.
 
-  Side effects:
-  reply is initialized.
-  error is set if false is returned.
+  Побочные эффекты:
+  ответ инициализируется.
+  ошибка устанавливается, если возвращается false.
 
   --------------------------------------------------------------------------
 
@@ -566,21 +566,21 @@
   db\document\mongo_c_driver\mongoc_collection_find_and_modify(collection := input_collection; query := input_query; sort := input_sort; update := input_update; fields := input_fields; _remove := input__remove; upsert := input_upsert; _new := input__new; reply := input_reply; error := input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-collection.c:2450](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L2450) · [mongoc-collection.h:217](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L217)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_38d7405684fe9bfe).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_38d7405684fe9bfe).
 
 - [`db\document\mongoc_collection_find_and_modify_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7426)
 
   --------------------------------------------------------------------------
 
-  **Результат:** true on success; false on failure.
+  **Результат:** правда при успехе; false в случае неудачи.
 
-  Side effects:
-  reply is initialized.
-  error is set if false is returned.
+  Побочные эффекты:
+  ответ инициализируется.
+  ошибка устанавливается, если возвращается false.
 
   --------------------------------------------------------------------------
 
@@ -590,11 +590,11 @@
   db\document\mongo_c_driver\mongoc_collection_find_and_modify_with_opts(collection := input_collection; query := input_query; opts := input_opts; reply := input_reply; error := input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-collection.c:2227](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L2227) · [mongoc-collection.h:210](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L210)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_075641fae5b13893).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_075641fae5b13893).
 
 - [`db\document\mongoc_find_and_modify_opts_append`](../../docs/core_catalog/bindings/db.lm2#L7930)
 
@@ -604,11 +604,11 @@
   db\document\mongo_c_driver\mongoc_find_and_modify_opts_append(opts := input_opts; extra := input_extra)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-find-and-modify.h:77](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-find-and-modify.h#L77)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9a022751c5676502).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_9a022751c5676502).
 
 - [`db\document\mongoc_find_and_modify_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10093)
 
@@ -620,11 +620,11 @@
   db\document\mongo_c_driver\mongoc_find_and_modify_opts_destroy(opts := input_opts)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-find-and-modify.c:200](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-find-and-modify.c#L200) · [mongoc-find-and-modify.h:83](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-find-and-modify.h#L83)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3dcb365069e0b5c5).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_3dcb365069e0b5c5).
 
 - [`db\document\mongoc_find_and_modify_opts_get_bypass_document_validation`](../../docs/core_catalog/bindings/db.lm2#L2167)
 
@@ -634,11 +634,11 @@
   db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_bypass_document_validation(opts := input_opts)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-find-and-modify.h:68](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-find-and-modify.h#L68)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_41f4748c2c9bcd1e).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_41f4748c2c9bcd1e).
 
 - [`db\document\mongoc_find_and_modify_opts_get_extra`](../../docs/core_catalog/bindings/db.lm2#L3617)
 
@@ -648,11 +648,11 @@
   db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_extra(opts := input_opts; extra := input_extra)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-find-and-modify.h:80](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-find-and-modify.h#L80)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_30e035edfa77f235).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_30e035edfa77f235).
 
 - [`db\document\mongoc_find_and_modify_opts_get_fields`](../../docs/core_catalog/bindings/db.lm2#L3627)
 
@@ -662,11 +662,11 @@
   db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_fields(opts := input_opts; fields := input_fields)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-find-and-modify.h:56](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-find-and-modify.h#L56)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_afedc3e552490c87).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_afedc3e552490c87).
 
 - [`db\document\mongoc_find_and_modify_opts_get_flags`](../../docs/core_catalog/bindings/db.lm2#L2176)
 
@@ -676,11 +676,11 @@
   db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_flags(opts := input_opts)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-find-and-modify.h:62](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-find-and-modify.h#L62)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0649777131480965).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_0649777131480965).
 
 - [`db\document\mongoc_find_and_modify_opts_get_max_time_ms`](../../docs/core_catalog/bindings/db.lm2#L2185)
 
@@ -690,11 +690,11 @@
   db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_max_time_ms(opts := input_opts)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-find-and-modify.h:74](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-find-and-modify.h#L74)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c639d1d562114516).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_c639d1d562114516).
 
 - [`db\document\mongoc_find_and_modify_opts_get_sort`](../../docs/core_catalog/bindings/db.lm2#L3637)
 
@@ -704,11 +704,11 @@
   db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_sort(opts := input_opts; sort := input_sort)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-find-and-modify.h:44](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-find-and-modify.h#L44)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d6ded007c09eee16).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_d6ded007c09eee16).
 
 - [`db\document\mongoc_find_and_modify_opts_get_update`](../../docs/core_catalog/bindings/db.lm2#L3647)
 
@@ -718,18 +718,17 @@
   db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_update(opts := input_opts; update := input_update)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-find-and-modify.h:50](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-find-and-modify.h#L50)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_166b5219aa59e680).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_166b5219aa59e680).
 
 - [`db\document\mongoc_find_and_modify_opts_new`](../../docs/core_catalog/bindings/db.lm2#L9484)
 
   mongoc_find_and_modify_new:
 
-  **Результат:** A newly allocated mongoc_find_and_modify_t. This should be freed
-  with mongoc_find_and_modify_destroy().
+  **Результат:** Недавно выделенный mongoc_find_and_modify_t. Его следует освободить с помощью mongoc_find_and_modify_destroy().
 
   **Форма вызова:**
 
@@ -737,11 +736,11 @@
   db\document\mongo_c_driver\mongoc_find_and_modify_opts_new()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [mongoc-find-and-modify.c:27](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-find-and-modify.c#L27) · [mongoc-find-and-modify.h:38](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-find-and-modify.h#L38)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_82c3f46460bc4790).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_82c3f46460bc4790).
 
 - [`db\document\mongoc_find_and_modify_opts_set_bypass_document_validation`](../../docs/core_catalog/bindings/db.lm2#L7906)
 
@@ -751,11 +750,11 @@
   db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_bypass_document_validation(opts := input_opts; bypass := input_bypass)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-find-and-modify.h:65](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-find-and-modify.h#L65)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5e201539107b2f74).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_5e201539107b2f74).
 
 - [`db\document\mongoc_find_and_modify_opts_set_fields`](../../docs/core_catalog/bindings/db.lm2#L7941)
 
@@ -765,11 +764,11 @@
   db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_fields(opts := input_opts; fields := input_fields)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-find-and-modify.h:53](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-find-and-modify.h#L53)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c8929ada27ce9272).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_c8929ada27ce9272).
 
 - [`db\document\mongoc_find_and_modify_opts_set_flags`](../../docs/core_catalog/bindings/db.lm2#L7918)
 
@@ -779,11 +778,11 @@
   db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_flags(opts := input_opts; flags := input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-find-and-modify.h:59](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-find-and-modify.h#L59)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d4f5eadf6dfc8286).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_d4f5eadf6dfc8286).
 
 - [`db\document\mongoc_find_and_modify_opts_set_max_time_ms`](../../docs/core_catalog/bindings/db.lm2#L7975)
 
@@ -793,11 +792,11 @@
   db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_max_time_ms(opts := input_opts; max_time_ms := input_max_time_ms)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-find-and-modify.h:71](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-find-and-modify.h#L71)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_15dffffe6b1dd79c).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_15dffffe6b1dd79c).
 
 - [`db\document\mongoc_find_and_modify_opts_set_sort`](../../docs/core_catalog/bindings/db.lm2#L7952)
 
@@ -807,11 +806,11 @@
   db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_sort(opts := input_opts; sort := input_sort)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-find-and-modify.h:41](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-find-and-modify.h#L41)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c3412bf0f403ff93).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_c3412bf0f403ff93).
 
 - [`db\document\mongoc_find_and_modify_opts_set_update`](../../docs/core_catalog/bindings/db.lm2#L7963)
 
@@ -821,11 +820,11 @@
   db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_update(opts := input_opts; update := input_update)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-find-and-modify.h:47](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-find-and-modify.h#L47)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_83c761bd43cb8519).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_83c761bd43cb8519).
 
 ### Модели удаления
 
@@ -844,11 +843,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_remove(bulk := input_bulk; selector := input_selector)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:57](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L57)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ad891d1f8e66d05b).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_ad891d1f8e66d05b).
 
 - [`db\document\mongoc_bulk_operation_remove_many_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5121)
 
@@ -860,11 +859,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_remove_many_with_opts(bulk := input_bulk; selector := input_selector; opts := input_opts; error := input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:60](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L60) · [mongoc-bulk-operation.h:60](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L60)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_61508e80e0ea46d6).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_61508e80e0ea46d6).
 
 - [`db\document\mongoc_bulk_operation_remove_one`](../../docs/core_catalog/bindings/db.lm2#L5088)
 
@@ -874,11 +873,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_remove_one(bulk := input_bulk; selector := input_selector)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:66](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L66)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e376d300e178e633).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_e376d300e178e633).
 
 - [`db\document\mongoc_bulk_operation_remove_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5130)
 
@@ -890,11 +889,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_remove_one_with_opts(bulk := input_bulk; selector := input_selector; opts := input_opts; error := input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:69](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L69) · [mongoc-bulk-operation.h:69](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L69)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_308f3a1d8c532f0e).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_308f3a1d8c532f0e).
 
 - [`db\document\mongoc_bulkwrite_append_deletemany`](../../docs/core_catalog/bindings/db.lm2#L5460)
 
@@ -904,11 +903,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_append_deletemany(self := input_self; ns := input_ns; filter := input_filter; opts := input_opts; error := input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:234](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L234)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_72b69681952fda07).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_72b69681952fda07).
 
 - [`db\document\mongoc_bulkwrite_append_deleteone`](../../docs/core_catalog/bindings/db.lm2#L5384)
 
@@ -918,11 +917,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_append_deleteone(self := input_self; ns := input_ns; filter := input_filter; opts := input_opts; error := input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:218](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L218)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8e4476f9bf5bf273).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_8e4476f9bf5bf273).
 
 - [`db\document\mongoc_bulkwrite_deletemanyopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9724)
 
@@ -932,11 +931,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_deletemanyopts_destroy(self := input_self)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:232](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L232)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_565e835c545dde8f).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_565e835c545dde8f).
 
 - [`db\document\mongoc_bulkwrite_deletemanyopts_new`](../../docs/core_catalog/bindings/db.lm2#L9342)
 
@@ -946,11 +945,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_deletemanyopts_new()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [mongoc-bulkwrite.h:226](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L226)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3fbd83a16d3fb9b7).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_3fbd83a16d3fb9b7).
 
 - [`db\document\mongoc_bulkwrite_deletemanyopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L5301)
 
@@ -960,11 +959,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_deletemanyopts_set_collation(self := input_self; collation := input_collation)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:228](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L228)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8265f9c4797fd23c).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_8265f9c4797fd23c).
 
 - [`db\document\mongoc_bulkwrite_deletemanyopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L5290)
 
@@ -974,11 +973,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_deletemanyopts_set_hint(self := input_self; hint := input_hint)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:230](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L230)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_de0a59be40b05f29).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_de0a59be40b05f29).
 
 - [`db\document\mongoc_bulkwrite_deleteoneopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9733)
 
@@ -988,11 +987,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_deleteoneopts_destroy(self := input_self)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:216](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L216)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f8ea920ff62bf76c).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_f8ea920ff62bf76c).
 
 - [`db\document\mongoc_bulkwrite_deleteoneopts_new`](../../docs/core_catalog/bindings/db.lm2#L9350)
 
@@ -1002,11 +1001,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_deleteoneopts_new()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [mongoc-bulkwrite.h:210](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L210)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_058327d0a3cfa326).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_058327d0a3cfa326).
 
 - [`db\document\mongoc_bulkwrite_deleteoneopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L5323)
 
@@ -1016,11 +1015,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_deleteoneopts_set_collation(self := input_self; collation := input_collation)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:212](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L212)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_29ac7d574938a48f).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_29ac7d574938a48f).
 
 - [`db\document\mongoc_bulkwrite_deleteoneopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L5312)
 
@@ -1030,11 +1029,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_deleteoneopts_set_hint(self := input_self; hint := input_hint)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:214](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L214)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b8bcd4e055b75185).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_b8bcd4e055b75185).
 
 - [`db\document\mongoc_bulkwriteresult_deletedcount`](../../docs/core_catalog/bindings/db.lm2#L1860)
 
@@ -1044,11 +1043,11 @@
   db\document\mongo_c_driver\mongoc_bulkwriteresult_deletedcount(self := input_self)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:63](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L63)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5490c4ede216fd07).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_5490c4ede216fd07).
 
 - [`db\document\mongoc_bulkwriteresult_deleteresults`](../../docs/core_catalog/bindings/db.lm2#L1889)
 
@@ -1058,11 +1057,11 @@
   db\document\mongo_c_driver\mongoc_bulkwriteresult_deleteresults(self := input_self)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:90](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L90)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_bddc36853155a728).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_bddc36853155a728).
 
 ### Выполнение и результат пакета
 
@@ -1081,11 +1080,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_execute(bulk := input_bulk; reply := input_reply; error := input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:45](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L45)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_42052e0dea09dd97).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_42052e0dea09dd97).
 
 - [`db\document\mongoc_bulkwrite_execute`](../../docs/core_catalog/bindings/db.lm2#L5492)
 
@@ -1095,11 +1094,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_execute(self := input_self; opts := input_opts)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:260](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L260)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_66161338f535f519).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_66161338f535f519).
 
 - [`db\document\mongoc_bulkwriteexception_destroy`](../../docs/core_catalog/bindings/db.lm2#L9787)
 
@@ -1109,11 +1108,11 @@
   db\document\mongo_c_driver\mongoc_bulkwriteexception_destroy(self := input_self)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:125](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L125)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e99d5229086df384).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_e99d5229086df384).
 
 - [`db\document\mongoc_bulkwriteopts_set_verboseresults`](../../docs/core_catalog/bindings/db.lm2#L5641)
 
@@ -1123,11 +1122,11 @@
   db\document\mongo_c_driver\mongoc_bulkwriteopts_set_verboseresults(self := input_self; verboseresults := input_verboseresults)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:41](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L41)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_10a6d4f6a29f8950).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_10a6d4f6a29f8950).
 
 - [`db\document\mongoc_bulkwriteresult_destroy`](../../docs/core_catalog/bindings/db.lm2#L9805)
 
@@ -1137,11 +1136,11 @@
   db\document\mongo_c_driver\mongoc_bulkwriteresult_destroy(self := input_self)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:97](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L97)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9f55a5eafd991e4f).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_9f55a5eafd991e4f).
 
 - [`db\document\mongoc_bulkwriteresult_matchedcount`](../../docs/core_catalog/bindings/db.lm2#L1870)
 
@@ -1151,11 +1150,11 @@
   db\document\mongo_c_driver\mongoc_bulkwriteresult_matchedcount(self := input_self)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:59](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L59)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_96872cdb91f2a04a).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_96872cdb91f2a04a).
 
 - [`db\document\mongoc_bulkwriteresult_modifiedcount`](../../docs/core_catalog/bindings/db.lm2#L1875)
 
@@ -1165,11 +1164,11 @@
   db\document\mongo_c_driver\mongoc_bulkwriteresult_modifiedcount(self := input_self)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:61](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L61)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_573d234a68fce5ce).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_573d234a68fce5ce).
 
 - [`db\document\mongoc_bulkwriteresult_serverid`](../../docs/core_catalog/bindings/db.lm2#L1908)
 
@@ -1179,11 +1178,11 @@
   db\document\mongo_c_driver\mongoc_bulkwriteresult_serverid(self := input_self)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:95](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L95)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ac639cc725761d85).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_ac639cc725761d85).
 
 - [`db\document\mongoc_bulkwriteresult_upsertedcount`](../../docs/core_catalog/bindings/db.lm2#L1880)
 
@@ -1193,11 +1192,11 @@
   db\document\mongo_c_driver\mongoc_bulkwriteresult_upsertedcount(self := input_self)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:57](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L57)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b59bc290b62fdb0a).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_b59bc290b62fdb0a).
 
 ### Настройки и время жизни пакета
 
@@ -1217,11 +1216,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_destroy(bulk := input_bulk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:42](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L42)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_18a9d4e6994bb550).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_18a9d4e6994bb550).
 
 - [`db\document\mongoc_bulk_operation_get_bypass_document_validation`](../../docs/core_catalog/bindings/db.lm2#L1780)
 
@@ -1231,11 +1230,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_get_bypass_document_validation(bulk := input_bulk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:158](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L158)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_208a7ed69c2a4c5f).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_208a7ed69c2a4c5f).
 
 - [`db\document\mongoc_bulk_operation_get_collection`](../../docs/core_catalog/bindings/db.lm2#L1807)
 
@@ -1245,11 +1244,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_get_collection(bulk := input_bulk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:161](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L161)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_4ef75050391bdaf5).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_4ef75050391bdaf5).
 
 - [`db\document\mongoc_bulk_operation_get_comment`](../../docs/core_catalog/bindings/db.lm2#L1798)
 
@@ -1259,11 +1258,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_get_comment(bulk := input_bulk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:167](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L167)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_47da8bc786378753).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_47da8bc786378753).
 
 - [`db\document\mongoc_bulk_operation_get_database`](../../docs/core_catalog/bindings/db.lm2#L1812)
 
@@ -1273,11 +1272,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_get_database(bulk := input_bulk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:164](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L164)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_69955f21fa040a23).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_69955f21fa040a23).
 
 - [`db\document\mongoc_bulk_operation_get_let`](../../docs/core_catalog/bindings/db.lm2#L1789)
 
@@ -1287,11 +1286,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_get_let(bulk := input_bulk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:170](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L170)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cac1bd5093415fad).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_cac1bd5093415fad).
 
 - [`db\document\mongoc_bulk_operation_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L1830)
 
@@ -1301,11 +1300,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_get_server_id(bulk := input_bulk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:152](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L152)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ac09023e2abab010).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_ac09023e2abab010).
 
 - [`db\document\mongoc_bulk_operation_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L1821)
 
@@ -1315,15 +1314,15 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_get_write_concern(bulk := input_bulk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:155](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L155)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_07b239611cd16251).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_07b239611cd16251).
 
 - [`db\document\mongoc_bulk_operation_new`](../../docs/core_catalog/bindings/db.lm2#L788)
 
-  This is the implementation of both write commands and bulk write commands. They are all implemented as one contiguous set since we'd like to cut down on code duplication here.
+  Это реализация как команд записи, так и команд массовой записи. Все они реализованы как один непрерывный набор, поскольку мы хотели бы сократить здесь дублирование кода.
 
   **Форма вызова:**
 
@@ -1331,11 +1330,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_new(ordered := input_ordered)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.c:30](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.c#L30) · [mongoc-bulk-operation.h:130](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L130)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d646c94d141c7a8f).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_d646c94d141c7a8f).
 
 - [`db\document\mongoc_bulk_operation_set_bypass_document_validation`](../../docs/core_catalog/bindings/db.lm2#L5040)
 
@@ -1345,11 +1344,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_set_bypass_document_validation(bulk := input_bulk; bypass := input_bypass)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:114](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L114)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_261c79e37674b462).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_261c79e37674b462).
 
 - [`db\document\mongoc_bulk_operation_set_client`](../../docs/core_catalog/bindings/db.lm2#L5265)
 
@@ -1359,11 +1358,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_set_client(bulk := input_bulk; client := input_client)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:142](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L142)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_727c53af491e79a0).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_727c53af491e79a0).
 
 - [`db\document\mongoc_bulk_operation_set_client_session`](../../docs/core_catalog/bindings/db.lm2#L5243)
 
@@ -1373,11 +1372,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_set_client_session(bulk := input_bulk; client_session := input_client_session)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:145](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L145)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f920d89027ae3e7d).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_f920d89027ae3e7d).
 
 - [`db\document\mongoc_bulk_operation_set_collection`](../../docs/core_catalog/bindings/db.lm2#L5191)
 
@@ -1387,11 +1386,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_set_collection(bulk := input_bulk; collection := input_collection)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:139](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L139)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d8ca3110b6656312).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_d8ca3110b6656312).
 
 - [`db\document\mongoc_bulk_operation_set_comment`](../../docs/core_catalog/bindings/db.lm2#L5180)
 
@@ -1401,11 +1400,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_set_comment(bulk := input_bulk; comment := input_comment)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:117](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L117)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d390d1398e1f49d9).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_d390d1398e1f49d9).
 
 - [`db\document\mongoc_bulk_operation_set_database`](../../docs/core_catalog/bindings/db.lm2#L5201)
 
@@ -1415,11 +1414,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_set_database(bulk := input_bulk; database := input_database)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:136](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L136)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ef3ab6fdaf2acc17).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_ef3ab6fdaf2acc17).
 
 - [`db\document\mongoc_bulk_operation_set_let`](../../docs/core_catalog/bindings/db.lm2#L5072)
 
@@ -1429,11 +1428,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_set_let(bulk := input_bulk; let := input_let)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:120](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L120)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6145f68205843ac4).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_6145f68205843ac4).
 
 - [`db\document\mongoc_bulk_operation_set_server_id`](../../docs/core_catalog/bindings/db.lm2#L5254)
 
@@ -1443,11 +1442,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_set_server_id(bulk := input_bulk; server_id := input_server_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:149](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L149)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8c35cb7f6eddd875).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_8c35cb7f6eddd875).
 
 - [`db\document\mongoc_bulk_operation_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L5051)
 
@@ -1457,11 +1456,11 @@
   db\document\mongo_c_driver\mongoc_bulk_operation_set_write_concern(bulk := input_bulk; write_concern := input_write_concern)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulk-operation.h:133](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulk-operation.h#L133)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fd5e8f0740dd04ff).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_fd5e8f0740dd04ff).
 
 - [`db\document\mongoc_bulkwrite_check_acknowledged`](../../docs/core_catalog/bindings/db.lm2#L3214)
 
@@ -1471,11 +1470,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_check_acknowledged(self := input_self; error := input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:270](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L270)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_853a96e672956dd4).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_853a96e672956dd4).
 
 - [`db\document\mongoc_bulkwrite_destroy`](../../docs/core_catalog/bindings/db.lm2#L9760)
 
@@ -1485,11 +1484,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_destroy(self := input_self)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:285](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L285)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d4d47790011352a6).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_d4d47790011352a6).
 
 - [`db\document\mongoc_bulkwrite_new`](../../docs/core_catalog/bindings/db.lm2#L9374)
 
@@ -1499,11 +1498,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_new()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [mongoc-bulkwrite.h:251](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L251)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ccef3c435b0490d1).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_ccef3c435b0490d1).
 
 - [`db\document\mongoc_bulkwrite_serverid`](../../docs/core_catalog/bindings/db.lm2#L3225)
 
@@ -1513,11 +1512,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_serverid(self := input_self; error := input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:282](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L282)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_4ff37f26084b0c3a).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_4ff37f26084b0c3a).
 
 - [`db\document\mongoc_bulkwrite_set_client`](../../docs/core_catalog/bindings/db.lm2#L5514)
 
@@ -1527,11 +1526,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_set_client(self := input_self; client := input_client)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:253](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L253)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_bdf026ea34fa04e3).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_bdf026ea34fa04e3).
 
 - [`db\document\mongoc_bulkwrite_set_session`](../../docs/core_catalog/bindings/db.lm2#L5503)
 
@@ -1541,11 +1540,11 @@
   db\document\mongo_c_driver\mongoc_bulkwrite_set_session(self := input_self; session := input_session)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:257](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L257)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ab217a606c22e443).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_ab217a606c22e443).
 
 - [`db\document\mongoc_bulkwriteopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9796)
 
@@ -1555,11 +1554,11 @@
   db\document\mongo_c_driver\mongoc_bulkwriteopts_destroy(self := input_self)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:51](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L51)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_75fc4a98a1b16607).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_75fc4a98a1b16607).
 
 - [`db\document\mongoc_bulkwriteopts_new`](../../docs/core_catalog/bindings/db.lm2#L9398)
 
@@ -1569,11 +1568,11 @@
   db\document\mongo_c_driver\mongoc_bulkwriteopts_new()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [mongoc-bulkwrite.h:29](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L29)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_031462bd3a0235d9).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_031462bd3a0235d9).
 
 - [`db\document\mongoc_bulkwriteopts_set_bypassdocumentvalidation`](../../docs/core_catalog/bindings/db.lm2#L5621)
 
@@ -1583,11 +1582,11 @@
   db\document\mongo_c_driver\mongoc_bulkwriteopts_set_bypassdocumentvalidation(self := input_self; bypassdocumentvalidation := input_bypassdocumentvalidation)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L33)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_97abd6fdf8275fde).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_97abd6fdf8275fde).
 
 - [`db\document\mongoc_bulkwriteopts_set_comment`](../../docs/core_catalog/bindings/db.lm2#L5652)
 
@@ -1597,11 +1596,11 @@
   db\document\mongo_c_driver\mongoc_bulkwriteopts_set_comment(self := input_self; comment := input_comment)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:39](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L39)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_bda7295dfd2f963a).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_bda7295dfd2f963a).
 
 - [`db\document\mongoc_bulkwriteopts_set_extra`](../../docs/core_catalog/bindings/db.lm2#L5663)
 
@@ -1611,11 +1610,11 @@
   db\document\mongo_c_driver\mongoc_bulkwriteopts_set_extra(self := input_self; extra := input_extra)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:45](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L45)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ae14598f47eb38c8).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_ae14598f47eb38c8).
 
 - [`db\document\mongoc_bulkwriteopts_set_let`](../../docs/core_catalog/bindings/db.lm2#L5673)
 
@@ -1625,11 +1624,11 @@
   db\document\mongo_c_driver\mongoc_bulkwriteopts_set_let(self := input_self; let := input_let)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:35](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L35)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_76ee49841e33d12a).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_76ee49841e33d12a).
 
 - [`db\document\mongoc_bulkwriteopts_set_ordered`](../../docs/core_catalog/bindings/db.lm2#L5631)
 
@@ -1639,11 +1638,11 @@
   db\document\mongo_c_driver\mongoc_bulkwriteopts_set_ordered(self := input_self; ordered := input_ordered)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:31](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L31)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f811bee5d2cc23d9).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_f811bee5d2cc23d9).
 
 - [`db\document\mongoc_bulkwriteopts_set_serverid`](../../docs/core_catalog/bindings/db.lm2#L5695)
 
@@ -1653,11 +1652,11 @@
   db\document\mongo_c_driver\mongoc_bulkwriteopts_set_serverid(self := input_self; serverid := input_serverid)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:49](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L49)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_28b07580116c1188).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_28b07580116c1188).
 
 - [`db\document\mongoc_bulkwriteopts_set_writeconcern`](../../docs/core_catalog/bindings/db.lm2#L5684)
 
@@ -1667,15 +1666,15 @@
   db\document\mongo_c_driver\mongoc_bulkwriteopts_set_writeconcern(self := input_self; writeconcern := input_writeconcern)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L37)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_488fde69f238aafa).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_488fde69f238aafa).
 
 - [`db\document\mongoc_client_bulkwrite_new`](../../docs/core_catalog/bindings/db.lm2#L10001)
 
-  `mongoc_client_bulkwrite_new` creates a new bulk write operation.
+  `mongoc_client_bulkwrite_new` создает новую операцию массовой записи.
 
   **Форма вызова:**
 
@@ -1683,11 +1682,11 @@
   db\document\mongo_c_driver\mongoc_client_bulkwrite_new(self := input_self)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-bulkwrite.c:183](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.c#L183) · [mongoc-bulkwrite.h:129](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L129)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1f0b083d6a44c8a0).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_1f0b083d6a44c8a0).
 
 - [`db\document\mongoc_collection_create_bulk_operation_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7099)
 
@@ -1697,10 +1696,10 @@
   db\document\mongo_c_driver\mongoc_collection_create_bulk_operation_with_opts(collection := input_collection; opts := input_opts)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [mongoc-collection.h:229](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L229)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_191f5700a820d9ce).
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_191f5700a820d9ce).
 
 [Все группы операторов](../operators.ru.md) · [Документные базы данных](db-document.ru.md)

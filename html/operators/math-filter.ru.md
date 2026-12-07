@@ -30,7 +30,7 @@
 
 - [`math\filter\kalman_filter_initialize`](../../docs/core_catalog/bindings/math.lm2#L1497)
 
-  Initializes the Kalman Filter
+  Инициализирует фильтр Калмана
 
   **Форма вызова:**
 
@@ -38,15 +38,15 @@
   math\filter\fixkalman\kalman_filter_initialize(kf := input_kf; num_states := input_num_states; num_inputs := input_num_inputs)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.h:158](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L158) · [fixkalman.h:165](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L165)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_803c25066ae04fc5).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_803c25066ae04fc5).
 
 - [`math\filter\kalman_filter_initialize_uc`](../../docs/core_catalog/bindings/math.lm2#L1542)
 
-  Initializes the Kalman Filter
+  Инициализирует фильтр Калмана
 
   **Форма вызова:**
 
@@ -54,15 +54,15 @@
   math\filter\fixkalman\kalman_filter_initialize_uc(kf := input_kf; num_states := input_num_states)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.h:393](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L393) · [fixkalman.h:399](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L399)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_406ef932083b3559).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_406ef932083b3559).
 
 - [`math\filter\kalman_observation_initialize`](../../docs/core_catalog/bindings/math.lm2#L1469)
 
-  Sets the measurement vector
+  Устанавливает вектор измерения
 
   **Форма вызова:**
 
@@ -70,11 +70,11 @@
   math\filter\fixkalman\kalman_observation_initialize(kfm := input_kfm; num_states := input_num_states; num_observations := input_num_observations)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.h:344](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L344) · [fixkalman.h:351](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L351)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_56542ba728e14748).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_56542ba728e14748).
 
 <a id="purpose-processing"></a>
 ## Обработка сигнала
@@ -89,7 +89,7 @@
 
 - [`math\filter\kalman_predict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1454)
 
-  Performs the time update / prediction step of only the state vector
+  Выполняет шаг обновления/прогнозирования времени только вектора состояния.
 
   **Форма вызова:**
 
@@ -97,15 +97,15 @@
   math\filter\fixkalman\kalman_predict_x_uc(kf := input_kf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.h:401](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L401) · [fixkalman.h:409](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L409)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_9b3683e32df50868).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_9b3683e32df50868).
 
 - [`math\filter\kalman_predict_x`](../../docs/core_catalog/bindings/math.lm2#L1437)
 
-  Performs the time update / prediction step of only the state vector
+  Выполняет шаг обновления/прогнозирования времени только вектора состояния.
 
   **Форма вызова:**
 
@@ -113,15 +113,15 @@
   math\filter\fixkalman\kalman_predict_x(kf := input_kf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.h:167](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L167) · [fixkalman.h:175](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L175)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_1f78aa14d54ea612).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_1f78aa14d54ea612).
 
 - [`math\filter\kalman_predict_uc`](../../docs/core_catalog/bindings/math.lm2#L1749)
 
-  Performs the time update / prediction step.
+  Выполняет этап обновления/прогноза времени.
 
   **Форма вызова:**
 
@@ -129,15 +129,15 @@
   math\filter\fixkalman\kalman_predict_uc(kf := input_kf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.h:457](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L457) · [fixkalman.h:468](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L468)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_c4ea6901ad8e7cbc).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_c4ea6901ad8e7cbc).
 
 - [`math\filter\kalman_predict_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1598)
 
-  Performs the time update / prediction step.
+  Выполняет этап обновления/прогноза времени.
 
   **Форма вызова:**
 
@@ -145,15 +145,15 @@
   math\filter\fixkalman\kalman_predict_tuned_uc(kf := input_kf; lambda := input_lambda)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.h:515](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L515) · [fixkalman.h:526](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L526)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_8e2230a35053dee4).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_8e2230a35053dee4).
 
 - [`math\filter\kalman_predict_tuned`](../../docs/core_catalog/bindings/math.lm2#L1557)
 
-  Performs the time update / prediction step.
+  Выполняет этап обновления/прогноза времени.
 
   **Форма вызова:**
 
@@ -161,15 +161,15 @@
   math\filter\fixkalman\kalman_predict_tuned(kf := input_kf; lambda := input_lambda)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.h:231](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L231) · [fixkalman.h:242](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L242)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_3a8b7361528ed6cb).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_3a8b7361528ed6cb).
 
 - [`math\filter\kalman_predict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1448)
 
-  Performs the time update / prediction step of only the state covariance matrix
+  Выполняет этап обновления/прогнозирования времени только ковариационной матрицы состояния.
 
   **Форма вызова:**
 
@@ -177,15 +177,15 @@
   math\filter\fixkalman\kalman_predict_P_uc(kf := input_kf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.h:422](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L422) · [fixkalman.h:430](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L430)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_6f6c1cb8184367ef).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_6f6c1cb8184367ef).
 
 - [`math\filter\kalman_predict_P_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1529)
 
-  Performs the time update / prediction step of only the state covariance matrix
+  Выполняет этап обновления/прогнозирования времени только ковариационной матрицы состояния.
 
   **Форма вызова:**
 
@@ -193,15 +193,15 @@
   math\filter\fixkalman\kalman_predict_P_tuned_uc(kf := input_kf; lambda := input_lambda)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.c:632](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.c#L632) · [fixkalman.h:445](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L445)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_cdb11c268f1cc102).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_cdb11c268f1cc102).
 
 - [`math\filter\kalman_predict_P_tuned`](../../docs/core_catalog/bindings/math.lm2#L1482)
 
-  Performs the time update / prediction step of only the state covariance matrix
+  Выполняет этап обновления/прогнозирования времени только ковариационной матрицы состояния.
 
   **Форма вызова:**
 
@@ -209,15 +209,15 @@
   math\filter\fixkalman\kalman_predict_P_tuned(kf := input_kf; lambda := input_lambda)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.c:575](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.c#L575) · [fixkalman.h:189](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L189)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_d6ec0fc5b0c5f488).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_d6ec0fc5b0c5f488).
 
 - [`math\filter\kalman_predict_P`](../../docs/core_catalog/bindings/math.lm2#L1431)
 
-  Performs the time update / prediction step of only the state covariance matrix
+  Выполняет этап обновления/прогнозирования времени только ковариационной матрицы состояния.
 
   **Форма вызова:**
 
@@ -225,15 +225,15 @@
   math\filter\fixkalman\kalman_predict_P(kf := input_kf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.h:177](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L177) · [fixkalman.h:185](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L185)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_ec6b25e2fc8d4eb2).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_ec6b25e2fc8d4eb2).
 
 - [`math\filter\kalman_predict`](../../docs/core_catalog/bindings/math.lm2#L1652)
 
-  Performs the time update / prediction step.
+  Выполняет этап обновления/прогноза времени.
 
   **Форма вызова:**
 
@@ -241,15 +241,15 @@
   math\filter\fixkalman\kalman_predict(kf := input_kf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.h:201](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L201) · [fixkalman.h:212](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L212)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_22b5f42230814278).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_22b5f42230814278).
 
 - [`math\filter\kalman_cpredict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1517)
 
-  Performs the time update / prediction step of only the state vector with integration.
+  Выполняет этап обновления/прогнозирования времени только вектора состояния с интегрированием.
 
   **Форма вызова:**
 
@@ -257,15 +257,15 @@
   math\filter\fixkalman\kalman_cpredict_x_uc(kf := input_kf; deltaT := input_deltaT)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.c:454](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.c#L454) · [fixkalman.h:411](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L411)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_faeecec4531fbf91).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_faeecec4531fbf91).
 
 - [`math\filter\kalman_cpredict_uc`](../../docs/core_catalog/bindings/math.lm2#L1584)
 
-  Performs the continous-time filter time update / prediction step with integration.
+  Выполняет этап обновления/прогнозирования времени непрерывного фильтра с интеграцией.
 
   **Форма вызова:**
 
@@ -273,15 +273,15 @@
   math\filter\fixkalman\kalman_cpredict_uc(kf := input_kf; deltaT := input_deltaT)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.h:485](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L485) · [fixkalman.h:496](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L496)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_e595a5d704518d8c).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_e595a5d704518d8c).
 
 - [`math\filter\kalman_cpredict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1510)
 
-  Performs the continuous-time time update / prediction step of only the state covariance matrix with integration.
+  Выполняет этап обновления/прогнозирования в непрерывном времени только для ковариационной матрицы состояния с интегрированием.
 
   **Форма вызова:**
 
@@ -289,15 +289,15 @@
   math\filter\fixkalman\kalman_cpredict_P_uc(kf := input_kf; deltaT := input_deltaT)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.c:546](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.c#L546) · [fixkalman.h:432](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L432)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_01542b26020b10d1).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_01542b26020b10d1).
 
 - [`math\filter\kalman_correct_uc`](../../docs/core_catalog/bindings/math.lm2#L1611)
 
-  Performs the measurement update step.
+  Выполняет этап обновления измерений.
 
   **Форма вызова:**
 
@@ -305,15 +305,15 @@
   math\filter\fixkalman\kalman_correct_uc(kf := input_kf; kfm := input_kfm)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.h:545](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L545) · [fixkalman.h:550](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L550)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_76a11ec9c25b371d).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_76a11ec9c25b371d).
 
 - [`math\filter\kalman_correct`](../../docs/core_catalog/bindings/math.lm2#L1570)
 
-  Performs the measurement update step.
+  Выполняет этап обновления измерений.
 
   **Форма вызова:**
 
@@ -321,11 +321,11 @@
   math\filter\fixkalman\kalman_correct(kf := input_kf; kfm := input_kfm)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.c:675](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.c#L675) · [fixkalman.h:263](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L263)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_8740c90190cacdde).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_8740c90190cacdde).
 
 <a id="purpose-state"></a>
 ## Состояние и параметры
@@ -336,9 +336,9 @@
 
 - [`math\filter\kalman_get_system_process_noise_uc`](../../docs/core_catalog/bindings/math.lm2#L1739)
 
-  Gets a pointer to the system process noise vector.
+  Получает pointer на вектор шума системного процесса.
 
-  **Результат:** The process noise vector.
+  **Результат:** Вектор шума процесса.
 
   **Форма вызова:**
 
@@ -346,17 +346,17 @@
   math\filter\fixkalman\kalman_get_system_process_noise_uc(kf := input_kf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.h:589](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L589) · [fixkalman.h:595](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L595)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_be261444cb0a1ffa).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_be261444cb0a1ffa).
 
 - [`math\filter\kalman_get_observation_process_noise`](../../docs/core_catalog/bindings/math.lm2#L1623)
 
-  Gets a pointer to the process noise matrix R.
+  Получает pointer на матрицу шума процесса R.
 
-  **Результат:** The process noise matrix R.
+  **Результат:** Матрица шума процесса R.
 
   **Форма вызова:**
 
@@ -364,17 +364,17 @@
   math\filter\fixkalman\kalman_get_observation_process_noise(kfm := input_kfm)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.h:376](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L376) · [fixkalman.h:382](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L382)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_eb3263a178f10571).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_eb3263a178f10571).
 
 - [`math\filter\kalman_get_input_covariance`](../../docs/core_catalog/bindings/math.lm2#L1663)
 
-  Gets a pointer to the input covariance matrix P.
+  Получает pointer на входную ковариационную матрицу P.
 
-  **Результат:** The input covariance matrix.
+  **Результат:** Входная ковариационная матрица.
 
   **Форма вызова:**
 
@@ -382,17 +382,17 @@
   math\filter\fixkalman\kalman_get_input_covariance(kf := input_kf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.h:327](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L327) · [fixkalman.h:333](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L333)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_5cac032959d295bc).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_5cac032959d295bc).
 
 - [`math\filter\kalman_get_input_transition`](../../docs/core_catalog/bindings/math.lm2#L1670)
 
-  Gets a pointer to the input transition matrix B.
+  Получает pointer на входную матрицу перехода B.
 
-  **Результат:** The input transition matrix B.
+  **Результат:** Входная матрица перехода B.
 
   **Форма вызова:**
 
@@ -400,17 +400,17 @@
   math\filter\fixkalman\kalman_get_input_transition(kf := input_kf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.h:316](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L316) · [fixkalman.h:322](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L322)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_0be482e1702e9ed3).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_0be482e1702e9ed3).
 
 - [`math\filter\kalman_get_input_vector`](../../docs/core_catalog/bindings/math.lm2#L1677)
 
-  Gets a pointer to the input vector u.
+  Получает pointer на входной вектор u.
 
-  **Результат:** The input vector u.
+  **Результат:** Входной вектор u.
 
   **Форма вызова:**
 
@@ -418,17 +418,17 @@
   math\filter\fixkalman\kalman_get_input_vector(kf := input_kf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.h:305](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L305) · [fixkalman.h:311](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L311)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_dc9d63e9766d5445).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_dc9d63e9766d5445).
 
 - [`math\filter\kalman_get_observation_transformation`](../../docs/core_catalog/bindings/math.lm2#L1641)
 
-  Gets a pointer to the measurement transformation matrix H.
+  Получает pointer на матрицу преобразования измерений H.
 
-  **Результат:** The measurement transformation matrix H.
+  **Результат:** Матрица преобразования измерений H.
 
   **Форма вызова:**
 
@@ -436,17 +436,17 @@
   math\filter\fixkalman\kalman_get_observation_transformation(kfm := input_kfm)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.h:365](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L365) · [fixkalman.h:371](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L371)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_5db71cdc219d6f46).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_5db71cdc219d6f46).
 
 - [`math\filter\kalman_get_observation_vector`](../../docs/core_catalog/bindings/math.lm2#L1630)
 
-  Gets a pointer to the measurement vector z.
+  Получает pointer на вектор измерения z.
 
-  **Результат:** The measurement vector z.
+  **Результат:** Вектор измерения z.
 
   **Форма вызова:**
 
@@ -454,17 +454,17 @@
   math\filter\fixkalman\kalman_get_observation_vector(kfm := input_kfm)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.h:354](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L354) · [fixkalman.h:360](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L360)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_50c7ac983bcc3772).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_50c7ac983bcc3772).
 
 - [`math\filter\kalman_get_state_transition`](../../docs/core_catalog/bindings/math.lm2#L1684)
 
-  Gets a pointer to the state transition matrix A.
+  Получает pointer на матрицу перехода состояний A.
 
-  **Результат:** The state transition matrix A.
+  **Результат:** Матрица перехода состояний А.
 
   **Форма вызова:**
 
@@ -472,17 +472,17 @@
   math\filter\fixkalman\kalman_get_state_transition(kf := input_kf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.h:283](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L283) · [fixkalman.h:289](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L289)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_91cfaad17e702608).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_91cfaad17e702608).
 
 - [`math\filter\kalman_get_state_transition_uc`](../../docs/core_catalog/bindings/math.lm2#L1714)
 
-  Gets a pointer to the state transition matrix A.
+  Получает pointer на матрицу перехода состояний A.
 
-  **Результат:** The state transition matrix A.
+  **Результат:** Матрица перехода состояний А.
 
   **Форма вызова:**
 
@@ -490,17 +490,17 @@
   math\filter\fixkalman\kalman_get_state_transition_uc(kf := input_kf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.h:567](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L567) · [fixkalman.h:573](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L573)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_9bd284fa14da9058).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_9bd284fa14da9058).
 
 - [`math\filter\kalman_get_state_vector`](../../docs/core_catalog/bindings/math.lm2#L1691)
 
-  Gets a pointer to the state vector x.
+  Получает pointer на вектор состояния x.
 
-  **Результат:** The state vector x.
+  **Результат:** Вектор состояния x.
 
   **Форма вызова:**
 
@@ -508,17 +508,17 @@
   math\filter\fixkalman\kalman_get_state_vector(kf := input_kf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.h:272](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L272) · [fixkalman.h:278](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L278)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_a9346de9013bf90a).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_a9346de9013bf90a).
 
 - [`math\filter\kalman_get_state_vector_uc`](../../docs/core_catalog/bindings/math.lm2#L1721)
 
-  Gets a pointer to the state vector x.
+  Получает pointer на вектор состояния x.
 
-  **Результат:** The state vector x.
+  **Результат:** Вектор состояния x.
 
   **Форма вызова:**
 
@@ -526,17 +526,17 @@
   math\filter\fixkalman\kalman_get_state_vector_uc(kf := input_kf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.h:556](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L556) · [fixkalman.h:562](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L562)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_5a3c64675543ae11).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_5a3c64675543ae11).
 
 - [`math\filter\kalman_get_system_covariance`](../../docs/core_catalog/bindings/math.lm2#L1702)
 
-  Gets a pointer to the system covariance matrix P.
+  Получает pointer на ковариационную матрицу системы P.
 
-  **Результат:** The system covariance matrix.
+  **Результат:** Ковариационная матрица системы.
 
   **Форма вызова:**
 
@@ -544,17 +544,17 @@
   math\filter\fixkalman\kalman_get_system_covariance(kf := input_kf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.h:294](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L294) · [fixkalman.h:300](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L300)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_d2e869bc22b8ffa1).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_d2e869bc22b8ffa1).
 
 - [`math\filter\kalman_get_system_covariance_uc`](../../docs/core_catalog/bindings/math.lm2#L1732)
 
-  Gets a pointer to the system covariance matrix P.
+  Получает pointer на ковариационную матрицу системы P.
 
-  **Результат:** The system covariance matrix.
+  **Результат:** Ковариационная матрица системы.
 
   **Форма вызова:**
 
@@ -562,11 +562,11 @@
   math\filter\fixkalman\kalman_get_system_covariance_uc(kf := input_kf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixkalman.h:578](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L578) · [fixkalman.h:584](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L584)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_479e4bfcdc8e514b).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_479e4bfcdc8e514b).
 
 <a id="example-capi_a9346de9013bf90a"></a>
 ### Шаблон вызова: `math\filter\kalman_get_state_vector`

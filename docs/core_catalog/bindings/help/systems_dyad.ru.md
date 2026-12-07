@@ -1,0 +1,1034 @@
+# systems:dyad — справка по методам
+
+Закреплённая версия исходников: `915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac`. Лицензия: MIT.
+
+После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+
+<a id="method-capi_68440d9d1f7e342e"></a>
+## `dyad_addListener`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `stream` | `dyad_Stream *` | Параметр исходного C-объявления. |
+| `event` | `int` | Параметр исходного C-объявления. |
+| `callback` | `dyad_Callback` | Параметр исходного C-объявления. |
+| `udata` | `void *` | Параметр исходного C-объявления. |
+
+```c
+void dyad_addListener ( dyad_Stream * stream , int event , dyad_Callback callback , void * udata )
+```
+
+**Native result:** `void`.
+
+**Фрагмент исходного примера:**
+
+```c
+static void onData(dyad_Event *e) {
+  dyad_write(e->stream, e->data, e->size);
+}
+
+static void onAccept(dyad_Event *e) {
+  dyad_addListener(e->remote, DYAD_EVENT_DATA, onData, NULL);
+  dyad_writef(e->remote, "echo server\r\n");
+}
+
+static void onError(dyad_Event *e) {
+  printf("server error: %s\n", e->msg);
+}
+
+```
+
+Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
+
+**Форма вызова:**
+
+```lm2
+net\dyad\dyad_addListener(stream := input_stream; event := input_event; callback := input_callback; udata := input_udata)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [dyad.h:83](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L83) · [echoserv.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/echoserv.c#L13)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_ca09e4186464a2bb"></a>
+## `dyad_atPanic`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `func` | `dyad_PanicCallback` | Параметр исходного C-объявления. |
+
+```c
+dyad_PanicCallback dyad_atPanic ( dyad_PanicCallback func )
+```
+
+**Native result:** `dyad_PanicCallback`.
+
+**Форма вызова:**
+
+```lm2
+net\dyad\dyad_atPanic(func := input_func)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [dyad.h:76](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L76)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_8b31b3ea8acb4da9"></a>
+## `dyad_close`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `stream` | `dyad_Stream *` | Параметр исходного C-объявления. |
+
+```c
+void dyad_close ( dyad_Stream * stream )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+net\dyad\dyad_close(stream := input_stream)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [dyad.h:89](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L89)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_630ddf05ab68f9ec"></a>
+## `dyad_connect`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `stream` | `dyad_Stream *` | Параметр исходного C-объявления. |
+| `host` | `const char *` | Параметр исходного C-объявления. |
+| `port` | `int` | Параметр исходного C-объявления. |
+
+```c
+int dyad_connect ( dyad_Stream * stream , const char * host , int port )
+```
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+net\dyad\dyad_connect(stream := input_stream; host := input_host; port := input_port)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [dyad.h:82](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L82)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_5162133b7573cf20"></a>
+## `dyad_end`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `stream` | `dyad_Stream *` | Параметр исходного C-объявления. |
+
+```c
+void dyad_end ( dyad_Stream * stream )
+```
+
+**Native result:** `void`.
+
+**Фрагмент исходного примера:**
+
+```c
+
+    } else {
+      dyad_writef(e->stream, "bad request '%s'", path);
+    }
+    /* Close stream when all data has been sent */
+    dyad_end(e->stream);
+  }
+}
+
+static void onAccept(dyad_Event *e) {
+  dyad_addListener(e->remote, DYAD_EVENT_LINE, onLine, NULL);
+}
+
+```
+
+Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; запросы к /, /date, /count или /ip.
+
+**Форма вызова:**
+
+```lm2
+net\dyad\dyad_end(stream := input_stream)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [dyad.h:88](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L88) · [httpserv.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/httpserv.c#L42)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_9017edee0747072a"></a>
+## `dyad_getAddress`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `stream` | `dyad_Stream *` | Параметр исходного C-объявления. |
+
+```c
+const char * dyad_getAddress ( dyad_Stream * stream )
+```
+
+**Native result:** `const char *`.
+
+**Фрагмент исходного примера:**
+
+```c
+
+static void onLine(dyad_Event *e) {
+  char path[128];
+  if (sscanf(e->data, "GET %127s", path) == 1) {
+    /* Print request */
+    printf("%s %s\n", dyad_getAddress(e->stream), path);
+    /* Send header */
+    dyad_writef(e->stream, "HTTP/1.1 200 OK\r\n\r\n");
+    /* Handle request */
+    if (!strcmp(path, "/")) {
+      dyad_writef(e->stream, "<html><body><pre>"
+                             "<a href='/date'>date</a><br>"
+                             "<a href='/count'>count</a><br>"
+```
+
+Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; запросы к /, /date, /count или /ip.
+
+**Форма вызова:**
+
+```lm2
+net\dyad\dyad_getAddress(stream := input_stream)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [dyad.h:96](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L96) · [httpserv.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/httpserv.c#L17)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_080bdce2df9904b4"></a>
+## `dyad_getBytesReceived`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `stream` | `dyad_Stream *` | Параметр исходного C-объявления. |
+
+```c
+int dyad_getBytesReceived ( dyad_Stream * stream )
+```
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+net\dyad\dyad_getBytesReceived(stream := input_stream)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [dyad.h:99](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L99)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_5d416440fd4f8901"></a>
+## `dyad_getBytesSent`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `stream` | `dyad_Stream *` | Параметр исходного C-объявления. |
+
+```c
+int dyad_getBytesSent ( dyad_Stream * stream )
+```
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+net\dyad\dyad_getBytesSent(stream := input_stream)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [dyad.h:98](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L98)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_f486148b4b283820"></a>
+## `dyad_getPort`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `stream` | `dyad_Stream *` | Параметр исходного C-объявления. |
+
+```c
+int dyad_getPort ( dyad_Stream * stream )
+```
+
+**Native result:** `int`.
+
+**Фрагмент исходного примера:**
+
+```c
+static void onAccept(dyad_Event *e) {
+  dyad_addListener(e->remote, DYAD_EVENT_LINE, onLine, NULL);
+}
+
+static void onListen(dyad_Event *e) {
+  printf("server listening: http://localhost:%d\n", dyad_getPort(e->stream));
+}
+
+static void onError(dyad_Event *e) {
+  printf("server error: %s\n", e->msg);
+}
+
+
+```
+
+Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; запросы к /, /date, /count или /ip.
+
+**Форма вызова:**
+
+```lm2
+net\dyad\dyad_getPort(stream := input_stream)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [dyad.h:97](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L97) · [httpserv.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/httpserv.c#L51)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_bc0802f1d25621ff"></a>
+## `dyad_getSocket`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `stream` | `dyad_Stream *` | Параметр исходного C-объявления. |
+
+```c
+dyad_Socket dyad_getSocket ( dyad_Stream * stream )
+```
+
+**Native result:** `dyad_Socket`.
+
+**Форма вызова:**
+
+```lm2
+net\dyad\dyad_getSocket(stream := input_stream)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [dyad.h:100](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L100)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_eb501fb38ddf8645"></a>
+## `dyad_getState`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `stream` | `dyad_Stream *` | Параметр исходного C-объявления. |
+
+```c
+int dyad_getState ( dyad_Stream * stream )
+```
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+net\dyad\dyad_getState(stream := input_stream)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [dyad.h:95](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L95)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_c4c65c183a0edbeb"></a>
+## `dyad_getStreamCount`
+
+### Аргументы
+
+Без аргументов.
+
+```c
+int dyad_getStreamCount ( void )
+```
+
+**Native result:** `int`.
+
+**Фрагмент исходного примера:**
+
+```c
+  s = dyad_newStream();
+  dyad_addListener(s, DYAD_EVENT_ERROR,  onError,  NULL);
+  dyad_addListener(s, DYAD_EVENT_ACCEPT, onAccept, NULL);
+  dyad_listen(s, 8000);
+
+  while (dyad_getStreamCount() > 0) {
+    dyad_update();
+  }
+
+  return 0;
+}
+```
+
+Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
+
+**Форма вызова:**
+
+```lm2
+net\dyad\dyad_getStreamCount()
+```
+
+У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+
+Источник: [dyad.h:73](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L73) · [echoserv.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/echoserv.c#L30)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_afb91618be6565a4"></a>
+## `dyad_getTime`
+
+### Аргументы
+
+Без аргументов.
+
+```c
+double dyad_getTime ( void )
+```
+
+**Native result:** `double`.
+
+**Форма вызова:**
+
+```lm2
+net\dyad\dyad_getTime()
+```
+
+У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+
+Источник: [dyad.h:72](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L72)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_881aefd1e87296ff"></a>
+## `dyad_getVersion`
+
+### Аргументы
+
+Без аргументов.
+
+```c
+const char * dyad_getVersion ( void )
+```
+
+**Native result:** `const char *`.
+
+**Форма вызова:**
+
+```lm2
+net\dyad\dyad_getVersion()
+```
+
+У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+
+Источник: [dyad.h:71](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L71)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_f3883e3d797134ff"></a>
+## `dyad_init`
+
+### Аргументы
+
+Без аргументов.
+
+```c
+void dyad_init ( void )
+```
+
+**Native result:** `void`.
+
+**Фрагмент исходного примера:**
+
+```c
+  printf("server error: %s\n", e->msg);
+}
+
+int main(void) {
+  dyad_Stream *s;
+  dyad_init();
+
+  s = dyad_newStream();
+  dyad_addListener(s, DYAD_EVENT_ERROR,  onError,  NULL);
+  dyad_addListener(s, DYAD_EVENT_ACCEPT, onAccept, NULL);
+  dyad_listen(s, 8000);
+
+  while (dyad_getStreamCount() > 0) {
+```
+
+Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
+
+**Форма вызова:**
+
+```lm2
+net\dyad\dyad_init()
+```
+
+У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+
+Источник: [dyad.h:68](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L68) · [echoserv.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/echoserv.c#L23)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_03653648ed0903e6"></a>
+## `dyad_listen`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `stream` | `dyad_Stream *` | Параметр исходного C-объявления. |
+| `port` | `int` | Параметр исходного C-объявления. |
+
+```c
+int dyad_listen ( dyad_Stream * stream , int port )
+```
+
+**Native result:** `int`.
+
+**Фрагмент исходного примера:**
+
+```c
+  dyad_init();
+
+  s = dyad_newStream();
+  dyad_addListener(s, DYAD_EVENT_ERROR,  onError,  NULL);
+  dyad_addListener(s, DYAD_EVENT_ACCEPT, onAccept, NULL);
+  dyad_listen(s, 8000);
+
+  while (dyad_getStreamCount() > 0) {
+    dyad_update();
+  }
+
+  return 0;
+}
+```
+
+Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
+
+**Форма вызова:**
+
+```lm2
+net\dyad\dyad_listen(stream := input_stream; port := input_port)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [dyad.h:79](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L79) · [echoserv.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/echoserv.c#L28)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_790a2019d66ce168"></a>
+## `dyad_listenEx`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `stream` | `dyad_Stream *` | Параметр исходного C-объявления. |
+| `host` | `const char *` | Параметр исходного C-объявления. |
+| `port` | `int` | Параметр исходного C-объявления. |
+| `backlog` | `int` | Параметр исходного C-объявления. |
+
+```c
+int dyad_listenEx ( dyad_Stream * stream , const char * host , int port , int backlog )
+```
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+net\dyad\dyad_listenEx(stream := input_stream; host := input_host; port := input_port; backlog := input_backlog)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [dyad.h:80](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L80)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_82f44c29c13d60b5"></a>
+## `dyad_newStream`
+
+### Аргументы
+
+Без аргументов.
+
+```c
+dyad_Stream * dyad_newStream ( void )
+```
+
+**Native result:** `dyad_Stream *`.
+
+**Фрагмент исходного примера:**
+
+```c
+
+int main(void) {
+  dyad_Stream *s;
+  dyad_init();
+
+  s = dyad_newStream();
+  dyad_addListener(s, DYAD_EVENT_ERROR,  onError,  NULL);
+  dyad_addListener(s, DYAD_EVENT_ACCEPT, onAccept, NULL);
+  dyad_listen(s, 8000);
+
+  while (dyad_getStreamCount() > 0) {
+    dyad_update();
+  }
+```
+
+Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
+
+**Форма вызова:**
+
+```lm2
+net\dyad\dyad_newStream()
+```
+
+У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+
+Источник: [dyad.h:78](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L78) · [echoserv.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/echoserv.c#L25)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_d99ba88aa0fa73fb"></a>
+## `dyad_removeAllListeners`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `stream` | `dyad_Stream *` | Параметр исходного C-объявления. |
+| `event` | `int` | Параметр исходного C-объявления. |
+
+```c
+void dyad_removeAllListeners ( dyad_Stream * stream , int event )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+net\dyad\dyad_removeAllListeners(stream := input_stream; event := input_event)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [dyad.h:87](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L87)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_3e7dd30bcd6cc18a"></a>
+## `dyad_removeListener`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `stream` | `dyad_Stream *` | Параметр исходного C-объявления. |
+| `event` | `int` | Параметр исходного C-объявления. |
+| `callback` | `dyad_Callback` | Параметр исходного C-объявления. |
+| `udata` | `void *` | Параметр исходного C-объявления. |
+
+```c
+void dyad_removeListener ( dyad_Stream * stream , int event , dyad_Callback callback , void * udata )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+net\dyad\dyad_removeListener(stream := input_stream; event := input_event; callback := input_callback; udata := input_udata)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [dyad.h:85](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L85)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_38999bb868130675"></a>
+## `dyad_setNoDelay`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `stream` | `dyad_Stream *` | Параметр исходного C-объявления. |
+| `opt` | `int` | Параметр исходного C-объявления. |
+
+```c
+void dyad_setNoDelay ( dyad_Stream * stream , int opt )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+net\dyad\dyad_setNoDelay(stream := input_stream; opt := input_opt)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [dyad.h:94](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L94)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_fc57773ffeb3deb7"></a>
+## `dyad_setTickInterval`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `seconds` | `double` | Параметр исходного C-объявления. |
+
+```c
+void dyad_setTickInterval ( double seconds )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+net\dyad\dyad_setTickInterval(seconds := input_seconds)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [dyad.h:74](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L74)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_982ae3c518460d9d"></a>
+## `dyad_setTimeout`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `stream` | `dyad_Stream *` | Параметр исходного C-объявления. |
+| `seconds` | `double` | Параметр исходного C-объявления. |
+
+```c
+void dyad_setTimeout ( dyad_Stream * stream , double seconds )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+net\dyad\dyad_setTimeout(stream := input_stream; seconds := input_seconds)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [dyad.h:93](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L93)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_5b61c4462fba5bdb"></a>
+## `dyad_setUpdateTimeout`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `seconds` | `double` | Параметр исходного C-объявления. |
+
+```c
+void dyad_setUpdateTimeout ( double seconds )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+net\dyad\dyad_setUpdateTimeout(seconds := input_seconds)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [dyad.h:75](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L75)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_ee3b2ae7082936e1"></a>
+## `dyad_shutdown`
+
+### Аргументы
+
+Без аргументов.
+
+```c
+void dyad_shutdown ( void )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+net\dyad\dyad_shutdown()
+```
+
+У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+
+Источник: [dyad.h:70](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L70)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_3b09078e8b02fff1"></a>
+## `dyad_update`
+
+### Аргументы
+
+Без аргументов.
+
+```c
+void dyad_update ( void )
+```
+
+**Native result:** `void`.
+
+**Фрагмент исходного примера:**
+
+```c
+  dyad_addListener(s, DYAD_EVENT_ERROR,  onError,  NULL);
+  dyad_addListener(s, DYAD_EVENT_ACCEPT, onAccept, NULL);
+  dyad_listen(s, 8000);
+
+  while (dyad_getStreamCount() > 0) {
+    dyad_update();
+  }
+
+  return 0;
+}
+```
+
+Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
+
+**Форма вызова:**
+
+```lm2
+net\dyad\dyad_update()
+```
+
+У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+
+Источник: [dyad.h:69](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L69) · [echoserv.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/echoserv.c#L31)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_8532646cddeca41c"></a>
+## `dyad_vwritef`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `stream` | `dyad_Stream *` | Параметр исходного C-объявления. |
+| `fmt` | `const char *` | Параметр исходного C-объявления. |
+| `args` | `va_list` | Параметр исходного C-объявления. |
+
+```c
+void dyad_vwritef ( dyad_Stream * stream , const char * fmt , va_list args )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+net\dyad\dyad_vwritef(stream := input_stream; fmt := input_fmt; args := input_args)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [dyad.h:91](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L91)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_f98987410de1e9b6"></a>
+## `dyad_write`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `stream` | `dyad_Stream *` | Параметр исходного C-объявления. |
+| `data` | `const void *` | Параметр исходного C-объявления. |
+| `size` | `int` | Параметр исходного C-объявления. |
+
+```c
+void dyad_write ( dyad_Stream * stream , const void * data , int size )
+```
+
+**Native result:** `void`.
+
+**Фрагмент исходного примера:**
+
+```c
+#include "dyad.h"
+
+/* An echo server: Echos any data received by a client back to the client */
+
+static void onData(dyad_Event *e) {
+  dyad_write(e->stream, e->data, e->size);
+}
+
+static void onAccept(dyad_Event *e) {
+  dyad_addListener(e->remote, DYAD_EVENT_DATA, onData, NULL);
+  dyad_writef(e->remote, "echo server\r\n");
+}
+
+```
+
+Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
+
+**Форма вызова:**
+
+```lm2
+net\dyad\dyad_write(stream := input_stream; data := input_data; size := input_size)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [dyad.h:90](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L90) · [echoserv.c:9](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/echoserv.c#L9)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_0e33c3e6a20bce52"></a>
+## `dyad_writef`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `stream` | `dyad_Stream *` | Параметр исходного C-объявления. |
+| `fmt` | `const char *` | Параметр исходного C-объявления. |
+| `varargs` | `...` | Параметр исходного C-объявления. |
+
+Дополнительные аргументы variadic; требуется конкретная native specialization.
+
+```c
+void dyad_writef ( dyad_Stream * stream , const char * fmt , ... )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+**Фрагмент исходного примера:**
+
+```c
+  dyad_write(e->stream, e->data, e->size);
+}
+
+static void onAccept(dyad_Event *e) {
+  dyad_addListener(e->remote, DYAD_EVENT_DATA, onData, NULL);
+  dyad_writef(e->remote, "echo server\r\n");
+}
+
+static void onError(dyad_Event *e) {
+  printf("server error: %s\n", e->msg);
+}
+
+int main(void) {
+```
+
+Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
+
+Источник: [dyad.h:92](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L92) · [echoserv.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/echoserv.c#L14)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.

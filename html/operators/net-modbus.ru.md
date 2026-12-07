@@ -35,9 +35,9 @@ Modbus обращается к битам и регистрам устройст
 
 - [`net\modbus\nmbs_read_coils`](../../docs/core_catalog/bindings/net.lm2#L22293)
 
-  Send a FC 01 (0x01) Read Coils request
+  Отправьте FC 01 (0x01) запрос на чтение катушек.
 
-  **Результат:** NMBS_ERROR_NONE if successful, other errors otherwise.
+  **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
   **Форма вызова:**
 
@@ -45,17 +45,17 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_read_coils(nmbs := input_nmbs; address := input_address; quantity := input_quantity; coils_out := input_coils_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:352](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L352) · [nanomodbus.h:360](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L360)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_6333411f696f30d9).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_6333411f696f30d9).
 
 - [`net\modbus\nmbs_read_device_identification`](../../docs/core_catalog/bindings/net.lm2#L22477)
 
-  Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to retrieve a single Object Id value (Read Device ID code 4)
+  Отправьте FC 43 / 14 (0x2B / 0x0E) Считайте идентификатор устройства, чтобы получить одно значение идентификатора object (прочитайте код устройства ID 4)
 
-  **Результат:** NMBS_ERROR_NONE if successful, other errors otherwise.
+  **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
   **Форма вызова:**
 
@@ -63,17 +63,17 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_read_device_identification(nmbs := input_nmbs; object_id := input_object_id; buffer := input_buffer; buffer_length := input_buffer_length)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:510](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L510) · [nanomodbus.h:518](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L518)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_16c74b04ce969c29).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_16c74b04ce969c29).
 
 - [`net\modbus\nmbs_read_device_identification_basic`](../../docs/core_catalog/bindings/net.lm2#L22534)
 
-  Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to read all Basic Object Id values (Read Device ID code 1)
+  Отправьте FC 43 / 14 (0x2B / 0x0E) Считайте идентификатор устройства, чтобы прочитать все значения идентификатора базового object (прочитайте код устройства ID 1)
 
-  **Результат:** NMBS_ERROR_NONE if successful, other errors otherwise.
+  **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
   **Форма вызова:**
 
@@ -81,18 +81,17 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_read_device_identification_basic(nmbs := input_nmbs; vendor_name := input_vendor_name; product_code := input_product_code; major_minor_revision := input_major_minor_revision; buffers_length := input_buffers_length)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:469](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L469) · [nanomodbus.h:478](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L478)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_ffb2855e26f471c4).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_ffb2855e26f471c4).
 
 - [`net\modbus\nmbs_read_device_identification_extended`](../../docs/core_catalog/bindings/net.lm2#L22458)
 
-  Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to read all Extended Object Id values (Read Device ID code 3)
+  Отправьте FC 43 / 14 (0x2B / 0x0E) Считайте идентификатор устройства, чтобы прочитать все значения расширенного идентификатора object (прочитайте код устройства ID 3)
 
-  **Результат:** NMBS_ERROR_NONE if successful, NMBS_INVALID_ARGUMENT if buffers_count is less than retrieved Object Ids count,
-  other errors otherwise.
+  **Результат:** NMBS_ERROR_NONE в случае успеха, NMBS_INVALID_ARGUMENT, если buffers_count меньше количества полученных идентификаторов object, в противном случае — другие ошибки.
 
   **Форма вызова:**
 
@@ -100,17 +99,17 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_read_device_identification_extended(nmbs := input_nmbs; object_id_start := input_object_id_start; ids := input_ids; buffers := input_buffers; ids_length := input_ids_length; buffer_length := input_buffer_length; objects_count_out := input_objects_count_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:494](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L494) · [nanomodbus.h:506](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L506)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_78416b4a0135c0fb).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_78416b4a0135c0fb).
 
 - [`net\modbus\nmbs_read_device_identification_regular`](../../docs/core_catalog/bindings/net.lm2#L22557)
 
-  Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to read all Regular Object Id values (Read Device ID code 2)
+  Отправьте FC 43 / 14 (0x2B / 0x0E) Считайте идентификатор устройства, чтобы прочитать все значения идентификатора обычного object (прочитайте код устройства ID 2)
 
-  **Результат:** NMBS_ERROR_NONE if successful, other errors otherwise.
+  **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
   **Форма вызова:**
 
@@ -118,17 +117,17 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_read_device_identification_regular(nmbs := input_nmbs; vendor_url := input_vendor_url; product_name := input_product_name; model_name := input_model_name; user_application_name := input_user_application_name; buffers_length := input_buffers_length)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:481](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L481) · [nanomodbus.h:491](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L491)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_eaa752d188749f18).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_eaa752d188749f18).
 
 - [`net\modbus\nmbs_read_discrete_inputs`](../../docs/core_catalog/bindings/net.lm2#L22310)
 
-  Send a FC 02 (0x02) Read Discrete Inputs request
+  Отправьте запрос FC 02 (0x02) Чтение дискретных входов
 
-  **Результат:** NMBS_ERROR_NONE if successful, other errors otherwise.
+  **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
   **Форма вызова:**
 
@@ -136,17 +135,17 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_read_discrete_inputs(nmbs := input_nmbs; address := input_address; quantity := input_quantity; inputs_out := input_inputs_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:362](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L362) · [nanomodbus.h:370](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L370)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_896bc9e7db416b69).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_896bc9e7db416b69).
 
 - [`net\modbus\nmbs_read_file_record`](../../docs/core_catalog/bindings/net.lm2#L22358)
 
-  Send a FC 20 (0x14) Read File Record
+  Отправьте FC 20 (0x14) Чтение record файла.
 
-  **Результат:** NMBS_ERROR_NONE if successful, other errors otherwise.
+  **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
   **Форма вызова:**
 
@@ -154,17 +153,17 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_read_file_record(nmbs := input_nmbs; file_number := input_file_number; record_number := input_record_number; registers := input_registers; count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:430](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L430) · [nanomodbus.h:439](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L439)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_9e0077755d086aae).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_9e0077755d086aae).
 
 - [`net\modbus\nmbs_read_holding_registers`](../../docs/core_catalog/bindings/net.lm2#L22328)
 
-  Send a FC 03 (0x03) Read Holding Registers request
+  Отправьте запрос FC 03 (0x03) на чтение регистров временного хранения.
 
-  **Результат:** NMBS_ERROR_NONE if successful, other errors otherwise.
+  **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
   **Форма вызова:**
 
@@ -172,17 +171,17 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_read_holding_registers(nmbs := input_nmbs; address := input_address; quantity := input_quantity; registers_out := input_registers_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:372](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L372) · [nanomodbus.h:380](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L380)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_3c2112b0822b51ca).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_3c2112b0822b51ca).
 
 - [`net\modbus\nmbs_read_input_registers`](../../docs/core_catalog/bindings/net.lm2#L22338)
 
-  Send a FC 04 (0x04) Read Input Registers request
+  Отправьте запрос FC 04 (0x04) на чтение входных регистров.
 
-  **Результат:** NMBS_ERROR_NONE if successful, other errors otherwise.
+  **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
   **Форма вызова:**
 
@@ -190,17 +189,17 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_read_input_registers(nmbs := input_nmbs; address := input_address; quantity := input_quantity; registers_out := input_registers_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:382](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L382) · [nanomodbus.h:390](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L390)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_8743e02e095efe8b).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_8743e02e095efe8b).
 
 - [`net\modbus\nmbs_read_write_registers`](../../docs/core_catalog/bindings/net.lm2#L22382)
 
-  Send a FC 23 (0x17) Read Write Multiple registers
+  Отправьте FC 23 (0x17) Чтение Запись нескольких регистров
 
-  **Результат:** NMBS_ERROR_NONE if successful, other errors otherwise.
+  **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
   **Форма вызова:**
 
@@ -208,17 +207,17 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_read_write_registers(nmbs := input_nmbs; read_address := input_read_address; read_quantity := input_read_quantity; registers_out := input_registers_out; write_address := input_write_address; write_quantity := input_write_quantity; registers := input_registers)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:454](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L454) · [nanomodbus.h:465](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L465)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_14ee930cb1545d43).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_14ee930cb1545d43).
 
 - [`net\modbus\nmbs_receive_raw_pdu_response`](../../docs/core_catalog/bindings/net.lm2#L22513)
 
-  Receive a raw response Modbus PDU.
+  Получите необработанный ответ Modbus PDU.
 
-  **Результат:** NMBS_ERROR_NONE if successful, other errors otherwise.
+  **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
   **Форма вызова:**
 
@@ -226,15 +225,15 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_receive_raw_pdu_response(nmbs := input_nmbs; data_out := input_data_out; data_out_len := input_data_out_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:531](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L531) · [nanomodbus.h:538](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L538)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_c6ee27c00e06ebbe).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_c6ee27c00e06ebbe).
 
 - [`net\modbus\nmbs_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L22172)
 
-  Set the request/response timeout. If the target instance is a server, sets the timeout of the nmbs_server_poll() function. If the target instance is a client, sets the response timeout after sending a request. In case of timeout, the called method will return NMBS_ERROR_TIMEOUT.
+  Установите timeout запроса/ответа. Если целевой instance является сервером, устанавливает timeout function nmbs_server_poll(). Если целевой instance является клиентом, устанавливает timeout ответа после отправки запроса. В случае timeout вызванный method вернет NMBS_ERROR_TIMEOUT.
 
   **Форма вызова:**
 
@@ -242,11 +241,11 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_set_read_timeout(nmbs := input_nmbs; timeout_ms := input_timeout_ms)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:278](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L278) · [nanomodbus.h:285](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L285)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_649c240b0b841837).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_649c240b0b841837).
 
 <a id="purpose-write"></a>
 ## Запись регистров и битов
@@ -260,9 +259,9 @@ Modbus обращается к битам и регистрам устройст
 
 - [`net\modbus\nmbs_send_raw_pdu`](../../docs/core_catalog/bindings/net.lm2#L22412)
 
-  Send a raw Modbus PDU. CRC on RTU will be calculated and sent by this function.
+  Отправка необработанного сигнала Modbus PDU. CRC on RTU будет рассчитана и отправлена этой function.
 
-  **Результат:** NMBS_ERROR_NONE if successful, other errors otherwise.
+  **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
   **Форма вызова:**
 
@@ -270,17 +269,17 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_send_raw_pdu(nmbs := input_nmbs; fc := input_fc; data := input_data; data_len := input_data_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:520](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L520) · [nanomodbus.h:529](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L529)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_0b3db436a56508fa).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_0b3db436a56508fa).
 
 - [`net\modbus\nmbs_write_file_record`](../../docs/core_catalog/bindings/net.lm2#L22257)
 
-  Send a FC 21 (0x15) Write File Record
+  Отправьте FC 21 (0x15) Запись файла.
 
-  **Результат:** NMBS_ERROR_NONE if successful, other errors otherwise.
+  **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
   **Форма вызова:**
 
@@ -288,17 +287,17 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_write_file_record(nmbs := input_nmbs; file_number := input_file_number; record_number := input_record_number; registers := input_registers; count := input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:442](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L442) · [nanomodbus.h:451](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L451)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_79551df3b5374d3f).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_79551df3b5374d3f).
 
 - [`net\modbus\nmbs_write_multiple_coils`](../../docs/core_catalog/bindings/net.lm2#L22237)
 
-  Send a FC 15 (0x0F) Write Multiple Coils
+  Отправьте FC 15 (0x0F) Запишите несколько катушек
 
-  **Результат:** NMBS_ERROR_NONE if successful, other errors otherwise.
+  **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
   **Форма вызова:**
 
@@ -306,17 +305,17 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_write_multiple_coils(nmbs := input_nmbs; address := input_address; quantity := input_quantity; coils := input_coils)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:410](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L410) · [nanomodbus.h:418](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L418)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_5869c1097fc90d25).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_5869c1097fc90d25).
 
 - [`net\modbus\nmbs_write_multiple_registers`](../../docs/core_catalog/bindings/net.lm2#L22275)
 
-  Send a FC 16 (0x10) Write Multiple Registers
+  Отправьте FC 16 (0x10) Запишите несколько регистров
 
-  **Результат:** NMBS_ERROR_NONE if successful, other errors otherwise.
+  **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
   **Форма вызова:**
 
@@ -324,17 +323,17 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_write_multiple_registers(nmbs := input_nmbs; address := input_address; quantity := input_quantity; registers := input_registers)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:420](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L420) · [nanomodbus.h:428](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L428)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_d598ed73619d0437).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_d598ed73619d0437).
 
 - [`net\modbus\nmbs_write_single_coil`](../../docs/core_catalog/bindings/net.lm2#L22203)
 
-  Send a FC 05 (0x05) Write Single Coil request
+  Отправьте FC 05 (0x05) запрос на запись одной катушки.
 
-  **Результат:** NMBS_ERROR_NONE if successful, other errors otherwise.
+  **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
   **Форма вызова:**
 
@@ -342,17 +341,17 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_write_single_coil(nmbs := input_nmbs; address := input_address; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:392](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L392) · [nanomodbus.h:399](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L399)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_429f92611ca5076b).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_429f92611ca5076b).
 
 - [`net\modbus\nmbs_write_single_register`](../../docs/core_catalog/bindings/net.lm2#L22219)
 
-  Send a FC 06 (0x06) Write Single Register request
+  Отправьте FC 06 (0x06) запрос на запись одного регистра.
 
-  **Результат:** NMBS_ERROR_NONE if successful, other errors otherwise.
+  **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
   **Форма вызова:**
 
@@ -360,11 +359,11 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_write_single_register(nmbs := input_nmbs; address := input_address; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:401](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L401) · [nanomodbus.h:408](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L408)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_9660b78995c131cb).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_9660b78995c131cb).
 
 <a id="purpose-connection"></a>
 ## Соединение, адресация и параметры
@@ -379,7 +378,7 @@ Modbus обращается к битам и регистрам устройст
 
 - [`net\modbus\nmbs_callbacks_create`](../../docs/core_catalog/bindings/net.lm2#L22567)
 
-  Create a new nmbs_callbacks struct.
+  Создайте новую структуру nmbs_callbacks.
 
   **Форма вызова:**
 
@@ -387,17 +386,17 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_callbacks_create(callbacks := input_callbacks)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:305](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L305) · [nanomodbus.h:308](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L308)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_63c99a8e5a69fb81).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_63c99a8e5a69fb81).
 
 - [`net\modbus\nmbs_client_create`](../../docs/core_catalog/bindings/net.lm2#L22187)
 
-  Create a new Modbus client.
+  Создайте нового клиента Modbus.
 
-  **Результат:** NMBS_ERROR_NONE if successful, NMBS_ERROR_INVALID_ARGUMENT otherwise.
+  **Результат:** NMBS_ERROR_NONE в случае успеха, NMBS_ERROR_INVALID_ARGUMENT в противном случае.
 
   **Форма вызова:**
 
@@ -405,15 +404,15 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_client_create(nmbs := input_nmbs; platform_conf := input_platform_conf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:338](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L338) · [nanomodbus.h:344](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L344)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_fa0c996e9eac46f4).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_fa0c996e9eac46f4).
 
 - [`net\modbus\nmbs_crc_calc`](../../docs/core_catalog/bindings/net.lm2#L22151)
 
-  Calculate the Modbus CRC of some data.
+  Рассчитайте Modbus CRC некоторых данных.
 
   **Форма вызова:**
 
@@ -421,15 +420,15 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_crc_calc(data := input_data; length := input_length; arg := input_arg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:541](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L541) · [nanomodbus.h:546](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L546)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_bce7824b23c58671).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_bce7824b23c58671).
 
 - [`net\modbus\nmbs_platform_conf_create`](../../docs/core_catalog/bindings/net.lm2#L22577)
 
-  Create a new nmbs_platform_conf struct.
+  Создайте новую структуру nmbs_platform_conf.
 
   **Форма вызова:**
 
@@ -437,17 +436,17 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_platform_conf_create(platform_conf := input_platform_conf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:293](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L293) · [nanomodbus.h:296](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L296)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_148e00fd8ed9464d).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_148e00fd8ed9464d).
 
 - [`net\modbus\nmbs_server_create`](../../docs/core_catalog/bindings/net.lm2#L22432)
 
-  Create a new Modbus server.
+  Создайте новый сервер Modbus.
 
-  **Результат:** NMBS_ERROR_NONE if successful, NMBS_ERROR_INVALID_ARGUMENT otherwise.
+  **Результат:** NMBS_ERROR_NONE в случае успеха, NMBS_ERROR_INVALID_ARGUMENT в противном случае.
 
   **Форма вызова:**
 
@@ -455,17 +454,17 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_server_create(nmbs := input_nmbs; address_rtu := input_address_rtu; platform_conf := input_platform_conf; callbacks := input_callbacks)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:310](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L310) · [nanomodbus.h:318](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L318)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_c00a582f5b2df6c3).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_c00a582f5b2df6c3).
 
 - [`net\modbus\nmbs_server_poll`](../../docs/core_catalog/bindings/net.lm2#L22591)
 
-  Handle incoming requests to the server. This function should be called in a loop in order to serve any incoming request. Its maximum duration, in case of no received request, is the value set with nmbs_set_read_timeout() (unless set to < 0).
+  Обрабатывать входящие запросы к серверу. Эту function следует вызывать в цикле, чтобы обработать любой входящий запрос. Его максимальная продолжительность, в случае отсутствия полученного запроса, равна значению, установленному с помощью nmbs_set_read_timeout() (если не установлено значение < 0).
 
-  **Результат:** NMBS_ERROR_NONE if successful, other errors otherwise.
+  **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
   **Форма вызова:**
 
@@ -473,15 +472,15 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_server_poll(nmbs := input_nmbs)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:321](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L321) · [nanomodbus.h:328](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L328)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_346021da5466ae43).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_346021da5466ae43).
 
 - [`net\modbus\nmbs_set_byte_timeout`](../../docs/core_catalog/bindings/net.lm2#L22163)
 
-  Set the timeout between the reception/transmission of two consecutive bytes.
+  Установите timeout между приемом/передачей двух последовательных byte.
 
   **Форма вызова:**
 
@@ -489,15 +488,15 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_set_byte_timeout(nmbs := input_nmbs; timeout_ms := input_timeout_ms)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:287](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L287) · [nanomodbus.h:291](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L291)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_e5d2ecb1ab826809).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_e5d2ecb1ab826809).
 
 - [`net\modbus\nmbs_set_callbacks_arg`](../../docs/core_catalog/bindings/net.lm2#L22489)
 
-  Set the pointer to user data argument passed to server request callbacks.
+  Установите pointer на argument пользовательских данных, передаваемый в callback запроса сервера.
 
   **Форма вызова:**
 
@@ -505,15 +504,15 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_set_callbacks_arg(nmbs := input_nmbs; arg := input_arg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:330](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L330) · [nanomodbus.h:334](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L334)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_ef6d0e3a2b01d6ec).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_ef6d0e3a2b01d6ec).
 
 - [`net\modbus\nmbs_set_destination_rtu_address`](../../docs/core_catalog/bindings/net.lm2#L22394)
 
-  Set the recipient server address of the next request on RTU transport.
+  Установите адрес сервера-получателя следующего запроса на транспорте RTU.
 
   **Форма вызова:**
 
@@ -521,15 +520,15 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_set_destination_rtu_address(nmbs := input_nmbs; address := input_address)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:346](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L346) · [nanomodbus.h:350](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L350)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_9843b2b70f975cfa).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_9843b2b70f975cfa).
 
 - [`net\modbus\nmbs_set_platform_arg`](../../docs/core_catalog/bindings/net.lm2#L22496)
 
-  Set the pointer to user data argument passed to platform functions.
+  Установите pointer на argument пользовательских данных, передаваемый function платформы.
 
   **Форма вызова:**
 
@@ -537,17 +536,17 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_set_platform_arg(nmbs := input_nmbs; arg := input_arg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:298](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L298) · [nanomodbus.h:302](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L302)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_c0fef3744b773109).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_c0fef3744b773109).
 
 - [`net\modbus\nmbs_strerror`](../../docs/core_catalog/bindings/net.lm2#L22136)
 
-  Convert a nmbs_error to string
+  Преобразование nmbs_error в string
 
-  **Результат:** string representation of the error
+  **Результат:** строковое представление ошибки
 
   **Форма вызова:**
 
@@ -555,11 +554,11 @@ Modbus обращается к битам и регистрам устройст
   net\modbus\nanomodbus\nmbs_strerror(error := input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nanomodbus.h:549](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L549) · [nanomodbus.h:554](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L554)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_3ba89788dff69a56).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_3ba89788dff69a56).
 
 <a id="example-capi_bce7824b23c58671"></a>
 ### Шаблон вызова: `net\modbus\nmbs_crc_calc`

@@ -1,0 +1,370 @@
+# systems:tinydir — справка по методам
+
+Закреплённая версия исходников: `1.2.6`. Лицензия: BSD-2-Clause.
+
+После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+
+<a id="method-capi_2585a83e8ccbd515"></a>
+## `tinydir_close`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `dir` | `tinydir_dir *` | Параметр исходного C-объявления. |
+
+```c
+__attribute__ ( ( unused ) ) static void tinydir_close ( tinydir_dir * dir )
+```
+
+**Native result:** `void`.
+
+**Фрагмент исходного примера:**
+
+```c
+		}
+		printf("\n");
+	}
+
+bail:
+	tinydir_close(&dir);
+	return 0;
+}
+```
+
+Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
+
+**Форма вызова:**
+
+```lm2
+os\path\tinydir\tinydir_close(dir := input_dir)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [tinydir.h:242](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L242) · [random_access_sample.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/random_access_sample.c#L32)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_e12a950a0a52ddda"></a>
+## `tinydir_file_open`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `file` | `tinydir_file *` | Параметр исходного C-объявления. |
+| `path` | `const char *` | Параметр исходного C-объявления. |
+
+```c
+__attribute__ ( ( unused ) ) static int tinydir_file_open ( tinydir_file * file , const char * path )
+```
+
+**Native result:** `int`.
+
+**Фрагмент исходного примера:**
+
+```c
+if (argc != 2)
+{
+	fprintf(stderr, "Usage: test filename\n");
+	return 1;
+}
+if (tinydir_file_open(&file, argv[1]) == -1)
+{
+	perror("Error opening file");
+	return 1;
+}
+printf("Path: %s\nName: %s\nExtension: %s\nIs dir? %s\nIs regular file? %s\n",
+	   file.path, file.name, file.extension,
+	   file.is_dir?"yes":"no", file.is_reg?"yes":"no");
+```
+
+Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
+
+**Форма вызова:**
+
+```lm2
+os\path\tinydir\tinydir_file_open(file := input_file; path := input_path)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [tinydir.h:254](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L254) · [file_open_sample.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/file_open_sample.c#L12)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_9bd6fd5a2929cd21"></a>
+## `tinydir_next`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `dir` | `tinydir_dir *` | Параметр исходного C-объявления. |
+
+```c
+__attribute__ ( ( unused ) ) static int tinydir_next ( tinydir_dir * dir )
+```
+
+**Native result:** `int`.
+
+**Фрагмент исходного примера:**
+
+```c
+		{
+			printf("/");
+		}
+		printf("\n");
+
+		if (tinydir_next(&dir) == -1)
+		{
+			perror("Error getting next file");
+			goto bail;
+		}
+	}
+
+bail:
+```
+
+Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
+
+**Форма вызова:**
+
+```lm2
+os\path\tinydir\tinydir_next(dir := input_dir)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [tinydir.h:245](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L245) · [iterate_sample.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/iterate_sample.c#L29)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_a1cfc64ca51a6dae"></a>
+## `tinydir_open`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `dir` | `tinydir_dir *` | Параметр исходного C-объявления. |
+| `path` | `const char *` | Параметр исходного C-объявления. |
+
+```c
+__attribute__ ( ( unused ) ) static int tinydir_open ( tinydir_dir * dir , const char * path )
+```
+
+декларации
+
+**Native result:** `int`.
+
+**Фрагмент исходного примера:**
+
+```c
+#include <tinydir.h>
+
+int main(void)
+{
+	tinydir_dir dir;
+	if (tinydir_open(&dir, ".") == -1)
+	{
+		perror("Error opening file");
+		goto bail;
+	}
+
+	while (dir.has_next)
+	{
+```
+
+Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
+
+**Форма вызова:**
+
+```lm2
+os\path\tinydir\tinydir_open(dir := input_dir; path := input_path)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [tinydir.h:235](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L235) · [tinydir.h:238](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L238) · [iterate_sample.c:7](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/iterate_sample.c#L7)
+
+
+<a id="method-capi_01d45144eb37c616"></a>
+## `tinydir_open_sorted`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `dir` | `tinydir_dir *` | Параметр исходного C-объявления. |
+| `path` | `const char *` | Параметр исходного C-объявления. |
+
+```c
+__attribute__ ( ( unused ) ) static int tinydir_open_sorted ( tinydir_dir * dir , const char * path )
+```
+
+**Native result:** `int`.
+
+**Фрагмент исходного примера:**
+
+```c
+
+int main(int argc, char *argv[])
+{
+	tinydir_dir dir;
+	size_t i;
+	if (tinydir_open_sorted(&dir, argc >= 2 ? argv[1] : ".") == -1)
+	{
+		perror("Error opening file");
+		goto bail;
+	}
+
+	for (i = 0; i < dir.n_files; i++)
+	{
+```
+
+Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
+
+**Форма вызова:**
+
+```lm2
+os\path\tinydir\tinydir_open_sorted(dir := input_dir; path := input_path)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [tinydir.h:240](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L240) · [random_access_sample.c:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/random_access_sample.c#L8)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_816347a61128c803"></a>
+## `tinydir_open_subdir_n`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `dir` | `tinydir_dir *` | Параметр исходного C-объявления. |
+| `i` | `size_t` | Параметр исходного C-объявления. |
+
+```c
+__attribute__ ( ( unused ) ) static int tinydir_open_subdir_n ( tinydir_dir * dir , size_t i )
+```
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+os\path\tinydir\tinydir_open_subdir_n(dir := input_dir; i := input_i)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [tinydir.h:251](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L251)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_9bd92f3e865d3c91"></a>
+## `tinydir_readfile`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `dir` | `const tinydir_dir *` | Параметр исходного C-объявления. |
+| `file` | `tinydir_file *` | Параметр исходного C-объявления. |
+
+```c
+__attribute__ ( ( unused ) ) static int tinydir_readfile ( const tinydir_dir * dir , tinydir_file * file )
+```
+
+**Native result:** `int`.
+
+**Фрагмент исходного примера:**
+
+```c
+}
+
+while (dir.has_next)
+{
+	tinydir_file file;
+	if (tinydir_readfile(&dir, &file) == -1)
+	{
+		perror("Error getting file");
+		goto bail;
+	}
+
+	printf("%s", file.name);
+	if (file.is_dir)
+```
+
+Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
+
+**Форма вызова:**
+
+```lm2
+os\path\tinydir\tinydir_readfile(dir := input_dir; file := input_file)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [tinydir.h:247](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L247) · [iterate_sample.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/iterate_sample.c#L16)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_07a7326bf829b13b"></a>
+## `tinydir_readfile_n`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `dir` | `const tinydir_dir *` | Параметр исходного C-объявления. |
+| `file` | `tinydir_file *` | Параметр исходного C-объявления. |
+| `i` | `size_t` | Параметр исходного C-объявления. |
+
+```c
+__attribute__ ( ( unused ) ) static int tinydir_readfile_n ( const tinydir_dir * dir , tinydir_file * file , size_t i )
+```
+
+**Native result:** `int`.
+
+**Фрагмент исходного примера:**
+
+```c
+}
+
+for (i = 0; i < dir.n_files; i++)
+{
+	tinydir_file file;
+	if (tinydir_readfile_n(&dir, &file, i) == -1)
+	{
+		perror("Error getting file");
+		goto bail;
+	}
+
+	printf("%s", file.name);
+	if (file.is_dir)
+```
+
+Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
+
+**Форма вызова:**
+
+```lm2
+os\path\tinydir\tinydir_readfile_n(dir := input_dir; file := input_file; i := input_i)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [tinydir.h:249](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L249) · [random_access_sample.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/random_access_sample.c#L17)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.

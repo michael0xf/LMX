@@ -1,0 +1,120 @@
+# documents:yxml — справка по методам
+
+Закреплённая версия исходников: `66507906673b`. Лицензия: MIT.
+
+После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+
+<a id="method-capi_23a6863cfadd7c26"></a>
+## `yxml_eof`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `arg1` | `yxml_t *` | Параметр исходного C-объявления. |
+
+```c
+yxml_ret_t yxml_eof ( yxml_t * )
+```
+
+Может вызываться после того, как в yxml_parse() был передан последний символ. Возвращает YXML_OK, если документ XML действителен, и YXML_EEOF в противном случае. Использование этой function на самом деле не обязательно, но ее можно использовать для обнаружения документов, которые заканчиваются неправильно. В частности, возвращается ошибка, когда документ XML не содержит (полный) корневой элемент или когда документ заканчивается в комментарии или инструкции обработки.
+
+**Native result:** `yxml_ret_t`.
+
+**Форма вызова:**
+
+```lm2
+document\markup\yxml\yxml_eof(arg1 := input_arg1)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [yxml.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L137) · [yxml.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L143)
+
+
+<a id="method-capi_9ebfdf3b6695c6fa"></a>
+## `yxml_init`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `arg1` | `yxml_t *` | Параметр исходного C-объявления. |
+| `arg2` | `void *` | Параметр исходного C-объявления. |
+| `arg3` | `size_t` | Параметр исходного C-объявления. |
+
+```c
+void yxml_init ( yxml_t * , void * , size_t )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+document\markup\yxml\yxml_init(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [yxml.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L131)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_97192bcdb93d77e2"></a>
+## `yxml_parse`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `arg1` | `yxml_t *` | Параметр исходного C-объявления. |
+| `arg2` | `int` | Параметр исходного C-объявления. |
+
+```c
+yxml_ret_t yxml_parse ( yxml_t * , int )
+```
+
+**Native result:** `yxml_ret_t`.
+
+**Форма вызова:**
+
+```lm2
+document\markup\yxml\yxml_parse(arg1 := input_arg1; arg2 := input_arg2)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [yxml.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L134)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_0a12629201f8dfec"></a>
+## `yxml_symlen`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `x` | `yxml_t *` | Параметр исходного C-объявления. |
+| `s` | `const char *` | Параметр исходного C-объявления. |
+
+```c
+static inline size_t yxml_symlen ( yxml_t * x , const char * s )
+```
+
+Возвращает длину имени элемента (x->elem), имени атрибута (x->attr) или имени PI (x->pi). Эту function следует использовать только непосредственно после того, как token YXML_ELEMSTART, YXML_ATTRSTART  или YXML_PISTART (соответственно) были возвращены function yxml_parse(), вызов ее в любое другое время может не дать правильных результатов. Эту function также не следует использовать для string, отличных от x->elem, x->attr или x->pi.
+
+**Native result:** `size_t`.
+
+**Форма вызова:**
+
+```lm2
+document\markup\yxml\yxml_symlen(x := input_x; s := input_s)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [yxml.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L150) · [yxml.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L156)

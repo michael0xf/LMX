@@ -1,0 +1,299 @@
+# netsurf_extra:libnsbmp — справка по методам
+
+Закреплённая версия исходников: `0.1.7`. Лицензия: MIT.
+
+После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+
+<a id="method-capi_8759baff11e227d5"></a>
+## `bmp_analyse`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `bmp` | `bmp_image *` | образ BMP для анализа. |
+| `size` | `size_t` | Размер данных в cdata. |
+| `data` | `uint8_t *` | Исходные данные растрового изображения. |
+
+```c
+bmp_result bmp_analyse ( bmp_image * bmp , size_t size , uint8_t * data )
+```
+
+Проанализируйте BMP перед декодированием.
+
+Это позволит отсканировать предоставленные данные и выполнить проверку, чтобы убедиться, что данные являются допустимыми BMP, и подготовит structure растрового изображения, готовую к декодированию.
+
+Эту function необходимо вызвать и вернуть BMP_OK перед bmp_decode(), поскольку она подготавливает внутреннее состояние bmp для процесса декодирования.
+
+экспортированный интерфейс, описанный в libnsbmp.h
+
+**Результат:** BMP_OK в случае успеха или error code в случае сбоя.
+
+**Форма вызова:**
+
+```lm2
+image\libnsbmp\bmp_analyse(bmp := input_bmp; size := input_size; data := input_data)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [libnsbmp.c:1238](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1238) · [libnsbmp.h:161](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L161) · [libnsbmp.h:175](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L175)
+
+
+<a id="method-capi_34ba4595c35d5d30"></a>
+## `bmp_create`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `bmp` | `bmp_image *` | Растровое изображение для инициализации |
+| `callbacks` | `bmp_bitmap_callback_vt *` | callback, которые библиотека будет вызывать при операциях. |
+
+```c
+bmp_result bmp_create ( bmp_image * bmp , bmp_bitmap_callback_vt * callbacks )
+```
+
+Инициализирует растровое изображение, готовое к его анализу.
+
+экспортированный интерфейс, описанный в libnsbmp.h
+
+**Результат:** BMP_OK в случае успеха или соответствующий error code.
+
+**Форма вызова:**
+
+```lm2
+image\libnsbmp\bmp_create(bmp := input_bmp; callbacks := input_callbacks)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [libnsbmp.c:1213](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1213) · [libnsbmp.h:142](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L142) · [libnsbmp.h:149](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L149)
+
+
+<a id="method-capi_61e3e1c3a25bfd45"></a>
+## `bmp_decode`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `bmp` | `bmp_image *` | образ BMP для декодирования |
+
+```c
+bmp_result bmp_decode ( bmp_image * bmp )
+```
+
+Раскодируйте BMP
+
+Эта function декодирует данные BMP так, что bmp->bitmap является допустимым изображением. Состояние bmp->decoded при выходе устанавливается на TRUE, так что можно легко определить, какие BMP находятся в полностью декодированном состоянии.
+
+экспортированный интерфейс, описанный в libnsbmp.h
+
+**Результат:** BMP_OK об успехе
+
+**Форма вызова:**
+
+```lm2
+image\libnsbmp\bmp_decode(bmp := input_bmp)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [libnsbmp.c:1275](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1275) · [libnsbmp.h:192](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L192) · [libnsbmp.h:202](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L202)
+
+
+<a id="method-capi_a70ae5a64bd1bfb3"></a>
+## `bmp_decode_trans`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `bmp` | `bmp_image *` | образ BMP для декодирования |
+| `transparent_colour` | `uint32_t` | Параметр исходного C-объявления. |
+
+```c
+bmp_result bmp_decode_trans ( bmp_image * bmp , uint32_t transparent_colour )
+```
+
+Декодируйте BMP с помощью "limited transparency".
+
+Растровые изображения не имеют встроенной поддержки прозрачности.  Однако существует "trick", который используется в некоторых случаях, когда первый пиксель растрового изображения становится "transparency index".  Приложение декодирования может заменить этот index любым цветом фона, который оно выберет, чтобы создать иллюзию прозрачности.
+
+Когда использовать прозрачность, остается на усмотрение приложения декодирования.
+
+экспортированный интерфейс, описанный в libnsbmp.h
+
+**Результат:** BMP_OK об успехе
+
+**Форма вызова:**
+
+```lm2
+image\libnsbmp\bmp_decode_trans(bmp := input_bmp; transparent_colour := input_transparent_colour)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [libnsbmp.c:1342](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1342) · [libnsbmp.h:204](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L204) · [libnsbmp.h:220](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L220)
+
+
+<a id="method-capi_ddb85dd0680666f7"></a>
+## `bmp_finalise`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `bmp` | `bmp_image *` | образ BMP для завершения. |
+
+```c
+void bmp_finalise ( bmp_image * bmp )
+```
+
+Завершите BMP перед уничтожением.
+
+экспортированный интерфейс, описанный в libnsbmp.h
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+image\libnsbmp\bmp_finalise(bmp := input_bmp)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [libnsbmp.c:1377](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1377) · [libnsbmp.h:234](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L234) · [libnsbmp.h:239](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L239)
+
+
+<a id="method-capi_2baf7620b7ee73b3"></a>
+## `ico_analyse`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ico` | `ico_collection *` | изображение ICO для анализа |
+| `size` | `size_t` | Размер данных в cdata. |
+| `data` | `uint8_t *` | Исходные данные растрового изображения. |
+
+```c
+bmp_result ico_analyse ( ico_collection * ico , size_t size , uint8_t * data )
+```
+
+Проанализируйте ICO перед декодированием.
+
+Эта function просканирует предоставленные данные и выполнит проверку, чтобы убедиться, что данные являются действительными ICO.
+
+Эту function необходимо вызывать до ico_find().
+
+экспортированный интерфейс, описанный в libnsbmp.h
+
+**Результат:** BMP_OK об успехе
+
+**Форма вызова:**
+
+```lm2
+image\libnsbmp\ico_analyse(ico := input_ico; size := input_size; data := input_data)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [libnsbmp.c:1260](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1260) · [libnsbmp.h:177](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L177) · [libnsbmp.h:190](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L190)
+
+
+<a id="method-capi_f46fc262fa2a4665"></a>
+## `ico_collection_create`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ico` | `ico_collection *` | Параметр исходного C-объявления. |
+| `callbacks` | `bmp_bitmap_callback_vt *` | callback, которые библиотека будет вызывать при операциях. |
+
+```c
+bmp_result ico_collection_create ( ico_collection * ico , bmp_bitmap_callback_vt * callbacks )
+```
+
+Инициализирует значок, готовый к анализу значка
+
+экспортированный интерфейс, описанный в libnsbmp.h
+
+**Результат:** BMP_OK в случае успеха или соответствующий error code.
+
+**Форма вызова:**
+
+```lm2
+image\libnsbmp\ico_collection_create(ico := input_ico; callbacks := input_callbacks)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [libnsbmp.c:1225](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1225) · [libnsbmp.h:151](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L151) · [libnsbmp.h:158](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L158)
+
+
+<a id="method-capi_84657458d9a27d69"></a>
+## `ico_finalise`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ico` | `ico_collection *` | образ ICO для завершения, |
+
+```c
+void ico_finalise ( ico_collection * ico )
+```
+
+Завершите ICO перед уничтожением.
+
+экспортированный интерфейс, описанный в libnsbmp.h
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+image\libnsbmp\ico_finalise(ico := input_ico)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [libnsbmp.c:1389](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1389) · [libnsbmp.h:241](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L241) · [libnsbmp.h:246](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L246)
+
+
+<a id="method-capi_f7586062245cbde5"></a>
+## `ico_find`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ico` | `ico_collection *` | коллекция ICO для изучения |
+| `width` | `uint16_t` | предпочтительная ширина (0 для использования ширины заголовка ICO) |
+| `height` | `uint16_t` | предпочтительная высота (0 для использования высоты заголовка ICO) |
+
+```c
+bmp_image * ico_find ( ico_collection * ico , uint16_t width , uint16_t height )
+```
+
+Находит ближайший BMP в коллекции ICO.
+
+Эта function находит BMP с размерами, максимально близкими к указанному набору, среди изображений в коллекции.
+
+экспортированный интерфейс, описанный в libnsbmp.h
+
+**Native result:** `bmp_image *`.
+
+**Форма вызова:**
+
+```lm2
+image\libnsbmp\ico_find(ico := input_ico; width := input_width; height := input_height)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [libnsbmp.c:1351](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1351) · [libnsbmp.h:222](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L222) · [libnsbmp.h:232](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L232)

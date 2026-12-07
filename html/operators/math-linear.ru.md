@@ -110,7 +110,7 @@ MatrixProduct:
 
 - [`math\linear\luminance`](../../docs/core_catalog/bindings/math.lm2#L13016)
 
-  averages the color channels into one value
+  усредняет цветовые каналы в одно значение
 
   **Форма вызова:**
 
@@ -118,15 +118,15 @@ MatrixProduct:
   math\linear\cglm\luminance(rgb := input_rgb)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [color.h:14](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/color.h#L14) · [color.h:21](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/color.h#L21)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_16b5adbc4650f446).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_16b5adbc4650f446).
 
 - [`math\linear\glms_luminance`](../../docs/core_catalog/bindings/math.lm2#L13964)
 
-  averages the color channels into one value
+  усредняет цветовые каналы в одно значение
 
   **Форма вызова:**
 
@@ -134,11 +134,11 @@ MatrixProduct:
   math\linear\cglm\glms_luminance(rgb := input_rgb)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [color.h:16](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/color.h#L16) · [color.h:23](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/color.h#L23)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a1674b50997c9926).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a1674b50997c9926).
 
 <a id="purpose-utilities"></a>
 ## Числовые преобразования и сравнения
@@ -152,7 +152,7 @@ MatrixProduct:
 
 - [`math\linear\arch_print`](../../docs/core_catalog/bindings/math.lm2#L9499)
 
-  prints current SIMD path in general
+  печатает текущий путь SIMD в целом
 
   **Форма вызова:**
 
@@ -160,15 +160,15 @@ MatrixProduct:
   math\linear\cglm\arch_print(ostream := input_ostream)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [io.h:75](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/io.h#L75) · [io.h:82](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/io.h#L82)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4369e74c7573a9c1).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4369e74c7573a9c1).
 
 - [`math\linear\arch_print_name`](../../docs/core_catalog/bindings/math.lm2#L9505)
 
-  prints current SIMD path in general
+  печатает текущий путь SIMD в целом
 
   **Форма вызова:**
 
@@ -176,15 +176,15 @@ MatrixProduct:
   math\linear\cglm\arch_print_name(ostream := input_ostream)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [io.h:105](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/io.h#L105) · [io.h:112](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/io.h#L112)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7ea3957ebcddba47).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7ea3957ebcddba47).
 
 - [`math\linear\clamp`](../../docs/core_catalog/bindings/math.lm2#L16673)
 
-  clamp a number between min and max
+  зафиксировать число между минимумом и максимумом
 
   **Форма вызова:**
 
@@ -192,15 +192,15 @@ MatrixProduct:
   math\linear\cglm\clamp(val := input_val; minVal := input_minVal; maxVal := input_maxVal)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:182](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L182) · [util.h:191](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L191)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6b9c75118d6b4929).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6b9c75118d6b4929).
 
 - [`math\linear\clamp_zo`](../../docs/core_catalog/bindings/math.lm2#L16653)
 
-  clamp a number to zero and one
+  закрепить число до нуля и единицы
 
   **Форма вызова:**
 
@@ -208,15 +208,15 @@ MatrixProduct:
   math\linear\cglm\clamp_zo(val := input_val)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:195](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L195) · [util.h:202](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L202)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_eb5cb30a5258e6fa).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_eb5cb30a5258e6fa).
 
 - [`math\linear\deg`](../../docs/core_catalog/bindings/math.lm2#L16224)
 
-  convert radians to degree
+  перевести радианы в градусы
 
   **Форма вызова:**
 
@@ -224,15 +224,15 @@ MatrixProduct:
   math\linear\cglm\deg(rad := input_rad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L78) · [util.h:85](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L85)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aa2c1a7627ff263c).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_aa2c1a7627ff263c).
 
 - [`math\linear\eq`](../../docs/core_catalog/bindings/math.lm2#L15748)
 
-  check if two float equal with using EPSILON
+  проверьте, равны ли два float с помощью EPSILON
 
   **Форма вызова:**
 
@@ -240,17 +240,17 @@ MatrixProduct:
   math\linear\cglm\eq(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:315](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L315) · [util.h:323](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L323)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ea397df27d00e438).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ea397df27d00e438).
 
 - [`math\linear\imax`](../../docs/core_catalog/bindings/math.lm2#L16749)
 
-  find maximum of given two values
+  найти максимум из заданных двух значений
 
-  **Результат:** largest of the two values
+  **Результат:** наибольшее из двух значений
 
   **Форма вызова:**
 
@@ -258,17 +258,17 @@ MatrixProduct:
   math\linear\cglm\imax(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:166](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L166) · [util.h:176](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L176)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3041c9f6ae823a45).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3041c9f6ae823a45).
 
 - [`math\linear\imin`](../../docs/core_catalog/bindings/math.lm2#L16757)
 
-  find minimum of given two values
+  найти минимум из заданных двух значений
 
-  **Результат:** smallest of the two values
+  **Результат:** наименьшее из двух значений
 
   **Форма вызова:**
 
@@ -276,15 +276,15 @@ MatrixProduct:
   math\linear\cglm\imin(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:150](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L150) · [util.h:160](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L160)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c08bf4a226025e09).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c08bf4a226025e09).
 
 - [`math\linear\make_deg`](../../docs/core_catalog/bindings/math.lm2#L27823)
 
-  convert existing radians to degree. this will override radians value
+  преобразовать существующие радианы в градусы. это переопределит значение радиан
 
   **Форма вызова:**
 
@@ -292,15 +292,15 @@ MatrixProduct:
   math\linear\cglm\make_deg(rad := input_rad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:100](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L100) · [util.h:107](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L107)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1e365e07fc78c2c1).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1e365e07fc78c2c1).
 
 - [`math\linear\make_rad`](../../docs/core_catalog/bindings/math.lm2#L27814)
 
-  convert existing degree to radians. this will override degrees value
+  преобразовать существующие степени в радианы. это переопределит значение градусов
 
   **Форма вызова:**
 
@@ -308,15 +308,15 @@ MatrixProduct:
   math\linear\cglm\make_rad(deg := input_deg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:89](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L89) · [util.h:96](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L96)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d35a809b957ef7b7).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d35a809b957ef7b7).
 
 - [`math\linear\max`](../../docs/core_catalog/bindings/math.lm2#L15729)
 
-  find maximum of given two values
+  найти максимум из заданных двух значений
 
   **Форма вызова:**
 
@@ -324,15 +324,15 @@ MatrixProduct:
   math\linear\cglm\max(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:136](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L136) · [util.h:144](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L144)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4655a1a723e649f8).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4655a1a723e649f8).
 
 - [`math\linear\min`](../../docs/core_catalog/bindings/math.lm2#L15736)
 
-  find minimum of given two values
+  найти минимум из заданных двух значений
 
   **Форма вызова:**
 
@@ -340,15 +340,15 @@ MatrixProduct:
   math\linear\cglm\min(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:122](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L122) · [util.h:130](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L130)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ba1f1e5c7bb04976).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ba1f1e5c7bb04976).
 
 - [`math\linear\percent`](../../docs/core_catalog/bindings/math.lm2#L16011)
 
-  percentage of current value between start and end value
+  процент текущего значения между начальным и конечным значением
 
   **Форма вызова:**
 
@@ -356,15 +356,15 @@ MatrixProduct:
   math\linear\cglm\percent(from := input_from; to := input_to; current := input_current)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:327](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L327) · [util.h:338](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L338)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_db998023a8d4af9b).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_db998023a8d4af9b).
 
 - [`math\linear\percentc`](../../docs/core_catalog/bindings/math.lm2#L16019)
 
-  clamped percentage of current value between start and end value
+  фиксированный процент текущего значения между начальным и конечным значением
 
   **Форма вызова:**
 
@@ -372,15 +372,15 @@ MatrixProduct:
   math\linear\cglm\percentc(from := input_from; to := input_to; current := input_current)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:347](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L347) · [util.h:356](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L356)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b3c8f7775dde7b04).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b3c8f7775dde7b04).
 
 - [`math\linear\pow2`](../../docs/core_catalog/bindings/math.lm2#L16720)
 
-  multiplies given parameter with itself = x * x or powf(x, 2)
+  умножает заданный parameter на самого себя = x * x или powf(x, 2)
 
   **Форма вызова:**
 
@@ -388,15 +388,15 @@ MatrixProduct:
   math\linear\cglm\pow2(x := input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:111](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L111) · [util.h:118](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L118)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_79a6696ba8eccf8f).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_79a6696ba8eccf8f).
 
 - [`math\linear\rad`](../../docs/core_catalog/bindings/math.lm2#L15913)
 
-  convert degree to radians
+  перевести градусы в радианы
 
   **Форма вызова:**
 
@@ -404,15 +404,15 @@ MatrixProduct:
   math\linear\cglm\rad(deg := input_deg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:67](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L67) · [util.h:74](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L74)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c92b1e964bf1b08f).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c92b1e964bf1b08f).
 
 - [`math\linear\sign`](../../docs/core_catalog/bindings/math.lm2#L16767)
 
-  get sign of 32 bit integer as +1, -1, 0
+  получить знак битового integer 32 как +1, -1, 0
 
   **Форма вызова:**
 
@@ -420,15 +420,15 @@ MatrixProduct:
   math\linear\cglm\sign(val := input_val)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L41) · [util.h:50](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L50)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e6a42943e1541c55).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e6a42943e1541c55).
 
 - [`math\linear\signf`](../../docs/core_catalog/bindings/math.lm2#L16659)
 
-  get sign of 32 bit float as +1, -1, 0
+  получить знак bit 32 float как +1, -1, 0
 
   **Форма вызова:**
 
@@ -436,17 +436,17 @@ MatrixProduct:
   math\linear\cglm\signf(val := input_val)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:54](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L54) · [util.h:63](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L63)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f804af333bd69550).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f804af333bd69550).
 
 - [`math\linear\step`](../../docs/core_catalog/bindings/math.lm2#L15940)
 
-  threshold function
+  пороговая function
 
-  **Результат:** returns 0.0 if x < edge, else 1.0
+  **Результат:** возвращает 0.0, если x < ребро, иначе 1.0
 
   **Форма вызова:**
 
@@ -454,15 +454,15 @@ MatrixProduct:
   math\linear\cglm\step(edge := input_edge; x := input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:236](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L236) · [util.h:245](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L245)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6e36f5d7584ee4b2).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6e36f5d7584ee4b2).
 
 - [`math\linear\swapf`](../../docs/core_catalog/bindings/math.lm2#L9517)
 
-  swap two float values
+  поменять местами два значения float
 
   **Форма вызова:**
 
@@ -470,15 +470,15 @@ MatrixProduct:
   math\linear\cglm\swapf(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:360](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L360) · [util.h:368](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L368)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_271834d97495eeef).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_271834d97495eeef).
 
 - [`math\linear\print_fix16_t`](../../docs/core_catalog/bindings/math.lm2#L31026)
 
-  All print_*() functions have interface similar to fprintf().
+  Все function print_*() имеют интерфейс, аналогичный fprintf().
 
   **Форма вызова:**
 
@@ -486,11 +486,11 @@ MatrixProduct:
   math\linear\libfixmatrix\print_fix16_t(stream := input_stream; value := input_value; width := input_width; decimals := input_decimals)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixstring.h:13](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixstring.h#L13) · [fixstring.h:15](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixstring.h#L15)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_53fa2f5972d1b2e0).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_53fa2f5972d1b2e0).
 
 - [`math\linear\print_mf16`](../../docs/core_catalog/bindings/math.lm2#L31037)
 
@@ -500,11 +500,11 @@ MatrixProduct:
   math\linear\libfixmatrix\print_mf16(stream := input_stream; matrix := input_matrix)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixstring.h:16](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixstring.h#L16)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_a489ae06ca7ad3c9).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_a489ae06ca7ad3c9).
 
 - [`math\linear\print_qf16`](../../docs/core_catalog/bindings/math.lm2#L31048)
 
@@ -514,11 +514,11 @@ MatrixProduct:
   math\linear\libfixmatrix\print_qf16(stream := input_stream; quat := input_quat)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixstring.h:17](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixstring.h#L17)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_2025b4c3e6e2cbd4).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_2025b4c3e6e2cbd4).
 
 - [`math\linear\print_v2d`](../../docs/core_catalog/bindings/math.lm2#L31059)
 
@@ -528,11 +528,11 @@ MatrixProduct:
   math\linear\libfixmatrix\print_v2d(stream := input_stream; vector := input_vector)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixstring.h:19](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixstring.h#L19)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_c621a06c648f2082).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_c621a06c648f2082).
 
 - [`math\linear\print_v3d`](../../docs/core_catalog/bindings/math.lm2#L31070)
 
@@ -542,10 +542,10 @@ MatrixProduct:
   math\linear\libfixmatrix\print_v3d(stream := input_stream; vector := input_vector)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [fixstring.h:18](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixstring.h#L18)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_e8fd47bd9eae80d1).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_e8fd47bd9eae80d1).
 
 [Все группы операторов](../operators.ru.md)

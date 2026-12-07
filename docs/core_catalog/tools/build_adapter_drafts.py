@@ -30,7 +30,8 @@ INPUT_PATHS = (Path(__file__).resolve(), Path(catalog.__file__).resolve(),
                Path(census.__file__).resolve(), TYPES_DIR / "c_abi_types.py",
                Path(__file__).resolve().with_name("signature_callbacks.py"),
                Path(native_bindings.__file__).resolve(),
-               Path(__file__).resolve().with_name("method_help.py"))
+               Path(__file__).resolve().with_name("method_help.py"),
+               Path(__file__).resolve().parents[1] / "bindings/method_help.ru.json")
 IMPORTED_INPUT_HASHES = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in INPUT_PATHS}
 
 FORMAT = "lmx.typed-adapter-plans.v1"

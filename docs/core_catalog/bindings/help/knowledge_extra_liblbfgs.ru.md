@@ -1,0 +1,155 @@
+# knowledge_extra:liblbfgs — справка по методам
+
+Закреплённая версия исходников: `1.10.0 snapshot`. Лицензия: MIT.
+
+После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+
+<a id="method-capi_3269b6dba5e31cab"></a>
+## `lbfgs`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `n` | `int` | Количество переменных. |
+| `x` | `lbfgsfloatval_t *` | array переменных. Клиентская программа может устанавливать значения по умолчанию для оптимизации и получать результат оптимизации через этот array. Этот array должен быть выделен function ::lbfgs_malloc для libLBFGS, построенного с включенной процедурой оптимизации SSE/SSE2 . Библиотека, созданная без SSE/SSE2 optimization, не имеет такого требования. |
+| `ptr_fx` | `lbfgsfloatval_t *` | pointer на переменную, которая получает конечное значение целевой function для переменных. Для этого argument можно установить значение `NULL`, если конечное значение целевой function не требуется. |
+| `proc_evaluate` | `lbfgs_evaluate_t` | callback для предоставления оценок function и градиента с учетом текущих значений переменных. Клиентская программа должна реализовать callback, совместимую с \ref lbfgs_evaluate_t, и передать pointer на callback. |
+| `proc_progress` | `lbfgs_progress_t` | callback для получения прогресса (количества итераций, текущего значения целевой function) процесса минимизации. Для этого argument можно установить значение `NULL`, если отчет о ходе выполнения не нужен. |
+| `instance` | `void *` | Пользовательские данные для клиентской программы. callback получат значение этого argument. |
+| `param` | `lbfgs_parameter_t *` | pointer на structure, представляющую parameter для оптимизации L-BFGS. Клиентская программа может установить для этого parameter значение `NULL`, чтобы использовать parameter по умолчанию. Вызовите function lbfgs_parameter_init(), чтобы заполнить structure значениями по умолчанию. |
+
+```c
+int lbfgs ( int n , lbfgsfloatval_t * x , lbfgsfloatval_t * ptr_fx , lbfgs_evaluate_t proc_evaluate , lbfgs_progress_t proc_progress , void * instance , lbfgs_parameter_t * param )
+```
+
+Запустите оптимизацию L-BFGS.
+
+**Результат:** int status code. Эта function возвращает ноль, если процесс минимизации завершается без ошибки. Ненулевое значение указывает на ошибку.
+
+**Форма вызова:**
+
+```lm2
+math\optimize\liblbfgs\lbfgs(n := input_n; x := input_x; ptr_fx := input_ptr_fx; proc_evaluate := input_proc_evaluate; proc_progress := input_proc_progress; instance := input_instance; param := input_param)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [lbfgs.h:440](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L440) · [lbfgs.h:477](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L477)
+
+
+<a id="method-capi_1dc3cc24d811870c"></a>
+## `lbfgs_free`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `x` | `lbfgsfloatval_t *` | array переменных, выделенный function ::lbfgs_malloc. |
+
+```c
+void lbfgs_free ( lbfgsfloatval_t * x )
+```
+
+Освободите array переменных.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+math\optimize\liblbfgs\lbfgs_free(x := input_x)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [lbfgs.h:510](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L510) · [lbfgs.h:516](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L516)
+
+
+<a id="method-capi_8e3faacc08ad183c"></a>
+## `lbfgs_malloc`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `n` | `int` | Количество переменных. |
+
+```c
+lbfgsfloatval_t * lbfgs_malloc ( int n )
+```
+
+Выделите array для переменных.
+
+Эта function выделяет array переменных для удобства function ::lbfgs; function требует array переменных, когда libLBFGS собирается с помощью процедур оптимизации SSE/SSE2 . Пользователю не обязательно использовать эту function для libLBFGS, созданного без оптимизации SSE/SSE2
+.
+
+**Native result:** `lbfgsfloatval_t *`.
+
+**Форма вызова:**
+
+```lm2
+math\optimize\liblbfgs\lbfgs_malloc(n := input_n)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [lbfgs.h:497](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L497) · [lbfgs.h:508](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L508)
+
+
+<a id="method-capi_e3835af35a545eca"></a>
+## `lbfgs_parameter_init`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `param` | `lbfgs_parameter_t *` | pointer на structure parameter. |
+
+```c
+void lbfgs_parameter_init ( lbfgs_parameter_t * param )
+```
+
+Инициализируйте parameter L-BFGS значениями по умолчанию.
+
+Вызовите эту function, чтобы заполнить structure parameter значениями по умолчанию и при необходимости перезаписать значения parameter.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+math\optimize\liblbfgs\lbfgs_parameter_init(param := input_param)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [lbfgs.h:487](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L487) · [lbfgs.h:495](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L495)
+
+
+<a id="method-capi_e8f10d24b8998dfb"></a>
+## `lbfgs_strerror`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `err` | `int` | Значение, возвращаемое функцией lbfgs(). |
+
+```c
+const char * lbfgs_strerror ( int err )
+```
+
+Получите строковое описание кода возврата lbfgs().
+
+**Native result:** `const char *`.
+
+**Форма вызова:**
+
+```lm2
+math\optimize\liblbfgs\lbfgs_strerror(err := input_err)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [lbfgs.h:518](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L518) · [lbfgs.h:523](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L523)

@@ -35,6 +35,7 @@ BINDING_SUFFIXES = {".md", ".txt"} | LMX_SUFFIXES | IMAGE_SUFFIXES | DOWNLOAD_SU
 BOOKS = {"grammar": "grammar", "semantics": "semantics", "guide": "semantics_guide"}
 READER_MODULES = tuple(Path("lmx-dev/js-parser") / name
                        for name in ("highlight.mjs", "lexer.mjs", "model.mjs"))
+METHOD_HELP_DIR = Path("docs/core_catalog/bindings/help")
 
 
 def markdown_targets(text):
@@ -58,14 +59,23 @@ def markdown_targets(text):
             yield re.sub(r"\\([\\ ()])", r"\1", match[1] or match[2])
 
 
+def method_help_document(relative, language):
+    """Full method references keep English .md and Russian .ru.md siblings."""
+    path = Path(relative)
+    if path.parent != METHOD_HELP_DIR or path.suffix.lower() != ".md":
+        return path
+    stem = re.sub(r"\.(?:en|ru)$", "", path.stem)
+    return path.with_name(stem + (".ru.md" if language == "ru" else ".md"))
+
+
 def reader_document(doc, base, lang="en"):
     """Map read.html?doc= to a repository path; site docs avoid html-relative ../."""
     if doc in BOOKS:
         return f"docs/spec/LMX_{BOOKS[doc]}.{lang}.md"
-    if doc.startswith(("docs/", "html/")):
-        return doc
-    # Legacy html-relative values such as ../docs/... or operators/....md.
-    return urlsplit(urljoin(base + "html/", doc)).path[len(urlsplit(base).path):]
+    if not doc.startswith(("docs/", "html/")):
+        # Legacy html-relative values such as ../docs/... or operators/....md.
+        doc = urlsplit(urljoin(base + "html/", doc)).path[len(urlsplit(base).path):]
+    return method_help_document(doc, lang).as_posix()
 
 
 def local_document(href, source, base, reader=False):
@@ -74,6 +84,7 @@ def local_document(href, source, base, reader=False):
         return None
     site = urlsplit(base)
     url = urlsplit(urljoin(urljoin(base, source.as_posix()), href))
+    language = "ru" if source.name.endswith(".ru.md") else "en"
     if (url.scheme, url.netloc) != (site.scheme, site.netloc):
         return None
     if url.path == urljoin(site.path, "html/read.html"):
@@ -81,8 +92,8 @@ def local_document(href, source, base, reader=False):
         doc = query.get("doc", [""])[0]
         if not doc:
             return None
-        lang = "ru" if query.get("lang") == ["ru"] else "en"
-        relative = reader_document(doc, base, lang)
+        language = query.get("lang", [language])[0]
+        relative = reader_document(doc, base, language)
         url = urlsplit(urljoin(base, relative))
     elif reader:
         for book in BOOKS.values():
@@ -95,7 +106,8 @@ def local_document(href, source, base, reader=False):
     resolved = (ROOT / relative).resolve()
     if not resolved.is_relative_to(ROOT) or relative.suffix.lower() not in PUBLISHED_SUFFIXES:
         return None
-    return resolved.relative_to(ROOT)
+    relative = resolved.relative_to(ROOT)
+    return method_help_document(relative, language) if reader else relative
 
 
 def jekyll_filters():
@@ -175,6 +187,43 @@ def check_reader_modules():
         details = "\n".join(f"  {name}: {reason}" for name, reason in sorted(errors.items()))
         raise ValueError("GitHub Pages cannot publish the reader modules:\n" + details)
     return len(READER_MODULES)
+
+
+def method_help_sources():
+    """Use the canonical method index to enumerate full references and anchors."""
+    index = json.loads(gzip.decompress((ROOT / METHOD_HELP_DIR / "index.json.gz").read_bytes()))
+    sources = defaultdict(set)
+    for record in index["entries"].values():
+        source = Path("docs/core_catalog") / record["help_file"]
+        if source.parent != METHOD_HELP_DIR or source.suffix != ".md":
+            raise ValueError(f"Invalid method reference path: {source}")
+        sources[method_help_document(source, "en")].add(record["help_anchor"])
+    return sources
+
+
+def check_method_help_pages():
+    """Every method has the same reachable anchor in both published editions."""
+    filters = jekyll_filters()
+    errors = []
+    sources = method_help_sources()
+    for source, expected in sorted(sources.items()):
+        for language in ("en", "ru"):
+            edition = method_help_document(source, language)
+            path = ROOT / edition
+            if not path.is_file():
+                errors.append(f"{edition}: source file does not exist")
+                continue
+            if blocked := jekyll_blocked_at(edition, filters):
+                errors.append(f"{edition}: _config.yml excludes {blocked}")
+            anchors = re.findall(r'<a id="(method-[^"]+)">', path.read_text(encoding="utf-8"))
+            if len(anchors) != len(set(anchors)):
+                errors.append(f"{edition}: repeated method anchors")
+            actual = set(anchors)
+            if actual != expected:
+                errors.append(f"{edition}: {len(expected - actual)} missing and {len(actual - expected)} unexpected method anchors")
+    if errors:
+        raise ValueError("Full method references are incomplete or excluded from Pages:\n  " + "\n  ".join(errors[:20]))
+    return len(sources) * 2
 
 
 def check_examples_index(base):
@@ -312,6 +361,7 @@ def adapter_source_links(base, refresh=False):
     for path in pages:
         text = path.read_bytes().decode("utf-8")
         relative_page, replacements = path.relative_to(ROOT), []
+        language = "ru" if path.name.endswith(".ru.md") else "en"
         group = re.search(r"(?m)^(?:Группа|Group): `([^`]+)`", text)
         for match in link.finditer(prose_without_fences(text)):
             label, href, old_anchor = match.groups()
@@ -324,7 +374,7 @@ def adapter_source_links(base, refresh=False):
                     continue
                 route_names = {row.get(key) for key in ("public_path", "alias_path", "body_path", "prepared_binding_path")}
                 route_names.update(row.get("old_routes", ()))
-                if label not in route_names or source != Path("docs/core_catalog") / row["help_file"]:
+                if label not in route_names or source is None or method_help_document(source, "en") != Path("docs/core_catalog") / row["help_file"]:
                     # A full-reference link keeps its documentation target.
                     continue
                 eid, prefix = candidate, "L"
@@ -367,6 +417,7 @@ def adapter_source_links(base, refresh=False):
                 else:
                     errors.append(f"{relative_page}: cannot identify adapter link [{label}]({href})")
                     continue
+            target = method_help_document(target, language)
             result[kind] += 1
             current = href + "#" + old_anchor
             wanted = href + "#" + anchor if target == source and anchor is not None else posixpath.relpath(target.as_posix(), relative_page.parent.as_posix()) + ("#" + anchor if anchor else "")
@@ -651,7 +702,10 @@ def linked_documents(seeds, base, filters=None):
             continue
         targets = list(markdown_targets(source.read_text(encoding="utf-8")))
         # The reader's language switch can request the sibling without a Markdown link.
-        if match := re.search(r"\.(en|ru)\.md$", name.name):
+        if name.parent == METHOD_HELP_DIR and name.suffix == ".md":
+            other = "en" if name.name.endswith(".ru.md") else "ru"
+            targets.append(method_help_document(name, other).name)
+        elif match := re.search(r"\.(en|ru)\.md$", name.name):
             other = "ru" if match[1] == "en" else "en"
             targets.append(name.name[:match.start()] + f".{other}.md")
         for href in targets:
@@ -671,6 +725,7 @@ def main():
     mode.add_argument("--publish-to", type=Path)
     mode.add_argument("--check", action="store_true", help="check linked files against Pages include/exclude rules without writing output")
     mode.add_argument("--check-examples", action="store_true", help="check both source-example indexes and their Pages publication without loading the adapter catalog")
+    mode.add_argument("--check-method-help", action="store_true", help="check English/Russian method references, anchors and Pages publication")
     mode.add_argument("--refresh-adapter-links", action="store_true", help="refresh method and library source anchors from the current grouped adapter index")
     mode.add_argument("--refresh-adapter-help", action="store_true", help="refresh sourced method help after argument blocks and source links")
     args = parser.parse_args()
@@ -678,11 +733,16 @@ def main():
     sitemap_url, = [line.split(None, 1)[1] for line in (ROOT / "robots.txt").read_text().splitlines()
                     if line.startswith("Sitemap: ")]
     base = urljoin(sitemap_url, "./")
+    if args.check_method_help:
+        count = check_method_help_pages()
+        print(f"PASS: {count} full method references have complete anchors and are allowed by _config.yml")
+        return
     example_count = check_examples_index(base)
     if args.check_examples:
         print(f"PASS: both source-example indexes are complete; {example_count} linked files exist and are allowed by _config.yml")
         return
     module_count = check_reader_modules()
+    help_count = check_method_help_pages()
     adapter_help = refresh_adapter_help(base) if args.refresh_adapter_help else None
     adapter_links = adapter_source_links(base, refresh=args.refresh_adapter_links or args.refresh_adapter_help)
     # Sync also regenerates sitemap.xml on bb/gitlab mirrors without --publish-to.
@@ -691,6 +751,7 @@ def main():
     if args.check or args.refresh_adapter_links or args.refresh_adapter_help:
         print(f"PASS: {count} linked files exist and are allowed by _config.yml")
         print(f"PASS: {module_count} reader modules exist and are allowed by _config.yml")
+        print(f"PASS: {help_count} full method references have complete anchors and are allowed by _config.yml")
         print(json.dumps(adapter_links, ensure_ascii=False))
         if adapter_help is not None:
             print(json.dumps(adapter_help, ensure_ascii=False))
@@ -728,6 +789,13 @@ def main():
         for lang in languages:
             name = f"{page}.{lang}.md"
             docs.append("html/" + name)
+            paths[lang] = "html/read.html?" + urlencode({"doc": name, "lang": lang})
+        add_pair(paths)
+    for source in sorted(method_help_sources()):
+        paths = {}
+        for lang in languages:
+            name = method_help_document(source, lang).as_posix()
+            docs.append(name)
             paths[lang] = "html/read.html?" + urlencode({"doc": name, "lang": lang})
         add_pair(paths)
     for pattern in manifest:

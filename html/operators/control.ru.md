@@ -32,11 +32,11 @@ PID-регулятор хранит состояние между измерен
   control\pid\PIDController_Init(pid := input_pid)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [PID.h:36](https://github.com/pms67/PID/blob/b871f94ebbeba8879304af916bfd63b07630f270/PID.h#L36)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_pid.md#method-capi_3b81ddd5a532c191).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_pid.ru.md#method-capi_3b81ddd5a532c191).
 
 - [`control\PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L16)
 
@@ -46,11 +46,11 @@ PID-регулятор хранит состояние между измерен
   control\pid\PIDController_Update(pid := input_pid; setpoint := input_setpoint; measurement := input_measurement)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [PID.h:37](https://github.com/pms67/PID/blob/b871f94ebbeba8879304af916bfd63b07630f270/PID.h#L37)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_pid.md#method-capi_939f3e869425716a).
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_pid.ru.md#method-capi_939f3e869425716a).
 
 <a id="example-capi_939f3e869425716a"></a>
 ### Шаблон вызова: `control\PIDController_Update`

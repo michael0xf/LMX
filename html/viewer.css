@@ -1,5 +1,5 @@
 /* Reader styles from the LastContact homepage. */
-html { --terminal-green: #33ff66; background: #02091d; color: cyan; overflow-y: scroll; scrollbar-gutter: stable; scrollbar-width: auto; scrollbar-color: #72849b #02091d; }
+html { --terminal-green: #50ff66; background: #02091d; color: cyan; overflow-y: scroll; scrollbar-gutter: stable; scrollbar-width: auto; scrollbar-color: #72849b #02091d; }
 ::-webkit-scrollbar, html::-webkit-scrollbar, body::-webkit-scrollbar { width: 32px; height: 12px; }
 ::-webkit-scrollbar:vertical, html::-webkit-scrollbar:vertical, body::-webkit-scrollbar:vertical { width: 32px; }
 ::-webkit-scrollbar:horizontal, html::-webkit-scrollbar:horizontal, body::-webkit-scrollbar:horizontal { height: 12px; }
@@ -36,7 +36,7 @@ pre { margin: 0; font: inherit; tab-size: 4; }
 .line-row { display: grid; grid-template-columns: var(--line-gutter-width) minmax(0, 1fr); column-gap: var(--line-gutter-gap); align-items: start; }
 .line-row-even .line-content { color: lightgreen; }
 .line-row-color-0 .line-content { color: #ffcc99; }
-.line-row-color-1 .line-content { color: lightpink; }
+.line-row-color-1 .line-content { color: #AFA0FF; }
 .line-row-color-2 .line-content { color: #ffee99; }
 .line-row-color-3 .line-content { color: lightgreen; }
 .line-row-color-4 .line-content { color: lightyellow; }
@@ -92,17 +92,18 @@ a:focus-visible { outline: 2px solid cyan; outline-offset: 2px; }
 /* Keep source-file line breaks available to both the screen and copy-paste. */
 .doc-page .line-content { white-space: pre-line; overflow-wrap: anywhere; }
 .doc-page pre .line-content { white-space: pre-wrap; tab-size: 4; }
+.doc-page pre .line-content, .doc-page pre .lmx-token { text-shadow: 0 0 0.08em currentColor; }
 /* Source tokens use the reader's existing palette, independently of row numbers. */
 .doc-page pre.lmx-highlight .line-content { color: lightyellow; }
 .doc-page pre.terminal-source .line-content { color: var(--terminal-green); }
 .lmx-token-name { color: lightyellow; }
 .lmx-token-head { color: #ffcc99; }
-.lmx-token-call { color: lightpink; }
+.lmx-token-call { color: lightgreen; }
 .lmx-token-door { color: cyan; }
-.lmx-token-number { color: #ffee99; }
+.lmx-token-number { color: #ffddee; }
 .lmx-token-string { color: lightgreen; }
 .lmx-token-comment { color: #72849b; }
-.lmx-token-operator { color: #ffddee; }
+.lmx-token-operator { color: #ffee99; }
 .lmx-token-punctuation { color: cyan; }
 .doc-page img { max-width: 100%; height: auto; }
 .doc-page ul, .doc-page ol { padding-inline-start: 2ch; }

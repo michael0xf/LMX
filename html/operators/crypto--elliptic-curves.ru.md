@@ -36,11 +36,11 @@
   crypto\libsodium\crypto_core_ristretto255_add(r := input_r; p := input_p; q := input_q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_core_ristretto255.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L32)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_fa09f55e4f29a9af).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_fa09f55e4f29a9af).
 
 - [`crypto\crypto_core_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6655)
 
@@ -50,11 +50,11 @@
   crypto\libsodium\crypto_core_ristretto255_bytes()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [crypto_core_ristretto255.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L13)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8d86b97837ee45d8).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8d86b97837ee45d8).
 
 - [`crypto\crypto_core_ristretto255_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L1776)
 
@@ -64,11 +64,11 @@
   crypto\libsodium\crypto_core_ristretto255_is_valid_point(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_core_ristretto255.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L28)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a1428480f3d53039).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_a1428480f3d53039).
 
 - [`crypto\crypto_core_ristretto255_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6665)
 
@@ -78,11 +78,11 @@
   crypto\libsodium\crypto_core_ristretto255_nonreducedscalarbytes()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [crypto_core_ristretto255.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L25)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c4c9d6a27845016e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c4c9d6a27845016e).
 
 - [`crypto\crypto_core_ristretto255_random`](../../docs/core_catalog/bindings/crypto.lm2#L1814)
 
@@ -92,11 +92,11 @@
   crypto\libsodium\crypto_core_ristretto255_random(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_core_ristretto255.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L47)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e6aa843818e6bbff).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_e6aa843818e6bbff).
 
 - [`crypto\crypto_core_ristretto255_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L3328)
 
@@ -106,11 +106,11 @@
   crypto\libsodium\crypto_core_ristretto255_scalar_add(z := input_z; x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_core_ristretto255.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L70)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8aefb97de31e4e12).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8aefb97de31e4e12).
 
 - [`crypto\crypto_core_ristretto255_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L3466)
 
@@ -120,11 +120,11 @@
   crypto\libsodium\crypto_core_ristretto255_scalar_complement(comp := input_comp; s := input_s)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_core_ristretto255.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L65)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_34a1560d42fd138d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_34a1560d42fd138d).
 
 - [`crypto\crypto_core_ristretto255_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L3598)
 
@@ -134,11 +134,11 @@
   crypto\libsodium\crypto_core_ristretto255_scalar_invert(recip := input_recip; s := input_s)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_core_ristretto255.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L55)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_cb9613ab41f1c34a).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_cb9613ab41f1c34a).
 
 - [`crypto\crypto_core_ristretto255_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L3335)
 
@@ -148,11 +148,11 @@
   crypto\libsodium\crypto_core_ristretto255_scalar_mul(z := input_z; x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_core_ristretto255.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L82)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_99289ff30783b5cc).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_99289ff30783b5cc).
 
 - [`crypto\crypto_core_ristretto255_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L3504)
 
@@ -162,11 +162,11 @@
   crypto\libsodium\crypto_core_ristretto255_scalar_negate(neg := input_neg; s := input_s)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_core_ristretto255.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L60)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6575a66e45724680).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_6575a66e45724680).
 
 - [`crypto\crypto_core_ristretto255_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L1875)
 
@@ -176,15 +176,15 @@
   crypto\libsodium\crypto_core_ristretto255_scalar_random(r := input_r)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_core_ristretto255.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L51)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f18b096d42366ae8).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f18b096d42366ae8).
 
 - [`crypto\crypto_core_ristretto255_scalar_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L3616)
 
-  The interval `s` is sampled from should be at least 317 bits to ensure almost uniformity of `r` over `L`.
+  Интервал `s`, из которого производится выборка, должен содержать не менее 317 bit, чтобы обеспечить почти единообразие `r` по сравнению с `L`.
 
   **Форма вызова:**
 
@@ -192,11 +192,11 @@
   crypto\libsodium\crypto_core_ristretto255_scalar_reduce(r := input_r; s := input_s)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_core_ristretto255.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L87) · [crypto_core_ristretto255.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L92)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9d11dfc02f116f33).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_9d11dfc02f116f33).
 
 - [`crypto\crypto_core_ristretto255_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3342)
 
@@ -206,11 +206,11 @@
   crypto\libsodium\crypto_core_ristretto255_scalar_sub(z := input_z; x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_core_ristretto255.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L76)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_35d8a7241f35facd).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_35d8a7241f35facd).
 
 - [`crypto\crypto_core_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6670)
 
@@ -220,11 +220,11 @@
   crypto\libsodium\crypto_core_ristretto255_scalarbytes()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [crypto_core_ristretto255.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L21)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_31dd8ac3e730cb23).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_31dd8ac3e730cb23).
 
 - [`crypto\crypto_core_ristretto255_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3282)
 
@@ -234,11 +234,11 @@
   crypto\libsodium\crypto_core_ristretto255_sub(r := input_r; p := input_p; q := input_q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_core_ristretto255.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L37)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_71473e681d50c944).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_71473e681d50c944).
 
 - [`crypto\crypto_core_ristretto255_from_hash`](../../docs/core_catalog/bindings/crypto.lm2#L3546)
 
@@ -248,11 +248,11 @@
   crypto\libsodium\crypto_core_ristretto255_from_hash(p := input_p; r := input_r)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [crypto_core_ristretto255.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L42)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a4f00f67c2fa2cc5).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_a4f00f67c2fa2cc5).
 
 - [`crypto\crypto_core_ristretto255_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6660)
 
@@ -262,11 +262,11 @@
   crypto\libsodium\crypto_core_ristretto255_hashbytes()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [crypto_core_ristretto255.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L17)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5934a33e30e39748).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5934a33e30e39748).
 
 ### Группы, точки и ключи кривых
 
@@ -285,7 +285,7 @@
 
 - [`crypto\crypto_elligator_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L23441)
 
-  Easy to use key pair generation
+  Простое в использовании создание key pair
 
   **Форма вызова:**
 
@@ -293,11 +293,11 @@
   crypto\monocypher\crypto_elligator_key_pair(hidden := input_hidden; secret_key := input_secret_key; seed := input_seed)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [monocypher.h:313](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L313) · [monocypher.h:314](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L314)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_cce8dc061933a130).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_cce8dc061933a130).
 
 - [`crypto\crypto_elligator_map`](../../docs/core_catalog/bindings/crypto.lm2#L23534)
 
@@ -307,11 +307,11 @@
   crypto\monocypher\crypto_elligator_map(curve := input_curve; hidden := input_hidden)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [monocypher.h:309](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L309)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_df3d146475a350d5).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_df3d146475a350d5).
 
 - [`crypto\crypto_elligator_rev`](../../docs/core_catalog/bindings/crypto.lm2#L23523)
 
@@ -321,21 +321,18 @@
   crypto\monocypher\crypto_elligator_rev(hidden := input_hidden; curve := input_curve; tweak := input_tweak)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [monocypher.h:310](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L310)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_96bd24b8a048b54f).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_96bd24b8a048b54f).
 
 - [`crypto\mbedtls_ecc_group_from_psa`](../../docs/core_catalog/bindings/crypto.lm2#L13774)
 
-  Convert an ECC curve identifier from the PSA encoding to Mbed TLS.
+  Преобразуйте идентификатор кривой ECC из кодировки PSA в Mbed TLS.
 
-  **Результат:** If the curve is supported in the PSA API, this function
-  returns the corresponding Mbed TLS elliptic curve
-  identifier (`MBEDTLS_ECP_DP_xxx`).
-  #MBEDTLS_ECP_DP_NONE if the combination of `curve`
-  and `bits` is not supported.
+  **Результат:** Если кривая поддерживается в PSA API, , эта function возвращает соответствующий идентификатор эллиптической кривой Mbed TLS (`MBEDTLS_ECP_DP_xxx`).
+  #MBEDTLS_ECP_DP_NONE, если комбинация `curve` и `bits` не поддерживается.
 
   **Форма вызова:**
 
@@ -343,21 +340,18 @@
   crypto\mbedtls\mbedtls_ecc_group_from_psa(family := input_family; bits := input_bits)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [psa_util.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/psa_util.h#L90) · [psa_util.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/psa_util.h#L102)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2968f8571901bc92).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2968f8571901bc92).
 
 - [`crypto\mbedtls_ecc_group_to_psa`](../../docs/core_catalog/bindings/crypto.lm2#L12939)
 
-  Convert an ECC curve identifier from the Mbed TLS encoding to PSA.
+  Преобразуйте идентификатор кривой ECC из кодировки Mbed TLS в PSA.
 
-  **Результат:** If the curve is supported in the PSA API, this function
-  returns the proper PSA curve identifier
-  (`PSA_ECC_FAMILY_xxx`). This holds even if the curve is
-  not supported by the ECP module.
-  `0` if the curve is not supported in the PSA API.
+  **Результат:** Если кривая поддерживается в PSA API, , эта function возвращает правильный идентификатор кривой PSA (`PSA_ECC_FAMILY_xxx`). Это справедливо, даже если кривая не поддерживается модулем ECP.
+  `0`, если кривая не поддерживается в PSA API..
 
   **Форма вызова:**
 
@@ -365,18 +359,18 @@
   crypto\mbedtls\mbedtls_ecc_group_to_psa(grpid := input_grpid; bits := input_bits)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [psa_util.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/psa_util.h#L75) · [psa_util.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/psa_util.h#L87)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0c8a351199b1867c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0c8a351199b1867c).
 
 - [`crypto\mbedtls_ecp_check_budget`](../../docs/core_catalog/bindings/crypto.lm2#L10786)
 
-  Internal; for restartable functions in other modules. Check and update basic ops budget.
+  Внутренний; для перезапускаемых function в других модулях. Проверьте и обновите базовый бюджет операций.
 
-  **Результат:** `0` if doing `ops` basic ops is still allowed,
-  #MBEDTLS_ERR_ECP_IN_PROGRESS otherwise.
+  **Результат:** `0`, если выполнение базовых операций `ops` все еще разрешено,
+  #MBEDTLS_ERR_ECP_IN_PROGRESS в противном случае.
 
   **Форма вызова:**
 
@@ -384,20 +378,19 @@
   crypto\mbedtls\mbedtls_ecp_check_budget(grp := input_grp; rs_ctx := input_rs_ctx; ops := input_ops)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L245) · [ecp.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L380)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3c2c10cc5b99dad7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3c2c10cc5b99dad7).
 
 - [`crypto\mbedtls_ecp_check_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L10682)
 
-  This function checks that an `mbedtls_mpi` is a valid private key for this curve.
+  Эта function проверяет, что `mbedtls_mpi` является действительным private key для этой кривой.
 
-  **Результат:** `0` if the point is a valid private key.
-  #MBEDTLS_ERR_ECP_INVALID_KEY if the point is not a valid
-  private key for the given curve.
-  Another negative error code on other kinds of failure.
+  **Результат:** `0`, если точка является действительным private key.
+  #MBEDTLS_ERR_ECP_INVALID_KEY, если точка не является допустимым private key для данной кривой.
+  Еще один отрицательный error code при других видах сбоев.
 
   **Форма вызова:**
 
@@ -405,20 +398,19 @@
   crypto\mbedtls\mbedtls_ecp_check_privkey(grp := input_grp; d := input_d)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:3019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L3019) · [ecp.h:1132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1132)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d522dfc4c5e89843).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d522dfc4c5e89843).
 
 - [`crypto\mbedtls_ecp_check_pub_priv`](../../docs/core_catalog/bindings/crypto.lm2#L10869)
 
-  This function checks that the keypair objects pub and `prv` have the same group and the same public point, and that the private key in prv is consistent with the public key.
+  Эта function проверяет, что object пары ключей pub и `prv` имеют одну и ту же группу и одну и ту же общедоступную точку, а также что private key в prv соответствует public key.
 
-  **Результат:** `0` on success, meaning that the keys are valid and match.
-  #MBEDTLS_ERR_ECP_BAD_INPUT_DATA if the keys are invalid or do not match.
-  An `MBEDTLS_ERR_ECP_XXX` or an `MBEDTLS_ERR_MPI_XXX`
-  error code on calculation failure.
+  **Результат:** `0` в случае успеха, что означает, что ключи действительны и совпадают.
+  #MBEDTLS_ERR_ECP_BAD_INPUT_DATA, если ключи недействительны или не совпадают.
+  error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_ERR_MPI_XXX` при сбое расчета.
 
   **Форма вызова:**
 
@@ -426,20 +418,19 @@
   crypto\mbedtls\mbedtls_ecp_check_pub_priv(pub := input_pub; prv := input_prv; f_rng := input_f_rng; p_rng := input_p_rng)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.h:1421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1421) · [ecp.h:1441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1441)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e63fcabf8a388777).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e63fcabf8a388777).
 
 - [`crypto\mbedtls_ecp_check_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L10750)
 
-  This function checks that a point is a valid public key on this curve.
+  Эта function проверяет, является ли точка действительным public key на этой кривой.
 
-  **Результат:** `0` if the point is a valid public key.
-  #MBEDTLS_ERR_ECP_INVALID_KEY if the point is not
-  a valid public key for the given curve.
-  Another negative error code on other kinds of failure.
+  **Результат:** `0`, если точка является действительным public key.
+  #MBEDTLS_ERR_ECP_INVALID_KEY, если точка не является допустимым public key для данной кривой.
+  Еще один отрицательный error code при других видах сбоев.
 
   **Форма вызова:**
 
@@ -447,19 +438,19 @@
   crypto\mbedtls\mbedtls_ecp_check_pubkey(grp := input_grp; pt := input_pt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:2995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L2995) · [ecp.h:1102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1102)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_385c1d451f7a7063).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_385c1d451f7a7063).
 
 - [`crypto\mbedtls_ecp_copy`](../../docs/core_catalog/bindings/crypto.lm2#L16759)
 
-  This function copies the contents of point `Q` into point `P.`
+  Эта function копирует содержимое точки `Q` в точку `P.`.
 
-  **Результат:** `0` on success.
-  #MBEDTLS_ERR_MPI_ALLOC_FAILED on memory-allocation failure.
-  Another negative error code for other kinds of failure.
+  **Результат:** `0` об успехе.
+  #MBEDTLS_ERR_MPI_ALLOC_FAILED при ошибке выделения memory.
+  Еще один отрицательный error code для других видов сбоев.
 
   **Форма вызова:**
 
@@ -467,18 +458,18 @@
   crypto\mbedtls\mbedtls_ecp_copy(P := input_P; Q := input_Q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L616) · [ecp.h:658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L658)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ac5e65aff796b3b1).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ac5e65aff796b3b1).
 
 - [`crypto\mbedtls_ecp_curve_info_from_grp_id`](../../docs/core_catalog/bindings/crypto.lm2#L9870)
 
-  This function retrieves curve information from an internal group identifier.
+  Эта function извлекает информацию о кривой из внутреннего идентификатора группы.
 
-  **Результат:** The associated curve information on success.
-  NULL on failure.
+  **Результат:** Соответствующая кривая содержит информацию об успехе.
+  NULL при сбое.
 
   **Фрагмент исходного примера:**
 
@@ -498,18 +489,18 @@
    */
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
   Источник: [ecp.c:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L427) · [ecp.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L556)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d99abb5ae782f855).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d99abb5ae782f855).
 
 - [`crypto\mbedtls_ecp_curve_info_from_name`](../../docs/core_catalog/bindings/crypto.lm2#L9119)
 
-  This function retrieves curve information from a human-readable name.
+  Эта function извлекает информацию о кривой из удобочитаемого имени.
 
-  **Результат:** The associated curve information on success.
-  NULL on failure.
+  **Результат:** Соответствующая кривая содержит информацию об успехе.
+  NULL при сбое.
 
   **Форма вызова:**
 
@@ -517,18 +508,18 @@
   crypto\mbedtls\mbedtls_ecp_curve_info_from_name(name := input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L463) · [ecp.h:578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L578)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_153584442e40bbfc).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_153584442e40bbfc).
 
 - [`crypto\mbedtls_ecp_curve_info_from_tls_id`](../../docs/core_catalog/bindings/crypto.lm2#L10060)
 
-  This function retrieves curve information from a TLS NamedCurve value.
+  Эта function извлекает информацию о кривой из значения TLS NamedCurve.
 
-  **Результат:** The associated curve information on success.
-  NULL on failure.
+  **Результат:** Соответствующая кривая содержит информацию об успехе.
+  NULL при сбое.
 
   **Форма вызова:**
 
@@ -536,17 +527,17 @@
   crypto\mbedtls\mbedtls_ecp_curve_info_from_tls_id(tls_id := input_tls_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L445) · [ecp.h:567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L567)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c7dea69156f7471b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c7dea69156f7471b).
 
 - [`crypto\mbedtls_ecp_curve_list`](../../docs/core_catalog/bindings/crypto.lm2#L20629)
 
-  This function retrieves the information defined in mbedtls_ecp_curve_info() for all supported curves.
+  Эта function извлекает информацию, определенную в mbedtls_ecp_curve_info(), для всех поддерживаемых кривых.
 
-  **Результат:** A statically allocated array. The last entry is 0.
+  **Результат:** Статически выделенный array. Последняя запись — 0.
 
   **Форма вызова:**
 
@@ -554,21 +545,20 @@
   crypto\mbedtls\mbedtls_ecp_curve_list()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [ecp.c:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L395) · [ecp.h:526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L526)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_55036666b1311c95).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_55036666b1311c95).
 
 - [`crypto\mbedtls_ecp_export`](../../docs/core_catalog/bindings/crypto.lm2#L10936)
 
-  This function exports generic key-pair parameters.
+  Эта function экспортирует общие parameter пары ключей.
 
-  **Результат:** `0` on success,
-  #MBEDTLS_ERR_MPI_ALLOC_FAILED on memory-allocation failure.
-  #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE if key id doesn't
-  correspond to a known group.
-  Another negative error code on other kinds of failure.
+  **Результат:** `0` об успехе,
+  #MBEDTLS_ERR_MPI_ALLOC_FAILED при ошибке выделения memory.
+  #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE, если идентификатор ключа не соответствует известной группе.
+  Еще один отрицательный error code при других видах сбоев.
 
   **Фрагмент исходного примера:**
 
@@ -588,19 +578,18 @@
       goto exit;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
   Источник: [ecp.c:3410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L3410) · [ecp.h:1474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1474)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_37548579c5b2134c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_37548579c5b2134c).
 
 - [`crypto\mbedtls_ecp_gen_key`](../../docs/core_catalog/bindings/crypto.lm2#L12923)
 
-  This function generates an ECP key.
+  Эта function генерирует ключ ECP.
 
-  **Результат:** `0` on success.
-  An `MBEDTLS_ERR_ECP_XXX` or `MBEDTLS_MPI_XXX` error code
-  on failure.
+  **Результат:** `0` об успехе.
+  error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_MPI_XXX` при сбое.
 
   **Форма вызова:**
 
@@ -608,19 +597,18 @@
   crypto\mbedtls\mbedtls_ecp_gen_key(grp_id := input_grp_id; key := input_key; f_rng := input_f_rng; p_rng := input_p_rng)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.h:1235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1235) · [ecp.h:1248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1248)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ac231216d808079a).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ac231216d808079a).
 
 - [`crypto\mbedtls_ecp_gen_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L16566)
 
-  This function generates an ECP keypair.
+  Эта function генерирует пару ключей ECP.
 
-  **Результат:** `0` on success.
-  An `MBEDTLS_ERR_ECP_XXX` or `MBEDTLS_MPI_XXX` error code
-  on failure.
+  **Результат:** `0` об успехе.
+  error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_MPI_XXX` при сбое.
 
   **Форма вызова:**
 
@@ -628,19 +616,18 @@
   crypto\mbedtls\mbedtls_ecp_gen_keypair(grp := input_grp; d := input_d; Q := input_Q; f_rng := input_f_rng; p_rng := input_p_rng)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.h:1207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1207) · [ecp.h:1230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1230)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6e586bb0570a4e82).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6e586bb0570a4e82).
 
 - [`crypto\mbedtls_ecp_gen_keypair_base`](../../docs/core_catalog/bindings/crypto.lm2#L16279)
 
-  This function generates a keypair with a configurable base point.
+  Эта function генерирует пару ключей с настраиваемой базовой точкой.
 
-  **Результат:** `0` on success.
-  An `MBEDTLS_ERR_ECP_XXX` or `MBEDTLS_MPI_XXX` error code
-  on failure.
+  **Результат:** `0` об успехе.
+  error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_MPI_XXX` при сбое.
 
   **Форма вызова:**
 
@@ -648,19 +635,18 @@
   crypto\mbedtls\mbedtls_ecp_gen_keypair_base(grp := input_grp; G := input_G; d := input_d; Q := input_Q; f_rng := input_f_rng; p_rng := input_p_rng)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.h:1174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1174) · [ecp.h:1201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1201)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_eb58e547a7d25ae9).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_eb58e547a7d25ae9).
 
 - [`crypto\mbedtls_ecp_gen_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L10805)
 
-  This function generates a private key.
+  Эта function генерирует private key.
 
-  **Результат:** `0` on success.
-  An `MBEDTLS_ERR_ECP_XXX` or `MBEDTLS_MPI_XXX` error code
-  on failure.
+  **Результат:** `0` об успехе.
+  error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_MPI_XXX` при сбое.
 
   **Форма вызова:**
 
@@ -668,15 +654,15 @@
   crypto\mbedtls\mbedtls_ecp_gen_privkey(grp := input_grp; d := input_d; f_rng := input_f_rng; p_rng := input_p_rng)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.h:1154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1154) · [ecp.h:1169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1169)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_54fa5b2f8a1c3cf8).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_54fa5b2f8a1c3cf8).
 
 - [`crypto\mbedtls_ecp_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L9330)
 
-  Get the type of a curve
+  Получить type кривой
 
   **Форма вызова:**
 
@@ -684,18 +670,18 @@
   crypto\mbedtls\mbedtls_ecp_get_type(grp := input_grp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L485) · [ecp.h:521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L521)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a4237da61dd98f33).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a4237da61dd98f33).
 
 - [`crypto\mbedtls_ecp_group_a_is_minus_3`](../../docs/core_catalog/bindings/crypto.lm2#L9342)
 
-  This function checks if domain parameter A of the curve is -3.
+  Эта function проверяет, равен ли parameter домена A кривой -3.
 
-  **Результат:** `1` if  A = -3 .
-  `0` Otherwise.
+  **Результат:** `1`, если A = -3 .
+  `0` , иначе.
 
   **Форма вызова:**
 
@@ -703,19 +689,19 @@
   crypto\mbedtls\mbedtls_ecp_group_a_is_minus_3(grp := input_grp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.h:996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L996) · [ecp.h:1011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1011)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_311b81a8d51411cf).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_311b81a8d51411cf).
 
 - [`crypto\mbedtls_ecp_group_copy`](../../docs/core_catalog/bindings/crypto.lm2#L16294)
 
-  This function copies the contents of group `src` into group `dst.`
+  Эта function копирует содержимое группы `src` в группу `dst.`.
 
-  **Результат:** `0` on success.
-  #MBEDTLS_ERR_MPI_ALLOC_FAILED on memory-allocation failure.
-  Another negative error code on other kinds of failure.
+  **Результат:** `0` об успехе.
+  #MBEDTLS_ERR_MPI_ALLOC_FAILED при ошибке выделения memory.
+  Еще один отрицательный error code при других видах сбоев.
 
   **Форма вызова:**
 
@@ -723,15 +709,15 @@
   crypto\mbedtls\mbedtls_ecp_group_copy(dst := input_dst; src := input_src)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L630) · [ecp.h:671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L671)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6a267afd41c910b4).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6a267afd41c910b4).
 
 - [`crypto\mbedtls_ecp_group_free`](../../docs/core_catalog/bindings/crypto.lm2#L21215)
 
-  This function frees the components of an ECP group.
+  Эта function освобождает компоненты группы ECP.
 
   **Форма вызова:**
 
@@ -739,15 +725,15 @@
   crypto\mbedtls\mbedtls_ecp_group_free(grp := input_grp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L570) · [ecp.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L621)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c9b456eeb8f9d74c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c9b456eeb8f9d74c).
 
 - [`crypto\mbedtls_ecp_group_init`](../../docs/core_catalog/bindings/crypto.lm2#L21221)
 
-  This function initializes an ECP group context without loading any domain parameters.
+  Эта function инициализирует групповой context ECP без загрузки каких-либо parameter домена.
 
   **Форма вызова:**
 
@@ -755,20 +741,19 @@
   crypto\mbedtls\mbedtls_ecp_group_init(grp := input_grp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L511) · [ecp.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L596)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_415c3aa9c7c2692f).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_415c3aa9c7c2692f).
 
 - [`crypto\mbedtls_ecp_group_load`](../../docs/core_catalog/bindings/crypto.lm2#L16379)
 
-  This function sets up an ECP group context from a standardized set of domain parameters.
+  Эта function устанавливает групповой context ECP на основе стандартизированного набора parameter домена.
 
-  **Результат:** `0` on success.
-  #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE if `id` doesn't
-  correspond to a known group.
-  Another negative error code on other kinds of failure.
+  **Результат:** `0` об успехе.
+  #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE, если `id` не соответствует известной группе.
+  Еще один отрицательный error code при других видах сбоев.
 
   **Форма вызова:**
 
@@ -776,18 +761,17 @@
   crypto\mbedtls\mbedtls_ecp_group_load(grp := input_grp; id := input_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp_curves.c:4751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp_curves.c#L4751) · [ecp.h:845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L845)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3f97e209b25d3559).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3f97e209b25d3559).
 
 - [`crypto\mbedtls_ecp_grp_id_list`](../../docs/core_catalog/bindings/crypto.lm2#L20640)
 
-  This function retrieves the list of internal group identifiers of all supported curves in the order of preference.
+  Эта function извлекает список идентификаторов внутренних групп всех поддерживаемых кривых в порядке предпочтения.
 
-  **Результат:** A statically allocated array,
-  terminated with MBEDTLS_ECP_DP_NONE.
+  **Результат:** Статически выделенный array, оканчивающийся MBEDTLS_ECP_DP_NONE.
 
   **Форма вызова:**
 
@@ -795,19 +779,19 @@
   crypto\mbedtls\mbedtls_ecp_grp_id_list()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [ecp.c:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L403) · [ecp.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L540)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e9b73a06cfe2548a).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e9b73a06cfe2548a).
 
 - [`crypto\mbedtls_ecp_is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L21250)
 
-  This function checks if a point is the point at infinity.
+  Эта function проверяет, является ли точка точкой, находящейся на бесконечности.
 
-  **Результат:** `1` if the point is zero.
-  `0` if the point is non-zero.
-  A negative error code on failure.
+  **Результат:** `1`, если точка равна нулю.
+  `0`, если точка ненулевая.
+  Отрицательный error code в случае сбоя.
 
   **Форма вызова:**
 
@@ -815,20 +799,18 @@
   crypto\mbedtls\mbedtls_ecp_is_zero(pt := input_pt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L652) · [ecp.h:696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L696)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f9de9a19508f4f61).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f9de9a19508f4f61).
 
 - [`crypto\mbedtls_ecp_keypair_calc_public`](../../docs/core_catalog/bindings/crypto.lm2#L16744)
 
-  Calculate the public key from a private key in a key pair.
+  Вычислите public key из private key в key pair.
 
-  **Результат:** `0` on success. The key pair object can be used for
-  operations that require the public key.
-  An `MBEDTLS_ERR_ECP_XXX` or an `MBEDTLS_ERR_MPI_XXX`
-  error code on calculation failure.
+  **Результат:** `0` об успехе. object key pair можно использовать для операций, требующих public key.
+  error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_ERR_MPI_XXX` при сбое расчета.
 
   **Форма вызова:**
 
@@ -836,15 +818,15 @@
   crypto\mbedtls\mbedtls_ecp_keypair_calc_public(key := input_key; f_rng := input_f_rng; p_rng := input_p_rng)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.h:1445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1445) · [ecp.h:1458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1458)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6fae71d450cc8bdd).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6fae71d450cc8bdd).
 
 - [`crypto\mbedtls_ecp_keypair_free`](../../docs/core_catalog/bindings/crypto.lm2#L21232)
 
-  This function frees the components of a key pair.
+  Эта function освобождает компоненты key pair.
 
   **Форма вызова:**
 
@@ -852,20 +834,18 @@
   crypto\mbedtls\mbedtls_ecp_keypair_free(key := input_key)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L602) · [ecp.h:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L630)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ebb17a4c941fc86b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ebb17a4c941fc86b).
 
 - [`crypto\mbedtls_ecp_keypair_get_group_id`](../../docs/core_catalog/bindings/crypto.lm2#L9355)
 
-  Query the group that a key pair belongs to.
+  Запросите группу, к которой принадлежит key pair.
 
-  **Результат:** The group ID for the group registered in the key pair
-  object.
-  This is `MBEDTLS_ECP_DP_NONE` if no group has been set
-  in the key pair object.
+  **Результат:** Группа ID для группы, зарегистрированной в object key pair.
+  Это `MBEDTLS_ECP_DP_NONE`, если в object key pair не установлена ​​группа.
 
   **Фрагмент исходного примера:**
 
@@ -885,15 +865,15 @@
   /*
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
   Источник: [ecp.h:1462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1462) · [ecp.h:1471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1471)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_65d78ebfddb67f57).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_65d78ebfddb67f57).
 
 - [`crypto\mbedtls_ecp_keypair_init`](../../docs/core_catalog/bindings/crypto.lm2#L21238)
 
-  This function initializes a key pair as an invalid one.
+  Эта function инициализирует key pair как недействительную.
 
   **Форма вызова:**
 
@@ -901,21 +881,20 @@
   crypto\mbedtls\mbedtls_ecp_keypair_init(key := input_key)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L533) · [ecp.h:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L607)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_59452823e06fad5b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_59452823e06fad5b).
 
 - [`crypto\mbedtls_ecp_mul`](../../docs/core_catalog/bindings/crypto.lm2#L16479)
 
-  This function performs a scalar multiplication of a point by an integer: `R` = `m` * `P.`
+  Эта function выполняет скалярное умножение точки на integer: `R` = `m` * `P.`.
 
-  **Результат:** `0` on success.
-  #MBEDTLS_ERR_ECP_INVALID_KEY if `m` is not a valid private
-  key, or `P` is not a valid public key.
-  #MBEDTLS_ERR_MPI_ALLOC_FAILED on memory-allocation failure.
-  Another negative error code on other kinds of failure.
+  **Результат:** `0` об успехе.
+  #MBEDTLS_ERR_ECP_INVALID_KEY, если `m` не является допустимым private key или `P` не является допустимым public key.
+  #MBEDTLS_ERR_MPI_ALLOC_FAILED при сбое выделения memory.
+  Еще один отрицательный error code при других видах сбоев.
 
   **Форма вызова:**
 
@@ -923,23 +902,21 @@
   crypto\mbedtls\mbedtls_ecp_mul(grp := input_grp; R := input_R; m := input_m; P := input_P; f_rng := input_f_rng; p_rng := input_p_rng)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.h:927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L927) · [ecp.h:956](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L956)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_68954d79a98955b0).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_68954d79a98955b0).
 
 - [`crypto\mbedtls_ecp_mul_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16453)
 
-  This function performs multiplication of a point by an integer: `R` = `m` * `P` in a restartable way.
+  Эта function выполняет перезапускаемый способ умножения точки на integer: `R` = `m` * `P` .
 
-  **Результат:** `0` on success.
-  #MBEDTLS_ERR_ECP_INVALID_KEY if `m` is not a valid private
-  key, or `P` is not a valid public key.
-  #MBEDTLS_ERR_MPI_ALLOC_FAILED on memory-allocation failure.
-  #MBEDTLS_ERR_ECP_IN_PROGRESS if maximum number of
-  operations was reached: see `mbedtls_ecp_set_max_ops`().
-  Another negative error code on other kinds of failure.
+  **Результат:** `0` об успехе.
+  #MBEDTLS_ERR_ECP_INVALID_KEY, если `m` не является допустимым private key или `P` не является допустимым public key.
+  #MBEDTLS_ERR_MPI_ALLOC_FAILED при сбое выделения memory.
+  #MBEDTLS_ERR_ECP_IN_PROGRESS, если достигнуто максимальное количество операций: см. `mbedtls_ecp_set_max_ops`().
+  Еще один отрицательный error code при других видах сбоев.
 
   **Форма вызова:**
 
@@ -947,24 +924,21 @@
   crypto\mbedtls\mbedtls_ecp_mul_restartable(grp := input_grp; R := input_R; m := input_m; P := input_P; f_rng := input_f_rng; p_rng := input_p_rng; rs_ctx := input_rs_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.h:960](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L960) · [ecp.h:990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L990)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_aa8bbc0fdb333eec).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_aa8bbc0fdb333eec).
 
 - [`crypto\mbedtls_ecp_muladd`](../../docs/core_catalog/bindings/crypto.lm2#L16424)
 
-  This function performs multiplication and addition of two points by integers: `R` = `m` * `P` + `n` * `Q`
+  Эта function выполняет умножение и сложение двух точек на integer: `R` = `m` * `P` + `n` * `Q`
 
-  **Результат:** `0` on success.
-  #MBEDTLS_ERR_ECP_INVALID_KEY if `m` or `n` are not
-  valid private keys, or `P` or `Q` are not valid public
-  keys.
-  #MBEDTLS_ERR_MPI_ALLOC_FAILED on memory-allocation failure.
-  #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE if `grp` does not
-  designate a short Weierstrass curve.
-  Another negative error code on other kinds of failure.
+  **Результат:** `0` об успехе.
+  #MBEDTLS_ERR_ECP_INVALID_KEY, если `m` или `n` не являются допустимыми private key или `P` или `Q` не являются допустимыми public key.
+  #MBEDTLS_ERR_MPI_ALLOC_FAILED при сбое выделения memory.
+  #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE, если `grp` не обозначает короткую кривую Вейерштрасса.
+  Еще один отрицательный error code при других видах сбоев.
 
   **Форма вызова:**
 
@@ -972,26 +946,22 @@
   crypto\mbedtls\mbedtls_ecp_muladd(grp := input_grp; R := input_R; m := input_m; P := input_P; n := input_n; Q := input_Q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:2871](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L2871) · [ecp.h:1016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1016)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c9782ed728d33098).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c9782ed728d33098).
 
 - [`crypto\mbedtls_ecp_muladd_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16509)
 
-  This function performs multiplication and addition of two points by integers: `R` = `m` * `P` + `n` * `Q` in a restartable way.
+  Эта function выполняет умножение и сложение двух точек на integer: `R` = `m` * `P` + `n` * `Q`  перезапускаемым способом.
 
-  **Результат:** `0` on success.
-  #MBEDTLS_ERR_ECP_INVALID_KEY if `m` or `n` are not
-  valid private keys, or `P` or `Q` are not valid public
-  keys.
-  #MBEDTLS_ERR_MPI_ALLOC_FAILED on memory-allocation failure.
-  #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE if `grp` does not
-  designate a short Weierstrass curve.
-  #MBEDTLS_ERR_ECP_IN_PROGRESS if maximum number of
-  operations was reached: see `mbedtls_ecp_set_max_ops`().
-  Another negative error code on other kinds of failure.
+  **Результат:** `0` об успехе.
+  #MBEDTLS_ERR_ECP_INVALID_KEY, если `m` или `n` не являются допустимыми private key или `P` или `Q` не являются допустимыми public key.
+  #MBEDTLS_ERR_MPI_ALLOC_FAILED при сбое выделения memory.
+  #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE, если `grp` не обозначает короткую кривую Вейерштрасса.
+  #MBEDTLS_ERR_ECP_IN_PROGRESS, если достигнуто максимальное количество операций: см. `mbedtls_ecp_set_max_ops`().
+  Еще один отрицательный error code при других видах сбоев.
 
   **Форма вызова:**
 
@@ -999,18 +969,18 @@
   crypto\mbedtls\mbedtls_ecp_muladd_restartable(grp := input_grp; R := input_R; m := input_m; P := input_P; n := input_n; Q := input_Q; rs_ctx := input_rs_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:2767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L2767) · [ecp.h:1055](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1055)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_928b7f5ff8a5415c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_928b7f5ff8a5415c).
 
 - [`crypto\mbedtls_ecp_point_cmp`](../../docs/core_catalog/bindings/crypto.lm2#L9369)
 
-  This function compares two points.
+  Эта function сравнивает две точки.
 
-  **Результат:** `0` if the points are equal.
-  #MBEDTLS_ERR_ECP_BAD_INPUT_DATA if the points are not equal.
+  **Результат:** `0`, если очки равны.
+  #MBEDTLS_ERR_ECP_BAD_INPUT_DATA, если очки не равны.
 
   **Форма вызова:**
 
@@ -1018,15 +988,15 @@
   crypto\mbedtls\mbedtls_ecp_point_cmp(P := input_P; Q := input_Q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L660) · [ecp.h:707](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L707)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6f7c6a793af17ce2).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6f7c6a793af17ce2).
 
 - [`crypto\mbedtls_ecp_point_free`](../../docs/core_catalog/bindings/crypto.lm2#L21267)
 
-  This function frees the components of a point.
+  Эта function освобождает компоненты точки.
 
   **Фрагмент исходного примера:**
 
@@ -1046,15 +1016,15 @@
             ECPARAMS */
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
   Источник: [ecp.c:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L543) · [ecp.h:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L614)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2946f2d8f35d5a62).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2946f2d8f35d5a62).
 
 - [`crypto\mbedtls_ecp_point_init`](../../docs/core_catalog/bindings/crypto.lm2#L21273)
 
-  This function initializes a point as zero.
+  Эта function инициализирует точку как ноль.
 
   **Фрагмент исходного примера:**
 
@@ -1074,21 +1044,20 @@
       const char *pers = "ecdsa";
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
   Источник: [ecp.c:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L501) · [ecp.h:589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L589)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f888b1fdf3054141).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f888b1fdf3054141).
 
 - [`crypto\mbedtls_ecp_point_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L10826)
 
-  This function imports a point from unsigned binary data.
+  Эта function импортирует точку из unsigned двоичных данных.
 
-  **Результат:** `0` on success.
-  #MBEDTLS_ERR_ECP_BAD_INPUT_DATA if the input is invalid.
-  #MBEDTLS_ERR_MPI_ALLOC_FAILED on memory-allocation failure.
-  #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE if the import for the
-  given group is not implemented.
+  **Результат:** `0` об успехе.
+  #MBEDTLS_ERR_ECP_BAD_INPUT_DATA, если введенные данные недействительны.
+  #MBEDTLS_ERR_MPI_ALLOC_FAILED при сбое выделения memory.
+  #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE, если импорт для данной группы не реализован.
 
   **Форма вызова:**
 
@@ -1096,18 +1065,18 @@
   crypto\mbedtls\mbedtls_ecp_point_read_binary(grp := input_grp; P := input_P; buf := input_buf; ilen := input_ilen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:768](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L768) · [ecp.h:767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L767)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_779325a215395ebd).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_779325a215395ebd).
 
 - [`crypto\mbedtls_ecp_point_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L16777)
 
-  This function imports a non-zero point from two ASCII strings.
+  Эта function импортирует ненулевую точку из двух string ASCII.
 
-  **Результат:** `0` on success.
-  An `MBEDTLS_ERR_MPI_XXX` error code on failure.
+  **Результат:** `0` об успехе.
+  error code `MBEDTLS_ERR_MPI_XXX` при сбое.
 
   **Форма вызова:**
 
@@ -1115,22 +1084,20 @@
   crypto\mbedtls\mbedtls_ecp_point_read_string(P := input_P; radix := input_radix; x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:675](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L675) · [ecp.h:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L722)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1163f5ae0dda74bf).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1163f5ae0dda74bf).
 
 - [`crypto\mbedtls_ecp_point_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L10709)
 
-  This function exports a point into unsigned binary data.
+  Эта function экспортирует точку в unsigned двоичные данные.
 
-  **Результат:** `0` on success.
-  #MBEDTLS_ERR_ECP_BUFFER_TOO_SMALL if the output buffer
-  is too small to hold the point.
-  #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE if the point format
-  or the export for the given group is not implemented.
-  Another negative error code on other kinds of failure.
+  **Результат:** `0` об успехе.
+  #MBEDTLS_ERR_ECP_BUFFER_TOO_SMALL, если output buffer слишком мал для хранения точки.
+  #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE, если format точки или экспорт для данной группы не реализован.
+  Еще один отрицательный error code при других видах сбоев.
 
   **Форма вызова:**
 
@@ -1138,23 +1105,21 @@
   crypto\mbedtls\mbedtls_ecp_point_write_binary(grp := input_grp; P := input_P; format := input_format; olen := input_olen; buf := input_buf; buflen := input_buflen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L690) · [ecp.h:737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L737)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3d9174f5bcac12ac).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3d9174f5bcac12ac).
 
 - [`crypto\mbedtls_ecp_read_key`](../../docs/core_catalog/bindings/crypto.lm2#L12882)
 
-  This function reads an elliptic curve private key.
+  Эта function считывает private key эллиптической кривой.
 
-  **Результат:** `0` on success.
-  #MBEDTLS_ERR_ECP_INVALID_KEY error if the key is
-  invalid.
-  #MBEDTLS_ERR_MPI_ALLOC_FAILED if memory allocation failed.
-  #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE if the operation for
-  the group is not implemented.
-  Another negative error code on different kinds of failure.
+  **Результат:** `0` об успехе.
+  Ошибка #MBEDTLS_ERR_ECP_INVALID_KEY, если ключ недействителен.
+  #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
+  #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE, если операция для группы не реализована.
+  Еще один отрицательный error code при разного рода сбоях.
 
   **Форма вызова:**
 
@@ -1162,15 +1127,15 @@
   crypto\mbedtls\mbedtls_ecp_read_key(grp_id := input_grp_id; key := input_key; buf := input_buf; buflen := input_buflen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:3193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L3193) · [ecp.h:1284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1284)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_036d0a4581c28da5).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_036d0a4581c28da5).
 
 - [`crypto\mbedtls_ecp_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L21284)
 
-  Free the components of a restart context.
+  Освободите компоненты context перезапуска.
 
   **Форма вызова:**
 
@@ -1178,15 +1143,15 @@
   crypto\mbedtls\mbedtls_ecp_restart_free(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L227) · [ecp.h:648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L648)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4c9d31a9db018b8e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4c9d31a9db018b8e).
 
 - [`crypto\mbedtls_ecp_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L21290)
 
-  Initialize a restart context.
+  Инициализируйте context перезапуска.
 
   **Форма вызова:**
 
@@ -1194,18 +1159,17 @@
   crypto\mbedtls\mbedtls_ecp_restart_init(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L216) · [ecp.h:640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L640)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cea12488874123f4).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_cea12488874123f4).
 
 - [`crypto\mbedtls_ecp_restart_is_enabled`](../../docs/core_catalog/bindings/crypto.lm2#L20791)
 
-  Check if restart is enabled (max_ops != 0)
+  Проверьте, включен ли перезапуск (max_ops != 0)
 
-  **Результат:** `0` if `max_ops` == 0 (restart disabled)
-  `1` otherwise (restart enabled)
+  **Результат:** `0`, если `max_ops` == 0 (перезапуск отключен) `1` в противном случае (перезапуск включен)
 
   **Форма вызова:**
 
@@ -1213,18 +1177,18 @@
   crypto\mbedtls\mbedtls_ecp_restart_is_enabled()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [ecp.c:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L115) · [ecp.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L512)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e2939d27bed53d53).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e2939d27bed53d53).
 
 - [`crypto\mbedtls_ecp_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10182)
 
-  The ECP checkup routine.
+  Процедура проверки ECP.
 
-  **Результат:** `0` on success.
-  `1` on failure.
+  **Результат:** `0` об успехе.
+  `1` при сбое.
 
   **Форма вызова:**
 
@@ -1232,15 +1196,15 @@
   crypto\mbedtls\mbedtls_ecp_self_test(verbose := input_verbose)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:3545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L3545) · [ecp.h:1503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1503)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_09db9424730871e9).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_09db9424730871e9).
 
 - [`crypto\mbedtls_ecp_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L21979)
 
-  Set the maximum number of basic operations done in a row.
+  Установите максимальное количество основных операций, выполняемых подряд.
 
   **Форма вызова:**
 
@@ -1248,23 +1212,21 @@
   crypto\mbedtls\mbedtls_ecp_set_max_ops(max_ops := input_max_ops)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L107) · [ecp.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L447)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_53b00dc6b21c7ae9).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_53b00dc6b21c7ae9).
 
 - [`crypto\mbedtls_ecp_set_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L12904)
 
-  Set the public key in a key pair object.
+  Установите public key в object key pair.
 
-  **Результат:** `0` on success.
-  #MBEDTLS_ERR_ECP_BAD_INPUT_DATA if `key` does not
-  match `grp_id.`
-  #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE if the operation for
-  the group is not implemented.
-  #MBEDTLS_ERR_MPI_ALLOC_FAILED on memory-allocation failure.
-  Another negative error code on other kinds of failure.
+  **Результат:** `0` об успехе.
+  #MBEDTLS_ERR_ECP_BAD_INPUT_DATA, если `key` не соответствует `grp_id.`
+  #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE, если операция для группы не реализована.
+  #MBEDTLS_ERR_MPI_ALLOC_FAILED при сбое выделения memory.
+  Еще один отрицательный error code при других видах сбоев.
 
   **Фрагмент исходного примера:**
 
@@ -1284,19 +1246,19 @@
    */
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
   Источник: [ecp.h:1252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1252) · [ecp.h:1280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1280)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b09d0dae692de071).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b09d0dae692de071).
 
 - [`crypto\mbedtls_ecp_set_zero`](../../docs/core_catalog/bindings/crypto.lm2#L21258)
 
-  This function sets a point to the point at infinity.
+  Эта function устанавливает точку в бесконечность.
 
-  **Результат:** `0` on success.
-  #MBEDTLS_ERR_MPI_ALLOC_FAILED on memory-allocation failure.
-  Another negative error code on other kinds of failure.
+  **Результат:** `0` об успехе.
+  #MBEDTLS_ERR_MPI_ALLOC_FAILED при ошибке выделения memory.
+  Еще один отрицательный error code при других видах сбоев.
 
   **Форма вызова:**
 
@@ -1304,21 +1266,20 @@
   crypto\mbedtls\mbedtls_ecp_set_zero(pt := input_pt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L638) · [ecp.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L685)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0a1bcd10ef50f846).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0a1bcd10ef50f846).
 
 - [`crypto\mbedtls_ecp_tls_read_group`](../../docs/core_catalog/bindings/crypto.lm2#L16364)
 
-  This function sets up an ECP group context from a TLS ECParameters record as defined in RFC 4492, Section 5.4.
+  Эта function устанавливает групповой context ECP из record TLS ECParameters, как определено в RFC 4492, Section 5.4.
 
-  **Результат:** `0` on success.
-  #MBEDTLS_ERR_ECP_BAD_INPUT_DATA if input is invalid.
-  #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE if the group is not
-  recognized.
-  Another negative error code on other kinds of failure.
+  **Результат:** `0` об успехе.
+  #MBEDTLS_ERR_ECP_BAD_INPUT_DATA, если ввод неверен.
+  #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE, если группа не распознана.
+  Еще один отрицательный error code при других видах сбоев.
 
   **Форма вызова:**
 
@@ -1326,21 +1287,20 @@
   crypto\mbedtls\mbedtls_ecp_tls_read_group(grp := input_grp; buf := input_buf; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L910) · [ecp.h:864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L864)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_32f7543033ee379b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_32f7543033ee379b).
 
 - [`crypto\mbedtls_ecp_tls_read_group_id`](../../docs/core_catalog/bindings/crypto.lm2#L16398)
 
-  This function extracts an elliptic curve group ID from a TLS ECParameters record as defined in RFC 4492, Section 5.4.
+  Эта function извлекает группу эллиптических кривых ID из record TLS ECParameters, как определено в RFC 4492, Section 5.4.
 
-  **Результат:** `0` on success.
-  #MBEDTLS_ERR_ECP_BAD_INPUT_DATA if input is invalid.
-  #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE if the group is not
-  recognized.
-  Another negative error code on other kinds of failure.
+  **Результат:** `0` об успехе.
+  #MBEDTLS_ERR_ECP_BAD_INPUT_DATA, если ввод неверен.
+  #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE, если группа не распознана.
+  Еще один отрицательный error code при других видах сбоев.
 
   **Форма вызова:**
 
@@ -1348,20 +1308,19 @@
   crypto\mbedtls\mbedtls_ecp_tls_read_group_id(grp := input_grp; buf := input_buf; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:925](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L925) · [ecp.h:884](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L884)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_80997a041782b4ac).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_80997a041782b4ac).
 
 - [`crypto\mbedtls_ecp_tls_read_point`](../../docs/core_catalog/bindings/crypto.lm2#L10770)
 
-  This function imports a point from a TLS ECPoint record.
+  Эта function импортирует точку из record ECPoint TLS.
 
-  **Результат:** `0` on success.
-  An `MBEDTLS_ERR_MPI_XXX` error code on initialization
-  failure.
-  #MBEDTLS_ERR_ECP_BAD_INPUT_DATA if input is invalid.
+  **Результат:** `0` об успехе.
+  error code `MBEDTLS_ERR_MPI_XXX` при сбое инициализации.
+  #MBEDTLS_ERR_ECP_BAD_INPUT_DATA, если ввод неверен.
 
   **Форма вызова:**
 
@@ -1369,20 +1328,19 @@
   crypto\mbedtls\mbedtls_ecp_tls_read_point(grp := input_grp; pt := input_pt; buf := input_buf; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L840) · [ecp.h:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L796)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2b183f04ff05328e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2b183f04ff05328e).
 
 - [`crypto\mbedtls_ecp_tls_write_group`](../../docs/core_catalog/bindings/crypto.lm2#L10846)
 
-  This function exports an elliptic curve as a TLS ECParameters record as defined in RFC 4492, Section 5.4.
+  Эта function экспортирует эллиптическую кривую как record TLS ECParameters, как определено в RFC 4492, Section 5.4.
 
-  **Результат:** `0` on success.
-  #MBEDTLS_ERR_ECP_BUFFER_TOO_SMALL if the output
-  buffer is too small to hold the exported group.
-  Another negative error code on other kinds of failure.
+  **Результат:** `0` об успехе.
+  #MBEDTLS_ERR_ECP_BUFFER_TOO_SMALL, если output buffer слишком мал для хранения экспортированной группы.
+  Еще один отрицательный error code при других видах сбоев.
 
   **Форма вызова:**
 
@@ -1390,21 +1348,20 @@
   crypto\mbedtls\mbedtls_ecp_tls_write_group(grp := input_grp; olen := input_olen; buf := input_buf; blen := input_blen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:963](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L963) · [ecp.h:905](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L905)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d10d223c023c8899).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d10d223c023c8899).
 
 - [`crypto\mbedtls_ecp_tls_write_point`](../../docs/core_catalog/bindings/crypto.lm2#L10734)
 
-  This function exports a point as a TLS ECPoint record defined in RFC 4492, Section 5.4.
+  Эта function экспортирует точку как record TLS ECPoint, определенную в RFC 4492, Section 5.4.
 
-  **Результат:** `0` on success.
-  #MBEDTLS_ERR_ECP_BAD_INPUT_DATA if the input is invalid.
-  #MBEDTLS_ERR_ECP_BUFFER_TOO_SMALL if the target buffer
-  is too small to hold the exported point.
-  Another negative error code on other kinds of failure.
+  **Результат:** `0` об успехе.
+  #MBEDTLS_ERR_ECP_BAD_INPUT_DATA, если введенные данные недействительны.
+  #MBEDTLS_ERR_ECP_BUFFER_TOO_SMALL, если целевой buffer слишком мал для хранения экспортированной точки.
+  Еще один отрицательный error code при других видах сбоев.
 
   **Форма вызова:**
 
@@ -1412,21 +1369,19 @@
   crypto\mbedtls\mbedtls_ecp_tls_write_point(grp := input_grp; pt := input_pt; format := input_format; olen := input_olen; buf := input_buf; blen := input_blen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L873) · [ecp.h:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L818)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_292970cac4b0d0d1).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_292970cac4b0d0d1).
 
 - [`crypto\mbedtls_ecp_write_key`](../../docs/core_catalog/bindings/crypto.lm2#L16725)
 
-  This function exports an elliptic curve private key.
+  Эта function экспортирует private key эллиптической кривой.
 
-  **Результат:** `0` on success.
-  #MBEDTLS_ERR_ECP_BUFFER_TOO_SMALL or
-  #MBEDTLS_ERR_MPI_BUFFER_TOO_SMALL if the `key`
-  representation is larger than the available space in `buf.`
-  Another negative error code on different kinds of failure.
+  **Результат:** `0` об успехе.
+  #MBEDTLS_ERR_ECP_BUFFER_TOO_SMALL или
+  #MBEDTLS_ERR_MPI_BUFFER_TOO_SMALL, если представление `key` больше, чем доступное пространство в `buf.`. Еще один отрицательный error code при различных видах сбоев.
 
   **Форма вызова:**
 
@@ -1434,22 +1389,19 @@
   crypto\mbedtls\mbedtls_ecp_write_key(key := input_key; buf := input_buf; buflen := input_buflen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:3273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L3273) · [ecp.h:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1321)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3564a9b0b6f64d21).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3564a9b0b6f64d21).
 
 - [`crypto\mbedtls_ecp_write_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L10914)
 
-  This function exports an elliptic curve private key.
+  Эта function экспортирует private key эллиптической кривой.
 
-  **Результат:** `0` on success.
-  #MBEDTLS_ERR_ECP_BUFFER_TOO_SMALL if the `key`
-  representation is larger than the available space in `buf.`
-  #MBEDTLS_ERR_ECP_BAD_INPUT_DATA if no private key is
-  set in `key.`
-  Another negative error code on different kinds of failure.
+  **Результат:** `0` об успехе.
+  #MBEDTLS_ERR_ECP_BUFFER_TOO_SMALL, если представление `key` больше, чем доступное пространство в `buf.`.
+  #MBEDTLS_ERR_ECP_BAD_INPUT_DATA, если в `key.` не установлен private key. Еще один отрицательный error code при различных видах сбоев.
 
   **Форма вызова:**
 
@@ -1457,22 +1409,20 @@
   crypto\mbedtls\mbedtls_ecp_write_key_ext(key := input_key; olen := input_olen; buf := input_buf; buflen := input_buflen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.h:1369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1369) · [ecp.h:1388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1388)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_943c031142efc9fc).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_943c031142efc9fc).
 
 - [`crypto\mbedtls_ecp_write_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L10893)
 
-  This function exports an elliptic curve public key.
+  Эта function экспортирует public key эллиптической кривой.
 
-  **Результат:** `0` on success.
-  #MBEDTLS_ERR_ECP_BUFFER_TOO_SMALL if the output buffer
-  is too small to hold the point.
-  #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE if the point format
-  or the export for the given group is not implemented.
-  Another negative error code on other kinds of failure.
+  **Результат:** `0` об успехе.
+  #MBEDTLS_ERR_ECP_BUFFER_TOO_SMALL, если output buffer слишком мал для хранения точки.
+  #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE, если format точки или экспорт для данной группы не реализован.
+  Еще один отрицательный error code при других видах сбоев.
 
   **Фрагмент исходного примера:**
 
@@ -1492,10 +1442,10 @@
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
   Источник: [ecp.c:3341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L3341) · [ecp.h:1391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1391)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8eeaa04b189036c7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8eeaa04b189036c7).
 
 [Все группы операторов](../operators.ru.md) · [Криптография](crypto.ru.md)

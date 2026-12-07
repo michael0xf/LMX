@@ -1,0 +1,480 @@
+# netsurf_extra:libnsgif — справка по методам
+
+Закреплённая версия исходников: `1.0.0`. Лицензия: MIT.
+
+После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+
+<a id="method-capi_98e336c155c20086"></a>
+## `nsgif_create`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `bitmap_vt` | `const nsgif_bitmap_cb_vt *` | [in] function работы с растровыми изображениями v-таблица. |
+| `bitmap_fmt` | `nsgif_bitmap_fmt_t` | [in] Спецификация format пикселей растрового изображения. |
+| `gif_out` | `nsgif_t * *` | [out] Возвращает object `nsgif_t` в случае успеха. |
+
+```c
+nsgif_error nsgif_create ( const nsgif_bitmap_cb_vt * bitmap_vt , nsgif_bitmap_fmt_t bitmap_fmt , nsgif_t * * gif_out )
+```
+
+Создайте object NSGIF.
+
+экспортированная function, описанная в nsgif.h
+
+**Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
+
+**Форма вызова:**
+
+```lm2
+image\libnsgif\nsgif_create(bitmap_vt := input_bitmap_vt; bitmap_fmt := input_bitmap_fmt; gif_out := input_gif_out)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [gif.c:1491](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1491) · [nsgif.h:251](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L251) · [nsgif.h:260](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L260)
+
+
+<a id="method-capi_246cd58d9ad18755"></a>
+## `nsgif_data_complete`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `gif` | `nsgif_t *` | [in] object `nsgif_t`. |
+
+```c
+void nsgif_data_complete ( nsgif_t * gif )
+```
+
+Сообщите libnsgif, что все данные gif предоставлены.
+
+Вызовите это после вызова `nsgif_data_scan` со всеми исходными данными GIF. Вы можете вызывать `nsgif_data_scan` несколько раз, пока это не будет вызвано, и после этого `nsgif_data_scan` вернет ошибку.
+
+Вы можете декодировать GIF до его вызова, однако он не сможет декодировать какие-либо усеченные данные конечного frame и не будет выполнять циклы при управлении через `nsgif_frame_prepare` (поскольку он не знает, будут ли в будущих данных предоставлены еще frame).
+
+экспортированная function, описанная в nsgif.h
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+image\libnsgif\nsgif_data_complete(gif := input_gif)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [gif.c:1766](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1766) · [nsgif.h:306](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L306) · [nsgif.h:321](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L321)
+
+
+<a id="method-capi_2c56dfa10ef8b568"></a>
+## `nsgif_data_scan`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `gif` | `nsgif_t *` | [in] object `nsgif_t`. |
+| `size` | `size_t` | [in] Количество byte в данных. |
+| `data` | `const uint8_t *` | [in] Необработанные исходные данные GIF. |
+
+```c
+nsgif_error nsgif_data_scan ( nsgif_t * gif , size_t size , const uint8_t * data )
+```
+
+Сканируйте данные исходного изображения.
+
+Это используется для подачи исходных данных в LibNSGIF. Это необходимо вызвать перед вызовом `nsgif_frame_decode`.
+
+Его можно вызывать несколько раз с увеличением размера. Если он вызывается несколько раз, поскольку доступно больше данных (например, медленная выборка по сети), каждый раз необходимо предоставлять данные, уже переданные в `nsgif_data_scan`.
+
+Как только все данные будут предоставлены, позвоните по `nsgif_data_complete`.
+
+Например, если вы вызываете `nsgif_data_scan` с byte данных 25, а затем извлекаете другие byte 10, вам нужно будет вызвать `nsgif_data_scan` с размером 35 byte, и все byte 35 должны находиться в непрерывной memory. Безопасно использовать `realloc` в исходном buffer между вызовами `nsgif_data_scan`.
+(Фактический pointer данных может быть другим.)
+
+В случае возникновения ошибки все ранее отсканированные frame сохраняются.
+
+Обратите внимание, что ошибка, возвращаемая этой function, носит чисто информационный характер.
+Пока доступен хотя бы один frame, вы можете отображать frame.
+
+экспортированная function, описанная в nsgif.h
+
+**Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
+
+**Форма вызова:**
+
+```lm2
+image\libnsgif\nsgif_data_scan(gif := input_gif; size := input_size; data := input_data)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [gif.c:1611](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1611) · [nsgif.h:272](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L272) · [nsgif.h:301](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L301)
+
+
+<a id="method-capi_f91738f806f53732"></a>
+## `nsgif_destroy`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `gif` | `nsgif_t *` | [in] NSGIF бесплатно. |
+
+```c
+void nsgif_destroy ( nsgif_t * gif )
+```
+
+Освободите object NSGIF.
+
+экспортированная function, описанная в nsgif.h
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+image\libnsgif\nsgif_destroy(gif := input_gif)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [gif.c:1386](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1386) · [nsgif.h:265](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L265) · [nsgif.h:270](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L270)
+
+
+<a id="method-capi_bf297ee77f7bb39e"></a>
+## `nsgif_frame_decode`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `gif` | `nsgif_t *` | [in] object `nsgif_t`. |
+| `frame` | `uint32_t` | [in] Номер frame для декодирования. |
+| `bitmap` | `nsgif_bitmap_t * *` | [out] В случае успеха возвращает pointer на structure растрового изображения, выделенную клиенту и принадлежащую nsgif. |
+
+```c
+nsgif_error nsgif_frame_decode ( nsgif_t * gif , uint32_t frame , nsgif_bitmap_t * * bitmap )
+```
+
+Декодирует frame GIF.
+
+экспортированная function, описанная в nsgif.h
+
+**Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
+
+**Форма вызова:**
+
+```lm2
+image\libnsgif\nsgif_frame_decode(gif := input_gif; frame := input_frame; bitmap := input_bitmap)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [gif.c:1950](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1950) · [nsgif.h:348](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L348) · [nsgif.h:358](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L358)
+
+
+<a id="method-capi_f79d51bb6df6f93e"></a>
+## `nsgif_frame_prepare`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `gif` | `nsgif_t *` | [in] object `nsgif_t`. |
+| `area` | `nsgif_rect_t *` | [out] Область в пикселях, которую необходимо перерисовать. |
+| `delay_cs` | `uint32_t *` | [out] Время ожидания после frame_new перед следующим frame в CS. |
+| `frame_new` | `uint32_t *` | [out] frame для декодирования. |
+
+```c
+nsgif_error nsgif_frame_prepare ( nsgif_t * gif , nsgif_rect_t * area , uint32_t * delay_cs , uint32_t * frame_new )
+```
+
+Приготовьтесь показать frame.
+
+Если это последний frame анимации с конечным количеством циклов, возвращаемый `delay_cs` будет `NSGIF_INFINITE`, что указывает на то, что frame должен отображаться вечно.
+
+Обратите внимание: если для этого gif-файла не был вызван `nsgif_data_complete`, анимированные GIF-файлы не будут возвращаться к началу. Вместо этого он вернет NSGIF_ERR_END_OF_DATA.
+
+экспортированная function, описанная в nsgif.h
+
+**Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
+
+**Форма вызова:**
+
+```lm2
+image\libnsgif\nsgif_frame_prepare(gif := input_gif; area := input_area; delay_cs := input_delay_cs; frame_new := input_frame_new)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [gif.c:1876](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1876) · [nsgif.h:324](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L324) · [nsgif.h:342](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L342)
+
+
+<a id="method-capi_033b2f8e2b6ab4f6"></a>
+## `nsgif_get_frame_info`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `gif` | `const nsgif_t *` | [in] object `nsgif_t`, для которого требуется получить информацию о frame. |
+| `frame` | `uint32_t` | [in] Номер frame, для которого требуется получить информацию. |
+
+```c
+const nsgif_frame_info_t * nsgif_get_frame_info ( const nsgif_t * gif , uint32_t frame )
+```
+
+Получите информацию о GIF из object `nsgif_t`.
+
+экспортированная function, описанная в nsgif.h
+
+**Результат:** Информация о frame gif или NULL в случае ошибки.
+
+**Форма вызова:**
+
+```lm2
+image\libnsgif\nsgif_get_frame_info(gif := input_gif; frame := input_frame)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [gif.c:1993](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1993) · [nsgif.h:452](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L452) · [nsgif.h:460](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L460)
+
+
+<a id="method-capi_ee651b4a8b37800a"></a>
+## `nsgif_get_info`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `gif` | `const nsgif_t *` | [in] object `nsgif_t`, для которого требуется получить информацию. |
+
+```c
+const nsgif_info_t * nsgif_get_info ( const nsgif_t * gif )
+```
+
+Получите информацию о GIF из object `nsgif_t`.
+
+экспортированная function, описанная в nsgif.h
+
+**Результат:** Информация о gif или NULL в случае ошибки.
+
+**Форма вызова:**
+
+```lm2
+image\libnsgif\nsgif_get_info(gif := input_gif)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [gif.c:1987](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1987) · [nsgif.h:443](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L443) · [nsgif.h:450](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L450)
+
+
+<a id="method-capi_7ced7007f6340456"></a>
+## `nsgif_global_palette`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `gif` | `const nsgif_t *` | [in] object `nsgif_t`. |
+| `table` | `uint32_t [ NSGIF_MAX_COLOURS ]` | [out] Клиентский buffer для хранения таблицы цветов. |
+| `entries` | `size_t *` | [out] Количество используемых записей в таблице цветов. |
+
+```c
+void nsgif_global_palette ( const nsgif_t * gif , uint32_t table [ NSGIF_MAX_COLOURS ] , size_t * entries )
+```
+
+Получите глобальную цветовую палитру.
+
+Если у GIF нет глобальной таблицы цветов, будет возвращена цветовая палитра по умолчанию.
+
+Цвета в том же format пикселей, что и `nsgif_bitmap_t`.
+
+экспортированная function, описанная в nsgif.h
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+image\libnsgif\nsgif_global_palette(gif := input_gif; table := input_table; entries := input_entries)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [gif.c:2005](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L2005) · [nsgif.h:464](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L464) · [nsgif.h:476](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L476)
+
+
+<a id="method-capi_7824027916fd19fc"></a>
+## `nsgif_local_palette`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `gif` | `const nsgif_t *` | [in] object `nsgif_t`. |
+| `frame` | `uint32_t` | [in] Рамка, для которой нужно получить палитру. |
+| `table` | `uint32_t [ NSGIF_MAX_COLOURS ]` | [out] Клиентский buffer для хранения таблицы цветов. |
+| `entries` | `size_t *` | [out] Количество используемых записей в таблице цветов. |
+
+```c
+bool nsgif_local_palette ( const nsgif_t * gif , uint32_t frame , uint32_t table [ NSGIF_MAX_COLOURS ] , size_t * entries )
+```
+
+Получите локальную цветовую палитру для frame.
+
+Фреймы могут не иметь локальной палитры. В этом случае они используют глобальную палитру.
+Эта function возвращает false, если у фрейма нет локальной палитры.
+
+Цвета в том же format пикселей, что и `nsgif_bitmap_t`.
+
+экспортированная function, описанная в nsgif.h
+
+**Результат:** true, если возвращается палитра, в противном случае — false.
+
+**Форма вызова:**
+
+```lm2
+image\libnsgif\nsgif_local_palette(gif := input_gif; frame := input_frame; table := input_table; entries := input_entries)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [gif.c:2017](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L2017) · [nsgif.h:481](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L481) · [nsgif.h:495](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L495)
+
+
+<a id="method-capi_5acdbee38771f57c"></a>
+## `nsgif_reset`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `gif` | `nsgif_t *` | [in] object `nsgif_t`. |
+
+```c
+nsgif_error nsgif_reset ( nsgif_t * gif )
+```
+
+Сбросьте анимацию GIF.
+
+Некоторые анимации предназначены для повторения только N раз, а затем навсегда показывают последний frame. Эта function сбрасывает счетчики циклов и frame, чтобы анимацию можно было воспроизвести без затрат на воссоздание object `nsgif_t` и повторное сканирование необработанных данных.
+
+**Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
+
+**Форма вызова:**
+
+```lm2
+image\libnsgif\nsgif_reset(gif := input_gif)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nsgif.h:363](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L363) · [nsgif.h:375](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L375)
+
+
+<a id="method-capi_d009b30a7b436657"></a>
+## `nsgif_set_frame_delay_behaviour`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `gif` | `nsgif_t *` | [in] object `nsgif_t` для настройки. |
+| `delay_min` | `uint16_t` | [in] Минимальная задержка frame в сантисекундах. |
+| `delay_default` | `uint16_t` | [in] Задержка, используемая, если задержка frame меньше `delay_min`. |
+
+```c
+void nsgif_set_frame_delay_behaviour ( nsgif_t * gif , uint16_t delay_min , uint16_t delay_default )
+```
+
+Настройте обработку небольших задержек frame.
+
+Исторически люди создавали GIF-файлы с небольшой задержкой frame, однако из-за медленного оборудования того времени они фактически воспроизводились намного медленнее. По мере того, как компьютеры ускорялись, декодеры стали игнорировать слишком малые задержки frame, чтобы предотвратить воспроизведение анимации быстрее, чем предполагалось.
+
+По умолчанию управляемая анимация `nsgif_frame_prepare`() переопределяет задержки frame менее 2 сантисекунд с задержкой frame по умолчанию 10 сантисекунд. Это соответствует поведению веб-браузеров и других средств визуализации.
+
+Как минимальные значения, так и значения по умолчанию могут быть переопределены клиентом для данного GIF. Чтобы получить задержки frame точно так, как указано в файле GIF, установите `delay_min` на ноль.
+
+Обратите внимание, что это не влияет на задержку frame в structure информации о frame (`nsgif_frame_info_t`), которая всегда будет содержать значения, указанные в GIF.
+
+экспортированная function, описанная в nsgif.h
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+image\libnsgif\nsgif_set_frame_delay_behaviour(gif := input_gif; delay_min := input_delay_min; delay_default := input_delay_default)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [gif.c:1517](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1517) · [nsgif.h:501](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L501) · [nsgif.h:527](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L527)
+
+
+<a id="method-capi_2c8edb29c9478e34"></a>
+## `nsgif_str_disposal`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `disposal` | `enum nsgif_disposal` | [in] method утилизации для преобразования. |
+
+```c
+const char * nsgif_str_disposal ( enum nsgif_disposal disposal )
+```
+
+Преобразуйте method удаления в string.
+
+экспортированная function, описанная в nsgif.h
+
+**Результат:** Строковое представление данного method утилизации.
+
+**Форма вызова:**
+
+```lm2
+image\libnsgif\nsgif_str_disposal(disposal := input_disposal)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [gif.c:2064](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L2064) · [nsgif.h:414](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L414) · [nsgif.h:420](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L420)
+
+
+<a id="method-capi_8e35f8b1b5e35732"></a>
+## `nsgif_strerror`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `err` | `nsgif_error` | [in] error code для преобразования. |
+
+```c
+const char * nsgif_strerror ( nsgif_error err )
+```
+
+Преобразуйте error code в string.
+
+экспортированная function, описанная в nsgif.h
+
+**Результат:** Строковое представление данного error code.
+
+**Форма вызова:**
+
+```lm2
+image\libnsgif\nsgif_strerror(err := input_err)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [gif.c:2042](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L2042) · [nsgif.h:243](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L243) · [nsgif.h:249](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L249)

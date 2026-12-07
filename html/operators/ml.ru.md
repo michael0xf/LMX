@@ -73,7 +73,7 @@ GenannLinearExample:
 
 - [`ml\chw2hwc_q7`](../../docs/core_catalog/bindings/ml.lm2#L5276)
 
-  (deprecated) change format from CHW to HWC the shape of the data, input data, output data
+  (устарело) изменить format с CHW на HWC форму данных, входные данные, выходные данные
 
   **Форма вызова:**
 
@@ -81,15 +81,15 @@ GenannLinearExample:
   ml\nnom\chw2hwc_q7(shape := input_shape; p_in := input_p_in; p_out := input_p_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_tensor.c:225](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_tensor.c#L225) · [nnom_tensor.h:48](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L48)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_53abb74e81bf1a55).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_53abb74e81bf1a55).
 
 - [`ml\genann_copy`](../../docs/core_catalog/bindings/ml.lm2#L226)
 
-  Returns a new copy of ann.
+  Возвращает новую копию an.
 
   **Форма вызова:**
 
@@ -97,15 +97,15 @@ GenannLinearExample:
   ml\genann\genann_copy(ann := input_ann)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [genann.h:82](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L82) · [genann.h:83](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L83)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_2abeb2ab6b304ac7).
+  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_2abeb2ab6b304ac7).
 
 - [`ml\genann_init`](../../docs/core_catalog/bindings/ml.lm2#L252)
 
-  Creates and returns a new ann.
+  Создает и возвращает новую запись.
 
   **Форма вызова:**
 
@@ -113,15 +113,15 @@ GenannLinearExample:
   ml\genann\genann_init(inputs := input_inputs; hidden_layers := input_hidden_layers; hidden := input_hidden; outputs := input_outputs)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [genann.h:73](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L73) · [genann.h:74](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L74)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_43af6dcbdac5233e).
+  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_43af6dcbdac5233e).
 
 - [`ml\hwc2chw_q7`](../../docs/core_catalog/bindings/ml.lm2#L5284)
 
-  deprecated.
+  устарел.
 
   **Форма вызова:**
 
@@ -129,11 +129,11 @@ GenannLinearExample:
   ml\nnom\hwc2chw_q7(shape := input_shape; p_in := input_p_in; p_out := input_p_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_tensor.c:207](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_tensor.c#L207) · [nnom_tensor.h:46](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L46)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_2509e8fcef52db6d).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_2509e8fcef52db6d).
 
 - [`ml\kann_clone`](../../docs/core_catalog/bindings/ml.lm2#L1204)
 
@@ -143,15 +143,15 @@ GenannLinearExample:
   ml\kann\kann_clone(a := input_a; batch_size := input_batch_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:95](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L95)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_8fb2804d47c5dcac).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_8fb2804d47c5dcac).
 
 - [`ml\kann_copy_mt`](../../docs/core_catalog/bindings/ml.lm2#L1244)
 
-  Copy internal values back to a node
+  Скопируйте внутренние значения обратно в узел
 
   **Форма вызова:**
 
@@ -159,17 +159,17 @@ GenannLinearExample:
   ml\kann\kann_copy_mt(a := input_a; mbs := input_mbs; i := input_i)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:139](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L139) · [kann.h:149](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L149)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_82c432d9de452161).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_82c432d9de452161).
 
 - [`ml\kann_feed_bind`](../../docs/core_catalog/bindings/ml.lm2#L1123)
 
-  Bind float arrays to feed nodes
+  Привязка array float к узлам подачи
 
-  **Результат:** number of matching feed nodes
+  **Результат:** количество совпадающих узлов подачи
 
   **Форма вызова:**
 
@@ -177,23 +177,23 @@ GenannLinearExample:
   ml\kann\kann_feed_bind(a := input_a; ext_flag := input_ext_flag; ext_label := input_ext_label; x := input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:112](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L112) · [kann.h:122](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L122)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_643c4425eaf59884).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_643c4425eaf59884).
 
 - [`ml\kann_new`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_bc4f64cd69969f61)
 
-  Generate a network from a computational graph
+  Создайте сеть из вычислительного графа
 
-  **Результат:** network on success, or NULL otherwise
+  **Результат:** сеть в случае успеха или NULL в противном случае
 
-  **Форма вызова:** variadic arguments require a finite typed specialization
+  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [kann.h:69](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L69) · [kann.h:82](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L82)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_bc4f64cd69969f61).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_bc4f64cd69969f61).
 
 - [`ml\kann_new_bias`](../../docs/core_catalog/bindings/ml.lm2#L475)
 
@@ -203,29 +203,29 @@ GenannLinearExample:
   ml\kann\kann_new_bias(n := input_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:221](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L221)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_7c10c6d99eb153dc).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_7c10c6d99eb153dc).
 
 - [`ml\kann_new_leaf`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_8698b6649c673b7d)
 
-  flag can be KAD_CONST or KAD_VAR
+  flag может быть KAD_CONST или KAD_VAR
 
-  **Форма вызова:** variadic arguments require a finite typed specialization
+  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [kann.h:218](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L218) · [kann.h:218](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L218)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_8698b6649c673b7d).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_8698b6649c673b7d).
 
 - [`ml\kann_new_leaf2`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_bd684aa8ac206336)
 
-  **Форма вызова:** variadic arguments require a finite typed specialization
+  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [kann.h:225](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L225)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_bd684aa8ac206336).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_bd684aa8ac206336).
 
 - [`ml\kann_new_scalar`](../../docs/core_catalog/bindings/ml.lm2#L535)
 
@@ -235,11 +235,11 @@ GenannLinearExample:
   ml\kann\kann_new_scalar(flag := input_flag; x := input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:219](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L219)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_2d3c75130d9276bc).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_2d3c75130d9276bc).
 
 - [`ml\kann_new_weight`](../../docs/core_catalog/bindings/ml.lm2#L466)
 
@@ -249,15 +249,15 @@ GenannLinearExample:
   ml\kann\kann_new_weight(n_row := input_n_row; n_col := input_n_col)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:220](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L220)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_14cc94c50803edbc).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_14cc94c50803edbc).
 
 - [`ml\new_tensor`](../../docs/core_catalog/bindings/ml.lm2#L5312)
 
-  initialise/create new tensor
+  инициализировать/создать новый тензор
 
   **Форма вызова:**
 
@@ -265,11 +265,11 @@ GenannLinearExample:
   ml\nnom\new_tensor(type := input_type; num_dim := input_num_dim; num_channel := input_num_channel)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_tensor.c:52](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_tensor.c#L52) · [nnom_tensor.h:25](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L25)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a64702b7b31e4b9e).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a64702b7b31e4b9e).
 
 - [`ml\nnom_mem`](../../docs/core_catalog/bindings/ml.lm2#L6569)
 
@@ -281,15 +281,15 @@ GenannLinearExample:
   ml\nnom\nnom_mem(size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom.h:384](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L384) · [nnom.h:385](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L385)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_3074294852097c20).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_3074294852097c20).
 
 - [`ml\nnom_mem_stat`](../../docs/core_catalog/bindings/ml.lm2#L5993)
 
-  get how much memory has been taken
+  узнать, сколько memory занято
 
   **Форма вызова:**
 
@@ -297,15 +297,15 @@ GenannLinearExample:
   ml\nnom\nnom_mem_stat()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [nnom.h:387](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L387) · [nnom.h:388](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L388)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_efba9a4bb5a511cf).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_efba9a4bb5a511cf).
 
 - [`ml\tensor_chw2hwc_q7`](../../docs/core_catalog/bindings/ml.lm2#L6481)
 
-  change format from CHW to HWC the shape of the data, input data, output data
+  изменить format с CHW на HWC форму данных, входные данные, выходные данные
 
   **Форма вызова:**
 
@@ -313,15 +313,15 @@ GenannLinearExample:
   ml\nnom\tensor_chw2hwc_q7(des := input_des; src := input_src)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_tensor.c:181](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_tensor.c#L181) · [nnom_tensor.h:42](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L42)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_ab0516d24f265c71).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ab0516d24f265c71).
 
 - [`ml\tensor_cpy_attr`](../../docs/core_catalog/bindings/ml.lm2#L6470)
 
-  this method copy the attributes of a tensor to a new tensor before that, src and des tensor must already have QTYPE and NUM_OF_DIM set. Note, the tensors must have the same lenght. this method wont cpy the memory pointer data (we will assign memory later after building)
+  перед этим этот method копирует атрибуты тензора в новый тензор, для src и des tensor уже должны быть установлены QTYPE и NUM_OF_DIM. Обратите внимание: тензоры должны иметь одинаковую длину. этот method не копирует данные pointer memory (мы назначим memory позже после сборки)
 
   **Форма вызова:**
 
@@ -329,11 +329,11 @@ GenannLinearExample:
   ml\nnom\tensor_cpy_attr(des := input_des; src := input_src)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_tensor.c:134](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_tensor.c#L134) · [nnom_tensor.h:32](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L32)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b0639746a6f726cf).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b0639746a6f726cf).
 
 - [`ml\tensor_get_num_channel`](../../docs/core_catalog/bindings/ml.lm2#L6497)
 
@@ -343,15 +343,15 @@ GenannLinearExample:
   ml\nnom\tensor_get_num_channel(t := input_t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_tensor.h:33](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L33)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_fb33e38e53a95107).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_fb33e38e53a95107).
 
 - [`ml\tensor_hwc2chw_q7`](../../docs/core_catalog/bindings/ml.lm2#L6488)
 
-  only support 3d tensor change format from CHW to HWC the shape of the data, input data, output data
+  поддерживает только format изменения 3D-тензора с CHW на HWC форму данных, входные данные, выходные данные
 
   **Форма вызова:**
 
@@ -359,15 +359,15 @@ GenannLinearExample:
   ml\nnom\tensor_hwc2chw_q7(des := input_des; src := input_src)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_tensor.c:160](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_tensor.c#L160) · [nnom_tensor.h:37](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L37)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_3c3cc09a99052b75).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_3c3cc09a99052b75).
 
 - [`ml\tensor_set_attr`](../../docs/core_catalog/bindings/ml.lm2#L5572)
 
-  set tensor by pointer for tensor with quantized type NNOM_QTYPE_PER_AXIS
+  установить тензор по pointer для тензора с квантованным type NNOM_QTYPE_PER_AXIS
 
   **Форма вызова:**
 
@@ -375,15 +375,15 @@ GenannLinearExample:
   ml\nnom\tensor_set_attr(t := input_t; dec_bit := input_dec_bit; offset := input_offset; dim := input_dim; num_dim := input_num_dim; bitwidth := input_bitwidth)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_tensor.c:109](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_tensor.c#L109) · [nnom_tensor.h:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L30)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_4038f098f9a3f9d1).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4038f098f9a3f9d1).
 
 - [`ml\tensor_set_attr_v`](../../docs/core_catalog/bindings/ml.lm2#L5551)
 
-  set tensor by value for tensor with quantized type NNOM_QTYPE_PER_TENSOR
+  установить тензор по значению для тензора с квантованным type NNOM_QTYPE_PER_TENSOR
 
   **Форма вызова:**
 
@@ -391,15 +391,15 @@ GenannLinearExample:
   ml\nnom\tensor_set_attr_v(t := input_t; dec_bit := input_dec_bit; offset := input_offset; dim := input_dim; num_dim := input_num_dim; bitwidth := input_bitwidth)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_tensor.c:91](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_tensor.c#L91) · [nnom_tensor.h:26](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L26)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_de13283095be87dd).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_de13283095be87dd).
 
 - [`ml\tensor_size`](../../docs/core_catalog/bindings/ml.lm2#L6503)
 
-  tensor size
+  размер тензора
 
   **Форма вызова:**
 
@@ -407,11 +407,11 @@ GenannLinearExample:
   ml\nnom\tensor_size(t := input_t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_tensor.c:21](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_tensor.c#L21) · [nnom_tensor.h:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L34)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5cf3220627d37216).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5cf3220627d37216).
 
 - [`ml\tensor_size_byte`](../../docs/core_catalog/bindings/ml.lm2#L6508)
 
@@ -421,11 +421,11 @@ GenannLinearExample:
   ml\nnom\tensor_size_byte(t := input_t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_tensor.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L35)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_79ed823b5f4e47dd).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_79ed823b5f4e47dd).
 
 <a id="family-allocate"></a>
 ### Подготовка и освобождение памяти
@@ -443,15 +443,15 @@ GenannLinearExample:
   ml\nnom\delete_tensor(t := input_t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_tensor.h:24](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L24)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f90f53dae7d87561).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f90f53dae7d87561).
 
 - [`ml\genann_free`](../../docs/core_catalog/bindings/ml.lm2#L356)
 
-  Frees the memory used by an ann.
+  Освобождает memory, используемую ann.
 
   **Форма вызова:**
 
@@ -459,11 +459,11 @@ GenannLinearExample:
   ml\genann\genann_free(ann := input_ann)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [genann.h:85](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L85) · [genann.h:86](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L86)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_beec36282fb8680b).
+  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_beec36282fb8680b).
 
 - [`ml\kann_data_free`](../../docs/core_catalog/bindings/ml.lm2#L1636)
 
@@ -473,15 +473,15 @@ GenannLinearExample:
   ml\kann\kann_data_free(d := input_d)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann_data.h:16](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann_extra/kann_data.h#L16)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_95ad82ede1496f22).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_95ad82ede1496f22).
 
 - [`ml\kann_delete`](../../docs/core_catalog/bindings/ml.lm2#L1655)
 
-  delete a network generated by kann_new() or kann_layer_final()
+  удалить сеть, созданную kann_new() или kann_layer_final()
 
   **Форма вызова:**
 
@@ -489,15 +489,15 @@ GenannLinearExample:
   ml\kann\kann_delete(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:96](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L96) · [kann.h:96](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L96)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_7b2e99f701e84da9).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_7b2e99f701e84da9).
 
 - [`ml\kann_delete_unrolled`](../../docs/core_catalog/bindings/ml.lm2#L1661)
 
-  delete a network generated by kann_unroll()
+  удалить сеть, созданную kann_unroll()
 
   **Форма вызова:**
 
@@ -505,11 +505,11 @@ GenannLinearExample:
   ml\kann\kann_delete_unrolled(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:97](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L97) · [kann.h:97](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L97)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_60df097b606fae6b).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_60df097b606fae6b).
 
 - [`ml\nnom_free`](../../docs/core_catalog/bindings/ml.lm2#L6002)
 
@@ -519,11 +519,11 @@ GenannLinearExample:
   ml\nnom\nnom_free(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom.h:337](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L337)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_0f1704c0b0e1a48c).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_0f1704c0b0e1a48c).
 
 - [`ml\nnom_malloc`](../../docs/core_catalog/bindings/ml.lm2#L6563)
 
@@ -533,11 +533,11 @@ GenannLinearExample:
   ml\nnom\nnom_malloc(size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom.h:336](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L336)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_cf61a397c316f11c).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_cf61a397c316f11c).
 
 - [`ml\simple_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6449)
 
@@ -547,11 +547,11 @@ GenannLinearExample:
   ml\nnom\simple_cell_free(cell := input_cell)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_simple_cell.h:77](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_simple_cell.h#L77)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b71ac992b3b2e8f9).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b71ac992b3b2e8f9).
 
 - [`ml\xtfree`](../../docs/core_catalog/bindings/ml.lm2#L6945)
 
@@ -561,11 +561,11 @@ GenannLinearExample:
   ml\tinn\xtfree(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Tinn.h:38](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L38)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_tinn.md#method-capi_d55539903135f7aa).
+  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_tinn.ru.md#method-capi_d55539903135f7aa).
 
 <a id="family-data"></a>
 ### Данные и сериализация
@@ -577,7 +577,7 @@ GenannLinearExample:
 
 - [`ml\genann_read`](../../docs/core_catalog/bindings/ml.lm2#L346)
 
-  Creates ANN from file saved with genann_write.
+  Создает ANN из файла, сохраненного с помощью genann_write.
 
   **Форма вызова:**
 
@@ -585,15 +585,15 @@ GenannLinearExample:
   ml\genann\genann_read(in := input_in)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [genann.h:76](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L76) · [genann.h:77](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L77)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_1065de2c0e707572).
+  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_1065de2c0e707572).
 
 - [`ml\genann_write`](../../docs/core_catalog/bindings/ml.lm2#L293)
 
-  Saves the ann.
+  Спасает Анну.
 
   **Форма вызова:**
 
@@ -601,11 +601,11 @@ GenannLinearExample:
   ml\genann\genann_write(ann := input_ann; out := input_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [genann.h:94](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L94) · [genann.h:95](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L95)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_00abdf2bd40c96b0).
+  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_00abdf2bd40c96b0).
 
 - [`ml\kann_data_read`](../../docs/core_catalog/bindings/ml.lm2#L397)
 
@@ -615,11 +615,11 @@ GenannLinearExample:
   ml\kann\kann_data_read(fn := input_fn)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann_data.h:15](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann_extra/kann_data.h#L15)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_415712e1bf7c85a7).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_415712e1bf7c85a7).
 
 - [`ml\kann_load`](../../docs/core_catalog/bindings/ml.lm2#L406)
 
@@ -629,11 +629,11 @@ GenannLinearExample:
   ml\kann\kann_load(fn := input_fn)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:243](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L243)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_5d66343a2574c3a1).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_5d66343a2574c3a1).
 
 - [`ml\kann_load_fp`](../../docs/core_catalog/bindings/ml.lm2#L1454)
 
@@ -643,11 +643,11 @@ GenannLinearExample:
   ml\kann\kann_load_fp(fp := input_fp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:242](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L242)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_faf96c02ae22a93f).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_faf96c02ae22a93f).
 
 - [`ml\kann_save`](../../docs/core_catalog/bindings/ml.lm2#L486)
 
@@ -657,15 +657,15 @@ GenannLinearExample:
   ml\kann\kann_save(fn := input_fn; ann := input_ann)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:241](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L241)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_a1e473139a105e9e).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_a1e473139a105e9e).
 
 - [`ml\kann_save_fp`](../../docs/core_catalog/bindings/ml.lm2#L843)
 
-  model I/O
+  модель ввода-вывода
 
   **Форма вызова:**
 
@@ -673,11 +673,11 @@ GenannLinearExample:
   ml\kann\kann_save_fp(fp := input_fp; ann := input_ann)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.c:473](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.c#L473) · [kann.h:239](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L239)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_e91d8b60c0874fc6).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_e91d8b60c0874fc6).
 
 - [`ml\xtload`](../../docs/core_catalog/bindings/ml.lm2#L6955)
 
@@ -687,11 +687,11 @@ GenannLinearExample:
   ml\tinn\xtload(path := input_path)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Tinn.h:36](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L36)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_tinn.md#method-capi_eca9a9b4dece9642).
+  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_tinn.ru.md#method-capi_eca9a9b4dece9642).
 
 - [`ml\xtsave`](../../docs/core_catalog/bindings/ml.lm2#L6980)
 
@@ -701,11 +701,11 @@ GenannLinearExample:
   ml\tinn\xtsave(arg1 := input_arg1; path := input_path)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Tinn.h:34](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L34)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_tinn.md#method-capi_9fbc28e9544b86e3).
+  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_tinn.ru.md#method-capi_9fbc28e9544b86e3).
 
 <a id="purpose-shape"></a>
 ## Формы и перестановки осей
@@ -725,7 +725,7 @@ GenannLinearExample:
 
 - [`ml\Concat`](../../docs/core_catalog/bindings/ml.lm2#L3773)
 
-  concate method concate requires more than one input module. aux input will be allocated in model.merge()
+  Для method concate требуется более одного входного модуля. дополнительный вход будет выделен в model.merge()
 
   **Форма вызова:**
 
@@ -733,15 +733,15 @@ GenannLinearExample:
   ml\nnom\Concat(axis := input_axis)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_concat.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_concat.c#L30) · [nnom_concat.h:48](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_concat.h#L48)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_cd38bc96115c1273).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_cd38bc96115c1273).
 
 - [`ml\Cropping`](../../docs/core_catalog/bindings/ml.lm2#L4043)
 
-  Cropping layer
+  Слой обрезки
 
   **Форма вызова:**
 
@@ -749,11 +749,11 @@ GenannLinearExample:
   ml\nnom\Cropping(pad := input_pad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_cropping.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_cropping.c#L30) · [nnom_cropping.h:42](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_cropping.h#L42)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_774afaf17e7441c2).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_774afaf17e7441c2).
 
 - [`ml\Flatten`](../../docs/core_catalog/bindings/ml.lm2#L5959)
 
@@ -763,15 +763,15 @@ GenannLinearExample:
   ml\nnom\Flatten()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [nnom_flatten.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_flatten.h#L40)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_51337c7719d132d8).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_51337c7719d132d8).
 
 - [`ml\ZeroPadding`](../../docs/core_catalog/bindings/ml.lm2#L4049)
 
-  Zero padding layer
+  Нулевой слой заполнения
 
   **Форма вызова:**
 
@@ -779,11 +779,11 @@ GenannLinearExample:
   ml\nnom\ZeroPadding(pad := input_pad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_zero_padding.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_zero_padding.c#L30) · [nnom_zero_padding.h:44](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_zero_padding.h#L44)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_40274caf359f8e2e).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_40274caf359f8e2e).
 
 - [`ml\concat_build`](../../docs/core_catalog/bindings/ml.lm2#L6105)
 
@@ -795,11 +795,11 @@ GenannLinearExample:
   ml\nnom\concat_build(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_concat.h:42](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_concat.h#L42) · [nnom_concat.h:43](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_concat.h#L43)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_4e8eafbeb45ef2ef).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4e8eafbeb45ef2ef).
 
 - [`ml\concat_run`](../../docs/core_catalog/bindings/ml.lm2#L6110)
 
@@ -809,11 +809,11 @@ GenannLinearExample:
   ml\nnom\concat_run(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_concat.h:44](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_concat.h#L44)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_3577cf86ce9b28dc).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_3577cf86ce9b28dc).
 
 - [`ml\concat_s`](../../docs/core_catalog/bindings/ml.lm2#L3784)
 
@@ -825,11 +825,11 @@ GenannLinearExample:
   ml\nnom\concat_s(config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_concat.h:46](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_concat.h#L46) · [nnom_concat.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_concat.h#L47)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_ad8643fc0145c62b).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ad8643fc0145c62b).
 
 - [`ml\cropping_build`](../../docs/core_catalog/bindings/ml.lm2#L6143)
 
@@ -841,11 +841,11 @@ GenannLinearExample:
   ml\nnom\cropping_build(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_cropping.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_cropping.h#L36) · [nnom_cropping.h:37](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_cropping.h#L37)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_15131f2ec5ae3064).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_15131f2ec5ae3064).
 
 - [`ml\cropping_run`](../../docs/core_catalog/bindings/ml.lm2#L6148)
 
@@ -855,11 +855,11 @@ GenannLinearExample:
   ml\nnom\cropping_run(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_cropping.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_cropping.h#L38)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b65e910468dec551).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b65e910468dec551).
 
 - [`ml\cropping_s`](../../docs/core_catalog/bindings/ml.lm2#L3818)
 
@@ -871,11 +871,11 @@ GenannLinearExample:
   ml\nnom\cropping_s(config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_cropping.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_cropping.h#L40) · [nnom_cropping.h:41](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_cropping.h#L41)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_ab820ce61400cb08).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ab820ce61400cb08).
 
 - [`ml\flatten_build`](../../docs/core_catalog/bindings/ml.lm2#L6193)
 
@@ -887,11 +887,11 @@ GenannLinearExample:
   ml\nnom\flatten_build(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_flatten.h:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_flatten.h#L34) · [nnom_flatten.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_flatten.h#L35)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_ec8152a0fb950fe3).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ec8152a0fb950fe3).
 
 - [`ml\flatten_run`](../../docs/core_catalog/bindings/ml.lm2#L6198)
 
@@ -901,11 +901,11 @@ GenannLinearExample:
   ml\nnom\flatten_run(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_flatten.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_flatten.h#L36)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_18270a31582363bd).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_18270a31582363bd).
 
 - [`ml\flatten_s`](../../docs/core_catalog/bindings/ml.lm2#L3840)
 
@@ -917,11 +917,11 @@ GenannLinearExample:
   ml\nnom\flatten_s(config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_flatten.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_flatten.h#L38) · [nnom_flatten.h:39](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_flatten.h#L39)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_8fd626948dd258df).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_8fd626948dd258df).
 
 - [`ml\local_cropping_CHW_q15`](../../docs/core_catalog/bindings/ml.lm2#L4283)
 
@@ -931,11 +931,11 @@ GenannLinearExample:
   ml\nnom\local_cropping_CHW_q15(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:800](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L800)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5567691e640b7c7b).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5567691e640b7c7b).
 
 - [`ml\local_cropping_CHW_q7`](../../docs/core_catalog/bindings/ml.lm2#L5050)
 
@@ -945,11 +945,11 @@ GenannLinearExample:
   ml\nnom\local_cropping_CHW_q7(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:341](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L341)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_662a5b23e56c19ef).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_662a5b23e56c19ef).
 
 - [`ml\local_cropping_HWC_q15`](../../docs/core_catalog/bindings/ml.lm2#L4298)
 
@@ -959,11 +959,11 @@ GenannLinearExample:
   ml\nnom\local_cropping_HWC_q15(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:788](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L788)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_766c3d1b6c398061).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_766c3d1b6c398061).
 
 - [`ml\local_cropping_HWC_q7`](../../docs/core_catalog/bindings/ml.lm2#L5065)
 
@@ -973,11 +973,11 @@ GenannLinearExample:
   ml\nnom\local_cropping_HWC_q7(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:329](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L329)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a69114c43f0fb0a3).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a69114c43f0fb0a3).
 
 - [`ml\local_zero_padding_CHW_q15`](../../docs/core_catalog/bindings/ml.lm2#L4313)
 
@@ -987,11 +987,11 @@ GenannLinearExample:
   ml\nnom\local_zero_padding_CHW_q15(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:776](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L776)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_e5f9854b4ca84c6a).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_e5f9854b4ca84c6a).
 
 - [`ml\local_zero_padding_CHW_q7`](../../docs/core_catalog/bindings/ml.lm2#L5080)
 
@@ -1001,11 +1001,11 @@ GenannLinearExample:
   ml\nnom\local_zero_padding_CHW_q7(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:317](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L317)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_4c50973bce36f336).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4c50973bce36f336).
 
 - [`ml\local_zero_padding_HWC_q15`](../../docs/core_catalog/bindings/ml.lm2#L4328)
 
@@ -1015,11 +1015,11 @@ GenannLinearExample:
   ml\nnom\local_zero_padding_HWC_q15(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:764](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L764)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_443afb356b10bdfc).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_443afb356b10bdfc).
 
 - [`ml\local_zero_padding_HWC_q7`](../../docs/core_catalog/bindings/ml.lm2#L5095)
 
@@ -1029,11 +1029,11 @@ GenannLinearExample:
   ml\nnom\local_zero_padding_HWC_q7(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:305](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L305)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_630f6b16dab37e85).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_630f6b16dab37e85).
 
 - [`ml\reshape_build`](../../docs/core_catalog/bindings/ml.lm2#L6242)
 
@@ -1043,19 +1043,19 @@ GenannLinearExample:
   ml\nnom\reshape_build(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_reshape.h:46](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_reshape.h#L46)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_520f62a5e1aca955).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_520f62a5e1aca955).
 
 - [`ml\reshape_free`](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_c71e432e90c94d8a)
 
-  **Форма вызова:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [nnom_reshape.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_reshape.h#L47)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_c71e432e90c94d8a).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_c71e432e90c94d8a).
 
 - [`ml\reshape_run`](../../docs/core_catalog/bindings/ml.lm2#L6248)
 
@@ -1067,11 +1067,11 @@ GenannLinearExample:
   ml\nnom\reshape_run(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_reshape.h:44](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_reshape.h#L44) · [nnom_reshape.h:45](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_reshape.h#L45)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_ee4259afcffc6d5c).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ee4259afcffc6d5c).
 
 - [`ml\reshape_s`](../../docs/core_catalog/bindings/ml.lm2#L3966)
 
@@ -1083,11 +1083,11 @@ GenannLinearExample:
   ml\nnom\reshape_s(config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_reshape.h:49](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_reshape.h#L49) · [nnom_reshape.h:50](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_reshape.h#L50)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_be97084b8b6e6f7e).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_be97084b8b6e6f7e).
 
 - [`ml\zero_padding_build`](../../docs/core_catalog/bindings/ml.lm2#L6309)
 
@@ -1099,11 +1099,11 @@ GenannLinearExample:
   ml\nnom\zero_padding_build(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_zero_padding.h:46](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_zero_padding.h#L46) · [nnom_zero_padding.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_zero_padding.h#L47)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_d461d5fe332ab85e).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d461d5fe332ab85e).
 
 - [`ml\zero_padding_run`](../../docs/core_catalog/bindings/ml.lm2#L6314)
 
@@ -1113,11 +1113,11 @@ GenannLinearExample:
   ml\nnom\zero_padding_run(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_zero_padding.h:48](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_zero_padding.h#L48)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_aef3c1c3d0d1164b).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_aef3c1c3d0d1164b).
 
 - [`ml\zeropadding_s`](../../docs/core_catalog/bindings/ml.lm2#L4010)
 
@@ -1129,11 +1129,11 @@ GenannLinearExample:
   ml\nnom\zeropadding_s(config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_zero_padding.h:42](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_zero_padding.h#L42) · [nnom_zero_padding.h:43](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_zero_padding.h#L43)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_7f33310a0587c26f).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_7f33310a0587c26f).
 
 <a id="family-nn-pointwise-2"></a>
 ### Поэлементные операции
@@ -1153,11 +1153,11 @@ GenannLinearExample:
   ml\nnom\local_up_sampling_q15_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:632](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L632)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5175b80c9264e0ba).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5175b80c9264e0ba).
 
 - [`ml\local_up_sampling_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4254)
 
@@ -1167,11 +1167,11 @@ GenannLinearExample:
   ml\nnom\local_up_sampling_q15_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:621](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L621)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_cf06dbd33f931166).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_cf06dbd33f931166).
 
 - [`ml\local_up_sampling_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5160)
 
@@ -1181,15 +1181,15 @@ GenannLinearExample:
   ml\nnom\local_up_sampling_q7_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:172](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L172)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b8aac59256ded00d).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b8aac59256ded00d).
 
 - [`ml\local_up_sampling_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L5175)
 
-  customised up sample pooling
+  настроенное объединение образцов
 
   **Форма вызова:**
 
@@ -1197,11 +1197,11 @@ GenannLinearExample:
   ml\nnom\local_up_sampling_q7_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:160](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L160) · [nnom_local.h:161](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L161)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_681bd15372495969).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_681bd15372495969).
 
 <a id="purpose-arithmetic"></a>
 ## Поэлементные и матричные вычисления
@@ -1224,11 +1224,11 @@ GenannLinearExample:
   ml\nnom\Add(oshift := input_oshift)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_matrix.h:55](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L55)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_bd3ce125abd069a8).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_bd3ce125abd069a8).
 
 - [`ml\Mult`](../../docs/core_catalog/bindings/ml.lm2#L3718)
 
@@ -1238,11 +1238,11 @@ GenannLinearExample:
   ml\nnom\Mult(oshift := input_oshift)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_matrix.h:57](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L57)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_74ff5ca3067b0c2e).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_74ff5ca3067b0c2e).
 
 - [`ml\Sub`](../../docs/core_catalog/bindings/ml.lm2#L3723)
 
@@ -1252,11 +1252,11 @@ GenannLinearExample:
   ml\nnom\Sub(oshift := input_oshift)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_matrix.h:56](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L56)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_462830a70a9a29d8).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_462830a70a9a29d8).
 
 - [`ml\add_run`](../../docs/core_catalog/bindings/ml.lm2#L6089)
 
@@ -1266,11 +1266,11 @@ GenannLinearExample:
   ml\nnom\add_run(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_matrix.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L47)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_cd9e5d4fa18598d3).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_cd9e5d4fa18598d3).
 
 - [`ml\add_s`](../../docs/core_catalog/bindings/ml.lm2#L3922)
 
@@ -1282,15 +1282,15 @@ GenannLinearExample:
   ml\nnom\add_s(config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_matrix.h:51](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L51) · [nnom_matrix.h:52](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L52)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_198fe1634901afc1).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_198fe1634901afc1).
 
 - [`ml\io_add_aux`](../../docs/core_catalog/bindings/ml.lm2#L6066)
 
-  this function is to add a new IO to current inited IO input, the targeted IO that the new IO will be added to output , the new IO
+  эта function предназначена для добавления нового IO к текущему инициированному входу IO, целевому IO, к выходу которого будет добавлен новый IO, новому IO.
 
   **Форма вызова:**
 
@@ -1298,11 +1298,11 @@ GenannLinearExample:
   ml\nnom\io_add_aux(targeted_io := input_targeted_io)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_layers.c:67](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_layers.c#L67) · [nnom_layers.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L36)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_bb2833491776c71f).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_bb2833491776c71f).
 
 - [`ml\kann_layer_layernorm`](../../docs/core_catalog/bindings/ml.lm2#L1464)
 
@@ -1312,11 +1312,11 @@ GenannLinearExample:
   ml\kann\kann_layer_layernorm(in := input_in)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:210](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L210)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_51ca3601f1e5b66a).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_51ca3601f1e5b66a).
 
 - [`ml\kann_layer_layernorm2`](../../docs/core_catalog/bindings/ml.lm2#L1375)
 
@@ -1326,15 +1326,15 @@ GenannLinearExample:
   ml\kann\kann_layer_layernorm2(offset := input_offset; par := input_par; in := input_in)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:228](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L228)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_a2070c4394c638ea).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_a2070c4394c638ea).
 
 - [`ml\local_1_minor_z_q15`](../../docs/core_catalog/bindings/ml.lm2#L5709)
 
-  y = 1 - x
+  у = 1 - х
 
   **Форма вызова:**
 
@@ -1342,15 +1342,15 @@ GenannLinearExample:
   ml\nnom\local_1_minor_z_q15(src := input_src; des := input_des; dec_bit := input_dec_bit; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local_q15.c:1581](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local_q15.c#L1581) · [nnom_local.h:886](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L886)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_e6e93ebbba0b6e9a).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_e6e93ebbba0b6e9a).
 
 - [`ml\local_add_q15`](../../docs/core_catalog/bindings/ml.lm2#L5727)
 
-  add
+  добавить
 
   **Форма вызова:**
 
@@ -1358,15 +1358,15 @@ GenannLinearExample:
   ml\nnom\local_add_q15(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:873](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L873) · [nnom_local.h:874](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L874)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_35ce1457cd6db1f8).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_35ce1457cd6db1f8).
 
 - [`ml\local_add_q7`](../../docs/core_catalog/bindings/ml.lm2#L5888)
 
-  add
+  добавить
 
   **Форма вызова:**
 
@@ -1374,11 +1374,11 @@ GenannLinearExample:
   ml\nnom\local_add_q7(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:424](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L424) · [nnom_local.h:425](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L425)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_25f0f68781d0f970).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_25f0f68781d0f970).
 
 - [`ml\local_dot_q15`](../../docs/core_catalog/bindings/ml.lm2#L4683)
 
@@ -1388,11 +1388,11 @@ GenannLinearExample:
   ml\nnom\local_dot_q15(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; out_shift := input_out_shift; pOut := input_pOut)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:813](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L813)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_133c764da66c1ea2).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_133c764da66c1ea2).
 
 - [`ml\local_dot_q15_opt`](../../docs/core_catalog/bindings/ml.lm2#L4693)
 
@@ -1402,11 +1402,11 @@ GenannLinearExample:
   ml\nnom\local_dot_q15_opt(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; out_shift := input_out_shift; pOut := input_pOut)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:820](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L820)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_d189fe571d39b18f).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d189fe571d39b18f).
 
 - [`ml\local_dot_q7`](../../docs/core_catalog/bindings/ml.lm2#L4952)
 
@@ -1416,15 +1416,15 @@ GenannLinearExample:
   ml\nnom\local_dot_q7(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; out_shift := input_out_shift; pOut := input_pOut)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:381](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L381)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_e465bd1f2dd310f1).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_e465bd1f2dd310f1).
 
 - [`ml\local_dot_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L4964)
 
-  matrix dot, it takes reorderd weight as input, (see dense layer for detail. this is basiclly a dense opt without bias)
+  матрица точка, в качестве входных данных принимает переупорядоченный вес (подробнее см. Плотный слой. По сути, это плотный выбор без смещения)
 
   **Форма вызова:**
 
@@ -1432,15 +1432,15 @@ GenannLinearExample:
   ml\nnom\local_dot_q7_opt(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; out_shift := input_out_shift; pOut := input_pOut)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:372](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L372) · [nnom_local.h:374](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L374)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_0066e4d819140266).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_0066e4d819140266).
 
 - [`ml\local_mult_q15`](../../docs/core_catalog/bindings/ml.lm2#L5737)
 
-  matrix ops q15
+  матричные операции q15
 
   **Форма вызова:**
 
@@ -1448,15 +1448,15 @@ GenannLinearExample:
   ml\nnom\local_mult_q15(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local_q15.c:1480](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local_q15.c#L1480) · [nnom_local.h:871](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L871)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_ab994b9a68ea22f5).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ab994b9a68ea22f5).
 
 - [`ml\local_mult_q7`](../../docs/core_catalog/bindings/ml.lm2#L5898)
 
-  matrix ops
+  матричные операции
 
   **Форма вызова:**
 
@@ -1464,15 +1464,15 @@ GenannLinearExample:
   ml\nnom\local_mult_q7(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.c:1536](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local.c#L1536) · [nnom_local.h:421](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L421)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_12671a65615b7f43).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_12671a65615b7f43).
 
 - [`ml\local_multiple_add_q15`](../../docs/core_catalog/bindings/ml.lm2#L5590)
 
-  matrix operation Q15
+  матричная операция Q15
 
   **Форма вызова:**
 
@@ -1480,15 +1480,15 @@ GenannLinearExample:
   ml\nnom\local_multiple_add_q15(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:852](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L852) · [nnom_local.h:853](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L853)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_c3de18ac2dffebc1).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_c3de18ac2dffebc1).
 
 - [`ml\local_multiple_add_q7`](../../docs/core_catalog/bindings/ml.lm2#L5765)
 
-  take multiple blocks (>2) as input
+  принять несколько блоков (>2) в качестве входных данных
 
   **Форма вызова:**
 
@@ -1496,11 +1496,11 @@ GenannLinearExample:
   ml\nnom\local_multiple_add_q7(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:430](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L430) · [nnom_local.h:431](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L431)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_e400495a2f4b932d).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_e400495a2f4b932d).
 
 - [`ml\local_multiple_mult_q15`](../../docs/core_catalog/bindings/ml.lm2#L5599)
 
@@ -1510,11 +1510,11 @@ GenannLinearExample:
   ml\nnom\local_multiple_mult_q15(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:859](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L859)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_7b41d6f7cb8a8d1a).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_7b41d6f7cb8a8d1a).
 
 - [`ml\local_multiple_mult_q7`](../../docs/core_catalog/bindings/ml.lm2#L5774)
 
@@ -1524,11 +1524,11 @@ GenannLinearExample:
   ml\nnom\local_multiple_mult_q7(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:437](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L437)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_26ca8bca21f5b1b0).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_26ca8bca21f5b1b0).
 
 - [`ml\local_multiple_sub_q15`](../../docs/core_catalog/bindings/ml.lm2#L5608)
 
@@ -1538,11 +1538,11 @@ GenannLinearExample:
   ml\nnom\local_multiple_sub_q15(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:865](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L865)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a95edd4ff8d33653).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a95edd4ff8d33653).
 
 - [`ml\local_multiple_sub_q7`](../../docs/core_catalog/bindings/ml.lm2#L5783)
 
@@ -1552,15 +1552,15 @@ GenannLinearExample:
   ml\nnom\local_multiple_sub_q7(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:443](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L443)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5a6a737658dea3b3).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5a6a737658dea3b3).
 
 - [`ml\local_sub_q15`](../../docs/core_catalog/bindings/ml.lm2#L5747)
 
-  sub
+  суб
 
   **Форма вызова:**
 
@@ -1568,15 +1568,15 @@ GenannLinearExample:
   ml\nnom\local_sub_q15(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:876](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L876) · [nnom_local.h:877](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L877)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_194e08b040fb2252).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_194e08b040fb2252).
 
 - [`ml\local_sub_q7`](../../docs/core_catalog/bindings/ml.lm2#L5908)
 
-  sub
+  суб
 
   **Форма вызова:**
 
@@ -1584,11 +1584,11 @@ GenannLinearExample:
   ml\nnom\local_sub_q7(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:427](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L427) · [nnom_local.h:428](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L428)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_8674fc489d694411).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_8674fc489d694411).
 
 - [`ml\mult_run`](../../docs/core_catalog/bindings/ml.lm2#L6232)
 
@@ -1598,11 +1598,11 @@ GenannLinearExample:
   ml\nnom\mult_run(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_matrix.h:49](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L49)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a827a95ea21df106).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a827a95ea21df106).
 
 - [`ml\mult_s`](../../docs/core_catalog/bindings/ml.lm2#L3927)
 
@@ -1612,15 +1612,15 @@ GenannLinearExample:
   ml\nnom\mult_s(config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_matrix.h:54](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L54)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_ed91d9abe44bc978).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ed91d9abe44bc978).
 
 - [`ml\prediction_summary`](../../docs/core_catalog/bindings/ml.lm2#L6394)
 
-  this function is to print sumarry
+  эта function предназначена для печати сводки
 
   **Форма вызова:**
 
@@ -1628,11 +1628,11 @@ GenannLinearExample:
   ml\nnom\prediction_summary(pre := input_pre)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_utils.c:226](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_utils.c#L226) · [nnom_utils.h:72](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L72)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_046bd9d5bc5d9112).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_046bd9d5bc5d9112).
 
 - [`ml\sub_run`](../../docs/core_catalog/bindings/ml.lm2#L6279)
 
@@ -1642,11 +1642,11 @@ GenannLinearExample:
   ml\nnom\sub_run(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_matrix.h:48](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L48)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_554a1cd4c69ddf83).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_554a1cd4c69ddf83).
 
 - [`ml\sub_s`](../../docs/core_catalog/bindings/ml.lm2#L3932)
 
@@ -1656,11 +1656,11 @@ GenannLinearExample:
   ml\nnom\sub_s(config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_matrix.h:53](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L53)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a134d4333d7a7cac).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a134d4333d7a7cac).
 
 <a id="purpose-activation"></a>
 ## Активации
@@ -1681,7 +1681,7 @@ GenannLinearExample:
 
 - [`ml\Activation`](../../docs/core_catalog/bindings/ml.lm2#L6024)
 
-  Activation
+  Активация
 
   **Форма вызова:**
 
@@ -1689,11 +1689,11 @@ GenannLinearExample:
   ml\nnom\Activation(act := input_act)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_layers.h:90](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L90) · [nnom_activation.h:73](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L73)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_57e713cb0d2363b0).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_57e713cb0d2363b0).
 
 - [`ml\AdvReLU`](../../docs/core_catalog/bindings/ml.lm2#L4063)
 
@@ -1703,11 +1703,11 @@ GenannLinearExample:
   ml\nnom\AdvReLU(alpha := input_alpha; max := input_max; threshold := input_threshold)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_activation.h:76](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L76)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_96aa3375eee406f5).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_96aa3375eee406f5).
 
 - [`ml\LeakyReLU`](../../docs/core_catalog/bindings/ml.lm2#L4081)
 
@@ -1717,11 +1717,11 @@ GenannLinearExample:
   ml\nnom\LeakyReLU(alpha := input_alpha)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_activation.h:75](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L75)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f0c6fb462b668c3f).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f0c6fb462b668c3f).
 
 - [`ml\ReLU`](../../docs/core_catalog/bindings/ml.lm2#L5979)
 
@@ -1731,11 +1731,11 @@ GenannLinearExample:
   ml\nnom\ReLU()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [nnom_activation.h:74](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L74)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_81822521dc0bb300).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_81822521dc0bb300).
 
 - [`ml\Sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L3757)
 
@@ -1745,11 +1745,11 @@ GenannLinearExample:
   ml\nnom\Sigmoid(dec_bit := input_dec_bit)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_activation.h:77](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L77)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_631bb4434c300d55).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_631bb4434c300d55).
 
 - [`ml\TanH`](../../docs/core_catalog/bindings/ml.lm2#L3762)
 
@@ -1759,11 +1759,11 @@ GenannLinearExample:
   ml\nnom\TanH(dec_bit := input_dec_bit)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_activation.h:78](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L78)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_af9166d408ecf37e).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_af9166d408ecf37e).
 
 - [`ml\act_adv_relu`](../../docs/core_catalog/bindings/ml.lm2#L4094)
 
@@ -1773,15 +1773,15 @@ GenannLinearExample:
   ml\nnom\act_adv_relu(negative_slope := input_negative_slope; max := input_max; threshold := input_threshold)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_activation.h:83](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L83)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_ffc3592989af783c).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ffc3592989af783c).
 
 - [`ml\act_get_dec_bit`](../../docs/core_catalog/bindings/ml.lm2#L5297)
 
-  utils
+  утилиты
 
   **Форма вызова:**
 
@@ -1789,11 +1789,11 @@ GenannLinearExample:
   ml\nnom\act_get_dec_bit(type := input_type; dec_bit := input_dec_bit)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_activation.c:363](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_activation.c#L363) · [nnom_activation.h:89](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L89)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_3a6ee1d1e020d8f3).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_3a6ee1d1e020d8f3).
 
 - [`ml\act_hard_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L3733)
 
@@ -1803,11 +1803,11 @@ GenannLinearExample:
   ml\nnom\act_hard_sigmoid(dec_bit := input_dec_bit)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_activation.h:87](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L87)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5779c65283fd1d8d).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5779c65283fd1d8d).
 
 - [`ml\act_hard_tanh`](../../docs/core_catalog/bindings/ml.lm2#L3738)
 
@@ -1817,11 +1817,11 @@ GenannLinearExample:
   ml\nnom\act_hard_tanh(dec_bit := input_dec_bit)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_activation.h:86](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L86)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_e78f1ca0ec9f4899).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_e78f1ca0ec9f4899).
 
 - [`ml\act_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L4072)
 
@@ -1831,15 +1831,15 @@ GenannLinearExample:
   ml\nnom\act_leaky_relu(alpha := input_alpha)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_activation.h:82](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L82)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_070df2774fa92636).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_070df2774fa92636).
 
 - [`ml\act_relu`](../../docs/core_catalog/bindings/ml.lm2#L5946)
 
-  Activation APIs Softmax is not considered as activation in NNoM, Softmax is in layer API.
+  API активации Softmax не считается активацией в NNoM, Softmax находится на уровне API.
 
   **Форма вызова:**
 
@@ -1847,11 +1847,11 @@ GenannLinearExample:
   ml\nnom\act_relu()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [nnom_layers.h:180](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L180) · [nnom_activation.h:81](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L81)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_50ec4b260ac8d5fc).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_50ec4b260ac8d5fc).
 
 - [`ml\act_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L3743)
 
@@ -1861,11 +1861,11 @@ GenannLinearExample:
   ml\nnom\act_sigmoid(dec_bit := input_dec_bit)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_activation.h:85](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L85)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a2a55bc5bae98281).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a2a55bc5bae98281).
 
 - [`ml\act_tanh`](../../docs/core_catalog/bindings/ml.lm2#L3748)
 
@@ -1875,15 +1875,15 @@ GenannLinearExample:
   ml\nnom\act_tanh(dec_bit := input_dec_bit)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_activation.h:84](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L84)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_43e77e2491ef2a2c).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_43e77e2491ef2a2c).
 
 - [`ml\act_tensor_run`](../../docs/core_catalog/bindings/ml.lm2#L5436)
 
-  a direct api on tensor
+  прямой API на тензоре
 
   **Форма вызова:**
 
@@ -1891,11 +1891,11 @@ GenannLinearExample:
   ml\nnom\act_tensor_run(act := input_act; tensor := input_tensor)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_activation.c:382](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_activation.c#L382) · [nnom_activation.h:68](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L68)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_13f3e328c1d7bf1b).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_13f3e328c1d7bf1b).
 
 - [`ml\activation_function`](../../docs/core_catalog/bindings/ml.lm2#L42)
 
@@ -1905,11 +1905,11 @@ GenannLinearExample:
   ml\afan_neural_network\activation_function(x := input_x; func := input_func)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [neural_network.h:52](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L52)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.md#method-capi_4740df7b22b29d1d).
+  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_4740df7b22b29d1d).
 
 - [`ml\activation_function_derivative`](../../docs/core_catalog/bindings/ml.lm2#L48)
 
@@ -1919,11 +1919,11 @@ GenannLinearExample:
   ml\afan_neural_network\activation_function_derivative(x := input_x; func := input_func)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [neural_network.h:53](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L53)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.md#method-capi_2e329ad92dbc0d2c).
+  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_2e329ad92dbc0d2c).
 
 - [`ml\activation_run`](../../docs/core_catalog/bindings/ml.lm2#L6084)
 
@@ -1935,11 +1935,11 @@ GenannLinearExample:
   ml\nnom\activation_run(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_activation.h:61](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L61) · [nnom_activation.h:62](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L62)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_914f42324f2871c1).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_914f42324f2871c1).
 
 - [`ml\genann_act_linear`](../../docs/core_catalog/bindings/ml.lm2#L305)
 
@@ -1949,11 +1949,11 @@ GenannLinearExample:
   ml\genann\genann_act_linear(ann := input_ann; a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [genann.h:101](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L101)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_44616543c9845426).
+  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_44616543c9845426).
 
 - [`ml\genann_act_relu`](../../docs/core_catalog/bindings/ml.lm2#L311)
 
@@ -1963,11 +1963,11 @@ GenannLinearExample:
   ml\genann\genann_act_relu(ann := input_ann; a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [genann.h:103](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L103)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_2d8e8e01ac4b3902).
+  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_2d8e8e01ac4b3902).
 
 - [`ml\genann_act_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L317)
 
@@ -1977,11 +1977,11 @@ GenannLinearExample:
   ml\genann\genann_act_sigmoid(ann := input_ann; a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [genann.h:98](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L98)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_4d937a0997541b3b).
+  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_4d937a0997541b3b).
 
 - [`ml\genann_act_sigmoid_cached`](../../docs/core_catalog/bindings/ml.lm2#L323)
 
@@ -1991,11 +1991,11 @@ GenannLinearExample:
   ml\genann\genann_act_sigmoid_cached(ann := input_ann; a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [genann.h:99](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L99)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_bb1da0ca84abfe93).
+  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_bb1da0ca84abfe93).
 
 - [`ml\genann_act_tanh`](../../docs/core_catalog/bindings/ml.lm2#L329)
 
@@ -2005,11 +2005,11 @@ GenannLinearExample:
   ml\genann\genann_act_tanh(ann := input_ann; a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [genann.h:102](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L102)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_6160f40b0554ee01).
+  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_6160f40b0554ee01).
 
 - [`ml\genann_act_threshold`](../../docs/core_catalog/bindings/ml.lm2#L335)
 
@@ -2019,11 +2019,11 @@ GenannLinearExample:
   ml\genann\genann_act_threshold(ann := input_ann; a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [genann.h:100](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L100)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_e22b8ec1b9ecb5b1).
+  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_e22b8ec1b9ecb5b1).
 
 - [`ml\genann_init_sigmoid_lookup`](../../docs/core_catalog/bindings/ml.lm2#L235)
 
@@ -2033,15 +2033,15 @@ GenannLinearExample:
   ml\genann\genann_init_sigmoid_lookup(ann := input_ann)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [genann.h:97](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L97)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_8a2901250e3e59f5).
+  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_8a2901250e3e59f5).
 
 - [`ml\local_adv_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5626)
 
-  alpha in q7 format with dec_bit=7 max and threshold has the same Q format with the activation
+  альфа в format q7 с dec_bit=7 max и порогом имеет тот же format Q с активацией
 
   **Форма вызова:**
 
@@ -2049,15 +2049,15 @@ GenannLinearExample:
   ml\nnom\local_adv_relu_q15(data := input_data; negative_slope := input_negative_slope; max := input_max; threshold := input_threshold; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local_q15.c:1422](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local_q15.c#L1422) · [nnom_local.h:894](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L894)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5662552879bc013e).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5662552879bc013e).
 
 - [`ml\local_adv_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L5801)
 
-  alpha in q7 format with dec_bit=7 max and threshold has the same Q format with the activation
+  альфа в format q7 с dec_bit=7 max и порогом имеет тот же format Q с активацией
 
   **Форма вызова:**
 
@@ -2065,15 +2065,15 @@ GenannLinearExample:
   ml\nnom\local_adv_relu_q7(data := input_data; alpha := input_alpha; max := input_max; threshold := input_threshold; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.c:1518](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local.c#L1518) · [nnom_local.h:405](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L405)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_d6b156f6fa4bf2d5).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d6b156f6fa4bf2d5).
 
 - [`ml\local_hard_sigmoid_q15`](../../docs/core_catalog/bindings/ml.lm2#L5665)
 
-  hard sigmoid, y=-1 if x < -2.5 y=1 if x > 2.5 otherwise y = 0.2 * x + 0.5 (y=0.20315 * x + 0.5)
+  жесткая сигмовидная, y=-1, если x < -2.5 y=1, если x > 2.5 в противном случае y = 0.2 * x + 0.5 (y=0.20315 * x + 0.5)
 
   **Форма вызова:**
 
@@ -2081,15 +2081,15 @@ GenannLinearExample:
   ml\nnom\local_hard_sigmoid_q15(data := input_data; size := input_size; dec_bit := input_dec_bit)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local_q15.c:1333](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local_q15.c#L1333) · [nnom_local.h:890](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L890)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f4e2f9cb4d15b702).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f4e2f9cb4d15b702).
 
 - [`ml\local_hard_sigmoid_q7`](../../docs/core_catalog/bindings/ml.lm2#L5841)
 
-  hard sigmoid, y=-1 if x < -2.5 y=1 if x > 2.5 otherwise y = 0.2 * x + 0.5 (y=0.20315 * x + 0.5)
+  жесткая сигмовидная, y=-1, если x < -2.5 y=1, если x > 2.5 в противном случае y = 0.2 * x + 0.5 (y=0.20315 * x + 0.5)
 
   **Форма вызова:**
 
@@ -2097,15 +2097,15 @@ GenannLinearExample:
   ml\nnom\local_hard_sigmoid_q7(data := input_data; size := input_size; dec_bit := input_dec_bit)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.c:1359](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local.c#L1359) · [nnom_local.h:409](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L409)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_dcf8fd45aefc8217).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_dcf8fd45aefc8217).
 
 - [`ml\local_hard_tanh_q15`](../../docs/core_catalog/bindings/ml.lm2#L5673)
 
-  hard tanh y=-1 if x < -1 y=1 if x > 1 otherwise y = x
+  жесткий tanh y=-1, если x < -1 y=1, если x > 1, в противном случае y = x
 
   **Форма вызова:**
 
@@ -2113,15 +2113,15 @@ GenannLinearExample:
   ml\nnom\local_hard_tanh_q15(data := input_data; size := input_size; dec_bit := input_dec_bit)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local_q15.c:1357](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local_q15.c#L1357) · [nnom_local.h:891](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L891)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_78619ad717deac22).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_78619ad717deac22).
 
 - [`ml\local_hard_tanh_q7`](../../docs/core_catalog/bindings/ml.lm2#L5849)
 
-  hard tanh y=-1 if x < -1 y=1 if x > 1 otherwise y = x
+  жесткий tanh y=-1, если x < -1 y=1, если x > 1, в противном случае y = x
 
   **Форма вызова:**
 
@@ -2129,15 +2129,15 @@ GenannLinearExample:
   ml\nnom\local_hard_tanh_q7(data := input_data; size := input_size; dec_bit := input_dec_bit)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.c:1383](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local.c#L1383) · [nnom_local.h:415](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L415)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_cfb7cef443388be2).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_cfb7cef443388be2).
 
 - [`ml\local_leaky_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5640)
 
-  alpha in q7 format with dec_bit=7
+  альфа в format q7 с dec_bit=7
 
   **Форма вызова:**
 
@@ -2145,15 +2145,15 @@ GenannLinearExample:
   ml\nnom\local_leaky_relu_q15(data := input_data; alpha := input_alpha; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local_q15.c:1408](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local_q15.c#L1408) · [nnom_local.h:893](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L893)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b2ed661f65366bdc).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b2ed661f65366bdc).
 
 - [`ml\local_leaky_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L5815)
 
-  leaky relu
+  дырявый релу
 
   **Форма вызова:**
 
@@ -2161,11 +2161,11 @@ GenannLinearExample:
   ml\nnom\local_leaky_relu_q7(data := input_data; alpha := input_alpha; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.c:1504](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local.c#L1504) · [nnom_local.h:402](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L402)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_dc063375ee6308c8).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_dc063375ee6308c8).
 
 - [`ml\local_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5651)
 
@@ -2175,15 +2175,15 @@ GenannLinearExample:
   ml\nnom\local_relu_q15(data := input_data; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:892](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L892)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_4ead1e2c9459960c).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4ead1e2c9459960c).
 
 - [`ml\local_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L5827)
 
-  relu
+  релю
 
   **Форма вызова:**
 
@@ -2191,11 +2191,11 @@ GenannLinearExample:
   ml\nnom\local_relu_q7(data := input_data; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:399](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L399) · [nnom_local.h:400](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L400)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b200530f3662577b).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b200530f3662577b).
 
 - [`ml\local_sigmoid_q15`](../../docs/core_catalog/bindings/ml.lm2#L5686)
 
@@ -2205,15 +2205,15 @@ GenannLinearExample:
   ml\nnom\local_sigmoid_q15(data := input_data; size := input_size; int_width := input_int_width)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:895](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L895)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_65b0a0ed56fddd45).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_65b0a0ed56fddd45).
 
 - [`ml\local_sigmoid_q7`](../../docs/core_catalog/bindings/ml.lm2#L5862)
 
-  sigmoid
+  сигмовидная
 
   **Форма вызова:**
 
@@ -2221,11 +2221,11 @@ GenannLinearExample:
   ml\nnom\local_sigmoid_q7(data := input_data; size := input_size; int_width := input_int_width)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:393](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L393) · [nnom_local.h:394](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L394)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_adc607277fd0289a).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_adc607277fd0289a).
 
 - [`ml\local_tanh_q15`](../../docs/core_catalog/bindings/ml.lm2#L5693)
 
@@ -2235,15 +2235,15 @@ GenannLinearExample:
   ml\nnom\local_tanh_q15(data := input_data; size := input_size; int_width := input_int_width)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:896](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L896)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_847018e101398e20).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_847018e101398e20).
 
 - [`ml\local_tanh_q7`](../../docs/core_catalog/bindings/ml.lm2#L5870)
 
-  tanh
+  Тань
 
   **Форма вызова:**
 
@@ -2251,11 +2251,11 @@ GenannLinearExample:
   ml\nnom\local_tanh_q7(data := input_data; size := input_size; int_width := input_int_width)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:396](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L396) · [nnom_local.h:397](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L397)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_06fc2f1eed57e910).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_06fc2f1eed57e910).
 
 <a id="example-capi_44616543c9845426"></a>
 #### Шаблон вызова: `ml\genann_act_linear`
@@ -2303,15 +2303,15 @@ Examples:
   ml\nnom\Softmax()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [nnom_softmax.h:41](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_softmax.h#L41)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_46c5bc5403c19c25).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_46c5bc5403c19c25).
 
 - [`ml\local_softmax_q15`](../../docs/core_catalog/bindings/ml.lm2#L4397)
 
-  This softmax is a copy from ARM CMSIS implimentation as it was efficient and written in pure-C. original implementation: https://github.com/ARM-software/CMSIS_5/blob/develop/CMSIS/NN/Source/SoftmaxFunctions/arm_softmax_q15.c
+  Этот softmax является копией реализации ARM CMSIS , поскольку он эффективен и написан на чистом C. исходная реализация: https://github.com/ARM-software/CMSIS_5/blob/develop/CMSIS/NN/Source/SoftmaxFunctions/arm_softmax_q15.c
 
   **Форма вызова:**
 
@@ -2319,11 +2319,11 @@ Examples:
   ml\nnom\local_softmax_q15(vec_in := input_vec_in; dim_vec := input_dim_vec; p_out := input_p_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local_q15.c:1275](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local_q15.c#L1275) · [nnom_local.h:889](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L889)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_542cee777b1c4e32).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_542cee777b1c4e32).
 
 - [`ml\local_softmax_q7`](../../docs/core_catalog/bindings/ml.lm2#L5188)
 
@@ -2333,11 +2333,11 @@ Examples:
   ml\nnom\local_softmax_q7(vec_in := input_vec_in; dim_vec := input_dim_vec; p_out := input_p_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:391](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L391)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_c02dcdd3d953a14c).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_c02dcdd3d953a14c).
 
 - [`ml\softmax_build`](../../docs/core_catalog/bindings/ml.lm2#L6268)
 
@@ -2347,11 +2347,11 @@ Examples:
   ml\nnom\softmax_build(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_softmax.h:37](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_softmax.h#L37)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_8769ba6aa8761aae).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_8769ba6aa8761aae).
 
 - [`ml\softmax_run`](../../docs/core_catalog/bindings/ml.lm2#L6274)
 
@@ -2363,11 +2363,11 @@ Examples:
   ml\nnom\softmax_run(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_softmax.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_softmax.h#L35) · [nnom_softmax.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_softmax.h#L36)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a726d091757f257c).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a726d091757f257c).
 
 - [`ml\softmax_s`](../../docs/core_catalog/bindings/ml.lm2#L3988)
 
@@ -2379,11 +2379,11 @@ Examples:
   ml\nnom\softmax_s(config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_softmax.h:39](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_softmax.h#L39) · [nnom_softmax.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_softmax.h#L40)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_894971cd637f7729).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_894971cd637f7729).
 
 <a id="family-allocate-2"></a>
 ### Подготовка и освобождение памяти
@@ -2392,7 +2392,7 @@ Examples:
 
 - [`ml\act_delete`](../../docs/core_catalog/bindings/ml.lm2#L6033)
 
-  activation delete
+  активация удаление
 
   **Форма вызова:**
 
@@ -2400,15 +2400,15 @@ Examples:
   ml\nnom\act_delete(act := input_act)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_activation.h:65](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L65) · [nnom_activation.h:66](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L66)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_3df1ce437298ca0d).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_3df1ce437298ca0d).
 
 - [`ml\activation_free`](../../docs/core_catalog/bindings/ml.lm2#L6078)
 
-  activation takes act instance which is created. therefore, it must be free when activation is deleted. this is the callback in layer->free
+  активация принимает instance действия, который создается. поэтому он должен быть бесплатным при удалении активации. это callback в Layer->free
 
   **Форма вызова:**
 
@@ -2416,11 +2416,11 @@ Examples:
   ml\nnom\activation_free(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_activation.c:123](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_activation.c#L123) · [nnom_activation.h:63](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L63)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b56458dbcd3aa42c).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b56458dbcd3aa42c).
 
 <a id="purpose-convolution"></a>
 ## Свёртки и pooling
@@ -2448,15 +2448,15 @@ Examples:
   ml\nnom\AvgPool(k := input_k; s := input_s; pad_type := input_pad_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_avgpool.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_avgpool.h#L40)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f4a4d356e5c989d2).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f4a4d356e5c989d2).
 
 - [`ml\Conv2D`](../../docs/core_catalog/bindings/ml.lm2#L5335)
 
-  -- NN Constructers -- conv2d
+  -- NN Конструкторы -- conv2d
 
   **Форма вызова:**
 
@@ -2464,11 +2464,11 @@ Examples:
   ml\nnom\Conv2D(filters := input_filters; k := input_k; s := input_s; d := input_d; pad_type := input_pad_type; w := input_w; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_conv2d.c:105](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_conv2d.c#L105) · [nnom_layers.h:105](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L105)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_d1bac98886729aeb).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d1bac98886729aeb).
 
 - [`ml\Conv2DTrans`](../../docs/core_catalog/bindings/ml.lm2#L5347)
 
@@ -2480,11 +2480,11 @@ Examples:
   ml\nnom\Conv2DTrans(filters := input_filters; k := input_k; s := input_s; d := input_d; pad_type := input_pad_type; w := input_w; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_layers.h:110](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L110) · [nnom_conv2d_trans.h:45](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d_trans.h#L45)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_d017fa14440f2d0e).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d017fa14440f2d0e).
 
 - [`ml\DW_Conv2D`](../../docs/core_catalog/bindings/ml.lm2#L5369)
 
@@ -2496,11 +2496,11 @@ Examples:
   ml\nnom\DW_Conv2D(multiplier := input_multiplier; k := input_k; s := input_s; d := input_d; pad_type := input_pad_type; w := input_w; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_layers.h:114](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L114) · [nnom_dw_conv2d.h:37](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dw_conv2d.h#L37)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_84f445aaa4dd0370).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_84f445aaa4dd0370).
 
 - [`ml\GlobalAvgPool`](../../docs/core_catalog/bindings/ml.lm2#L5964)
 
@@ -2510,11 +2510,11 @@ Examples:
   ml\nnom\GlobalAvgPool()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [nnom_global_pool.h:46](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_global_pool.h#L46)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_52283d103261f5b5).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_52283d103261f5b5).
 
 - [`ml\GlobalMaxPool`](../../docs/core_catalog/bindings/ml.lm2#L5969)
 
@@ -2524,11 +2524,11 @@ Examples:
   ml\nnom\GlobalMaxPool()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [nnom_global_pool.h:45](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_global_pool.h#L45)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_e7bdd389c54ea719).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_e7bdd389c54ea719).
 
 - [`ml\GlobalSumPool`](../../docs/core_catalog/bindings/ml.lm2#L5974)
 
@@ -2538,15 +2538,15 @@ Examples:
   ml\nnom\GlobalSumPool()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [nnom_global_pool.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_global_pool.h#L47)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f5a472fcb20d0c81).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f5a472fcb20d0c81).
 
 - [`ml\MaxPool`](../../docs/core_catalog/bindings/ml.lm2#L5231)
 
-  Pooling
+  Объединение
 
   **Форма вызова:**
 
@@ -2554,11 +2554,11 @@ Examples:
   ml\nnom\MaxPool(k := input_k; s := input_s; pad_type := input_pad_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_layers.h:77](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L77) · [nnom_maxpool.h:57](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_maxpool.h#L57)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_e883d751f3e36176).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_e883d751f3e36176).
 
 - [`ml\SumPool`](../../docs/core_catalog/bindings/ml.lm2#L5238)
 
@@ -2568,11 +2568,11 @@ Examples:
   ml\nnom\SumPool(k := input_k; s := input_s; pad_type := input_pad_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_sumpool.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_sumpool.h#L40)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_65ea572fc88567fb).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_65ea572fc88567fb).
 
 - [`ml\avgpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6099)
 
@@ -2582,11 +2582,11 @@ Examples:
   ml\nnom\avgpool_run(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_avgpool.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_avgpool.h#L36)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b4b6b3f2cea7c431).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b4b6b3f2cea7c431).
 
 - [`ml\avgpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3943)
 
@@ -2598,11 +2598,11 @@ Examples:
   ml\nnom\avgpool_s(config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_avgpool.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_avgpool.h#L38) · [nnom_avgpool.h:39](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_avgpool.h#L39)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a7f1d37a6e29cf51).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a7f1d37a6e29cf51).
 
 - [`ml\conv2d_run`](../../docs/core_catalog/bindings/ml.lm2#L6126)
 
@@ -2614,11 +2614,11 @@ Examples:
   ml\nnom\conv2d_run(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_conv2d.h:66](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d.h#L66) · [nnom_conv2d.h:67](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d.h#L67)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a93424a245a88ca6).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a93424a245a88ca6).
 
 - [`ml\conv2d_s`](../../docs/core_catalog/bindings/ml.lm2#L3795)
 
@@ -2630,11 +2630,11 @@ Examples:
   ml\nnom\conv2d_s(config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_conv2d.c:28](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_conv2d.c#L28) · [nnom_conv2d.h:74](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d.h#L74)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_0d261bbe71c3ffac).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_0d261bbe71c3ffac).
 
 - [`ml\conv2d_trans_run`](../../docs/core_catalog/bindings/ml.lm2#L6137)
 
@@ -2646,11 +2646,11 @@ Examples:
   ml\nnom\conv2d_trans_run(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_conv2d_trans.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d_trans.h#L36) · [nnom_conv2d_trans.h:37](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d_trans.h#L37)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5c9a262844cf3f2e).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5c9a262844cf3f2e).
 
 - [`ml\conv2d_trans_s`](../../docs/core_catalog/bindings/ml.lm2#L3801)
 
@@ -2662,11 +2662,11 @@ Examples:
   ml\nnom\conv2d_trans_s(config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_conv2d_trans.h:43](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d_trans.h#L43) · [nnom_conv2d_trans.h:44](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d_trans.h#L44)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_9bd9e56452ec791a).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_9bd9e56452ec791a).
 
 - [`ml\dw_conv2d_run`](../../docs/core_catalog/bindings/ml.lm2#L6187)
 
@@ -2676,11 +2676,11 @@ Examples:
   ml\nnom\dw_conv2d_run(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_dw_conv2d.h:33](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dw_conv2d.h#L33)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_627b5df4b8d7471a).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_627b5df4b8d7471a).
 
 - [`ml\dw_conv2d_s`](../../docs/core_catalog/bindings/ml.lm2#L3807)
 
@@ -2692,11 +2692,11 @@ Examples:
   ml\nnom\dw_conv2d_s(config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_dw_conv2d.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dw_conv2d.h#L35) · [nnom_dw_conv2d.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dw_conv2d.h#L36)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_107c8e98a8918a2e).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_107c8e98a8918a2e).
 
 - [`ml\global_avgpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3850)
 
@@ -2706,11 +2706,11 @@ Examples:
   ml\nnom\global_avgpool_s(config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_global_pool.h:42](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_global_pool.h#L42)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5913414ae700843a).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5913414ae700843a).
 
 - [`ml\global_maxpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3856)
 
@@ -2722,11 +2722,11 @@ Examples:
   ml\nnom\global_maxpool_s(config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_global_pool.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_global_pool.h#L40) · [nnom_global_pool.h:41](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_global_pool.h#L41)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_d037d947e3ca8563).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d037d947e3ca8563).
 
 - [`ml\global_sumpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3861)
 
@@ -2736,11 +2736,11 @@ Examples:
   ml\nnom\global_sumpool_s(config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_global_pool.h:43](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_global_pool.h#L43)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_916786ad1381f1d6).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_916786ad1381f1d6).
 
 - [`ml\kann_new_weight_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L455)
 
@@ -2750,11 +2750,11 @@ Examples:
   ml\kann\kann_new_weight_conv1d(n_out := input_n_out; n_in := input_n_in; kernel_len := input_kernel_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:223](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L223)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_871b7681e5076004).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_871b7681e5076004).
 
 - [`ml\kann_new_weight_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L442)
 
@@ -2764,11 +2764,11 @@ Examples:
   ml\kann\kann_new_weight_conv2d(n_out := input_n_out; n_in := input_n_in; k_row := input_k_row; k_col := input_k_col)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:222](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L222)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_cfa57dfb5e831ff7).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_cfa57dfb5e831ff7).
 
 - [`ml\local_avepool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4568)
 
@@ -2778,11 +2778,11 @@ Examples:
   ml\nnom\local_avepool_q15_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:543](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L543)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_1bed58d69db1baf4).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_1bed58d69db1baf4).
 
 - [`ml\local_avepool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4587)
 
@@ -2792,11 +2792,11 @@ Examples:
   ml\nnom\local_avepool_q15_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:527](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L527)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5752fc759755568a).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5752fc759755568a).
 
 - [`ml\local_avepool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5001)
 
@@ -2806,15 +2806,15 @@ Examples:
   ml\nnom\local_avepool_q7_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:83](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L83)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f1fee081f3f8de6d).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f1fee081f3f8de6d).
 
 - [`ml\local_avepool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L5021)
 
-  Those functions/tables below are partially modifed from CMSIS-NN lib https://github.com/ARM-software/CMSIS_5
+  Приведенные ниже function/таблицы частично изменены из CMSIS-NN lib https://github.com/ARM-software/CMSIS_5.
 
   **Форма вызова:**
 
@@ -2822,11 +2822,11 @@ Examples:
   ml\nnom\local_avepool_q7_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:64](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L64) · [nnom_local.h:67](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L67)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_fa7b98d5cce8863b).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_fa7b98d5cce8863b).
 
 - [`ml\local_conv_trans_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4213)
 
@@ -2836,11 +2836,11 @@ Examples:
   ml\nnom\local_conv_trans_HWC_q15_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:692](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L692)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_d856c336749a3fe6).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d856c336749a3fe6).
 
 - [`ml\local_conv_trans_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4162)
 
@@ -2850,11 +2850,11 @@ Examples:
   ml\nnom\local_conv_trans_HWC_q7_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:233](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L233)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a270b6ea6a5b79aa).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a270b6ea6a5b79aa).
 
 - [`ml\local_convolve_CHW_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4450)
 
@@ -2864,11 +2864,11 @@ Examples:
   ml\nnom\local_convolve_CHW_q15_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:667](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L667)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_cfda8a7e6afdaeb4).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_cfda8a7e6afdaeb4).
 
 - [`ml\local_convolve_CHW_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4762)
 
@@ -2878,11 +2878,11 @@ Examples:
   ml\nnom\local_convolve_CHW_q7_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:208](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L208)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_efe2b540a0a51020).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_efe2b540a0a51020).
 
 - [`ml\local_convolve_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4477)
 
@@ -2892,11 +2892,11 @@ Examples:
   ml\nnom\local_convolve_HWC_q15_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:643](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L643)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_aae3cce675cf2043).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_aae3cce675cf2043).
 
 - [`ml\local_convolve_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4789)
 
@@ -2906,11 +2906,11 @@ Examples:
   ml\nnom\local_convolve_HWC_q7_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:183](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L183)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_7a70ab1e9c57dd75).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_7a70ab1e9c57dd75).
 
 - [`ml\local_depthwise_separable_conv_CHW_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4504)
 
@@ -2920,11 +2920,11 @@ Examples:
   ml\nnom\local_depthwise_separable_conv_CHW_q15_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:739](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L739)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_d2897f108f255f7e).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d2897f108f255f7e).
 
 - [`ml\local_depthwise_separable_conv_CHW_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4816)
 
@@ -2934,11 +2934,11 @@ Examples:
   ml\nnom\local_depthwise_separable_conv_CHW_q7_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:280](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L280)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_7fc4c3d2e3704bf6).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_7fc4c3d2e3704bf6).
 
 - [`ml\local_depthwise_separable_conv_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4531)
 
@@ -2948,11 +2948,11 @@ Examples:
   ml\nnom\local_depthwise_separable_conv_HWC_q15_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:714](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L714)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_21748bc3c4387762).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_21748bc3c4387762).
 
 - [`ml\local_depthwise_separable_conv_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4843)
 
@@ -2962,11 +2962,11 @@ Examples:
   ml\nnom\local_depthwise_separable_conv_HWC_q7_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:255](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L255)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f7c0467fd2f7dc53).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f7c0467fd2f7dc53).
 
 - [`ml\local_maxpool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4363)
 
@@ -2976,11 +2976,11 @@ Examples:
   ml\nnom\local_maxpool_q15_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:574](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L574)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_408d82f162886641).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_408d82f162886641).
 
 - [`ml\local_maxpool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4381)
 
@@ -2990,11 +2990,11 @@ Examples:
   ml\nnom\local_maxpool_q15_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:559](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L559)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f443cabe83bb9114).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f443cabe83bb9114).
 
 - [`ml\local_maxpool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4878)
 
@@ -3004,15 +3004,15 @@ Examples:
   ml\nnom\local_maxpool_q7_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:115](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L115)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_4ffc1ce146e3a577).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4ffc1ce146e3a577).
 
 - [`ml\local_maxpool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4897)
 
-  modified from CMSIS-NN test_ref
+  изменено из CMSIS-NN test_ref
 
   **Форма вызова:**
 
@@ -3020,11 +3020,11 @@ Examples:
   ml\nnom\local_maxpool_q7_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:99](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L99) · [nnom_local.h:100](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L100)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_4adb7d56989960f2).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4adb7d56989960f2).
 
 - [`ml\local_sumpool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4606)
 
@@ -3034,11 +3034,11 @@ Examples:
   ml\nnom\local_sumpool_q15_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:605](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L605)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_40b437190c6ce622).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_40b437190c6ce622).
 
 - [`ml\local_sumpool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4625)
 
@@ -3048,11 +3048,11 @@ Examples:
   ml\nnom\local_sumpool_q15_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:589](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L589)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_7a90846fde5fd2d4).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_7a90846fde5fd2d4).
 
 - [`ml\local_sumpool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4915)
 
@@ -3062,11 +3062,11 @@ Examples:
   ml\nnom\local_sumpool_q7_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:145](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L145)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_fc4cd25a95722229).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_fc4cd25a95722229).
 
 - [`ml\local_sumpool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4933)
 
@@ -3076,11 +3076,11 @@ Examples:
   ml\nnom\local_sumpool_q7_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:130](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L130)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b060a1ac8c5c4e8b).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b060a1ac8c5c4e8b).
 
 - [`ml\maxpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6227)
 
@@ -3090,11 +3090,11 @@ Examples:
   ml\nnom\maxpool_run(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_maxpool.h:53](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_maxpool.h#L53)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a5a2f23e1621dee7).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a5a2f23e1621dee7).
 
 - [`ml\maxpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3949)
 
@@ -3106,15 +3106,15 @@ Examples:
   ml\nnom\maxpool_s(config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_maxpool.h:55](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_maxpool.h#L55) · [nnom_maxpool.h:56](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_maxpool.h#L56)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_0b65c94c7823725a).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_0b65c94c7823725a).
 
 - [`ml\sumpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6291)
 
-  sum pooling, dynamic change Q format, must be used in the last layer before softmax in current version
+  объединение сумм, format Q с динамическим изменением, должен использоваться на последнем уровне перед softmax в текущей версии
 
   **Форма вызова:**
 
@@ -3122,11 +3122,11 @@ Examples:
   ml\nnom\sumpool_run(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_sumpool.c:72](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_sumpool.c#L72) · [nnom_sumpool.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_sumpool.h#L36)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_fdc32026d48dbc88).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_fdc32026d48dbc88).
 
 - [`ml\sumpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3955)
 
@@ -3138,11 +3138,11 @@ Examples:
   ml\nnom\sumpool_s(config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_sumpool.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_sumpool.h#L38) · [nnom_sumpool.h:39](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_sumpool.h#L39)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_9ef586fe6bf43d25).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_9ef586fe6bf43d25).
 
 <a id="family-layer"></a>
 ### Слои и выполнение модели
@@ -3161,21 +3161,21 @@ Examples:
   ml\nnom\avgpool_build(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_layers.h:143](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L143)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b315f5ec8287d934).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b315f5ec8287d934).
 
 - [`ml\avgpooling_build`](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_700b76a322c16251)
 
   method
 
-  **Форма вызова:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [nnom_avgpool.h:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_avgpool.h#L34) · [nnom_avgpool.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_avgpool.h#L35)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_700b76a322c16251).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_700b76a322c16251).
 
 - [`ml\conv2d_build`](../../docs/core_catalog/bindings/ml.lm2#L6115)
 
@@ -3185,11 +3185,11 @@ Examples:
   ml\nnom\conv2d_build(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_conv2d.h:68](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d.h#L68)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_bc35a819feb51921).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_bc35a819feb51921).
 
 - [`ml\conv2d_trans_build`](../../docs/core_catalog/bindings/ml.lm2#L6131)
 
@@ -3199,15 +3199,15 @@ Examples:
   ml\nnom\conv2d_trans_build(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_conv2d_trans.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d_trans.h#L38)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_8bd5c8a849d86c56).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_8bd5c8a849d86c56).
 
 - [`ml\conv_output_length`](../../docs/core_catalog/bindings/ml.lm2#L5388)
 
-  utils
+  утилиты
 
   **Форма вызова:**
 
@@ -3215,15 +3215,15 @@ Examples:
   ml\nnom\conv_output_length(input_length := input_input_length; filter_size := input_filter_size; padding := input_padding; stride := input_stride; dilation := input_dilation)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_conv2d.c:181](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_conv2d.c#L181) · [nnom_conv2d.h:71](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d.h#L71)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_032f6e5c78f77aff).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_032f6e5c78f77aff).
 
 - [`ml\conv_trans_output_length`](../../docs/core_catalog/bindings/ml.lm2#L5398)
 
-  utils
+  утилиты
 
   **Форма вызова:**
 
@@ -3231,11 +3231,11 @@ Examples:
   ml\nnom\conv_trans_output_length(input_length := input_input_length; filter_size := input_filter_size; padding := input_padding; stride := input_stride; dilation := input_dilation)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_conv2d_trans.c:49](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_conv2d_trans.c#L49) · [nnom_conv2d_trans.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d_trans.h#L40)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5effbaa04c5f3e97).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5effbaa04c5f3e97).
 
 - [`ml\dw_conv2d_build`](../../docs/core_catalog/bindings/ml.lm2#L6182)
 
@@ -3247,11 +3247,11 @@ Examples:
   ml\nnom\dw_conv2d_build(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_dw_conv2d.h:31](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dw_conv2d.h#L31) · [nnom_dw_conv2d.h:32](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dw_conv2d.h#L32)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_6b140c4bff2eac4a).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_6b140c4bff2eac4a).
 
 - [`ml\global_pool_build`](../../docs/core_catalog/bindings/ml.lm2#L6204)
 
@@ -3263,11 +3263,11 @@ Examples:
   ml\nnom\global_pool_build(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_global_pool.h:37](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_global_pool.h#L37) · [nnom_global_pool.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_global_pool.h#L38)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_905a1895b075a791).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_905a1895b075a791).
 
 - [`ml\kann_layer_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L1005)
 
@@ -3277,11 +3277,11 @@ Examples:
   ml\kann\kann_layer_conv1d(in := input_in; n_flt := input_n_flt; k_size := input_k_size; stride := input_stride; pad := input_pad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:215](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L215)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_ebe1036791aff840).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_ebe1036791aff840).
 
 - [`ml\kann_layer_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L1052)
 
@@ -3291,11 +3291,11 @@ Examples:
   ml\kann\kann_layer_conv2d(in := input_in; n_flt := input_n_flt; k_rows := input_k_rows; k_cols := input_k_cols; stride_r := input_stride_r; stride_c := input_stride_c; pad_r := input_pad_r; pad_c := input_pad_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:214](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L214)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_7d31f94c2ec246a4).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_7d31f94c2ec246a4).
 
 - [`ml\maxpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6222)
 
@@ -3307,11 +3307,11 @@ Examples:
   ml\nnom\maxpool_build(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_maxpool.h:51](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_maxpool.h#L51) · [nnom_maxpool.h:52](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_maxpool.h#L52)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a220b2beb5d5ba6c).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a220b2beb5d5ba6c).
 
 - [`ml\sumpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6285)
 
@@ -3323,11 +3323,11 @@ Examples:
   ml\nnom\sumpool_build(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_sumpool.h:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_sumpool.h#L34) · [nnom_sumpool.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_sumpool.h#L35)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_d48fceb1a8b718ef).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d48fceb1a8b718ef).
 
 <a id="family-allocate-3"></a>
 ### Подготовка и освобождение памяти
@@ -3342,11 +3342,11 @@ Examples:
   ml\nnom\conv2d_free(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_conv2d.h:69](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d.h#L69)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_ca165b49f3865489).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ca165b49f3865489).
 
 <a id="purpose-recurrent"></a>
 ## Рекуррентные слои
@@ -3359,7 +3359,7 @@ Examples:
 
 - [`ml\gru_cell_build`](../../docs/core_catalog/bindings/ml.lm2#L6411)
 
-  the state buffer and computational buffer shape of the cell
+  buffer состояния и форма вычислительного buffer ячейки
 
   **Форма вызова:**
 
@@ -3367,11 +3367,11 @@ Examples:
   ml\nnom\gru_cell_build(cell := input_cell)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_gru_cell.c:58](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_gru_cell.c#L58) · [nnom_gru_cell.h:53](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_gru_cell.h#L53)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_cead04f548dd7a16).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_cead04f548dd7a16).
 
 - [`ml\gru_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6416)
 
@@ -3381,11 +3381,11 @@ Examples:
   ml\nnom\gru_cell_free(cell := input_cell)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_gru_cell.h:52](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_gru_cell.h#L52)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_4d6be1710260f93d).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4d6be1710260f93d).
 
 - [`ml\gru_cell_run`](../../docs/core_catalog/bindings/ml.lm2#L6421)
 
@@ -3395,15 +3395,15 @@ Examples:
   ml\nnom\gru_cell_run(cell := input_cell)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_gru_cell.h:54](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_gru_cell.h#L54)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f6c4ee06d263f9bf).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f6c4ee06d263f9bf).
 
 - [`ml\gru_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L3872)
 
-  gru
+  грю
 
   **Форма вызова:**
 
@@ -3411,11 +3411,11 @@ Examples:
   ml\nnom\gru_cell_s(config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_gru_cell.h:49](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_gru_cell.h#L49) · [nnom_gru_cell.h:50](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_gru_cell.h#L50)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_2b8e9b65e34516af).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_2b8e9b65e34516af).
 
 - [`ml\kann_layer_gru`](../../docs/core_catalog/bindings/ml.lm2#L918)
 
@@ -3425,11 +3425,11 @@ Examples:
   ml\kann\kann_layer_gru(in := input_in; n1 := input_n1; rnn_flag := input_rnn_flag)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:213](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L213)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_ddaf17ea1b0d3ae3).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_ddaf17ea1b0d3ae3).
 
 - [`ml\kann_layer_gru2`](../../docs/core_catalog/bindings/ml.lm2#L1393)
 
@@ -3439,11 +3439,11 @@ Examples:
   ml\kann\kann_layer_gru2(offset := input_offset; par := input_par; in := input_in; h0 := input_h0; rnn_flag := input_rnn_flag)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:230](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L230)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_cd5a75817eead49e).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_cd5a75817eead49e).
 
 - [`ml\kann_layer_lstm`](../../docs/core_catalog/bindings/ml.lm2#L925)
 
@@ -3453,11 +3453,11 @@ Examples:
   ml\kann\kann_layer_lstm(in := input_in; n1 := input_n1; rnn_flag := input_rnn_flag)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:212](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L212)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_84523910109e65c8).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_84523910109e65c8).
 
 - [`ml\kann_layer_rnn`](../../docs/core_catalog/bindings/ml.lm2#L932)
 
@@ -3467,11 +3467,11 @@ Examples:
   ml\kann\kann_layer_rnn(in := input_in; n1 := input_n1; rnn_flag := input_rnn_flag)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:211](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L211)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_e9efbc4031a6bc95).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_e9efbc4031a6bc95).
 
 - [`ml\kann_layer_rnn2`](../../docs/core_catalog/bindings/ml.lm2#L1402)
 
@@ -3481,11 +3481,11 @@ Examples:
   ml\kann\kann_layer_rnn2(offset := input_offset; par := input_par; in := input_in; h0 := input_h0; rnn_flag := input_rnn_flag)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:229](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L229)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_1b39da2d0e0285b7).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_1b39da2d0e0285b7).
 
 - [`ml\kann_rnn_end`](../../docs/core_catalog/bindings/ml.lm2#L1666)
 
@@ -3495,15 +3495,15 @@ Examples:
   ml\kann\kann_rnn_end(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:180](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L180)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_9a5589fb03d23b7d).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_9a5589fb03d23b7d).
 
 - [`ml\kann_rnn_start`](../../docs/core_catalog/bindings/ml.lm2#L1672)
 
-  Get an RNN ready for continuous feeding
+  Подготовьте RNN к непрерывной подаче.
 
   **Форма вызова:**
 
@@ -3511,11 +3511,11 @@ Examples:
   ml\kann\kann_rnn_start(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:173](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L173) · [kann.h:178](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L178)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_93e9f7f09fae7151).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_93e9f7f09fae7151).
 
 - [`ml\lstm_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6426)
 
@@ -3525,15 +3525,15 @@ Examples:
   ml\nnom\lstm_cell_free(cell := input_cell)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_lstm_cell.h:56](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_lstm_cell.h#L56)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f44b3b92028ee8aa).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f44b3b92028ee8aa).
 
 - [`ml\lstm_cell_q7_q15_build`](../../docs/core_catalog/bindings/ml.lm2#L6432)
 
-  the state buffer and computational buffer shape of the cell
+  buffer состояния и форма вычислительного buffer ячейки
 
   **Форма вызова:**
 
@@ -3541,15 +3541,15 @@ Examples:
   ml\nnom\lstm_cell_q7_q15_build(cell := input_cell)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_lstm_cell.c:86](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_lstm_cell.c#L86) · [nnom_lstm_cell.h:57](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_lstm_cell.h#L57)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_bce640b5ca2ea43a).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_bce640b5ca2ea43a).
 
 - [`ml\lstm_cell_q7_q15_run`](../../docs/core_catalog/bindings/ml.lm2#L6438)
 
-  Q7 input output Q7 weights Q15 states and intermediate buffer
+  Q7 ввод-вывод Q7 веса Q15 состояния и промежуточный buffer
 
   **Форма вызова:**
 
@@ -3557,11 +3557,11 @@ Examples:
   ml\nnom\lstm_cell_q7_q15_run(cell := input_cell)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_lstm_cell.c:118](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_lstm_cell.c#L118) · [nnom_lstm_cell.h:58](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_lstm_cell.h#L58)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_44b0f0afab157e7f).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_44b0f0afab157e7f).
 
 - [`ml\lstm_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L3911)
 
@@ -3573,11 +3573,11 @@ Examples:
   ml\nnom\lstm_cell_s(config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_lstm_cell.c:27](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_lstm_cell.c#L27) · [nnom_lstm_cell.h:53](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_lstm_cell.h#L53)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_235e70255d7117bf).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_235e70255d7117bf).
 
 - [`ml\rnn_build`](../../docs/core_catalog/bindings/ml.lm2#L6253)
 
@@ -3587,11 +3587,11 @@ Examples:
   ml\nnom\rnn_build(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_rnn.h:78](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_rnn.h#L78)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5fe943347f07293d).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5fe943347f07293d).
 
 - [`ml\rnn_free`](../../docs/core_catalog/bindings/ml.lm2#L6258)
 
@@ -3601,11 +3601,11 @@ Examples:
   ml\nnom\rnn_free(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_rnn.h:79](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_rnn.h#L79)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5db5e62420f1d8c5).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5db5e62420f1d8c5).
 
 - [`ml\rnn_run`](../../docs/core_catalog/bindings/ml.lm2#L6263)
 
@@ -3615,15 +3615,15 @@ Examples:
   ml\nnom\rnn_run(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_rnn.h:77](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_rnn.h#L77)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_9a63beb3031bf751).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_9a63beb3031bf751).
 
 - [`ml\rnn_s`](../../docs/core_catalog/bindings/ml.lm2#L5530)
 
-  rnn layer
+  слой рнн
 
   **Форма вызова:**
 
@@ -3631,11 +3631,11 @@ Examples:
   ml\nnom\rnn_s(cell := input_cell; config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_rnn.c:26](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_rnn.c#L26) · [nnom_rnn.h:74](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_rnn.h#L74)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_3f3e7ecf1eef7dd3).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_3f3e7ecf1eef7dd3).
 
 <a id="purpose-model"></a>
 ## Построение и выполнение модели
@@ -3660,15 +3660,15 @@ Examples:
   ml\nnom\BaseLayer()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [nnom_baselayer.h:37](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_baselayer.h#L37)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_879a6f3c3a9ac4b5).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_879a6f3c3a9ac4b5).
 
 - [`ml\Dense`](../../docs/core_catalog/bindings/ml.lm2#L5923)
 
-  fully connected, dense
+  полностью связный, плотный
 
   **Форма вызова:**
 
@@ -3676,15 +3676,15 @@ Examples:
   ml\nnom\Dense(output_unit := input_output_unit; w := input_w; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_layers.h:118](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L118) · [nnom_dense.h:57](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dense.h#L57)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b5a683238367e985).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b5a683238367e985).
 
 - [`ml\Input`](../../docs/core_catalog/bindings/ml.lm2#L5251)
 
-  Layer APIs ****** (a summary for each individual layer's files)
+  API слоев ****** (сводка по файлам каждого отдельного слоя)
 
   **Форма вызова:**
 
@@ -3692,11 +3692,11 @@ Examples:
   ml\nnom\Input(input_shape := input_input_shape; p_buf := input_p_buf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_layers.h:70](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L70) · [nnom_input.h:50](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_input.h#L50)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b3305d4318f040dc).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b3305d4318f040dc).
 
 - [`ml\Output`](../../docs/core_catalog/bindings/ml.lm2#L5262)
 
@@ -3706,11 +3706,11 @@ Examples:
   ml\nnom\Output(output_shape := input_output_shape; p_buf := input_p_buf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_output.h:37](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_output.h#L37)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_7b968485d5f1165c).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_7b968485d5f1165c).
 
 - [`ml\baselayer_s`](../../docs/core_catalog/bindings/ml.lm2#L3900)
 
@@ -3722,15 +3722,15 @@ Examples:
   ml\nnom\baselayer_s(config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_baselayer.c:22](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_baselayer.c#L22) · [nnom_baselayer.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_baselayer.h#L35)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_85e99524301a214e).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_85e99524301a214e).
 
 - [`ml\check_model_version`](../../docs/core_catalog/bindings/ml.lm2#L4021)
 
-  check version
+  проверить версию
 
   **Форма вызова:**
 
@@ -3738,11 +3738,11 @@ Examples:
   ml\nnom\check_model_version(model_version := input_model_version)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom.h:401](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L401) · [nnom.h:402](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L402)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b59815fbe3f89038).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b59815fbe3f89038).
 
 - [`ml\default_build`](../../docs/core_catalog/bindings/ml.lm2#L6154)
 
@@ -3754,11 +3754,11 @@ Examples:
   ml\nnom\default_build(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_baselayer.c:61](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_baselayer.c#L61) · [nnom_baselayer.h:31](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_baselayer.h#L31)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_ec892534d84d7f2d).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ec892534d84d7f2d).
 
 - [`ml\dense_build`](../../docs/core_catalog/bindings/ml.lm2#L6165)
 
@@ -3768,11 +3768,11 @@ Examples:
   ml\nnom\dense_build(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_dense.h:52](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dense.h#L52)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_261d3653ea76cab2).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_261d3653ea76cab2).
 
 - [`ml\dense_run`](../../docs/core_catalog/bindings/ml.lm2#L6176)
 
@@ -3782,11 +3782,11 @@ Examples:
   ml\nnom\dense_run(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_dense.h:53](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dense.h#L53)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_d88ace2fc91d6e4e).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d88ace2fc91d6e4e).
 
 - [`ml\dense_s`](../../docs/core_catalog/bindings/ml.lm2#L3829)
 
@@ -3798,11 +3798,11 @@ Examples:
   ml\nnom\dense_s(config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_dense.h:55](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dense.h#L55) · [nnom_dense.h:56](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dense.h#L56)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_17718a848611767f).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_17718a848611767f).
 
 - [`ml\forward_propagation`](../../docs/core_catalog/bindings/ml.lm2#L101)
 
@@ -3812,11 +3812,11 @@ Examples:
   ml\afan_neural_network\forward_propagation(network := input_network; input := input_input)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [neural_network.h:50](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L50)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.md#method-capi_ed0faad8871e1ca0).
+  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_ed0faad8871e1ca0).
 
 - [`ml\input_build`](../../docs/core_catalog/bindings/ml.lm2#L6210)
 
@@ -3828,15 +3828,15 @@ Examples:
   ml\nnom\input_build(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_input.h:44](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_input.h#L44) · [nnom_input.h:45](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_input.h#L45)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_eada87de9c55a63c).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_eada87de9c55a63c).
 
 - [`ml\input_run`](../../docs/core_catalog/bindings/ml.lm2#L6216)
 
-  run
+  бежать
 
   **Форма вызова:**
 
@@ -3844,11 +3844,11 @@ Examples:
   ml\nnom\input_run(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_layers.h:151](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L151) · [nnom_input.h:46](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_input.h#L46)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_365637df43c4e0d0).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_365637df43c4e0d0).
 
 - [`ml\input_s`](../../docs/core_catalog/bindings/ml.lm2#L3883)
 
@@ -3860,11 +3860,11 @@ Examples:
   ml\nnom\input_s(config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_input.h:48](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_input.h#L48) · [nnom_input.h:49](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_input.h#L49)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_797ff6c24f1b6fac).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_797ff6c24f1b6fac).
 
 - [`ml\kann_layer_dense`](../../docs/core_catalog/bindings/ml.lm2#L879)
 
@@ -3874,11 +3874,11 @@ Examples:
   ml\kann\kann_layer_dense(in := input_in; n1 := input_n1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:208](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L208)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_5937fef36b75437e).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_5937fef36b75437e).
 
 - [`ml\kann_layer_dense2`](../../docs/core_catalog/bindings/ml.lm2#L1361)
 
@@ -3888,11 +3888,11 @@ Examples:
   ml\kann\kann_layer_dense2(offset := input_offset; par := input_par; in := input_in; n1 := input_n1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:226](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L226)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_f1ef295ef8008cfc).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_f1ef295ef8008cfc).
 
 - [`ml\kann_layer_dropout`](../../docs/core_catalog/bindings/ml.lm2#L867)
 
@@ -3902,11 +3902,11 @@ Examples:
   ml\kann\kann_layer_dropout(t := input_t; r := input_r)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:209](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L209)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_9fa3884abd5fdc76).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_9fa3884abd5fdc76).
 
 - [`ml\kann_layer_dropout2`](../../docs/core_catalog/bindings/ml.lm2#L1345)
 
@@ -3916,15 +3916,15 @@ Examples:
   ml\kann\kann_layer_dropout2(offset := input_offset; par := input_par; t := input_t; r := input_r)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:227](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L227)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_d785943dd9d0e262).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_d785943dd9d0e262).
 
 - [`ml\kann_layer_input`](../../docs/core_catalog/bindings/ml.lm2#L427)
 
-  common layers
+  общие слои
 
   **Форма вызова:**
 
@@ -3932,15 +3932,15 @@ Examples:
   ml\kann\kann_layer_input(n1 := input_n1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:206](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L206) · [kann.h:207](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L207)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_3b7ed1a0529eb21b).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_3b7ed1a0529eb21b).
 
 - [`ml\model_compile`](../../docs/core_catalog/bindings/ml.lm2#L5484)
 
-  compile as functional model
+  скомпилировать как функциональную модель
 
   **Форма вызова:**
 
@@ -3948,11 +3948,11 @@ Examples:
   ml\nnom\model_compile(m := input_m; input := input_input; output := input_output)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom.c:920](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom.c#L920) · [nnom.h:395](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L395)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_6f9957fd5ab7ac5b).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_6f9957fd5ab7ac5b).
 
 - [`ml\model_io_format`](../../docs/core_catalog/bindings/ml.lm2#L6361)
 
@@ -3962,15 +3962,15 @@ Examples:
   ml\nnom\model_io_format(m := input_m)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_utils.h:85](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L85)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_4af639a35d49546d).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4af639a35d49546d).
 
 - [`ml\model_run`](../../docs/core_catalog/bindings/ml.lm2#L6335)
 
-  run a prediction
+  сделать прогноз
 
   **Форма вызова:**
 
@@ -3978,15 +3978,15 @@ Examples:
   ml\nnom\model_run(m := input_m)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom.c:1069](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom.c#L1069) · [nnom.h:397](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L397)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_bfc2dba0cdc0c6c2).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_bfc2dba0cdc0c6c2).
 
 - [`ml\model_set_callback`](../../docs/core_catalog/bindings/ml.lm2#L5451)
 
-  callback, called after each layer has finished the calculation. this callback must return NN_SUCCESS for continually run the model. otherwise, model will be returned with the ERROR code. this function return NN_LENGTH_ERROR if the callback is already set to other.
+  callback, вызываемый после завершения вычислений каждого слоя. этот callback должен возвращать NN_SUCCESS для непрерывного запуска модели. в противном случае модель будет возвращена с кодом ERROR. эта function возвращает NN_LENGTH_ERROR, если callback уже установлен на другое.
 
   **Форма вызова:**
 
@@ -3994,11 +3994,11 @@ Examples:
   ml\nnom\model_set_callback(m := input_m; layer_callback := input_layer_callback)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom.c:1075](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom.c#L1075) · [nnom.h:404](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L404)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_cfe9fa3a0141f2d4).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_cfe9fa3a0141f2d4).
 
 - [`ml\model_stat`](../../docs/core_catalog/bindings/ml.lm2#L6366)
 
@@ -4008,15 +4008,15 @@ Examples:
   ml\nnom\model_stat(m := input_m)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_utils.h:83](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L83)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_32bbf2f276fc0b62).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_32bbf2f276fc0b62).
 
 - [`ml\new_model`](../../docs/core_catalog/bindings/ml.lm2#L6325)
 
-  Model APIs create or init a model
+  API модели создают или инициализируют модель
 
   **Форма вызова:**
 
@@ -4024,11 +4024,11 @@ Examples:
   ml\nnom\new_model(m := input_m)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom.c:270](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom.c#L270) · [nnom.h:390](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L390)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_498bf0d217341b38).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_498bf0d217341b38).
 
 - [`ml\nnom_predict`](../../docs/core_catalog/bindings/ml.lm2#L5499)
 
@@ -4040,21 +4040,21 @@ Examples:
   ml\nnom\nnom_predict(m := input_m; label := input_label; prob := input_prob)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_utils.c:256](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_utils.c#L256) · [nnom_utils.h:75](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L75)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_9bb8b97fe73956c4).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_9bb8b97fe73956c4).
 
 - [`ml\output_build`](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f75e4129521a3dce)
 
   method
 
-  **Форма вызова:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [nnom_output.h:31](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_output.h#L31) · [nnom_output.h:32](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_output.h#L32)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f75e4129521a3dce).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f75e4129521a3dce).
 
 - [`ml\output_run`](../../docs/core_catalog/bindings/ml.lm2#L6237)
 
@@ -4064,11 +4064,11 @@ Examples:
   ml\nnom\output_run(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_output.h:33](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_output.h#L33)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a9a3ade886a2bd94).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a9a3ade886a2bd94).
 
 - [`ml\output_s`](../../docs/core_catalog/bindings/ml.lm2#L3889)
 
@@ -4080,15 +4080,15 @@ Examples:
   ml\nnom\output_s(config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_output.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_output.h#L35) · [nnom_output.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_output.h#L36)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_ecbc3275ff6b24d8).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ecbc3275ff6b24d8).
 
 - [`ml\prediction_create`](../../docs/core_catalog/bindings/ml.lm2#L5469)
 
-  create a prediction input model, the buf pointer to the softwmax output (Temporary, this can be extract from model) the size of softmax output (the num of lable) the top k that wants to record.
+  создать модель входных данных прогнозирования, pointer buf на выходные данные softwmax (временно, это можно извлечь из модели), размер выходных данных softmax (количество меток), верхний k, который необходимо записать.
 
   **Форма вызова:**
 
@@ -4096,15 +4096,15 @@ Examples:
   ml\nnom\prediction_create(m := input_m; buf_prediction := input_buf_prediction; label_num := input_label_num; top_k_size := input_top_k_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_utils.c:60](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_utils.c#L60) · [nnom_utils.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L47)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b25a2c00478f9bf8).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b25a2c00478f9bf8).
 
 - [`ml\prediction_end`](../../docs/core_catalog/bindings/ml.lm2#L6382)
 
-  to mark prediction finished
+  отметить завершение прогноза
 
   **Форма вызова:**
 
@@ -4112,15 +4112,15 @@ Examples:
   ml\nnom\prediction_end(pre := input_pre)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_utils.h:60](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L60) · [nnom_utils.h:61](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L61)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_3089477e869b9d37).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_3089477e869b9d37).
 
 - [`ml\prediction_matrix`](../../docs/core_catalog/bindings/ml.lm2#L6388)
 
-  print matrix
+  распечатать матрицу
 
   **Форма вызова:**
 
@@ -4128,15 +4128,15 @@ Examples:
   ml\nnom\prediction_matrix(pre := input_pre)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_utils.h:66](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L66) · [nnom_utils.h:67](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L67)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_184b12dbf19edc84).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_184b12dbf19edc84).
 
 - [`ml\prediction_run`](../../docs/core_catalog/bindings/ml.lm2#L5517)
 
-  after a new data is set in input feed data to prediction input the current label, (range from 0 to total number of label -1) (the current input data should be set by user manully to the input buffer of the model.)
+  после того, как новые данные установлены во входных данных канала для прогнозирования, введите текущую метку (диапазон от 0 до общего количества меток -1) (текущие входные данные должны быть установлены пользователем вручную во input buffer модели.)
 
   **Форма вызова:**
 
@@ -4144,15 +4144,15 @@ Examples:
   ml\nnom\prediction_run(pre := input_pre; true_label := input_true_label; predict_label := input_predict_label; prob := input_prob)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_utils.c:84](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_utils.c#L84) · [nnom_utils.h:58](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L58)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_9d79686e9c412ecd).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_9d79686e9c412ecd).
 
 - [`ml\prediction_top_k`](../../docs/core_catalog/bindings/ml.lm2#L6400)
 
-  print top-k
+  распечатать топ-к
 
   **Форма вызова:**
 
@@ -4160,11 +4160,11 @@ Examples:
   ml\nnom\prediction_top_k(pre := input_pre)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_utils.c:208](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_utils.c#L208) · [nnom_utils.h:69](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L69)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_ab902d08ea3043b2).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ab902d08ea3043b2).
 
 - [`ml\xtpredict`](../../docs/core_catalog/bindings/ml.lm2#L6992)
 
@@ -4174,11 +4174,11 @@ Examples:
   ml\tinn\xtpredict(arg1 := input_arg1; in := input_in)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Tinn.h:28](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L28)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_tinn.md#method-capi_443aee4db27f1894).
+  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_tinn.ru.md#method-capi_443aee4db27f1894).
 
 <a id="family-nn-pointwise-5"></a>
 ### Поэлементные операции
@@ -4194,7 +4194,7 @@ Examples:
 
 - [`ml\Lambda`](../../docs/core_catalog/bindings/ml.lm2#L4111)
 
-  Lambda Layers
+  Лямбда-слои
 
   **Форма вызова:**
 
@@ -4202,11 +4202,11 @@ Examples:
   ml\nnom\Lambda(run := input_run; build := input_build; free := input_free; parameters := input_parameters)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_lambda.c:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_lambda.c#L34) · [nnom_layers.h:122](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L122)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_777da4b86c1089c7).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_777da4b86c1089c7).
 
 - [`ml\border`](../../docs/core_catalog/bindings/ml.lm2#L6584)
 
@@ -4216,11 +4216,11 @@ Examples:
   ml\nnom\border(top := input_top; bottom := input_bottom; left := input_left; right := input_right)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_layers.h:32](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L32)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_0a0a3d75f0798008).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_0a0a3d75f0798008).
 
 - [`ml\compute_error`](../../docs/core_catalog/bindings/ml.lm2#L30)
 
@@ -4230,15 +4230,15 @@ Examples:
   ml\afan_neural_network\compute_error(3.0; 1.0)
   ```
 
-  Source-grounded example from the component help. Expected result: 2.0. Execution: NOT_RUN.
+  Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 2.0. Пример не запускался (NOT_RUN).
 
   Источник: [neural_network.h:56](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L56)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.md#method-capi_c55981e6d1e00d43).
+  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_c55981e6d1e00d43).
 
 - [`ml\create_network`](../../docs/core_catalog/bindings/ml.lm2#L79)
 
-  Created by afan on 2024/7/6.
+  Создано afan на 2024/7/6.
 
   **Форма вызова:**
 
@@ -4246,15 +4246,15 @@ Examples:
   ml\afan_neural_network\create_network(num_layers := input_num_layers; neurons_per_layer := input_neurons_per_layer; activation := input_activation; lossFunction := input_lossFunction)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [neural_network.c:1](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.c#L1) · [neural_network.h:47](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L47)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.md#method-capi_f72c89f5c15a80d2).
+  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_f72c89f5c15a80d2).
 
 - [`ml\default_run`](../../docs/core_catalog/bindings/ml.lm2#L6160)
 
-  simply copy input to output
+  просто скопируйте ввод в вывод
 
   **Форма вызова:**
 
@@ -4262,11 +4262,11 @@ Examples:
   ml\nnom\default_run(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_baselayer.c:82](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_baselayer.c#L82) · [nnom_baselayer.h:33](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_baselayer.h#L33)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_ed2c8d1a532ba749).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ed2c8d1a532ba749).
 
 - [`ml\dilation`](../../docs/core_catalog/bindings/ml.lm2#L6528)
 
@@ -4276,15 +4276,15 @@ Examples:
   ml\nnom\dilation(h := input_h; w := input_w)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_layers.h:31](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L31)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_2a1530d01bb3eea1).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_2a1530d01bb3eea1).
 
 - [`ml\genann_run`](../../docs/core_catalog/bindings/ml.lm2#L265)
 
-  Runs the feedforward algorithm to calculate the ann's output.
+  Запускает алгоритм прямой связи для вычисления выходных данных ann.
 
   **Форма вызова:**
 
@@ -4292,11 +4292,11 @@ Examples:
   ml\genann\genann_run(ann := input_ann; inputs := input_inputs)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [genann.h:88](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L88) · [genann.h:89](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L89)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_572c79736224574c).
+  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_572c79736224574c).
 
 - [`ml\initialize_weights`](../../docs/core_catalog/bindings/ml.lm2#L114)
 
@@ -4306,15 +4306,15 @@ Examples:
   ml\afan_neural_network\initialize_weights(network := input_network; min := input_min; max := input_max)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [neural_network.h:49](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L49)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.md#method-capi_6a8dea120ad65df6).
+  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_6a8dea120ad65df6).
 
 - [`ml\io_init`](../../docs/core_catalog/bindings/ml.lm2#L5411)
 
-  this function has to be used while assign a io for a layer. because the io needs to know who is its owner.
+  эту function необходимо использовать при назначении ввода-вывода для слоя. потому что io должен знать, кто его владелец.
 
   **Форма вызова:**
 
@@ -4322,11 +4322,11 @@ Examples:
   ml\nnom\io_init(owner_layer := input_owner_layer; io := input_io)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_layers.c:59](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_layers.c#L59) · [nnom_layers.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L40)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5b1bb39781799f1d).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5b1bb39781799f1d).
 
 - [`ml\kann_eval`](../../docs/core_catalog/bindings/ml.lm2#L1137)
 
@@ -4336,11 +4336,11 @@ Examples:
   ml\kann\kann_eval(a := input_a; ext_flag := input_ext_flag; ext_label := input_ext_label)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:135](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L135)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_fefcdd6be914f756).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_fefcdd6be914f756).
 
 - [`ml\kann_eval_out`](../../docs/core_catalog/bindings/ml.lm2#L1646)
 
@@ -4350,11 +4350,11 @@ Examples:
   ml\kann\kann_eval_out(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:136](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L136)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_56a585a92fab5895).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_56a585a92fab5895).
 
 - [`ml\kernel`](../../docs/core_catalog/bindings/ml.lm2#L6534)
 
@@ -4364,15 +4364,15 @@ Examples:
   ml\nnom\kernel(h := input_h; w := input_w)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_layers.h:29](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L29)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_1556cf05071b30c1).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_1556cf05071b30c1).
 
 - [`ml\local_fully_connected_mat_q7_vec_q15`](../../docs/core_catalog/bindings/ml.lm2#L4651)
 
-  original implementation this support none bias, the it will perform like a dot. set the `bias=NULL` to work
+  оригинальная реализация не поддерживает никаких предвзятостей, она будет работать как точка. настроить `bias=NULL` на работу
 
   **Форма вызова:**
 
@@ -4380,11 +4380,11 @@ Examples:
   ml\nnom\local_fully_connected_mat_q7_vec_q15(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; bias_shift := input_bias_shift; out_shift := input_out_shift; bias := input_bias; pOut := input_pOut; vec_buffer := input_vec_buffer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:827](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L827) · [nnom_local.h:830](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L830)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_8afbdfa0d3fbb5bd).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_8afbdfa0d3fbb5bd).
 
 - [`ml\local_fully_connected_mat_q7_vec_q15_opt`](../../docs/core_catalog/bindings/ml.lm2#L4664)
 
@@ -4394,11 +4394,11 @@ Examples:
   ml\nnom\local_fully_connected_mat_q7_vec_q15_opt(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; bias_shift := input_bias_shift; out_shift := input_out_shift; bias := input_bias; pOut := input_pOut; vec_buffer := input_vec_buffer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:842](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L842)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_68d40c0480e847a0).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_68d40c0480e847a0).
 
 - [`ml\local_fully_connected_q7`](../../docs/core_catalog/bindings/ml.lm2#L5120)
 
@@ -4408,11 +4408,11 @@ Examples:
   ml\nnom\local_fully_connected_q7(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; bias_shift := input_bias_shift; out_shift := input_out_shift; bias := input_bias; pOut := input_pOut; vec_buffer := input_vec_buffer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:363](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L363)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_2a6f974d7f1c7032).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_2a6f974d7f1c7032).
 
 - [`ml\local_fully_connected_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L5133)
 
@@ -4422,15 +4422,15 @@ Examples:
   ml\nnom\local_fully_connected_q7_opt(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; bias_shift := input_bias_shift; out_shift := input_out_shift; bias := input_bias; pOut := input_pOut; vec_buffer := input_vec_buffer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:353](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L353)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_befe592940661307).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_befe592940661307).
 
 - [`ml\sequencial_compile`](../../docs/core_catalog/bindings/ml.lm2#L6341)
 
-  compile as sequencial model
+  скомпилировать как последовательную модель
 
   **Форма вызова:**
 
@@ -4438,15 +4438,15 @@ Examples:
   ml\nnom\sequencial_compile(m := input_m)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom.c:997](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom.c#L997) · [nnom.h:393](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L393)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_faa7662c5e79e3f4).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_faa7662c5e79e3f4).
 
 - [`ml\simple_cell_run`](../../docs/core_catalog/bindings/ml.lm2#L6455)
 
-  def call(self, inputs, states, training=None): prev_output = states[0] if nest.is_sequence(states) else states
+  def call(self, inputs,states,training=None): prev_output =states[0], если гнездо.is_sequence(states) else
 
   **Форма вызова:**
 
@@ -4454,11 +4454,11 @@ Examples:
   ml\nnom\simple_cell_run(cell := input_cell)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_simple_cell.c:100](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_simple_cell.c#L100) · [nnom_simple_cell.h:79](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_simple_cell.h#L79)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_dc6075cbe9470eea).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_dc6075cbe9470eea).
 
 - [`ml\stride`](../../docs/core_catalog/bindings/ml.lm2#L6540)
 
@@ -4468,15 +4468,15 @@ Examples:
   ml\nnom\stride(h := input_h; w := input_w)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_layers.h:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L30)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_6eac59a1f4032499).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_6eac59a1f4032499).
 
 - [`ml\upsample_run`](../../docs/core_catalog/bindings/ml.lm2#L6303)
 
-  up sampling, or so called unpooling
+  выборка, или так называемая развязка
 
   **Форма вызова:**
 
@@ -4484,11 +4484,11 @@ Examples:
   ml\nnom\upsample_run(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_upsample.c:87](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_upsample.c#L87) · [nnom_upsample.h:48](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_upsample.h#L48)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_43c8894fda28ba9b).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_43c8894fda28ba9b).
 
 <a id="example-capi_c55981e6d1e00d43"></a>
 #### Пример: `ml\compute_error`
@@ -4546,11 +4546,11 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
   ml\nnom\dense_free(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_dense.h:50](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dense.h#L50) · [nnom_dense.h:51](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dense.h#L51)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_20b4e6c59593f34b).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_20b4e6c59593f34b).
 
 - [`ml\free_network`](../../docs/core_catalog/bindings/ml.lm2#L152)
 
@@ -4560,15 +4560,15 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
   ml\afan_neural_network\free_network(network := input_network)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [neural_network.h:48](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L48)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.md#method-capi_c8c0c1b569cb694b).
+  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_c8c0c1b569cb694b).
 
 - [`ml\model_delete`](../../docs/core_catalog/bindings/ml.lm2#L6350)
 
-  delete model.
+  удалить модель.
 
   **Форма вызова:**
 
@@ -4576,15 +4576,15 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
   ml\nnom\model_delete(m := input_m)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom.h:399](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L399) · [nnom.h:400](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L400)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_4189e7286b35f95d).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4189e7286b35f95d).
 
 - [`ml\model_delete_callback`](../../docs/core_catalog/bindings/ml.lm2#L6356)
 
-  delete callback.
+  удалить обратный звонок.
 
   **Форма вызова:**
 
@@ -4592,15 +4592,15 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
   ml\nnom\model_delete_callback(m := input_m)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom.c:1085](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom.c#L1085) · [nnom.h:408](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L408)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_1c37a8f442aa98db).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_1c37a8f442aa98db).
 
 - [`ml\prediction_delete`](../../docs/core_catalog/bindings/ml.lm2#L6376)
 
-  free all resources
+  освободить все ресурсы
 
   **Форма вызова:**
 
@@ -4608,11 +4608,11 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
   ml\nnom\prediction_delete(pre := input_pre)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_utils.h:63](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L63) · [nnom_utils.h:64](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L64)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_212adfbffe9e46c0).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_212adfbffe9e46c0).
 
 <a id="family-data-2"></a>
 ### Данные и сериализация
@@ -4627,11 +4627,11 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
   ml\afan_neural_network\load_network(filename := input_filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [neural_network.h:58](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L58)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.md#method-capi_6dd628d2b2abb103).
+  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_6dd628d2b2abb103).
 
 - [`ml\save_network`](../../docs/core_catalog/bindings/ml.lm2#L90)
 
@@ -4641,11 +4641,11 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
   ml\afan_neural_network\save_network(network := input_network; filename := input_filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [neural_network.h:57](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L57)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.md#method-capi_f698e816fb4822c1).
+  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_f698e816fb4822c1).
 
 <a id="family-nn-shape-2"></a>
 ### Преобразования формы
@@ -4657,7 +4657,7 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
 
 - [`ml\shape`](../../docs/core_catalog/bindings/ml.lm2#L6554)
 
-  properties
+  недвижимость
 
   **Форма вызова:**
 
@@ -4665,11 +4665,11 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
   ml\nnom\shape(h := input_h; w := input_w; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_layers.h:27](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L27) · [nnom_layers.h:28](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L28)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_273b1942fcbf1f15).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_273b1942fcbf1f15).
 
 - [`ml\shape_size`](../../docs/core_catalog/bindings/ml.lm2#L6013)
 
@@ -4681,11 +4681,11 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
   ml\nnom\shape_size(s := input_s)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_layers.h:33](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L33) · [nnom_layers.h:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L34)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_dc6db9b05e593795).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_dc6db9b05e593795).
 
 <a id="example-capi_dc6db9b05e593795"></a>
 #### Шаблон вызова: `ml\shape_size`
@@ -4745,11 +4745,11 @@ Examples:
   ml\afan_neural_network\backward_propagation(network := input_network; expected_output := input_expected_output; learning_rate := input_learning_rate)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [neural_network.h:51](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L51)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.md#method-capi_e56fc63f281e8470).
+  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_e56fc63f281e8470).
 
 - [`ml\compute_loss`](../../docs/core_catalog/bindings/ml.lm2#L143)
 
@@ -4759,11 +4759,11 @@ Examples:
   ml\afan_neural_network\compute_loss(output := input_output; expected_output := input_expected_output; length := input_length; loss_function := input_loss_function)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [neural_network.h:54](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L54)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.md#method-capi_4c5c719b086d7fe8).
+  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_4c5c719b086d7fe8).
 
 - [`ml\compute_loss_derivative`](../../docs/core_catalog/bindings/ml.lm2#L62)
 
@@ -4773,15 +4773,15 @@ Examples:
   ml\afan_neural_network\compute_loss_derivative(output := input_output; expected_output := input_expected_output; loss_function := input_loss_function)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [neural_network.h:55](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L55)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.md#method-capi_abaccd0c59cda47f).
+  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_abaccd0c59cda47f).
 
 - [`ml\genann_train`](../../docs/core_catalog/bindings/ml.lm2#L281)
 
-  Does a single backprop update.
+  Выполняет одно резервное обновление.
 
   **Форма вызова:**
 
@@ -4789,11 +4789,11 @@ Examples:
   ml\genann\genann_train(ann := input_ann; inputs := input_inputs; desired_outputs := input_desired_outputs; learning_rate := input_learning_rate)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [genann.h:91](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L91) · [genann.h:92](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L92)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_eccad1895adfca02).
+  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_eccad1895adfca02).
 
 - [`ml\kann_train_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1163)
 
@@ -4803,15 +4803,15 @@ Examples:
   ml\kann\kann_train_fnn1(ann := input_ann; lr := input_lr; mini_size := input_mini_size; max_epoch := input_max_epoch; max_drop_streak := input_max_drop_streak; frac_val := input_frac_val; n := input_n; _x := input__x; _y := input__y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:234](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L234)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_a12f82b2fd77319c).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_a12f82b2fd77319c).
 
 - [`ml\kann_train_fnn1b`](../../docs/core_catalog/bindings/ml.lm2#L1192)
 
-  operations on network with a single input node and a single output node
+  операции в сети с одним входным узлом и одним выходным узлом
 
   **Форма вызова:**
 
@@ -4819,11 +4819,11 @@ Examples:
   ml\kann\kann_train_fnn1b(ann := input_ann; lr := input_lr; mini_size := input_mini_size; max_epoch := input_max_epoch; min_epoch := input_min_epoch; max_drop_streak := input_max_drop_streak; frac_val := input_frac_val; n := input_n; _x := input__x; _y := input__y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.c:850](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.c#L850) · [kann.h:232](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L232)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_768441b83edb91f6).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_768441b83edb91f6).
 
 - [`ml\xttrain`](../../docs/core_catalog/bindings/ml.lm2#L7008)
 
@@ -4833,11 +4833,11 @@ Examples:
   ml\tinn\xttrain(arg1 := input_arg1; in := input_in; tg := input_tg; rate := input_rate)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Tinn.h:30](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L30)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_tinn.md#method-capi_4fb2d4d5251fa733).
+  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_tinn.ru.md#method-capi_4fb2d4d5251fa733).
 
 <a id="example-capi_4fb2d4d5251fa733"></a>
 #### Шаблон вызова: `ml\xttrain`
@@ -4897,7 +4897,7 @@ Examples:
 
 - [`ml\kad_1minus`](../../docs/core_catalog/bindings/ml.lm2#L1487)
 
-  f(x) = 1 - x
+  f(x) = 1 - х
 
   **Форма вызова:**
 
@@ -4905,15 +4905,15 @@ Examples:
   ml\kann\kad_1minus(x := input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:180](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L180) · [kautodiff.h:180](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L180)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_493263fca773885a).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_493263fca773885a).
 
 - [`ml\kad_add`](../../docs/core_catalog/bindings/ml.lm2#L1571)
 
-  operators taking two operands
+  operator, принимающие два операнда
 
   **Форма вызова:**
 
@@ -4921,15 +4921,15 @@ Examples:
   ml\kann\kad_add(x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:147](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L147) · [kautodiff.h:148](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L148)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_80dab22db0aeaf31).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_80dab22db0aeaf31).
 
 - [`ml\kad_avg`](../../docs/core_catalog/bindings/ml.lm2#L685)
 
-  operators taking an indefinite number of operands (e.g. pooling)
+  operator, принимающие неопределенное количество операндов (например, объединение в пул)
 
   **Форма вызова:**
 
@@ -4937,15 +4937,15 @@ Examples:
   ml\kann\kad_avg(n := input_n; x := input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:187](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L187) · [kautodiff.h:188](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L188)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_6fc5b2ad9b567664).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_6fc5b2ad9b567664).
 
 - [`ml\kad_avg1d`](../../docs/core_catalog/bindings/ml.lm2#L978)
 
-  1D average pooling
+  Среднее объединение 1D
 
   **Форма вызова:**
 
@@ -4953,15 +4953,15 @@ Examples:
   ml\kann\kad_avg1d(x := input_x; kernel_size := input_kernel_size; stride := input_stride; pad := input_pad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:169](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L169) · [kautodiff.h:169](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L169)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_0d27fe4c69897794).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_0d27fe4c69897794).
 
 - [`ml\kad_ce_bin`](../../docs/core_catalog/bindings/ml.lm2#L1578)
 
-  binary cross-entropy for (0,1)
+  двоичная кросс-энтропия для (0,1)
 
   **Форма вызова:**
 
@@ -4969,15 +4969,15 @@ Examples:
   ml\kann\kad_ce_bin(x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:158](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L158) · [kautodiff.h:158](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L158)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_1f4d7d8662a7a2f8).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_1f4d7d8662a7a2f8).
 
 - [`ml\kad_ce_bin_neg`](../../docs/core_catalog/bindings/ml.lm2#L1585)
 
-  binary cross-entropy for (-1,1)
+  двоичная кросс-энтропия для (-1,1)
 
   **Форма вызова:**
 
@@ -4985,15 +4985,15 @@ Examples:
   ml\kann\kad_ce_bin_neg(x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:159](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L159) · [kautodiff.h:159](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L159)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_d1db985db8c3b958).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_d1db985db8c3b958).
 
 - [`ml\kad_ce_multi`](../../docs/core_catalog/bindings/ml.lm2#L1592)
 
-  multi-class cross-entropy; x is the preidction and y is the truth
+  многоклассовая кросс-энтропия; x — предсказание, а y — истина
 
   **Форма вызова:**
 
@@ -5001,11 +5001,11 @@ Examples:
   ml\kann\kad_ce_multi(x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:157](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L157) · [kautodiff.h:157](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L157)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_a3b11324a4cc9e7e).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_a3b11324a4cc9e7e).
 
 - [`ml\kad_ce_multi_weighted`](../../docs/core_catalog/bindings/ml.lm2#L1477)
 
@@ -5015,11 +5015,11 @@ Examples:
   ml\kann\kad_ce_multi_weighted(pred := input_pred; truth := input_truth; weight := input_weight)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:160](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L160)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_9d3550c78423a741).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_9d3550c78423a741).
 
 - [`ml\kad_check_grad`](../../docs/core_catalog/bindings/ml.lm2#L727)
 
@@ -5029,11 +5029,11 @@ Examples:
   ml\kann\kad_check_grad(n := input_n; a := input_a; from := input_from)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:224](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L224)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_aae615381212e700).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_aae615381212e700).
 
 - [`ml\kad_clone`](../../docs/core_catalog/bindings/ml.lm2#L761)
 
@@ -5043,15 +5043,15 @@ Examples:
   ml\kann\kad_clone(n := input_n; v := input_v; batch_size := input_batch_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:140](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L140)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_1c6ca95c37cb29f1).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_1c6ca95c37cb29f1).
 
 - [`ml\kad_cmul`](../../docs/core_catalog/bindings/ml.lm2#L1599)
 
-  f(x,y) = x * y^T (column-wise matrix product; i.e. y is transposed)
+  f(x,y) = x * y^T (произведение матрицы по столбцу; т.е. y транспонируется)
 
   **Форма вызова:**
 
@@ -5059,27 +5059,27 @@ Examples:
   ml\kann\kad_cmul(x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:153](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L153) · [kautodiff.h:153](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L153)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_95a3f31afcb314b8).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_95a3f31afcb314b8).
 
 - [`ml\kad_compile`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_7e95130378a9b29c)
 
-  an alternative API to above
+  альтернатива API выше
 
-  **Форма вызова:** variadic arguments require a finite typed specialization
+  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [kautodiff.h:100](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L100) · [kautodiff.h:100](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L100)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_7e95130378a9b29c).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_7e95130378a9b29c).
 
 - [`ml\kad_compile_array`](../../docs/core_catalog/bindings/ml.lm2#L1329)
 
-  Compile/linearize a computational graph
+  Скомпилировать/линеаризовать вычислительный граф
 
-  **Результат:** list of nodes, of size *n_node
+  **Результат:** список узлов размером *n_node
 
   **Форма вызова:**
 
@@ -5087,25 +5087,25 @@ Examples:
   ml\kann\kad_compile_array(n_node := input_n_node; n_roots := input_n_roots; roots := input_roots)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.c:431](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.c#L431) · [kautodiff.h:89](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L89)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_edcf4e1e498559b6).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_edcf4e1e498559b6).
 
 - [`ml\kad_const`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_146cd3b48f3751fd)
 
-  a constant; no gradients computed; not unrolled
+  константа; градиенты не рассчитываются; не развернутый
 
-  **Форма вызова:** variadic arguments require a finite typed specialization
+  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [kautodiff.h:144](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L144) · [kautodiff.h:144](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L144)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_146cd3b48f3751fd).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_146cd3b48f3751fd).
 
 - [`ml\kad_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L1084)
 
-  1D convolution with weight flipped
+  1D-свертка с перевернутым весом
 
   **Форма вызова:**
 
@@ -5113,15 +5113,15 @@ Examples:
   ml\kann\kad_conv1d(x := input_x; w := input_w; stride := input_stride; pad := input_pad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:167](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L167) · [kautodiff.h:167](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L167)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_7b3d5a05d701bded).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_7b3d5a05d701bded).
 
 - [`ml\kad_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L1105)
 
-  2D convolution with weight matrix flipped
+  2D-свертка с перевернутой весовой матрицей
 
   **Форма вызова:**
 
@@ -5129,15 +5129,15 @@ Examples:
   ml\kann\kad_conv2d(x := input_x; w := input_w; r_stride := input_r_stride; c_stride := input_c_stride; r_pad := input_r_pad; c_pad := input_c_pad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:165](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L165) · [kautodiff.h:165](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L165)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_8a9b2a5916660091).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_8a9b2a5916660091).
 
 - [`ml\kad_delete`](../../docs/core_catalog/bindings/ml.lm2#L655)
 
-  deallocate a compiled/linearized graph
+  освободить скомпилированный/линеаризованный график
 
   **Форма вызова:**
 
@@ -5145,11 +5145,11 @@ Examples:
   ml\kann\kad_delete(n := input_n; a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.c:496](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.c#L496) · [kautodiff.h:101](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L101)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_7acc2c90845727a8).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_7acc2c90845727a8).
 
 - [`ml\kad_drand`](../../docs/core_catalog/bindings/ml.lm2#L1439)
 
@@ -5159,11 +5159,11 @@ Examples:
   ml\kann\kad_drand(d := input_d)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:217](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L217)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_183edfa08931b8ec).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_183edfa08931b8ec).
 
 - [`ml\kad_drand_normal`](../../docs/core_catalog/bindings/ml.lm2#L1444)
 
@@ -5173,15 +5173,15 @@ Examples:
   ml\kann\kad_drand_normal(d := input_d)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:218](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L218)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_8ed8aa4bf8d2484a).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_8ed8aa4bf8d2484a).
 
 - [`ml\kad_dropout`](../../docs/core_catalog/bindings/ml.lm2#L1559)
 
-  dropout at rate r
+  отсев со скоростью r
 
   **Форма вызова:**
 
@@ -5189,18 +5189,17 @@ Examples:
   ml\kann\kad_dropout(x := input_x; r := input_r)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.c:273](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.c#L273) · [kautodiff.h:171](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L171)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_8e7c0206ace0253f).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_8e7c0206ace0253f).
 
 - [`ml\kad_eval_at`](../../docs/core_catalog/bindings/ml.lm2#L715)
 
-  Compute the value at a node
+  Вычислить значение в узле
 
-  **Результат:** a pointer to the value (pointing to kad_node_t::x, so don't call
-  free() on it!)
+  **Результат:** pointer на значение (указывающий на kad_node_t::x, поэтому не вызывайте для него free()!)
 
   **Форма вызова:**
 
@@ -5208,11 +5207,11 @@ Examples:
   ml\kann\kad_eval_at(n := input_n; a := input_a; from := input_from)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:103](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L103) · [kautodiff.h:113](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L113)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_c064cb719c5aec17).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_c064cb719c5aec17).
 
 - [`ml\kad_eval_marked`](../../docs/core_catalog/bindings/ml.lm2#L661)
 
@@ -5222,15 +5221,15 @@ Examples:
   ml\kann\kad_eval_marked(n := input_n; a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:115](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L115)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_537e70060657cbbf).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_537e70060657cbbf).
 
 - [`ml\kad_exp`](../../docs/core_catalog/bindings/ml.lm2#L1493)
 
-  f(x) = exp(x)
+  е(х) = ехр(х)
 
   **Форма вызова:**
 
@@ -5238,25 +5237,25 @@ Examples:
   ml\kann\kad_exp(x := input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:181](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L181) · [kautodiff.h:181](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L181)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_e09e074b7201c279).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_e09e074b7201c279).
 
 - [`ml\kad_feed`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_e4fc1ecd376b769e)
 
-  an input/output; no gradients computed; unrolled
+  ввод/вывод; градиенты не рассчитываются; развернутый
 
-  **Форма вызова:** variadic arguments require a finite typed specialization
+  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [kautodiff.h:145](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L145) · [kautodiff.h:145](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L145)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_e4fc1ecd376b769e).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_e4fc1ecd376b769e).
 
 - [`ml\kad_grad`](../../docs/core_catalog/bindings/ml.lm2#L735)
 
-  Compute gradient
+  Вычислить градиент
 
   **Форма вызова:**
 
@@ -5264,11 +5263,11 @@ Examples:
   ml\kann\kad_grad(n := input_n; a := input_a; from := input_from)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:118](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L118) · [kautodiff.h:125](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L125)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_bf54fd4d9e028445).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_bf54fd4d9e028445).
 
 - [`ml\kad_len`](../../docs/core_catalog/bindings/ml.lm2#L416)
 
@@ -5278,11 +5277,11 @@ Examples:
   ml\kann\kad_len(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:239](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L239)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_7ad113e4ebee4519).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_7ad113e4ebee4519).
 
 - [`ml\kad_load`](../../docs/core_catalog/bindings/ml.lm2#L855)
 
@@ -5292,15 +5291,15 @@ Examples:
   ml\kann\kad_load(fp := input_fp; _n_node := input__n_node)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:211](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L211)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_1e57c1dc4f7e1a5d).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_1e57c1dc4f7e1a5d).
 
 - [`ml\kad_log`](../../docs/core_catalog/bindings/ml.lm2#L1499)
 
-  f(x) = log(x)
+  е (х) = журнал (х)
 
   **Форма вызова:**
 
@@ -5308,15 +5307,15 @@ Examples:
   ml\kann\kad_log(x := input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:182](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L182) · [kautodiff.h:182](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L182)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_72358cb238599186).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_72358cb238599186).
 
 - [`ml\kad_max1d`](../../docs/core_catalog/bindings/ml.lm2#L987)
 
-  1D max pooling
+  Максимальный пул 1D
 
   **Форма вызова:**
 
@@ -5324,15 +5323,15 @@ Examples:
   ml\kann\kad_max1d(x := input_x; kernel_size := input_kernel_size; stride := input_stride; pad := input_pad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:168](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L168) · [kautodiff.h:168](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L168)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_555b84f912adce3d).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_555b84f912adce3d).
 
 - [`ml\kad_max2d`](../../docs/core_catalog/bindings/ml.lm2#L1028)
 
-  2D max pooling
+  2D макс пулинг
 
   **Форма вызова:**
 
@@ -5340,15 +5339,15 @@ Examples:
   ml\kann\kad_max2d(x := input_x; kernel_h := input_kernel_h; kernel_w := input_kernel_w; r_stride := input_r_stride; c_stride := input_c_stride; r_pad := input_r_pad; c_pad := input_c_pad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:166](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L166) · [kautodiff.h:166](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L166)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_b7b6ab957e334eed).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_b7b6ab957e334eed).
 
 - [`ml\kad_mse`](../../docs/core_catalog/bindings/ml.lm2#L1613)
 
-  loss functions; output scalar
+  function потерь; выходной скаляр
 
   **Форма вызова:**
 
@@ -5356,15 +5355,15 @@ Examples:
   ml\kann\kad_mse(x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:155](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L155) · [kautodiff.h:156](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L156)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_397d0229a9f7e297).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_397d0229a9f7e297).
 
 - [`ml\kad_mul`](../../docs/core_catalog/bindings/ml.lm2#L1620)
 
-  f(x,y) = x * y (generalized element-wise product)
+  f(x,y) = x * y (обобщенное поэлементное произведение)
 
   **Форма вызова:**
 
@@ -5372,11 +5371,11 @@ Examples:
   ml\kann\kad_mul(x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:150](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L150) · [kautodiff.h:150](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L150)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_ce1f500ab4ff820d).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_ce1f500ab4ff820d).
 
 - [`ml\kad_n_pivots`](../../docs/core_catalog/bindings/ml.lm2#L644)
 
@@ -5386,11 +5385,11 @@ Examples:
   ml\kann\kad_n_pivots(n_v := input_n_v; v := input_v)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:138](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L138)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_b3accdba75eb3d12).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_b3accdba75eb3d12).
 
 - [`ml\kad_print_graph`](../../docs/core_catalog/bindings/ml.lm2#L831)
 
@@ -5400,11 +5399,11 @@ Examples:
   ml\kann\kad_print_graph(fp := input_fp; n := input_n; v := input_v)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:223](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L223)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_dccb406a03bf0fe2).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_dccb406a03bf0fe2).
 
 - [`ml\kad_rand`](../../docs/core_catalog/bindings/ml.lm2#L1430)
 
@@ -5414,15 +5413,15 @@ Examples:
   ml\kann\kad_rand(d := input_d)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:216](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L216)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_54617fea29b749fb).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_54617fea29b749fb).
 
 - [`ml\kad_relu`](../../docs/core_catalog/bindings/ml.lm2#L1505)
 
-  f(x) = max{0,x} (element-wise rectifier, aka ReLU)
+  f(x) = max{0,x} (поэлементный выпрямитель, он же ReLU)
 
   **Форма вызова:**
 
@@ -5430,11 +5429,11 @@ Examples:
   ml\kann\kad_relu(x := input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:178](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L178) · [kautodiff.h:178](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L178)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_e3ace1753ea180a3).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_e3ace1753ea180a3).
 
 - [`ml\kad_reverse`](../../docs/core_catalog/bindings/ml.lm2#L904)
 
@@ -5444,15 +5443,15 @@ Examples:
   ml\kann\kad_reverse(x := input_x; axis := input_axis)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:202](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L202)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_533806aa41edf27e).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_533806aa41edf27e).
 
 - [`ml\kad_rng`](../../docs/core_catalog/bindings/ml.lm2#L1412)
 
-  random number generator
+  генератор случайных чисел
 
   **Форма вызова:**
 
@@ -5460,15 +5459,15 @@ Examples:
   ml\kann\kad_rng()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [kautodiff.h:213](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L213) · [kautodiff.h:214](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L214)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_7ebca89b3babe0f7).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_7ebca89b3babe0f7).
 
 - [`ml\kad_sample_normal`](../../docs/core_catalog/bindings/ml.lm2#L1511)
 
-  f(x) = x * r, where r is drawn from a standard normal distribution
+  f(x) = x * r, где r взято из стандартного нормального распределения
 
   **Форма вызова:**
 
@@ -5476,15 +5475,15 @@ Examples:
   ml\kann\kad_sample_normal(x := input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:172](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L172) · [kautodiff.h:172](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L172)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_b54805fbdc7aaa3a).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_b54805fbdc7aaa3a).
 
 - [`ml\kad_save`](../../docs/core_catalog/bindings/ml.lm2#L819)
 
-  graph I/O
+  графический ввод/вывод
 
   **Форма вызова:**
 
@@ -5492,11 +5491,11 @@ Examples:
   ml\kann\kad_save(fp := input_fp; n_node := input_n_node; node := input_node)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:209](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L209) · [kautodiff.h:210](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L210)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_8ca04975c53f90b0).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_8ca04975c53f90b0).
 
 - [`ml\kad_saxpy`](../../docs/core_catalog/bindings/ml.lm2#L606)
 
@@ -5506,15 +5505,15 @@ Examples:
   ml\kann\kad_saxpy(n := input_n; a := input_a; x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:219](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L219)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_f5acc2ba3448dc12).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_f5acc2ba3448dc12).
 
 - [`ml\kad_select`](../../docs/core_catalog/bindings/ml.lm2#L775)
 
-  f(x_1,...,x_n;i) = x_i (select pooling; -1 for the last)
+  f(x_1,...,x_n;i) = x_i (выберите пул; -1 для последнего)
 
   **Форма вызова:**
 
@@ -5522,15 +5521,15 @@ Examples:
   ml\kann\kad_select(n := input_n; x := input_x; which := input_which)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:191](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L191) · [kautodiff.h:191](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L191)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_9edc40f460c113ad).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_9edc40f460c113ad).
 
 - [`ml\kad_sigm`](../../docs/core_catalog/bindings/ml.lm2#L1517)
 
-  f(x) = 1/(1+exp(-x)) (element-wise sigmoid)
+  f(x) = 1/(1+exp(-x)) (поэлементная сигмоида)
 
   **Форма вызова:**
 
@@ -5538,15 +5537,15 @@ Examples:
   ml\kann\kad_sigm(x := input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:176](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L176) · [kautodiff.h:176](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L176)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_eef0bca8b0e898ae).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_eef0bca8b0e898ae).
 
 - [`ml\kad_sin`](../../docs/core_catalog/bindings/ml.lm2#L1523)
 
-  f(x) = sin(x)
+  е(х) = грех(х)
 
   **Форма вызова:**
 
@@ -5554,15 +5553,15 @@ Examples:
   ml\kann\kad_sin(x := input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:183](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L183) · [kautodiff.h:183](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L183)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_bd040247e2c7073a).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_bd040247e2c7073a).
 
 - [`ml\kad_size_const`](../../docs/core_catalog/bindings/ml.lm2#L562)
 
-  total size of all constants
+  общий размер всех констант
 
   **Форма вызова:**
 
@@ -5570,15 +5569,15 @@ Examples:
   ml\kann\kad_size_const(n := input_n; v := input_v)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:207](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L207) · [kautodiff.h:207](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L207)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_487e691987a71e0b).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_487e691987a71e0b).
 
 - [`ml\kad_size_var`](../../docs/core_catalog/bindings/ml.lm2#L569)
 
-  miscellaneous operations on a compiled graph
+  разные операции над скомпилированным графом
 
   **Форма вызова:**
 
@@ -5586,15 +5585,15 @@ Examples:
   ml\kann\kad_size_var(n := input_n; v := input_v)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:205](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L205) · [kautodiff.h:206](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L206)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_227a6b14a1d4413d).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_227a6b14a1d4413d).
 
 - [`ml\kad_square`](../../docs/core_catalog/bindings/ml.lm2#L1535)
 
-  operators taking one operand
+  operator, принимающие один операнд
 
   **Форма вызова:**
 
@@ -5602,11 +5601,11 @@ Examples:
   ml\kann\kad_square(x := input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:174](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L174) · [kautodiff.h:175](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L175)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_9124310967e14942).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_9124310967e14942).
 
 - [`ml\kad_srand`](../../docs/core_catalog/bindings/ml.lm2#L804)
 
@@ -5616,15 +5615,15 @@ Examples:
   ml\kann\kad_srand(d := input_d; seed := input_seed)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:215](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L215)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_851fa6042ed5b2f6).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_851fa6042ed5b2f6).
 
 - [`ml\kad_stack`](../../docs/core_catalog/bindings/ml.lm2#L699)
 
-  f(x_1,...,x_n) = [x_1,...,x_n] (stack pooling)
+  f(x_1,...,x_n) = [x_1,...,x_n] (объединение stack)
 
   **Форма вызова:**
 
@@ -5632,15 +5631,15 @@ Examples:
   ml\kann\kad_stack(n := input_n; x := input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:190](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L190) · [kautodiff.h:190](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L190)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_d2bdf71a24b82150).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_d2bdf71a24b82150).
 
 - [`ml\kad_stdnorm`](../../docs/core_catalog/bindings/ml.lm2#L1541)
 
-  layer normalization; applied to the last dimension
+  нормализация слоев; применяется к последнему размеру
 
   **Форма вызова:**
 
@@ -5648,15 +5647,15 @@ Examples:
   ml\kann\kad_stdnorm(x := input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:185](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L185) · [kautodiff.h:185](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L185)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_6b5aa5f227feafa6).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_6b5aa5f227feafa6).
 
 - [`ml\kad_sub`](../../docs/core_catalog/bindings/ml.lm2#L1627)
 
-  f(x,y) = x - y (generalized element-wise subtraction)
+  f(x,y) = x - y (обобщенное поэлементное вычитание)
 
   **Форма вызова:**
 
@@ -5664,15 +5663,15 @@ Examples:
   ml\kann\kad_sub(x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:149](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L149) · [kautodiff.h:149](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L149)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_1bba56aa1b23597c).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_1bba56aa1b23597c).
 
 - [`ml\kad_switch`](../../docs/core_catalog/bindings/ml.lm2#L673)
 
-  manually (as a hyperparameter) choose one input, default to 0
+  вручную (в качестве гиперпараметра) выберите один вход, по умолчанию 0
 
   **Форма вызова:**
 
@@ -5680,11 +5679,11 @@ Examples:
   ml\kann\kad_switch(n := input_n; p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:203](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L203) · [kautodiff.h:203](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L203)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_d11d46cdc06bf60e).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_d11d46cdc06bf60e).
 
 - [`ml\kad_sync_dim`](../../docs/core_catalog/bindings/ml.lm2#L748)
 
@@ -5694,15 +5693,15 @@ Examples:
   ml\kann\kad_sync_dim(n := input_n; v := input_v; batch_size := input_batch_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:116](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L116)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_bbe56b2d98652970).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_bbe56b2d98652970).
 
 - [`ml\kad_tanh`](../../docs/core_catalog/bindings/ml.lm2#L1547)
 
-  f(x) = (1-exp(-2x)) / (1+exp(-2x)) (element-wise tanh)
+  f(x) = (1-exp(-2x)) / (1+exp(-2x)) (поэлементный tanh)
 
   **Форма вызова:**
 
@@ -5710,15 +5709,15 @@ Examples:
   ml\kann\kad_tanh(x := input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:177](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L177) · [kautodiff.h:177](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L177)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_93e5cb805bbdc6a6).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_93e5cb805bbdc6a6).
 
 - [`ml\kad_trap_fe`](../../docs/core_catalog/bindings/ml.lm2#L1420)
 
-  debugging routines
+  процедуры отладки
 
   **Форма вызова:**
 
@@ -5726,17 +5725,17 @@ Examples:
   ml\kann\kad_trap_fe()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [kautodiff.c:2358](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.c#L2358) · [kautodiff.h:221](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L221)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_19befc21ee3d9778).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_19befc21ee3d9778).
 
 - [`ml\kad_unroll`](../../docs/core_catalog/bindings/ml.lm2#L793)
 
-  Unroll a recurrent computation graph
+  Разверните граф рекуррентных вычислений
 
-  **Результат:** list of nodes in the unrolled graph
+  **Результат:** список узлов в развернутом графе
 
   **Форма вызова:**
 
@@ -5744,21 +5743,21 @@ Examples:
   ml\kann\kad_unroll(n_v := input_n_v; v := input_v; new_n := input_new_n; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:127](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L127) · [kautodiff.h:137](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L137)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_d66a0ee11268cb80).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_d66a0ee11268cb80).
 
 - [`ml\kad_var`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_4955583869d30c7f)
 
-  define a variable, a constant or a feed (placeholder in TensorFlow)
+  определить переменную, константу или канал (заполнитель в TensorFlow)
 
-  **Форма вызова:** variadic arguments require a finite typed specialization
+  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [kautodiff.h:142](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L142) · [kautodiff.h:143](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L143)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_4955583869d30c7f).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_4955583869d30c7f).
 
 <a id="example-capi_7ad113e4ebee4519"></a>
 #### Шаблон вызова: `ml\kad_len`
@@ -5799,17 +5798,17 @@ Examples:
 
 - [`ml\kad_concat`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_e381295b3ef30304)
 
-  concatenate on the axis-th dimension
+  объединить по оси-го измерения
 
-  **Форма вызова:** variadic arguments require a finite typed specialization
+  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [kautodiff.h:199](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L199) · [kautodiff.h:199](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L199)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_e381295b3ef30304).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_e381295b3ef30304).
 
 - [`ml\kad_concat_array`](../../docs/core_catalog/bindings/ml.lm2#L621)
 
-  the array version of concat
+  версия array concat
 
   **Форма вызова:**
 
@@ -5817,15 +5816,15 @@ Examples:
   ml\kann\kad_concat_array(axis := input_axis; n := input_n; p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:200](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L200) · [kautodiff.h:200](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L200)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_4f0228f3ef56b3f1).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_4f0228f3ef56b3f1).
 
 - [`ml\kad_reshape`](../../docs/core_catalog/bindings/ml.lm2#L1067)
 
-  reshape; similar behavior to TensorFlow's reshape()
+  изменить форму; поведение аналогично функции reshape() TensorFlow
 
   **Форма вызова:**
 
@@ -5833,15 +5832,15 @@ Examples:
   ml\kann\kad_reshape(x := input_x; n_d := input_n_d; d := input_d)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:201](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L201) · [kautodiff.h:201](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L201)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_4073921fff24b830).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_4073921fff24b830).
 
 - [`ml\kad_slice`](../../docs/core_catalog/bindings/ml.lm2#L962)
 
-  special operators
+  специальные operator
 
   **Форма вызова:**
 
@@ -5849,11 +5848,11 @@ Examples:
   ml\kann\kad_slice(x := input_x; axis := input_axis; start := input_start; end := input_end)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.c:291](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.c#L291) · [kautodiff.h:197](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L197)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_dd6ecbf6637bcea5).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_dd6ecbf6637bcea5).
 
 <a id="family-nn-matrix"></a>
 ### Матричные произведения
@@ -5862,7 +5861,7 @@ Examples:
 
 - [`ml\kad_matmul`](../../docs/core_catalog/bindings/ml.lm2#L1606)
 
-  f(x,y) = x * y (general matrix product)
+  f(x,y) = x * y (общее матричное произведение)
 
   **Форма вызова:**
 
@@ -5870,11 +5869,11 @@ Examples:
   ml\kann\kad_matmul(x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:152](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L152) · [kautodiff.h:152](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L152)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_16dff0fed62da5a2).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_16dff0fed62da5a2).
 
 <a id="family-nn-reduce"></a>
 ### Сведение по осям
@@ -5886,7 +5885,7 @@ Examples:
 
 - [`ml\kad_max`](../../docs/core_catalog/bindings/ml.lm2#L692)
 
-  f(x_1,...,x_n) = max{x_1,...,x_n} (max pooling)
+  f(x_1,...,x_n) = max{x_1,...,x_n} (максимальное объединение)
 
   **Форма вызова:**
 
@@ -5894,15 +5893,15 @@ Examples:
   ml\kann\kad_max(n := input_n; x := input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:189](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L189) · [kautodiff.h:189](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L189)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_817b4b6b9a439cb7).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_817b4b6b9a439cb7).
 
 - [`ml\kad_reduce_mean`](../../docs/core_catalog/bindings/ml.lm2#L891)
 
-  tf.reduce_mean(x, axis)
+  tf.reduce_mean(x, ось)
 
   **Форма вызова:**
 
@@ -5910,15 +5909,15 @@ Examples:
   ml\kann\kad_reduce_mean(x := input_x; axis := input_axis)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:195](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L195) · [kautodiff.h:195](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L195)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_b47aaf864360e49c).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_b47aaf864360e49c).
 
 - [`ml\kad_reduce_sum`](../../docs/core_catalog/bindings/ml.lm2#L898)
 
-  dimension reduction
+  уменьшение размеров
 
   **Форма вызова:**
 
@@ -5926,11 +5925,11 @@ Examples:
   ml\kann\kad_reduce_sum(x := input_x; axis := input_axis)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:193](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L193) · [kautodiff.h:194](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L194)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_5fdf576e49f0284d).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_5fdf576e49f0284d).
 
 <a id="family-nn-normalize-2"></a>
 ### Нормализация
@@ -5947,11 +5946,11 @@ Examples:
   ml\kann\kad_softmax(x := input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kautodiff.h:179](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L179) · [kautodiff.h:179](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L179)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_fb101f6e5bfe5032).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_fb101f6e5bfe5032).
 
 <a id="family-nn-pointwise-6"></a>
 ### Поэлементные операции
@@ -5964,9 +5963,9 @@ Examples:
 
 - [`ml\kann_cost`](../../docs/core_catalog/bindings/ml.lm2#L1231)
 
-  Compute the cost and optionally gradients
+  Рассчитайте стоимость и, при необходимости, градиенты
 
-  **Результат:** cost
+  **Результат:** стоимость
 
   **Форма вызова:**
 
@@ -5974,11 +5973,11 @@ Examples:
   ml\kann\kann_cost(a := input_a; cost_label := input_cost_label; cal_grad := input_cal_grad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:124](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L124) · [kann.h:133](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L133)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_1fe190d17f88d382).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_1fe190d17f88d382).
 
 - [`ml\kann_cost_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1273)
 
@@ -5988,11 +5987,11 @@ Examples:
   ml\kann\kann_cost_fnn1(a := input_a; n := input_n; x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:235](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L235)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_bff9290feda377d8).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_bff9290feda377d8).
 
 - [`ml\kann_grad_clip`](../../docs/core_catalog/bindings/ml.lm2#L549)
 
@@ -6002,11 +6001,11 @@ Examples:
   ml\kann\kann_grad_clip(thres := input_thres; n := input_n; g := input_g)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:204](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L204)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_bbe4ad8e3bc846f9).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_bbe4ad8e3bc846f9).
 
 <a id="family-layer-3"></a>
 ### Слои и выполнение модели
@@ -6021,11 +6020,11 @@ Examples:
   ml\kann\kann_layer_cost(t := input_t; n_out := input_n_out; cost_type := input_cost_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:216](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L216)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_b375eb2557b3da84).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_b375eb2557b3da84).
 
 <a id="purpose-utilities"></a>
 ## Параметры и служебные операции
@@ -6040,7 +6039,7 @@ Examples:
 
 - [`ml\UpSample`](../../docs/core_catalog/bindings/ml.lm2#L4032)
 
-  padding, cropping, upsample
+  отступы, обрезка, повышение разрешения
 
   **Форма вызова:**
 
@@ -6048,15 +6047,15 @@ Examples:
   ml\nnom\UpSample(kernel := input_kernel)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_upsample.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_upsample.c#L30) · [nnom_layers.h:85](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L85)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_26eaaf041b5be505).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_26eaaf041b5be505).
 
 - [`ml\genann_randomize`](../../docs/core_catalog/bindings/ml.lm2#L362)
 
-  Sets weights randomly. Called by init.
+  Устанавливает веса случайным образом. Вызывается init.
 
   **Форма вызова:**
 
@@ -6064,15 +6063,15 @@ Examples:
   ml\genann\genann_randomize(ann := input_ann)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [genann.h:79](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L79) · [genann.h:80](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L80)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_2b9e20c496f495a8).
+  [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_2b9e20c496f495a8).
 
 - [`ml\kann_RMSprop`](../../docs/core_catalog/bindings/ml.lm2#L591)
 
-  RMSprop update
+  Обновление RMSprop
 
   **Форма вызова:**
 
@@ -6080,11 +6079,11 @@ Examples:
   ml\kann\kann_RMSprop(n := input_n; h0 := input_h0; h := input_h; decay := input_decay; g := input_g; t := input_t; r := input_r)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.c:795](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.c#L795) · [kann.h:190](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L190)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_08c8ddbefc4d01b5).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_08c8ddbefc4d01b5).
 
 - [`ml\kann_apply1`](../../docs/core_catalog/bindings/ml.lm2#L1285)
 
@@ -6094,11 +6093,11 @@ Examples:
   ml\kann\kann_apply1(a := input_a; x := input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:237](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L237)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_b195ba9b508e75b0).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_b195ba9b508e75b0).
 
 - [`ml\kann_apply1_to`](../../docs/core_catalog/bindings/ml.lm2#L1301)
 
@@ -6108,11 +6107,11 @@ Examples:
   ml\kann\kann_apply1_to(a := input_a; x := input_x; ext_flag := input_ext_flag; ext_label := input_ext_label)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:236](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L236)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_e213f6a3d82e06a9).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_e213f6a3d82e06a9).
 
 - [`ml\kann_class_error`](../../docs/core_catalog/bindings/ml.lm2#L523)
 
@@ -6122,17 +6121,17 @@ Examples:
   ml\kann\kann_class_error(ann := input_ann; base := input_base)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:137](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L137)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_20ff420784bebd54).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_20ff420784bebd54).
 
 - [`ml\kann_feed_dim`](../../docs/core_catalog/bindings/ml.lm2#L502)
 
-  Get the size of a feed node, assuming mini-batch size 1
+  Получите размер узла подачи, предполагая размер мини-пакета 1.
 
-  **Результат:** size>=0; -1 if not found; -2 if found multiple
+  **Результат:** размер>=0; -1 если не найден; -2, если обнаружено несколько
 
   **Форма вызова:**
 
@@ -6140,17 +6139,17 @@ Examples:
   ml\kann\kann_feed_dim(a := input_a; ext_flag := input_ext_flag; ext_label := input_ext_label)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:162](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L162) · [kann.h:171](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L171)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_52b5d97be6564da2).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_52b5d97be6564da2).
 
 - [`ml\kann_find`](../../docs/core_catalog/bindings/ml.lm2#L511)
 
-  Find a node
+  Найти узел
 
-  **Результат:** >=0 if found; -1 if not found; -2 if found multiple
+  **Результат:** >=0, если найден; -1, если не найден; -2, если обнаружено несколько
 
   **Форма вызова:**
 
@@ -6158,15 +6157,15 @@ Examples:
   ml\kann\kann_find(a := input_a; ext_flag := input_ext_flag; ext_label := input_ext_label)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:151](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L151) · [kann.h:160](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L160)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_983d53368a84e5ba).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_983d53368a84e5ba).
 
 - [`ml\kann_mt`](../../docs/core_catalog/bindings/ml.lm2#L1257)
 
-  Enable/disable multi-threading (requiring pthread)
+  Включить/отключить многопоточность (требуется pthread)
 
   **Форма вызова:**
 
@@ -6174,11 +6173,11 @@ Examples:
   ml\kann\kann_mt(ann := input_ann; n_threads := input_n_threads; max_batch_size := input_max_batch_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:99](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L99) · [kann.h:110](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L110)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_1745e1d1b7d64741).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_1745e1d1b7d64741).
 
 - [`ml\kann_shuffle`](../../docs/core_catalog/bindings/ml.lm2#L632)
 
@@ -6188,15 +6187,15 @@ Examples:
   ml\kann\kann_shuffle(n := input_n; s := input_s)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:203](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L203)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_3889aab2e4cf754a).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_3889aab2e4cf754a).
 
 - [`ml\kann_switch`](../../docs/core_catalog/bindings/ml.lm2#L1215)
 
-  Switch between training and prediction networks (effective only when there are switch nodes)
+  Переключение между сетями обучения и прогнозирования (эффективно только при наличии узлов переключения)
 
   **Форма вызова:**
 
@@ -6204,23 +6203,23 @@ Examples:
   ml\kann\kann_switch(a := input_a; is_train := input_is_train)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:182](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L182) · [kann.h:188](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L188)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_13efd091c3c24235).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_13efd091c3c24235).
 
 - [`ml\kann_unroll`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_2d2a5a75d2d58227)
 
-  Unroll an RNN
+  Разверните RNN
 
-  **Результат:** an unrolled network, or NULL if the network is not an RNN
+  **Результат:** развернутая сеть или NULL, если сеть не RNN
 
-  **Форма вызова:** variadic arguments require a finite typed specialization
+  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [kann.h:84](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L84) · [kann.h:92](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L92)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_2d2a5a75d2d58227).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_2d2a5a75d2d58227).
 
 - [`ml\kann_unroll_array`](../../docs/core_catalog/bindings/ml.lm2#L1313)
 
@@ -6230,15 +6229,15 @@ Examples:
   ml\kann\kann_unroll_array(a := input_a; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [kann.h:94](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L94)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_80de6ae90386b4fc).
+  [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_80de6ae90386b4fc).
 
 - [`ml\local_q15_to_q7`](../../docs/core_catalog/bindings/ml.lm2#L4709)
 
-  q15 shift to q7
+  q15 сдвигается на q7
 
   **Форма вызова:**
 
@@ -6246,11 +6245,11 @@ Examples:
   ml\nnom\local_q15_to_q7(src := input_src; des := input_des; shift := input_shift; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.c:1679](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local.c#L1679) · [nnom_local.h:883](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L883)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_af565c87001dd118).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_af565c87001dd118).
 
 - [`ml\local_q7_to_q15`](../../docs/core_catalog/bindings/ml.lm2#L5201)
 
@@ -6260,15 +6259,15 @@ Examples:
   ml\nnom\local_q7_to_q15(src := input_src; des := input_des; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:881](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L881)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_909686fa87dd70c8).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_909686fa87dd70c8).
 
 - [`ml\local_q7_to_q15_no_shift`](../../docs/core_catalog/bindings/ml.lm2#L5209)
 
-  Convert Q7 to Q15
+  Конвертировать Q7 в Q15
 
   **Форма вызова:**
 
@@ -6276,15 +6275,15 @@ Examples:
   ml\nnom\local_q7_to_q15_no_shift(src := input_src; des := input_des; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_local.h:879](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L879) · [nnom_local.h:880](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L880)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_6a90022faed36907).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_6a90022faed36907).
 
 - [`ml\nnom_alignto`](../../docs/core_catalog/bindings/ml.lm2#L5936)
 
-  utils
+  утилиты
 
   **Форма вызова:**
 
@@ -6292,15 +6291,15 @@ Examples:
   ml\nnom\nnom_alignto(value := input_value; alignment := input_alignment)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom.h:379](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L379) · [nnom.h:380](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L380)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b0bda159d97e663a).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b0bda159d97e663a).
 
 - [`ml\nnom_hook_length`](../../docs/core_catalog/bindings/ml.lm2#L6044)
 
-  return the length of the hook lists
+  вернуть длину списков крючков
 
   **Форма вызова:**
 
@@ -6308,15 +6307,15 @@ Examples:
   ml\nnom\nnom_hook_length(hook := input_hook)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom.c:470](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom.c#L470) · [nnom.h:382](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L382)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_eccb218bda9e84a6).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_eccb218bda9e84a6).
 
 - [`ml\nnom_io_length`](../../docs/core_catalog/bindings/ml.lm2#L6055)
 
-  return the length of the io lists
+  вернуть длину списков ввода-вывода
 
   **Форма вызова:**
 
@@ -6324,15 +6323,15 @@ Examples:
   ml\nnom\nnom_io_length(io := input_io)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom.c:456](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom.c#L456) · [nnom.h:381](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L381)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_7a49946b58b65c95).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_7a49946b58b65c95).
 
 - [`ml\nnom_set_static_buf`](../../docs/core_catalog/bindings/ml.lm2#L5423)
 
-  local static functions when libc is not available
+  локальные статические function, когда libc недоступна
 
   **Форма вызова:**
 
@@ -6340,15 +6339,15 @@ Examples:
   ml\nnom\nnom_set_static_buf(buf := input_buf; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom.h:333](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L333) · [nnom.h:335](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L335)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_6f2c772ed5a15183).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_6f2c772ed5a15183).
 
 - [`ml\simple_cell_build`](../../docs/core_catalog/bindings/ml.lm2#L6444)
 
-  the state buffer and computational buffer shape of the cell
+  buffer состояния и форма вычислительного buffer ячейки
 
   **Форма вызова:**
 
@@ -6356,15 +6355,15 @@ Examples:
   ml\nnom\simple_cell_build(cell := input_cell)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_simple_cell.c:62](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_simple_cell.c#L62) · [nnom_simple_cell.h:78](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_simple_cell.h#L78)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_7fcc9a41c9868f98).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_7fcc9a41c9868f98).
 
 - [`ml\simple_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L3977)
 
-  RNN cells The shape for RNN input is (batch, timestamp, feature), where batch is always 1.
+  Ячейки RNN Форма ввода RNN: (пакет, метка времени, объект), где пакет всегда имеет вид 1.
 
   **Форма вызова:**
 
@@ -6372,15 +6371,15 @@ Examples:
   ml\nnom\simple_cell_s(config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_simple_cell.c:27](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_simple_cell.c#L27) · [nnom_simple_cell.h:71](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_simple_cell.h#L71)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a159e879889e6ce9).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a159e879889e6ce9).
 
 - [`ml\upsample_build`](../../docs/core_catalog/bindings/ml.lm2#L6297)
 
-  Methods
+  method
 
   **Форма вызова:**
 
@@ -6388,11 +6387,11 @@ Examples:
   ml\nnom\upsample_build(layer := input_layer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_upsample.h:46](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_upsample.h#L46) · [nnom_upsample.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_upsample.h#L47)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_1046bf3cd132517e).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_1046bf3cd132517e).
 
 - [`ml\upsample_s`](../../docs/core_catalog/bindings/ml.lm2#L3999)
 
@@ -6404,11 +6403,11 @@ Examples:
   ml\nnom\upsample_s(config := input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nnom_upsample.h:42](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_upsample.h#L42) · [nnom_upsample.h:43](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_upsample.h#L43)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_c07555b84e2f3e15).
+  [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_c07555b84e2f3e15).
 
 - [`ml\xtbuild`](../../docs/core_catalog/bindings/ml.lm2#L6969)
 
@@ -6418,15 +6417,15 @@ Examples:
   ml\tinn\xtbuild(nips := input_nips; nhid := input_nhid; nops := input_nops)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Tinn.h:32](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L32)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_tinn.md#method-capi_dc5efa89fe030619).
+  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_tinn.ru.md#method-capi_dc5efa89fe030619).
 
 - [`ml\xtprint`](../../docs/core_catalog/bindings/ml.lm2#L7020)
 
-  Prints an array of floats. Useful for printing predictions.
+  Печатает array чисел с плавающей запятой. Полезно для печати прогнозов.
 
   **Форма вызова:**
 
@@ -6434,10 +6433,10 @@ Examples:
   ml\tinn\xtprint(arr := input_arr; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [Tinn.c:169](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.c#L169) · [Tinn.h:40](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L40)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_tinn.md#method-capi_6e5e534ece637e10).
+  [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_tinn.ru.md#method-capi_6e5e534ece637e10).
 
 [Все группы операторов](../operators.ru.md)

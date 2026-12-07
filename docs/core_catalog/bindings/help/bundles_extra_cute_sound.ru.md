@@ -1,0 +1,1476 @@
+# bundles_extra:cute_sound — справка по методам
+
+Закреплённая версия исходников: `3.00`. Лицензия: zlib (выбранный вариант; вариант с передачей в общественное достояние также сохранён).
+
+После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+
+<a id="method-capi_1202d70e8bc15d9d"></a>
+## `cs_error_as_string`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `error` | `cs_error_t` | Параметр исходного C-объявления. |
+
+```c
+const char * cs_error_as_string ( cs_error_t error )
+```
+
+**Native result:** `const char *`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_error_as_string(error := input_error)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L196)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_03bdf989d069450c"></a>
+## `cs_free_audio_source`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `audio` | `cs_audio_source_t *` | Параметр исходного C-объявления. |
+
+```c
+void cs_free_audio_source ( cs_audio_source_t * audio )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_free_audio_source(audio := input_audio)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L241)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_148441c4effa8003"></a>
+## `cs_get_channel_count`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `audio` | `const cs_audio_source_t *` | Параметр исходного C-объявления. |
+
+```c
+int cs_get_channel_count ( const cs_audio_source_t * audio )
+```
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_get_channel_count(audio := input_audio)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L272)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_a8e5ffa270ef66d6"></a>
+## `cs_get_context_ptr`
+
+### Аргументы
+
+C-объявление не задаёт прототип аргументов.
+
+```c
+void * cs_get_context_ptr ( )
+```
+
+Иногда полезно для махинаций с динамическими библиотеками.
+
+**Native result:** `void *`.
+
+**Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+
+Источник: [cute_sound.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L215) · [cute_sound.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L218)
+
+
+<a id="method-capi_47bce27fc57079dd"></a>
+## `cs_get_global_context`
+
+### Аргументы
+
+C-объявление не задаёт прототип аргументов.
+
+```c
+void * cs_get_global_context ( )
+```
+
+**Native result:** `void *`.
+
+**Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+
+Источник: [cute_sound.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L344)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_b2c2a06f20113d85"></a>
+## `cs_get_global_user_allocator_context`
+
+### Аргументы
+
+C-объявление не задаёт прототип аргументов.
+
+```c
+void * cs_get_global_user_allocator_context ( )
+```
+
+**Native result:** `void *`.
+
+**Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+
+Источник: [cute_sound.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L347)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_ea9c8edf52ca843e"></a>
+## `cs_get_sample_count`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `audio` | `const cs_audio_source_t *` | Параметр исходного C-объявления. |
+
+```c
+int cs_get_sample_count ( const cs_audio_source_t * audio )
+```
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_get_sample_count(audio := input_audio)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L271)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_702e3d9a649549bb"></a>
+## `cs_get_sample_rate`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `audio` | `const cs_audio_source_t *` | Параметр исходного C-объявления. |
+
+```c
+int cs_get_sample_rate ( const cs_audio_source_t * audio )
+```
+
+**Native result:** `int`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_get_sample_rate(audio := input_audio)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L270)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_4f9d26ab9acf7975"></a>
+## `cs_init`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `play_frequency_in_Hz` | `unsigned` | Параметр исходного C-объявления. |
+| `user_allocator_context` | `void *` | Параметр исходного C-объявления. |
+
+```c
+cs_error_t cs_init ( unsigned play_frequency_in_Hz , void * user_allocator_context )
+```
+
+play_frequency_in_Hz зависит от ваших аудиофайлов, 44100 является типичным.
+
+**Native result:** `cs_error_t`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_init(play_frequency_in_Hz := input_play_frequency_in_Hz; user_allocator_context := input_user_allocator_context)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L201) · [cute_sound.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L204)
+
+
+<a id="method-capi_4ad2585d388c7fbc"></a>
+## `cs_load_ogg`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `path` | `const char *` | Параметр исходного C-объявления. |
+| `err` | `cs_error_t *` | Параметр исходного C-объявления. |
+
+```c
+cs_audio_source_t * cs_load_ogg ( const char * path , cs_error_t * err )
+```
+
+Если stb_vorbis был включен *до* cute_sound, создайте несколько function для работы с файлами OGG.
+
+**Native result:** `cs_audio_source_t *`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_load_ogg(path := input_path; err := input_err)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L243) · [cute_sound.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L247)
+
+
+<a id="method-capi_9b6f2eef056c4204"></a>
+## `cs_load_ogg_rw`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `rw` | `SDL_RWops *` | Параметр исходного C-объявления. |
+| `err` | `cs_error_t *` | Параметр исходного C-объявления. |
+
+```c
+cs_audio_source_t * cs_load_ogg_rw ( SDL_RWops * rw , cs_error_t * err )
+```
+
+Предоставляет возможность использовать cs_load_ogg с object SDL_RWops.
+
+**Native result:** `cs_audio_source_t *`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_load_ogg_rw(rw := input_rw; err := input_err)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L260) · [cute_sound.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L261)
+
+
+<a id="method-capi_0e9a258fd43788d6"></a>
+## `cs_load_wav`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `path` | `const char *` | Параметр исходного C-объявления. |
+| `err` | `cs_error_t *` | Параметр исходного C-объявления. |
+
+```c
+cs_audio_source_t * cs_load_wav ( const char * path , cs_error_t * err )
+```
+
+Загрузите файл WAV с диска или memory.
+
+Поддерживаемые format WAV:
+- PCM 8-bit без знака
+- PCM 16-bit подписан
+- PCM 24-bit подписан
+- PCM 32-bit подписан
+- IEEE float 32-bit
+- IEEE float 64-bit
+
+Поддерживаются только конфигурации моно- и стереоканалов.
+
+**Native result:** `cs_audio_source_t *`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_load_wav(path := input_path; err := input_err)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L226) · [cute_sound.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L239)
+
+
+<a id="method-capi_1bd191ee30ad090b"></a>
+## `cs_load_wav_rw`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `context` | `SDL_RWops *` | Параметр исходного C-объявления. |
+| `err` | `cs_error_t *` | Параметр исходного C-объявления. |
+
+```c
+cs_audio_source_t * cs_load_wav_rw ( SDL_RWops * context , cs_error_t * err )
+```
+
+Предоставляет возможность использовать cs_load_wav с object SDL_RWops.
+
+**Native result:** `cs_audio_source_t *`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_load_wav_rw(context := input_context; err := input_err)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L255) · [cute_sound.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L256)
+
+
+<a id="method-capi_3d2529c4d22f8de7"></a>
+## `cs_music_crossfade`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `audio` | `cs_audio_source_t *` | Параметр исходного C-объявления. |
+| `cross_fade_time` | `float` | Параметр исходного C-объявления. |
+
+```c
+void cs_music_crossfade ( cs_audio_source_t * audio , float cross_fade_time )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_music_crossfade(audio := input_audio; cross_fade_time := input_cross_fade_time)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L285)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_e48951ff974beadc"></a>
+## `cs_music_get_time`
+
+### Аргументы
+
+C-объявление не задаёт прототип аргументов.
+
+```c
+double cs_music_get_time ( )
+```
+
+**Native result:** `double`.
+
+**Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+
+Источник: [cute_sound.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L286)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_7dc688770ee49b7b"></a>
+## `cs_music_pause`
+
+### Аргументы
+
+C-объявление не задаёт прототип аргументов.
+
+```c
+void cs_music_pause ( )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+
+Источник: [cute_sound.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L279)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_1cadecee0587ccb2"></a>
+## `cs_music_play`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `audio` | `cs_audio_source_t *` | Параметр исходного C-объявления. |
+| `fade_in_time` | `float` | Параметр исходного C-объявления. |
+
+```c
+void cs_music_play ( cs_audio_source_t * audio , float fade_in_time )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_music_play(audio := input_audio; fade_in_time := input_fade_in_time)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L277)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_3ea1f11521777fe6"></a>
+## `cs_music_resume`
+
+### Аргументы
+
+C-объявление не задаёт прототип аргументов.
+
+```c
+void cs_music_resume ( )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+
+Источник: [cute_sound.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L280)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_89962fa106e38188"></a>
+## `cs_music_set_loop`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `true_to_loop` | `bool` | Параметр исходного C-объявления. |
+
+```c
+void cs_music_set_loop ( bool true_to_loop )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_music_set_loop(true_to_loop := input_true_to_loop)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L283)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_a56a5c3298250b45"></a>
+## `cs_music_set_pitch`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `pitch` | `float` | Параметр исходного C-объявления. |
+
+```c
+void cs_music_set_pitch ( float pitch )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_music_set_pitch(pitch := input_pitch)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L282)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_eedff240b515718a"></a>
+## `cs_music_set_time`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `time_in_seconds` | `double` | Параметр исходного C-объявления. |
+
+```c
+cs_error_t cs_music_set_time ( double time_in_seconds )
+```
+
+**Native result:** `cs_error_t`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_music_set_time(time_in_seconds := input_time_in_seconds)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L287)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_503d3bc3f195349f"></a>
+## `cs_music_set_volume`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `volume_0_to_1` | `float` | Параметр исходного C-объявления. |
+
+```c
+void cs_music_set_volume ( float volume_0_to_1 )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_music_set_volume(volume_0_to_1 := input_volume_0_to_1)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L281)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_7c97e9ac89f1961f"></a>
+## `cs_music_stop`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `fade_out_time` | `float` | Параметр исходного C-объявления. |
+
+```c
+void cs_music_stop ( float fade_out_time )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_music_stop(fade_out_time := input_fade_out_time)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L278)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_33b3852c63e40e93"></a>
+## `cs_music_switch_to`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `audio` | `cs_audio_source_t *` | Параметр исходного C-объявления. |
+| `fade_out_time` | `float` | Параметр исходного C-объявления. |
+| `fade_in_time` | `float` | Параметр исходного C-объявления. |
+
+```c
+void cs_music_switch_to ( cs_audio_source_t * audio , float fade_out_time , float fade_in_time )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_music_switch_to(audio := input_audio; fade_out_time := input_fade_out_time; fade_in_time := input_fade_in_time)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L284)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_a66f3012e1470771"></a>
+## `cs_on_music_finished_callback`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `on_finish` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
+| `udata` | `void *` | Параметр исходного C-объявления. |
+
+```c
+void cs_on_music_finished_callback ( void ( * on_finish ) ( void * ) , void * udata )
+```
+
+Настройте callback, когда текущая песня завершает воспроизведение. Это будет вызвано из thread микшера, а это значит, что вам придется иметь дело с многопоточным callback, если вы создали отдельный thread микширования.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_on_music_finished_callback(on_finish := input_on_finish; udata := input_udata)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L316) · [cute_sound.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L321)
+
+
+<a id="method-capi_4a6010a2557833bc"></a>
+## `cs_on_sound_finished_callback`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `on_finish` | `void ( * ) ( cs_playing_sound_t , void * )` | Параметр исходного C-объявления. |
+| `udata` | `void *` | Параметр исходного C-объявления. |
+
+```c
+void cs_on_sound_finished_callback ( void ( * on_finish ) ( cs_playing_sound_t , void * ) , void * udata )
+```
+
+Настройте callback по окончании воспроизведения звука. Это будет вызвано из thread микшера, а это значит, что вам придется иметь дело с многопоточным callback, если вы создали отдельный thread микширования.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_on_sound_finished_callback(on_finish := input_on_finish; udata := input_udata)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L309) · [cute_sound.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L314)
+
+
+<a id="method-capi_08bac8d509749d6c"></a>
+## `cs_play_sound`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `audio` | `cs_audio_source_t *` | Параметр исходного C-объявления. |
+| `params` | `cs_sound_params_t` | Параметр исходного C-объявления. |
+
+```c
+cs_playing_sound_t cs_play_sound ( cs_audio_source_t * audio , cs_sound_params_t params )
+```
+
+**Native result:** `cs_playing_sound_t`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_play_sound(audio := input_audio; params := input_params)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L307)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_8168050afbc0dc42"></a>
+## `cs_read_mem_ogg`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `memory` | `const void *` | Параметр исходного C-объявления. |
+| `size` | `size_t` | Параметр исходного C-объявления. |
+| `err` | `cs_error_t *` | Параметр исходного C-объявления. |
+
+```c
+cs_audio_source_t * cs_read_mem_ogg ( const void * memory , size_t size , cs_error_t * err )
+```
+
+Если stb_vorbis был включен *до* cute_sound, создайте несколько function для работы с файлами OGG.
+
+**Native result:** `cs_audio_source_t *`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_read_mem_ogg(memory := input_memory; size := input_size; err := input_err)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:1795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L1795) · [cute_sound.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L248)
+
+
+<a id="method-capi_f27bdb9f5215efae"></a>
+## `cs_read_mem_wav`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `memory` | `const void *` | Параметр исходного C-объявления. |
+| `size` | `size_t` | Параметр исходного C-объявления. |
+| `err` | `cs_error_t *` | Параметр исходного C-объявления. |
+
+```c
+cs_audio_source_t * cs_read_mem_wav ( const void * memory , size_t size , cs_error_t * err )
+```
+
+**Native result:** `cs_audio_source_t *`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_read_mem_wav(memory := input_memory; size := input_size; err := input_err)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L240)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_a6eb0537847c77f5"></a>
+## `cs_set_context_ptr`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `ctx` | `void *` | Параметр исходного C-объявления. |
+
+```c
+void cs_set_context_ptr ( void * ctx )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_set_context_ptr(ctx := input_ctx)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L219)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_ffdbbd59267083d8"></a>
+## `cs_set_global_context`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `context` | `void *` | Параметр исходного C-объявления. |
+
+```c
+void cs_set_global_context ( void * context )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_set_global_context(context := input_context)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L345)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_b76b4c8473298edc"></a>
+## `cs_set_global_pan`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `pan_0_to_1` | `float` | Параметр исходного C-объявления. |
+
+```c
+void cs_set_global_pan ( float pan_0_to_1 )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_set_global_pan(pan_0_to_1 := input_pan_0_to_1)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L212)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_0c9293dc712899c5"></a>
+## `cs_set_global_pause`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `true_for_paused` | `bool` | Параметр исходного C-объявления. |
+
+```c
+void cs_set_global_pause ( bool true_for_paused )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_set_global_pause(true_for_paused := input_true_for_paused)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L213)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_a412059b43d1819c"></a>
+## `cs_set_global_user_allocator_context`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `user_allocator_context` | `void *` | Параметр исходного C-объявления. |
+
+```c
+void cs_set_global_user_allocator_context ( void * user_allocator_context )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_set_global_user_allocator_context(user_allocator_context := input_user_allocator_context)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L348)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_a85adf3c5a826d5f"></a>
+## `cs_set_global_volume`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `volume_0_to_1` | `float` | Параметр исходного C-объявления. |
+
+```c
+void cs_set_global_volume ( float volume_0_to_1 )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_set_global_volume(volume_0_to_1 := input_volume_0_to_1)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L211)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_957767f60272f4ab"></a>
+## `cs_set_playing_sounds_volume`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `volume_0_to_1` | `float` | Параметр исходного C-объявления. |
+
+```c
+void cs_set_playing_sounds_volume ( float volume_0_to_1 )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_set_playing_sounds_volume(volume_0_to_1 := input_volume_0_to_1)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L338)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_fb6989d73ee1817e"></a>
+## `cs_shutdown`
+
+### Аргументы
+
+C-объявление не задаёт прототип аргументов.
+
+```c
+void cs_shutdown ( )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+
+Источник: [cute_sound.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L205)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_dd47d890ba72d688"></a>
+## `cs_sound_get_is_looped`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `sound` | `cs_playing_sound_t` | Параметр исходного C-объявления. |
+
+```c
+bool cs_sound_get_is_looped ( cs_playing_sound_t sound )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_sound_get_is_looped(sound := input_sound)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L325)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_7b5137610f41bcf7"></a>
+## `cs_sound_get_is_paused`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `sound` | `cs_playing_sound_t` | Параметр исходного C-объявления. |
+
+```c
+bool cs_sound_get_is_paused ( cs_playing_sound_t sound )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_sound_get_is_paused(sound := input_sound)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L324)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_2f4fc24a5d806b69"></a>
+## `cs_sound_get_pan`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `sound` | `cs_playing_sound_t` | Параметр исходного C-объявления. |
+
+```c
+float cs_sound_get_pan ( cs_playing_sound_t sound )
+```
+
+**Native result:** `float`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_sound_get_pan(sound := input_sound)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L328)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_36985fb4bc066506"></a>
+## `cs_sound_get_pitch`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `sound` | `cs_playing_sound_t` | Параметр исходного C-объявления. |
+
+```c
+float cs_sound_get_pitch ( cs_playing_sound_t sound )
+```
+
+**Native result:** `float`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_sound_get_pitch(sound := input_sound)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L327)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_6ba9e60f3882ef6f"></a>
+## `cs_sound_get_time`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `sound` | `cs_playing_sound_t` | Параметр исходного C-объявления. |
+
+```c
+double cs_sound_get_time ( cs_playing_sound_t sound )
+```
+
+**Native result:** `double`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_sound_get_time(sound := input_sound)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L329)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_243b8a34509b5493"></a>
+## `cs_sound_get_volume`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `sound` | `cs_playing_sound_t` | Параметр исходного C-объявления. |
+
+```c
+float cs_sound_get_volume ( cs_playing_sound_t sound )
+```
+
+**Native result:** `float`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_sound_get_volume(sound := input_sound)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L326)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_767e52337702525b"></a>
+## `cs_sound_is_active`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `sound` | `cs_playing_sound_t` | Параметр исходного C-объявления. |
+
+```c
+bool cs_sound_is_active ( cs_playing_sound_t sound )
+```
+
+**Native result:** `bool`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_sound_is_active(sound := input_sound)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L323)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_c6f877a128719520"></a>
+## `cs_sound_params_default`
+
+### Аргументы
+
+C-объявление не задаёт прототип аргументов.
+
+```c
+cs_sound_params_t cs_sound_params_default ( )
+```
+
+**Native result:** `cs_sound_params_t`.
+
+**Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+
+Источник: [cute_sound.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L305)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_114943e2bcdfc1df"></a>
+## `cs_sound_set_is_looped`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `sound` | `cs_playing_sound_t` | Параметр исходного C-объявления. |
+| `true_for_looped` | `bool` | Параметр исходного C-объявления. |
+
+```c
+void cs_sound_set_is_looped ( cs_playing_sound_t sound , bool true_for_looped )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_sound_set_is_looped(sound := input_sound; true_for_looped := input_true_for_looped)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L331)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_4f684c4067c483db"></a>
+## `cs_sound_set_is_paused`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `sound` | `cs_playing_sound_t` | Параметр исходного C-объявления. |
+| `true_for_paused` | `bool` | Параметр исходного C-объявления. |
+
+```c
+void cs_sound_set_is_paused ( cs_playing_sound_t sound , bool true_for_paused )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_sound_set_is_paused(sound := input_sound; true_for_paused := input_true_for_paused)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L330)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_af8da3a693df7024"></a>
+## `cs_sound_set_pan`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `sound` | `cs_playing_sound_t` | Параметр исходного C-объявления. |
+| `pan_0_to_1` | `float` | Параметр исходного C-объявления. |
+
+```c
+void cs_sound_set_pan ( cs_playing_sound_t sound , float pan_0_to_1 )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_sound_set_pan(sound := input_sound; pan_0_to_1 := input_pan_0_to_1)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L333)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_4fb33356b7fd8cd7"></a>
+## `cs_sound_set_pitch`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `sound` | `cs_playing_sound_t` | Параметр исходного C-объявления. |
+| `pitch` | `float` | Параметр исходного C-объявления. |
+
+```c
+void cs_sound_set_pitch ( cs_playing_sound_t sound , float pitch )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_sound_set_pitch(sound := input_sound; pitch := input_pitch)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L334)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_2fcbd5f51cd3a7be"></a>
+## `cs_sound_set_time`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `sound` | `cs_playing_sound_t` | Параметр исходного C-объявления. |
+| `time_in_seconds` | `double` | Параметр исходного C-объявления. |
+
+```c
+cs_error_t cs_sound_set_time ( cs_playing_sound_t sound , double time_in_seconds )
+```
+
+**Native result:** `cs_error_t`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_sound_set_time(sound := input_sound; time_in_seconds := input_time_in_seconds)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L335)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_073e430a0248fa8b"></a>
+## `cs_sound_set_volume`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `sound` | `cs_playing_sound_t` | Параметр исходного C-объявления. |
+| `volume_0_to_1` | `float` | Параметр исходного C-объявления. |
+
+```c
+void cs_sound_set_volume ( cs_playing_sound_t sound , float volume_0_to_1 )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_sound_set_volume(sound := input_sound; volume_0_to_1 := input_volume_0_to_1)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L332)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_327f4aca1e1e9295"></a>
+## `cs_sound_stop`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `sound` | `cs_playing_sound_t` | Параметр исходного C-объявления. |
+
+```c
+void cs_sound_stop ( cs_playing_sound_t sound )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_sound_stop(sound := input_sound)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L336)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_5a40d38de1f7933b"></a>
+## `cs_stop_all_playing_sounds`
+
+### Аргументы
+
+C-объявление не задаёт прототип аргументов.
+
+```c
+void cs_stop_all_playing_sounds ( )
+```
+
+**Native result:** `void`.
+
+**Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+
+Источник: [cute_sound.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L339)
+
+В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+
+<a id="method-capi_55d0ac352aafe132"></a>
+## `cs_update`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `dt` | `float` | Параметр исходного C-объявления. |
+
+```c
+void cs_update ( float dt )
+```
+
+Вызовите эту function один раз за игровой такт.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+audio\cute_sound\cs_update(dt := input_dt)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [cute_sound.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L207) · [cute_sound.h:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L210)

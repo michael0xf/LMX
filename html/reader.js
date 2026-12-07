@@ -5,6 +5,7 @@
   const htmlDir = new URL(document.body.dataset.htmlDir, location.href);
   const site = new URL("../", htmlDir);
   const patternsDir = new URL("docs/spec/patterns/", site);
+  const methodHelpDir = new URL("docs/core_catalog/bindings/help/", site);
   const operatorsDir = new URL("operators/", htmlDir);
   const sourceExtensions = new Set([
     "lmx", "lm2", "lm3", "lm1", "c", "h", "cc", "cpp", "cxx", "hh", "hpp", "hxx",
@@ -51,7 +52,7 @@
 
   const catalogUrl = entryUrl("catalog", lang);
   const title = known ? t(entries[key][2], entries[key][3]) : t("Document reader", "Просмотр документа");
-  const footerLinks = `<span class="site-footer-links"><a class="project-documents-link">${t("Project documents", "Документы проекта")}</a><span class="separator">·</span><a class="catalog-link">LMX</a>${page === "reader" ? `<span class="separator">·</span><a class="operators-link">${t("Language operators", "Операторы языка")}</a>` : ""}</span>`;
+  const footerLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents", "Документы проекта")}</a><span class="separator">·</span><a class="catalog-link">LMX</a>${page === "reader" ? `<span class="separator">·</span><a class="operators-link">${t("Language operators", "Операторы языка")}</a>` : ""}</span>`;
   document.title = title + " · LMX";
   document.body.insertAdjacentHTML("beforeend", `
     <canvas class="fractal-background" data-fractal-background aria-hidden="true"></canvas>
@@ -81,6 +82,26 @@
   }
   for (const link of document.querySelectorAll(".project-documents-link")) link.href = catalogUrl;
   for (const link of document.querySelectorAll(".operators-link")) link.href = entryUrl("operators", lang);
+  function backDestination(referrer) {
+    try {
+      const previous = new URL(referrer);
+      if (/^https?:$/.test(previous.protocol)) return previous;
+    } catch {}
+    return catalogUrl;
+  }
+
+  function followBack(event) {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (history.length > 1) {
+      event.preventDefault();
+      history.back();
+    }
+  }
+
+  for (const link of document.querySelectorAll(".back-link")) {
+    link.href = backDestination(document.referrer);
+    link.addEventListener("click", followBack);
+  }
   const controls = document.querySelector(".find-bar");
   const labels = [t("Previous page", "Предыдущая страница"), t("Scroll up", "Прокрутить вверх"),
     t("Find previous", "Найти выше"), t("Search this document", "Поиск по документу"),
@@ -91,15 +112,17 @@
   });
   const languages = controls.querySelector(".language-switch");
   let patternRequest = false;
+  let methodHelpRequest = null;
   try {
     const requestedUrl = documentUrl(requested);
     patternRequest = !!requestedUrl && requestedUrl.href.startsWith(patternsDir.href);
+    methodHelpRequest = requestedUrl && methodHelpPath(requestedUrl);
   } catch {}
   for (const code of ["ru", "en"]) {
     const link = document.createElement("a");
-    const url = new URL(address);
+    const url = methodHelpRequest ? methodHelpReaderUrl(methodHelpRequest, code, address.hash) : new URL(address);
     url.searchParams.set("lang", code);
-    if (!known && !patternRequest && /\.(en|ru)\.md$/i.test(requested)) {
+    if (!known && !patternRequest && !methodHelpRequest && /\.(en|ru)\.md$/i.test(requested)) {
       url.searchParams.set("doc", requested.replace(/\.(en|ru)\.md$/i, "." + code + ".md"));
     }
     link.href = url;
@@ -185,6 +208,25 @@
   function operatorReaderUrl(path, language, hash = "") {
     const url = new URL("read.html", htmlDir);
     url.searchParams.set("doc", "operators/" + path + "." + language + ".md");
+    url.searchParams.set("lang", language);
+    url.hash = hash;
+    return url;
+  }
+
+  function methodHelpPath(url) {
+    if (url.origin !== methodHelpDir.origin || !url.pathname.startsWith(methodHelpDir.pathname)) return null;
+    const match = /^([A-Za-z0-9_-]+)(?:\.ru)?\.md$/i.exec(url.pathname.slice(methodHelpDir.pathname.length));
+    return match ? match[1] : null;
+  }
+
+  function methodHelpSource(path, language) {
+    return new URL(path + (language === "ru" ? ".ru.md" : ".md"), methodHelpDir);
+  }
+
+  function methodHelpReaderUrl(path, language, hash = "") {
+    const source = methodHelpSource(path, language);
+    const url = new URL("read.html", htmlDir);
+    url.searchParams.set("doc", source.pathname.slice(site.pathname.length));
     url.searchParams.set("lang", language);
     url.hash = hash;
     return url;
@@ -303,6 +345,8 @@
     if (pattern) return patternReaderUrl(pattern, lang, url.hash).href;
     const operator = operatorPath(url);
     if (operator) return operatorReaderUrl(operator, lang, url.hash).href;
+    const methodHelp = methodHelpPath(url);
+    if (methodHelp) return methodHelpReaderUrl(methodHelp, lang, url.hash).href;
     if (projectText(url)) return textReaderUrl(url, lang).href;
     if (url.href.startsWith(htmlDir.href) || url.pathname === new URL("index.html", site).pathname) return url.href;
     // Other project files retain their canonical repository links.
@@ -496,6 +540,8 @@
         link.href = operatorReaderUrl(operator, link.lang, address.hash);
       }
     }
+    const methodHelp = methodHelpPath(source);
+    if (methodHelp) source = methodHelpSource(methodHelp, lang);
     if (!known && !projectText(source)) throw new Error("Document outside the published project or unsupported file type");
     const response = await fetch(source, {cache: "no-cache"});
     if (!response.ok) throw new Error("HTTP " + response.status);

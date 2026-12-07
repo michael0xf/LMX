@@ -34,7 +34,7 @@
 
 - [`math\linear\aabb_frustum`](../../docs/core_catalog/bindings/math.lm2#L18430)
 
-  check if AABB intersects with frustum planes
+  проверьте, пересекается ли AABB с усеченными плоскостями
 
   **Форма вызова:**
 
@@ -42,15 +42,15 @@
   math\linear\cglm\aabb_frustum(box := input_box; planes := input_planes)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [box.h:120](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L120) · [box.h:136](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L136)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d8f3ad8110823e84).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d8f3ad8110823e84).
 
 - [`math\linear\frustum`](../../docs/core_catalog/bindings/math.lm2#L27412)
 
-  set up perspective projection matrix
+  настроить матрицу перспективной проекции
 
   **Форма вызова:**
 
@@ -58,15 +58,15 @@
   math\linear\cglm\frustum(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:94](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L94) · [cam.h:107](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L107)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ac22bf1b147665fe).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ac22bf1b147665fe).
 
 - [`math\linear\frustum_box`](../../docs/core_catalog/bindings/math.lm2#L18974)
 
-  finds bounding box of frustum relative to given matrix e.g. view mat
+  находит ограничивающую рамку усеченной пирамиды относительно заданной матрицы, например. Посмотреть коврик
 
   **Форма вызова:**
 
@@ -74,15 +74,15 @@
   math\linear\cglm\frustum_box(corners := input_corners; m := input_m; box := input_box)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [frustum.h:176](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/frustum.h#L176) · [frustum.h:185](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/frustum.h#L185)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d5f52dd163d0b847).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d5f52dd163d0b847).
 
 - [`math\linear\frustum_center`](../../docs/core_catalog/bindings/math.lm2#L18993)
 
-  finds center of view frustum
+  находит усеченный центр обзора
 
   **Форма вызова:**
 
@@ -90,15 +90,15 @@
   math\linear\cglm\frustum_center(corners := input_corners; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [frustum.h:152](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/frustum.h#L152) · [frustum.h:160](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/frustum.h#L160)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b35fa9020eaebc03).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b35fa9020eaebc03).
 
 - [`math\linear\frustum_corners`](../../docs/core_catalog/bindings/math.lm2#L20879)
 
-  extracts view frustum corners using clip-space coordinates
+  извлекает углы усеченного конуса просмотра, используя координаты пространства отсечения
 
   **Форма вызова:**
 
@@ -106,15 +106,15 @@
   math\linear\cglm\frustum_corners(invMat := input_invMat; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [frustum.h:92](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/frustum.h#L92) · [frustum.h:117](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/frustum.h#L117)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_040d92d452dccbe4).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_040d92d452dccbe4).
 
 - [`math\linear\frustum_corners_at`](../../docs/core_catalog/bindings/math.lm2#L19015)
 
-  finds planes corners which is between near and far planes (parallel)
+  находит углы плоскостей, которые находятся между ближней и дальней плоскостями (параллельно)
 
   **Форма вызова:**
 
@@ -122,15 +122,15 @@
   math\linear\cglm\frustum_corners_at(corners := input_corners; splitDist := input_splitDist; farDist := input_farDist; planeCorners := input_planeCorners)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [frustum.h:209](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/frustum.h#L209) · [frustum.h:223](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/frustum.h#L223)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8bc8345847424a56).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8bc8345847424a56).
 
 - [`math\linear\frustum_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27424)
 
-  set up perspective peprojection matrix with a left-hand coordinate system and a clip-space of [-1, 1].
+  настройте матрицу перспективной проекции с левой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -138,15 +138,15 @@
   math\linear\cglm\frustum_lh_no(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:57](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L57) · [persp_lh_no.h:72](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L72)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4d5e6e87827a2946).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4d5e6e87827a2946).
 
 - [`math\linear\frustum_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27436)
 
-  set up perspective peprojection matrix with a left-hand coordinate system and a clip-space of [0, 1].
+  настройте матрицу перспективной проекции с левой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -154,15 +154,15 @@
   math\linear\cglm\frustum_lh_zo(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:57](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L57) · [persp_lh_zo.h:71](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L71)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_732973e5b9786f0b).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_732973e5b9786f0b).
 
 - [`math\linear\frustum_planes`](../../docs/core_catalog/bindings/math.lm2#L20861)
 
-  extracts view frustum planes
+  выдержки просмотра усеченных плоскостей
 
   **Форма вызова:**
 
@@ -170,15 +170,15 @@
   math\linear\cglm\frustum_planes(m := input_m; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [frustum.h:53](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/frustum.h#L53) · [frustum.h:72](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/frustum.h#L72)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_843dd914354301dd).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_843dd914354301dd).
 
 - [`math\linear\frustum_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27448)
 
-  set up perspective peprojection matrix with a right-hand coordinate system and a clip-space of [-1, 1].
+  настройте матрицу перспективной проекции с правой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -186,15 +186,15 @@
   math\linear\cglm\frustum_rh_no(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:57](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L57) · [persp_rh_no.h:72](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L72)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6ea71e90f9c76050).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6ea71e90f9c76050).
 
 - [`math\linear\frustum_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27460)
 
-  set up perspective peprojection matrix with a right-hand coordinate system and a clip-space of [0, 1].
+  настройте матрицу перспективной проекции с правой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -202,15 +202,15 @@
   math\linear\cglm\frustum_rh_zo(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:57](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L57) · [persp_rh_zo.h:71](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L71)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ccc8316aa183c9ff).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ccc8316aa183c9ff).
 
 - [`math\linear\persp_move_far`](../../docs/core_catalog/bindings/math.lm2#L21499)
 
-  extend perspective projection matrix's far distance
+  Расширить дальнее расстояние матрицы перспективной проекции
 
   **Форма вызова:**
 
@@ -218,15 +218,15 @@
   math\linear\cglm\persp_move_far(proj := input_proj; deltaFar := input_deltaFar)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:304](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L304) · [cam.h:314](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L314)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_341aa9f3bead5391).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_341aa9f3bead5391).
 
 - [`math\linear\persp_move_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21507)
 
-  extend perspective projection matrix's far distance with a left-hand coordinate system and a clip-space of [-1, 1].
+  расширить матрицу перспективной проекции на дальнее расстояние с помощью левой системы координат и пространства отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -234,15 +234,15 @@
   math\linear\cglm\persp_move_far_lh_no(proj := input_proj; deltaFar := input_deltaFar)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:201](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L201) · [persp_lh_no.h:213](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L213)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_82337247923c953a).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_82337247923c953a).
 
 - [`math\linear\persp_move_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21515)
 
-  extend perspective projection matrix's far distance with a left-hand coordinate system and a clip-space with depth values from zero to one.
+  Расширьте дальнее расстояние матрицы перспективной проекции с помощью левой системы координат и пространства отсечения со значениями глубины от нуля до единицы.
 
   **Форма вызова:**
 
@@ -250,15 +250,15 @@
   math\linear\cglm\persp_move_far_lh_zo(proj := input_proj; deltaFar := input_deltaFar)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:153](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L153) · [persp_lh_zo.h:165](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L165)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_786df3d8fe20b7d8).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_786df3d8fe20b7d8).
 
 - [`math\linear\persp_move_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21523)
 
-  extend perspective projection matrix's far distance with a right-hand coordinate system and a clip-space of [-1, 1].
+  Расширьте дальнее расстояние матрицы перспективной проекции с помощью правой системы координат и пространства отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -266,15 +266,15 @@
   math\linear\cglm\persp_move_far_rh_no(proj := input_proj; deltaFar := input_deltaFar)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:201](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L201) · [persp_rh_no.h:213](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L213)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_57858236b6d9a642).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_57858236b6d9a642).
 
 - [`math\linear\persp_move_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21531)
 
-  extend perspective projection matrix's far distance with a right-hand coordinate system and a clip-space of [0, 1].
+  Расширьте дальнее расстояние матрицы перспективной проекции с помощью правой системы координат и пространства отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -282,15 +282,15 @@
   math\linear\cglm\persp_move_far_rh_zo(proj := input_proj; deltaFar := input_deltaFar)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:199](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L199) · [persp_rh_zo.h:210](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L210)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7523249a534f1ad7).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7523249a534f1ad7).
 
 - [`math\linear\perspective`](../../docs/core_catalog/bindings/math.lm2#L27290)
 
-  set up perspective projection matrix
+  настроить матрицу перспективной проекции
 
   **Форма вызова:**
 
@@ -298,15 +298,15 @@
   math\linear\cglm\perspective(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:259](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L259) · [cam.h:270](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L270)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6545221e52f076ab).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6545221e52f076ab).
 
 - [`math\linear\perspective_default`](../../docs/core_catalog/bindings/math.lm2#L26637)
 
-  set up perspective projection matrix with default near/far and angle values
+  настроить матрицу перспективной проекции со значениями ближнего/дальнего угла по умолчанию и значениями угла
 
   **Форма вызова:**
 
@@ -314,15 +314,15 @@
   math\linear\cglm\perspective_default(aspect := input_aspect; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:326](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L326) · [cam.h:335](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L335)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_21958ac5cf7302d2).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_21958ac5cf7302d2).
 
 - [`math\linear\perspective_default_infinite`](../../docs/core_catalog/bindings/math.lm2#L26644)
 
-  set up infinite perspective projection matrix with default near and angle values
+  настроить матрицу проекции бесконечной перспективы со значениями ближнего и угла по умолчанию
 
   **Форма вызова:**
 
@@ -330,15 +330,15 @@
   math\linear\cglm\perspective_default_infinite(aspect := input_aspect; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:347](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L347) · [cam.h:356](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L356)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c2881cd2f356dcf3).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c2881cd2f356dcf3).
 
 - [`math\linear\perspective_default_infinite_lh_no`](../../docs/core_catalog/bindings/math.lm2#L26652)
 
-  set up infinite perspective projection matrix with default near and angle values with a left-hand coordinate system and a clip-space of [-1, 1].
+  настроить бесконечную матрицу проекции перспективы со значениями ближнего и углового значения по умолчанию с левой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -346,15 +346,15 @@
   math\linear\cglm\perspective_default_infinite_lh_no(aspect := input_aspect; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:169](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L169) · [persp_lh_no.h:179](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L179)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f3665eea07e42a83).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f3665eea07e42a83).
 
 - [`math\linear\perspective_default_infinite_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26660)
 
-  set up infinite perspective projection matrix with default near and angle values with a left-hand coordinate system and a clip-space of [0, 1].
+  настроить бесконечную матрицу проекции перспективы со значениями ближнего и углового значения по умолчанию с левой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -362,15 +362,15 @@
   math\linear\cglm\perspective_default_infinite_lh_zo(aspect := input_aspect; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:193](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L193) · [persp_lh_zo.h:203](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L203)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0d9b45be416e5240).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0d9b45be416e5240).
 
 - [`math\linear\perspective_default_infinite_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26668)
 
-  set up infinite perspective projection matrix with default near and angle values with a right-hand coordinate system and a clip-space of [-1, 1].
+  настроить бесконечную матрицу проекции перспективы со значениями ближнего и угла по умолчанию с правой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -378,15 +378,15 @@
   math\linear\cglm\perspective_default_infinite_rh_no(aspect := input_aspect; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:169](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L169) · [persp_rh_no.h:179](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L179)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4417c4fae0e99283).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4417c4fae0e99283).
 
 - [`math\linear\perspective_default_infinite_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26676)
 
-  set up infinite perspective projection matrix with default near and angle values with a right-hand coordinate system and a clip-space of [0, 1].
+  настроить бесконечную матрицу проекции перспективы со значениями ближнего и угла по умолчанию с правой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -394,15 +394,15 @@
   math\linear\cglm\perspective_default_infinite_rh_zo(aspect := input_aspect; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:167](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L167) · [persp_rh_zo.h:177](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L177)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3e58f8b0028d1679).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3e58f8b0028d1679).
 
 - [`math\linear\perspective_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L26684)
 
-  set up perspective projection matrix with default near/far and angle values with a left-hand coordinate system and a clip-space of [-1, 1].
+  настройте матрицу перспективной проекции со значениями ближнего/дальнего угла по умолчанию и значениями угла с левой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -410,15 +410,15 @@
   math\linear\cglm\perspective_default_lh_no(aspect := input_aspect; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:155](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L155) · [persp_lh_no.h:165](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L165)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e9388c568f9f8abc).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e9388c568f9f8abc).
 
 - [`math\linear\perspective_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26692)
 
-  set up perspective projection matrix with default near/far and angle values with a left-hand coordinate system and a clip-space of [0, 1].
+  настройте матрицу перспективной проекции со значениями ближнего/дальнего угла по умолчанию и значениями угла с левой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -426,15 +426,15 @@
   math\linear\cglm\perspective_default_lh_zo(aspect := input_aspect; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:179](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L179) · [persp_lh_zo.h:189](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L189)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1d72d757134efc03).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1d72d757134efc03).
 
 - [`math\linear\perspective_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26700)
 
-  set up perspective projection matrix with default near/far and angle values with a right-hand coordinate system and a clip-space of [-1, 1].
+  настроить матрицу перспективной проекции со значениями ближнего/дальнего угла по умолчанию и значениями угла с правой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -442,15 +442,15 @@
   math\linear\cglm\perspective_default_rh_no(aspect := input_aspect; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:155](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L155) · [persp_rh_no.h:165](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L165)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1d204f949635a30b).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1d204f949635a30b).
 
 - [`math\linear\perspective_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26708)
 
-  set up perspective projection matrix with default near/far and angle values with a right-hand coordinate system and a clip-space of [0, 1].
+  настроить матрицу перспективной проекции со значениями ближнего/дальнего угла по умолчанию и значениями угла с правой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -458,15 +458,15 @@
   math\linear\cglm\perspective_default_rh_zo(aspect := input_aspect; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:153](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L153) · [persp_rh_zo.h:163](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L163)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aecd997912fb65e2).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_aecd997912fb65e2).
 
 - [`math\linear\perspective_infinite`](../../docs/core_catalog/bindings/math.lm2#L27184)
 
-  set up perspective projection matrix with infinite far plane
+  настроить матрицу перспективной проекции с бесконечной дальней плоскостью
 
   **Форма вызова:**
 
@@ -474,15 +474,15 @@
   math\linear\cglm\perspective_infinite(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:282](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L282) · [cam.h:292](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L292)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5405e15cb64c37c0).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5405e15cb64c37c0).
 
 - [`math\linear\perspective_infinite_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27193)
 
-  set up infinite perspective projection matrix with a left-hand coordinate system and a clip-space of [-1, 1].
+  настройте матрицу проекции бесконечной перспективы с левой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -490,15 +490,15 @@
   math\linear\cglm\perspective_infinite_lh_no(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:126](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L126) · [persp_lh_no.h:138](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L138)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_73e65ac9733866a5).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_73e65ac9733866a5).
 
 - [`math\linear\perspective_infinite_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27202)
 
-  set up infinite perspective projection matrix with a left-hand coordinate system and a clip-space of [0, 1].
+  настройте матрицу проекции бесконечной перспективы с левой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -506,15 +506,15 @@
   math\linear\cglm\perspective_infinite_lh_zo(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:124](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L124) · [persp_lh_zo.h:136](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L136)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5ed40277063ad9c7).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5ed40277063ad9c7).
 
 - [`math\linear\perspective_infinite_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27211)
 
-  set up infinite perspective projection matrix with a right-hand coordinate system and a clip-space of [-1, 1].
+  настройте матрицу проекции бесконечной перспективы с правой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -522,15 +522,15 @@
   math\linear\cglm\perspective_infinite_rh_no(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:126](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L126) · [persp_rh_no.h:138](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L138)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9d143fea10dad88c).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9d143fea10dad88c).
 
 - [`math\linear\perspective_infinite_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27220)
 
-  set up infinite perspective projection matrix with a right-hand coordinate system and a clip-space of [0, 1].
+  настройте матрицу проекции бесконечной перспективы с правой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -538,15 +538,15 @@
   math\linear\cglm\perspective_infinite_rh_zo(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:124](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L124) · [persp_rh_zo.h:136](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L136)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_94365d9f6fb7a044).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_94365d9f6fb7a044).
 
 - [`math\linear\perspective_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27300)
 
-  set up perspective projection matrix with a left-hand coordinate system and a clip-space of [-1, 1].
+  настройте матрицу перспективной проекции с левой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -554,15 +554,15 @@
   math\linear\cglm\perspective_lh_no(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:94](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L94) · [persp_lh_no.h:107](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L107)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_49aa166c871b6e60).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_49aa166c871b6e60).
 
 - [`math\linear\perspective_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27310)
 
-  set up perspective projection matrix with a left-hand coordinate system and a clip-space of [0, 1].
+  настройте матрицу перспективной проекции с левой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -570,15 +570,15 @@
   math\linear\cglm\perspective_lh_zo(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:93](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L93) · [persp_lh_zo.h:105](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L105)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_054e053bec04ce21).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_054e053bec04ce21).
 
 - [`math\linear\perspective_resize`](../../docs/core_catalog/bindings/math.lm2#L26750)
 
-  resize perspective matrix by aspect ratio ( width / height ) this makes very easy to resize proj matrix when window /viewport reized
+  изменить размер матрицы перспективы по соотношению сторон (ширина/высота). Это позволяет очень легко изменить размер матрицы проекта при повторном использовании окна/окна просмотра.
 
   **Форма вызова:**
 
@@ -586,15 +586,15 @@
   math\linear\cglm\perspective_resize(aspect := input_aspect; proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:368](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L368) · [cam.h:378](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L378)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6d0eec64aebcedf7).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6d0eec64aebcedf7).
 
 - [`math\linear\perspective_resize_lh_no`](../../docs/core_catalog/bindings/math.lm2#L26758)
 
-  resize perspective matrix by aspect ratio ( width / height ) this makes very easy to resize proj matrix when window /viewport resized with a left-hand coordinate system and a clip-space of [-1, 1].
+  изменить размер матрицы перспективы по соотношению сторон (ширина/высота). Это позволяет очень легко изменить размер матрицы проекта, когда размер окна/окна просмотра изменяется с использованием левой системы координат и пространства отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -602,15 +602,15 @@
   math\linear\cglm\perspective_resize_lh_no(aspect := input_aspect; proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:183](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L183) · [persp_lh_no.h:194](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L194)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_89609f84d9c19df9).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_89609f84d9c19df9).
 
 - [`math\linear\perspective_resize_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26766)
 
-  resize perspective matrix by aspect ratio ( width / height ) this makes very easy to resize proj matrix when window /viewport reized
+  изменить размер матрицы перспективы по соотношению сторон (ширина/высота). Это позволяет очень легко изменить размер матрицы проекта при повторном использовании окна/окна просмотра.
 
   **Форма вызова:**
 
@@ -618,15 +618,15 @@
   math\linear\cglm\perspective_resize_lh_zo(aspect := input_aspect; proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:207](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L207) · [persp_lh_zo.h:217](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L217)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f1034e9245063997).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f1034e9245063997).
 
 - [`math\linear\perspective_resize_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26774)
 
-  resize perspective matrix by aspect ratio ( width / height ) this makes very easy to resize proj matrix when window /viewport resized with a right-hand coordinate system and a clip-space of [-1, 1].
+  изменить размер матрицы перспективы по соотношению сторон (ширина/высота). Это позволяет очень легко изменить размер матрицы проекта, когда размер окна/окна просмотра изменяется с использованием правой системы координат и пространства отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -634,15 +634,15 @@
   math\linear\cglm\perspective_resize_rh_no(aspect := input_aspect; proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:183](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L183) · [persp_rh_no.h:194](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L194)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7da8acd62cad6f02).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7da8acd62cad6f02).
 
 - [`math\linear\perspective_resize_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26782)
 
-  resize perspective matrix by aspect ratio ( width / height ) this makes very easy to resize proj matrix when window /viewport resized with a right-hand coordinate system and a clip-space of [0, 1].
+  изменить размер матрицы перспективы по соотношению сторон (ширина/высота). Это позволяет очень легко изменить размер матрицы проекта, когда размер окна/окна просмотра изменяется с использованием правой системы координат и пространства отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -650,15 +650,15 @@
   math\linear\cglm\perspective_resize_rh_zo(aspect := input_aspect; proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:181](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L181) · [persp_rh_zo.h:192](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L192)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_83613593b4780730).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_83613593b4780730).
 
 - [`math\linear\perspective_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27320)
 
-  set up perspective projection matrix with a right-hand coordinate system and a clip-space of [-1, 1].
+  настройте матрицу перспективной проекции с правой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -666,15 +666,15 @@
   math\linear\cglm\perspective_rh_no(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:94](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L94) · [persp_rh_no.h:107](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L107)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3ee546d476f0ac13).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3ee546d476f0ac13).
 
 - [`math\linear\perspective_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27330)
 
-  set up perspective projection matrix with a right-hand coordinate system and a clip-space of [0, 1].
+  настройте матрицу перспективной проекции с правой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -682,11 +682,11 @@
   math\linear\cglm\perspective_rh_zo(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:93](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L93) · [persp_rh_zo.h:105](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L105)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ca180f438d646ab3).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ca180f438d646ab3).
 
 - [`math\linear\glmc_aabb_frustum`](../../docs/core_catalog/bindings/math.lm2#L18441)
 
@@ -696,11 +696,11 @@
   math\linear\cglm\glmc_aabb_frustum(box := input_box; planes := input_planes)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [box.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L37)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1d1434935fdf4747).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1d1434935fdf4747).
 
 - [`math\linear\glmc_frustum`](../../docs/core_catalog/bindings/math.lm2#L27471)
 
@@ -710,11 +710,11 @@
   math\linear\cglm\glmc_frustum(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L18)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_21e5d6fb9cc03775).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_21e5d6fb9cc03775).
 
 - [`math\linear\glmc_frustum_box`](../../docs/core_catalog/bindings/math.lm2#L18981)
 
@@ -724,11 +724,11 @@
   math\linear\cglm\glmc_frustum_box(corners := input_corners; m := input_m; box := input_box)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [frustum.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/frustum.h#L30)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_eb193ae2c8ca590b).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_eb193ae2c8ca590b).
 
 - [`math\linear\glmc_frustum_center`](../../docs/core_catalog/bindings/math.lm2#L18999)
 
@@ -738,11 +738,11 @@
   math\linear\cglm\glmc_frustum_center(corners := input_corners; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [frustum.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/frustum.h#L26)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_20b00c93d452ec63).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_20b00c93d452ec63).
 
 - [`math\linear\glmc_frustum_corners`](../../docs/core_catalog/bindings/math.lm2#L20885)
 
@@ -752,11 +752,11 @@
   math\linear\cglm\glmc_frustum_corners(invMat := input_invMat; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [frustum.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/frustum.h#L22)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8d1eb8a94189b646).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8d1eb8a94189b646).
 
 - [`math\linear\glmc_frustum_corners_at`](../../docs/core_catalog/bindings/math.lm2#L19023)
 
@@ -766,11 +766,11 @@
   math\linear\cglm\glmc_frustum_corners_at(corners := input_corners; splitDist := input_splitDist; farDist := input_farDist; planeCorners := input_planeCorners)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [frustum.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/frustum.h#L34)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3aedad845427f083).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3aedad845427f083).
 
 - [`math\linear\glmc_frustum_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27482)
 
@@ -780,11 +780,11 @@
   math\linear\cglm\glmc_frustum_lh_no(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L18)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_565b94abe1ee9203).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_565b94abe1ee9203).
 
 - [`math\linear\glmc_frustum_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27493)
 
@@ -794,11 +794,11 @@
   math\linear\cglm\glmc_frustum_lh_zo(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L18)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7e0bfbd2524e42bd).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7e0bfbd2524e42bd).
 
 - [`math\linear\glmc_frustum_planes`](../../docs/core_catalog/bindings/math.lm2#L20867)
 
@@ -808,11 +808,11 @@
   math\linear\cglm\glmc_frustum_planes(m := input_m; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [frustum.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/frustum.h#L18)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8b0fe8249d8d779f).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8b0fe8249d8d779f).
 
 - [`math\linear\glmc_frustum_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27504)
 
@@ -822,11 +822,11 @@
   math\linear\cglm\glmc_frustum_rh_no(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L18)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e9352ce7355b11ec).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e9352ce7355b11ec).
 
 - [`math\linear\glmc_frustum_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27515)
 
@@ -836,11 +836,11 @@
   math\linear\cglm\glmc_frustum_rh_zo(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L18)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_74a6f118eb73ad78).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_74a6f118eb73ad78).
 
 - [`math\linear\glmc_persp_move_far`](../../docs/core_catalog/bindings/math.lm2#L21468)
 
@@ -850,11 +850,11 @@
   math\linear\cglm\glmc_persp_move_far(proj := input_proj; deltaFar := input_deltaFar)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:60](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L60)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4c7f3dc456ca6798).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4c7f3dc456ca6798).
 
 - [`math\linear\glmc_persp_move_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21474)
 
@@ -864,11 +864,11 @@
   math\linear\cglm\glmc_persp_move_far_lh_no(proj := input_proj; deltaFar := input_deltaFar)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L37)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_43bb165b36a58555).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_43bb165b36a58555).
 
 - [`math\linear\glmc_persp_move_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21480)
 
@@ -878,11 +878,11 @@
   math\linear\cglm\glmc_persp_move_far_lh_zo(proj := input_proj; deltaFar := input_deltaFar)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L37)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_af974bfdf6ab58fb).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_af974bfdf6ab58fb).
 
 - [`math\linear\glmc_persp_move_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21486)
 
@@ -892,11 +892,11 @@
   math\linear\cglm\glmc_persp_move_far_rh_no(proj := input_proj; deltaFar := input_deltaFar)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L37)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c5e80dd7424d2beb).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c5e80dd7424d2beb).
 
 - [`math\linear\glmc_persp_move_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21492)
 
@@ -906,11 +906,11 @@
   math\linear\cglm\glmc_persp_move_far_rh_zo(proj := input_proj; deltaFar := input_deltaFar)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L37)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d5f3c11f75926e3c).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d5f3c11f75926e3c).
 
 - [`math\linear\glmc_perspective`](../../docs/core_catalog/bindings/math.lm2#L27280)
 
@@ -920,11 +920,11 @@
   math\linear\cglm\glmc_perspective(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:52](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L52)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d8d19838f95bdd8a).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d8d19838f95bdd8a).
 
 - [`math\linear\glmc_perspective_default`](../../docs/core_catalog/bindings/math.lm2#L26589)
 
@@ -934,11 +934,11 @@
   math\linear\cglm\glmc_perspective_default(aspect := input_aspect; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:64](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L64)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c075122a5ff90537).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c075122a5ff90537).
 
 - [`math\linear\glmc_perspective_default_infinite`](../../docs/core_catalog/bindings/math.lm2#L26595)
 
@@ -948,11 +948,11 @@
   math\linear\cglm\glmc_perspective_default_infinite(aspect := input_aspect; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:68](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L68)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a836ccf83eaf6ae7).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a836ccf83eaf6ae7).
 
 - [`math\linear\glmc_perspective_infinite`](../../docs/core_catalog/bindings/math.lm2#L27175)
 
@@ -962,11 +962,11 @@
   math\linear\cglm\glmc_perspective_infinite(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:56](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L56)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_23a5f3376205c037).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_23a5f3376205c037).
 
 - [`math\linear\glmc_perspective_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27237)
 
@@ -976,11 +976,11 @@
   math\linear\cglm\glmc_perspective_lh_no(fovy := input_fovy; aspect := input_aspect; nearVal := input_nearVal; farVal := input_farVal; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L25)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c939b1fffdb1da6c).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c939b1fffdb1da6c).
 
 - [`math\linear\glmc_perspective_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27246)
 
@@ -990,11 +990,11 @@
   math\linear\cglm\glmc_perspective_lh_zo(fovy := input_fovy; aspect := input_aspect; nearVal := input_nearVal; farVal := input_farVal; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L25)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8d9a3cf530912be4).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8d9a3cf530912be4).
 
 - [`math\linear\glmc_perspective_resize`](../../docs/core_catalog/bindings/math.lm2#L26718)
 
@@ -1004,11 +1004,11 @@
   math\linear\cglm\glmc_perspective_resize(aspect := input_aspect; proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:72](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L72)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6551063848a7864a).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6551063848a7864a).
 
 - [`math\linear\glmc_perspective_resize_lh_no`](../../docs/core_catalog/bindings/math.lm2#L26724)
 
@@ -1018,11 +1018,11 @@
   math\linear\cglm\glmc_perspective_resize_lh_no(aspect := input_aspect; proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L33)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_23dc688da3bf2d85).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_23dc688da3bf2d85).
 
 - [`math\linear\glmc_perspective_resize_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26730)
 
@@ -1032,11 +1032,11 @@
   math\linear\cglm\glmc_perspective_resize_lh_zo(aspect := input_aspect; proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L33)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f2b8ae8269146b1f).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f2b8ae8269146b1f).
 
 - [`math\linear\glmc_perspective_resize_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26736)
 
@@ -1046,11 +1046,11 @@
   math\linear\cglm\glmc_perspective_resize_rh_no(aspect := input_aspect; proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L33)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4091aee1139b1845).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4091aee1139b1845).
 
 - [`math\linear\glmc_perspective_resize_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26742)
 
@@ -1060,11 +1060,11 @@
   math\linear\cglm\glmc_perspective_resize_rh_zo(aspect := input_aspect; proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L33)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_da1fdcdfca82ffd8).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_da1fdcdfca82ffd8).
 
 - [`math\linear\glmc_perspective_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27255)
 
@@ -1074,11 +1074,11 @@
   math\linear\cglm\glmc_perspective_rh_no(fovy := input_fovy; aspect := input_aspect; nearVal := input_nearVal; farVal := input_farVal; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L25)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_586cc202f9483802).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_586cc202f9483802).
 
 - [`math\linear\glmc_perspective_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27264)
 
@@ -1088,11 +1088,11 @@
   math\linear\cglm\glmc_perspective_rh_zo(fovy := input_fovy; aspect := input_aspect; nearVal := input_nearVal; farVal := input_farVal; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L25)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d5907e27f721f8ca).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d5907e27f721f8ca).
 
 - [`math\linear\glms_aabb_frustum`](../../docs/core_catalog/bindings/math.lm2#L18803)
 
@@ -1102,17 +1102,17 @@
   math\linear\cglm\glms_aabb_frustum(box := input_box; planes := input_planes)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [box.h:124](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L124)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e9b1b178308c52be).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e9b1b178308c52be).
 
 - [`math\linear\glms_frustum`](../../docs/core_catalog/bindings/math.lm2#L16078)
 
-  set up perspective peprojection matrix
+  настроить матрицу перспективной проекции
 
-  **Результат:** result matrix
+  **Результат:** матрица результатов
 
   **Форма вызова:**
 
@@ -1120,15 +1120,15 @@
   math\linear\cglm\glms_frustum(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:87](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/cam.h#L87) · [cam.h:100](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/cam.h#L100)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_70ef43710c4afb94).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_70ef43710c4afb94).
 
 - [`math\linear\glms_frustum_box`](../../docs/core_catalog/bindings/math.lm2#L19050)
 
-  finds bounding box of frustum relative to given matrix e.g. view mat
+  находит ограничивающую рамку усеченной пирамиды относительно заданной матрицы, например. Посмотреть коврик
 
   **Форма вызова:**
 
@@ -1136,17 +1136,17 @@
   math\linear\cglm\glms_frustum_box(corners := input_corners; m := input_m; box := input_box)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [frustum.h:111](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/frustum.h#L111) · [frustum.h:120](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/frustum.h#L120)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b5e8369de12f5563).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b5e8369de12f5563).
 
 - [`math\linear\glms_frustum_center`](../../docs/core_catalog/bindings/math.lm2#L10156)
 
-  finds center of view frustum
+  находит усеченный центр обзора
 
-  **Результат:** view frustum center
+  **Результат:** просмотреть центр пирамиды
 
   **Форма вызова:**
 
@@ -1154,15 +1154,15 @@
   math\linear\cglm\glms_frustum_center(corners := input_corners)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [frustum.h:94](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/frustum.h#L94) · [frustum.h:102](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/frustum.h#L102)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c13fd489f70fa7ef).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c13fd489f70fa7ef).
 
 - [`math\linear\glms_frustum_corners`](../../docs/core_catalog/bindings/math.lm2#L22237)
 
-  extracts view frustum corners using clip-space coordinates
+  извлекает углы усеченного конуса просмотра, используя координаты пространства отсечения
 
   **Форма вызова:**
 
@@ -1170,15 +1170,15 @@
   math\linear\cglm\glms_frustum_corners(invMat := input_invMat; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [frustum.h:63](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/frustum.h#L63) · [frustum.h:88](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/frustum.h#L88)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1a883246a5ceed9e).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1a883246a5ceed9e).
 
 - [`math\linear\glms_frustum_corners_at`](../../docs/core_catalog/bindings/math.lm2#L19066)
 
-  finds planes corners which is between near and far planes (parallel)
+  находит углы плоскостей, которые находятся между ближней и дальней плоскостями (параллельно)
 
   **Форма вызова:**
 
@@ -1186,17 +1186,17 @@
   math\linear\cglm\glms_frustum_corners_at(corners := input_corners; splitDist := input_splitDist; farDist := input_farDist; planeCorners := input_planeCorners)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [frustum.h:129](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/frustum.h#L129) · [frustum.h:143](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/frustum.h#L143)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c5fb8b52c6b80ec4).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c5fb8b52c6b80ec4).
 
 - [`math\linear\glms_frustum_lh_no`](../../docs/core_catalog/bindings/math.lm2#L16090)
 
-  set up perspective peprojection matrix with a left-hand coordinate system and a clip-space of [-1, 1].
+  настройте матрицу перспективной проекции с левой системой координат и пространством отсечения [-1, 1].
 
-  **Результат:** result matrix
+  **Результат:** матрица результатов
 
   **Форма вызова:**
 
@@ -1204,17 +1204,17 @@
   math\linear\cglm\glms_frustum_lh_no(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:44](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/persp_lh_no.h#L44) · [persp_lh_no.h:59](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/persp_lh_no.h#L59)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0703fb1afd4bef5d).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0703fb1afd4bef5d).
 
 - [`math\linear\glms_frustum_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L16102)
 
-  set up perspective peprojection matrix with a left-hand coordinate system and a clip-space of [0, 1].
+  настройте матрицу перспективной проекции с левой системой координат и пространством отсечения [0, 1].
 
-  **Результат:** result matrix
+  **Результат:** матрица результатов
 
   **Форма вызова:**
 
@@ -1222,15 +1222,15 @@
   math\linear\cglm\glms_frustum_lh_zo(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:44](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/persp_lh_zo.h#L44) · [persp_lh_zo.h:59](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/persp_lh_zo.h#L59)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cb19ab6edb74ad22).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_cb19ab6edb74ad22).
 
 - [`math\linear\glms_frustum_planes`](../../docs/core_catalog/bindings/math.lm2#L22225)
 
-  extracts view frustum planes
+  выдержки просмотра усеченных плоскостей
 
   **Форма вызова:**
 
@@ -1238,17 +1238,17 @@
   math\linear\cglm\glms_frustum_planes(m := input_m; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [frustum.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/frustum.h#L38) · [frustum.h:57](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/frustum.h#L57)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c7718980b9df1594).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c7718980b9df1594).
 
 - [`math\linear\glms_frustum_rh_no`](../../docs/core_catalog/bindings/math.lm2#L16114)
 
-  set up perspective peprojection matrix with a right-hand coordinate system and a clip-space of [-1, 1].
+  настройте матрицу перспективной проекции с правой системой координат и пространством отсечения [-1, 1].
 
-  **Результат:** result matrix
+  **Результат:** матрица результатов
 
   **Форма вызова:**
 
@@ -1256,17 +1256,17 @@
   math\linear\cglm\glms_frustum_rh_no(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:44](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/persp_rh_no.h#L44) · [persp_rh_no.h:59](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/persp_rh_no.h#L59)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a3d00913285be91b).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a3d00913285be91b).
 
 - [`math\linear\glms_frustum_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L16126)
 
-  set up perspective peprojection matrix with a right-hand coordinate system and a clip-space of [0, 1].
+  настройте матрицу перспективной проекции с правой системой координат и пространством отсечения [0, 1].
 
-  **Результат:** result matrix
+  **Результат:** матрица результатов
 
   **Форма вызова:**
 
@@ -1274,11 +1274,11 @@
   math\linear\cglm\glms_frustum_rh_zo(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:44](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/persp_rh_zo.h#L44) · [persp_rh_zo.h:59](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/persp_rh_zo.h#L59)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9d48281b6565743f).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9d48281b6565743f).
 
 <a id="family-view"></a>
 ### Положение камеры и матрица вида
@@ -1291,7 +1291,7 @@
 
 - [`math\linear\look`](../../docs/core_catalog/bindings/math.lm2#L24131)
 
-  set up view matrix
+  настроить матрицу просмотра
 
   **Форма вызова:**
 
@@ -1299,15 +1299,15 @@
   math\linear\cglm\look(eye := input_eye; dir := input_dir; up := input_up; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:406](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L406) · [cam.h:422](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L422)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_143b6e3b871d6874).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_143b6e3b871d6874).
 
 - [`math\linear\look_anyup`](../../docs/core_catalog/bindings/math.lm2#L23918)
 
-  set up view matrix
+  настроить матрицу просмотра
 
   **Форма вызова:**
 
@@ -1315,15 +1315,15 @@
   math\linear\cglm\look_anyup(eye := input_eye; dir := input_dir; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:430](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L430) · [cam.h:442](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L442)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c24f6d3f84eb2e76).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c24f6d3f84eb2e76).
 
 - [`math\linear\look_anyup_lh`](../../docs/core_catalog/bindings/math.lm2#L23926)
 
-  set up view matrix with left handed coordinate system
+  настроить матрицу вида с левой системой координат
 
   **Форма вызова:**
 
@@ -1331,15 +1331,15 @@
   math\linear\cglm\look_anyup_lh(eye := input_eye; dir := input_dir; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_lh.h:81](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_lh.h#L81) · [view_lh.h:93](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_lh.h#L93)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9f0bfdf25e20b6b9).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9f0bfdf25e20b6b9).
 
 - [`math\linear\look_anyup_lh_no`](../../docs/core_catalog/bindings/math.lm2#L23934)
 
-  set up view matrix with left handed coordinate system.
+  настроить матрицу вида в левой системе координат.
 
   **Форма вызова:**
 
@@ -1347,15 +1347,15 @@
   math\linear\cglm\look_anyup_lh_no(eye := input_eye; dir := input_dir; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_lh_no.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_lh_no.h#L58) · [view_lh_no.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_lh_no.h#L70)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_09a766f66a79c2e0).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_09a766f66a79c2e0).
 
 - [`math\linear\look_anyup_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L23942)
 
-  set up view matrix with left handed coordinate system.
+  настроить матрицу вида в левой системе координат.
 
   **Форма вызова:**
 
@@ -1363,15 +1363,15 @@
   math\linear\cglm\look_anyup_lh_zo(eye := input_eye; dir := input_dir; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_lh_zo.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_lh_zo.h#L58) · [view_lh_zo.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_lh_zo.h#L70)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1db759747636a7f8).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1db759747636a7f8).
 
 - [`math\linear\look_anyup_rh`](../../docs/core_catalog/bindings/math.lm2#L23950)
 
-  set up view matrix with right handed coordinate system.
+  настроить матрицу вида с правосторонней системой координат.
 
   **Форма вызова:**
 
@@ -1379,15 +1379,15 @@
   math\linear\cglm\look_anyup_rh(eye := input_eye; dir := input_dir; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_rh.h:81](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_rh.h#L81) · [view_rh.h:93](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_rh.h#L93)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ea568fd1da798fc4).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ea568fd1da798fc4).
 
 - [`math\linear\look_anyup_rh_no`](../../docs/core_catalog/bindings/math.lm2#L23958)
 
-  set up view matrix with right handed coordinate system.
+  настроить матрицу вида с правосторонней системой координат.
 
   **Форма вызова:**
 
@@ -1395,15 +1395,15 @@
   math\linear\cglm\look_anyup_rh_no(eye := input_eye; dir := input_dir; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_rh_no.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_rh_no.h#L58) · [view_rh_no.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_rh_no.h#L70)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9e578a5e77699de8).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9e578a5e77699de8).
 
 - [`math\linear\look_anyup_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L23966)
 
-  set up view matrix with right handed coordinate system.
+  настроить матрицу вида с правосторонней системой координат.
 
   **Форма вызова:**
 
@@ -1411,15 +1411,15 @@
   math\linear\cglm\look_anyup_rh_zo(eye := input_eye; dir := input_dir; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_rh_zo.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_rh_zo.h#L58) · [view_rh_zo.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_rh_zo.h#L70)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c68e72dab62c27f5).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c68e72dab62c27f5).
 
 - [`math\linear\look_lh`](../../docs/core_catalog/bindings/math.lm2#L24140)
 
-  set up view matrix with left handed coordinate system
+  настроить матрицу вида с левой системой координат
 
   **Форма вызова:**
 
@@ -1427,15 +1427,15 @@
   math\linear\cglm\look_lh(eye := input_eye; dir := input_dir; up := input_up; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_lh.h:59](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_lh.h#L59) · [view_lh.h:75](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_lh.h#L75)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e5c63caa89b960aa).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e5c63caa89b960aa).
 
 - [`math\linear\look_lh_no`](../../docs/core_catalog/bindings/math.lm2#L24149)
 
-  set up view matrix with left handed coordinate system.
+  настроить матрицу вида в левой системе координат.
 
   **Форма вызова:**
 
@@ -1443,15 +1443,15 @@
   math\linear\cglm\look_lh_no(eye := input_eye; dir := input_dir; up := input_up; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_lh_no.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_lh_no.h#L38) · [view_lh_no.h:54](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_lh_no.h#L54)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_781bfdfa89f2c657).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_781bfdfa89f2c657).
 
 - [`math\linear\look_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L24158)
 
-  set up view matrix with left handed coordinate system.
+  настроить матрицу вида в левой системе координат.
 
   **Форма вызова:**
 
@@ -1459,15 +1459,15 @@
   math\linear\cglm\look_lh_zo(eye := input_eye; dir := input_dir; up := input_up; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_lh_zo.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_lh_zo.h#L38) · [view_lh_zo.h:54](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_lh_zo.h#L54)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_802a759ec5efc149).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_802a759ec5efc149).
 
 - [`math\linear\look_rh`](../../docs/core_catalog/bindings/math.lm2#L24167)
 
-  set up view matrix with right handed coordinate system.
+  настроить матрицу вида с правосторонней системой координат.
 
   **Форма вызова:**
 
@@ -1475,15 +1475,15 @@
   math\linear\cglm\look_rh(eye := input_eye; dir := input_dir; up := input_up; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_rh.h:59](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_rh.h#L59) · [view_rh.h:75](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_rh.h#L75)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_837a7a3aec28d131).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_837a7a3aec28d131).
 
 - [`math\linear\look_rh_no`](../../docs/core_catalog/bindings/math.lm2#L24176)
 
-  set up view matrix with right handed coordinate system.
+  настроить матрицу вида с правосторонней системой координат.
 
   **Форма вызова:**
 
@@ -1491,15 +1491,15 @@
   math\linear\cglm\look_rh_no(eye := input_eye; dir := input_dir; up := input_up; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_rh_no.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_rh_no.h#L38) · [view_rh_no.h:54](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_rh_no.h#L54)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f2408e30269957c3).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f2408e30269957c3).
 
 - [`math\linear\look_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L24185)
 
-  set up view matrix with right handed coordinate system.
+  настроить матрицу вида с правосторонней системой координат.
 
   **Форма вызова:**
 
@@ -1507,15 +1507,15 @@
   math\linear\cglm\look_rh_zo(eye := input_eye; dir := input_dir; up := input_up; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_rh_zo.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_rh_zo.h#L38) · [view_rh_zo.h:54](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_rh_zo.h#L54)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_653f8af12894127f).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_653f8af12894127f).
 
 - [`math\linear\lookat`](../../docs/core_catalog/bindings/math.lm2#L24022)
 
-  set up view matrix
+  настроить матрицу просмотра
 
   **Форма вызова:**
 
@@ -1523,15 +1523,15 @@
   math\linear\cglm\lookat(eye := input_eye; center := input_center; up := input_up; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:385](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L385) · [cam.h:398](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L398)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_73e353c65a8ffad8).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_73e353c65a8ffad8).
 
 - [`math\linear\lookat_lh`](../../docs/core_catalog/bindings/math.lm2#L24031)
 
-  set up view matrix (LH)
+  настроить матрицу просмотра (LH)
 
   **Форма вызова:**
 
@@ -1539,15 +1539,15 @@
   math\linear\cglm\lookat_lh(eye := input_eye; center := input_center; up := input_up; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_lh.h:21](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_lh.h#L21) · [view_lh.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_lh.h#L34)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_588a485cda61ad51).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_588a485cda61ad51).
 
 - [`math\linear\lookat_lh_no`](../../docs/core_catalog/bindings/math.lm2#L24040)
 
-  set up view matrix with left handed coordinate system.
+  настроить матрицу вида в левой системе координат.
 
   **Форма вызова:**
 
@@ -1555,15 +1555,15 @@
   math\linear\cglm\lookat_lh_no(eye := input_eye; center := input_center; up := input_up; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_lh_no.h:21](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_lh_no.h#L21) · [view_lh_no.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_lh_no.h#L34)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7d121436b3fddbc2).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7d121436b3fddbc2).
 
 - [`math\linear\lookat_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L24049)
 
-  set up view matrix with left handed coordinate system.
+  настроить матрицу вида в левой системе координат.
 
   **Форма вызова:**
 
@@ -1571,15 +1571,15 @@
   math\linear\cglm\lookat_lh_zo(eye := input_eye; center := input_center; up := input_up; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_lh_zo.h:21](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_lh_zo.h#L21) · [view_lh_zo.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_lh_zo.h#L34)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cb4e7fa9a291053e).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_cb4e7fa9a291053e).
 
 - [`math\linear\lookat_rh`](../../docs/core_catalog/bindings/math.lm2#L24058)
 
-  set up view matrix with right handed coordinate system.
+  настроить матрицу вида с правосторонней системой координат.
 
   **Форма вызова:**
 
@@ -1587,15 +1587,15 @@
   math\linear\cglm\lookat_rh(eye := input_eye; center := input_center; up := input_up; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_rh.h:21](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_rh.h#L21) · [view_rh.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_rh.h#L34)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_18d43807e6bf64ab).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_18d43807e6bf64ab).
 
 - [`math\linear\lookat_rh_no`](../../docs/core_catalog/bindings/math.lm2#L24067)
 
-  set up view matrix with right handed coordinate system.
+  настроить матрицу вида с правосторонней системой координат.
 
   **Форма вызова:**
 
@@ -1603,15 +1603,15 @@
   math\linear\cglm\lookat_rh_no(eye := input_eye; center := input_center; up := input_up; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_rh_no.h:21](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_rh_no.h#L21) · [view_rh_no.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_rh_no.h#L34)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ba07661e487cf470).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ba07661e487cf470).
 
 - [`math\linear\lookat_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L24076)
 
-  set up view matrix with right handed coordinate system.
+  настроить матрицу вида с правосторонней системой координат.
 
   **Форма вызова:**
 
@@ -1619,11 +1619,11 @@
   math\linear\cglm\lookat_rh_zo(eye := input_eye; center := input_center; up := input_up; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_rh_zo.h:21](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_rh_zo.h#L21) · [view_rh_zo.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_rh_zo.h#L34)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b204c305db6f0a0a).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b204c305db6f0a0a).
 
 - [`math\linear\glmc_look`](../../docs/core_catalog/bindings/math.lm2#L24090)
 
@@ -1633,11 +1633,11 @@
   math\linear\cglm\glmc_look(eye := input_eye; dir := input_dir; up := input_up; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:80](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L80)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6968ac60d5b0b277).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6968ac60d5b0b277).
 
 - [`math\linear\glmc_look_anyup`](../../docs/core_catalog/bindings/math.lm2#L23882)
 
@@ -1647,11 +1647,11 @@
   math\linear\cglm\glmc_look_anyup(eye := input_eye; dir := input_dir; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:84](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L84)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_600e6c49981e119b).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_600e6c49981e119b).
 
 - [`math\linear\glmc_look_anyup_lh_no`](../../docs/core_catalog/bindings/math.lm2#L23889)
 
@@ -1661,11 +1661,11 @@
   math\linear\cglm\glmc_look_anyup_lh_no(eye := input_eye; dir := input_dir; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_lh_no.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_lh_no.h#L26)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cca73733ddac50e9).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_cca73733ddac50e9).
 
 - [`math\linear\glmc_look_anyup_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L23896)
 
@@ -1675,11 +1675,11 @@
   math\linear\cglm\glmc_look_anyup_lh_zo(eye := input_eye; dir := input_dir; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_lh_zo.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_lh_zo.h#L26)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_367446c17ecc476b).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_367446c17ecc476b).
 
 - [`math\linear\glmc_look_anyup_rh_no`](../../docs/core_catalog/bindings/math.lm2#L23903)
 
@@ -1689,11 +1689,11 @@
   math\linear\cglm\glmc_look_anyup_rh_no(eye := input_eye; dir := input_dir; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_rh_no.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_rh_no.h#L26)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6f6bd05e51de4292).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6f6bd05e51de4292).
 
 - [`math\linear\glmc_look_anyup_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L23910)
 
@@ -1703,11 +1703,11 @@
   math\linear\cglm\glmc_look_anyup_rh_zo(eye := input_eye; dir := input_dir; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_rh_zo.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_rh_zo.h#L26)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f78ab03131db3966).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f78ab03131db3966).
 
 - [`math\linear\glmc_look_lh_no`](../../docs/core_catalog/bindings/math.lm2#L24098)
 
@@ -1717,11 +1717,11 @@
   math\linear\cglm\glmc_look_lh_no(eye := input_eye; dir := input_dir; up := input_up; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_lh_no.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_lh_no.h#L22)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_da0f9b97139da85c).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_da0f9b97139da85c).
 
 - [`math\linear\glmc_look_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L24106)
 
@@ -1731,11 +1731,11 @@
   math\linear\cglm\glmc_look_lh_zo(eye := input_eye; dir := input_dir; up := input_up; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_lh_zo.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_lh_zo.h#L22)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_72722057c5b7d249).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_72722057c5b7d249).
 
 - [`math\linear\glmc_look_rh_no`](../../docs/core_catalog/bindings/math.lm2#L24114)
 
@@ -1745,11 +1745,11 @@
   math\linear\cglm\glmc_look_rh_no(eye := input_eye; dir := input_dir; up := input_up; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_rh_no.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_rh_no.h#L22)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bd36f3e349ed7d1d).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_bd36f3e349ed7d1d).
 
 - [`math\linear\glmc_look_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L24122)
 
@@ -1759,11 +1759,11 @@
   math\linear\cglm\glmc_look_rh_zo(eye := input_eye; dir := input_dir; up := input_up; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_rh_zo.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_rh_zo.h#L22)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_634c47414b38d259).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_634c47414b38d259).
 
 - [`math\linear\glmc_lookat`](../../docs/core_catalog/bindings/math.lm2#L23981)
 
@@ -1773,11 +1773,11 @@
   math\linear\cglm\glmc_lookat(eye := input_eye; center := input_center; up := input_up; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:76](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L76)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_44c30dcec7fa4334).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_44c30dcec7fa4334).
 
 - [`math\linear\glmc_lookat_lh_no`](../../docs/core_catalog/bindings/math.lm2#L23989)
 
@@ -1787,11 +1787,11 @@
   math\linear\cglm\glmc_lookat_lh_no(eye := input_eye; center := input_center; up := input_up; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_lh_no.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_lh_no.h#L18)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0f49562e06c2c4fe).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0f49562e06c2c4fe).
 
 - [`math\linear\glmc_lookat_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L23997)
 
@@ -1801,11 +1801,11 @@
   math\linear\cglm\glmc_lookat_lh_zo(eye := input_eye; center := input_center; up := input_up; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_lh_zo.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_lh_zo.h#L18)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5289f6191f985b67).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5289f6191f985b67).
 
 - [`math\linear\glmc_lookat_rh_no`](../../docs/core_catalog/bindings/math.lm2#L24005)
 
@@ -1815,11 +1815,11 @@
   math\linear\cglm\glmc_lookat_rh_no(eye := input_eye; center := input_center; up := input_up; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_rh_no.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_rh_no.h#L18)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_db91dabb6efacddc).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_db91dabb6efacddc).
 
 - [`math\linear\glmc_lookat_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L24013)
 
@@ -1829,17 +1829,17 @@
   math\linear\cglm\glmc_lookat_rh_zo(eye := input_eye; center := input_center; up := input_up; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_rh_zo.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_rh_zo.h#L18)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3dbb93641c527afc).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3dbb93641c527afc).
 
 - [`math\linear\glms_look`](../../docs/core_catalog/bindings/math.lm2#L13881)
 
-  set up view matrix
+  настроить матрицу просмотра
 
-  **Результат:** result matrix
+  **Результат:** матрица результатов
 
   **Форма вызова:**
 
@@ -1847,17 +1847,17 @@
   math\linear\cglm\glms_look(eye := input_eye; dir := input_dir; up := input_up)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:371](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/cam.h#L371) · [cam.h:387](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/cam.h#L387)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_07414bc65cd43974).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_07414bc65cd43974).
 
 - [`math\linear\glms_look_anyup`](../../docs/core_catalog/bindings/math.lm2#L13834)
 
-  set up view matrix
+  настроить матрицу просмотра
 
-  **Результат:** result matrix
+  **Результат:** матрица результатов
 
   **Форма вызова:**
 
@@ -1865,17 +1865,17 @@
   math\linear\cglm\glms_look_anyup(eye := input_eye; dir := input_dir)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:399](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/cam.h#L399) · [cam.h:411](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/cam.h#L411)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_496b58c06f33d745).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_496b58c06f33d745).
 
 - [`math\linear\glms_look_anyup_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13842)
 
-  set up view matrix with a left-hand coordinate system and a clip-space of [-1, 1].
+  настройте матрицу вида с левой системой координат и пространством отсечения [-1, 1].
 
-  **Результат:** result matrix
+  **Результат:** матрица результатов
 
   **Форма вызова:**
 
@@ -1883,11 +1883,11 @@
   math\linear\cglm\glms_look_anyup_lh_no(eye := input_eye; dir := input_dir)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [view_lh_no.h:69](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/view_lh_no.h#L69) · [view_lh_no.h:83](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/view_lh_no.h#L83)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7f81fefb2b08de83).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7f81fefb2b08de83).
 
 <a id="family-ortho"></a>
 ### Ортографическая проекция
@@ -1901,7 +1901,7 @@
 
 - [`math\linear\ortho`](../../docs/core_catalog/bindings/math.lm2#L27582)
 
-  set up orthographic projection matrix
+  настроить матрицу ортогональной проекции
 
   **Форма вызова:**
 
@@ -1909,15 +1909,15 @@
   math\linear\cglm\ortho(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:122](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L122) · [cam.h:135](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L135)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b39551fd5d29e222).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b39551fd5d29e222).
 
 - [`math\linear\ortho_aabb`](../../docs/core_catalog/bindings/math.lm2#L18483)
 
-  set up orthographic projection matrix using bounding box
+  настроить матрицу ортогональной проекции, используя ограничивающую рамку
 
   **Форма вызова:**
 
@@ -1925,15 +1925,15 @@
   math\linear\cglm\ortho_aabb(box := input_box; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:150](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L150) · [cam.h:160](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L160)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dd6c4c6d3981d09f).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_dd6c4c6d3981d09f).
 
 - [`math\linear\ortho_aabb_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18491)
 
-  set up orthographic projection matrix using bounding box with a left-hand coordinate system and a clip-space of [-1, 1].
+  настройте матрицу ортогональной проекции, используя ограничивающую рамку с левой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -1941,15 +1941,15 @@
   math\linear\cglm\ortho_aabb_lh_no(box := input_box; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_lh_no.h:71](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_no.h#L71) · [ortho_lh_no.h:83](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_no.h#L83)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a5b660e4528b0ac3).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a5b660e4528b0ac3).
 
 - [`math\linear\ortho_aabb_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18499)
 
-  set up orthographic projection matrix using bounding box with a left-hand coordinate system and a clip-space of [0, 1].
+  настройте матрицу ортогональной проекции, используя ограничивающую рамку с левой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -1957,15 +1957,15 @@
   math\linear\cglm\ortho_aabb_lh_zo(box := input_box; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_lh_zo.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_zo.h#L70) · [ortho_lh_zo.h:81](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_zo.h#L81)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4354c1ea6db8bec1).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4354c1ea6db8bec1).
 
 - [`math\linear\ortho_aabb_p`](../../docs/core_catalog/bindings/math.lm2#L18685)
 
-  set up orthographic projection matrix using bounding box
+  настроить матрицу ортогональной проекции, используя ограничивающую рамку
 
   **Форма вызова:**
 
@@ -1973,15 +1973,15 @@
   math\linear\cglm\ortho_aabb_p(box := input_box; padding := input_padding; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:172](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L172) · [cam.h:183](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L183)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_362a3f5cf47f9eaa).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_362a3f5cf47f9eaa).
 
 - [`math\linear\ortho_aabb_p_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18694)
 
-  set up orthographic projection matrix using bounding box with a left-hand coordinate system and a clip-space of [-1, 1].
+  настройте матрицу ортогональной проекции, используя ограничивающую рамку с левой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -1989,15 +1989,15 @@
   math\linear\cglm\ortho_aabb_p_lh_no(box := input_box; padding := input_padding; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_lh_no.h:90](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_no.h#L90) · [ortho_lh_no.h:103](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_no.h#L103)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e7abc0eb6f8d9fb2).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e7abc0eb6f8d9fb2).
 
 - [`math\linear\ortho_aabb_p_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18703)
 
-  set up orthographic projection matrix using bounding box with a left-hand coordinate system and a clip-space of [0, 1].
+  настройте матрицу ортогональной проекции, используя ограничивающую рамку с левой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -2005,15 +2005,15 @@
   math\linear\cglm\ortho_aabb_p_lh_zo(box := input_box; padding := input_padding; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_lh_zo.h:88](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_zo.h#L88) · [ortho_lh_zo.h:100](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_zo.h#L100)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2289b34170d58b99).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2289b34170d58b99).
 
 - [`math\linear\ortho_aabb_p_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18712)
 
-  set up orthographic projection matrix using bounding box with a right-hand coordinate system and a clip-space of [-1, 1].
+  настройте матрицу ортогональной проекции, используя ограничивающую рамку с правой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -2021,15 +2021,15 @@
   math\linear\cglm\ortho_aabb_p_rh_no(box := input_box; padding := input_padding; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_rh_no.h:90](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_no.h#L90) · [ortho_rh_no.h:103](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_no.h#L103)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d144793966157c1f).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d144793966157c1f).
 
 - [`math\linear\ortho_aabb_p_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18721)
 
-  set up orthographic projection matrix using bounding box with a right-hand coordinate system and a clip-space with depth values from zero to one.
+  настройте матрицу ортогональной проекции, используя ограничивающую рамку с правой системой координат и пространство отсечения со значениями глубины от нуля до единицы.
 
   **Форма вызова:**
 
@@ -2037,15 +2037,15 @@
   math\linear\cglm\ortho_aabb_p_rh_zo(box := input_box; padding := input_padding; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_rh_zo.h:89](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_zo.h#L89) · [ortho_rh_zo.h:102](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_zo.h#L102)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9de26043316ed8d1).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9de26043316ed8d1).
 
 - [`math\linear\ortho_aabb_pz`](../../docs/core_catalog/bindings/math.lm2#L18729)
 
-  set up orthographic projection matrix using bounding box
+  настроить матрицу ортогональной проекции, используя ограничивающую рамку
 
   **Форма вызова:**
 
@@ -2053,15 +2053,15 @@
   math\linear\cglm\ortho_aabb_pz(box := input_box; padding := input_padding; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:195](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L195) · [cam.h:206](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L206)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6455a65d31d421de).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6455a65d31d421de).
 
 - [`math\linear\ortho_aabb_pz_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18738)
 
-  set up orthographic projection matrix using bounding box with a left-hand coordinate system and a clip-space of [-1, 1].
+  настройте матрицу ортогональной проекции, используя ограничивающую рамку с левой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -2069,15 +2069,15 @@
   math\linear\cglm\ortho_aabb_pz_lh_no(box := input_box; padding := input_padding; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_lh_no.h:110](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_no.h#L110) · [ortho_lh_no.h:123](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_no.h#L123)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0b91b78e35cc0f73).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0b91b78e35cc0f73).
 
 - [`math\linear\ortho_aabb_pz_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18747)
 
-  set up orthographic projection matrix using bounding box with a left-hand coordinate system and a clip-space of [0, 1].
+  настройте матрицу ортогональной проекции, используя ограничивающую рамку с левой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -2085,15 +2085,15 @@
   math\linear\cglm\ortho_aabb_pz_lh_zo(box := input_box; padding := input_padding; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_lh_zo.h:107](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_zo.h#L107) · [ortho_lh_zo.h:119](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_zo.h#L119)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_332e344bc3bd6db9).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_332e344bc3bd6db9).
 
 - [`math\linear\ortho_aabb_pz_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18756)
 
-  set up orthographic projection matrix using bounding box with a right-hand coordinate system and a clip-space of [-1, 1].
+  настройте матрицу ортогональной проекции, используя ограничивающую рамку с правой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -2101,15 +2101,15 @@
   math\linear\cglm\ortho_aabb_pz_rh_no(box := input_box; padding := input_padding; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_rh_no.h:110](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_no.h#L110) · [ortho_rh_no.h:123](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_no.h#L123)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8c0591b5b1a14e2b).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8c0591b5b1a14e2b).
 
 - [`math\linear\ortho_aabb_pz_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18765)
 
-  set up orthographic projection matrix using bounding box with a right-hand coordinate system and a clip-space with depth values from zero to one.
+  настройте матрицу ортогональной проекции, используя ограничивающую рамку с правой системой координат и пространство отсечения со значениями глубины от нуля до единицы.
 
   **Форма вызова:**
 
@@ -2117,15 +2117,15 @@
   math\linear\cglm\ortho_aabb_pz_rh_zo(box := input_box; padding := input_padding; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_rh_zo.h:109](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_zo.h#L109) · [ortho_rh_zo.h:122](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_zo.h#L122)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c2a12d64802b6907).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c2a12d64802b6907).
 
 - [`math\linear\ortho_aabb_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18507)
 
-  set up orthographic projection matrix using bounding box with a right-hand coordinate system and a clip-space of [-1, 1].
+  настройте матрицу ортогональной проекции, используя ограничивающую рамку с правой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -2133,15 +2133,15 @@
   math\linear\cglm\ortho_aabb_rh_no(box := input_box; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_rh_no.h:71](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_no.h#L71) · [ortho_rh_no.h:83](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_no.h#L83)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d6002f4ffd13a935).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d6002f4ffd13a935).
 
 - [`math\linear\ortho_aabb_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18515)
 
-  set up orthographic projection matrix using bounding box with a right-hand coordinate system and a clip-space with depth values from zero to one.
+  настройте матрицу ортогональной проекции, используя ограничивающую рамку с правой системой координат и пространство отсечения со значениями глубины от нуля до единицы.
 
   **Форма вызова:**
 
@@ -2149,15 +2149,15 @@
   math\linear\cglm\ortho_aabb_rh_zo(box := input_box; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_rh_zo.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_zo.h#L70) · [ortho_rh_zo.h:82](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_zo.h#L82)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dfea6b562c78cb49).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_dfea6b562c78cb49).
 
 - [`math\linear\ortho_default`](../../docs/core_catalog/bindings/math.lm2#L26602)
 
-  set up unit orthographic projection matrix
+  настроить матрицу ортогональной проекции единицы
 
   **Форма вызова:**
 
@@ -2165,15 +2165,15 @@
   math\linear\cglm\ortho_default(aspect := input_aspect; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:218](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L218) · [cam.h:226](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L226)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_398c3c0a19c42acb).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_398c3c0a19c42acb).
 
 - [`math\linear\ortho_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L26609)
 
-  set up unit orthographic projection matrix with a left-hand coordinate system and a clip-space of [-1, 1].
+  настройте единичную матрицу ортогональной проекции с левой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -2181,15 +2181,15 @@
   math\linear\cglm\ortho_default_lh_no(aspect := input_aspect; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_lh_no.h:130](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_no.h#L130) · [ortho_lh_no.h:140](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_no.h#L140)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e0030ee2354a3908).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e0030ee2354a3908).
 
 - [`math\linear\ortho_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26616)
 
-  set up unit orthographic projection matrix with a left-hand coordinate system and a clip-space of [0, 1].
+  настройте единичную матрицу ортогональной проекции с левой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -2197,15 +2197,15 @@
   math\linear\cglm\ortho_default_lh_zo(aspect := input_aspect; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_lh_zo.h:126](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_zo.h#L126) · [ortho_lh_zo.h:135](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_zo.h#L135)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6caf355f8b303a9a).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6caf355f8b303a9a).
 
 - [`math\linear\ortho_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26623)
 
-  set up unit orthographic projection matrix with a right-hand coordinate system and a clip-space of [-1, 1].
+  настройте единичную матрицу ортогональной проекции с правой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -2213,15 +2213,15 @@
   math\linear\cglm\ortho_default_rh_no(aspect := input_aspect; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_rh_no.h:130](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_no.h#L130) · [ortho_rh_no.h:140](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_no.h#L140)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bb38259a4baf81b2).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_bb38259a4baf81b2).
 
 - [`math\linear\ortho_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26630)
 
-  set up unit orthographic projection matrix with a right-hand coordinate system and a clip-space of [0, 1].
+  настройте единичную матрицу ортогональной проекции с правой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -2229,15 +2229,15 @@
   math\linear\cglm\ortho_default_rh_zo(aspect := input_aspect; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_rh_zo.h:129](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_zo.h#L129) · [ortho_rh_zo.h:138](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_zo.h#L138)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_18157cec2885afea).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_18157cec2885afea).
 
 - [`math\linear\ortho_default_s`](../../docs/core_catalog/bindings/math.lm2#L27048)
 
-  set up orthographic projection matrix with given CUBE size
+  настроить матрицу ортогональной проекции с заданным размером CUBE
 
   **Форма вызова:**
 
@@ -2245,15 +2245,15 @@
   math\linear\cglm\ortho_default_s(aspect := input_aspect; size := input_size; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:238](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L238) · [cam.h:247](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L247)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fcf1c674d7643860).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_fcf1c674d7643860).
 
 - [`math\linear\ortho_default_s_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27057)
 
-  set up orthographic projection matrix with given CUBE size with a left-hand coordinate system and a clip-space of [-1, 1].
+  настроить матрицу ортогональной проекции с заданным размером CUBE с левой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -2261,15 +2261,15 @@
   math\linear\cglm\ortho_default_s_lh_no(aspect := input_aspect; size := input_size; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_lh_no.h:151](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_no.h#L151) · [ortho_lh_no.h:162](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_no.h#L162)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ee0b53723ba8be75).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ee0b53723ba8be75).
 
 - [`math\linear\ortho_default_s_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27066)
 
-  set up orthographic projection matrix with given CUBE size with a left-hand coordinate system and a clip-space of [0, 1].
+  настроить матрицу ортогональной проекции с заданным размером CUBE с левой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -2277,15 +2277,15 @@
   math\linear\cglm\ortho_default_s_lh_zo(aspect := input_aspect; size := input_size; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_lh_zo.h:146](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_zo.h#L146) · [ortho_lh_zo.h:156](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_zo.h#L156)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e36aa5ac0949e0f0).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e36aa5ac0949e0f0).
 
 - [`math\linear\ortho_default_s_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27075)
 
-  set up orthographic projection matrix with given CUBE size with a right-hand coordinate system and a clip-space of [-1, 1].
+  настроить матрицу ортогональной проекции с заданным размером CUBE с правой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -2293,15 +2293,15 @@
   math\linear\cglm\ortho_default_s_rh_no(aspect := input_aspect; size := input_size; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_rh_no.h:151](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_no.h#L151) · [ortho_rh_no.h:162](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_no.h#L162)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3942e680a2a82936).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3942e680a2a82936).
 
 - [`math\linear\ortho_default_s_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27084)
 
-  set up orthographic projection matrix with given CUBE size with a right-hand coordinate system and a clip-space with depth values from zero to one.
+  настроить матрицу ортогональной проекции заданного размера CUBE с правой системой координат и пространством отсечения со значениями глубины от нуля до единицы.
 
   **Форма вызова:**
 
@@ -2309,15 +2309,15 @@
   math\linear\cglm\ortho_default_s_rh_zo(aspect := input_aspect; size := input_size; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_rh_zo.h:149](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_zo.h#L149) · [ortho_rh_zo.h:160](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_zo.h#L160)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7865244db599d184).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7865244db599d184).
 
 - [`math\linear\ortho_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27594)
 
-  set up orthographic projection matrix with a left-hand coordinate system and a clip-space of [-1, 1].
+  настройте матрицу ортогональной проекции с левой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -2325,15 +2325,15 @@
   math\linear\cglm\ortho_lh_no(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_lh_no.h:35](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_no.h#L35) · [ortho_lh_no.h:50](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_no.h#L50)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d1e64bdacfd85349).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d1e64bdacfd85349).
 
 - [`math\linear\ortho_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27606)
 
-  set up orthographic projection matrix with a left-hand coordinate system and a clip-space of [0, 1].
+  настройте матрицу ортогональной проекции с левой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -2341,15 +2341,15 @@
   math\linear\cglm\ortho_lh_zo(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_lh_zo.h:35](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_zo.h#L35) · [ortho_lh_zo.h:49](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_zo.h#L49)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d20aa1234c0e7c36).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d20aa1234c0e7c36).
 
 - [`math\linear\ortho_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27618)
 
-  set up orthographic projection matrix with a right-hand coordinate system and a clip-space of [-1, 1].
+  настройте матрицу ортогональной проекции с правой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -2357,15 +2357,15 @@
   math\linear\cglm\ortho_rh_no(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_rh_no.h:35](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_no.h#L35) · [ortho_rh_no.h:50](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_no.h#L50)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_63e8c639f9c78759).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_63e8c639f9c78759).
 
 - [`math\linear\ortho_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27630)
 
-  set up orthographic projection matrix with a right-hand coordinate system and a clip-space of [0, 1].
+  настройте матрицу ортогональной проекции с правой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -2373,11 +2373,11 @@
   math\linear\cglm\ortho_rh_zo(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_rh_zo.h:35](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_zo.h#L35) · [ortho_rh_zo.h:49](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_zo.h#L49)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1c1d03ef3b0252b2).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1c1d03ef3b0252b2).
 
 - [`math\linear\glmc_ortho`](../../docs/core_catalog/bindings/math.lm2#L27526)
 
@@ -2387,11 +2387,11 @@
   math\linear\cglm\glmc_ortho(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L25)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5661efce0a541f12).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5661efce0a541f12).
 
 - [`math\linear\glmc_ortho_aabb`](../../docs/core_catalog/bindings/math.lm2#L18452)
 
@@ -2401,11 +2401,11 @@
   math\linear\cglm\glmc_ortho_aabb(box := input_box; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:32](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L32)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_99fa5debef67fb7d).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_99fa5debef67fb7d).
 
 - [`math\linear\glmc_ortho_aabb_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18458)
 
@@ -2415,11 +2415,11 @@
   math\linear\cglm\glmc_ortho_aabb_lh_no(box := input_box; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_lh_no.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_no.h#L25)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_10e0b028afc7c95f).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_10e0b028afc7c95f).
 
 - [`math\linear\glmc_ortho_aabb_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18464)
 
@@ -2429,11 +2429,11 @@
   math\linear\cglm\glmc_ortho_aabb_lh_zo(box := input_box; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_lh_zo.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_zo.h#L25)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0de83c181141776d).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0de83c181141776d).
 
 - [`math\linear\glmc_ortho_aabb_p`](../../docs/core_catalog/bindings/math.lm2#L18614)
 
@@ -2443,11 +2443,11 @@
   math\linear\cglm\glmc_ortho_aabb_p(box := input_box; padding := input_padding; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:36](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L36)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0a4031173da9ebb4).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0a4031173da9ebb4).
 
 - [`math\linear\glmc_ortho_aabb_p_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18621)
 
@@ -2457,11 +2457,11 @@
   math\linear\cglm\glmc_ortho_aabb_p_lh_no(box := input_box; padding := input_padding; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_lh_no.h:29](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_no.h#L29)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_46f7dd0b8921425b).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_46f7dd0b8921425b).
 
 - [`math\linear\glmc_ortho_aabb_p_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18628)
 
@@ -2471,11 +2471,11 @@
   math\linear\cglm\glmc_ortho_aabb_p_lh_zo(box := input_box; padding := input_padding; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_lh_zo.h:29](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_zo.h#L29)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_76eca5cd1f2fc542).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_76eca5cd1f2fc542).
 
 - [`math\linear\glmc_ortho_aabb_p_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18635)
 
@@ -2485,11 +2485,11 @@
   math\linear\cglm\glmc_ortho_aabb_p_rh_no(box := input_box; padding := input_padding; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_rh_no.h:29](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_no.h#L29)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_848377dbb7783d7d).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_848377dbb7783d7d).
 
 - [`math\linear\glmc_ortho_aabb_p_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18642)
 
@@ -2499,11 +2499,11 @@
   math\linear\cglm\glmc_ortho_aabb_p_rh_zo(box := input_box; padding := input_padding; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_rh_zo.h:29](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_zo.h#L29)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e5d1c41b4bc51b16).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e5d1c41b4bc51b16).
 
 - [`math\linear\glmc_ortho_aabb_pz`](../../docs/core_catalog/bindings/math.lm2#L18649)
 
@@ -2513,11 +2513,11 @@
   math\linear\cglm\glmc_ortho_aabb_pz(box := input_box; padding := input_padding; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:40](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L40)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e9895cedc6e4a39b).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e9895cedc6e4a39b).
 
 - [`math\linear\glmc_ortho_aabb_pz_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18656)
 
@@ -2527,11 +2527,11 @@
   math\linear\cglm\glmc_ortho_aabb_pz_lh_no(box := input_box; padding := input_padding; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_lh_no.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_no.h#L33)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8859388d32f78d58).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8859388d32f78d58).
 
 - [`math\linear\glmc_ortho_aabb_pz_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18663)
 
@@ -2541,11 +2541,11 @@
   math\linear\cglm\glmc_ortho_aabb_pz_lh_zo(box := input_box; padding := input_padding; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_lh_zo.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_zo.h#L33)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d871ae2ba476223c).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d871ae2ba476223c).
 
 - [`math\linear\glmc_ortho_aabb_pz_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18670)
 
@@ -2555,11 +2555,11 @@
   math\linear\cglm\glmc_ortho_aabb_pz_rh_no(box := input_box; padding := input_padding; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_rh_no.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_no.h#L33)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6fb27d5fd368371a).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6fb27d5fd368371a).
 
 - [`math\linear\glmc_ortho_aabb_pz_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18677)
 
@@ -2569,11 +2569,11 @@
   math\linear\cglm\glmc_ortho_aabb_pz_rh_zo(box := input_box; padding := input_padding; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_rh_zo.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_zo.h#L33)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d6effd72bdbdc149).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d6effd72bdbdc149).
 
 - [`math\linear\glmc_ortho_aabb_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18470)
 
@@ -2583,11 +2583,11 @@
   math\linear\cglm\glmc_ortho_aabb_rh_no(box := input_box; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_rh_no.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_no.h#L25)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0aa1247ddbac458f).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0aa1247ddbac458f).
 
 - [`math\linear\glmc_ortho_aabb_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18476)
 
@@ -2597,11 +2597,11 @@
   math\linear\cglm\glmc_ortho_aabb_rh_zo(box := input_box; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_rh_zo.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_zo.h#L25)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_155349e974cc0eb6).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_155349e974cc0eb6).
 
 - [`math\linear\glmc_ortho_default`](../../docs/core_catalog/bindings/math.lm2#L26559)
 
@@ -2611,11 +2611,11 @@
   math\linear\cglm\glmc_ortho_default(aspect := input_aspect; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:44](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L44)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a0e21b9a85d921a6).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a0e21b9a85d921a6).
 
 - [`math\linear\glmc_ortho_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L26565)
 
@@ -2625,11 +2625,11 @@
   math\linear\cglm\glmc_ortho_default_lh_no(aspect := input_aspect; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_lh_no.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_no.h#L37)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fba5ab4663cc4efb).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_fba5ab4663cc4efb).
 
 - [`math\linear\glmc_ortho_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26571)
 
@@ -2639,11 +2639,11 @@
   math\linear\cglm\glmc_ortho_default_lh_zo(aspect := input_aspect; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_lh_zo.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_zo.h#L37)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d031319db660fdfe).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d031319db660fdfe).
 
 - [`math\linear\glmc_ortho_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26577)
 
@@ -2653,11 +2653,11 @@
   math\linear\cglm\glmc_ortho_default_rh_no(aspect := input_aspect; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_rh_no.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_no.h#L37)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6a1a1ca4d0b3fef3).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6a1a1ca4d0b3fef3).
 
 - [`math\linear\glmc_ortho_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26583)
 
@@ -2667,11 +2667,11 @@
   math\linear\cglm\glmc_ortho_default_rh_zo(aspect := input_aspect; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_rh_zo.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_zo.h#L37)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_58b9c77814fbbfd9).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_58b9c77814fbbfd9).
 
 - [`math\linear\glmc_ortho_default_s`](../../docs/core_catalog/bindings/math.lm2#L27012)
 
@@ -2681,11 +2681,11 @@
   math\linear\cglm\glmc_ortho_default_s(aspect := input_aspect; size := input_size; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L48)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5a3fc657ece46677).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5a3fc657ece46677).
 
 - [`math\linear\glmc_ortho_default_s_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27019)
 
@@ -2695,11 +2695,11 @@
   math\linear\cglm\glmc_ortho_default_s_lh_no(aspect := input_aspect; size := input_size; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_lh_no.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_no.h#L41)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7ff6e62a7d268c0b).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7ff6e62a7d268c0b).
 
 - [`math\linear\glmc_ortho_default_s_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27026)
 
@@ -2709,11 +2709,11 @@
   math\linear\cglm\glmc_ortho_default_s_lh_zo(aspect := input_aspect; size := input_size; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_lh_zo.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_zo.h#L41)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c45bc05c0b5f5ee8).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c45bc05c0b5f5ee8).
 
 - [`math\linear\glmc_ortho_default_s_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27033)
 
@@ -2723,11 +2723,11 @@
   math\linear\cglm\glmc_ortho_default_s_rh_no(aspect := input_aspect; size := input_size; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_rh_no.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_no.h#L41)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0b02f84a54d9389a).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0b02f84a54d9389a).
 
 - [`math\linear\glmc_ortho_default_s_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27040)
 
@@ -2737,11 +2737,11 @@
   math\linear\cglm\glmc_ortho_default_s_rh_zo(aspect := input_aspect; size := input_size; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_rh_zo.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_zo.h#L41)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c1eec311aef6ee01).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c1eec311aef6ee01).
 
 - [`math\linear\glmc_ortho_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27537)
 
@@ -2751,11 +2751,11 @@
   math\linear\cglm\glmc_ortho_lh_no(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_lh_no.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_no.h#L18)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5cadf38f3ab236f2).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5cadf38f3ab236f2).
 
 - [`math\linear\glmc_ortho_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27548)
 
@@ -2765,11 +2765,11 @@
   math\linear\cglm\glmc_ortho_lh_zo(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_lh_zo.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_zo.h#L18)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f829ca7f5194739d).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f829ca7f5194739d).
 
 - [`math\linear\glmc_ortho_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27559)
 
@@ -2779,11 +2779,11 @@
   math\linear\cglm\glmc_ortho_rh_no(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_rh_no.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_no.h#L18)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4fc2c14391ee74ba).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4fc2c14391ee74ba).
 
 - [`math\linear\glmc_ortho_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27570)
 
@@ -2793,11 +2793,11 @@
   math\linear\cglm\glmc_ortho_rh_zo(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ortho_rh_zo.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_zo.h#L18)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9bf4fd96372c3436).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9bf4fd96372c3436).
 
 <a id="family-decompose"></a>
 ### Параметры готового преобразования
@@ -2810,7 +2810,7 @@
 
 - [`math\linear\persp_aspect`](../../docs/core_catalog/bindings/math.lm2#L11033)
 
-  returns aspect ratio of perspective projection
+  возвращает соотношение сторон перспективной проекции
 
   **Форма вызова:**
 
@@ -2818,15 +2818,15 @@
   math\linear\cglm\persp_aspect(proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp.h#L37) · [persp.h:44](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp.h#L44)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0369d40ebb0d315e).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0369d40ebb0d315e).
 
 - [`math\linear\persp_aspect_lh_no`](../../docs/core_catalog/bindings/math.lm2#L11039)
 
-  returns aspect ratio of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1].
+  возвращает соотношение сторон перспективной проекции с левой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -2834,15 +2834,15 @@
   math\linear\cglm\persp_aspect_lh_no(proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:430](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L430) · [persp_lh_no.h:438](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L438)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_485817b3aa1cd6b7).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_485817b3aa1cd6b7).
 
 - [`math\linear\persp_aspect_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L11045)
 
-  returns aspect ratio of perspective projection with a left-hand coordinate system and a clip-space of [0, 1].
+  возвращает соотношение сторон перспективной проекции с левой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -2850,15 +2850,15 @@
   math\linear\cglm\persp_aspect_lh_zo(proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:423](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L423) · [persp_lh_zo.h:431](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L431)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_210cfbe50f1085d0).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_210cfbe50f1085d0).
 
 - [`math\linear\persp_aspect_rh_no`](../../docs/core_catalog/bindings/math.lm2#L11051)
 
-  returns aspect ratio of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1].
+  возвращает соотношение сторон перспективной проекции с правой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -2866,15 +2866,15 @@
   math\linear\cglm\persp_aspect_rh_no(proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:430](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L430) · [persp_rh_no.h:438](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L438)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4f48a03e3a691572).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4f48a03e3a691572).
 
 - [`math\linear\persp_aspect_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L11057)
 
-  returns aspect ratio of perspective projection with a right-hand coordinate system and a clip-space of [0, 1].
+  возвращает соотношение сторон перспективной проекции с правой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -2882,15 +2882,15 @@
   math\linear\cglm\persp_aspect_rh_zo(proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:425](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L425) · [persp_rh_zo.h:433](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L433)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_85224c115c413598).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_85224c115c413598).
 
 - [`math\linear\persp_decomp`](../../docs/core_catalog/bindings/math.lm2#L20546)
 
-  decomposes frustum values of perspective projection.
+  разлагает усеченные значения перспективной проекции.
 
   **Форма вызова:**
 
@@ -2898,15 +2898,15 @@
   math\linear\cglm\persp_decomp(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ; top := input_top; bottom := input_bottom; left := input_left; right := input_right)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:450](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L450) · [cam.h:463](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L463)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_375428a1a55411f3).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_375428a1a55411f3).
 
 - [`math\linear\persp_decomp_far`](../../docs/core_catalog/bindings/math.lm2#L20368)
 
-  decomposes far value of perspective projection.
+  разлагает далеко значение перспективной проекции.
 
   **Форма вызова:**
 
@@ -2914,15 +2914,15 @@
   math\linear\cglm\persp_decomp_far(proj := input_proj; farZ := input_farZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:569](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L569) · [cam.h:577](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L577)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fd28a26fb552c99c).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_fd28a26fb552c99c).
 
 - [`math\linear\persp_decomp_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20375)
 
-  decomposes far value of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1].
+  разлагает дальнее значение перспективной проекции с левой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -2930,15 +2930,15 @@
   math\linear\cglm\persp_decomp_far_lh_no(proj := input_proj; farZ := input_farZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:362](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L362) · [persp_lh_no.h:372](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L372)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_809bb97a291834de).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_809bb97a291834de).
 
 - [`math\linear\persp_decomp_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20383)
 
-  decomposes far value of perspective projection with angle values with a left-hand coordinate system and a clip-space of [0, 1].
+  разлагает дальнее значение перспективной проекции на значения углов с левой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -2946,15 +2946,15 @@
   math\linear\cglm\persp_decomp_far_lh_zo(proj := input_proj; farZ := input_farZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:355](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L355) · [persp_lh_zo.h:365](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L365)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2ced23dc5159e2ec).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2ced23dc5159e2ec).
 
 - [`math\linear\persp_decomp_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20390)
 
-  decomposes far value of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1].
+  разлагает дальнее значение перспективной проекции с правой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -2962,15 +2962,15 @@
   math\linear\cglm\persp_decomp_far_rh_no(proj := input_proj; farZ := input_farZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:362](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L362) · [persp_rh_no.h:372](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L372)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_742becf391f2261a).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_742becf391f2261a).
 
 - [`math\linear\persp_decomp_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20398)
 
-  decomposes far value of perspective projection with angle values with a right-hand coordinate system and a clip-space of [0, 1].
+  разлагает дальнее значение перспективной проекции на значения углов с правой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -2978,15 +2978,15 @@
   math\linear\cglm\persp_decomp_far_rh_zo(proj := input_proj; farZ := input_farZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:357](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L357) · [persp_rh_zo.h:367](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L367)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5b582a6b3686268c).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5b582a6b3686268c).
 
 - [`math\linear\persp_decomp_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20559)
 
-  decomposes frustum values of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1].
+  разлагает значения усеченной пирамиды перспективной проекции с левой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -2994,15 +2994,15 @@
   math\linear\cglm\persp_decomp_lh_no(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ; top := input_top; bottom := input_bottom; left := input_left; right := input_right)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:227](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L227) · [persp_lh_no.h:242](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L242)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ac9cd5869eb054e3).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ac9cd5869eb054e3).
 
 - [`math\linear\persp_decomp_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20572)
 
-  decomposes frustum values of perspective projection with angle values with a left-hand coordinate system and a clip-space of [0, 1].
+  разлагает значения усеченной пирамиды перспективной проекции на значения углов с левой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -3010,15 +3010,15 @@
   math\linear\cglm\persp_decomp_lh_zo(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ; top := input_top; bottom := input_bottom; left := input_left; right := input_right)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:224](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L224) · [persp_lh_zo.h:239](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L239)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9f44a5b57f8ee4c8).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9f44a5b57f8ee4c8).
 
 - [`math\linear\persp_decomp_near`](../../docs/core_catalog/bindings/math.lm2#L20439)
 
-  decomposes near value of perspective projection.
+  разлагается вблизи значения перспективной проекции.
 
   **Форма вызова:**
 
@@ -3026,15 +3026,15 @@
   math\linear\cglm\persp_decomp_near(proj := input_proj; nearZ := input_nearZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:589](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L589) · [cam.h:597](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L597)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8920397baa7eca7d).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8920397baa7eca7d).
 
 - [`math\linear\persp_decomp_near_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20446)
 
-  decomposes near value of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1].
+  разлагает близкое значение перспективной проекции с левой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -3042,15 +3042,15 @@
   math\linear\cglm\persp_decomp_near_lh_no(proj := input_proj; nearZ := input_nearZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:376](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L376) · [persp_lh_no.h:386](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L386)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_76989286f05c7ca7).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_76989286f05c7ca7).
 
 - [`math\linear\persp_decomp_near_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20454)
 
-  decomposes near value of perspective projection with angle values with a left-hand coordinate system and a clip-space of [0, 1].
+  разлагает ближайшее значение перспективной проекции на значения углов с левой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -3058,15 +3058,15 @@
   math\linear\cglm\persp_decomp_near_lh_zo(proj := input_proj; nearZ := input_nearZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:369](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L369) · [persp_lh_zo.h:379](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L379)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_922e119386ef4fad).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_922e119386ef4fad).
 
 - [`math\linear\persp_decomp_near_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20461)
 
-  decomposes near value of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1].
+  разлагает близкое значение перспективной проекции с правой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -3074,15 +3074,15 @@
   math\linear\cglm\persp_decomp_near_rh_no(proj := input_proj; nearZ := input_nearZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:376](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L376) · [persp_rh_no.h:386](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L386)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bf8030afa76202cf).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_bf8030afa76202cf).
 
 - [`math\linear\persp_decomp_near_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20469)
 
-  decomposes near value of perspective projection with angle values with a right-hand coordinate system and a clip-space of [0, 1].
+  разлагает ближайшее значение перспективной проекции на значения углов с правой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -3090,15 +3090,15 @@
   math\linear\cglm\persp_decomp_near_rh_zo(proj := input_proj; nearZ := input_nearZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:371](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L371) · [persp_rh_zo.h:381](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L381)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5187fb000d2bb2c4).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5187fb000d2bb2c4).
 
 - [`math\linear\persp_decomp_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20585)
 
-  decomposes frustum values of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1].
+  разлагает значения усеченной пирамиды перспективной проекции с правой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -3106,15 +3106,15 @@
   math\linear\cglm\persp_decomp_rh_no(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ; top := input_top; bottom := input_bottom; left := input_left; right := input_right)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:227](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L227) · [persp_rh_no.h:242](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L242)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7ee70d3c6c1ac3e9).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7ee70d3c6c1ac3e9).
 
 - [`math\linear\persp_decomp_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20598)
 
-  decomposes frustum values of perspective projection with angle values with a right-hand coordinate system and a clip-space of [0, 1].
+  разлагает значения усеченной пирамиды перспективной проекции на значения углов с правой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -3122,15 +3122,15 @@
   math\linear\cglm\persp_decomp_rh_zo(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ; top := input_top; bottom := input_bottom; left := input_left; right := input_right)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:224](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L224) · [persp_rh_zo.h:239](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L239)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_62951facf50a1a72).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_62951facf50a1a72).
 
 - [`math\linear\persp_decomp_x`](../../docs/core_catalog/bindings/math.lm2#L20647)
 
-  decomposes left and right values of perspective projection. x stands for x axis (left / right axis)
+  разлагает левые и правые значения перспективной проекции. x означает ось x (левая/правая ось)
 
   **Форма вызова:**
 
@@ -3138,15 +3138,15 @@
   math\linear\cglm\persp_decomp_x(proj := input_proj; left := input_left; right := input_right)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:499](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L499) · [cam.h:509](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L509)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f59c698f52d76d37).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f59c698f52d76d37).
 
 - [`math\linear\persp_decomp_x_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20656)
 
-  decomposes left and right values of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1]. x stands for x axis (left / right axis)
+  разлагает левые и правые значения перспективной проекции с помощью левой системы координат и пространства отсечения [-1, 1]. x означает ось x (левая/правая ось)
 
   **Форма вызова:**
 
@@ -3154,15 +3154,15 @@
   math\linear\cglm\persp_decomp_x_lh_no(proj := input_proj; left := input_left; right := input_right)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:286](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L286) · [persp_lh_no.h:298](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L298)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d74dff2aca5b2223).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d74dff2aca5b2223).
 
 - [`math\linear\persp_decomp_x_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20664)
 
-  decomposes left and right values of perspective projection (ZO). x stands for x axis (left / right axis)
+  разлагает левые и правые значения перспективной проекции (ZO). x означает ось x (левая/правая ось)
 
   **Форма вызова:**
 
@@ -3170,15 +3170,15 @@
   math\linear\cglm\persp_decomp_x_lh_zo(proj := input_proj; left := input_left; right := input_right)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:283](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L283) · [persp_lh_zo.h:293](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L293)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8f9728b1acac1658).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8f9728b1acac1658).
 
 - [`math\linear\persp_decomp_x_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20673)
 
-  decomposes left and right values of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1]. x stands for x axis (left / right axis)
+  разлагает левые и правые значения перспективной проекции с помощью правой системы координат и пространства отсечения [-1, 1]. x означает ось x (левая/правая ось)
 
   **Форма вызова:**
 
@@ -3186,15 +3186,15 @@
   math\linear\cglm\persp_decomp_x_rh_no(proj := input_proj; left := input_left; right := input_right)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:286](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L286) · [persp_rh_no.h:298](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L298)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b69424bfd742bcdb).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b69424bfd742bcdb).
 
 - [`math\linear\persp_decomp_x_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20681)
 
-  decomposes left and right values of perspective projection (ZO). x stands for x axis (left / right axis)
+  разлагает левые и правые значения перспективной проекции (ZO). x означает ось x (левая/правая ось)
 
   **Форма вызова:**
 
@@ -3202,15 +3202,15 @@
   math\linear\cglm\persp_decomp_x_rh_zo(proj := input_proj; left := input_left; right := input_right)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:283](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L283) · [persp_rh_zo.h:293](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L293)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e40fa2e0a4374f6f).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e40fa2e0a4374f6f).
 
 - [`math\linear\persp_decomp_y`](../../docs/core_catalog/bindings/math.lm2#L20813)
 
-  decomposes top and bottom values of perspective projection. y stands for y axis (top / bottom axis)
+  разлагает верхние и нижние значения перспективной проекции. y означает ось y (верхняя/нижняя ось)
 
   **Форма вызова:**
 
@@ -3218,15 +3218,15 @@
   math\linear\cglm\persp_decomp_y(proj := input_proj; top := input_top; bottom := input_bottom)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:523](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L523) · [cam.h:533](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L533)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1b053727468b81b9).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1b053727468b81b9).
 
 - [`math\linear\persp_decomp_y_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20822)
 
-  decomposes top and bottom values of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1]. y stands for y axis (top / bottom axis)
+  разлагает верхние и нижние значения перспективной проекции с использованием левой системы координат и пространства отсечения [-1, 1]. y обозначает ось y (верхняя/нижняя ось)
 
   **Форма вызова:**
 
@@ -3234,15 +3234,15 @@
   math\linear\cglm\persp_decomp_y_lh_no(proj := input_proj; top := input_top; bottom := input_bottom)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:312](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L312) · [persp_lh_no.h:324](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L324)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5a26a4420a5d79d8).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5a26a4420a5d79d8).
 
 - [`math\linear\persp_decomp_y_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20831)
 
-  decomposes top and bottom values of perspective projection with angle values with a left-hand coordinate system and a clip-space of [0, 1]. y stands for y axis (top / bottom axis)
+  разлагает верхние и нижние значения перспективной проекции на значения углов с левой системой координат и пространством отсечения [0, 1]. y означает ось y (верхняя/нижняя ось)
 
   **Форма вызова:**
 
@@ -3250,15 +3250,15 @@
   math\linear\cglm\persp_decomp_y_lh_zo(proj := input_proj; top := input_top; bottom := input_bottom)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:306](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L306) · [persp_lh_zo.h:318](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L318)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2264562e13001527).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2264562e13001527).
 
 - [`math\linear\persp_decomp_y_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20840)
 
-  decomposes top and bottom values of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1]. y stands for y axis (top / bottom axis)
+  разлагает верхние и нижние значения перспективной проекции с помощью правой системы координат и пространства отсечения [-1, 1]. y обозначает ось y (верхняя/нижняя ось)
 
   **Форма вызова:**
 
@@ -3266,15 +3266,15 @@
   math\linear\cglm\persp_decomp_y_rh_no(proj := input_proj; top := input_top; bottom := input_bottom)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:312](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L312) · [persp_rh_no.h:324](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L324)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0b79daab582a304d).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0b79daab582a304d).
 
 - [`math\linear\persp_decomp_y_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20849)
 
-  decomposes top and bottom values of perspective projection with angle values with a right-hand coordinate system and a clip-space of [0, 1]. y stands for y axis (top / bottom axis)
+  разлагает верхние и нижние значения перспективной проекции на значения углов с правой системой координат и пространством отсечения [0, 1]. y означает ось y (верхняя/нижняя ось)
 
   **Форма вызова:**
 
@@ -3282,15 +3282,15 @@
   math\linear\cglm\persp_decomp_y_rh_zo(proj := input_proj; top := input_top; bottom := input_bottom)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:307](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L307) · [persp_rh_zo.h:319](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L319)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2e6c05be71ac3a5c).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2e6c05be71ac3a5c).
 
 - [`math\linear\persp_decomp_z`](../../docs/core_catalog/bindings/math.lm2#L20729)
 
-  decomposes near and far values of perspective projection. z stands for z axis (near / far axis)
+  разлагает ближние и дальние значения перспективной проекции. z означает ось z (ближняя/дальняя ось)
 
   **Форма вызова:**
 
@@ -3298,15 +3298,15 @@
   math\linear\cglm\persp_decomp_z(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:547](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L547) · [cam.h:557](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L557)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_01f4877c4b967757).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_01f4877c4b967757).
 
 - [`math\linear\persp_decomp_z_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20738)
 
-  decomposes near and far values of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1]. z stands for z axis (near / far axis)
+  разлагает ближние и дальние значения перспективной проекции с левой системой координат и пространством отсечения [-1, 1]. z обозначает ось z (ближняя/дальняя ось)
 
   **Форма вызова:**
 
@@ -3314,15 +3314,15 @@
   math\linear\cglm\persp_decomp_z_lh_no(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:338](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L338) · [persp_lh_no.h:350](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L350)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3ba10b23158103b9).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3ba10b23158103b9).
 
 - [`math\linear\persp_decomp_z_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20747)
 
-  decomposes near and far values of perspective projection with angle values with a left-hand coordinate system and a clip-space of [0, 1]. z stands for z axis (near / far axis)
+  разлагает ближние и дальние значения перспективной проекции на значения углов с левой системой координат и пространством отсечения [0, 1]. z обозначает ось z (ближняя/дальняя ось)
 
   **Форма вызова:**
 
@@ -3330,15 +3330,15 @@
   math\linear\cglm\persp_decomp_z_lh_zo(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:331](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L331) · [persp_lh_zo.h:343](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L343)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7b964ce83fafe020).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7b964ce83fafe020).
 
 - [`math\linear\persp_decomp_z_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20756)
 
-  decomposes near and far values of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1]. z stands for z axis (near / far axis)
+  разлагает ближние и дальние значения перспективной проекции с правой системой координат и пространством отсечения [-1, 1]. z обозначает ось z (ближняя/дальняя ось)
 
   **Форма вызова:**
 
@@ -3346,15 +3346,15 @@
   math\linear\cglm\persp_decomp_z_rh_no(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:338](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L338) · [persp_rh_no.h:350](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L350)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2bc57f4d11723206).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2bc57f4d11723206).
 
 - [`math\linear\persp_decomp_z_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20765)
 
-  decomposes near and far values of perspective projection with angle values with a right-hand coordinate system and a clip-space of [0, 1]. z stands for z axis (near / far axis)
+  разлагает ближние и дальние значения перспективной проекции на значения углов с правой системой координат и пространством отсечения [0, 1]. z обозначает ось z (ближняя/дальняя ось)
 
   **Форма вызова:**
 
@@ -3362,15 +3362,15 @@
   math\linear\cglm\persp_decomp_z_rh_zo(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:333](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L333) · [persp_rh_zo.h:345](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L345)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_073ccc7a9c527c90).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_073ccc7a9c527c90).
 
 - [`math\linear\persp_decompv`](../../docs/core_catalog/bindings/math.lm2#L20294)
 
-  decomposes frustum values of perspective projection. this makes easy to get all values at once
+  разлагает усеченные значения перспективной проекции. это позволяет легко получить все значения одновременно
 
   **Форма вызова:**
 
@@ -3378,15 +3378,15 @@
   math\linear\cglm\persp_decompv(proj := input_proj; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:478](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L478) · [cam.h:487](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L487)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5492bf7b5717afdd).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5492bf7b5717afdd).
 
 - [`math\linear\persp_decompv_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20302)
 
-  decomposes frustum values of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1]. this makes easy to get all values at once
+  разлагает значения усеченной пирамиды перспективной проекции с помощью левой системы координат и пространства отсечения [-1, 1]. , это позволяет легко получить все значения одновременно
 
   **Форма вызова:**
 
@@ -3394,15 +3394,15 @@
   math\linear\cglm\persp_decompv_lh_no(proj := input_proj; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:270](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L270) · [persp_lh_no.h:281](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L281)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2ae1dcc7e21b95ad).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2ae1dcc7e21b95ad).
 
 - [`math\linear\persp_decompv_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20310)
 
-  decomposes frustum values of perspective projection with angle values with a left-hand coordinate system and a clip-space of [0, 1]. this makes easy to get all values at once
+  разлагает значения усеченной пирамиды перспективной проекции на значения углов с левой системой координат и пространством отсечения [0, 1]. , это позволяет легко получить все значения одновременно
 
   **Форма вызова:**
 
@@ -3410,15 +3410,15 @@
   math\linear\cglm\persp_decompv_lh_zo(proj := input_proj; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:267](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L267) · [persp_lh_zo.h:278](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L278)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_398ae00b3a4633a8).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_398ae00b3a4633a8).
 
 - [`math\linear\persp_decompv_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20318)
 
-  decomposes frustum values of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1]. this makes easy to get all values at once
+  разлагает значения усеченной пирамиды перспективной проекции с помощью правой системы координат и пространства отсечения [-1, 1]. , это позволяет легко получить все значения одновременно
 
   **Форма вызова:**
 
@@ -3426,15 +3426,15 @@
   math\linear\cglm\persp_decompv_rh_no(proj := input_proj; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:270](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L270) · [persp_rh_no.h:281](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L281)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_eeabcc36ea8c5b8a).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_eeabcc36ea8c5b8a).
 
 - [`math\linear\persp_decompv_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20326)
 
-  decomposes frustum values of perspective projection with angle values with a right-hand coordinate system and a clip-space of [0, 1]. this makes easy to get all values at once
+  разлагает значения усеченной пирамиды перспективной проекции на значения углов с правой системой координат и пространством отсечения [0, 1]. , это позволяет легко получить все значения одновременно
 
   **Форма вызова:**
 
@@ -3442,15 +3442,15 @@
   math\linear\cglm\persp_decompv_rh_zo(proj := input_proj; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:267](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L267) · [persp_rh_zo.h:278](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L278)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_99f1ee088b44d589).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_99f1ee088b44d589).
 
 - [`math\linear\persp_fovy`](../../docs/core_catalog/bindings/math.lm2#L11063)
 
-  returns field of view angle along the Y-axis (in radians)
+  возвращает угол field зрения по оси Y (в радианах)
 
   **Форма вызова:**
 
@@ -3458,15 +3458,15 @@
   math\linear\cglm\persp_fovy(proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp.h:23](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp.h#L23) · [persp.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp.h#L33)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8f24841ef5aaf1b9).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8f24841ef5aaf1b9).
 
 - [`math\linear\persp_fovy_lh_no`](../../docs/core_catalog/bindings/math.lm2#L11070)
 
-  returns field of view angle along the Y-axis (in radians) with a left-hand coordinate system and a clip-space of [-1, 1].
+  возвращает угол field зрения по оси Y (в радианах) с левой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -3474,15 +3474,15 @@
   math\linear\cglm\persp_fovy_lh_no(proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:415](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L415) · [persp_lh_no.h:426](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L426)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_386d98dda3b42c53).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_386d98dda3b42c53).
 
 - [`math\linear\persp_fovy_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L11077)
 
-  returns field of view angle along the Y-axis (in radians) with a left-hand coordinate system and a clip-space of [0, 1].
+  возвращает угол field зрения по оси Y (в радианах) с левой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -3490,15 +3490,15 @@
   math\linear\cglm\persp_fovy_lh_zo(proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:408](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L408) · [persp_lh_zo.h:419](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L419)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f2d24c4abe3000bf).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f2d24c4abe3000bf).
 
 - [`math\linear\persp_fovy_rh_no`](../../docs/core_catalog/bindings/math.lm2#L11084)
 
-  returns field of view angle along the Y-axis (in radians) with a right-hand coordinate system and a clip-space of [-1, 1].
+  возвращает угол field зрения по оси Y (в радианах) с правой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -3506,15 +3506,15 @@
   math\linear\cglm\persp_fovy_rh_no(proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:415](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L415) · [persp_rh_no.h:426](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L426)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b6c328f50e3318fa).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b6c328f50e3318fa).
 
 - [`math\linear\persp_fovy_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L11091)
 
-  returns field of view angle along the Y-axis (in radians) with a right-hand coordinate system and a clip-space of [0, 1].
+  возвращает угол field зрения по оси Y (в радианах) с правой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -3522,15 +3522,15 @@
   math\linear\cglm\persp_fovy_rh_zo(proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:410](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L410) · [persp_rh_zo.h:421](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L421)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_74f34930d9aae3f3).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_74f34930d9aae3f3).
 
 - [`math\linear\persp_sizes`](../../docs/core_catalog/bindings/math.lm2#L21762)
 
-  returns sizes of near and far planes of perspective projection
+  возвращает размеры ближней и дальней плоскостей перспективной проекции
 
   **Форма вызова:**
 
@@ -3538,15 +3538,15 @@
   math\linear\cglm\persp_sizes(proj := input_proj; fovy := input_fovy; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:609](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L609) · [cam.h:618](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L618)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c714d345ca6470db).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c714d345ca6470db).
 
 - [`math\linear\persp_sizes_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21771)
 
-  returns sizes of near and far planes of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1].
+  возвращает размеры ближней и дальней плоскостей перспективной проекции с левой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -3554,15 +3554,15 @@
   math\linear\cglm\persp_sizes_lh_no(proj := input_proj; fovy := input_fovy; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:390](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L390) · [persp_lh_no.h:401](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_no.h#L401)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c6632b28d3138d4b).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c6632b28d3138d4b).
 
 - [`math\linear\persp_sizes_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21780)
 
-  returns sizes of near and far planes of perspective projection with a left-hand coordinate system and a clip-space of [0, 1].
+  возвращает размеры ближней и дальней плоскостей перспективной проекции с левой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -3570,15 +3570,15 @@
   math\linear\cglm\persp_sizes_lh_zo(proj := input_proj; fovy := input_fovy; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:383](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L383) · [persp_lh_zo.h:394](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L394)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_85b979a5cdb27c17).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_85b979a5cdb27c17).
 
 - [`math\linear\persp_sizes_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21789)
 
-  returns sizes of near and far planes of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1].
+  возвращает размеры ближней и дальней плоскостей перспективной проекции с правой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова:**
 
@@ -3586,15 +3586,15 @@
   math\linear\cglm\persp_sizes_rh_no(proj := input_proj; fovy := input_fovy; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:390](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L390) · [persp_rh_no.h:401](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L401)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c19e6f1dfbff8ca7).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c19e6f1dfbff8ca7).
 
 - [`math\linear\persp_sizes_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21798)
 
-  returns sizes of near and far planes of perspective projection with a right-hand coordinate system and a clip-space of [0, 1].
+  возвращает размеры ближней и дальней плоскостей перспективной проекции с правой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова:**
 
@@ -3602,11 +3602,11 @@
   math\linear\cglm\persp_sizes_rh_zo(proj := input_proj; fovy := input_fovy; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:385](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L385) · [persp_rh_zo.h:396](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_zo.h#L396)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e6c8e025850d8495).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e6c8e025850d8495).
 
 - [`math\linear\glmc_persp_aspect`](../../docs/core_catalog/bindings/math.lm2#L10982)
 
@@ -3616,11 +3616,11 @@
   math\linear\cglm\glmc_persp_aspect(proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:132](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L132)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aa7ad9cee9b78bcc).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_aa7ad9cee9b78bcc).
 
 - [`math\linear\glmc_persp_aspect_lh_no`](../../docs/core_catalog/bindings/math.lm2#L10987)
 
@@ -3630,11 +3630,11 @@
   math\linear\cglm\glmc_persp_aspect_lh_no(proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:86](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L86)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e5ca87aa9e75aca9).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e5ca87aa9e75aca9).
 
 - [`math\linear\glmc_persp_aspect_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L10992)
 
@@ -3644,11 +3644,11 @@
   math\linear\cglm\glmc_persp_aspect_lh_zo(proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:86](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L86)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ee80db376f5c22e6).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ee80db376f5c22e6).
 
 - [`math\linear\glmc_persp_aspect_rh_no`](../../docs/core_catalog/bindings/math.lm2#L10997)
 
@@ -3658,11 +3658,11 @@
   math\linear\cglm\glmc_persp_aspect_rh_no(proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:86](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L86)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_62ddf01de14f30e5).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_62ddf01de14f30e5).
 
 - [`math\linear\glmc_persp_aspect_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L11002)
 
@@ -3672,11 +3672,11 @@
   math\linear\cglm\glmc_persp_aspect_rh_zo(proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:86](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L86)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0f3d0dc8df28942f).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0f3d0dc8df28942f).
 
 - [`math\linear\glmc_persp_decomp`](../../docs/core_catalog/bindings/math.lm2#L20490)
 
@@ -3686,11 +3686,11 @@
   math\linear\cglm\glmc_persp_decomp(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ; top := input_top; bottom := input_bottom; left := input_left; right := input_right)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:88](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L88)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6cb8d53e5a06e3a6).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6cb8d53e5a06e3a6).
 
 - [`math\linear\glmc_persp_decomp_far`](../../docs/core_catalog/bindings/math.lm2#L20337)
 
@@ -3700,11 +3700,11 @@
   math\linear\cglm\glmc_persp_decomp_far(proj := input_proj; farZ := input_farZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:120](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L120)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b192a63460cdabe6).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b192a63460cdabe6).
 
 - [`math\linear\glmc_persp_decomp_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20343)
 
@@ -3714,11 +3714,11 @@
   math\linear\cglm\glmc_persp_decomp_far_lh_no(proj := input_proj; farZ := input_farZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L70)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2b2735501018fcfd).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2b2735501018fcfd).
 
 - [`math\linear\glmc_persp_decomp_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20349)
 
@@ -3728,11 +3728,11 @@
   math\linear\cglm\glmc_persp_decomp_far_lh_zo(proj := input_proj; farZ := input_farZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L70)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_af08a9f8fddc6822).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_af08a9f8fddc6822).
 
 - [`math\linear\glmc_persp_decomp_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20355)
 
@@ -3742,11 +3742,11 @@
   math\linear\cglm\glmc_persp_decomp_far_rh_no(proj := input_proj; farZ := input_farZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L70)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_87f2a9faa1c3b698).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_87f2a9faa1c3b698).
 
 - [`math\linear\glmc_persp_decomp_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20361)
 
@@ -3756,11 +3756,11 @@
   math\linear\cglm\glmc_persp_decomp_far_rh_zo(proj := input_proj; farZ := input_farZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L70)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ee943502e2167a17).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ee943502e2167a17).
 
 - [`math\linear\glmc_persp_decomp_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20501)
 
@@ -3770,11 +3770,11 @@
   math\linear\cglm\glmc_persp_decomp_lh_no(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ; top := input_top; bottom := input_bottom; left := input_left; right := input_right)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L41)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_58d785af761b6ee1).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_58d785af761b6ee1).
 
 - [`math\linear\glmc_persp_decomp_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20512)
 
@@ -3784,11 +3784,11 @@
   math\linear\cglm\glmc_persp_decomp_lh_zo(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ; top := input_top; bottom := input_bottom; left := input_left; right := input_right)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L41)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_58263120bfdcdeb9).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_58263120bfdcdeb9).
 
 - [`math\linear\glmc_persp_decomp_near`](../../docs/core_catalog/bindings/math.lm2#L20408)
 
@@ -3798,11 +3798,11 @@
   math\linear\cglm\glmc_persp_decomp_near(proj := input_proj; nearZ := input_nearZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:124](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L124)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_96f0ae5df0396c7e).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_96f0ae5df0396c7e).
 
 - [`math\linear\glmc_persp_decomp_near_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20414)
 
@@ -3812,11 +3812,11 @@
   math\linear\cglm\glmc_persp_decomp_near_lh_no(proj := input_proj; nearZ := input_nearZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:74](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L74)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6417a1a299655a5d).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6417a1a299655a5d).
 
 - [`math\linear\glmc_persp_decomp_near_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20420)
 
@@ -3826,11 +3826,11 @@
   math\linear\cglm\glmc_persp_decomp_near_lh_zo(proj := input_proj; nearZ := input_nearZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:74](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L74)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_797536470fae2a0e).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_797536470fae2a0e).
 
 - [`math\linear\glmc_persp_decomp_near_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20426)
 
@@ -3840,11 +3840,11 @@
   math\linear\cglm\glmc_persp_decomp_near_rh_no(proj := input_proj; nearZ := input_nearZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:74](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L74)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a07f1b5bb09b2f37).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a07f1b5bb09b2f37).
 
 - [`math\linear\glmc_persp_decomp_near_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20432)
 
@@ -3854,11 +3854,11 @@
   math\linear\cglm\glmc_persp_decomp_near_rh_zo(proj := input_proj; nearZ := input_nearZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:74](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L74)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9a6caad036a6391f).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9a6caad036a6391f).
 
 - [`math\linear\glmc_persp_decomp_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20523)
 
@@ -3868,11 +3868,11 @@
   math\linear\cglm\glmc_persp_decomp_rh_no(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ; top := input_top; bottom := input_bottom; left := input_left; right := input_right)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L41)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4d83be62c5e94f65).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4d83be62c5e94f65).
 
 - [`math\linear\glmc_persp_decomp_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20534)
 
@@ -3882,11 +3882,11 @@
   math\linear\cglm\glmc_persp_decomp_rh_zo(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ; top := input_top; bottom := input_bottom; left := input_left; right := input_right)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L41)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_33d8efaaba85e9a7).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_33d8efaaba85e9a7).
 
 - [`math\linear\glmc_persp_decomp_x`](../../docs/core_catalog/bindings/math.lm2#L20611)
 
@@ -3896,11 +3896,11 @@
   math\linear\cglm\glmc_persp_decomp_x(proj := input_proj; left := input_left; right := input_right)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:102](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L102)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d3d1aa3769bb286f).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d3d1aa3769bb286f).
 
 - [`math\linear\glmc_persp_decomp_x_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20618)
 
@@ -3910,11 +3910,11 @@
   math\linear\cglm\glmc_persp_decomp_x_lh_no(proj := input_proj; left := input_left; right := input_right)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:52](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L52)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_268cf4ae4a00572d).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_268cf4ae4a00572d).
 
 - [`math\linear\glmc_persp_decomp_x_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20625)
 
@@ -3924,11 +3924,11 @@
   math\linear\cglm\glmc_persp_decomp_x_lh_zo(proj := input_proj; left := input_left; right := input_right)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:52](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L52)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e2c25b736358b783).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e2c25b736358b783).
 
 - [`math\linear\glmc_persp_decomp_x_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20632)
 
@@ -3938,11 +3938,11 @@
   math\linear\cglm\glmc_persp_decomp_x_rh_no(proj := input_proj; left := input_left; right := input_right)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:52](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L52)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f4ea809623282189).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f4ea809623282189).
 
 - [`math\linear\glmc_persp_decomp_x_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20639)
 
@@ -3952,11 +3952,11 @@
   math\linear\cglm\glmc_persp_decomp_x_rh_zo(proj := input_proj; left := input_left; right := input_right)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:52](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L52)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cba00fcb1c58fada).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_cba00fcb1c58fada).
 
 - [`math\linear\glmc_persp_decomp_y`](../../docs/core_catalog/bindings/math.lm2#L20777)
 
@@ -3966,11 +3966,11 @@
   math\linear\cglm\glmc_persp_decomp_y(proj := input_proj; top := input_top; bottom := input_bottom)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:108](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L108)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_06f06110195b8425).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_06f06110195b8425).
 
 - [`math\linear\glmc_persp_decomp_y_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20784)
 
@@ -3980,11 +3980,11 @@
   math\linear\cglm\glmc_persp_decomp_y_lh_no(proj := input_proj; top := input_top; bottom := input_bottom)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L58)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9abdb0fa3b82985a).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9abdb0fa3b82985a).
 
 - [`math\linear\glmc_persp_decomp_y_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20791)
 
@@ -3994,11 +3994,11 @@
   math\linear\cglm\glmc_persp_decomp_y_lh_zo(proj := input_proj; top := input_top; bottom := input_bottom)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L58)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e8e05ab67a344204).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e8e05ab67a344204).
 
 - [`math\linear\glmc_persp_decomp_y_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20798)
 
@@ -4008,11 +4008,11 @@
   math\linear\cglm\glmc_persp_decomp_y_rh_no(proj := input_proj; top := input_top; bottom := input_bottom)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L58)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_28d50dabc324742c).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_28d50dabc324742c).
 
 - [`math\linear\glmc_persp_decomp_y_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20805)
 
@@ -4022,11 +4022,11 @@
   math\linear\cglm\glmc_persp_decomp_y_rh_zo(proj := input_proj; top := input_top; bottom := input_bottom)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L58)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_407a303446be4c44).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_407a303446be4c44).
 
 - [`math\linear\glmc_persp_decomp_z`](../../docs/core_catalog/bindings/math.lm2#L20693)
 
@@ -4036,11 +4036,11 @@
   math\linear\cglm\glmc_persp_decomp_z(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:114](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L114)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3f6597dfdec7c87b).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3f6597dfdec7c87b).
 
 - [`math\linear\glmc_persp_decomp_z_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20700)
 
@@ -4050,11 +4050,11 @@
   math\linear\cglm\glmc_persp_decomp_z_lh_no(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:64](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L64)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_106087bb9c42b7ee).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_106087bb9c42b7ee).
 
 - [`math\linear\glmc_persp_decomp_z_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20707)
 
@@ -4064,11 +4064,11 @@
   math\linear\cglm\glmc_persp_decomp_z_lh_zo(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:64](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L64)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5421415b49d247c5).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5421415b49d247c5).
 
 - [`math\linear\glmc_persp_decomp_z_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20714)
 
@@ -4078,11 +4078,11 @@
   math\linear\cglm\glmc_persp_decomp_z_rh_no(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:64](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L64)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c9af5c2f93812d34).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c9af5c2f93812d34).
 
 - [`math\linear\glmc_persp_decomp_z_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20721)
 
@@ -4092,11 +4092,11 @@
   math\linear\cglm\glmc_persp_decomp_z_rh_zo(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:64](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L64)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_605a0f13b7b9ee60).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_605a0f13b7b9ee60).
 
 - [`math\linear\glmc_persp_decompv`](../../docs/core_catalog/bindings/math.lm2#L20263)
 
@@ -4106,11 +4106,11 @@
   math\linear\cglm\glmc_persp_decompv(proj := input_proj; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:98](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L98)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_20e203d607945ee2).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_20e203d607945ee2).
 
 - [`math\linear\glmc_persp_decompv_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20269)
 
@@ -4120,11 +4120,11 @@
   math\linear\cglm\glmc_persp_decompv_lh_no(proj := input_proj; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L48)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_749e96f47b54a78a).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_749e96f47b54a78a).
 
 - [`math\linear\glmc_persp_decompv_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20275)
 
@@ -4134,11 +4134,11 @@
   math\linear\cglm\glmc_persp_decompv_lh_zo(proj := input_proj; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L48)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9c41b8b0210d4db6).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9c41b8b0210d4db6).
 
 - [`math\linear\glmc_persp_decompv_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20281)
 
@@ -4148,11 +4148,11 @@
   math\linear\cglm\glmc_persp_decompv_rh_no(proj := input_proj; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L48)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b440d91077eaee9f).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b440d91077eaee9f).
 
 - [`math\linear\glmc_persp_decompv_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20287)
 
@@ -4162,11 +4162,11 @@
   math\linear\cglm\glmc_persp_decompv_rh_zo(proj := input_proj; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L48)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b314382b0a4938b7).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b314382b0a4938b7).
 
 - [`math\linear\glmc_persp_fovy`](../../docs/core_catalog/bindings/math.lm2#L11007)
 
@@ -4176,11 +4176,11 @@
   math\linear\cglm\glmc_persp_fovy(proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:128](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L128)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_13d0411901241939).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_13d0411901241939).
 
 - [`math\linear\glmc_persp_fovy_lh_no`](../../docs/core_catalog/bindings/math.lm2#L11012)
 
@@ -4190,11 +4190,11 @@
   math\linear\cglm\glmc_persp_fovy_lh_no(proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:82](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L82)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5c7c3e9b277062d6).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5c7c3e9b277062d6).
 
 - [`math\linear\glmc_persp_fovy_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L11017)
 
@@ -4204,11 +4204,11 @@
   math\linear\cglm\glmc_persp_fovy_lh_zo(proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:82](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L82)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0e923376086f04ea).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0e923376086f04ea).
 
 - [`math\linear\glmc_persp_fovy_rh_no`](../../docs/core_catalog/bindings/math.lm2#L11022)
 
@@ -4218,11 +4218,11 @@
   math\linear\cglm\glmc_persp_fovy_rh_no(proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:82](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L82)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_75380f36c7e3cee9).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_75380f36c7e3cee9).
 
 - [`math\linear\glmc_persp_fovy_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L11027)
 
@@ -4232,11 +4232,11 @@
   math\linear\cglm\glmc_persp_fovy_rh_zo(proj := input_proj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:82](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L82)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5a51c4eacd46db29).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5a51c4eacd46db29).
 
 - [`math\linear\glmc_persp_sizes`](../../docs/core_catalog/bindings/math.lm2#L21726)
 
@@ -4246,11 +4246,11 @@
   math\linear\cglm\glmc_persp_sizes(proj := input_proj; fovy := input_fovy; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cam.h:136](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L136)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e4cf1e9c6c56ba2d).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e4cf1e9c6c56ba2d).
 
 - [`math\linear\glmc_persp_sizes_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21733)
 
@@ -4260,11 +4260,11 @@
   math\linear\cglm\glmc_persp_sizes_lh_no(proj := input_proj; fovy := input_fovy; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_no.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L78)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_df693b61582f5025).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_df693b61582f5025).
 
 - [`math\linear\glmc_persp_sizes_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21740)
 
@@ -4274,11 +4274,11 @@
   math\linear\cglm\glmc_persp_sizes_lh_zo(proj := input_proj; fovy := input_fovy; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_lh_zo.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L78)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f05a1a27100ec86b).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f05a1a27100ec86b).
 
 - [`math\linear\glmc_persp_sizes_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21747)
 
@@ -4288,11 +4288,11 @@
   math\linear\cglm\glmc_persp_sizes_rh_no(proj := input_proj; fovy := input_fovy; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_no.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L78)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4bf6ecc81d0e47f7).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4bf6ecc81d0e47f7).
 
 - [`math\linear\glmc_persp_sizes_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21754)
 
@@ -4302,11 +4302,11 @@
   math\linear\cglm\glmc_persp_sizes_rh_zo(proj := input_proj; fovy := input_fovy; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [persp_rh_zo.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L78)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0b076ed879eb2320).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0b076ed879eb2320).
 
 <a id="family-project"></a>
 ### Переход между координатами
@@ -4320,7 +4320,7 @@
 
 - [`math\linear\project`](../../docs/core_catalog/bindings/math.lm2#L23842)
 
-  map object coordinates to window coordinates
+  сопоставить координаты object с координатами окна
 
   **Форма вызова:**
 
@@ -4328,15 +4328,15 @@
   math\linear\cglm\project(pos := input_pos; m := input_m; vp := input_vp; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [project.h:95](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/project.h#L95) · [project.h:109](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/project.h#L109)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_183565c8c63aed11).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_183565c8c63aed11).
 
 - [`math\linear\project_no`](../../docs/core_catalog/bindings/math.lm2#L23851)
 
-  map object coordinates to window coordinates
+  сопоставить координаты object с координатами окна
 
   **Форма вызова:**
 
@@ -4344,17 +4344,17 @@
   math\linear\cglm\project_no(pos := input_pos; m := input_m; vp := input_vp; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [project_no.h:57](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/project_no.h#L57) · [project_no.h:71](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/project_no.h#L71)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_230a55218a272d8d).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_230a55218a272d8d).
 
 - [`math\linear\project_z`](../../docs/core_catalog/bindings/math.lm2#L23721)
 
-  map object's z coordinate to window coordinates
+  сопоставить координату z object с координатами окна
 
-  **Результат:** projected z coordinate
+  **Результат:** проекция координаты Z
 
   **Форма вызова:**
 
@@ -4362,17 +4362,17 @@
   math\linear\cglm\project_z(v := input_v; m := input_m)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [project.h:117](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/project.h#L117) · [project.h:131](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/project.h#L131)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e7b934b3f2519d6d).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e7b934b3f2519d6d).
 
 - [`math\linear\project_z_no`](../../docs/core_catalog/bindings/math.lm2#L23729)
 
-  map object's z coordinate to window coordinates
+  сопоставить координату z object с координатами окна
 
-  **Результат:** projected z coordinate
+  **Результат:** проекция координаты Z
 
   **Форма вызова:**
 
@@ -4380,17 +4380,17 @@
   math\linear\cglm\project_z_no(v := input_v; m := input_m)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [project_no.h:86](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/project_no.h#L86) · [project_no.h:100](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/project_no.h#L100)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5a1cb0e02f1ff8b6).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5a1cb0e02f1ff8b6).
 
 - [`math\linear\project_z_zo`](../../docs/core_catalog/bindings/math.lm2#L23737)
 
-  map object's z coordinate to window coordinates
+  сопоставить координату z object с координатами окна
 
-  **Результат:** projected z coordinate
+  **Результат:** проекция координаты Z
 
   **Форма вызова:**
 
@@ -4398,15 +4398,15 @@
   math\linear\cglm\project_z_zo(v := input_v; m := input_m)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [project_zo.h:88](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/project_zo.h#L88) · [project_zo.h:102](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/project_zo.h#L102)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_66e1f3583cc16c29).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_66e1f3583cc16c29).
 
 - [`math\linear\project_zo`](../../docs/core_catalog/bindings/math.lm2#L23860)
 
-  map object coordinates to window coordinates
+  сопоставить координаты object с координатами окна
 
   **Форма вызова:**
 
@@ -4414,15 +4414,15 @@
   math\linear\cglm\project_zo(pos := input_pos; m := input_m; vp := input_vp; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [project_zo.h:57](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/project_zo.h#L57) · [project_zo.h:71](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/project_zo.h#L71)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2aab7c6d9b0e6c78).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2aab7c6d9b0e6c78).
 
 - [`math\linear\unproject`](../../docs/core_catalog/bindings/math.lm2#L23869)
 
-  maps the specified viewport coordinates into specified space [1] the matrix should contain projection matrix.
+  отображает указанные координаты viewport в указанное пространство [1] матрица должна содержать матрицу проекции.
 
   **Форма вызова:**
 
@@ -4430,15 +4430,15 @@
   math\linear\cglm\unproject(pos := input_pos; m := input_m; vp := input_vp; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [project.h:63](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/project.h#L63) · [project.h:89](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/project.h#L89)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9f01cfecb13423a7).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9f01cfecb13423a7).
 
 - [`math\linear\unprojecti`](../../docs/core_catalog/bindings/math.lm2#L23777)
 
-  maps the specified viewport coordinates into specified space [1] the matrix should contain projection matrix.
+  отображает указанные координаты viewport в указанное пространство [1] матрица должна содержать матрицу проекции.
 
   **Форма вызова:**
 
@@ -4446,15 +4446,15 @@
   math\linear\cglm\unprojecti(pos := input_pos; invMat := input_invMat; vp := input_vp; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [project.h:27](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/project.h#L27) · [project.h:55](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/project.h#L55)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_160fee9353bf789c).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_160fee9353bf789c).
 
 - [`math\linear\unprojecti_no`](../../docs/core_catalog/bindings/math.lm2#L23786)
 
-  maps the specified viewport coordinates into specified space [1] the matrix should contain projection matrix.
+  отображает указанные координаты viewport в указанное пространство [1] матрица должна содержать матрицу проекции.
 
   **Форма вызова:**
 
@@ -4462,15 +4462,15 @@
   math\linear\cglm\unprojecti_no(pos := input_pos; invMat := input_invMat; vp := input_vp; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [project_no.h:16](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/project_no.h#L16) · [project_no.h:44](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/project_no.h#L44)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9338f4e61c9e9b47).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9338f4e61c9e9b47).
 
 - [`math\linear\unprojecti_zo`](../../docs/core_catalog/bindings/math.lm2#L23795)
 
-  maps the specified viewport coordinates into specified space [1] the matrix should contain projection matrix.
+  отображает указанные координаты viewport в указанное пространство [1] матрица должна содержать матрицу проекции.
 
   **Форма вызова:**
 
@@ -4478,11 +4478,11 @@
   math\linear\cglm\unprojecti_zo(pos := input_pos; invMat := input_invMat; vp := input_vp; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [project_zo.h:16](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/project_zo.h#L16) · [project_zo.h:44](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/project_zo.h#L44)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c967b46159212d03).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c967b46159212d03).
 
 - [`math\linear\glmc_project`](../../docs/core_catalog/bindings/math.lm2#L23809)
 
@@ -4492,11 +4492,11 @@
   math\linear\cglm\glmc_project(pos := input_pos; m := input_m; vp := input_vp; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [project.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/project.h#L26)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0e99ecb9f11f4c07).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0e99ecb9f11f4c07).
 
 - [`math\linear\glmc_project_no`](../../docs/core_catalog/bindings/math.lm2#L23817)
 
@@ -4506,11 +4506,11 @@
   math\linear\cglm\glmc_project_no(pos := input_pos; m := input_m; vp := input_vp; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [project_no.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/project_no.h#L22)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_62b54576825777f7).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_62b54576825777f7).
 
 - [`math\linear\glmc_project_z`](../../docs/core_catalog/bindings/math.lm2#L23696)
 
@@ -4520,11 +4520,11 @@
   math\linear\cglm\glmc_project_z(pos := input_pos; m := input_m)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [project.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/project.h#L30)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e7a1c175459340c1).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e7a1c175459340c1).
 
 - [`math\linear\glmc_project_z_no`](../../docs/core_catalog/bindings/math.lm2#L23702)
 
@@ -4534,11 +4534,11 @@
   math\linear\cglm\glmc_project_z_no(pos := input_pos; m := input_m)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [project_no.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/project_no.h#L26)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4b7eb401ce302191).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4b7eb401ce302191).
 
 - [`math\linear\glmc_project_z_zo`](../../docs/core_catalog/bindings/math.lm2#L23708)
 
@@ -4548,11 +4548,11 @@
   math\linear\cglm\glmc_project_z_zo(pos := input_pos; m := input_m)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [project_zo.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/project_zo.h#L26)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_97bef63ec98e47b0).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_97bef63ec98e47b0).
 
 - [`math\linear\glmc_project_zo`](../../docs/core_catalog/bindings/math.lm2#L23825)
 
@@ -4562,11 +4562,11 @@
   math\linear\cglm\glmc_project_zo(pos := input_pos; m := input_m; vp := input_vp; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [project_zo.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/project_zo.h#L22)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_688c8668beb3df89).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_688c8668beb3df89).
 
 - [`math\linear\glmc_unproject`](../../docs/core_catalog/bindings/math.lm2#L23833)
 
@@ -4576,11 +4576,11 @@
   math\linear\cglm\glmc_unproject(pos := input_pos; m := input_m; vp := input_vp; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [project.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/project.h#L22)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_74480b0dd0f85e38).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_74480b0dd0f85e38).
 
 - [`math\linear\glmc_unprojecti`](../../docs/core_catalog/bindings/math.lm2#L23752)
 
@@ -4590,11 +4590,11 @@
   math\linear\cglm\glmc_unprojecti(pos := input_pos; invMat := input_invMat; vp := input_vp; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [project.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/project.h#L18)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bc471cf25e5e9877).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_bc471cf25e5e9877).
 
 - [`math\linear\glmc_unprojecti_no`](../../docs/core_catalog/bindings/math.lm2#L23760)
 
@@ -4604,11 +4604,11 @@
   math\linear\cglm\glmc_unprojecti_no(pos := input_pos; invMat := input_invMat; vp := input_vp; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [project_no.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/project_no.h#L18)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_123af4bd2580fe54).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_123af4bd2580fe54).
 
 - [`math\linear\glmc_unprojecti_zo`](../../docs/core_catalog/bindings/math.lm2#L23768)
 
@@ -4618,10 +4618,10 @@
   math\linear\cglm\glmc_unprojecti_zo(pos := input_pos; invMat := input_invMat; vp := input_vp; dest := input_dest)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [project_zo.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/project_zo.h#L18)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b73cd4f5f9408a63).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b73cd4f5f9408a63).
 
 [Все группы операторов](../operators.ru.md) · [Линейная алгебра](math-linear.ru.md)

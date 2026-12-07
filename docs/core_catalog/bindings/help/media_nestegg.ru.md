@@ -1,0 +1,1175 @@
+# media:nestegg — справка по методам
+
+Закреплённая версия исходников: `767aab25013acefbdcc6d68a2a7a2c9081303e3f`. Лицензия: ISC.
+
+После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+
+<a id="method-capi_bf627c39be5dfc64"></a>
+## `nestegg_destroy`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `context` | `nestegg *` | #nestegg context, который нужно освободить.  @см. nestegg_init |
+
+```c
+void nestegg_destroy ( nestegg * context )
+```
+
+Уничтожьте context гнезда и освободите связанную memory.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_destroy(context := input_context)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:231](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L231) · [nestegg.h:233](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L233)
+
+
+<a id="method-capi_bf4e76c6c116bd73"></a>
+## `nestegg_duration`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `context` | `nestegg *` | context stream инициализируется #nestegg_init. |
+| `duration` | `uint64_t *` | Хранение на запрошенный период. |
+
+```c
+int nestegg_duration ( nestegg * context , uint64_t * duration )
+```
+
+Запросите продолжительность медиапотока в наносекундах.
+
+**Результат:** 0 Успех.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_duration(context := input_context; duration := input_duration)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:235](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L235) · [nestegg.h:240](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L240)
+
+
+<a id="method-capi_143237ad0fb250a4"></a>
+## `nestegg_free_packet`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `packet` | `nestegg_packet *` | #nestegg_packet будет освобожден. @см. nestegg_read_packet |
+
+```c
+void nestegg_free_packet ( nestegg_packet * packet )
+```
+
+Уничтожьте nestegg_packet и освободите связанную memory.
+
+**Native result:** `void`.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_free_packet(packet := input_packet)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:421](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L421) · [nestegg.h:423](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L423)
+
+
+<a id="method-capi_9d7e3bfa6b458193"></a>
+## `nestegg_get_cue_point`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `context` | `nestegg *` | context stream инициализируется #nestegg_init. |
+| `cluster_num` | `unsigned int` | Номер кластера, отсчитываемый от нуля; порядок их появления в репликах. |
+| `max_offset` | `int64_t` | Необязательное максимальное offset для чтения. Установите -1 для игнорирования. |
+| `start_pos` | `int64_t *` | Начальное offset кластера. -1 означает несуществующий. |
+| `end_pos` | `int64_t *` | Начальное offset кластера. -1 означает несуществующий или последний кластер. |
+| `tstamp` | `uint64_t *` | Начальная timestamp кластера. |
+
+```c
+int nestegg_get_cue_point ( nestegg * context , unsigned int cluster_num , int64_t max_offset , int64_t * start_pos , int64_t * end_pos , uint64_t * tstamp )
+```
+
+Запросите начальное и конечное offset для определенного кластера.
+
+**Результат:** 0 Успех.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_get_cue_point(context := input_context; cluster_num := input_cluster_num; max_offset := input_max_offset; start_pos := input_start_pos; end_pos := input_end_pos; tstamp := input_tstamp)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:258](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L258) · [nestegg.h:268](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L268)
+
+
+<a id="method-capi_17acc50677033048"></a>
+## `nestegg_has_cues`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `context` | `nestegg *` | context stream инициализируется #nestegg_init. |
+
+```c
+int nestegg_has_cues ( nestegg * context )
+```
+
+Запросите наличие подсказок.
+
+**Результат:** 0 В СМИ нет никаких намеков.
+1 В СМИ есть подсказки.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_has_cues(context := input_context)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:548](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L548) · [nestegg.h:552](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L552)
+
+
+<a id="method-capi_e5ab1d9446f52ebb"></a>
+## `nestegg_init`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `context` | `nestegg * *` | storage для нового context Nestegg.  @см. nestegg_destroy |
+| `io` | `nestegg_io` | Предоставленный пользователем context IO. |
+| `callback` | `nestegg_log` | Необязательный pointer callback журнала.  Может быть NULL. |
+| `max_offset` | `int64_t` | Необязательное максимальное offset для чтения. Установите -1 для игнорирования. |
+
+```c
+int nestegg_init ( nestegg * * context , nestegg_io io , nestegg_log callback , int64_t max_offset )
+```
+
+Инициализируйте context Nesteg. Во время инициализации анализатор будет считывать в stream обработки все элементы до тех пор, пока не будет достигнут первый блок мультимедиа. На этом этапе все метаданные трека обработаны.
+
+**Результат:** 0 Успех.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_init(context := input_context; io := input_io; callback := input_callback; max_offset := input_max_offset)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:220](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L220) · [nestegg.h:229](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L229)
+
+
+<a id="method-capi_b8c46b23489e6e1d"></a>
+## `nestegg_offset_seek`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `context` | `nestegg *` | context stream инициализируется #nestegg_init. |
+| `offset` | `uint64_t` | Абсолютное offset в byte. |
+
+```c
+int nestegg_offset_seek ( nestegg * context , uint64_t offset )
+```
+
+Seek to `offset.` Stream будет искать прямое offset. Должен использоваться для поиска начала кластера; синтаксический анализатор не сможет понять другие offset.
+
+**Результат:** 0 Успех.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_offset_seek(context := input_context; offset := input_offset)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:272](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L272) · [nestegg.h:279](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L279)
+
+
+<a id="method-capi_9def6d9d2205e8dc"></a>
+## `nestegg_packet_additional_data`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `packet` | `nestegg_packet *` | packet инициализируется #nestegg_read_packet. |
+| `id` | `unsigned int` | Специальный идентификатор кодека. Для VP8 используйте 1, чтобы получить закодированный frame VP8, содержащий альфа-канал в плоскости Y. |
+| `data` | `unsigned char * *` | storage для запрошенного pointer данных. Данные принадлежат packet #nestegg_packet. |
+| `length` | `size_t *` | storage для запрошенного размера данных. |
+
+```c
+int nestegg_packet_additional_data ( nestegg_packet * packet , unsigned int id , unsigned char * * data , size_t * length )
+```
+
+Получите pointer на дополнительные данные с идентификатором `id` дополнительных пакетных данных. Если `id` отсутствует в packet, возвращается -1.
+
+**Результат:** 0 Успех.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_packet_additional_data(packet := input_packet; id := input_id; data := input_data; length := input_length)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:472](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L472) · [nestegg.h:482](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L482)
+
+
+<a id="method-capi_4c74fcf8cb812ce7"></a>
+## `nestegg_packet_count`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `packet` | `nestegg_packet *` | packet инициализируется #nestegg_read_packet. |
+| `count` | `unsigned int *` | storage для количества запрошенных фрагментов. |
+
+```c
+int nestegg_packet_count ( nestegg_packet * packet , unsigned int * count )
+```
+
+Запрос количества фрагментов данных, содержащихся в `packet.`.
+
+**Результат:** 0 Успех.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_packet_count(packet := input_packet; count := input_count)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:454](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L454) · [nestegg.h:459](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L459)
+
+
+<a id="method-capi_737b85f7fb38af76"></a>
+## `nestegg_packet_data`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `packet` | `nestegg_packet *` | packet инициализируется #nestegg_read_packet. |
+| `item` | `unsigned int` | Номер элемента фрагмента, отсчитываемый от нуля. |
+| `data` | `unsigned char * *` | storage для запрошенного pointer данных. Данные принадлежат packet #nestegg_packet. |
+| `length` | `size_t *` | storage для запрошенного размера данных. |
+
+```c
+int nestegg_packet_data ( nestegg_packet * packet , unsigned int item , unsigned char * * data , size_t * length )
+```
+
+Получите pointer на номер фрагмента `item` пакетных данных.
+
+**Результат:** 0 Успех.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_packet_data(packet := input_packet; item := input_item; data := input_data; length := input_length)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:461](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L461) · [nestegg.h:469](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L469)
+
+
+<a id="method-capi_d49d119ea0ff5c8e"></a>
+## `nestegg_packet_discard_padding`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `packet` | `nestegg_packet *` | packet инициализируется #nestegg_read_packet. |
+| `discard_padding` | `int64_t *` | pointer для сохранения отбрасываемого заполнения. |
+
+```c
+int nestegg_packet_discard_padding ( nestegg_packet * packet , int64_t * discard_padding )
+```
+
+Возвращает discard_padding для данного packet.
+
+**Результат:** 0 Успех.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_packet_discard_padding(packet := input_packet; discard_padding := input_discard_padding)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:485](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L485) · [nestegg.h:490](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L490)
+
+
+<a id="method-capi_78230c810cfe533b"></a>
+## `nestegg_packet_duration`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `packet` | `nestegg_packet *` | packet инициализируется #nestegg_read_packet. |
+| `duration` | `uint64_t *` | Хранение на запрошенную продолжительность в наносекундах. |
+
+```c
+int nestegg_packet_duration ( nestegg_packet * packet , uint64_t * duration )
+```
+
+Запрос продолжительности в наносекундах `packet.`
+
+**Результат:** 0 Успех.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_packet_duration(packet := input_packet; duration := input_duration)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:447](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L447) · [nestegg.h:452](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L452)
+
+
+<a id="method-capi_fb7e74564808676f"></a>
+## `nestegg_packet_encryption`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `packet` | `nestegg_packet *` | packet инициализируется #nestegg_read_packet. |
+
+```c
+int nestegg_packet_encryption ( nestegg_packet * packet )
+```
+
+Запрос, зашифрован ли packet.
+
+**Результат:** #NESTEGG_PACKET_HAS_SIGNAL_BYTE_FALSE Нет byte сигнала, информация о шифровании не считывается из packet.
+#NESTEGG_PACKET_HAS_SIGNAL_BYTE_UNENCRYPTED bit шифрования не установлен, информация о шифровании не считывается из packet.
+#NESTEGG_PACKET_HAS_SIGNAL_BYTE_ENCRYPTED bitset шифрования, информация о шифровании считывается из packet.
+#NESTEGG_PACKET_HAS_SIGNAL_BYTE_PARTITIONED Набор разбитых bit, информация о шифровании и разделении считывается из packet.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_packet_encryption(packet := input_packet)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:493](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L493) · [nestegg.h:504](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L504)
+
+
+<a id="method-capi_2a6d5f4302b3a832"></a>
+## `nestegg_packet_end_offset`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `packet` | `nestegg_packet *` | packet инициализируется #nestegg_read_packet. |
+| `end_offset` | `int64_t *` | Хранение запрошенного offset. |
+
+```c
+int nestegg_packet_end_offset ( nestegg_packet * packet , int64_t * end_offset )
+```
+
+Запросите позицию логического stream после того, как packet будет полностью прочитан. Для packet SimpleBlock это конец блока; для packet BlockGroup это конец всей группы, включая любые элементы BlockDuration, ReferenceBlock и BlockAdditions.
+
+**Результат:** 0 Успех.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_packet_end_offset(packet := input_packet; end_offset := input_end_offset)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:538](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L538) · [nestegg.h:546](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L546)
+
+
+<a id="method-capi_f1fc0486dabc6791"></a>
+## `nestegg_packet_has_keyframe`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `packet` | `nestegg_packet *` | packet инициализируется #nestegg_read_packet. |
+
+```c
+int nestegg_packet_has_keyframe ( nestegg_packet * packet )
+```
+
+Запросить статус ключевого кадра для данного packet.
+
+**Результат:** #NESTEGG_PACKET_HAS_KEYFRAME_FALSE packet не содержит ключевых кадров.
+#NESTEGG_PACKET_HAS_KEYFRAME_TRUE packet содержит ключевые кадры.
+#NESTEGG_PACKET_HAS_KEYFRAME_UNKNOWN Неизвестное содержимое ключевого кадра packet.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_packet_has_keyframe(packet := input_packet)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:425](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L425) · [nestegg.h:431](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L431)
+
+
+<a id="method-capi_c4695af0858ffc8b"></a>
+## `nestegg_packet_iv`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `packet` | `nestegg_packet *` | packet инициализируется #nestegg_read_packet. |
+| `iv` | `unsigned char const * *` | Хранение запрошенных iv. |
+| `length` | `size_t *` | Длина возвращаемого iv может быть 0. Данные принадлежат packet #nestegg_packet. |
+
+```c
+int nestegg_packet_iv ( nestegg_packet * packet , unsigned char const * * iv , size_t * length )
+```
+
+Запросите IV для получения зашифрованного packet. Ожидает packet от зашифрованной дорожки и возвращает ошибку, если получен packet, не имеющий сигнала.
+
+**Результат:** 0 Успех.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_packet_iv(packet := input_packet; iv := input_iv; length := input_length)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:506](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L506) · [nestegg.h:515](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L515)
+
+
+<a id="method-capi_8d69ba33acb9ce16"></a>
+## `nestegg_packet_offsets`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `packet` | `nestegg_packet *` | packet инициализируется #nestegg_read_packet. |
+| `partition_offsets` | `uint32_t const * *` | Хранение запрошенных offset. |
+| `num_offsets` | `uint8_t *` | Длина возвращаемых offset может быть 0. Данные принадлежат packet #nestegg_packet. |
+
+```c
+int nestegg_packet_offsets ( nestegg_packet * packet , uint32_t const * * partition_offsets , uint8_t * num_offsets )
+```
+
+Запросите packet на наличие offset.
+
+**Результат:** 0 Успех.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_packet_offsets(packet := input_packet; partition_offsets := input_partition_offsets; num_offsets := input_num_offsets)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:518](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L518) · [nestegg.h:526](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L526)
+
+
+<a id="method-capi_423ff4390deb92b0"></a>
+## `nestegg_packet_reference_block`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `packet` | `nestegg_packet *` | packet инициализируется #nestegg_read_packet. |
+| `reference_block` | `int64_t *` | pointer для сохранения ссылочного блока. |
+
+```c
+int nestegg_packet_reference_block ( nestegg_packet * packet , int64_t * reference_block )
+```
+
+Возвращает reference_block заданный packet.
+
+**Результат:** 0 Успех.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_packet_reference_block(packet := input_packet; reference_block := input_reference_block)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:530](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L530) · [nestegg.h:535](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L535)
+
+
+<a id="method-capi_e53b4d7e411647eb"></a>
+## `nestegg_packet_track`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `packet` | `nestegg_packet *` | packet инициализируется #nestegg_read_packet. |
+| `track` | `unsigned int *` | storage для запрошенного index дорожки, начинающегося с нуля. |
+
+```c
+int nestegg_packet_track ( nestegg_packet * packet , unsigned int * track )
+```
+
+Запросить трек-номер `packet.`
+
+**Результат:** 0 Успех.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_packet_track(packet := input_packet; track := input_track)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:433](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L433) · [nestegg.h:438](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L438)
+
+
+<a id="method-capi_7340c45ae49c9152"></a>
+## `nestegg_packet_tstamp`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `packet` | `nestegg_packet *` | packet инициализируется #nestegg_read_packet. |
+| `tstamp` | `uint64_t *` | Хранение запрошенной метки времени в наносекундах. |
+
+```c
+int nestegg_packet_tstamp ( nestegg_packet * packet , uint64_t * tstamp )
+```
+
+Запросите метку времени в наносекундах для `packet.`.
+
+**Результат:** 0 Успех.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_packet_tstamp(packet := input_packet; tstamp := input_tstamp)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:440](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L440) · [nestegg.h:445](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L445)
+
+
+<a id="method-capi_84009f994768b882"></a>
+## `nestegg_read_last_packet`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `context` | `nestegg *` | context stream инициализируется #nestegg_init. |
+| `track` | `unsigned int` | Трек-номер, начинающийся с нуля. |
+| `packet` | `nestegg_packet * *` | storage для возвращенного nestegg_packet. |
+
+```c
+int nestegg_read_last_packet ( nestegg * context , unsigned int track , nestegg_packet * * packet )
+```
+
+Прочитайте последний packet трека, не затрагивая текущее состояние parser.
+
+**Результат:** 0 Успех.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_read_last_packet(context := input_context; track := input_track; packet := input_packet)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:403](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L403) · [nestegg.h:409](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L409)
+
+
+<a id="method-capi_18b563ab2e1eae7f"></a>
+## `nestegg_read_packet`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `context` | `nestegg *` | context, возвращаемый #nestegg_init. |
+| `packet` | `nestegg_packet * *` | storage для возвращенного nestegg_packet. |
+
+```c
+int nestegg_read_packet ( nestegg * context , nestegg_packet * * packet )
+```
+
+Прочитайте packet медиаданных. packet состоит из одного или нескольких фрагментов данных, связанных с одной дорожкой. nestegg_read_packet следует вызывать в цикле, пока return value — 1, чтобы запустить анализатор stream вперед. @см. nestegg_free_packet
+
+**Результат:** 1 Дополнительные packet могут быть прочитаны при последующих вызовах.
+0 Конец stream.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_read_packet(context := input_context; packet := input_packet)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:392](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L392) · [nestegg.h:401](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L401)
+
+
+<a id="method-capi_e6da36f56a9a2c5a"></a>
+## `nestegg_read_reset`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `context` | `nestegg *` | context stream инициализируется #nestegg_init. |
+
+```c
+int nestegg_read_reset ( nestegg * context )
+```
+
+Сбросьте состояние синтаксического анализатора до последнего допустимого состояния перед сбоем nestegg_read_packet.
+
+**Результат:** 0 Успех.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_read_reset(context := input_context)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:386](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L386) · [nestegg.h:390](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L390)
+
+
+<a id="method-capi_2aefd2c70e0dc63b"></a>
+## `nestegg_read_total_frames_count`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `context` | `nestegg *` | context stream инициализируется #nestegg_init. |
+| `frames_out` | `uint64_t *` | storage для возвращенного общего количества frame. |
+
+```c
+int nestegg_read_total_frames_count ( nestegg * context , uint64_t * frames_out )
+```
+
+Считайте общее количество frame для дорожки, не затрагивая текущее состояние анализатора.\ Это необходимо вызывать перед любым вызовом nestegg_read_packet!
+
+**Результат:** 0 Успех.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_read_total_frames_count(context := input_context; frames_out := input_frames_out)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:413](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L413) · [nestegg.h:419](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L419)
+
+
+<a id="method-capi_66f52b7e9b1664f1"></a>
+## `nestegg_sniff_mkv`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `buffer` | `unsigned char const *` | buffer, содержащий начало медиафайла. |
+| `length` | `size_t` | Размер buffer. |
+
+```c
+int nestegg_sniff_mkv ( unsigned char const * buffer , size_t length )
+```
+
+Попробуйте определить, похож ли buffer на начало файла Mkv.
+
+**Результат:** 0 Этот файл не является файлом MKV.
+1 Файл имеет формат Mkv Mkv.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_sniff_mkv(buffer := input_buffer; length := input_length)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:561](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L561) · [nestegg.h:566](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L566)
+
+
+<a id="method-capi_10edd758cdb5fa82"></a>
+## `nestegg_sniff_webm`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `buffer` | `unsigned char const *` | buffer, содержащий начало медиафайла. |
+| `length` | `size_t` | Размер buffer. |
+
+```c
+int nestegg_sniff_webm ( unsigned char const * buffer , size_t length )
+```
+
+Попробуйте определить, похож ли buffer на начало файла WebM.
+
+**Результат:** 0 Этот файл не является файлом WebM.
+1 Это файл WebM.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_sniff_webm(buffer := input_buffer; length := input_length)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:554](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L554) · [nestegg.h:559](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L559)
+
+
+<a id="method-capi_0d9c77ab854a72e4"></a>
+## `nestegg_track_audio_params`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `context` | `nestegg *` | context stream инициализируется #nestegg_init. |
+| `track` | `unsigned int` | Трек-номер, начинающийся с нуля. |
+| `params` | `nestegg_audio_params *` | Хранение запрошенных аудиопараметров. |
+
+```c
+int nestegg_track_audio_params ( nestegg * context , unsigned int track , nestegg_audio_params * params )
+```
+
+Запросите parameter звука, указанные в `track.`.
+
+**Результат:** 0 Успех.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_track_audio_params(context := input_context; track := input_track; params := input_params)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:345](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L345) · [nestegg.h:351](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L351)
+
+
+<a id="method-capi_0026c79e2638eb9e"></a>
+## `nestegg_track_codec_data`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `context` | `nestegg *` | context stream инициализируется #nestegg_init. |
+| `track` | `unsigned int` | Трек-номер, начинающийся с нуля. |
+| `item` | `unsigned int` | Номер элемента фрагмента, отсчитываемый от нуля. |
+| `data` | `unsigned char * *` | storage для запрошенного pointer данных. Данные принадлежат context #nestegg. |
+| `length` | `size_t *` | storage для запрошенного размера данных. |
+
+```c
+int nestegg_track_codec_data ( nestegg * context , unsigned int track , unsigned int item , unsigned char * * data , size_t * length )
+```
+
+Получите pointer на номер фрагмента `item` данных инициализации кодека для дорожки.
+
+**Результат:** 0 Успех.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_track_codec_data(context := input_context; track := input_track; item := input_item; data := input_data; length := input_length)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:323](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L323) · [nestegg.h:333](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L333)
+
+
+<a id="method-capi_671b2b4e6b37e393"></a>
+## `nestegg_track_codec_data_count`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `context` | `nestegg *` | context stream инициализируется #nestegg_init. |
+| `track` | `unsigned int` | Трек-номер, начинающийся с нуля. |
+| `count` | `unsigned int *` | storage для количества запрошенных фрагментов. |
+
+```c
+int nestegg_track_codec_data_count ( nestegg * context , unsigned int track , unsigned int * count )
+```
+
+Запросите количество фрагментов инициализации кодека для `track.`. Каждый фрагмент данных должен быть передан function инициализации кодека в возвращенном порядке.
+
+**Результат:** 0 Успех.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_track_codec_data_count(context := input_context; track := input_track; count := input_count)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:312](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L312) · [nestegg.h:320](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L320)
+
+
+<a id="method-capi_78dc994acee1cd41"></a>
+## `nestegg_track_codec_id`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `context` | `nestegg *` | context stream инициализируется #nestegg_init. |
+| `track` | `unsigned int` | Трек-номер, начинающийся с нуля. |
+
+```c
+int nestegg_track_codec_id ( nestegg * context , unsigned int track )
+```
+
+Запросите кодек ID, указанный в `track.`.
+
+**Результат:** #NESTEGG_CODEC_VP8 Кодек трека: VP8.
+#NESTEGG_CODEC_VP9 Кодек трека: VP9.
+#NESTEGG_CODEC_AV1 Кодек трека: AV1.
+#NESTEGG_CODEC_VORBIS Кодек трека — Vorbis.
+#NESTEGG_CODEC_OPUS Кодек трека — Opus.
+#NESTEGG_CODEC_UNKNOWN Кодек дорожки неизвестен.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_track_codec_id(context := input_context; track := input_track)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:300](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L300) · [nestegg.h:310](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L310)
+
+
+<a id="method-capi_539a23147bacaa97"></a>
+## `nestegg_track_content_enc_key_id`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `context` | `nestegg *` | context stream инициализируется #nestegg_init. |
+| `track` | `unsigned int` | Трек-номер, начинающийся с нуля. |
+| `content_enc_key_id` | `unsigned char const * *` | storage для запрошенного идентификатора. Используемый cryptographic key контента. Принадлежит Nestegg и будет освобожден отдельно. |
+| `content_enc_key_id_length` | `size_t *` | Длина запрошенного ContentEncKeyId в byte. |
+
+```c
+int nestegg_track_content_enc_key_id ( nestegg * context , unsigned int track , unsigned char const * * content_enc_key_id , size_t * content_enc_key_id_length )
+```
+
+Запрос ContentEncKeyId для `track.`. Возвращает ошибку, если трек не зашифрован или не распознан.
+
+**Результат:** 0 Успех.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_track_content_enc_key_id(context := input_context; track := input_track; content_enc_key_id := input_content_enc_key_id; content_enc_key_id_length := input_content_enc_key_id_length)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:363](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L363) · [nestegg.h:372](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L372)
+
+
+<a id="method-capi_733291c55bf38748"></a>
+## `nestegg_track_count`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `context` | `nestegg *` | context stream инициализируется #nestegg_init. |
+| `tracks` | `unsigned int *` | Хранение запрошенного количества дорожек. |
+
+```c
+int nestegg_track_count ( nestegg * context , unsigned int * tracks )
+```
+
+Запросите количество дорожек в медиапотоке.
+
+**Результат:** 0 Успех.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_track_count(context := input_context; tracks := input_tracks)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:251](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L251) · [nestegg.h:256](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L256)
+
+
+<a id="method-capi_7822adac378c2a23"></a>
+## `nestegg_track_default_duration`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `context` | `nestegg *` | context stream инициализируется #nestegg_init. |
+| `track` | `unsigned int` | Трек-номер, начинающийся с нуля. |
+| `duration` | `uint64_t *` | Хранение в течение продолжительности по умолчанию в наносекундах. |
+
+```c
+int nestegg_track_default_duration ( nestegg * context , unsigned int track , uint64_t * duration )
+```
+
+Запросите длительность frame по умолчанию для `track.`. Для видеодорожки это обычно обратная частота frame видео.
+
+**Результат:** 0 Успех.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_track_default_duration(context := input_context; track := input_track; duration := input_duration)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:376](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L376) · [nestegg.h:383](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L383)
+
+
+<a id="method-capi_2841089fd82ca616"></a>
+## `nestegg_track_encoding`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `context` | `nestegg *` | context stream инициализируется #nestegg_init. |
+| `track` | `unsigned int` | Трек-номер, начинающийся с нуля. |
+
+```c
+int nestegg_track_encoding ( nestegg * context , unsigned int track )
+```
+
+Запросить статус кодировки для `track.`. Если трек имеет несколько кодировок, будет возвращена первая.
+
+**Результат:** #NESTEGG_ENCODING_COMPRESSION Трек сжат, но не зашифрован.
+#NESTEGG_ENCODING_ENCRYPTION Трек зашифрован и сжат.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_track_encoding(context := input_context; track := input_track)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:354](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L354) · [nestegg.h:361](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L361)
+
+
+<a id="method-capi_3e7869317e00aff3"></a>
+## `nestegg_track_seek`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `context` | `nestegg *` | context stream инициализируется #nestegg_init. |
+| `track` | `unsigned int` | Трек-номер, начинающийся с нуля. |
+| `tstamp` | `uint64_t` | Абсолютная timestamp в наносекундах. |
+
+```c
+int nestegg_track_seek ( nestegg * context , unsigned int track , uint64_t tstamp )
+```
+
+Поиск от `track` до `tstamp.` Поиск в stream завершится в самой ранней ключевой точке stream, в момент `tstamp.` или раньше. Другие дорожки в stream будут выводить packet с неуказанными, но близкими timestamp.
+
+**Результат:** 0 Успех.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_track_seek(context := input_context; track := input_track; tstamp := input_tstamp)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:281](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L281) · [nestegg.h:289](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L289)
+
+
+<a id="method-capi_8c60cd4a03dcbfe9"></a>
+## `nestegg_track_type`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `context` | `nestegg *` | context stream инициализируется #nestegg_init. |
+| `track` | `unsigned int` | Трек-номер, начинающийся с нуля. |
+
+```c
+int nestegg_track_type ( nestegg * context , unsigned int track )
+```
+
+Запросите type, указанный в `track.`.
+
+**Результат:** #NESTEGG_TRACK_VIDEO type дорожки — видео.
+#NESTEGG_TRACK_AUDIO type дорожки — аудио.
+#NESTEGG_TRACK_UNKNOWN type трека неизвестен.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_track_type(context := input_context; track := input_track)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:291](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L291) · [nestegg.h:298](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L298)
+
+
+<a id="method-capi_086d87a73a2b1579"></a>
+## `nestegg_track_video_params`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `context` | `nestegg *` | context stream инициализируется #nestegg_init. |
+| `track` | `unsigned int` | Трек-номер, начинающийся с нуля. |
+| `params` | `nestegg_video_params *` | Хранение запрошенных parameter видео. |
+
+```c
+int nestegg_track_video_params ( nestegg * context , unsigned int track , nestegg_video_params * params )
+```
+
+Запросите parameter видео, указанные `track.`.
+
+**Результат:** 0 Успех.
+Ошибка -1.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_track_video_params(context := input_context; track := input_track; params := input_params)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:336](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L336) · [nestegg.h:342](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L342)
+
+
+<a id="method-capi_e8192bcbe59db5ff"></a>
+## `nestegg_tstamp_scale`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `context` | `nestegg *` | context stream инициализируется #nestegg_init. |
+| `scale` | `uint64_t *` | Хранение запрошенного масштабного коэффициента. |
+
+```c
+int nestegg_tstamp_scale ( nestegg * context , uint64_t * scale )
+```
+
+Запросите масштаб tstamp медиапотока в наносекундах.
+
+**Результат:** 0 Успех.
+Ошибка -1.
+
+Примечание. timestamp, представленные negtegg, масштабируются на это значение перед представлением вызывающему объекту.
+
+**Форма вызова:**
+
+```lm2
+video\nestegg\nestegg_tstamp_scale(context := input_context; scale := input_scale)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [nestegg.h:242](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L242) · [nestegg.h:249](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L249)

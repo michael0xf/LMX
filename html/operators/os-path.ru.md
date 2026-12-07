@@ -38,10 +38,9 @@
 
 - [`os\path\cwk_path_change_basename`](../../docs/core_catalog/bindings/os.lm2#L4987)
 
-  Changes the basename of a file path.
+  Изменяет базовое имя пути к файлу.
 
-  **Результат:** Returns the size which the complete new path would have if it was
-  not truncated.
+  **Результат:** Возвращает размер, который имел бы полный новый путь, если бы он не был усечен.
 
   **Форма вызова:**
 
@@ -49,18 +48,17 @@
   os\path\cwalk\cwk_path_change_basename(path := input_path; new_basename := input_new_basename; buffer := input_buffer; buffer_size := input_buffer_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cwalk.h:231](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L231) · [cwalk.h:249](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L249)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_69c121dbf7dbe341).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_69c121dbf7dbe341).
 
 - [`os\path\cwk_path_change_extension`](../../docs/core_catalog/bindings/os.lm2#L5004)
 
-  Changes the extension of a file path.
+  Изменяет расширение пути к файлу.
 
-  **Результат:** Returns the total size which the output would have if it was not
-  truncated.
+  **Результат:** Возвращает общий размер вывода, если бы он не был усечен.
 
   **Форма вызова:**
 
@@ -68,17 +66,17 @@
   os\path\cwalk\cwk_path_change_extension(path := input_path; new_extension := input_new_extension; buffer := input_buffer; buffer_size := input_buffer_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cwalk.h:294](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L294) · [cwalk.h:315](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L315)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_a8bd7373d7c02b53).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_a8bd7373d7c02b53).
 
 - [`os\path\cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L5021)
 
-  Changes the root of a path.
+  Изменяет корень пути.
 
-  **Результат:** Returns the total amount of characters of the new path.
+  **Результат:** Возвращает общее количество символов нового пути.
 
   **Форма вызова:**
 
@@ -86,18 +84,17 @@
   os\path\cwalk\cwk_path_change_root(path := input_path; new_root := input_new_root; buffer := input_buffer; buffer_size := input_buffer_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cwalk.h:171](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L171) · [cwalk.h:188](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L188)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_723ee1a29966d7d8).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_723ee1a29966d7d8).
 
 - [`os\path\cwk_path_change_segment`](../../docs/core_catalog/bindings/os.lm2#L5141)
 
-  Changes the content of a segment.
+  Изменяет содержимое сегмента.
 
-  **Результат:** Returns the total size which would have been written if the output
-  was not truncated.
+  **Результат:** Возвращает общий размер, который был бы записан, если бы выходные данные не были усечены.
 
   **Форма вызова:**
 
@@ -105,15 +102,15 @@
   os\path\cwalk\cwk_path_change_segment(segment := input_segment; value := input_value; buffer := input_buffer; buffer_size := input_buffer_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cwalk.h:426](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L426) · [cwalk.h:443](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L443)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_8ee943a741172dff).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_8ee943a741172dff).
 
 - [`os\path\cwk_path_get_basename`](../../docs/core_catalog/bindings/os.lm2#L5057)
 
-  Gets the basename of a file path.
+  Получает базовое имя пути к файлу.
 
   **Форма вызова:**
 
@@ -121,15 +118,15 @@
   os\path\cwalk\cwk_path_get_basename(path := input_path; basename := input_basename; length := input_length)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cwalk.h:213](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L213) · [cwalk.h:228](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L228)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_f6ccd4486c2de713).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_f6ccd4486c2de713).
 
 - [`os\path\cwk_path_get_dirname`](../../docs/core_catalog/bindings/os.lm2#L5100)
 
-  Gets the dirname of a file path.
+  Получает имя пути к файлу.
 
   **Форма вызова:**
 
@@ -137,17 +134,17 @@
   os\path\cwalk\cwk_path_get_dirname(path := input_path; length := input_length)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cwalk.h:252](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L252) · [cwalk.h:263](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L263)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_1c7dbb91c503421f).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_1c7dbb91c503421f).
 
 - [`os\path\cwk_path_get_extension`](../../docs/core_catalog/bindings/os.lm2#L5072)
 
-  Gets the extension of a file path.
+  Получает расширение пути к файлу.
 
-  **Результат:** Returns true if an extension is found or false otherwise.
+  **Результат:** Возвращает true, если расширение найдено, или false в противном случае.
 
   **Форма вызова:**
 
@@ -155,17 +152,17 @@
   os\path\cwalk\cwk_path_get_extension(path := input_path; extension := input_extension; length := input_length)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cwalk.h:265](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L265) · [cwalk.h:280](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L280)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_490390dac14bebc0).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_490390dac14bebc0).
 
 - [`os\path\cwk_path_get_first_segment`](../../docs/core_catalog/bindings/os.lm2#L5035)
 
-  Gets the first segment of a path.
+  Получает первый сегмент пути.
 
-  **Результат:** Returns true if there is a segment or false if there is none.
+  **Результат:** Возвращает true, если сегмент есть, или false, если его нет.
 
   **Форма вызова:**
 
@@ -173,17 +170,17 @@
   os\path\cwalk\cwk_path_get_first_segment(path := input_path; segment := input_segment)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cwalk.h:357](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L357) · [cwalk.h:368](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L368)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_a3ed9c04ac6e8da5).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_a3ed9c04ac6e8da5).
 
 - [`os\path\cwk_path_get_last_segment`](../../docs/core_catalog/bindings/os.lm2#L5043)
 
-  Gets the last segment of the path.
+  Получает последний сегмент пути.
 
-  **Результат:** Returns true if there is a segment or false if there is none.
+  **Результат:** Возвращает true, если сегмент есть, или false, если его нет.
 
   **Форма вызова:**
 
@@ -191,17 +188,17 @@
   os\path\cwalk\cwk_path_get_last_segment(path := input_path; segment := input_segment)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cwalk.h:371](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L371) · [cwalk.h:384](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L384)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_d21933e8977a4e19).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_d21933e8977a4e19).
 
 - [`os\path\cwk_path_get_next_segment`](../../docs/core_catalog/bindings/os.lm2#L4911)
 
-  Advances to the next segment.
+  Переход к следующему сегменту.
 
-  **Результат:** Returns true if another segment was found or false otherwise.
+  **Результат:** Возвращает true, если был найден другой сегмент, или false в противном случае.
 
   **Форма вызова:**
 
@@ -209,18 +206,17 @@
   os\path\cwalk\cwk_path_get_next_segment(segment := input_segment)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cwalk.h:387](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L387) · [cwalk.h:397](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L397)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_6cdac48814727d0f).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_6cdac48814727d0f).
 
 - [`os\path\cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/os.lm2#L4918)
 
-  Moves to the previous segment.
+  Переход к предыдущему сегменту.
 
-  **Результат:** Returns true if there is a segment before this one or false
-  otherwise.
+  **Результат:** Возвращает true, если перед этим сегментом есть сегмент, или false в противном случае.
 
   **Форма вызова:**
 
@@ -228,15 +224,15 @@
   os\path\cwalk\cwk_path_get_previous_segment(segment := input_segment)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cwalk.h:399](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L399) · [cwalk.h:410](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L410)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_a367a53e0140b6f9).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_a367a53e0140b6f9).
 
 - [`os\path\cwk_path_get_root`](../../docs/core_catalog/bindings/os.lm2#L5107)
 
-  Determines the root of a path.
+  Определяет корень пути.
 
   **Форма вызова:**
 
@@ -244,17 +240,17 @@
   os\path\cwalk\cwk_path_get_root(path := input_path; length := input_length)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cwalk.h:159](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L159) · [cwalk.h:169](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L169)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_ca73545fb5618350).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_ca73545fb5618350).
 
 - [`os\path\cwk_path_get_segment_type`](../../docs/core_catalog/bindings/os.lm2#L4899)
 
-  Gets the type of the submitted path segment.
+  Получает type отправленного сегмента пути.
 
-  **Результат:** Returns the type of the segment.
+  **Результат:** Возвращает type сегмента.
 
   **Форма вызова:**
 
@@ -262,17 +258,17 @@
   os\path\cwalk\cwk_path_get_segment_type(segment := input_segment)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cwalk.h:412](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L412) · [cwalk.h:423](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L423)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_ba6c3f7205f18531).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_ba6c3f7205f18531).
 
 - [`os\path\cwk_path_has_extension`](../../docs/core_catalog/bindings/os.lm2#L4851)
 
-  Determines whether the file path has an extension.
+  Определяет, имеет ли путь к файлу расширение.
 
-  **Результат:** Returns true if the path has an extension or false otherwise.
+  **Результат:** Возвращает true, если путь имеет расширение, или false в противном случае.
 
   **Форма вызова:**
 
@@ -280,11 +276,11 @@
   os\path\cwalk\cwk_path_has_extension(path := input_path)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cwalk.h:283](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L283) · [cwalk.h:292](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L292)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_3b21db6a7aba0a1a).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_3b21db6a7aba0a1a).
 
 - [`os\path\path_extension`](../../docs/core_catalog/bindings/os.lm2#L5234)
 
@@ -294,11 +290,11 @@
   os\path\gb\path_extension(path := input_path)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [gb.h:2076](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2076)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_59646a54d139ce76).
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_59646a54d139ce76).
 
 - [`os\path\path_is_root`](../../docs/core_catalog/bindings/os.lm2#L5220)
 
@@ -308,11 +304,11 @@
   os\path\gb\path_is_root(path := input_path)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [gb.h:2074](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2074)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_250eecade7aaaa9f).
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_250eecade7aaaa9f).
 
 <a id="purpose-compose"></a>
 ## Соединение и нормализация
@@ -327,9 +323,9 @@
 
 - [`os\path\cwk_path_get_absolute`](../../docs/core_catalog/bindings/os.lm2#L4953)
 
-  Generates an absolute path based on a base.
+  Генерирует абсолютный путь на основе базы.
 
-  **Результат:** Returns the total amount of characters of the new absolute path.
+  **Результат:** Возвращает общее количество символов нового абсолютного пути.
 
   **Форма вызова:**
 
@@ -337,17 +333,17 @@
   os\path\cwalk\cwk_path_get_absolute(base := input_base; path := input_path; buffer := input_buffer; buffer_size := input_buffer_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cwalk.h:74](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L74) · [cwalk.h:93](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L93)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_216201e0298dc98c).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_216201e0298dc98c).
 
 - [`os\path\cwk_path_get_relative`](../../docs/core_catalog/bindings/os.lm2#L4936)
 
-  Generates a relative path based on a base.
+  Генерирует относительный путь на основе базы.
 
-  **Результат:** Returns the total amount of characters of the full path.
+  **Результат:** Возвращает общее количество символов полного пути.
 
   **Форма вызова:**
 
@@ -355,17 +351,17 @@
   os\path\cwalk\cwk_path_get_relative(base_directory := input_base_directory; path := input_path; buffer := input_buffer; buffer_size := input_buffer_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cwalk.h:96](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L96) · [cwalk.h:114](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L114)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_8bdafbb7f8f05bcb).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_8bdafbb7f8f05bcb).
 
 - [`os\path\cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L4858)
 
-  Determine whether the path is absolute or not.
+  Определите, является ли путь абсолютным или нет.
 
-  **Результат:** Returns true if the path is absolute or false otherwise.
+  **Результат:** Возвращает true, если путь абсолютный, или false в противном случае.
 
   **Форма вызова:**
 
@@ -373,17 +369,17 @@
   os\path\cwalk\cwk_path_is_absolute(path := input_path)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cwalk.h:191](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L191) · [cwalk.h:200](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L200)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_57429dc8c975e83d).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_57429dc8c975e83d).
 
 - [`os\path\cwk_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L4865)
 
-  Determine whether the path is relative or not.
+  Определите, является ли путь относительным или нет.
 
-  **Результат:** Returns true if the path is relative or false otherwise.
+  **Результат:** Возвращает true, если путь относительный, или false в противном случае.
 
   **Форма вызова:**
 
@@ -391,17 +387,17 @@
   os\path\cwalk\cwk_path_is_relative(path := input_path)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cwalk.h:202](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L202) · [cwalk.h:211](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L211)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_373e6cb7184a409a).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_373e6cb7184a409a).
 
 - [`os\path\cwk_path_join`](../../docs/core_catalog/bindings/os.lm2#L4970)
 
-  Joins two paths together.
+  Соединяет два пути вместе.
 
-  **Результат:** Returns the total amount of characters of the full, combined path.
+  **Результат:** Возвращает общее количество символов полного объединенного пути.
 
   **Форма вызова:**
 
@@ -409,17 +405,17 @@
   os\path\cwalk\cwk_path_join(path_a := input_path_a; path_b := input_path_b; buffer := input_buffer; buffer_size := input_buffer_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cwalk.h:117](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L117) · [cwalk.h:135](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L135)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_56b69d2109e12f89).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_56b69d2109e12f89).
 
 - [`os\path\cwk_path_join_multiple`](../../docs/core_catalog/bindings/os.lm2#L5123)
 
-  Joins multiple paths together.
+  Объединяет несколько путей вместе.
 
-  **Результат:** Returns the total amount of characters of the full, combined path.
+  **Результат:** Возвращает общее количество символов полного объединенного пути.
 
   **Форма вызова:**
 
@@ -427,18 +423,17 @@
   os\path\cwalk\cwk_path_join_multiple(paths := input_paths; buffer := input_buffer; buffer_size := input_buffer_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cwalk.h:138](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L138) · [cwalk.h:156](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L156)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_981e5c75a2c15d7d).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_981e5c75a2c15d7d).
 
 - [`os\path\cwk_path_normalize`](../../docs/core_catalog/bindings/os.lm2#L5088)
 
-  Creates a normalized version of the path.
+  Создает нормализованную версию пути.
 
-  **Результат:** The size which the complete normalized path has if it was not
-  truncated.
+  **Результат:** Размер полного нормализованного пути, если он не был усечен.
 
   **Форма вызова:**
 
@@ -446,11 +441,11 @@
   os\path\cwalk\cwk_path_normalize(path := input_path; buffer := input_buffer; buffer_size := input_buffer_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cwalk.h:318](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L318) · [cwalk.h:340](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L340)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_1470bbef0221734d).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_1470bbef0221734d).
 
 - [`os\path\path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L5210)
 
@@ -460,11 +455,11 @@
   os\path\gb\path_is_absolute(path := input_path)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [gb.h:2072](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2072)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_c9b0aa026bb86e6c).
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_c9b0aa026bb86e6c).
 
 - [`os\path\path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L5215)
 
@@ -474,11 +469,11 @@
   os\path\gb\path_is_relative(path := input_path)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [gb.h:2073](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2073)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a69b55a5b09feb5f).
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_a69b55a5b09feb5f).
 
 <a id="example-capi_1470bbef0221734d"></a>
 ### Шаблон вызова: `os\path\cwk_path_normalize`
@@ -542,9 +537,9 @@ Examples:
 
 - [`os\path\cwk_path_get_intersection`](../../docs/core_catalog/bindings/os.lm2#L4840)
 
-  Finds common portions in two paths.
+  Находит общие части в двух путях.
 
-  **Результат:** Returns the number of characters which are common in the base path.
+  **Результат:** Возвращает количество символов, которые являются общими в базовом пути.
 
   **Форма вызова:**
 
@@ -552,17 +547,17 @@ Examples:
   os\path\cwalk\cwk_path_get_intersection(path_base := input_path_base; path_other := input_path_other)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cwalk.h:343](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L343) · [cwalk.h:354](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L354)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_4a01ef7cfcfaeab9).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_4a01ef7cfcfaeab9).
 
 - [`os\path\cwk_path_get_style`](../../docs/core_catalog/bindings/os.lm2#L5152)
 
-  Gets the path style configuration.
+  Получает конфигурацию стиля пути.
 
-  **Результат:** Returns the current path style configuration.
+  **Результат:** Возвращает текущую конфигурацию стиля пути.
 
   **Форма вызова:**
 
@@ -570,17 +565,17 @@ Examples:
   os\path\cwalk\cwk_path_get_style()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [cwalk.h:484](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L484) · [cwalk.h:492](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L492)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_825eaee5cbc088aa).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_825eaee5cbc088aa).
 
 - [`os\path\cwk_path_guess_style`](../../docs/core_catalog/bindings/os.lm2#L4876)
 
-  Guesses the path style.
+  Угадывает стиль пути.
 
-  **Результат:** Returns the style which is most likely used for the path.
+  **Результат:** Возвращает стиль, который, скорее всего, используется для пути.
 
   **Форма вызова:**
 
@@ -588,17 +583,17 @@ Examples:
   os\path\cwalk\cwk_path_guess_style(path := input_path)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cwalk.h:459](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L459) · [cwalk.h:469](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L469)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_3c35b8300cc05418).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_3c35b8300cc05418).
 
 - [`os\path\cwk_path_is_separator`](../../docs/core_catalog/bindings/os.lm2#L4887)
 
-  Checks whether the submitted pointer points to a separator.
+  Проверяет, указывает ли отправленный pointer на разделитель.
 
-  **Результат:** Returns true if it is a separator, or false otherwise.
+  **Результат:** Возвращает true, если это разделитель, или false в противном случае.
 
   **Форма вызова:**
 
@@ -606,15 +601,15 @@ Examples:
   os\path\cwalk\cwk_path_is_separator(str := input_str)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cwalk.h:446](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L446) · [cwalk.h:457](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L457)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_670ea66024d36ce0).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_670ea66024d36ce0).
 
 - [`os\path\cwk_path_set_style`](../../docs/core_catalog/bindings/os.lm2#L4826)
 
-  Configures which path style is used.
+  Настраивает, какой стиль пути используется.
 
   **Форма вызова:**
 
@@ -622,11 +617,11 @@ Examples:
   os\path\cwalk\cwk_path_set_style(style := input_style)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cwalk.h:471](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L471) · [cwalk.h:482](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L482)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_037b944d5b838ad2).
+  [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_037b944d5b838ad2).
 
 - [`os\path\path_base_name`](../../docs/core_catalog/bindings/os.lm2#L5229)
 
@@ -636,11 +631,11 @@ Examples:
   os\path\gb\path_base_name(path := input_path)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [gb.h:2075](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2075)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_cef96ba1ccdeae90).
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_cef96ba1ccdeae90).
 
 - [`os\path\path_get_full_name`](../../docs/core_catalog/bindings/os.lm2#L5246)
 
@@ -650,11 +645,11 @@ Examples:
   os\path\gb\path_get_full_name(a := input_a; path := input_path)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [gb.h:2077](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2077)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_cf6a39c5d0630973).
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_cf6a39c5d0630973).
 
 - [`os\path\tinydir_close`](../../docs/core_catalog/bindings/os.lm2#L5343)
 
@@ -671,11 +666,11 @@ Examples:
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
 
   Источник: [tinydir.h:242](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L242) · [random_access_sample.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/random_access_sample.c#L32)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_2585a83e8ccbd515).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.ru.md#method-capi_2585a83e8ccbd515).
 
 - [`os\path\tinydir_file_open`](../../docs/core_catalog/bindings/os.lm2#L5325)
 
@@ -697,11 +692,11 @@ Examples:
              file.is_dir?"yes":"no", file.is_reg?"yes":"no");
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
 
   Источник: [tinydir.h:254](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L254) · [file_open_sample.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/file_open_sample.c#L12)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_e12a950a0a52ddda).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.ru.md#method-capi_e12a950a0a52ddda).
 
 - [`os\path\tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L5335)
 
@@ -723,15 +718,15 @@ Examples:
   bail:
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
 
   Источник: [tinydir.h:245](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L245) · [iterate_sample.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/iterate_sample.c#L29)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_9bd6fd5a2929cd21).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.ru.md#method-capi_9bd6fd5a2929cd21).
 
 - [`os\path\tinydir_open`](../../docs/core_catalog/bindings/os.lm2#L5295)
 
-  declarations
+  декларации
 
   **Фрагмент исходного примера:**
 
@@ -751,11 +746,11 @@ Examples:
           {
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
 
   Источник: [tinydir.h:235](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L235) · [tinydir.h:238](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L238)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_a1cfc64ca51a6dae).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.ru.md#method-capi_a1cfc64ca51a6dae).
 
 - [`os\path\tinydir_open_sorted`](../../docs/core_catalog/bindings/os.lm2#L5301)
 
@@ -777,11 +772,11 @@ Examples:
           {
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
 
   Источник: [tinydir.h:240](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L240) · [random_access_sample.c:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/random_access_sample.c#L8)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_01d45144eb37c616).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.ru.md#method-capi_01d45144eb37c616).
 
 - [`os\path\tinydir_open_subdir_n`](../../docs/core_catalog/bindings/os.lm2#L5313)
 
@@ -791,11 +786,11 @@ Examples:
   os\path\tinydir\tinydir_open_subdir_n(dir := input_dir; i := input_i)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tinydir.h:251](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L251)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_816347a61128c803).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.ru.md#method-capi_816347a61128c803).
 
 - [`os\path\tinydir_readfile`](../../docs/core_catalog/bindings/os.lm2#L5268)
 
@@ -817,11 +812,11 @@ Examples:
           if (file.is_dir)
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
 
   Источник: [tinydir.h:247](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L247) · [iterate_sample.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/iterate_sample.c#L16)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_9bd92f3e865d3c91).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.ru.md#method-capi_9bd92f3e865d3c91).
 
 - [`os\path\tinydir_readfile_n`](../../docs/core_catalog/bindings/os.lm2#L5282)
 
@@ -843,11 +838,11 @@ Examples:
           if (file.is_dir)
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
 
   Источник: [tinydir.h:249](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L249) · [random_access_sample.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/random_access_sample.c#L17)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_07a7326bf829b13b).
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.ru.md#method-capi_07a7326bf829b13b).
 
 - [`os\path\wai_getExecutablePath`](../../docs/core_catalog/bindings/os.lm2#L5373)
 
@@ -869,11 +864,11 @@ Examples:
     printf("executable path: %s\n", path);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
   Источник: [whereami.h:41](https://github.com/gpakosz/whereami/blob/dcb52a058dc14530ba9ae05e4339bd3ddfae0e0e/src/whereami.h#L41) · [library.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/whereami/example/library.c#L16)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_whereami.md#method-capi_5f8b741ff264264e).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_whereami.ru.md#method-capi_5f8b741ff264264e).
 
 - [`os\path\wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L5380)
 
@@ -895,11 +890,11 @@ Examples:
     printf("module path: %s\n", path);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
+  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
   Источник: [whereami.h:63](https://github.com/gpakosz/whereami/blob/dcb52a058dc14530ba9ae05e4339bd3ddfae0e0e/src/whereami.h#L63) · [library.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/whereami/example/library.c#L30)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/extras_whereami.md#method-capi_41dbd56714810e95).
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_whereami.ru.md#method-capi_41dbd56714810e95).
 
 <a id="example-capi_5f8b741ff264264e"></a>
 ### Шаблон вызова: `os\path\wai_getExecutablePath`

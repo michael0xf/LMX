@@ -1,0 +1,249 @@
+# netsurf_extra:libhubbub — справка по методам
+
+Закреплённая версия исходников: `0.3.8`. Лицензия: MIT.
+
+После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+
+<a id="method-capi_17cca74c4d6d4e21"></a>
+## `hubbub_error_to_string`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `error` | `hubbub_error` | error code для преобразования |
+
+```c
+const char * hubbub_error_to_string ( hubbub_error error )
+```
+
+Преобразование значения ошибки гомона в string
+
+Преобразование error code гомона в string
+
+**Результат:** pointer на строковое представление ошибки или NULL, если неизвестно.
+
+**Форма вызова:**
+
+```lm2
+document\html\libhubbub\hubbub_error_to_string(error := input_error)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [errors.c:12](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/src/utils/errors.c#L12) · [errors.h:34](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/errors.h#L34) · [errors.h:35](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/errors.h#L35)
+
+
+<a id="method-capi_4cd886a8d69706ad"></a>
+## `hubbub_parser_completed`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `parser` | `hubbub_parser *` | parser для информирования |
+
+```c
+hubbub_error hubbub_parser_completed ( hubbub_parser * parser )
+```
+
+Сообщите parser, что последний фрагмент данных был проанализирован.
+
+**Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
+
+**Форма вызова:**
+
+```lm2
+document\html\libhubbub\hubbub_parser_completed(parser := input_parser)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [parser.c:273](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/src/parser.c#L273) · [parser.h:98](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L98) · [parser.h:99](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L99)
+
+
+<a id="method-capi_86a323297ca71ae4"></a>
+## `hubbub_parser_create`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `enc` | `const char *` | Кодировка исходного документа или NULL для автоматического определения. |
+| `fix_enc` | `bool` | Разрешить исправление кодировки, если ею часто злоупотребляют. |
+| `parser` | `hubbub_parser * *` | pointer на местоположение для получения instance parser |
+
+```c
+hubbub_error hubbub_parser_create ( const char * enc , bool fix_enc , hubbub_parser * * parser )
+```
+
+Создать анализатор шума
+
+**Результат:** HUBBUB_OK в случае успеха, HUBBUB_BADPARM в случае неверных parameter, HUBBUB_NOMEM в случае нехватки memory, HUBBUB_BADENCODING, если `enc` не поддерживается.
+
+**Форма вызова:**
+
+```lm2
+document\html\libhubbub\hubbub_parser_create(enc := input_enc; fix_enc := input_fix_enc; parser := input_parser)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [parser.c:30](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/src/parser.c#L30) · [parser.h:66](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L66) · [parser.h:67](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L67)
+
+
+<a id="method-capi_8d1840bcbefef2a3"></a>
+## `hubbub_parser_destroy`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `parser` | `hubbub_parser *` | instance parser для уничтожения |
+
+```c
+hubbub_error hubbub_parser_destroy ( hubbub_parser * parser )
+```
+
+Уничтожить parser гомона
+
+**Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
+
+**Форма вызова:**
+
+```lm2
+document\html\libhubbub\hubbub_parser_destroy(parser := input_parser)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [parser.c:96](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/src/parser.c#L96) · [parser.h:69](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L69) · [parser.h:70](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L70)
+
+
+<a id="method-capi_08a5921e4bfab31c"></a>
+## `hubbub_parser_insert_chunk`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `parser` | `hubbub_parser *` | instance parser для использования |
+| `data` | `const uint8_t *` | Данные для анализа (закодированные во входной кодировке) |
+| `len` | `size_t` | Длина данных в byte |
+
+```c
+hubbub_error hubbub_parser_insert_chunk ( hubbub_parser * parser , const uint8_t * data , size_t len )
+```
+
+Вставьте фрагмент данных во input stream parser шума.
+
+Эти данные закодированы во входной кодировке
+
+Вставляет заданные данные во input stream, готовые к анализу, но не вызывает никакой дополнительной обработки входных данных. Это полезно, чтобы позволить callback Hubub добавлять вычисленные данные к входным данным.
+
+Вставьте фрагмент данных во input stream parser шума.
+
+Вставляет заданные данные во input stream, готовые к анализу, но не вызывает никакой дополнительной обработки входных данных. Это полезно, чтобы позволить callback Hubub добавлять вычисленные данные к входным данным.
+
+**Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
+
+**Форма вызова:**
+
+```lm2
+document\html\libhubbub\hubbub_parser_insert_chunk(parser := input_parser; data := input_data; len := input_len)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [parser.c:206](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/src/parser.c#L206) · [parser.h:82](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L82) · [parser.h:96](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L96)
+
+
+<a id="method-capi_23415260c32947c8"></a>
+## `hubbub_parser_parse_chunk`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `parser` | `hubbub_parser *` | instance parser для использования |
+| `data` | `const uint8_t *` | Данные для анализа (закодированные во входной кодировке) |
+| `len` | `size_t` | Длина данных в byte |
+
+```c
+hubbub_error hubbub_parser_parse_chunk ( hubbub_parser * parser , const uint8_t * data , size_t len )
+```
+
+Эти данные закодированы во входной кодировке
+
+Передать фрагмент данных в анализатор шума для анализа.
+
+**Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
+
+**Форма вызова:**
+
+```lm2
+document\html\libhubbub\hubbub_parser_parse_chunk(parser := input_parser; data := input_data; len := input_len)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [parser.c:227](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/src/parser.c#L227) · [parser.h:78](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L78) · [parser.h:79](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L79)
+
+
+<a id="method-capi_e2784a553a9c62f1"></a>
+## `hubbub_parser_read_charset`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `parser` | `hubbub_parser *` | instance parser для запроса |
+| `source` | `hubbub_charset_source *` | pointer на местоположение для получения источника кодировки |
+
+```c
+const char * hubbub_parser_read_charset ( hubbub_parser * parser , hubbub_charset_source * source )
+```
+
+Прочитать кодировку документа
+
+**Результат:** pointer на имя набора символов (постоянный; не освобождать) или NULL, если неизвестно.
+
+**Форма вызова:**
+
+```lm2
+document\html\libhubbub\hubbub_parser_read_charset(parser := input_parser; source := input_source)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [parser.c:298](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/src/parser.c#L298) · [parser.h:101](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L101) · [parser.h:102](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L102)
+
+
+<a id="method-capi_53e6c2b008cdd53d"></a>
+## `hubbub_parser_setopt`
+
+### Аргументы
+
+| Имя | Native type | Назначение |
+|---|---|---|
+| `parser` | `hubbub_parser *` | instance parser для настройки |
+| `type` | `hubbub_parser_opttype` | Возможность установки |
+| `params` | `hubbub_parser_optparams *` | parameter, специфичные для опции |
+
+```c
+hubbub_error hubbub_parser_setopt ( hubbub_parser * parser , hubbub_parser_opttype type , hubbub_parser_optparams * params )
+```
+
+Настройка parser хаба
+
+**Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
+
+**Форма вызова:**
+
+```lm2
+document\html\libhubbub\hubbub_parser_setopt(parser := input_parser; type := input_type; params := input_params)
+```
+
+Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+Источник: [parser.c:118](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/src/parser.c#L118) · [parser.h:72](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L72) · [parser.h:73](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L73)

@@ -27,11 +27,9 @@ L-BFGS минимизирует функцию нескольких переме
 
 - [`math\optimize\lbfgs`](../../docs/core_catalog/bindings/math.lm2#L34973)
 
-  Start a L-BFGS optimization.
+  Запустите оптимизацию L-BFGS.
 
-  **Результат:** int         The status code. This function returns zero if the
-  minimization process terminates without an error. A
-  non-zero value indicates an error.
+  **Результат:** int status code. Эта function возвращает ноль, если процесс минимизации завершается без ошибки. Ненулевое значение указывает на ошибку.
 
   **Форма вызова:**
 
@@ -39,15 +37,15 @@ L-BFGS минимизирует функцию нескольких переме
   math\optimize\liblbfgs\lbfgs(n := input_n; x := input_x; ptr_fx := input_ptr_fx; proc_evaluate := input_proc_evaluate; proc_progress := input_proc_progress; instance := input_instance; param := input_param)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lbfgs.h:440](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L440) · [lbfgs.h:477](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L477)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_3269b6dba5e31cab).
+  [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.ru.md#method-capi_3269b6dba5e31cab).
 
 - [`math\optimize\lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L34993)
 
-  Free an array of variables.
+  Освободите array переменных.
 
   **Форма вызова:**
 
@@ -55,15 +53,15 @@ L-BFGS минимизирует функцию нескольких переме
   math\optimize\liblbfgs\lbfgs_free(x := input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lbfgs.h:510](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L510) · [lbfgs.h:516](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L516)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_1dc3cc24d811870c).
+  [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.ru.md#method-capi_1dc3cc24d811870c).
 
 - [`math\optimize\lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L34936)
 
-  Allocate an array for variables.
+  Выделите array для переменных.
 
   **Форма вызова:**
 
@@ -71,15 +69,15 @@ L-BFGS минимизирует функцию нескольких переме
   math\optimize\liblbfgs\lbfgs_malloc(n := input_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lbfgs.h:497](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L497) · [lbfgs.h:508](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L508)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_8e3faacc08ad183c).
+  [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.ru.md#method-capi_8e3faacc08ad183c).
 
 - [`math\optimize\lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L34983)
 
-  Initialize L-BFGS parameters to the default values.
+  Инициализируйте parameter L-BFGS значениями по умолчанию.
 
   **Форма вызова:**
 
@@ -87,15 +85,15 @@ L-BFGS минимизирует функцию нескольких переме
   math\optimize\liblbfgs\lbfgs_parameter_init(param := input_param)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lbfgs.h:487](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L487) · [lbfgs.h:495](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L495)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_e3835af35a545eca).
+  [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.ru.md#method-capi_e3835af35a545eca).
 
 - [`math\optimize\lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L34926)
 
-  Get string description of an lbfgs() return code.
+  Получите строковое описание кода возврата lbfgs().
 
   **Форма вызова:**
 
@@ -103,11 +101,11 @@ L-BFGS минимизирует функцию нескольких переме
   math\optimize\liblbfgs\lbfgs_strerror(err := input_err)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [lbfgs.h:518](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L518) · [lbfgs.h:523](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L523)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_e8f10d24b8998dfb).
+  [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.ru.md#method-capi_e8f10d24b8998dfb).
 
 <a id="example-capi_3269b6dba5e31cab"></a>
 ### Шаблон вызова: `math\optimize\lbfgs`

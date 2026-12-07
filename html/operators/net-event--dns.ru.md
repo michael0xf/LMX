@@ -30,9 +30,9 @@
 
 - [`net\event\bufferevent_socket_get_dns_error`](../../docs/core_catalog/bindings/net.lm2#L8342)
 
-  Return the error code for the last failed DNS lookup attempt made by bufferevent_socket_connect_hostname().
+  Возвращает error code последней неудачной попытки поиска DNS, предпринятой bufferevent_socket_connect_hostname().
 
-  **Результат:** DNS error code.
+  **Результат:** error code DNS.
 
   **Форма вызова:**
 
@@ -40,15 +40,15 @@
   net\event\libevent\bufferevent_socket_get_dns_error(bev := input_bev)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bufferevent.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L245) · [bufferevent.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L254)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_efd64d25a278d60a).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_efd64d25a278d60a).
 
 - [`net\event\evdns_base_clear_host_addresses`](../../docs/core_catalog/bindings/net.lm2#L8674)
 
-  Remove all hosts entries that have been loaded into the event_base via evdns_base_load_hosts or via event_base_resolv_conf_parse.
+  Удалите все записи хостов, которые были загружены в event_base через evdns_base_load_hosts или через event_base_resolv_conf_parse.
 
   **Форма вызова:**
 
@@ -56,17 +56,17 @@
   net\event\libevent\evdns_base_clear_host_addresses(base := input_base)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dns.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L276) · [dns.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L283)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_006dd407b75d3f05).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_006dd407b75d3f05).
 
 - [`net\event\evdns_base_clear_nameservers_and_suspend`](../../docs/core_catalog/bindings/net.lm2#L8650)
 
-  Remove all configured nameservers, and suspend all pending resolves.
+  Удалите все настроенные серверы имен и приостановите все ожидающие разрешения.
 
-  **Результат:** 0 if successful, or -1 if an error occurred
+  **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
   **Форма вызова:**
 
@@ -74,17 +74,17 @@
   net\event\libevent\evdns_base_clear_nameservers_and_suspend(base := input_base)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [evdns.c:2414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2414) · [dns.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L325)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d945bf513b071b85).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_d945bf513b071b85).
 
 - [`net\event\evdns_base_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L8639)
 
-  Obtain nameserver information using the Windows API.
+  Получите информацию о сервере имен с помощью Windows API.
 
-  **Результат:** 0 if successful, or -1 if an error occurred
+  **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
   **Форма вызова:**
 
@@ -92,17 +92,17 @@
   net\event\libevent\evdns_base_config_windows_nameservers(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dns.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L515) · [dns.h:526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L526)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e1fe4c94a7706979).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_e1fe4c94a7706979).
 
 - [`net\event\evdns_base_count_nameservers`](../../docs/core_catalog/bindings/net.lm2#L8657)
 
-  Get the number of configured nameservers.
+  Получите количество настроенных серверов имен.
 
-  **Результат:** the number of configured nameservers
+  **Результат:** количество настроенных серверов имен
 
   **Форма вызова:**
 
@@ -110,15 +110,15 @@
   net\event\libevent\evdns_base_count_nameservers(base := input_base)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [evdns.c:2388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2388) · [dns.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L310)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_34eb19bbe7fc2b7f).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_34eb19bbe7fc2b7f).
 
 - [`net\event\evdns_base_free`](../../docs/core_catalog/bindings/net.lm2#L11220)
 
-  Shut down the asynchronous DNS resolver and terminate all active requests.
+  Завершите работу асинхронного преобразователя DNS и завершите все активные запросы.
 
   **Форма вызова:**
 
@@ -126,19 +126,17 @@
   net\event\libevent\evdns_base_free(base := input_base; fail_requests := input_fail_requests)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dns.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L261) · [dns.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L274)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5c3183154252f58f).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_5c3183154252f58f).
 
 - [`net\event\evdns_base_get_nameserver_addr`](../../docs/core_catalog/bindings/net.lm2#L11239)
 
-  Retrieve the address of the 'idx'th configured nameserver.
+  Получите адрес настроенного сервера имен 'idx'th.
 
-  **Результат:** the number of bytes written into sa on success.  On failure, returns
-  -1 if idx is greater than the number of configured nameservers, or a
-  value greater than 'len' if len was not high enough.
+  **Результат:** количество byte, записанных в sa в случае успеха.  В случае ошибки возвращает -1, если idx больше количества настроенных серверов имен, или значение больше 'len', если len недостаточно велико.
 
   **Форма вызова:**
 
@@ -146,15 +144,15 @@
   net\event\libevent\evdns_base_get_nameserver_addr(base := input_base; idx := input_idx; sa := input_sa; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dns.h:731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L731) · [dns.h:744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L744)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5cc04eb8f8ad92bb).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_5cc04eb8f8ad92bb).
 
 - [`net\event\evdns_base_load_hosts`](../../docs/core_catalog/bindings/net.lm2#L11086)
 
-  Load an /etc/hosts-style file from 'hosts_fname' into 'base'.
+  Загрузите файл в стиле /etc/hosts из 'hosts_fname' в 'base'.
 
   **Форма вызова:**
 
@@ -162,17 +160,17 @@
   net\event\libevent\evdns_base_load_hosts(base := input_base; hosts_fname := input_hosts_fname)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dns.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L498) · [dns.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L512)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4fade54cf054025b).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_4fade54cf054025b).
 
 - [`net\event\evdns_base_nameserver_add`](../../docs/core_catalog/bindings/net.lm2#L11050)
 
-  Add a nameserver.
+  Добавьте сервер имен.
 
-  **Результат:** 0 if successful, or -1 if an error occurred
+  **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
   **Форма вызова:**
 
@@ -180,17 +178,17 @@
   net\event\libevent\evdns_base_nameserver_add(base := input_base; address := input_address)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [evdns.c:2603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2603) · [dns.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L295)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_cf5d9cd26e0346cc).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_cf5d9cd26e0346cc).
 
 - [`net\event\evdns_base_nameserver_ip_add`](../../docs/core_catalog/bindings/net.lm2#L11099)
 
-  Add a nameserver by string address.
+  Добавьте сервер имен по строковому адресу.
 
-  **Результат:** 0 if successful, or -1 if an error occurred
+  **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
   **Форма вызова:**
 
@@ -198,15 +196,15 @@
   net\event\libevent\evdns_base_nameserver_ip_add(base := input_base; ip_as_string := input_ip_as_string)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [evdns.c:2648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2648) · [dns.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L351)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3824488bd37c7c83).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_3824488bd37c7c83).
 
 - [`net\event\evdns_base_nameserver_sockaddr_add`](../../docs/core_catalog/bindings/net.lm2#L11024)
 
-  Add a nameserver by sockaddr.
+  Добавьте сервер имен с помощью sockaddr.
 
   **Форма вызова:**
 
@@ -214,17 +212,17 @@
   net\event\libevent\evdns_base_nameserver_sockaddr_add(base := input_base; sa := input_sa; len := input_len; flags := input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dns.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L372) · [dns.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L377)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7f24a65f8ff2e9d7).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_7f24a65f8ff2e9d7).
 
 - [`net\event\evdns_base_new`](../../docs/core_catalog/bindings/net.lm2#L11858)
 
-  Initialize the asynchronous DNS library.
+  Инициализируйте асинхронную библиотеку DNS.
 
-  **Результат:** evdns_base object if successful, or NULL if an error occurred.
+  **Результат:** object evdns_base в случае успеха или NULL в случае возникновения ошибки.
 
   **Форма вызова:**
 
@@ -232,18 +230,17 @@
   net\event\libevent\evdns_base_new(event_base := input_event_base; initialize_nameservers := input_initialize_nameservers)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dns.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L244) · [dns.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L258)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_1bcfab65d6580d34).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_1bcfab65d6580d34).
 
 - [`net\event\evdns_base_resolv_conf_parse`](../../docs/core_catalog/bindings/net.lm2#L11256)
 
-  Parse a resolv.conf file.
+  Разберите файл resolv.conf.
 
-  **Результат:** 0 if successful, or various positive error codes if an error
-  occurred (see above)
+  **Результат:** 0 в случае успеха или различные положительные error code в случае возникновения ошибки (см. выше).
 
   **Форма вызова:**
 
@@ -251,17 +248,17 @@
   net\event\libevent\evdns_base_resolv_conf_parse(base := input_base; flags := input_flags; filename := input_filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [evdns.c:3630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L3630) · [dns.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L473)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9ab972531dc51df6).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_9ab972531dc51df6).
 
 - [`net\event\evdns_base_resume`](../../docs/core_catalog/bindings/net.lm2#L8664)
 
-  Resume normal operation and continue any suspended resolve requests.
+  Возобновите нормальную работу и продолжайте выполнение всех приостановленных запросов на разрешение.
 
-  **Результат:** 0 if successful, or -1 if an error occurred
+  **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
   **Форма вызова:**
 
@@ -269,15 +266,15 @@
   net\event\libevent\evdns_base_resume(base := input_base)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [evdns.c:2487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2487) · [dns.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L338)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2b924d11610d13b9).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_2b924d11610d13b9).
 
 - [`net\event\evdns_base_search_add`](../../docs/core_catalog/bindings/net.lm2#L11074)
 
-  Add a domain to the list of search domains
+  Добавить домен в список поисковых доменов
 
   **Форма вызова:**
 
@@ -285,15 +282,15 @@
   net\event\libevent\evdns_base_search_add(base := input_base; domain := input_domain)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [evdns.c:3173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L3173) · [dns.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L538)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_46bd7f292c672611).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_46bd7f292c672611).
 
 - [`net\event\evdns_base_search_clear`](../../docs/core_catalog/bindings/net.lm2#L8680)
 
-  Clear the list of search domains.
+  Очистите список поисковых доменов.
 
   **Форма вызова:**
 
@@ -301,15 +298,15 @@
   net\event\libevent\evdns_base_search_clear(base := input_base)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [evdns.c:3121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L3121) · [dns.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L531)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f0510649d1dafadd).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_f0510649d1dafadd).
 
 - [`net\event\evdns_base_search_ndots_set`](../../docs/core_catalog/bindings/net.lm2#L11062)
 
-  Set the 'ndots' parameter for searches.
+  Установите parameter 'ndots' для поиска.
 
   **Форма вызова:**
 
@@ -317,17 +314,17 @@
   net\event\libevent\evdns_base_search_ndots_set(base := input_base; ndots := input_ndots)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [evdns.c:3185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L3185) · [dns.h:547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L547)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f9cdd4c5d977a792).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_f9cdd4c5d977a792).
 
 - [`net\event\evdns_base_set_option`](../../docs/core_catalog/bindings/net.lm2#L11167)
 
-  Set the value of a configuration option.
+  Установите значение параметра конфигурации.
 
-  **Результат:** 0 if successful, or -1 if an error occurred
+  **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
   **Форма вызова:**
 
@@ -335,17 +332,17 @@
   net\event\libevent\evdns_base_set_option(base := input_base; option := input_option; val := input_val)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [evdns.c:3459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L3459) · [dns.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L452)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a4c06117174516a3).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_a4c06117174516a3).
 
 - [`net\event\evdns_clear_nameservers_and_suspend`](../../docs/core_catalog/bindings/net.lm2#L13364)
 
-  Remove all configured nameservers, and suspend all pending resolves.
+  Удалите все настроенные серверы имен и приостановите все ожидающие разрешения.
 
-  **Результат:** 0 if successful, or -1 if an error occurred
+  **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
   **Форма вызова:**
 
@@ -353,15 +350,15 @@
   net\event\libevent\evdns_clear_nameservers_and_suspend()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [dns_compat.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L137) · [dns_compat.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L150)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3380e5269ae40c3e).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_3380e5269ae40c3e).
 
 - [`net\event\evdns_close_server_port`](../../docs/core_catalog/bindings/net.lm2#L8701)
 
-  Close down a DNS server port, and free associated structures.
+  Закройте порт сервера DNS и освободите связанные structure.
 
   **Форма вызова:**
 
@@ -369,11 +366,11 @@
   net\event\libevent\evdns_close_server_port(port := input_port)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [evdns.c:1762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L1762) · [dns.h:656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L656)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_039eb0cadd5352fe).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_039eb0cadd5352fe).
 
 - [`net\event\evdns_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L13369)
 
@@ -383,17 +380,17 @@
   net\event\libevent\evdns_config_windows_nameservers()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [dns_compat.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L350)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ee87eee98a881e67).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_ee87eee98a881e67).
 
 - [`net\event\evdns_count_nameservers`](../../docs/core_catalog/bindings/net.lm2#L13376)
 
-  Get the number of configured nameservers.
+  Получите количество настроенных серверов имен.
 
-  **Результат:** the number of configured nameservers
+  **Результат:** количество настроенных серверов имен
 
   **Форма вызова:**
 
@@ -401,17 +398,17 @@
   net\event\libevent\evdns_count_nameservers()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [dns_compat.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L119) · [dns_compat.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L135)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_de13133b74486fb3).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_de13133b74486fb3).
 
 - [`net\event\evdns_err_to_string`](../../docs/core_catalog/bindings/net.lm2#L9275)
 
-  Convert a DNS error code to a string.
+  Преобразуйте error code DNS в string.
 
-  **Результат:** a string containing an explanation of the error code
+  **Результат:** string, содержащая объяснение error code
 
   **Форма вызова:**
 
@@ -419,15 +416,15 @@
   net\event\libevent\evdns_err_to_string(err := input_err)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dns.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L285) · [dns.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L292)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8cfa2f49ac4f6674).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_8cfa2f49ac4f6674).
 
 - [`net\event\evdns_get_global_base`](../../docs/core_catalog/bindings/net.lm2#L13302)
 
-  Return the global evdns_base created by event_init() and used by the other deprecated functions.
+  Верните глобальный evdns_base, созданный event_init() и используемый другими устаревшими function.
 
   **Форма вызова:**
 
@@ -435,17 +432,17 @@
   net\event\libevent\evdns_get_global_base()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [dns_compat.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L74) · [dns_compat.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L82)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c28b906639162a8c).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_c28b906639162a8c).
 
 - [`net\event\evdns_init`](../../docs/core_catalog/bindings/net.lm2#L13383)
 
-  Initialize the asynchronous DNS library.
+  Инициализируйте асинхронную библиотеку DNS.
 
-  **Результат:** 0 if successful, or -1 if an error occurred
+  **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
   **Форма вызова:**
 
@@ -453,17 +450,17 @@
   net\event\libevent\evdns_init()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [dns_compat.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L54) · [dns_compat.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L71)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ed1be4a534686786).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_ed1be4a534686786).
 
 - [`net\event\evdns_nameserver_add`](../../docs/core_catalog/bindings/net.lm2#L9224)
 
-  Add a nameserver.
+  Добавьте сервер имен.
 
-  **Результат:** 0 if successful, or -1 if an error occurred
+  **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
   **Форма вызова:**
 
@@ -471,17 +468,17 @@
   net\event\libevent\evdns_nameserver_add(address := input_address)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dns_compat.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L102) · [dns_compat.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L117)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0a8e0a2dc3c013b7).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_0a8e0a2dc3c013b7).
 
 - [`net\event\evdns_nameserver_ip_add`](../../docs/core_catalog/bindings/net.lm2#L7911)
 
-  Add a nameserver.
+  Добавьте сервер имен.
 
-  **Результат:** 0 if successful, or -1 if an error occurred
+  **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
   **Форма вызова:**
 
@@ -489,18 +486,17 @@
   net\event\libevent\evdns_nameserver_ip_add(ip_as_string := input_ip_as_string)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dns_compat.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L168) · [dns_compat.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L182)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_85c60de4273b12f6).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_85c60de4273b12f6).
 
 - [`net\event\evdns_resolv_conf_parse`](../../docs/core_catalog/bindings/net.lm2#L13039)
 
-  Parse a resolv.conf file.
+  Разберите файл resolv.conf.
 
-  **Результат:** 0 if successful, or various positive error codes if an error
-  occurred (see above)
+  **Результат:** 0 в случае успеха или различные положительные error code в случае возникновения ошибки (см. выше).
 
   **Форма вызова:**
 
@@ -508,17 +504,17 @@
   net\event\libevent\evdns_resolv_conf_parse(flags := input_flags; filename := input_filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dns_compat.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L270) · [dns_compat.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L296)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b64b653ea7facd00).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_b64b653ea7facd00).
 
 - [`net\event\evdns_resume`](../../docs/core_catalog/bindings/net.lm2#L13390)
 
-  Resume normal operation and continue any suspended resolve requests.
+  Возобновите нормальную работу и продолжайте выполнение всех приостановленных запросов на разрешение.
 
-  **Результат:** 0 if successful, or -1 if an error occurred
+  **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
   **Форма вызова:**
 
@@ -526,15 +522,15 @@
   net\event\libevent\evdns_resume()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [dns_compat.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L152) · [dns_compat.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L166)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_981755167c6bbbd1).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_981755167c6bbbd1).
 
 - [`net\event\evdns_search_add`](../../docs/core_catalog/bindings/net.lm2#L7889)
 
-  Add a domain to the list of search domains
+  Добавить домен в список поисковых доменов
 
   **Форма вызова:**
 
@@ -542,15 +538,15 @@
   net\event\libevent\evdns_search_add(domain := input_domain)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dns_compat.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L308) · [dns_compat.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L318)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_eb6a83188878671b).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_eb6a83188878671b).
 
 - [`net\event\evdns_search_clear`](../../docs/core_catalog/bindings/net.lm2#L13453)
 
-  Clear the list of search domains.
+  Очистите список поисковых доменов.
 
   **Форма вызова:**
 
@@ -558,15 +554,15 @@
   net\event\libevent\evdns_search_clear()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [dns_compat.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L298) · [dns_compat.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L306)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_afe93db6ce0b69e1).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_afe93db6ce0b69e1).
 
 - [`net\event\evdns_search_ndots_set`](../../docs/core_catalog/bindings/net.lm2#L7970)
 
-  Set the 'ndots' parameter for searches.
+  Установите parameter 'ndots' для поиска.
 
   **Форма вызова:**
 
@@ -574,15 +570,15 @@
   net\event\libevent\evdns_search_ndots_set(ndots := input_ndots)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dns_compat.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L320) · [dns_compat.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L333)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f2e3f52ddc9703a3).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_f2e3f52ddc9703a3).
 
 - [`net\event\evdns_set_log_fn`](../../docs/core_catalog/bindings/net.lm2#L7783)
 
-  Set the callback function to handle DNS log messages. If this callback is not set, evdns log messages are handled with the regular Libevent logging system.
+  Установите callback для обработки сообщений журнала DNS. Если этот callback не установлен, сообщения журнала evdns обрабатываются с помощью обычной системы журналирования Libevent.
 
   **Форма вызова:**
 
@@ -590,17 +586,17 @@
   net\event\libevent\evdns_set_log_fn(fn := input_fn)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dns.h:567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L567) · [dns.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L575)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_14a2f8295f36de73).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_14a2f8295f36de73).
 
 - [`net\event\evdns_set_option`](../../docs/core_catalog/bindings/net.lm2#L9440)
 
-  Set the value of a configuration option.
+  Установите значение параметра конфигурации.
 
-  **Результат:** 0 if successful, or -1 if an error occurred
+  **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
   **Форма вызова:**
 
@@ -608,15 +604,15 @@
   net\event\libevent\evdns_set_option(option := input_option; val := input_val; flags := input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dns_compat.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L251) · [dns_compat.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L268)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7bc999be1e9ea6bd).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_7bc999be1e9ea6bd).
 
 - [`net\event\evdns_set_random_bytes_fn`](../../docs/core_catalog/bindings/net.lm2#L9247)
 
-  Set a callback used to generate random bytes. By default, we use the same function as passed to evdns_set_transaction_id_fn to generate bytes two at a time. If a function is provided here, it's also used to generate transaction IDs.
+  Установите callback, используемый для генерации случайных byte. По умолчанию мы используем ту же function, что и evdns_set_transaction_id_fn, для генерации byte по два за раз. Если здесь указана function, она также используется для генерации transaction IDs.
 
   **Форма вызова:**
 
@@ -624,15 +620,15 @@
   net\event\libevent\evdns_set_random_bytes_fn(fn := input_fn)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dns.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L590) · [dns.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L600)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e681641ccf39b6aa).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_e681641ccf39b6aa).
 
 - [`net\event\evdns_set_transaction_id_fn`](../../docs/core_catalog/bindings/net.lm2#L7879)
 
-  Set a callback that will be invoked to generate transaction IDs. By default, we pick transaction IDs based on the current clock time, which is bad for security.
+  Установите callback, который будет вызываться для генерации transaction IDs. По умолчанию мы выбираем transaction IDs на основе текущего времени, что плохо для безопасности.
 
   **Форма вызова:**
 
@@ -640,15 +636,15 @@
   net\event\libevent\evdns_set_transaction_id_fn(fn := input_fn)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dns.h:577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L577) · [dns.h:588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L588)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_95dccda8052e2146).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_95dccda8052e2146).
 
 - [`net\event\evdns_shutdown`](../../docs/core_catalog/bindings/net.lm2#L9300)
 
-  Shut down the asynchronous DNS resolver and terminate all active requests.
+  Завершите работу асинхронного преобразователя DNS и завершите все активные запросы.
 
   **Форма вызова:**
 
@@ -656,15 +652,15 @@
   net\event\libevent\evdns_shutdown(fail_requests := input_fail_requests)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dns_compat.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L84) · [dns_compat.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L100)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b761cb3f5bd608a4).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_b761cb3f5bd608a4).
 
 - [`net\event\evutil_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L9202)
 
-  Release storage allocated by evutil_getaddrinfo or evdns_getaddrinfo.
+  Освободите storage, выделенное evutil_getaddrinfo или evdns_getaddrinfo.
 
   **Форма вызова:**
 
@@ -672,11 +668,11 @@
   net\event\libevent\evutil_freeaddrinfo(ai := input_ai)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L811) · [util.h:813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L813)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ce9665dc2743099c).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_ce9665dc2743099c).
 
 ### Записи и ответы DNS
 
@@ -691,7 +687,7 @@
 
 - [`net\event\evdns_add_server_port`](../../docs/core_catalog/bindings/net.lm2#L9358)
 
-  As evdns_server_new_with_base.
+  Как evdns_server_new_with_base.
 
   **Форма вызова:**
 
@@ -699,18 +695,17 @@
   net\event\libevent\evdns_add_server_port(socket := input_socket; flags := input_flags; callback := input_callback; user_data := input_user_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dns_compat.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L335) · [dns_compat.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L345)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8fa483fc2c17b195).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_8fa483fc2c17b195).
 
 - [`net\event\evdns_add_server_port_with_base`](../../docs/core_catalog/bindings/net.lm2#L11587)
 
-  Create a new DNS server port.
+  Создайте новый порт сервера DNS.
 
-  **Результат:** an evdns_server_port structure for this server port or NULL if
-  an error occurred.
+  **Результат:** structure evdns_server_port для этого порта сервера или NULL, если произошла ошибка.
 
   **Форма вызова:**
 
@@ -718,15 +713,15 @@
   net\event\libevent\evdns_add_server_port_with_base(base := input_base; socket := input_socket; flags := input_flags; callback := input_callback; user_data := input_user_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [evdns.c:1724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L1724) · [dns.h:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L643)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_799f57d505f061f5).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_799f57d505f061f5).
 
 - [`net\event\evdns_server_request_add_a_reply`](../../docs/core_catalog/bindings/net.lm2#L11316)
 
-  exported function
+  экспортированная function
 
   **Форма вызова:**
 
@@ -734,15 +729,15 @@
   net\event\libevent\evdns_server_request_add_a_reply(req := input_req; name := input_name; n := input_n; addrs := input_addrs; ttl := input_ttl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [evdns.c:1849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L1849) · [dns.h:671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L671)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_381cc6042d1846c0).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_381cc6042d1846c0).
 
 - [`net\event\evdns_server_request_add_aaaa_reply`](../../docs/core_catalog/bindings/net.lm2#L11326)
 
-  exported function
+  экспортированная function
 
   **Форма вызова:**
 
@@ -750,15 +745,15 @@
   net\event\libevent\evdns_server_request_add_aaaa_reply(req := input_req; name := input_name; n := input_n; addrs := input_addrs; ttl := input_ttl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [evdns.c:1858](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L1858) · [dns.h:673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L673)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2e5760c67a7bafc9).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_2e5760c67a7bafc9).
 
 - [`net\event\evdns_server_request_add_cname_reply`](../../docs/core_catalog/bindings/net.lm2#L11297)
 
-  exported function
+  экспортированная function
 
   **Форма вызова:**
 
@@ -766,15 +761,15 @@
   net\event\libevent\evdns_server_request_add_cname_reply(req := input_req; name := input_name; cname := input_cname; ttl := input_ttl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [evdns.c:1891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L1891) · [dns.h:677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L677)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b81c8bbe519985c0).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_b81c8bbe519985c0).
 
 - [`net\event\evdns_server_request_add_ptr_reply`](../../docs/core_catalog/bindings/net.lm2#L11387)
 
-  exported function
+  экспортированная function
 
   **Форма вызова:**
 
@@ -782,15 +777,15 @@
   net\event\libevent\evdns_server_request_add_ptr_reply(req := input_req; in := input_in; inaddr_name := input_inaddr_name; hostname := input_hostname; ttl := input_ttl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [evdns.c:1867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L1867) · [dns.h:675](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L675)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_66b6066da8cddcab).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_66b6066da8cddcab).
 
 - [`net\event\evdns_server_request_add_reply`](../../docs/core_catalog/bindings/net.lm2#L11353)
 
-  Functions to add an answer to an in-progress DNS reply.
+  function для добавления ответа к обрабатываемому ответу DNS.
 
   **Форма вызова:**
 
@@ -798,15 +793,15 @@
   net\event\libevent\evdns_server_request_add_reply(req := input_req; section := input_section; name := input_name; type := input_type; dns_class := input_dns_class; ttl := input_ttl; datalen := input_datalen; is_name := input_is_name; data := input_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [evdns.c:1776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L1776) · [dns.h:666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L666)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_43ea2308600523bd).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_43ea2308600523bd).
 
 - [`net\event\evdns_server_request_drop`](../../docs/core_catalog/bindings/net.lm2#L8712)
 
-  Free a DNS request without sending back a reply.
+  Освободите запрос DNS без отправки ответа.
 
   **Форма вызова:**
 
@@ -814,15 +809,15 @@
   net\event\libevent\evdns_server_request_drop(req := input_req)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [evdns.c:2154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2154) · [dns.h:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L684)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ac091d22e584d78b).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_ac091d22e584d78b).
 
 - [`net\event\evdns_server_request_get_requesting_addr`](../../docs/core_catalog/bindings/net.lm2#L11368)
 
-  Get the address that made a DNS request.
+  Получите адрес, с которого был сделан запрос DNS.
 
   **Форма вызова:**
 
@@ -830,15 +825,15 @@
   net\event\libevent\evdns_server_request_get_requesting_addr(req := input_req; sa := input_sa; addr_len := input_addr_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [evdns.c:2163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2163) · [dns.h:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L690)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0cbbb6b3e89a932b).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_0cbbb6b3e89a932b).
 
 - [`net\event\evdns_server_request_respond`](../../docs/core_catalog/bindings/net.lm2#L11269)
 
-  Send back a response to a DNS request, and free the request structure.
+  Отправьте ответ на запрос DNS и освободите structure запроса.
 
   **Форма вызова:**
 
@@ -846,15 +841,15 @@
   net\event\libevent\evdns_server_request_respond(req := input_req; err := input_err)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [evdns.c:2006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2006) · [dns.h:679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L679)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a1a786dcc153bc7a).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_a1a786dcc153bc7a).
 
 - [`net\event\evdns_server_request_set_flags`](../../docs/core_catalog/bindings/net.lm2#L11280)
 
-  Sets some flags in a reply we're building. Allows setting of the AA or RD flags
+  Устанавливает некоторые flag в ответе, который мы создаем. Позволяет устанавливать flag AA или RD.
 
   **Форма вызова:**
 
@@ -862,11 +857,11 @@
   net\event\libevent\evdns_server_request_set_flags(req := input_req; flags := input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [evdns.c:1900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L1900) · [dns.h:660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L660)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_10e2d0e9ad3ea970).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_10e2d0e9ad3ea970).
 
 ### Запросы и отмена
 
@@ -879,9 +874,9 @@
 
 - [`net\event\evdns_base_resolve_ipv4`](../../docs/core_catalog/bindings/net.lm2#L11119)
 
-  Lookup an A record for a given name.
+  Найдите record A для заданного имени.
 
-  **Результат:** an evdns_request object if successful, or NULL if an error occurred.
+  **Результат:** object evdns_request в случае успеха или NULL в случае возникновения ошибки.
 
   **Форма вызова:**
 
@@ -889,17 +884,17 @@
   net\event\libevent\evdns_base_resolve_ipv4(base := input_base; name := input_name; flags := input_flags; callback := input_callback; ptr := input_ptr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [evdns.c:2916](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2916) · [dns.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L382)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_02cc02a7111188e2).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_02cc02a7111188e2).
 
 - [`net\event\evdns_base_resolve_ipv6`](../../docs/core_catalog/bindings/net.lm2#L11130)
 
-  Lookup an AAAA record for a given name.
+  Найдите record AAAA по заданному имени.
 
-  **Результат:** an evdns_request object if successful, or NULL if an error occurred.
+  **Результат:** object evdns_request в случае успеха или NULL в случае возникновения ошибки.
 
   **Форма вызова:**
 
@@ -907,17 +902,17 @@
   net\event\libevent\evdns_base_resolve_ipv6(base := input_base; name := input_name; flags := input_flags; callback := input_callback; ptr := input_ptr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [evdns.c:2953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2953) · [dns.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L396)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_fbac7dc5f8b88385).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_fbac7dc5f8b88385).
 
 - [`net\event\evdns_base_resolve_reverse`](../../docs/core_catalog/bindings/net.lm2#L11187)
 
-  Lookup a PTR record for a given IP address.
+  Найдите record PTR для заданного адреса IP.
 
-  **Результат:** an evdns_request object if successful, or NULL if an error occurred.
+  **Результат:** object evdns_request в случае успеха или NULL в случае возникновения ошибки.
 
   **Форма вызова:**
 
@@ -925,17 +920,17 @@
   net\event\libevent\evdns_base_resolve_reverse(base := input_base; in := input_in; flags := input_flags; callback := input_callback; ptr := input_ptr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dns.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L413) · [dns.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L425)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8eddfd2058a04b44).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_8eddfd2058a04b44).
 
 - [`net\event\evdns_base_resolve_reverse_ipv6`](../../docs/core_catalog/bindings/net.lm2#L11207)
 
-  Lookup a PTR record for a given IPv6 address.
+  Найдите record PTR для данного адреса IPv6.
 
-  **Результат:** an evdns_request object if successful, or NULL if an error occurred.
+  **Результат:** object evdns_request в случае успеха или NULL в случае возникновения ошибки.
 
   **Форма вызова:**
 
@@ -943,15 +938,15 @@
   net\event\libevent\evdns_base_resolve_reverse_ipv6(base := input_base; in := input_in; flags := input_flags; callback := input_callback; ptr := input_ptr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dns.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L428) · [dns.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L440)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_225bcf2b3c13c06d).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_225bcf2b3c13c06d).
 
 - [`net\event\evdns_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L11036)
 
-  Cancels a pending DNS resolution request.
+  Отменяет ожидающий запрос разрешения DNS.
 
   **Форма вызова:**
 
@@ -959,15 +954,15 @@
   net\event\libevent\evdns_cancel_request(base := input_base; req := input_req)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [evdns.c:2880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2880) · [dns.h:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L442)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_54500d07803e88fa).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_54500d07803e88fa).
 
 - [`net\event\evdns_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L11151)
 
-  Make a non-blocking getaddrinfo request using the dns_base in 'dns_base'.
+  Сделайте неблокирующий запрос getaddrinfo, используя dns_base в 'dns_base'.
 
   **Форма вызова:**
 
@@ -975,15 +970,15 @@
   net\event\libevent\evdns_getaddrinfo(dns_base := input_dns_base; nodename := input_nodename; servname := input_servname; hints_in := input_hints_in; cb := input_cb; arg := input_arg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dns.h:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L701) · [dns.h:719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L719)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_cce549c09fbf80d3).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_cce549c09fbf80d3).
 
 - [`net\event\evdns_getaddrinfo_cancel`](../../docs/core_catalog/bindings/net.lm2#L8691)
 
-  Cancel an in-progress evdns_getaddrinfo. This MUST NOT be called after the getaddrinfo's callback has been invoked. The resolves will be canceled, and the callback will be invoked with the error EVUTIL_EAI_CANCEL.
+  Отмените незавершенное задание evdns_getaddrinfo. Его нельзя вызывать после вызова callback getaddrinfo. Решения будут отменены, а callback будет вызван с ошибкой EVUTIL_EAI_CANCEL.
 
   **Форма вызова:**
 
@@ -991,17 +986,17 @@
   net\event\libevent\evdns_getaddrinfo_cancel(req := input_req)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dns.h:725](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L725) · [dns.h:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L729)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3b87e7b31e4110b3).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_3b87e7b31e4110b3).
 
 - [`net\event\evdns_resolve_ipv4`](../../docs/core_catalog/bindings/net.lm2#L9510)
 
-  Lookup an A record for a given name.
+  Найдите record A для заданного имени.
 
-  **Результат:** 0 if successful, or -1 if an error occurred
+  **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
   **Форма вызова:**
 
@@ -1009,17 +1004,17 @@
   net\event\libevent\evdns_resolve_ipv4(name := input_name; flags := input_flags; callback := input_callback; ptr := input_ptr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dns_compat.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L184) · [dns_compat.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L199)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_040544eb9f3899d0).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_040544eb9f3899d0).
 
 - [`net\event\evdns_resolve_ipv6`](../../docs/core_catalog/bindings/net.lm2#L9520)
 
-  Lookup an AAAA record for a given name.
+  Найдите record AAAA по заданному имени.
 
-  **Результат:** 0 if successful, or -1 if an error occurred
+  **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
   **Форма вызова:**
 
@@ -1027,17 +1022,17 @@
   net\event\libevent\evdns_resolve_ipv6(name := input_name; flags := input_flags; callback := input_callback; ptr := input_ptr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dns_compat.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L201) · [dns_compat.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L212)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e0a3d05a8394a85c).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_e0a3d05a8394a85c).
 
 - [`net\event\evdns_resolve_reverse`](../../docs/core_catalog/bindings/net.lm2#L9666)
 
-  Lookup a PTR record for a given IP address.
+  Найдите record PTR для заданного адреса IP.
 
-  **Результат:** 0 if successful, or -1 if an error occurred
+  **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
   **Форма вызова:**
 
@@ -1045,17 +1040,17 @@
   net\event\libevent\evdns_resolve_reverse(in := input_in; flags := input_flags; callback := input_callback; ptr := input_ptr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dns_compat.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L217) · [dns_compat.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L232)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_01dc36860f7d1a5b).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_01dc36860f7d1a5b).
 
 - [`net\event\evdns_resolve_reverse_ipv6`](../../docs/core_catalog/bindings/net.lm2#L9648)
 
-  Lookup a PTR record for a given IPv6 address.
+  Найдите record PTR для данного адреса IPv6.
 
-  **Результат:** 0 if successful, or -1 if an error occurred
+  **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
   **Форма вызова:**
 
@@ -1063,15 +1058,15 @@
   net\event\libevent\evdns_resolve_reverse_ipv6(in := input_in; flags := input_flags; callback := input_callback; ptr := input_ptr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dns_compat.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L234) · [dns_compat.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L249)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9fb0ad58aaf8746d).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_9fb0ad58aaf8746d).
 
 - [`net\event\evutil_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L9457)
 
-  This function clones getaddrinfo for systems that don't have it. For full details, see RFC 3493, section 6.1.
+  Эта function клонирует getaddrinfo для систем, в которых его нет. Полную информацию см. в разделе RFC 3493,  6.1.
 
   **Форма вызова:**
 
@@ -1079,10 +1074,10 @@
   net\event\libevent\evutil_getaddrinfo(nodename := input_nodename; servname := input_servname; hints_in := input_hints_in; res := input_res)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [util.h:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L796) · [util.h:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L808)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3dea7e5af079b4e8).
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_3dea7e5af079b4e8).
 
 [Все группы операторов](../operators.ru.md) · [Сетевые события](net-event.ru.md)

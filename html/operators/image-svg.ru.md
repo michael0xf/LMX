@@ -28,7 +28,7 @@
 
 - [`image\svg\svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L70839)
 
-  Create a new svgtiny_diagram structure.
+  Создайте новую structure svgtiny_diagram.
 
   **Форма вызова:**
 
@@ -36,15 +36,15 @@
   image\svg\libsvgtiny\svgtiny_create()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [svgtiny.c:1297](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/src/svgtiny.c#L1297) · [svgtiny.h:66](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L66)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.md#method-capi_6cf4d2e35be6982c).
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.ru.md#method-capi_6cf4d2e35be6982c).
 
 - [`image\svg\svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L70808)
 
-  Free all memory used by a diagram.
+  Освободите всю memory, используемую диаграммой.
 
   **Форма вызова:**
 
@@ -52,15 +52,15 @@
   image\svg\libsvgtiny\svgtiny_free(svg := input_svg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [svgtiny.c:1353](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/src/svgtiny.c#L1353) · [svgtiny.h:70](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L70)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.md#method-capi_352a1c0fb5fe6ac7).
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.ru.md#method-capi_352a1c0fb5fe6ac7).
 
 - [`image\svg\svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L70829)
 
-  Parse a block of memory into a svgtiny_diagram.
+  Разобрать блок memory на svgtiny_diagram.
 
   **Форма вызова:**
 
@@ -68,11 +68,11 @@
   image\svg\libsvgtiny\svgtiny_parse(diagram := input_diagram; buffer := input_buffer; size := input_size; url := input_url; width := input_width; height := input_height)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [svgtiny.c:1310](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/src/svgtiny.c#L1310) · [svgtiny.h:67](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L67)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.md#method-capi_58bd4a7e8160fa7a).
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.ru.md#method-capi_58bd4a7e8160fa7a).
 
 <a id="example-capi_58bd4a7e8160fa7a"></a>
 ### Шаблон вызова: `image\svg\svgtiny_parse`

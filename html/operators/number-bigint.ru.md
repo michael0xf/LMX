@@ -43,7 +43,7 @@
 
 - [`number\bigint\MP_DENOM_P`](../../docs/core_catalog/bindings/number.lm2#L390)
 
-  Return a pointer to the denominator.
+  Вернуть pointer на знаменатель.
 
   **Форма вызова:**
 
@@ -51,15 +51,15 @@
   number\bigint\imath\MP_DENOM_P(Q := input_Q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:46](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L46) · [imrat.h:47](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L47)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_6c029f92d5d97c0f).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_6c029f92d5d97c0f).
 
 - [`number\bigint\MP_NUMER_P`](../../docs/core_catalog/bindings/number.lm2#L396)
 
-  Return a pointer to the numerator.
+  Вернуть pointer на числитель.
 
   **Форма вызова:**
 
@@ -67,15 +67,15 @@
   number\bigint\imath\MP_NUMER_P(Q := input_Q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:43](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L43) · [imrat.h:44](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L44)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_2066ad8a01c5a038).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_2066ad8a01c5a038).
 
 - [`number\bigint\mp_rat_decimal_len`](../../docs/core_catalog/bindings/number.lm2#L1190)
 
-  Reports the length in bytes of the buffer needed to convert `r` using the `mp_rat_to_decimal()` function with the specified `radix` and `prec`. The buffer size estimate may slightly exceed the actual required capacity.
+  Сообщает длину в byte buffer, необходимого для преобразования `r` с помощью function `mp_rat_to_decimal()` с указанными `radix` и `prec`. Оценка размера buffer может немного превышать фактическую требуемую емкость.
 
   **Форма вызова:**
 
@@ -83,15 +83,15 @@
   number\bigint\imath\mp_rat_decimal_len(r := input_r; radix := input_radix; prec := input_prec)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:240](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L240) · [imrat.h:243](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L243)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_936f8596980e70a6).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_936f8596980e70a6).
 
 - [`number\bigint\mp_rat_decompose`](../../docs/core_catalog/bindings/number.lm2#L1080)
 
-  Sets `ipart` to the integer part of `r` and `fpart` to the difference of `r - ipart`. If `r < 0` then the signs of `ipart` and `fpart` will also be negative, unless they are zero.
+  Устанавливает `ipart` в целую часть `r`, а `fpart` в разность `r - ipart`. Если `r < 0`, то знаки `ipart` и `fpart` также будут отрицательными, если только они не равны нулю.
 
   **Форма вызова:**
 
@@ -99,15 +99,15 @@
   number\bigint\imath\mp_rat_decompose(r := input_r; ipart := input_ipart; fpart := input_fpart)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:168](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L168) · [imrat.h:175](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L175)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_895d13f9d2c85fec).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_895d13f9d2c85fec).
 
 - [`number\bigint\mp_rat_denom`](../../docs/core_catalog/bindings/number.lm2#L1003)
 
-  Sets `z` to a copy of the denominator of `r`.
+  Устанавливает `z` в копию знаменателя `r`.
 
   **Форма вызова:**
 
@@ -115,15 +115,15 @@
   number\bigint\imath\mp_rat_denom(r := input_r; z := input_z)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:111](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L111) · [imrat.h:112](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L112)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b8554b551bafdefc).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_b8554b551bafdefc).
 
 - [`number\bigint\mp_rat_denom_ref`](../../docs/core_catalog/bindings/number.lm2#L521)
 
-  Returns a pointer to the denominator of `r`.
+  Возвращает pointer на знаменатель `r`.
 
   **Форма вызова:**
 
@@ -131,15 +131,15 @@
   number\bigint\imath\mp_rat_denom_ref(r := input_r)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:114](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L114) · [imrat.h:115](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L115)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_da4c46ca09d72adc).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_da4c46ca09d72adc).
 
 - [`number\bigint\mp_rat_numer`](../../docs/core_catalog/bindings/number.lm2#L1010)
 
-  Sets `z` to a copy of the numerator of `r`.
+  Устанавливает `z` в копию числителя `r`.
 
   **Форма вызова:**
 
@@ -147,15 +147,15 @@
   number\bigint\imath\mp_rat_numer(r := input_r; z := input_z)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:105](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L105) · [imrat.h:106](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L106)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_e08e388871cc6a1d).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_e08e388871cc6a1d).
 
 - [`number\bigint\mp_rat_numer_ref`](../../docs/core_catalog/bindings/number.lm2#L527)
 
-  Returns a pointer to the numerator of `r`.
+  Возвращает pointer на числитель `r`.
 
   **Форма вызова:**
 
@@ -163,15 +163,15 @@
   number\bigint\imath\mp_rat_numer_ref(r := input_r)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:108](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L108) · [imrat.h:109](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L109)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_34578fcb3935d52c).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_34578fcb3935d52c).
 
 - [`number\bigint\mp_rat_read_cdecimal`](../../docs/core_catalog/bindings/number.lm2#L1138)
 
-  Sets `r` to the value represented by a zero-terminated string `str` in the format `"z.ffff"` including a sign flag. It returns `MP_UNDEF` if the effective denominator is zero. If `end` is not NULL then `*end` is set to point to the first unconsumed character in the string, after parsing.
+  Устанавливает `r` в значение, представленное string с нулевым завершением `str` в format `"z.ffff"`, включая flag знака. Он возвращает `MP_UNDEF`, если эффективный знаменатель равен нулю. Если `end` не NULL, то `*end` устанавливается так, чтобы указывать на первый неиспользуемый символ в string после анализа.
 
   **Форма вызова:**
 
@@ -179,15 +179,15 @@
   number\bigint\imath\mp_rat_read_cdecimal(r := input_r; radix := input_radix; str := input_str; end := input_end)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:277](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L277) · [imrat.h:282](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L282)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_6324c619a1c48b7e).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_6324c619a1c48b7e).
 
 - [`number\bigint\mp_rat_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L1149)
 
-  Sets `r` to the value represented by a zero-terminated string `str` in the format `"n/d"` including a sign flag. It returns `MP_UNDEF` if the encoded denominator has value zero. If `end` is not NULL then `*end` is set to point to the first unconsumed character in the string, after parsing.
+  Устанавливает `r` в значение, представленное string с нулевым завершением `str` в format `"n/d"`, включая flag знака. Он возвращает `MP_UNDEF`, если закодированный знаменатель имеет нулевое значение. Если `end` не NULL, то `*end` устанавливается так, чтобы указывать на первый неиспользуемый символ в string после анализа.
 
   **Форма вызова:**
 
@@ -195,15 +195,15 @@
   number\bigint\imath\mp_rat_read_cstring(r := input_r; radix := input_radix; str := input_str; end := input_end)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:250](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L250) · [imrat.h:255](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L255)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_f1a0b5ecc56967b4).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_f1a0b5ecc56967b4).
 
 - [`number\bigint\mp_rat_read_decimal`](../../docs/core_catalog/bindings/number.lm2#L1110)
 
-  Sets `r` to the value represented by a zero-terminated string `str` in the format `"z.ffff"` including a sign flag. It returns `MP_UNDEF` if the effective denominator is zero.
+  Устанавливает `r` в значение, представленное string с нулевым завершением `str` в format `"z.ffff"`, включая flag знака. Он возвращает `MP_UNDEF`, если эффективный знаменатель равен нулю.
 
   **Форма вызова:**
 
@@ -211,15 +211,15 @@
   number\bigint\imath\mp_rat_read_decimal(r := input_r; radix := input_radix; str := input_str)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:272](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L272) · [imrat.h:275](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L275)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b693b785233c4072).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_b693b785233c4072).
 
 - [`number\bigint\mp_rat_read_string`](../../docs/core_catalog/bindings/number.lm2#L1119)
 
-  Sets `r` to the value represented by a zero-terminated string `str` in the format `"n/d"` including a sign flag. It returns `MP_UNDEF` if the encoded denominator has value zero.
+  Устанавливает `r` в значение, представленное string с нулевым завершением `str` в format `"n/d"`, включая flag знака. Он возвращает `MP_UNDEF`, если закодированный знаменатель имеет нулевое значение.
 
   **Форма вызова:**
 
@@ -227,15 +227,15 @@
   number\bigint\imath\mp_rat_read_string(r := input_r; radix := input_radix; str := input_str)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:245](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L245) · [imrat.h:248](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L248)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_5e217f5e6e1ed70a).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_5e217f5e6e1ed70a).
 
 - [`number\bigint\mp_rat_read_ustring`](../../docs/core_catalog/bindings/number.lm2#L1159)
 
-  Sets `r` to the value represented by a zero-terminated string `str` having one of the following formats, each with an optional leading sign flag:
+  Устанавливает `r` в значение, представленное string с нулевым завершением `str`, имеющей один из следующих format, каждый из которых имеет необязательный flag ведущего знака:
 
   **Форма вызова:**
 
@@ -243,15 +243,15 @@
   number\bigint\imath\mp_rat_read_ustring(r := input_r; radix := input_radix; str := input_str; end := input_end)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.c:697](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.c#L697) · [imrat.h:258](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L258)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_c21089cb931a2c21).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_c21089cb931a2c21).
 
 - [`number\bigint\mp_rat_set`](../../docs/core_catalog/bindings/number.lm2#L1026)
 
-  Sets the value of `r` to the ratio of signed `numer` to signed `denom`. It returns `MP_UNDEF` if `denom` is zero.
+  Устанавливает значение `r` в соотношении подписанного `numer` к подписанному `denom`. Он возвращает `MP_UNDEF`, если `denom` равен нулю.
 
   **Форма вызова:**
 
@@ -259,15 +259,15 @@
   number\bigint\imath\mp_rat_set(r := input_r; numer := input_numer; denom := input_denom)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:82](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L82) · [imrat.h:88](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L88)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_1c8f971181dceefa).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_1c8f971181dceefa).
 
 - [`number\bigint\mp_rat_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L1293)
 
-  Sets the value of `r` to the ratio of unsigned `numer` to unsigned `denom`. It returns `MP_UNDEF` if `denom` is zero.
+  Устанавливает значение `r` как отношение unsigned `numer` к unsigned `denom`. Он возвращает `MP_UNDEF`, если `denom` равен нулю.
 
   **Форма вызова:**
 
@@ -275,15 +275,15 @@
   number\bigint\imath\mp_rat_set_uvalue(r := input_r; numer := input_numer; denom := input_denom)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:94](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L94) · [imrat.h:96](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L96)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_3b166587f8914a12).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_3b166587f8914a12).
 
 - [`number\bigint\mp_rat_set_value`](../../docs/core_catalog/bindings/number.lm2#L1263)
 
-  Sets the value of `r` to the ratio of signed `numer` to signed `denom`. It returns `MP_UNDEF` if `denom` is zero.
+  Устанавливает значение `r` в соотношении подписанного `numer` к подписанному `denom`. Он возвращает `MP_UNDEF`, если `denom` равен нулю.
 
   **Форма вызова:**
 
@@ -291,15 +291,15 @@
   number\bigint\imath\mp_rat_set_value(r := input_r; numer := input_numer; denom := input_denom)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:90](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L90) · [imrat.h:92](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L92)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_bb4bf10c19d0be68).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_bb4bf10c19d0be68).
 
 - [`number\bigint\mp_rat_string_len`](../../docs/core_catalog/bindings/number.lm2#L1094)
 
-  Reports the minimum number of characters required to represent `r` as a zero-terminated string in the given `radix`. Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
+  Сообщает минимальное количество символов, необходимое для представления `r` как string с нулевым завершением в заданном `radix`. Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
   **Форма вызова:**
 
@@ -307,15 +307,15 @@
   number\bigint\imath\mp_rat_string_len(r := input_r; radix := input_radix)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:235](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L235) · [imrat.h:238](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L238)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_399cc43d1c10239e).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_399cc43d1c10239e).
 
 - [`number\bigint\mp_rat_to_decimal`](../../docs/core_catalog/bindings/number.lm2#L1213)
 
-  Converts the value of `r` to a string in decimal-point notation with the specified radix, writing no more than `limit` bytes of data to the given output buffer. It generates `prec` digits of precision, and requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
+  Преобразует значение `r` в string в формате десятичной точки с указанным основанием, записывая не более `limit` byte данных в заданный output buffer. Он генерирует цифры точности `prec` и требует `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
   **Форма вызова:**
 
@@ -323,15 +323,15 @@
   number\bigint\imath\mp_rat_to_decimal(r := input_r; radix := input_radix; prec := input_prec; round := input_round; str := input_str; limit := input_limit)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:205](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L205) · [imrat.h:232](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L232)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_d9b61b5273142beb).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_d9b61b5273142beb).
 
 - [`number\bigint\mp_rat_to_ints`](../../docs/core_catalog/bindings/number.lm2#L1309)
 
-  Reports whether the numerator and denominator of `r` can be represented as small signed integers, and if so stores the corresponding values to `num` and `den`. It returns `MP_RANGE` if either cannot be so represented.
+  Сообщает, могут ли числитель и знаменатель `r` быть представлены в виде небольших целых чисел со знаком, и если да, то сохраняет соответствующие значения в `num` и `den`. Он возвращает `MP_RANGE`, если любой из них не может быть представлен таким образом.
 
   **Форма вызова:**
 
@@ -339,15 +339,15 @@
   number\bigint\imath\mp_rat_to_ints(r := input_r; num := input_num; den := input_den)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:194](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L194) · [imrat.h:197](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L197)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_70ad8bb14b39f78a).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_70ad8bb14b39f78a).
 
 - [`number\bigint\mp_rat_to_string`](../../docs/core_catalog/bindings/number.lm2#L1232)
 
-  Converts `r` to a zero-terminated string of the format `"n/d"` with `n` and `d` in the specified radix and writing no more than `limit` bytes to the given output buffer `str`. The output of the numerator includes a sign flag if `r` is negative. Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
+  Преобразует `r` в string с нулевым завершением format `"n/d"` с `n` и `d` в указанном основании и записывает не более `limit` byte в заданный output buffer `str`. Выходные данные числителя включают flag знака, если `r` отрицательный. Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
   **Форма вызова:**
 
@@ -355,11 +355,11 @@
   number\bigint\imath\mp_rat_to_string(r := input_r; radix := input_radix; str := input_str; limit := input_limit)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:199](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L199) · [imrat.h:203](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L203)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b1d2133d4906fdef).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_b1d2133d4906fdef).
 
 <a id="family-integers"></a>
 ### Целые числа
@@ -373,7 +373,7 @@
 
 - [`number\bigint\mp_error_string`](../../docs/core_catalog/bindings/number.lm2#L597)
 
-  Returns a pointer to a brief, human-readable, zero-terminated string describing `res`. The returned string is statically allocated and must not be freed by the caller.
+  Возвращает pointer на короткую, удобочитаемую string с нулевым завершением, описывающую `res`. Возвращаемая string статически выделяется и не может быть освобождена вызывающей стороной.
 
   **Форма вызова:**
 
@@ -381,15 +381,15 @@
   number\bigint\imath\mp_error_string(res := input_res)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:414](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L414) · [imath.h:417](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L417)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_61613ec43d1f13c1).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_61613ec43d1f13c1).
 
 - [`number\bigint\error_to_string`](../../docs/core_catalog/bindings/number.lm2#L1729)
 
-  error code to char* string
+  error code в string char*
 
   **Форма вызова:**
 
@@ -397,25 +397,25 @@
   number\bigint\libtommath\error_to_string(code := input_code)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_error_to_string.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_error_to_string.c#L6) · [tommath.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L263)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_55f02c9fae6fb6c6).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_55f02c9fae6fb6c6).
 
 - [`number\bigint\export`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0fc6532b84edda47)
 
-  export binary data
+  экспортировать двоичные данные
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L373) · [tommath.h:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L374)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0fc6532b84edda47).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_0fc6532b84edda47).
 
 - [`number\bigint\fread`](../../docs/core_catalog/bindings/number.lm2#L2830)
 
-  read a bigint from a file stream in ASCII
+  прочитать bigint из файлового stream в ASCII
 
   **Форма вызова:**
 
@@ -423,15 +423,15 @@
   number\bigint\libtommath\fread(a := input_a; radix := input_radix; stream := input_stream)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_fread.c:7](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_fread.c#L7) · [tommath.h:759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L759)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_608cf2ee02bed00d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_608cf2ee02bed00d).
 
 - [`number\bigint\from_sbin`](../../docs/core_catalog/bindings/number.lm2#L2587)
 
-  read signed bin, big endian, first byte is 0==positive or 1==negative
+  чтение ячейки со знаком, обратный порядок byte, первый byte 0==положительный или 1==отрицательный
 
   **Форма вызова:**
 
@@ -439,15 +439,15 @@
   number\bigint\libtommath\from_sbin(a := input_a; buf := input_buf; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_from_sbin.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_from_sbin.c#L6) · [tommath.h:749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L749)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_426a4324c0e76b23).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_426a4324c0e76b23).
 
 - [`number\bigint\from_ubin`](../../docs/core_catalog/bindings/number.lm2#L2595)
 
-  reads a unsigned char array, assumes the msb is stored first [big endian]
+  читает unsigned array char, предполагает, что старший бит сохраняется первым [с прямым порядком байтов]
 
   **Форма вызова:**
 
@@ -455,11 +455,11 @@
   number\bigint\libtommath\from_ubin(a := input_a; buf := input_buf; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_from_ubin.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_from_ubin.c#L6) · [tommath.h:745](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L745)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_09b55f04473abaa4).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_09b55f04473abaa4).
 
 - [`number\bigint\fwrite`](../../docs/core_catalog/bindings/number.lm2#L2091)
 
@@ -469,25 +469,25 @@
   number\bigint\libtommath\fwrite(a := input_a; radix := input_radix; stream := input_stream)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L760)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_925a00adad70bbc7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_925a00adad70bbc7).
 
 - [`number\bigint\get_bit`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_32cab9aadde67e17)
 
-  Checks the bit at position b and returns MP_YES if the bit is 1, MP_NO if it is 0 and MP_VAL in case of error
+  Проверяет bit в позиции b и возвращает MP_YES, если bit равен 1, MP_NO , если это 0, и MP_VAL в случае ошибки.
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L444) · [tommath.h:448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L448)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_32cab9aadde67e17).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_32cab9aadde67e17).
 
 - [`number\bigint\get_double`](../../docs/core_catalog/bindings/number.lm2#L1667)
 
-  get and set doubles
+  получить и установить дубли
 
   **Форма вызова:**
 
@@ -495,15 +495,15 @@
   number\bigint\libtommath\get_double(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L300) · [tommath.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L301)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_7bb8b38fbbb2da64).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_7bb8b38fbbb2da64).
 
 - [`number\bigint\get_i32`](../../docs/core_catalog/bindings/number.lm2#L1576)
 
-  get integer, set integer and init with integer (int32_t)
+  получить integer, установить integer и инициализировать integer (int32_t)
 
   **Форма вызова:**
 
@@ -511,15 +511,15 @@
   number\bigint\libtommath\get_i32(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L304) · [tommath.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L305)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e7123a0906c409f3).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_e7123a0906c409f3).
 
 - [`number\bigint\get_i64`](../../docs/core_catalog/bindings/number.lm2#L1586)
 
-  get integer, set integer and init with integer (int64_t)
+  получить integer, установить integer и инициализировать integer (int64_t)
 
   **Форма вызова:**
 
@@ -527,25 +527,25 @@
   number\bigint\libtommath\get_i64(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L314) · [tommath.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L315)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c9350ec5cc24ef65).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_c9350ec5cc24ef65).
 
 - [`number\bigint\get_int`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_08da9e5ced56110e)
 
-  get integer, set integer and init with integer (deprecated)
+  получить integer, установить integer и инициализировать integer (устарело)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L354) · [tommath.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L355)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_08da9e5ced56110e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_08da9e5ced56110e).
 
 - [`number\bigint\get_l`](../../docs/core_catalog/bindings/number.lm2#L1605)
 
-  get integer, set integer (long)
+  получить integer, установить integer (длинное)
 
   **Форма вызова:**
 
@@ -553,41 +553,41 @@
   number\bigint\libtommath\get_l(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L330) · [tommath.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L331)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_067256a088606b31).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_067256a088606b31).
 
 - [`number\bigint\get_ll`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_98c2e1e97bce49da)
 
-  get integer, set integer (long long)
+  получить integer, установить integer (длинное длинное)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L340) · [tommath.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L341)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_98c2e1e97bce49da).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_98c2e1e97bce49da).
 
 - [`number\bigint\get_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e22a4119a07b9d1e)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L356)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e22a4119a07b9d1e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_e22a4119a07b9d1e).
 
 - [`number\bigint\get_long_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d8e24dc8034caa63)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L357)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d8e24dc8034caa63).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_d8e24dc8034caa63).
 
 - [`number\bigint\get_mag_u32`](../../docs/core_catalog/bindings/number.lm2#L1648)
 
-  get magnitude
+  получить величину
 
   **Форма вызова:**
 
@@ -595,11 +595,11 @@
   number\bigint\libtommath\get_mag_u32(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L324) · [tommath.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L325)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_2981800eef7812b1).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_2981800eef7812b1).
 
 - [`number\bigint\get_mag_u64`](../../docs/core_catalog/bindings/number.lm2#L1657)
 
@@ -609,11 +609,11 @@
   number\bigint\libtommath\get_mag_u64(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L326)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_7f39d6886f66be56).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_7f39d6886f66be56).
 
 - [`number\bigint\get_mag_ul`](../../docs/core_catalog/bindings/number.lm2#L1595)
 
@@ -623,33 +623,33 @@
   number\bigint\libtommath\get_mag_ul(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L327)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_1c72f443e540b268).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_1c72f443e540b268).
 
 - [`number\bigint\get_mag_ull`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_80db944468b6045c)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L328)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_80db944468b6045c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_80db944468b6045c).
 
 - [`number\bigint\import`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c6f34384de7490a4)
 
-  import binary data
+  импортировать двоичные данные
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L377) · [tommath.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L378)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c6f34384de7490a4).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_c6f34384de7490a4).
 
 - [`number\bigint\mp_int_binary_len`](../../docs/core_catalog/bindings/number.lm2#L329)
 
-  Returns the number of bytes to represent `z` in 2's complement binary.
+  Возвращает количество byte, представляющих `z` в дополнительном двоичном файле 2.
 
   **Форма вызова:**
 
@@ -657,15 +657,15 @@
   number\bigint\imath\mp_int_binary_len(z := input_z)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:391](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L391) · [imath.h:392](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L392)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_4d775b35e5bd191f).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_4d775b35e5bd191f).
 
 - [`number\bigint\mp_int_read_binary`](../../docs/core_catalog/bindings/number.lm2#L632)
 
-  Reads a 2's complement binary value from `buf` into `z`, where `len` is the length of the buffer. The contents of `buf` may be overwritten during processing, although they will be restored when the function returns.
+  Считывает двоичное значение, дополняющее 2, из `buf` в `z`, где `len` — длина buffer. Содержимое `buf` может быть перезаписано во время обработки, однако оно будет восстановлено при возврате function.
 
   **Форма вызова:**
 
@@ -673,15 +673,15 @@
   number\bigint\imath\mp_int_read_binary(z := input_z; buf := input_buf; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:386](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L386) · [imath.h:389](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L389)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_d847595ac8c9ac00).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_d847595ac8c9ac00).
 
 - [`number\bigint\mp_int_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L731)
 
-  Reads a string of ASCII digits in the specified `radix` from the zero terminated `str` provided into `z`. For values of `radix > 10`, the letters `A`..`Z` or `a`..`z` are accepted. Letters are interpreted without respect to case.
+  Считывает string цифр ASCII в указанном `radix` из `str` с нулевым завершением, предоставленного в `z`. Для значений `radix > 10` принимаются буквы `A`..`Z`  или `a`..`z` a. Буквы интерпретируются без учета регистра.
 
   **Форма вызова:**
 
@@ -689,15 +689,15 @@
   number\bigint\imath\mp_int_read_cstring(z := input_z; radix := input_radix; str := input_str; end := input_end)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:350](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L350) · [imath.h:366](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L366)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_d6d75c8af1de6e1a).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_d6d75c8af1de6e1a).
 
 - [`number\bigint\mp_int_read_string`](../../docs/core_catalog/bindings/number.lm2#L712)
 
-  Reads a string of ASCII digits in the specified `radix` from the zero terminated `str` provided into `z`. For values of `radix > 10`, the letters `A`..`Z` or `a`..`z` are accepted. Letters are interpreted without respect to case.
+  Считывает string цифр ASCII в указанном `radix` из `str` с нулевым завершением, предоставленного в `z`. Для значений `radix > 10` принимаются буквы `A`..`Z`  или `a`..`z` a. Буквы интерпретируются без учета регистра.
 
   **Форма вызова:**
 
@@ -705,15 +705,15 @@
   number\bigint\imath\mp_int_read_string(z := input_z; radix := input_radix; str := input_str)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.c:1466](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.c#L1466) · [imath.h:335](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L335)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_84623b25606c0555).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_84623b25606c0555).
 
 - [`number\bigint\mp_int_read_unsigned`](../../docs/core_catalog/bindings/number.lm2#L641)
 
-  Reads an unsigned binary value from `buf` into `z`, where `len` is the length of the buffer. The contents of `buf` are not modified during processing.
+  Считывает unsigned двоичное значение из `buf` в `z`, где `len` — длина buffer. Содержимое `buf` не изменяется во время обработки.
 
   **Форма вызова:**
 
@@ -721,15 +721,15 @@
   number\bigint\imath\mp_int_read_unsigned(z := input_z; buf := input_buf; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:405](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L405) · [imath.h:408](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L408)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_0ed53a411b8f7a17).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_0ed53a411b8f7a17).
 
 - [`number\bigint\mp_int_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L962)
 
-  Sets `z` to the value of the specified unsigned `value`.
+  Устанавливает `z` в значение указанного unsigned `value`.
 
   **Форма вызова:**
 
@@ -737,15 +737,15 @@
   number\bigint\imath\mp_int_set_uvalue(z := input_z; uvalue := input_uvalue)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:139](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L139) · [imath.h:140](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L140)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_f9108b91d68b06c1).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_f9108b91d68b06c1).
 
 - [`number\bigint\mp_int_set_value`](../../docs/core_catalog/bindings/number.lm2#L781)
 
-  Sets `z` to the value of the specified signed `value`.
+  Устанавливает `z` в значение указанного `value` со знаком.
 
   **Форма вызова:**
 
@@ -753,15 +753,15 @@
   number\bigint\imath\mp_int_set_value(z := input_z; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:136](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L136) · [imath.h:137](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L137)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_2717fa8493ff6241).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_2717fa8493ff6241).
 
 - [`number\bigint\mp_int_string_len`](../../docs/core_catalog/bindings/number.lm2#L695)
 
-  Reports the minimum number of characters required to represent `z` as a zero-terminated string in the given `radix`. Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
+  Сообщает минимальное количество символов, необходимое для представления `z` как string с нулевым завершением в заданном `radix`. Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
   **Форма вызова:**
 
@@ -769,15 +769,15 @@
   number\bigint\imath\mp_int_string_len(z := input_z; radix := input_radix)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:330](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L330) · [imath.h:333](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L333)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b80bee1c7d2efbfd).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_b80bee1c7d2efbfd).
 
 - [`number\bigint\mp_int_to_binary`](../../docs/core_catalog/bindings/number.lm2#L657)
 
-  Converts `z` to 2's complement binary, writing at most `limit` bytes into the given `buf`. Returns `MP_TRUNC` if the buffer limit was too small to contain the whole value. If this occurs, the contents of buf will be effectively garbage, as the function uses the buffer as scratch space.
+  Преобразует `z` в дополнительный двоичный файл 2, записывая не более byte `limit` в заданный `buf`. Возвращает `MP_TRUNC`, если предел buffer слишком мал, чтобы вместить все значение. Если это произойдет, содержимое buf будет фактически мусором, поскольку function использует buffer как scratch space.
 
   **Форма вызова:**
 
@@ -785,15 +785,15 @@
   number\bigint\imath\mp_int_to_binary(z := input_z; buf := input_buf; limit := input_limit)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:371](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L371) · [imath.h:384](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L384)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_286a280fb38ca646).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_286a280fb38ca646).
 
 - [`number\bigint\mp_int_to_int`](../../docs/core_catalog/bindings/number.lm2#L976)
 
-  Returns `MP_OK` if `z` is representable as `mp_small`, else `MP_RANGE`. If `out` is not NULL, `*out` is set to the value of `z` when `MP_OK`.
+  Возвращает `MP_OK`, если `z` можно представить как `mp_small`, иначе `MP_RANGE`. Если `out` не равен NULL, `*out` , то для `MP_OK` устанавливается значение `z`.
 
   **Форма вызова:**
 
@@ -801,15 +801,15 @@
   number\bigint\imath\mp_int_to_int(z := input_z; out := input_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:314](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L314) · [imath.h:316](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L316)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_473f2adc8e8f2f24).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_473f2adc8e8f2f24).
 
 - [`number\bigint\mp_int_to_string`](../../docs/core_catalog/bindings/number.lm2#L749)
 
-  Converts `z` to a zero-terminated string of characters in the specified `radix`, writing at most `limit` characters to `str` including the terminating NUL value. A leading `-` is used to indicate a negative value.
+  Преобразует `z` в string символов с нулевым завершением в указанном `radix`, записывая не более символов `limit` в `str`, включая завершающее значение NUL. Ведущий `-` используется для обозначения отрицательного значения.
 
   **Форма вызова:**
 
@@ -817,15 +817,15 @@
   number\bigint\imath\mp_int_to_string(z := input_z; radix := input_radix; str := input_str; limit := input_limit)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:322](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L322) · [imath.h:328](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L328)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_68fcae8ec425509c).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_68fcae8ec425509c).
 
 - [`number\bigint\mp_int_to_uint`](../../docs/core_catalog/bindings/number.lm2#L990)
 
-  Returns `MP_OK` if `z` is representable as `mp_usmall`, or `MP_RANGE`. If `out` is not NULL, `*out` is set to the value of `z` when `MP_OK`.
+  Возвращает `MP_OK`, если `z` можно представить как `mp_usmall` или `MP_RANGE`. Если `out` не равен NULL, `*out` , то для `MP_OK` устанавливается значение `z`.
 
   **Форма вызова:**
 
@@ -833,15 +833,15 @@
   number\bigint\imath\mp_int_to_uint(z := input_z; out := input_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:318](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L318) · [imath.h:320](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L320)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_369b5a6d6e82f4f4).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_369b5a6d6e82f4f4).
 
 - [`number\bigint\mp_int_to_unsigned`](../../docs/core_catalog/bindings/number.lm2#L668)
 
-  Converts the magnitude of `z` to unsigned binary, writing at most `limit` bytes into the given `buf`. The sign of `z` is ignored, but `z` is not modified. Returns `MP_TRUNC` if the buffer limit was too small to contain the whole value. If this occurs, the contents of `buf` will be effectively garbage, as the function uses the buffer as scratch space during conversion.
+  Преобразует величину `z` в unsigned двоичный формат, записывая не более byte `limit` в заданный `buf`. Знак `z` игнорируется, но `z` не изменяется. Возвращает `MP_TRUNC`, если предел buffer слишком мал, чтобы вместить все значение. Если это произойдет, содержимое `buf` будет фактически мусором, поскольку function использует buffer в качестве scratch space во время преобразования.
 
   **Форма вызова:**
 
@@ -849,15 +849,15 @@
   number\bigint\imath\mp_int_to_unsigned(z := input_z; buf := input_buf; limit := input_limit)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:394](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L394) · [imath.h:403](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L403)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_46528c690621ca17).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_46528c690621ca17).
 
 - [`number\bigint\mp_int_unsigned_len`](../../docs/core_catalog/bindings/number.lm2#L341)
 
-  Returns the number of bytes required to represent `z` as an unsigned binary value in base 256.
+  Возвращает количество byte, необходимое для представления `z` как unsigned двоичного значения в базе 256.
 
   **Форма вызова:**
 
@@ -865,15 +865,15 @@
   number\bigint\imath\mp_int_unsigned_len(z := input_z)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:410](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L410) · [imath.h:412](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L412)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_c824387efddb610e).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_c824387efddb610e).
 
 - [`number\bigint\pack`](../../docs/core_catalog/bindings/number.lm2#L2413)
 
-  based on gmp's mpz_export. see http://gmplib.org/manual/Integer-Import-and-Export.html
+  на основе GMP mpz_export. см. http://gmplib.org/manual/Integer-Import-and-Export.html
 
   **Форма вызова:**
 
@@ -881,15 +881,15 @@
   number\bigint\libtommath\pack(rop := input_rop; maxcount := input_maxcount; written := input_written; order := input_order; size := input_size; endian := input_endian; nails := input_nails; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_pack.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_pack.c#L6) · [tommath.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L388)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c27f9d4f1a89b30f).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_c27f9d4f1a89b30f).
 
 - [`number\bigint\pack_count`](../../docs/core_catalog/bindings/number.lm2#L2388)
 
-  pack binary data
+  упаковать двоичные данные
 
   **Форма вызова:**
 
@@ -897,15 +897,15 @@
   number\bigint\libtommath\pack_count(a := input_a; nails := input_nails; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L386) · [tommath.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L387)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_83901ec919793590).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_83901ec919793590).
 
 - [`number\bigint\read_radix`](../../docs/core_catalog/bindings/number.lm2#L2472)
 
-  read a string [ASCII] in a given radix
+  прочитать string [ASCII] в заданном основании
 
   **Форма вызова:**
 
@@ -913,31 +913,31 @@
   number\bigint\libtommath\read_radix(a := input_a; str := input_str; radix := input_radix)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_read_radix.c:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_read_radix.c#L8) · [tommath.h:752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L752)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_1d401281a99d3c40).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_1d401281a99d3c40).
 
 - [`number\bigint\read_signed_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a9c9a7811d664895)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:740](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L740)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a9c9a7811d664895).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_a9c9a7811d664895).
 
 - [`number\bigint\read_unsigned_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a9efc5ed0670483a)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L735)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a9efc5ed0670483a).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_a9efc5ed0670483a).
 
 - [`number\bigint\set`](../../docs/core_catalog/bindings/number.lm2#L2664)
 
-  set to single unsigned digit, up to MP_DIGIT_MAX
+  устанавливается на одну unsigned цифру, до MP_DIGIT_MAX
 
   **Форма вызова:**
 
@@ -945,11 +945,11 @@
   number\bigint\libtommath\set(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_set.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_set.c#L6) · [tommath.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L350)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_23260085fb192654).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_23260085fb192654).
 
 - [`number\bigint\set_double`](../../docs/core_catalog/bindings/number.lm2#L2722)
 
@@ -959,11 +959,11 @@
   number\bigint\libtommath\set_double(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L302)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d97b97682247eeac).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_d97b97682247eeac).
 
 - [`number\bigint\set_i32`](../../docs/core_catalog/bindings/number.lm2#L2435)
 
@@ -973,11 +973,11 @@
   number\bigint\libtommath\set_i32(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L306)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_ba41119b5e7d809f).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_ba41119b5e7d809f).
 
 - [`number\bigint\set_i64`](../../docs/core_catalog/bindings/number.lm2#L2457)
 
@@ -987,19 +987,19 @@
   number\bigint\libtommath\set_i64(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L316)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_72d23b83bfefec63).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_72d23b83bfefec63).
 
 - [`number\bigint\set_int`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5144b5e315e767c4)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L358)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5144b5e315e767c4).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_5144b5e315e767c4).
 
 - [`number\bigint\set_l`](../../docs/core_catalog/bindings/number.lm2#L2640)
 
@@ -1009,39 +1009,39 @@
   number\bigint\libtommath\set_l(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L332)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_4c4b5eaab6bdf421).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_4c4b5eaab6bdf421).
 
 - [`number\bigint\set_ll`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_fca3e4b3bec760a3)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L342)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_fca3e4b3bec760a3).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_fca3e4b3bec760a3).
 
 - [`number\bigint\set_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_fe203695bb62caa7)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L359)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_fe203695bb62caa7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_fe203695bb62caa7).
 
 - [`number\bigint\set_long_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cfef607d4d87abd1)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L360)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cfef607d4d87abd1).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_cfef607d4d87abd1).
 
 - [`number\bigint\set_u32`](../../docs/core_catalog/bindings/number.lm2#L2687)
 
-  get integer, set integer and init with integer, behaves like two complement for negative numbers (uint32_t)
+  получить integer, установить integer и инициализировать integer, ведет себя как дополнение к двум отрицательным числам (uint32_t)
 
   **Форма вызова:**
 
@@ -1049,15 +1049,15 @@
   number\bigint\libtommath\set_u32(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L309) · [tommath.h:311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L311)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_29c46e11ec87e5ad).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_29c46e11ec87e5ad).
 
 - [`number\bigint\set_u64`](../../docs/core_catalog/bindings/number.lm2#L2710)
 
-  get integer, set integer and init with integer, behaves like two complement for negative numbers (uint64_t)
+  получить integer, установить integer и инициализировать integer, ведет себя как дополнение к двум отрицательным числам (uint64_t)
 
   **Форма вызова:**
 
@@ -1065,15 +1065,15 @@
   number\bigint\libtommath\set_u64(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L319) · [tommath.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L321)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_1cb43a1015d00d1c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_1cb43a1015d00d1c).
 
 - [`number\bigint\set_ul`](../../docs/core_catalog/bindings/number.lm2#L2618)
 
-  get integer, set integer (unsigned long)
+  получить integer, установить integer (длинное без знака)
 
   **Форма вызова:**
 
@@ -1081,25 +1081,25 @@
   number\bigint\libtommath\set_ul(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L335) · [tommath.h:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L337)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a775c3d9381ff682).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_a775c3d9381ff682).
 
 - [`number\bigint\set_ull`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_65d0c1ad7749ee64)
 
-  get integer, set integer (unsigned long long)
+  получить integer, установить integer (длинное без знака)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L345) · [tommath.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L347)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_65d0c1ad7749ee64).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_65d0c1ad7749ee64).
 
 - [`number\bigint\to_radix`](../../docs/core_catalog/bindings/number.lm2#L2373)
 
-  stores a bignum as a ASCII string in a given radix (2..64)
+  хранит большое число в виде string ASCII в заданном основании (2..64)
 
   **Форма вызова:**
 
@@ -1107,15 +1107,15 @@
   number\bigint\libtommath\to_radix(a := input_a; str := input_str; maxlen := input_maxlen; written := input_written; radix := input_radix)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_to_radix.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_to_radix.c#L6) · [tommath.h:755](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L755)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5692dd8af0803e2d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_5692dd8af0803e2d).
 
 - [`number\bigint\to_sbin`](../../docs/core_catalog/bindings/number.lm2#L1864)
 
-  store in signed [big endian] format
+  хранить в подписанном format [big endian]
 
   **Форма вызова:**
 
@@ -1123,31 +1123,31 @@
   number\bigint\libtommath\to_sbin(a := input_a; buf := input_buf; maxlen := input_maxlen; written := input_written)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_to_sbin.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_to_sbin.c#L6) · [tommath.h:750](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L750)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_2cdda95ed214c5bb).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_2cdda95ed214c5bb).
 
 - [`number\bigint\to_signed_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_73221b50acdfd89c)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L741)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_73221b50acdfd89c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_73221b50acdfd89c).
 
 - [`number\bigint\to_signed_bin_n`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_129283116da75af2)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L742)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_129283116da75af2).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_129283116da75af2).
 
 - [`number\bigint\to_ubin`](../../docs/core_catalog/bindings/number.lm2#L1873)
 
-  store in unsigned [big endian] format
+  хранить в unsigned format [с прямым порядком байтов]
 
   **Форма вызова:**
 
@@ -1155,47 +1155,47 @@
   number\bigint\libtommath\to_ubin(a := input_a; buf := input_buf; maxlen := input_maxlen; written := input_written)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_to_ubin.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_to_ubin.c#L6) · [tommath.h:746](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L746)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_1bfed8adc91a5f78).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_1bfed8adc91a5f78).
 
 - [`number\bigint\to_unsigned_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_dadc010eca5339ea)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L736)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_dadc010eca5339ea).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_dadc010eca5339ea).
 
 - [`number\bigint\to_unsigned_bin_n`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0ffb1d8448bd98fb)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L737)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0ffb1d8448bd98fb).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_0ffb1d8448bd98fb).
 
 - [`number\bigint\toradix`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c63dea798718a2c4)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L753)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c63dea798718a2c4).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_c63dea798718a2c4).
 
 - [`number\bigint\toradix_n`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cae0ffc1e379c7a2)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L754)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cae0ffc1e379c7a2).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_cae0ffc1e379c7a2).
 
 - [`number\bigint\unpack`](../../docs/core_catalog/bindings/number.lm2#L2853)
 
-  unpack binary data
+  распаковать двоичные данные
 
   **Форма вызова:**
 
@@ -1203,11 +1203,11 @@
   number\bigint\libtommath\unpack(rop := input_rop; count := input_count; order := input_order; size := input_size; endian := input_endian; nails := input_nails; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_unpack.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_unpack.c#L6) · [tommath.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L382)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_ea42969b9745009f).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_ea42969b9745009f).
 
 <a id="purpose-comparison"></a>
 ## Сравнение и классификация чисел
@@ -1226,15 +1226,15 @@
   number\bigint\imath\MP_SIGN(Z := input_Z)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:69](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L69)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_0241d12befccdc4d).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_0241d12befccdc4d).
 
 - [`number\bigint\clamp`](../../docs/core_catalog/bindings/number.lm2#L2891)
 
-  trim unused digits
+  обрезать неиспользуемые цифры
 
   **Форма вызова:**
 
@@ -1242,15 +1242,15 @@
   number\bigint\libtommath\clamp(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_clamp.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_clamp.c#L6) · [tommath.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L369)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_f8d948a89afb2526).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_f8d948a89afb2526).
 
 - [`number\bigint\cmp`](../../docs/core_catalog/bindings/number.lm2#L1711)
 
-  compare a to b
+  сравнить а и б
 
   **Форма вызова:**
 
@@ -1258,15 +1258,15 @@
   number\bigint\libtommath\cmp(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_cmp.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_cmp.c#L6) · [tommath.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L477)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_704cd97626f0a092).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_704cd97626f0a092).
 
 - [`number\bigint\cmp_d`](../../docs/core_catalog/bindings/number.lm2#L2014)
 
-  compare against a single digit
+  сравнить с одной цифрой
 
   **Форма вызова:**
 
@@ -1274,15 +1274,15 @@
   number\bigint\libtommath\cmp_d(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_cmp_d.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_cmp_d.c#L6) · [tommath.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L509)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_534f0222676992be).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_534f0222676992be).
 
 - [`number\bigint\cmp_mag`](../../docs/core_catalog/bindings/number.lm2#L1718)
 
-  compare |a| to |b|
+  сравнить |а| до |b|
 
   **Форма вызова:**
 
@@ -1290,15 +1290,15 @@
   number\bigint\libtommath\cmp_mag(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_cmp_mag.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_cmp_mag.c#L6) · [tommath.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L480)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_9c6423daf619404a).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_9c6423daf619404a).
 
 - [`number\bigint\mp_int_compare`](../../docs/core_catalog/bindings/number.lm2#L75)
 
-  Returns the comparator of `a` and `b`.
+  Возвращает компаратор `a` и `b`.
 
   **Форма вызова:**
 
@@ -1306,15 +1306,15 @@
   number\bigint\imath\mp_int_compare(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:232](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L232) · [imath.h:233](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L233)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_28ef9e3874b200d0).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_28ef9e3874b200d0).
 
 - [`number\bigint\mp_int_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L83)
 
-  Returns the comparator of the magnitudes of `a` and `b`, disregarding their signs. Neither `a` nor `b` is modified by the comparison.
+  Возвращает компаратор величин `a` и `b`, независимо от их знаков. Ни `a`, ни `b` не изменяются при сравнении.
 
   **Форма вызова:**
 
@@ -1322,15 +1322,15 @@
   number\bigint\imath\mp_int_compare_unsigned(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:235](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L235) · [imath.h:237](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L237)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_58741ae668a8c73a).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_58741ae668a8c73a).
 
 - [`number\bigint\mp_int_compare_uvalue`](../../docs/core_catalog/bindings/number.lm2#L943)
 
-  Returns the comparator of `z` and the unsigned value `uv`.
+  Возвращает компаратор `z` и unsigned значения `uv`.
 
   **Форма вызова:**
 
@@ -1338,15 +1338,15 @@
   number\bigint\imath\mp_int_compare_uvalue(z := input_z; uv := input_uv)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:245](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L245) · [imath.h:246](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L246)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_ed591dcb02fc1dd1).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_ed591dcb02fc1dd1).
 
 - [`number\bigint\mp_int_compare_value`](../../docs/core_catalog/bindings/number.lm2#L793)
 
-  Returns the comparator of `z` and the signed value `v`.
+  Возвращает компаратор `z` и значения со знаком `v`.
 
   **Форма вызова:**
 
@@ -1354,15 +1354,15 @@
   number\bigint\imath\mp_int_compare_value(z := input_z; v := input_v)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:242](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L242) · [imath.h:243](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L243)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_49f432690079a7f5).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_49f432690079a7f5).
 
 - [`number\bigint\mp_int_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L351)
 
-  Returns the comparator of `z` and zero.
+  Возвращает компаратор `z` и нуля.
 
   **Форма вызова:**
 
@@ -1370,15 +1370,15 @@
   number\bigint\imath\mp_int_compare_zero(z := input_z)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:239](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L239) · [imath.h:240](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L240)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_c005a5e48cc4df6e).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_c005a5e48cc4df6e).
 
 - [`number\bigint\mp_int_is_even`](../../docs/core_catalog/bindings/number.lm2#L303)
 
-  Reports whether `z` is even, having remainder 0 when divided by 2.
+  Сообщает, является ли `z` четным, имея остаток 0 при делении на 2.
 
   **Форма вызова:**
 
@@ -1386,15 +1386,15 @@
   number\bigint\imath\mp_int_is_even(z := input_z)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:110](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L110) · [imath.h:111](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L111)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_c2a6fddac5e7cdd7).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_c2a6fddac5e7cdd7).
 
 - [`number\bigint\mp_int_is_odd`](../../docs/core_catalog/bindings/number.lm2#L309)
 
-  Reports whether `z` is odd, having remainder 1 when divided by 2.
+  Сообщает, является ли `z` нечетным, имея остаток 1 при делении на 2.
 
   **Форма вызова:**
 
@@ -1402,15 +1402,15 @@
   number\bigint\imath\mp_int_is_odd(z := input_z)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:107](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L107) · [imath.h:108](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L108)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_dfac7ebaa3ab30bf).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_dfac7ebaa3ab30bf).
 
 - [`number\bigint\mp_int_is_pow2`](../../docs/core_catalog/bindings/number.lm2#L357)
 
-  Returns `k >= 0` such that `z` is `2^k`, if such a `k` exists. If no such `k` exists, the function returns -1.
+  Возвращает `k >= 0` так, что `z` — это `2^k`, если такой `k` существует. Если такого `k` не существует, function возвращает -1.
 
   **Форма вызова:**
 
@@ -1418,15 +1418,15 @@
   number\bigint\imath\mp_int_is_pow2(z := input_z)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:251](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L251) · [imath.h:253](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L253)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_c6478bccac6c5fc4).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_c6478bccac6c5fc4).
 
 - [`number\bigint\is_square`](../../docs/core_catalog/bindings/number.lm2#L2239)
 
-  is number a square?
+  число квадратное?
 
   **Форма вызова:**
 
@@ -1434,15 +1434,15 @@
   number\bigint\libtommath\is_square(arg := input_arg; ret := input_ret)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_is_square.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_is_square.c#L28) · [tommath.h:578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L578)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3cb3a209ffa2e9ec).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_3cb3a209ffa2e9ec).
 
 - [`number\bigint\iseven`](../../docs/core_catalog/bindings/number.lm2#L1621)
 
-  ---> Basic Manipulations <---
+  ---> Основные манипуляции <---
 
   **Форма вызова:**
 
@@ -1450,11 +1450,11 @@
   number\bigint\libtommath\iseven(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L291) · [tommath.h:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L293)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_61830b6d38b9039d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_61830b6d38b9039d).
 
 - [`number\bigint\isodd`](../../docs/core_catalog/bindings/number.lm2#L1626)
 
@@ -1464,15 +1464,15 @@
   number\bigint\libtommath\isodd(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L294)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d7e4ae3a77aee60e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_d7e4ae3a77aee60e).
 
 - [`number\bigint\mp_rat_compare`](../../docs/core_catalog/bindings/number.lm2#L408)
 
-  Returns the comparator of `a` and `b`.
+  Возвращает компаратор `a` и `b`.
 
   **Форма вызова:**
 
@@ -1480,15 +1480,15 @@
   number\bigint\imath\mp_rat_compare(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:177](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L177) · [imrat.h:178](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L178)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_6f1c6f444a15142b).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_6f1c6f444a15142b).
 
 - [`number\bigint\mp_rat_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L416)
 
-  Returns the comparator of the magnitudes of `a` and `b`, disregarding their signs. Neither `a` nor `b` is modified by the comparison.
+  Возвращает компаратор величин `a` и `b`, независимо от их знаков. Ни `a`, ни `b` не изменяются при сравнении.
 
   **Форма вызова:**
 
@@ -1496,15 +1496,15 @@
   number\bigint\imath\mp_rat_compare_unsigned(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:180](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L180) · [imrat.h:182](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L182)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_24fed9fa4d24941e).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_24fed9fa4d24941e).
 
 - [`number\bigint\mp_rat_compare_value`](../../docs/core_catalog/bindings/number.lm2#L1277)
 
-  Returns the comparator of `r` and the signed ratio `n / d`. It returns `MP_UNDEF` if `d` is zero.
+  Возвращает компаратор `r` и signed отношения `n / d`. Он возвращает `MP_UNDEF`, если `d` равен нулю.
 
   **Форма вызова:**
 
@@ -1512,15 +1512,15 @@
   number\bigint\imath\mp_rat_compare_value(r := input_r; n := input_n; d := input_d)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:187](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L187) · [imrat.h:189](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L189)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_a1086fd046ebdd7c).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_a1086fd046ebdd7c).
 
 - [`number\bigint\mp_rat_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L563)
 
-  Returns the comparator of `r` and zero.
+  Возвращает компаратор `r` и нуля.
 
   **Форма вызова:**
 
@@ -1528,15 +1528,15 @@
   number\bigint\imath\mp_rat_compare_zero(r := input_r)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:184](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L184) · [imrat.h:185](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L185)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_2cd1b46b20b44186).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_2cd1b46b20b44186).
 
 - [`number\bigint\mp_rat_is_integer`](../../docs/core_catalog/bindings/number.lm2#L511)
 
-  Reports whether `r` is an integer, having canonical denominator 1.
+  Сообщает, является ли `r` integer с каноническим знаменателем 1.
 
   **Форма вызова:**
 
@@ -1544,15 +1544,15 @@
   number\bigint\imath\mp_rat_is_integer(r := input_r)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:191](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L191) · [imrat.h:192](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L192)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_18774102c75c9d7c).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_18774102c75c9d7c).
 
 - [`number\bigint\mp_rat_sign`](../../docs/core_catalog/bindings/number.lm2#L553)
 
-  Reports the sign of `r`.
+  Сообщает знак `r`.
 
   **Форма вызова:**
 
@@ -1560,23 +1560,23 @@
   number\bigint\imath\mp_rat_sign(r := input_r)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:117](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L117) · [imrat.h:118](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L118)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_a4bd8d6caacebd86).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_a4bd8d6caacebd86).
 
 - [`number\bigint\signed_bin_size`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_4947d9db285bfb16)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L739)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_4947d9db285bfb16).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_4947d9db285bfb16).
 
 - [`number\bigint\signed_rsh`](../../docs/core_catalog/bindings/number.lm2#L2155)
 
-  shift right by a certain bit count with sign extension
+  сдвиг вправо на определенное количество bit с расширением знака
 
   **Форма вызова:**
 
@@ -1584,11 +1584,11 @@
   number\bigint\libtommath\signed_rsh(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_signed_rsh.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_signed_rsh.c#L6) · [tommath.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L467)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_ef0347ba0b973f26).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_ef0347ba0b973f26).
 
 <a id="example-capi_c005a5e48cc4df6e"></a>
 ### Шаблон вызова: `number\bigint\mp_int_compare_zero`
@@ -1639,7 +1639,7 @@ Examples:
 
 - [`number\bigint\abs`](../../docs/core_catalog/bindings/number.lm2#L2288)
 
-  b = |a|
+  б = |а|
 
   **Форма вызова:**
 
@@ -1647,15 +1647,15 @@ Examples:
   number\bigint\libtommath\abs(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_abs.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_abs.c#L6) · [tommath.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L474)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_f48f701633b0e71e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_f48f701633b0e71e).
 
 - [`number\bigint\add`](../../docs/core_catalog/bindings/number.lm2#L1888)
 
-  c = a + b
+  в = а + б
 
   **Форма вызова:**
 
@@ -1663,15 +1663,15 @@ Examples:
   number\bigint\libtommath\add(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_add.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_add.c#L6) · [tommath.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L483)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_03a2cbfe161da319).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_03a2cbfe161da319).
 
 - [`number\bigint\add_d`](../../docs/core_catalog/bindings/number.lm2#L2061)
 
-  c = a + b
+  в = а + б
 
   **Форма вызова:**
 
@@ -1679,15 +1679,15 @@ Examples:
   number\bigint\libtommath\add_d(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_add_d.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_add_d.c#L6) · [tommath.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L512)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_6c2c62ecfa3479fe).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_6c2c62ecfa3479fe).
 
 - [`number\bigint\addmod`](../../docs/core_catalog/bindings/number.lm2#L1829)
 
-  d = a + b (mod c)
+  d = a + b (по модулю c)
 
   **Форма вызова:**
 
@@ -1695,15 +1695,15 @@ Examples:
   number\bigint\libtommath\addmod(a := input_a; b := input_b; c := input_c; d := input_d)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_addmod.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_addmod.c#L6) · [tommath.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L529)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_9255715cc5162f3a).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_9255715cc5162f3a).
 
 - [`number\bigint\decr`](../../docs/core_catalog/bindings/number.lm2#L2864)
 
-  Decrement "a" by one like "a--". Changes input!
+  Уменьшите "a" на единицу, например "a--". Меняет ввод!
 
   **Форма вызова:**
 
@@ -1711,15 +1711,15 @@ Examples:
   number\bigint\libtommath\decr(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_decr.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_decr.c#L6) · [tommath.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L504)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_4f3c05bc6a799252).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_4f3c05bc6a799252).
 
 - [`number\bigint\div`](../../docs/core_catalog/bindings/number.lm2#L1758)
 
-  a/b => cb + d == a
+  a/b => cb + d == а
 
   **Форма вызова:**
 
@@ -1727,15 +1727,15 @@ Examples:
   number\bigint\libtommath\div(a := input_a; b := input_b; c := input_c; d := input_d)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L495) · [tommath.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L496)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c19155abc8c40dd9).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_c19155abc8c40dd9).
 
 - [`number\bigint\div_2`](../../docs/core_catalog/bindings/number.lm2#L2309)
 
-  b = a/2
+  б = а/2
 
   **Форма вызова:**
 
@@ -1743,15 +1743,15 @@ Examples:
   number\bigint\libtommath\div_2(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_div_2.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_div_2.c#L6) · [tommath.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L402)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_64a128886b35665d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_64a128886b35665d).
 
 - [`number\bigint\div_2d`](../../docs/core_catalog/bindings/number.lm2#L2172)
 
-  c = a / 2**b, implemented as c = a >> b
+  c = a / 2**b, реализовано как c = a >> b
 
   **Форма вызова:**
 
@@ -1759,25 +1759,25 @@ Examples:
   number\bigint\libtommath\div_2d(a := input_a; b := input_b; c := input_c; d := input_d)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_div_2d.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_div_2d.c#L6) · [tommath.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L399)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d587a1e8459aa0f1).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_d587a1e8459aa0f1).
 
 - [`number\bigint\div_3`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3f7d19478fbf95a1)
 
-  a/3 => 3c + d == a
+  а/3 => 3c + d == а
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L405) · [tommath.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L406)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3f7d19478fbf95a1).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_3f7d19478fbf95a1).
 
 - [`number\bigint\div_d`](../../docs/core_catalog/bindings/number.lm2#L2031)
 
-  a/b => cb + d == a
+  a/b => cb + d == а
 
   **Форма вызова:**
 
@@ -1785,15 +1785,15 @@ Examples:
   number\bigint\libtommath\div_d(a := input_a; b := input_b; c := input_c; d := input_d)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_div_d.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_div_d.c#L6) · [tommath.h:521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L521)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_23b30b0685478908).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_23b30b0685478908).
 
 - [`number\bigint\incr`](../../docs/core_catalog/bindings/number.lm2#L2870)
 
-  Increment "a" by one like "a++". Changes input!
+  Увеличьте "a" на единицу, например "a++". Меняет ввод!
 
   **Форма вызова:**
 
@@ -1801,15 +1801,15 @@ Examples:
   number\bigint\libtommath\incr(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_incr.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_incr.c#L6) · [tommath.h:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L501)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_1f7658d910c8c9ee).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_1f7658d910c8c9ee).
 
 - [`number\bigint\mp_int_abs`](../../docs/core_catalog/bindings/number.lm2#L202)
 
-  Sets `c` to the absolute value of `a`.
+  Устанавливает `c` в абсолютное значение `a`.
 
   **Форма вызова:**
 
@@ -1817,15 +1817,15 @@ Examples:
   number\bigint\imath\mp_int_abs(a := input_a; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:159](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L159) · [imath.h:160](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L160)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_31a805f6f25f2a2e).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_31a805f6f25f2a2e).
 
 - [`number\bigint\mp_int_add`](../../docs/core_catalog/bindings/number.lm2#L97)
 
-  Sets `c` to the sum of `a` and `b`.
+  Устанавливает `c` в сумму `a` и `b`.
 
   **Форма вызова:**
 
@@ -1833,15 +1833,15 @@ Examples:
   number\bigint\imath\mp_int_add(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:165](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L165) · [imath.h:166](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L166)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_8c73713c543b2e41).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_8c73713c543b2e41).
 
 - [`number\bigint\mp_int_add_value`](../../docs/core_catalog/bindings/number.lm2#L822)
 
-  Sets `c` to the sum of `a` and `value`.
+  Устанавливает `c` в сумму `a` и `value`.
 
   **Форма вызова:**
 
@@ -1849,15 +1849,15 @@ Examples:
   number\bigint\imath\mp_int_add_value(a := input_a; value := input_value; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:168](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L168) · [imath.h:169](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L169)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_6c32e66a4cd2e18c).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_6c32e66a4cd2e18c).
 
 - [`number\bigint\mp_int_div`](../../docs/core_catalog/bindings/number.lm2#L190)
 
-  Sets `q` and `r` to the quotient and remainder of `a / b`, so that the equation `a == b*q + r` is satisfied and `0 <= |r| < |b|`. Division by powers of 2 is detected and handled efficiently.
+  Устанавливает `q` и `r` в частное и остаток от `a / b`, так что уравнение `a == b*q + r` удовлетворяется и `0 <= |r| < |b|`. Деление по степеням 2 обнаруживается и эффективно обрабатывается.
 
   **Форма вызова:**
 
@@ -1865,15 +1865,15 @@ Examples:
   number\bigint\imath\mp_int_div(a := input_a; b := input_b; q := input_q; r := input_r)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:189](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L189) · [imath.h:195](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L195)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_31417285b56fcab7).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_31417285b56fcab7).
 
 - [`number\bigint\mp_int_div_pow2`](../../docs/core_catalog/bindings/number.lm2#L880)
 
-  Sets `q` and `r` to the quotient and remainder of `a / 2^p2`. This is a special case for division by powers of two that is more efficient than using ordinary division. Note that `mp_int_div()` will automatically handle this case, this function is for cases where you have only the exponent.
+  Устанавливает `q` и `r` в частное и остаток от `a / 2^p2`. Это особый случай деления на степени двойки, который более эффективен, чем обычное деление. Обратите внимание, что `mp_int_div()` автоматически обрабатывает этот случай. Эта function предназначена для случаев, когда у вас есть только показатель степени.
 
   **Форма вызова:**
 
@@ -1881,15 +1881,15 @@ Examples:
   number\bigint\imath\mp_int_div_pow2(a := input_a; p2 := input_p2; q := input_q; r := input_r)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:202](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L202) · [imath.h:206](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L206)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_3f3907bcb31b2ee0).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_3f3907bcb31b2ee0).
 
 - [`number\bigint\mp_int_div_value`](../../docs/core_catalog/bindings/number.lm2#L915)
 
-  Sets `q` and `*r` to the quotient and remainder of `a / value`. Division by powers of 2 is detected and handled efficiently. The remainder is pinned to `0 <= *r < b`. Either of `q` or `r` may be NULL.
+  Устанавливает `q` и `*r` в частное и остаток от `a / value`. Деление по степеням 2 обнаруживается и эффективно обрабатывается. Остаток закреплен за `0 <= *r < b`. Любой из `q` или `r` может быть NULL.
 
   **Форма вызова:**
 
@@ -1897,15 +1897,15 @@ Examples:
   number\bigint\imath\mp_int_div_value(a := input_a; value := input_value; q := input_q; r := input_r)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:197](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L197) · [imath.h:200](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L200)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_226aaceb3fbbdfe0).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_226aaceb3fbbdfe0).
 
 - [`number\bigint\mp_int_mod`](../../docs/core_catalog/bindings/number.lm2#L267)
 
-  Sets `c` to the remainder of `a / m`. It returns `MP_UNDEF` if `m == 0`, or `MP_RANGE` if `m < 0` . Otherwise the remainder is pinned to `0 <= c < m`.
+  Устанавливает `c` в остаток `a / m`. Он возвращает `MP_UNDEF`, если `m == 0`, или `MP_RANGE`, если `m < 0`. В противном случае остаток закрепляется за `0 <= c < m`.
 
   **Форма вызова:**
 
@@ -1913,15 +1913,15 @@ Examples:
   number\bigint\imath\mp_int_mod(a := input_a; m := input_m; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:208](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L208) · [imath.h:211](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L211)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_f872e5d5283e216b).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_f872e5d5283e216b).
 
 - [`number\bigint\mp_int_mod_value`](../../docs/core_catalog/bindings/number.lm2#L930)
 
-  Sets `*r` to the remainder of `a / value`. The remainder is pinned to `0 <= r < value`.
+  Устанавливает `*r` в остаток `a / value`. Остаток закреплен за `0 <= r < value`.
 
   **Форма вызова:**
 
@@ -1929,15 +1929,15 @@ Examples:
   number\bigint\imath\mp_int_mod_value(a := input_a; value := input_value; r := input_r)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:225](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L225) · [imath.h:228](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L228)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_17ed5bf29462926b).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_17ed5bf29462926b).
 
 - [`number\bigint\mp_int_mul`](../../docs/core_catalog/bindings/number.lm2#L129)
 
-  Sets `c` to the product of `a` and `b`.
+  Устанавливает `c` в продукт `a` и `b`.
 
   **Форма вызова:**
 
@@ -1945,15 +1945,15 @@ Examples:
   number\bigint\imath\mp_int_mul(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:177](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L177) · [imath.h:178](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L178)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_d66396d4601772dd).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_d66396d4601772dd).
 
 - [`number\bigint\mp_int_mul_pow2`](../../docs/core_catalog/bindings/number.lm2#L808)
 
-  Sets `c` to the product of `a` and `2^p2`. Requires `p2 >= 0`.
+  Устанавливает `c` в продукт `a` и `2^p2`. Требуется `p2 >= 0`.
 
   **Форма вызова:**
 
@@ -1961,15 +1961,15 @@ Examples:
   number\bigint\imath\mp_int_mul_pow2(a := input_a; p2 := input_p2; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:183](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L183) · [imath.h:184](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L184)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_e60f0ab22992d195).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_e60f0ab22992d195).
 
 - [`number\bigint\mp_int_mul_value`](../../docs/core_catalog/bindings/number.lm2#L830)
 
-  Sets `c` to the product of `a` and `value`.
+  Устанавливает `c` в продукт `a` и `value`.
 
   **Форма вызова:**
 
@@ -1977,15 +1977,15 @@ Examples:
   number\bigint\imath\mp_int_mul_value(a := input_a; value := input_value; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:180](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L180) · [imath.h:181](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L181)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_8d09e862e98daecd).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_8d09e862e98daecd).
 
 - [`number\bigint\mp_int_multiply_threshold`](../../docs/core_catalog/bindings/number.lm2#L616)
 
-  Sets the number of digits below which multiplication will use the standard quadratic "schoolbook" multiplication algorithm rather than Karatsuba-Ofman. Requires `ndigits >= sizeof(mp_word)`.
+  Устанавливает количество цифр, ниже которого при умножении будет использоваться стандартный алгоритм квадратичного умножения "schoolbook", а не алгоритм Карацубы-Офмана. Требуется `ndigits >= sizeof(mp_word)`.
 
   **Форма вызова:**
 
@@ -1993,15 +1993,15 @@ Examples:
   number\bigint\imath\mp_int_multiply_threshold(ndigits := input_ndigits)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:96](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L96) · [imath.h:99](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L99)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b52ac918d1653fb7).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_b52ac918d1653fb7).
 
 - [`number\bigint\mp_int_neg`](../../docs/core_catalog/bindings/number.lm2#L217)
 
-  Sets `c` to the additive inverse (negation) of `a`.
+  Устанавливает `c` в аддитивную инверсию (отрицание) `a`.
 
   **Форма вызова:**
 
@@ -2009,15 +2009,15 @@ Examples:
   number\bigint\imath\mp_int_neg(a := input_a; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:162](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L162) · [imath.h:163](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L163)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_ba2bc2199161c812).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_ba2bc2199161c812).
 
 - [`number\bigint\mp_int_sqr`](../../docs/core_catalog/bindings/number.lm2#L224)
 
-  Sets `c` to the square of `a`.
+  Устанавливает `c` в квадрат `a`.
 
   **Форма вызова:**
 
@@ -2025,15 +2025,15 @@ Examples:
   number\bigint\imath\mp_int_sqr(a := input_a; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:186](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L186) · [imath.h:187](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L187)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b82de3fe9268837b).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_b82de3fe9268837b).
 
 - [`number\bigint\mp_int_sub`](../../docs/core_catalog/bindings/number.lm2#L137)
 
-  Sets `c` to the difference of `a` less `b`.
+  Устанавливает `c` на разницу `a` минус `b`.
 
   **Форма вызова:**
 
@@ -2041,15 +2041,15 @@ Examples:
   number\bigint\imath\mp_int_sub(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:171](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L171) · [imath.h:172](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L172)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_e6f519e77770ae96).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_e6f519e77770ae96).
 
 - [`number\bigint\mp_int_sub_value`](../../docs/core_catalog/bindings/number.lm2#L838)
 
-  Sets `c` to the difference of `a` less `value`.
+  Устанавливает `c` на разницу `a` минус `value`.
 
   **Форма вызова:**
 
@@ -2057,15 +2057,15 @@ Examples:
   number\bigint\imath\mp_int_sub_value(a := input_a; value := input_value; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:174](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L174) · [imath.h:175](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L175)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_d3be7e16a782a2e5).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_d3be7e16a782a2e5).
 
 - [`number\bigint\mp_int_zero`](../../docs/core_catalog/bindings/number.lm2#L379)
 
-  Sets `z` to zero. The allocated storage of `z` is not changed.
+  Устанавливает `z` в ноль. Выделенное storage `z` не изменяется.
 
   **Форма вызова:**
 
@@ -2073,11 +2073,11 @@ Examples:
   number\bigint\imath\mp_int_zero(z := input_z)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:156](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L156) · [imath.h:157](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L157)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b795f89fa70a50ac).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_b795f89fa70a50ac).
 
 - [`number\bigint\mod`](../../docs/core_catalog/bindings/number.lm2#L1928)
 
@@ -2089,15 +2089,15 @@ Examples:
   number\bigint\libtommath\mod(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_mod.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_mod.c#L6) · [tommath.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L498)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3eefdf9ddf1279f9).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_3eefdf9ddf1279f9).
 
 - [`number\bigint\mod_2d`](../../docs/core_catalog/bindings/number.lm2#L2131)
 
-  c = a mod 2**b
+  c = мод 2**b
 
   **Форма вызова:**
 
@@ -2105,11 +2105,11 @@ Examples:
   number\bigint\libtommath\mod_2d(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_mod_2d.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_mod_2d.c#L6) · [tommath.h:414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L414)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_9134862c7215b2b2).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_9134862c7215b2b2).
 
 - [`number\bigint\mod_d`](../../docs/core_catalog/bindings/number.lm2#L2046)
 
@@ -2121,15 +2121,15 @@ Examples:
   number\bigint\libtommath\mod_d(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L524) · [tommath.h:525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L525)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_244c199681f044b3).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_244c199681f044b3).
 
 - [`number\bigint\mul`](../../docs/core_catalog/bindings/number.lm2#L1936)
 
-  c = a * b
+  в = а * б
 
   **Форма вызова:**
 
@@ -2137,15 +2137,15 @@ Examples:
   number\bigint\libtommath\mul(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_mul.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_mul.c#L6) · [tommath.h:489](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L489)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_36b2e2a232e5145c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_36b2e2a232e5145c).
 
 - [`number\bigint\mul_2`](../../docs/core_catalog/bindings/number.lm2#L2316)
 
-  b = a*2
+  б = а*2
 
   **Форма вызова:**
 
@@ -2153,15 +2153,15 @@ Examples:
   number\bigint\libtommath\mul_2(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_mul_2.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_mul_2.c#L6) · [tommath.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L411)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_486af8a475fa80f7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_486af8a475fa80f7).
 
 - [`number\bigint\mul_2d`](../../docs/core_catalog/bindings/number.lm2#L2139)
 
-  c = a * 2**b, implemented as c = a << b
+  c = a * 2**b, реализовано как c = a << b
 
   **Форма вызова:**
 
@@ -2169,15 +2169,15 @@ Examples:
   number\bigint\libtommath\mul_2d(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_mul_2d.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_mul_2d.c#L6) · [tommath.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L408)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_20dda597d58ddc90).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_20dda597d58ddc90).
 
 - [`number\bigint\mul_d`](../../docs/core_catalog/bindings/number.lm2#L2069)
 
-  c = a * b
+  в = а * б
 
   **Форма вызова:**
 
@@ -2185,15 +2185,15 @@ Examples:
   number\bigint\libtommath\mul_d(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_mul_d.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_mul_d.c#L6) · [tommath.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L518)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e80714d0610555ea).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_e80714d0610555ea).
 
 - [`number\bigint\mulmod`](../../docs/core_catalog/bindings/number.lm2#L1838)
 
-  d = a * b (mod c)
+  d = a * b (модуль c)
 
   **Форма вызова:**
 
@@ -2201,15 +2201,15 @@ Examples:
   number\bigint\libtommath\mulmod(a := input_a; b := input_b; c := input_c; d := input_d)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_mulmod.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_mulmod.c#L6) · [tommath.h:535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L535)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_b3cc9f9592b75f54).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_b3cc9f9592b75f54).
 
 - [`number\bigint\neg`](../../docs/core_catalog/bindings/number.lm2#L2323)
 
-  b = -a
+  б = -а
 
   **Форма вызова:**
 
@@ -2217,15 +2217,15 @@ Examples:
   number\bigint\libtommath\neg(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_neg.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_neg.c#L6) · [tommath.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L471)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_500cb103e5b222ac).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_500cb103e5b222ac).
 
 - [`number\bigint\sqr`](../../docs/core_catalog/bindings/number.lm2#L2330)
 
-  b = a*a
+  б = а*а
 
   **Форма вызова:**
 
@@ -2233,15 +2233,15 @@ Examples:
   number\bigint\libtommath\sqr(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_sqr.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_sqr.c#L6) · [tommath.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L492)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_29d19bbe125cfcf4).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_29d19bbe125cfcf4).
 
 - [`number\bigint\sub`](../../docs/core_catalog/bindings/number.lm2#L1960)
 
-  c = a - b
+  в = а - б
 
   **Форма вызова:**
 
@@ -2249,15 +2249,15 @@ Examples:
   number\bigint\libtommath\sub(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_sub.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_sub.c#L6) · [tommath.h:486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L486)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_bd98e352b1f932dd).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_bd98e352b1f932dd).
 
 - [`number\bigint\sub_d`](../../docs/core_catalog/bindings/number.lm2#L2077)
 
-  c = a - b
+  в = а - б
 
   **Форма вызова:**
 
@@ -2265,15 +2265,15 @@ Examples:
   number\bigint\libtommath\sub_d(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_sub_d.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_sub_d.c#L6) · [tommath.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L515)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_7d7b4366cdb86145).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_7d7b4366cdb86145).
 
 - [`number\bigint\submod`](../../docs/core_catalog/bindings/number.lm2#L1847)
 
-  d = a - b (mod c)
+  d = a - b (по модулю c)
 
   **Форма вызова:**
 
@@ -2281,25 +2281,25 @@ Examples:
   number\bigint\libtommath\submod(a := input_a; b := input_b; c := input_c; d := input_d)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_submod.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_submod.c#L6) · [tommath.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L532)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_4840fb75a07decef).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_4840fb75a07decef).
 
 - [`number\bigint\tc_div_2d`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_29a3ec7f5530c3d9)
 
-  right shift with sign extension
+  сдвиг вправо с расширением знака
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L465) · [tommath.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L466)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_29a3ec7f5530c3d9).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_29a3ec7f5530c3d9).
 
 - [`number\bigint\zero`](../../docs/core_catalog/bindings/number.lm2#L2903)
 
-  set to zero
+  установить на ноль
 
   **Форма вызова:**
 
@@ -2307,11 +2307,11 @@ Examples:
   number\bigint\libtommath\zero(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_zero.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_zero.c#L6) · [tommath.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L297)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_16fed40bb227fa14).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_16fed40bb227fa14).
 
 <a id="family-rational-2"></a>
 ### Рациональные числа
@@ -2323,7 +2323,7 @@ Examples:
 
 - [`number\bigint\mp_rat_abs`](../../docs/core_catalog/bindings/number.lm2#L466)
 
-  Sets `c` to the absolute value of `a`.
+  Устанавливает `c` в абсолютное значение `a`.
 
   **Форма вызова:**
 
@@ -2331,15 +2331,15 @@ Examples:
   number\bigint\imath\mp_rat_abs(a := input_a; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:128](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L128) · [imrat.h:129](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L129)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_f07f86521bc86108).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_f07f86521bc86108).
 
 - [`number\bigint\mp_rat_add`](../../docs/core_catalog/bindings/number.lm2#L430)
 
-  Sets `c` to the sum of `a` and `b`.
+  Устанавливает `c` в сумму `a` и `b`.
 
   **Форма вызова:**
 
@@ -2347,15 +2347,15 @@ Examples:
   number\bigint\imath\mp_rat_add(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:138](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L138) · [imrat.h:139](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L139)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_c4eb05351ba24690).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_c4eb05351ba24690).
 
 - [`number\bigint\mp_rat_add_int`](../../docs/core_catalog/bindings/number.lm2#L1041)
 
-  Sets `c` to the sum of `a` and integer `b`.
+  Устанавливает `c` в сумму `a` и integer `b`.
 
   **Форма вызова:**
 
@@ -2363,15 +2363,15 @@ Examples:
   number\bigint\imath\mp_rat_add_int(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:151](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L151) · [imrat.h:152](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L152)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b23fb5c0f7f1da01).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_b23fb5c0f7f1da01).
 
 - [`number\bigint\mp_rat_div`](../../docs/core_catalog/bindings/number.lm2#L438)
 
-  Sets `c` to the ratio `a / b` if that ratio is defined. It returns `MP_UNDEF` if `b` is zero.
+  Устанавливает для `c` соотношение `a / b`, если это соотношение определено. Он возвращает `MP_UNDEF`, если `b` равен нулю.
 
   **Форма вызова:**
 
@@ -2379,15 +2379,15 @@ Examples:
   number\bigint\imath\mp_rat_div(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:147](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L147) · [imrat.h:149](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L149)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_2b90c0fcb939a8b5).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_2b90c0fcb939a8b5).
 
 - [`number\bigint\mp_rat_div_int`](../../docs/core_catalog/bindings/number.lm2#L1049)
 
-  Sets `c` to the ratio `a / b` if that ratio is defined. It returns `MP_UNDEF` if `b` is zero.
+  Устанавливает для `c` соотношение `a / b`, если это соотношение определено. Он возвращает `MP_UNDEF`, если `b` равен нулю.
 
   **Форма вызова:**
 
@@ -2395,15 +2395,15 @@ Examples:
   number\bigint\imath\mp_rat_div_int(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:160](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L160) · [imrat.h:162](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L162)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_7756f6525637e8ac).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_7756f6525637e8ac).
 
 - [`number\bigint\mp_rat_mul`](../../docs/core_catalog/bindings/number.lm2#L446)
 
-  Sets `c` to the product of `a` and `b`.
+  Устанавливает `c` в продукт `a` и `b`.
 
   **Форма вызова:**
 
@@ -2411,15 +2411,15 @@ Examples:
   number\bigint\imath\mp_rat_mul(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:144](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L144) · [imrat.h:145](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L145)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_a803704972e074a1).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_a803704972e074a1).
 
 - [`number\bigint\mp_rat_mul_int`](../../docs/core_catalog/bindings/number.lm2#L1057)
 
-  Sets `c` to the product of `a` and integer `b`.
+  Устанавливает `c` в произведение `a` и integer `b`.
 
   **Форма вызова:**
 
@@ -2427,15 +2427,15 @@ Examples:
   number\bigint\imath\mp_rat_mul_int(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:157](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L157) · [imrat.h:158](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L158)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_9105874e25186fd0).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_9105874e25186fd0).
 
 - [`number\bigint\mp_rat_neg`](../../docs/core_catalog/bindings/number.lm2#L481)
 
-  Sets `c` to the absolute value of `a`.
+  Устанавливает `c` в абсолютное значение `a`.
 
   **Форма вызова:**
 
@@ -2443,15 +2443,15 @@ Examples:
   number\bigint\imath\mp_rat_neg(a := input_a; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:131](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L131) · [imrat.h:132](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L132)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_00a85e93572b2406).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_00a85e93572b2406).
 
 - [`number\bigint\mp_rat_recip`](../../docs/core_catalog/bindings/number.lm2#L488)
 
-  Sets `c` to the reciprocal of `a` if the reciprocal is defined. It returns `MP_UNDEF` if `a` is zero.
+  Устанавливает `c` в значение, обратное `a`, если обратное значение определено. Он возвращает `MP_UNDEF`, если `a` равен нулю.
 
   **Форма вызова:**
 
@@ -2459,15 +2459,15 @@ Examples:
   number\bigint\imath\mp_rat_recip(a := input_a; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:134](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L134) · [imrat.h:136](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L136)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_093edffecb5608ac).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_093edffecb5608ac).
 
 - [`number\bigint\mp_rat_sub`](../../docs/core_catalog/bindings/number.lm2#L454)
 
-  Sets `c` to the difference of `a` less `b`.
+  Устанавливает `c` на разницу `a` минус `b`.
 
   **Форма вызова:**
 
@@ -2475,15 +2475,15 @@ Examples:
   number\bigint\imath\mp_rat_sub(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:141](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L141) · [imrat.h:142](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L142)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_9c2acb0d119e956d).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_9c2acb0d119e956d).
 
 - [`number\bigint\mp_rat_sub_int`](../../docs/core_catalog/bindings/number.lm2#L1065)
 
-  Sets `c` to the difference of `a` less integer `b`.
+  Устанавливает `c` на разницу `a` минус integer `b`.
 
   **Форма вызова:**
 
@@ -2491,15 +2491,15 @@ Examples:
   number\bigint\imath\mp_rat_sub_int(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:154](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L154) · [imrat.h:155](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L155)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_46f5bce4b1b8dd63).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_46f5bce4b1b8dd63).
 
 - [`number\bigint\mp_rat_zero`](../../docs/core_catalog/bindings/number.lm2#L585)
 
-  Sets `r` to zero. The allocated storage of `r` is not changed.
+  Устанавливает `r` в ноль. Выделенное storage `r` не изменяется.
 
   **Форма вызова:**
 
@@ -2507,11 +2507,11 @@ Examples:
   number\bigint\imath\mp_rat_zero(r := input_r)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:125](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L125) · [imrat.h:126](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L126)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_6b770423b24a6e73).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_6b770423b24a6e73).
 
 <a id="purpose-bits"></a>
 ## Битовые операции и сдвиги
@@ -2523,7 +2523,7 @@ Examples:
 
 - [`number\bigint\and`](../../docs/core_catalog/bindings/number.lm2#L1896)
 
-  two complement and
+  два дополнения и
 
   **Форма вызова:**
 
@@ -2531,15 +2531,15 @@ Examples:
   number\bigint\libtommath\and(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_and.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_and.c#L6) · [tommath.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L460)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a961e3c61cc8ca81).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_a961e3c61cc8ca81).
 
 - [`number\bigint\cnt_lsb`](../../docs/core_catalog/bindings/number.lm2#L1677)
 
-  Counts the number of lsbs which are zero before the first zero bit
+  Подсчитывает количество младших разрядов, которые равны нулю перед первым нулевым bit.
 
   **Форма вызова:**
 
@@ -2547,15 +2547,15 @@ Examples:
   number\bigint\libtommath\cnt_lsb(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_cnt_lsb.c:10](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_cnt_lsb.c#L10) · [tommath.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L420)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_9670897f3a7aa1e7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_9670897f3a7aa1e7).
 
 - [`number\bigint\complement`](../../docs/core_catalog/bindings/number.lm2#L2295)
 
-  b = ~a (bitwise not, two complement)
+  b = ~a (побитовое нет, два дополнения)
 
   **Форма вызова:**
 
@@ -2563,15 +2563,15 @@ Examples:
   number\bigint\libtommath\complement(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_complement.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_complement.c#L6) · [tommath.h:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L462)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_43aee53d3bdb5673).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_43aee53d3bdb5673).
 
 - [`number\bigint\count_bits`](../../docs/core_catalog/bindings/number.lm2#L1683)
 
-  ---> radix conversion <---
+  ---> преобразование системы счисления <---
 
   **Форма вызова:**
 
@@ -2579,15 +2579,15 @@ Examples:
   number\bigint\libtommath\count_bits(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_count_bits.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_count_bits.c#L6) · [tommath.h:730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L730)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_4bbad46bb4a08c8e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_4bbad46bb4a08c8e).
 
 - [`number\bigint\mp_int_count_bits`](../../docs/core_catalog/bindings/number.lm2#L335)
 
-  Returns the number of significant bits in `z`.
+  Возвращает количество значащих bit в `z`.
 
   **Форма вызова:**
 
@@ -2595,15 +2595,15 @@ Examples:
   number\bigint\imath\mp_int_count_bits(z := input_z)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:368](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L368) · [imath.h:369](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L369)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_4035b2b0b90684c3).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_4035b2b0b90684c3).
 
 - [`number\bigint\lshd`](../../docs/core_catalog/bindings/number.lm2#L2766)
 
-  left shift by "b" digits
+  сдвиг влево на цифры "b"
 
   **Форма вызова:**
 
@@ -2611,15 +2611,15 @@ Examples:
   number\bigint\libtommath\lshd(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_lshd.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_lshd.c#L6) · [tommath.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L396)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_b09432b6bd8cbebd).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_b09432b6bd8cbebd).
 
 - [`number\bigint\or`](../../docs/core_catalog/bindings/number.lm2#L1944)
 
-  two complement or
+  два дополнения или
 
   **Форма вызова:**
 
@@ -2627,15 +2627,15 @@ Examples:
   number\bigint\libtommath\or(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_or.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_or.c#L6) · [tommath.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L456)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3681e4c001570eff).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_3681e4c001570eff).
 
 - [`number\bigint\rshd`](../../docs/core_catalog/bindings/number.lm2#L2784)
 
-  right shift by "b" digits
+  сдвиг вправо на цифры "b"
 
   **Форма вызова:**
 
@@ -2643,45 +2643,45 @@ Examples:
   number\bigint\libtommath\rshd(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_rshd.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_rshd.c#L6) · [tommath.h:393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L393)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_ec89ea52dda71902).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_ec89ea52dda71902).
 
 - [`number\bigint\tc_and`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_2b330026a0a322c8)
 
-  c = a AND b (two complement)
+  c = a AND b (двоичное дополнение)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L458) · [tommath.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L459)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_2b330026a0a322c8).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_2b330026a0a322c8).
 
 - [`number\bigint\tc_or`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_9b41d7077a18fb99)
 
-  c = a OR b (two complement)
+  c = a OR b (двоичное дополнение)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L454) · [tommath.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L455)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_9b41d7077a18fb99).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_9b41d7077a18fb99).
 
 - [`number\bigint\tc_xor`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_daec448a93946ab0)
 
-  c = a XOR b (two complement)
+  c = a XOR b (двоичное дополнение)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L450) · [tommath.h:451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L451)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_daec448a93946ab0).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_daec448a93946ab0).
 
 - [`number\bigint\xor`](../../docs/core_catalog/bindings/number.lm2#L1968)
 
-  two complement xor
+  два дополнения XOR
 
   **Форма вызова:**
 
@@ -2689,11 +2689,11 @@ Examples:
   number\bigint\libtommath\xor(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_xor.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_xor.c#L6) · [tommath.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L452)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_2a44efa7e77c9700).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_2a44efa7e77c9700).
 
 <a id="purpose-rounding"></a>
 ## Округление и точность
@@ -2702,7 +2702,7 @@ Examples:
 
 - [`number\bigint\mp_int_default_precision`](../../docs/core_catalog/bindings/number.lm2#L609)
 
-  Sets the default number of digits allocated to an `mp_int` constructed by `mp_int_init_size()` with `prec == 0`. Allocations are rounded up to multiples of this value. `MP_DEFAULT_PREC` is the default value. Requires `ndigits > 0`.
+  Устанавливает количество цифр по умолчанию, выделенное для `mp_int`, созданного `mp_int_init_size()` с помощью `prec == 0`. Распределения округляются до кратных этому значению. `MP_DEFAULT_PREC` — значение по умолчанию. Требуется `ndigits > 0`.
 
   **Форма вызова:**
 
@@ -2710,11 +2710,11 @@ Examples:
   number\bigint\imath\mp_int_default_precision(ndigits := input_ndigits)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:90](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L90) · [imath.h:94](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L94)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_c4a5d88c5d657b33).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_c4a5d88c5d657b33).
 
 <a id="purpose-transcendental"></a>
 ## Степени, корни и специальные функции
@@ -2727,7 +2727,7 @@ Examples:
 
 - [`number\bigint\op_2expt`](../../docs/core_catalog/bindings/number.lm2#L2773)
 
-  computes a = 2**b
+  вычисляет a = 2**b
 
   **Форма вызова:**
 
@@ -2735,31 +2735,31 @@ Examples:
   number\bigint\libtommath\op_2expt(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_2expt.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_2expt.c#L6) · [tommath.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L417)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_7bf0305c58d102b4).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_7bf0305c58d102b4).
 
 - [`number\bigint\expt_d`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e51991dbf753d87d)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L560)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e51991dbf753d87d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_e51991dbf753d87d).
 
 - [`number\bigint\expt_d_ex`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_faa180432200c00b)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L561)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_faa180432200c00b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_faa180432200c00b).
 
 - [`number\bigint\expt_n`](../../docs/core_catalog/bindings/number.lm2#L2123)
 
-  c = a**b
+  с = а**б
 
   **Форма вызова:**
 
@@ -2767,23 +2767,23 @@ Examples:
   number\bigint\libtommath\expt_n(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_expt_n.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_expt_n.c#L6) · [tommath.h:557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L557)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a780d15b3d001aeb).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_a780d15b3d001aeb).
 
 - [`number\bigint\expt_u32`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e96d4cc438076720)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L559)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e96d4cc438076720).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_e96d4cc438076720).
 
 - [`number\bigint\mp_int_expt`](../../docs/core_catalog/bindings/number.lm2#L852)
 
-  Sets `c` to the value of `a` raised to the `b` power. It returns `MP_RANGE` if `b < 0`.
+  Устанавливает для `c` значение `a`, возведенное в степень `b`. Он возвращает `MP_RANGE`, если `b < 0`.
 
   **Форма вызова:**
 
@@ -2791,15 +2791,15 @@ Examples:
   number\bigint\imath\mp_int_expt(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:213](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L213) · [imath.h:215](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L215)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_f662a9524940e68c).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_f662a9524940e68c).
 
 - [`number\bigint\mp_int_expt_full`](../../docs/core_catalog/bindings/number.lm2#L105)
 
-  Sets `c` to the value of `a` raised to the `b` power. It returns `MP_RANGE`) if `b < 0`.
+  Устанавливает для `c` значение `a`, возведенное в степень `b`. Он возвращает `MP_RANGE`), если `b < 0`.
 
   **Форма вызова:**
 
@@ -2807,15 +2807,15 @@ Examples:
   number\bigint\imath\mp_int_expt_full(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:221](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L221) · [imath.h:223](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L223)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_c1beb035c3b8a404).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_c1beb035c3b8a404).
 
 - [`number\bigint\mp_int_expt_value`](../../docs/core_catalog/bindings/number.lm2#L1342)
 
-  Sets `c` to the value of `a` raised to the `b` power. It returns `MP_RANGE` if `b < 0`.
+  Устанавливает для `c` значение `a`, возведенное в степень `b`. Он возвращает `MP_RANGE`, если `b < 0`.
 
   **Форма вызова:**
 
@@ -2823,15 +2823,15 @@ Examples:
   number\bigint\imath\mp_int_expt_value(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:217](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L217) · [imath.h:219](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L219)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_3797a1aa9e1d36b9).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_3797a1aa9e1d36b9).
 
 - [`number\bigint\mp_int_root`](../../docs/core_catalog/bindings/number.lm2#L861)
 
-  Sets `c` to the greatest integer not less than the `b`th root of `a`, using Newton's root-finding algorithm. It returns `MP_UNDEF` if `a < 0` and `b` is even.
+  Устанавливает для `c` наибольшее integer, не меньшее `b`-го корня из `a`, используя алгоритм поиска корня Ньютона. Он возвращает `MP_UNDEF`, если `a < 0` и `b` четные.
 
   **Форма вызова:**
 
@@ -2839,15 +2839,15 @@ Examples:
   number\bigint\imath\mp_int_root(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.c:1306](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.c#L1306) · [imath.h:304](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L304)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_d4756115fe9df6f5).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_d4756115fe9df6f5).
 
 - [`number\bigint\mp_int_sqrt`](../../docs/core_catalog/bindings/number.lm2#L232)
 
-  Sets `c` to the greatest integer not less than the square root of `a`. This is a special case of `mp_int_root()`.
+  Устанавливает для `c` наибольшее integer, не меньшее квадратного корня из `a`. Это частный случай `mp_int_root()`.
 
   **Форма вызова:**
 
@@ -2855,15 +2855,15 @@ Examples:
   number\bigint\imath\mp_int_sqrt(a := input_a; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:309](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L309) · [imath.h:312](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L312)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_329d8178587c8d73).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_329d8178587c8d73).
 
 - [`number\bigint\log_n`](../../docs/core_catalog/bindings/number.lm2#L2187)
 
-  Integer logarithm to integer base
+  integer логарифм по основанию integer
 
   **Форма вызова:**
 
@@ -2871,39 +2871,39 @@ Examples:
   number\bigint\libtommath\log_n(a := input_a; base := input_base; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L553) · [tommath.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L554)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d5b4081c9fd2e24d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_d5b4081c9fd2e24d).
 
 - [`number\bigint\log_u32`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_77d4ecf2485fd4db)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L555)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_77d4ecf2485fd4db).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_77d4ecf2485fd4db).
 
 - [`number\bigint\n_root`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d91ded948cc87e45)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L569)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d91ded948cc87e45).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_d91ded948cc87e45).
 
 - [`number\bigint\n_root_ex`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c0e5e0c8808e062d)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L570)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c0e5e0c8808e062d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_c0e5e0c8808e062d).
 
 - [`number\bigint\mp_rat_expt`](../../docs/core_catalog/bindings/number.lm2#L1247)
 
-  Sets `c` to the value of `a` raised to the `b` power. It returns `MP_RANGE` if `b < 0`.
+  Устанавливает для `c` значение `a`, возведенное в степень `b`. Он возвращает `MP_RANGE`, если `b < 0`.
 
   **Форма вызова:**
 
@@ -2911,15 +2911,15 @@ Examples:
   number\bigint\imath\mp_rat_expt(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:164](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L164) · [imrat.h:166](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L166)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_6f728d6bf0d2ed23).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_6f728d6bf0d2ed23).
 
 - [`number\bigint\root_n`](../../docs/core_catalog/bindings/number.lm2#L2147)
 
-  finds one of the b'th root of a, such that |c|**b <= |a|
+  находит один из корней b-й степени a, такой что |c|**b <= |a|
 
   **Форма вызова:**
 
@@ -2927,23 +2927,23 @@ Examples:
   number\bigint\libtommath\root_n(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_root_n.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_root_n.c#L6) · [tommath.h:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L563)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_30716cd3a5c41069).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_30716cd3a5c41069).
 
 - [`number\bigint\root_u32`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0b572148d32896ad)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L568)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0b572148d32896ad).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_0b572148d32896ad).
 
 - [`number\bigint\sqrt`](../../docs/core_catalog/bindings/number.lm2#L2354)
 
-  special sqrt algo
+  специальный алгоритм sqrt
 
   **Форма вызова:**
 
@@ -2951,11 +2951,11 @@ Examples:
   number\bigint\libtommath\sqrt(arg := input_arg; ret := input_ret)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_sqrt.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_sqrt.c#L6) · [tommath.h:572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L572)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3961f3d228006c26).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_3961f3d228006c26).
 
 <a id="purpose-number-theory"></a>
 ## Делимость, простые числа и комбинаторика
@@ -2975,7 +2975,7 @@ Examples:
 
 - [`number\bigint\dr_is_modulus`](../../docs/core_catalog/bindings/number.lm2#L1615)
 
-  returns 1 if a is a valid DR modulus
+  возвращает 1, если a является допустимым модулем DR
 
   **Форма вызова:**
 
@@ -2983,15 +2983,15 @@ Examples:
   number\bigint\libtommath\dr_is_modulus(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_dr_is_modulus.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_dr_is_modulus.c#L6) · [tommath.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L608)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_1fcb3bc6774ec982).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_1fcb3bc6774ec982).
 
 - [`number\bigint\dr_reduce`](../../docs/core_catalog/bindings/number.lm2#L2572)
 
-  reduces a modulo n using the Diminished Radix method
+  уменьшает по модулю n, используя method уменьшенного основания
 
   **Форма вызова:**
 
@@ -2999,15 +2999,15 @@ Examples:
   number\bigint\libtommath\dr_reduce(x := input_x; n := input_n; k := input_k)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_dr_reduce.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_dr_reduce.c#L6) · [tommath.h:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L614)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_9978f7ce57f85710).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_9978f7ce57f85710).
 
 - [`number\bigint\dr_setup`](../../docs/core_catalog/bindings/number.lm2#L2263)
 
-  sets the value of "d" required for mp_dr_reduce
+  устанавливает значение "d", необходимое для mp_dr_reduce
 
   **Форма вызова:**
 
@@ -3015,15 +3015,15 @@ Examples:
   number\bigint\libtommath\dr_setup(a := input_a; d := input_d)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_dr_setup.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_dr_setup.c#L6) · [tommath.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L611)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_9ad190ad064b1d0c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_9ad190ad064b1d0c).
 
 - [`number\bigint\exptmod`](../../docs/core_catalog/bindings/number.lm2#L1813)
 
-  Y = G**X (mod P)
+  Y = G**X (мод. P)
 
   **Форма вызова:**
 
@@ -3031,15 +3031,15 @@ Examples:
   number\bigint\libtommath\exptmod(G := input_G; X := input_X; P := input_P; Y := input_Y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_exptmod.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_exptmod.c#L6) · [tommath.h:635](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L635)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5d958ebb15a49453).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_5d958ebb15a49453).
 
 - [`number\bigint\exteuclid`](../../docs/core_catalog/bindings/number.lm2#L2001)
 
-  produces value such that U1*a + U2*b = U3
+  выдает такое значение, что U1*a + U2*b = U3
 
   **Форма вызова:**
 
@@ -3047,15 +3047,15 @@ Examples:
   number\bigint\libtommath\exteuclid(a := input_a; b := input_b; U1 := input_U1; U2 := input_U2; U3 := input_U3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_exteuclid.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_exteuclid.c#L6) · [tommath.h:547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L547)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cf3d22fd7e46915b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_cf3d22fd7e46915b).
 
 - [`number\bigint\gcd`](../../docs/core_catalog/bindings/number.lm2#L1904)
 
-  c = (a, b)
+  в = (а, б)
 
   **Форма вызова:**
 
@@ -3063,15 +3063,15 @@ Examples:
   number\bigint\libtommath\gcd(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_gcd.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_gcd.c#L6) · [tommath.h:544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L544)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_957948db98088987).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_957948db98088987).
 
 - [`number\bigint\mp_int_divisible_value`](../../docs/core_catalog/bindings/number.lm2#L762)
 
-  Reports whether `a` is divisible by `v`.
+  Сообщает, делится ли `a` на `v`.
 
   **Форма вызова:**
 
@@ -3079,15 +3079,15 @@ Examples:
   number\bigint\imath\mp_int_divisible_value(a := input_a; v := input_v)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:248](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L248) · [imath.h:249](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L249)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_931e35ff38e82c55).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_931e35ff38e82c55).
 
 - [`number\bigint\mp_int_egcd`](../../docs/core_catalog/bindings/number.lm2#L156)
 
-  Sets `c` to the greatest common divisor of `a` and `b`, and sets `x` and `y` to values satisfying Bezout's identity `gcd(a, b) = ax + by`.
+  Устанавливает для `c` наибольший общий делитель `a` и `b`, а для `x` и `y` — значения, удовлетворяющие тождеству Безу `gcd(a, b) = ax + by`.
 
   **Форма вызова:**
 
@@ -3095,15 +3095,15 @@ Examples:
   number\bigint\imath\mp_int_egcd(a := input_a; b := input_b; c := input_c; x := input_x; y := input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.c:1171](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.c#L1171) · [imath.h:291](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L291)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_0cd46d6c9fb571c6).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_0cd46d6c9fb571c6).
 
 - [`number\bigint\mp_int_exptmod`](../../docs/core_catalog/bindings/number.lm2#L173)
 
-  Sets `c` to the value of `a` raised to the `b` power, reduced modulo `m`. It returns `MP_RANGE` if `b < 0` or `MP_UNDEF` if `m == 0`.
+  Устанавливает для `c` значение `a`, возведенное в степень `b`, уменьшенное по модулю `m`. Он возвращает `MP_RANGE`, если `b < 0`, или `MP_UNDEF`, если `m == 0`.
 
   **Форма вызова:**
 
@@ -3111,15 +3111,15 @@ Examples:
   number\bigint\imath\mp_int_exptmod(a := input_a; b := input_b; m := input_m; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:255](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L255) · [imath.h:257](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L257)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_e364ac30c62b8c42).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_e364ac30c62b8c42).
 
 - [`number\bigint\mp_int_exptmod_bvalue`](../../docs/core_catalog/bindings/number.lm2#L1327)
 
-  Sets `c` to the value of `value` raised to the `b` power, modulo `m`. It returns `MP_RANGE` if `b < 0` or `MP_UNDEF` if `m == 0`.
+  Устанавливает для `c` значение `value`, возведенное в степень `b` по модулю `m`. Он возвращает `MP_RANGE`, если `b < 0`, или `MP_UNDEF`, если `m == 0`.
 
   **Форма вызова:**
 
@@ -3127,15 +3127,15 @@ Examples:
   number\bigint\imath\mp_int_exptmod_bvalue(value := input_value; b := input_b; m := input_m; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:263](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L263) · [imath.h:265](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L265)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b2ba632e27016e7a).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_b2ba632e27016e7a).
 
 - [`number\bigint\mp_int_exptmod_evalue`](../../docs/core_catalog/bindings/number.lm2#L897)
 
-  Sets `c` to the value of `a` raised to the `value` power, modulo `m`. It returns `MP_RANGE` if `value < 0` or `MP_UNDEF` if `m == 0`.
+  Устанавливает для `c` значение `a`, возведенное в степень `value` по модулю `m`. Он возвращает `MP_RANGE`, если `value < 0`, или `MP_UNDEF`, если `m == 0`.
 
   **Форма вызова:**
 
@@ -3143,15 +3143,15 @@ Examples:
   number\bigint\imath\mp_int_exptmod_evalue(a := input_a; value := input_value; m := input_m; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:259](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L259) · [imath.h:261](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L261)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_1310bc4b8815a33e).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_1310bc4b8815a33e).
 
 - [`number\bigint\mp_int_exptmod_known`](../../docs/core_catalog/bindings/number.lm2#L63)
 
-  Sets `c` to the value of `a` raised to the `b` power, reduced modulo `m`, given a precomputed reduction constant `mu` defined for Barrett's modular reduction algorithm.
+  Устанавливает `c` в значение `a`, возведенное в степень `b`, уменьшенное по модулю `m`, с учетом заранее вычисленной константы приведения `mu`, определенной для алгоритма модульного приведения Барретта.
 
   **Форма вызова:**
 
@@ -3159,15 +3159,15 @@ Examples:
   number\bigint\imath\mp_int_exptmod_known(a := input_a; b := input_b; m := input_m; mu := input_mu; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:267](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L267) · [imath.h:272](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L272)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_fea09f096e2b1d49).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_fea09f096e2b1d49).
 
 - [`number\bigint\mp_int_gcd`](../../docs/core_catalog/bindings/number.lm2#L113)
 
-  Sets `c` to the greatest common divisor of `a` and `b`.
+  Устанавливает `c` как наибольший общий делитель `a` и `b`.
 
   **Форма вызова:**
 
@@ -3175,15 +3175,15 @@ Examples:
   number\bigint\imath\mp_int_gcd(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.c:1113](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.c#L1113) · [imath.h:285](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L285)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_f23ac49ce2bca728).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_f23ac49ce2bca728).
 
 - [`number\bigint\mp_int_invmod`](../../docs/core_catalog/bindings/number.lm2#L258)
 
-  Sets `c` to the multiplicative inverse of `a` modulo `m`, if it exists. The least non-negative representative of the congruence class is computed.
+  Устанавливает `c` в мультипликативное значение, обратное `a` по модулю `m`, если он существует. Вычисляется наименьший неотрицательный представитель class конгруэнтности.
 
   **Форма вызова:**
 
@@ -3191,15 +3191,15 @@ Examples:
   number\bigint\imath\mp_int_invmod(a := input_a; m := input_m; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:278](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L278) · [imath.h:283](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L283)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_bfef9b59978f030f).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_bfef9b59978f030f).
 
 - [`number\bigint\mp_int_lcm`](../../docs/core_catalog/bindings/number.lm2#L121)
 
-  Sets `c` to the least common multiple of `a` and `b`.
+  Устанавливает `c` как наименьшее общее кратное `a` и `b`.
 
   **Форма вызова:**
 
@@ -3207,15 +3207,15 @@ Examples:
   number\bigint\imath\mp_int_lcm(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:298](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L298) · [imath.h:302](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L302)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_24fc9dc031de6058).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_24fc9dc031de6058).
 
 - [`number\bigint\mp_int_redux_const`](../../docs/core_catalog/bindings/number.lm2#L280)
 
-  Sets `c` to the reduction constant for Barrett reduction by modulus `m`. Requires that `c` and `m` point to distinct locations.
+  Устанавливает `c` в константу уменьшения Барретта по модулю `m`. Требуется, чтобы `c` и `m` указывали на разные местоположения.
 
   **Форма вызова:**
 
@@ -3223,15 +3223,15 @@ Examples:
   number\bigint\imath\mp_int_redux_const(m := input_m; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:274](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L274) · [imath.h:276](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L276)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_9bfc475f99818b9b).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_9bfc475f99818b9b).
 
 - [`number\bigint\invmod`](../../docs/core_catalog/bindings/number.lm2#L1912)
 
-  c = 1/a (mod b)
+  c = 1/a (мод b)
 
   **Форма вызова:**
 
@@ -3239,25 +3239,25 @@ Examples:
   number\bigint\libtommath\invmod(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_invmod.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_invmod.c#L6) · [tommath.h:541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L541)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_2c63e5d25bbf9a8d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_2c63e5d25bbf9a8d).
 
 - [`number\bigint\jacobi`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_07e0ef36e514c2ef)
 
-  computes the jacobi c = (a | n) (or Legendre if b is prime)
+  вычисляет Якоби c = (a | n) (или Лежандра, если b простое число)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L581) · [tommath.h:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L582)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_07e0ef36e514c2ef).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_07e0ef36e514c2ef).
 
 - [`number\bigint\kronecker`](../../docs/core_catalog/bindings/number.lm2#L1796)
 
-  computes the Kronecker symbol c = (a | p) (like jacobi() but with {a,p} in Z
+  вычисляет символ Кронекера c = (a | p) (как jacobi(), но с {a,p} в Z
 
   **Форма вызова:**
 
@@ -3265,15 +3265,15 @@ Examples:
   number\bigint\libtommath\kronecker(a := input_a; p := input_p; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_kronecker.c:7](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_kronecker.c#L7) · [tommath.h:584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L584)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_fad1032de6d70a03).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_fad1032de6d70a03).
 
 - [`number\bigint\lcm`](../../docs/core_catalog/bindings/number.lm2#L1920)
 
-  c = [a, b] or (a*b)/(a, b)
+  c = [a, b] или (a*b)/(a, b)
 
   **Форма вызова:**
 
@@ -3281,15 +3281,15 @@ Examples:
   number\bigint\libtommath\lcm(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_lcm.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_lcm.c#L6) · [tommath.h:550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L550)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_fb359c2124716241).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_fb359c2124716241).
 
 - [`number\bigint\montgomery_calc_normalization`](../../docs/core_catalog/bindings/number.lm2#L2493)
 
-  computes a = B**n mod b without division or multiplication useful for normalizing numbers in a Montgomery system.
+  вычисляет a = B**n mod b без деления и умножения, что полезно для нормализации чисел в системе Монтгомери.
 
   **Форма вызова:**
 
@@ -3297,15 +3297,15 @@ Examples:
   number\bigint\libtommath\montgomery_calc_normalization(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_montgomery_calc_normalization.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_montgomery_calc_normalization.c#L6) · [tommath.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L600)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_266cc35cff4714bc).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_266cc35cff4714bc).
 
 - [`number\bigint\montgomery_reduce`](../../docs/core_catalog/bindings/number.lm2#L2558)
 
-  computes x/R == x (mod N) via Montgomery Reduction
+  вычисляет x/R == x (mod N) с помощью сокращения Монтгомери
 
   **Форма вызова:**
 
@@ -3313,15 +3313,15 @@ Examples:
   number\bigint\libtommath\montgomery_reduce(x := input_x; n := input_n; rho := input_rho)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_montgomery_reduce.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_montgomery_reduce.c#L6) · [tommath.h:605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L605)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_b5f6805170af69c2).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_b5f6805170af69c2).
 
 - [`number\bigint\montgomery_setup`](../../docs/core_catalog/bindings/number.lm2#L2275)
 
-  setups the montgomery reduction
+  настраивает редукцию Монтгомери
 
   **Форма вызова:**
 
@@ -3329,15 +3329,15 @@ Examples:
   number\bigint\libtommath\montgomery_setup(n := input_n; rho := input_rho)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_montgomery_setup.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_montgomery_setup.c#L6) · [tommath.h:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L597)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_049ed31fad62616e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_049ed31fad62616e).
 
 - [`number\bigint\prime_fermat`](../../docs/core_catalog/bindings/number.lm2#L1773)
 
-  performs one Fermat test of "a" using base "b". Sets result to 0 if composite or 1 if probable prime
+  выполняет один тест Ферма "a" с использованием базы "b". Устанавливает результат 0, если составной, или 1, если вероятно простое число.
 
   **Форма вызова:**
 
@@ -3345,15 +3345,15 @@ Examples:
   number\bigint\libtommath\prime_fermat(a := input_a; b := input_b; result := input_result)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_prime_fermat.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_prime_fermat.c#L6) · [tommath.h:654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L654)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c0a71bb2daac7a72).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_c0a71bb2daac7a72).
 
 - [`number\bigint\prime_frobenius_underwood`](../../docs/core_catalog/bindings/number.lm2#L2215)
 
-  performs one Frobenius test of "a" as described by Paul Underwood. Sets result to 0 if composite or 1 if probable prime
+  выполняет один тест Фробениуса "a", как описано Полом Андервудом. Устанавливает результат 0, если составной, или 1, если вероятно простое число.
 
   **Форма вызова:**
 
@@ -3361,25 +3361,25 @@ Examples:
   number\bigint\libtommath\prime_frobenius_underwood(N := input_N; result := input_result)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_prime_frobenius_underwood.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_prime_frobenius_underwood.c#L13) · [tommath.h:674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L674)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_78856e9a69c32405).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_78856e9a69c32405).
 
 - [`number\bigint\prime_is_divisible`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3643562065c28013)
 
-  result=1 if a is divisible by one of the first PRIME_SIZE primes
+  result=1, если a делится на одно из первых простых чисел PRIME_SIZE
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L651) · [tommath.h:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L652)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3643562065c28013).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_3643562065c28013).
 
 - [`number\bigint\prime_is_prime`](../../docs/core_catalog/bindings/number.lm2#L2108)
 
-  performs t random rounds of Miller-Rabin on "a" additional to bases 2 and 3. Also performs an initial sieve of trial division. Determines if "a" is prime with probability of error no more than (1/4)**t. Both a strong Lucas-Selfridge to complete the BPSW test and a separate Frobenius test are available at compile time. With t<0 a deterministic test is run for primes up to 318665857834031151167461. With t<13 (abs(t)-13) additional tests with sequential small primes are run starting at 43. Is Fips 186.4 compliant if called with t as computed by mp_prime_rabin_miller_trials();
+  выполняет t случайных раундов Миллера-Рабина на "a" дополнительно к базам 2 и 3. Также выполняет начальное сито пробного деления. Определяет, является ли "a" простым числом с вероятностью ошибки не более (1/4)**t). Во время компиляции доступны как сильный тест Лукаса-Селфриджа для завершения теста BPSW, так и отдельный тест Фробениуса. При t<0 выполняется детерминированный тест для простых чисел до 318665857834031151167461. С t<13 (abs(t)-13) дополнительные тесты с последовательными маленькими простыми числами выполняются, начиная с 43. Соответствует ли Fips 186.4, если вызывается с t, вычисленным mp_prime_rabin_miller_trials();
 
   **Форма вызова:**
 
@@ -3387,15 +3387,15 @@ Examples:
   number\bigint\libtommath\prime_is_prime(a := input_a; t := input_t; result := input_result)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L679) · [tommath.h:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L693)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_641289b3554a64c4).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_641289b3554a64c4).
 
 - [`number\bigint\prime_miller_rabin`](../../docs/core_catalog/bindings/number.lm2#L1781)
 
-  performs one Miller-Rabin test of "a" using base "b". Sets result to 0 if composite or 1 if probable prime
+  выполняет один тест Миллера-Рабина "a" с использованием базы "b". Устанавливает результат 0, если составной, или 1, если вероятно простое число.
 
   **Форма вызова:**
 
@@ -3403,15 +3403,15 @@ Examples:
   number\bigint\libtommath\prime_miller_rabin(a := input_a; b := input_b; result := input_result)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_prime_miller_rabin.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_prime_miller_rabin.c#L6) · [tommath.h:659](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L659)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_016e56216d0bc901).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_016e56216d0bc901).
 
 - [`number\bigint\prime_next_prime`](../../docs/core_catalog/bindings/number.lm2#L2799)
 
-  finds the next prime after the number "a" using "t" trials of Miller-Rabin.
+  находит следующее простое число после числа "a", используя "t" испытания Миллера-Рабина.
 
   **Форма вызова:**
 
@@ -3419,15 +3419,15 @@ Examples:
   number\bigint\libtommath\prime_next_prime(a := input_a; t := input_t; bbs_style := input_bbs_style)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_prime_next_prime.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_prime_next_prime.c#L6) · [tommath.h:695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L695)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_1b4d6b38da939111).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_1b4d6b38da939111).
 
 - [`number\bigint\prime_rabin_miller_trials`](../../docs/core_catalog/bindings/number.lm2#L1741)
 
-  This gives [for a given bit size] the number of trials required such that Miller-Rabin gives a prob of failure lower than 2^-96
+  Это дает [для заданного размера bit] необходимое количество попыток, при котором Миллер-Рабин дает вероятность отказа ниже, чем 2^-96.
 
   **Пример LMX:**
 
@@ -3435,11 +3435,11 @@ Examples:
   number\bigint\libtommath\prime_rabin_miller_trials(2048)
   ```
 
-  Source-grounded example from the component help. Expected result: 6. Execution: NOT_RUN.
+  Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 6. Пример не запускался (NOT_RUN).
 
   Источник: [bn_mp_prime_rabin_miller_trials.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_prime_rabin_miller_trials.c#L31) · [tommath.h:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L664)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_b86a2b9115a978ef).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_b86a2b9115a978ef).
 
 - [`number\bigint\prime_rand`](../../docs/core_catalog/bindings/number.lm2#L2815)
 
@@ -3449,25 +3449,25 @@ Examples:
   number\bigint\libtommath\prime_rand(a := input_a; t := input_t; size := input_size; flags := input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L728)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0946b56af6bba175).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_0946b56af6bba175).
 
 - [`number\bigint\prime_random_ex`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0363f1f66d54e477)
 
-  makes a truly random prime of a given size (bits),
+  создает действительно случайное простое число заданного размера (в bit),
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:713](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L713) · [tommath.h:726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L726)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0363f1f66d54e477).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_0363f1f66d54e477).
 
 - [`number\bigint\prime_strong_lucas_selfridge`](../../docs/core_catalog/bindings/number.lm2#L2227)
 
-  performs one strong Lucas-Selfridge test of "a". Sets result to 0 if composite or 1 if probable prime
+  выполняет один сильный тест Лукаса-Селфриджа "a". Устанавливает результат 0, если составной, или 1, если вероятно простое число.
 
   **Форма вызова:**
 
@@ -3475,15 +3475,15 @@ Examples:
   number\bigint\libtommath\prime_strong_lucas_selfridge(a := input_a; result := input_result)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L669) · [tommath.h:672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L672)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_97f5ed29ae1080d9).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_97f5ed29ae1080d9).
 
 - [`number\bigint\reduce`](../../docs/core_catalog/bindings/number.lm2#L2529)
 
-  Barrett Reduction, computes a (mod b) with a precomputed value c
+  Сокращение Барретта: вычисляет a (mod b) с заранее вычисленным значением c.
 
   **Форма вызова:**
 
@@ -3491,15 +3491,15 @@ Examples:
   number\bigint\libtommath\reduce(x := input_x; m := input_m; mu := input_mu)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_reduce.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_reduce.c#L6) · [tommath.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L590)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5e685ac402914bfd).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_5e685ac402914bfd).
 
 - [`number\bigint\reduce_2k`](../../docs/core_catalog/bindings/number.lm2#L2544)
 
-  reduces a modulo b where b is of the form 2**p - k [0 <= a]
+  уменьшает a по модулю b, где b имеет вид 2**p - k [0 <= a]
 
   **Форма вызова:**
 
@@ -3507,15 +3507,15 @@ Examples:
   number\bigint\libtommath\reduce_2k(a := input_a; n := input_n; d := input_d)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_reduce_2k.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_reduce_2k.c#L6) · [tommath.h:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L623)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d8f07865e7540aba).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_d8f07865e7540aba).
 
 - [`number\bigint\reduce_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2515)
 
-  reduces a modulo b where b is of the form 2**p - k [0 <= a]
+  уменьшает a по модулю b, где b имеет вид 2**p - k [0 <= a]
 
   **Форма вызова:**
 
@@ -3523,15 +3523,15 @@ Examples:
   number\bigint\libtommath\reduce_2k_l(a := input_a; n := input_n; d := input_d)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_reduce_2k_l.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_reduce_2k_l.c#L6) · [tommath.h:632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L632)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a7c481b0834a2316).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_a7c481b0834a2316).
 
 - [`number\bigint\reduce_2k_setup`](../../docs/core_catalog/bindings/number.lm2#L2252)
 
-  determines k value for 2k reduction
+  определяет значение k для уменьшения на 2k
 
   **Форма вызова:**
 
@@ -3539,15 +3539,15 @@ Examples:
   number\bigint\libtommath\reduce_2k_setup(a := input_a; d := input_d)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_reduce_2k_setup.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_reduce_2k_setup.c#L6) · [tommath.h:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L620)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_6feb6fffda545ecc).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_6feb6fffda545ecc).
 
 - [`number\bigint\reduce_2k_setup_l`](../../docs/core_catalog/bindings/number.lm2#L2342)
 
-  determines k value for 2k reduction
+  определяет значение k для уменьшения на 2k
 
   **Форма вызова:**
 
@@ -3555,15 +3555,15 @@ Examples:
   number\bigint\libtommath\reduce_2k_setup_l(a := input_a; d := input_d)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_reduce_2k_setup_l.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_reduce_2k_setup_l.c#L6) · [tommath.h:629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L629)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_2870094ed61a8b14).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_2870094ed61a8b14).
 
 - [`number\bigint\reduce_is_2k`](../../docs/core_catalog/bindings/number.lm2#L1632)
 
-  returns true if a can be reduced with mp_reduce_2k
+  возвращает true, если a можно уменьшить с помощью mp_reduce_2k
 
   **Форма вызова:**
 
@@ -3571,15 +3571,15 @@ Examples:
   number\bigint\libtommath\reduce_is_2k(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_reduce_is_2k.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_reduce_is_2k.c#L6) · [tommath.h:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L617)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_f6114f046903487d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_f6114f046903487d).
 
 - [`number\bigint\reduce_is_2k_l`](../../docs/core_catalog/bindings/number.lm2#L1638)
 
-  returns true if a can be reduced with mp_reduce_2k_l
+  возвращает true, если a можно уменьшить с помощью mp_reduce_2k_l
 
   **Форма вызова:**
 
@@ -3587,15 +3587,15 @@ Examples:
   number\bigint\libtommath\reduce_is_2k_l(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_reduce_is_2k_l.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_reduce_is_2k_l.c#L6) · [tommath.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L626)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_ddf698368aa81c27).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_ddf698368aa81c27).
 
 - [`number\bigint\reduce_setup`](../../docs/core_catalog/bindings/number.lm2#L2500)
 
-  used to setup the Barrett reduction for a given modulus b
+  используется для настройки уменьшения Барретта для данного модуля b
 
   **Форма вызова:**
 
@@ -3603,15 +3603,15 @@ Examples:
   number\bigint\libtommath\reduce_setup(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_reduce_setup.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_reduce_setup.c#L6) · [tommath.h:587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L587)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cb1c0ff43043e897).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_cb1c0ff43043e897).
 
 - [`number\bigint\sqrmod`](../../docs/core_catalog/bindings/number.lm2#L1952)
 
-  c = a * a (mod b)
+  с = а * а (мод b)
 
   **Форма вызова:**
 
@@ -3619,15 +3619,15 @@ Examples:
   number\bigint\libtommath\sqrmod(a := input_a; b := input_b; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_sqrmod.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_sqrmod.c#L6) · [tommath.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L538)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0f563d79693cd2c7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_0f563d79693cd2c7).
 
 - [`number\bigint\sqrtmod_prime`](../../docs/core_catalog/bindings/number.lm2#L1982)
 
-  special sqrt (mod prime)
+  специальный sqrt (мод прайм)
 
   **Форма вызова:**
 
@@ -3635,11 +3635,11 @@ Examples:
   number\bigint\libtommath\sqrtmod_prime(n := input_n; prime := input_prime; ret := input_ret)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_sqrtmod_prime.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_sqrtmod_prime.c#L6) · [tommath.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L575)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_20dde80af74fdca1).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_20dde80af74fdca1).
 
 <a id="example-capi_b86a2b9115a978ef"></a>
 #### Пример: `number\bigint\prime_rabin_miller_trials`
@@ -3674,7 +3674,7 @@ C99Help_base_libtommath\Examples\usage\run()
 
 - [`number\bigint\mp_rat_reduce`](../../docs/core_catalog/bindings/number.lm2#L543)
 
-  Reduces `r` in-place to lowest terms and canonical form.
+  Сокращает `r` на месте до наименьших значений и канонической формы.
 
   **Форма вызова:**
 
@@ -3682,11 +3682,11 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\imath\mp_rat_reduce(r := input_r)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:65](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L65) · [imrat.h:69](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L69)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_6729cd18774009a5).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_6729cd18774009a5).
 
 <a id="purpose-random"></a>
 ## Случайные числа и распределения
@@ -3698,7 +3698,7 @@ C99Help_base_libtommath\Examples\usage\run()
 
 - [`number\bigint\rand`](../../docs/core_catalog/bindings/number.lm2#L2735)
 
-  makes a pseudo-random mp_int of a given size
+  создает псевдослучайный mp_int заданного размера
 
   **Форма вызова:**
 
@@ -3706,25 +3706,25 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\libtommath\rand(a := input_a; digits := input_digits)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L425) · [tommath.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L426)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3214e93c519f4119).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_3214e93c519f4119).
 
 - [`number\bigint\rand_digit`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5b82b6295ee2ce15)
 
-  makes a pseudo-random small int of a given size
+  создает псевдослучайный маленький int заданного размера
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L427) · [tommath.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L428)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5b82b6295ee2ce15).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_5b82b6295ee2ce15).
 
 - [`number\bigint\rand_source`](../../docs/core_catalog/bindings/number.lm2#L1565)
 
-  use custom random data source instead of source provided the platform
+  использовать собственный источник случайных данных вместо источника, предоставленного платформой
 
   **Форма вызова:**
 
@@ -3732,11 +3732,11 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\libtommath\rand_source(source := input_source)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L429) · [tommath.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L430)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_12ca1caf1f2a83a0).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_12ca1caf1f2a83a0).
 
 <a id="purpose-context"></a>
 ## Контексты, память и диагностика
@@ -3760,11 +3760,11 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\imath\MP_ALLOC(Z := input_Z)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:67](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L67)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_ceb94e7caef29233).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_ceb94e7caef29233).
 
 - [`number\bigint\MP_DIGITS`](../../docs/core_catalog/bindings/number.lm2#L44)
 
@@ -3774,11 +3774,11 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\imath\MP_DIGITS(Z := input_Z)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:66](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L66)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_cf43fab1583f7689).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_cf43fab1583f7689).
 
 - [`number\bigint\MP_USED`](../../docs/core_catalog/bindings/number.lm2#L35)
 
@@ -3788,15 +3788,15 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\imath\MP_USED(Z := input_Z)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:68](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L68)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_8259ec6d432ff155).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_8259ec6d432ff155).
 
 - [`number\bigint\clear`](../../docs/core_catalog/bindings/number.lm2#L2897)
 
-  free a bignum
+  освободить бигнум
 
   **Форма вызова:**
 
@@ -3804,25 +3804,25 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\libtommath\clear(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_clear.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_clear.c#L6) · [tommath.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L270)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_b2d0947fc601d6d9).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_b2d0947fc601d6d9).
 
 - [`number\bigint\clear_multi`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_b740e224d8a03aea)
 
-  clear a null terminated series of arguments
+  очистить серию argument, оканчивающуюся нулем
 
-  **Форма вызова:** variadic arguments require a finite typed specialization
+  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [tommath.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L276) · [tommath.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L277)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_b740e224d8a03aea).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_b740e224d8a03aea).
 
 - [`number\bigint\copy`](../../docs/core_catalog/bindings/number.lm2#L2302)
 
-  copy, b = a
+  копия, б = а
 
   **Форма вызова:**
 
@@ -3830,15 +3830,15 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\libtommath\copy(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_copy.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_copy.c#L6) · [tommath.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L363)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_f505c364daa01929).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_f505c364daa01929).
 
 - [`number\bigint\exch`](../../docs/core_catalog/bindings/number.lm2#L2914)
 
-  exchange two ints
+  поменять два целых числа
 
   **Форма вызова:**
 
@@ -3846,15 +3846,15 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\libtommath\exch(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_exch.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_exch.c#L6) · [tommath.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L279)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_91fa7c0c1f9a25a4).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_91fa7c0c1f9a25a4).
 
 - [`number\bigint\grow`](../../docs/core_catalog/bindings/number.lm2#L2747)
 
-  grow an int to a given size
+  вырастить int до заданного размера
 
   **Форма вызова:**
 
@@ -3862,15 +3862,15 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\libtommath\grow(a := input_a; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_grow.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_grow.c#L6) · [tommath.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L285)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_07adb676375e08b3).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_07adb676375e08b3).
 
 - [`number\bigint\init`](../../docs/core_catalog/bindings/number.lm2#L2876)
 
-  init a bignum
+  инициализировать большое число
 
   **Форма вызова:**
 
@@ -3878,15 +3878,15 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\libtommath\init(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_init.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_init.c#L6) · [tommath.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L267)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cb2a6d9bbfc3fddf).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_cb2a6d9bbfc3fddf).
 
 - [`number\bigint\init_copy`](../../docs/core_catalog/bindings/number.lm2#L2485)
 
-  inits and copies, a = b
+  инициализации и копии, a = b
 
   **Форма вызова:**
 
@@ -3894,11 +3894,11 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\libtommath\init_copy(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_init_copy.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_init_copy.c#L6) · [tommath.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L366)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_53d36f2f4c60e9fb).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_53d36f2f4c60e9fb).
 
 - [`number\bigint\init_i32`](../../docs/core_catalog/bindings/number.lm2#L2425)
 
@@ -3908,11 +3908,11 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\libtommath\init_i32(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L307)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_8a5a7cf8d76bf5f0).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_8a5a7cf8d76bf5f0).
 
 - [`number\bigint\init_i64`](../../docs/core_catalog/bindings/number.lm2#L2447)
 
@@ -3922,11 +3922,11 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\libtommath\init_i64(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L317)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_91a9cbdd4e4e1854).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_91a9cbdd4e4e1854).
 
 - [`number\bigint\init_l`](../../docs/core_catalog/bindings/number.lm2#L2630)
 
@@ -3936,33 +3936,33 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\libtommath\init_l(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L333)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_dc50ad3b4609725e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_dc50ad3b4609725e).
 
 - [`number\bigint\init_ll`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_599af3be7720a827)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L343)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_599af3be7720a827).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_599af3be7720a827).
 
 - [`number\bigint\init_multi`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d55bf0188cd67d83)
 
-  init a null terminated series of arguments
+  инициализировать серию argument, завершающуюся нулем
 
-  **Форма вызова:** variadic arguments require a finite typed specialization
+  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [tommath.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L273) · [tommath.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L274)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d55bf0188cd67d83).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_d55bf0188cd67d83).
 
 - [`number\bigint\init_set`](../../docs/core_catalog/bindings/number.lm2#L2653)
 
-  initialize and set a digit
+  инициализировать и установить цифру
 
   **Форма вызова:**
 
@@ -3970,23 +3970,23 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\libtommath\init_set(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_init_set.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_init_set.c#L6) · [tommath.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L352)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3db1938bde4a60f0).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_3db1938bde4a60f0).
 
 - [`number\bigint\init_set_int`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_31a7332a96b2a366)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L361)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_31a7332a96b2a366).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_31a7332a96b2a366).
 
 - [`number\bigint\init_size`](../../docs/core_catalog/bindings/number.lm2#L2754)
 
-  init to a given number of digits
+  инициализировать заданное количество цифр
 
   **Форма вызова:**
 
@@ -3994,11 +3994,11 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\libtommath\init_size(a := input_a; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_init_size.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_init_size.c#L6) · [tommath.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L288)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e5ca473c67c58de4).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_e5ca473c67c58de4).
 
 - [`number\bigint\init_u32`](../../docs/core_catalog/bindings/number.lm2#L2676)
 
@@ -4008,11 +4008,11 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\libtommath\init_u32(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L312)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_f47b19ba33c66943).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_f47b19ba33c66943).
 
 - [`number\bigint\init_u64`](../../docs/core_catalog/bindings/number.lm2#L2699)
 
@@ -4022,11 +4022,11 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\libtommath\init_u64(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L322)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_63dfcf291fca99f5).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_63dfcf291fca99f5).
 
 - [`number\bigint\init_ul`](../../docs/core_catalog/bindings/number.lm2#L2607)
 
@@ -4036,23 +4036,23 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\libtommath\init_ul(a := input_a; b := input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tommath.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L338)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_dfffac776edb1703).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_dfffac776edb1703).
 
 - [`number\bigint\init_ull`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c355d766de326d31)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L348)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c355d766de326d31).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_c355d766de326d31).
 
 - [`number\bigint\mp_int_alloc`](../../docs/core_catalog/bindings/number.lm2#L1353)
 
-  Allocates a fresh zero-valued `mpz_t` on the heap, returning NULL in case of error. The only possible error is out-of-memory.
+  Выделяет в heap новый `mpz_t` с нулевым значением, возвращая NULL в случае ошибки. Единственная возможная ошибка — нехватка memory.
 
   **Форма вызова:**
 
@@ -4060,15 +4060,15 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\imath\mp_int_alloc()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [imath.h:117](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L117) · [imath.h:119](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L119)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_5d2ffadd6783e2b3).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_5d2ffadd6783e2b3).
 
 - [`number\bigint\mp_int_clear`](../../docs/core_catalog/bindings/number.lm2#L366)
 
-  Releases the storage used by `z`.
+  Освобождает storage, используемое `z`.
 
   **Форма вызова:**
 
@@ -4076,15 +4076,15 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\imath\mp_int_clear(z := input_z)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:142](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L142) · [imath.h:143](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L143)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_f6555e5f00705415).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_f6555e5f00705415).
 
 - [`number\bigint\mp_int_copy`](../../docs/core_catalog/bindings/number.lm2#L210)
 
-  Replaces the value of `c` with a copy of the value of `a`. No new memory is allocated unless `a` has more significant digits than `c` has allocated.
+  Заменяет значение `c` копией значения `a`. Новая memory не выделяется, если `a` не имеет более значащих цифр, чем выделено `c`.
 
   **Форма вызова:**
 
@@ -4092,15 +4092,15 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\imath\mp_int_copy(a := input_a; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:149](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L149) · [imath.h:151](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L151)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_d243b2a5a275e3e0).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_d243b2a5a275e3e0).
 
 - [`number\bigint\mp_int_free`](../../docs/core_catalog/bindings/number.lm2#L373)
 
-  Releases the storage used by `z` and also `z` itself. This should only be used for `z` allocated by `mp_int_alloc()`.
+  Освобождает storage, используемое `z`, а также сам `z`. Это следует использовать только для `z`, выделенного `mp_int_alloc()`.
 
   **Форма вызова:**
 
@@ -4108,15 +4108,15 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\imath\mp_int_free(z := input_z)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:145](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L145) · [imath.h:147](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L147)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_1c6d156e5ad62687).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_1c6d156e5ad62687).
 
 - [`number\bigint\mp_int_init`](../../docs/core_catalog/bindings/number.lm2#L319)
 
-  Initializes `z` with 1-digit precision and sets it to zero. This function cannot fail unless `z == NULL`.
+  Инициализирует `z` с точностью в один разряд и устанавливает его значение в ноль. function не может завершиться ошибкой, кроме случая `z == NULL`.
 
   **Форма вызова:**
 
@@ -4124,15 +4124,15 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\imath\mp_int_init(z := input_z)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:113](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L113) · [imath.h:115](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L115)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_9cd02ab70e1ad721).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_9cd02ab70e1ad721).
 
 - [`number\bigint\mp_int_init_copy`](../../docs/core_catalog/bindings/number.lm2#L293)
 
-  Initializes `z` to be a copy of an already-initialized value in `old`. The new copy does not share storage with the original.
+  Инициализирует `z` как копию уже инициализированного значения в `old`. Новая копия не использует общее storage с оригиналом.
 
   **Форма вызова:**
 
@@ -4140,15 +4140,15 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\imath\mp_int_init_copy(z := input_z; old := input_old)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:126](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L126) · [imath.h:128](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L128)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_70ec603aec211b81).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_70ec603aec211b81).
 
 - [`number\bigint\mp_int_init_size`](../../docs/core_catalog/bindings/number.lm2#L682)
 
-  Initializes `z` with at least `prec` digits of storage, and sets it to zero. If `prec` is zero, the default precision is used. In either case the size is rounded up to the nearest multiple of the word size.
+  Инициализирует `z`, используя не менее `prec` цифр памяти, и устанавливает его в ноль. Если `prec` равен нулю, используется точность по умолчанию. В любом случае размер округляется до ближайшего кратного размера слова.
 
   **Форма вызова:**
 
@@ -4156,15 +4156,15 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\imath\mp_int_init_size(z := input_z; prec := input_prec)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:121](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L121) · [imath.h:124](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L124)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_59bd4bcdd34f3bda).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_59bd4bcdd34f3bda).
 
 - [`number\bigint\mp_int_init_uvalue`](../../docs/core_catalog/bindings/number.lm2#L955)
 
-  Initializes `z` to the specified unsigned `value` at default precision.
+  Инициализирует `z` указанным unsigned `value` с точностью по умолчанию.
 
   **Форма вызова:**
 
@@ -4172,15 +4172,15 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\imath\mp_int_init_uvalue(z := input_z; uvalue := input_uvalue)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:133](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L133) · [imath.h:134](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L134)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_5508fc498619a890).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_5508fc498619a890).
 
 - [`number\bigint\mp_int_init_value`](../../docs/core_catalog/bindings/number.lm2#L774)
 
-  Initializes `z` to the specified signed `value` at default precision.
+  Инициализирует `z` указанным знаком `value` с точностью по умолчанию.
 
   **Форма вызова:**
 
@@ -4188,15 +4188,15 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\imath\mp_int_init_value(z := input_z; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:130](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L130) · [imath.h:131](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L131)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b56e9ea04452b660).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_b56e9ea04452b660).
 
 - [`number\bigint\mp_int_swap`](../../docs/core_catalog/bindings/number.lm2#L243)
 
-  Swaps the values and storage between `a` and `c`.
+  Меняет местами значения и storage между `a` и `c`.
 
   **Форма вызова:**
 
@@ -4204,15 +4204,15 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\imath\mp_int_swap(a := input_a; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imath.h:153](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L153) · [imath.h:154](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L154)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_eb88df08dc4c6244).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_eb88df08dc4c6244).
 
 - [`number\bigint\radix_size`](../../docs/core_catalog/bindings/number.lm2#L2201)
 
-  returns size of ASCII representation
+  возвращает размер представления ASCII
 
   **Форма вызова:**
 
@@ -4220,15 +4220,15 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\libtommath\radix_size(a := input_a; radix := input_radix; size := input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_radix_size.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_radix_size.c#L6) · [tommath.h:756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L756)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_ec510dbc03221436).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_ec510dbc03221436).
 
 - [`number\bigint\sbin_size`](../../docs/core_catalog/bindings/number.lm2#L1693)
 
-  get the size for an signed equivalent
+  получить размер подписанного эквивалента
 
   **Форма вызова:**
 
@@ -4236,15 +4236,15 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\libtommath\sbin_size(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_sbin_size.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_sbin_size.c#L6) · [tommath.h:748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L748)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_64f7b3ffed7be063).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_64f7b3ffed7be063).
 
 - [`number\bigint\shrink`](../../docs/core_catalog/bindings/number.lm2#L2882)
 
-  shrink ram required for a bignum
+  для бигнума требуется термоусадочный плунжер
 
   **Форма вызова:**
 
@@ -4252,15 +4252,15 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\libtommath\shrink(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_shrink.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_shrink.c#L6) · [tommath.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L282)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_f818a2efc282cd70).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_f818a2efc282cd70).
 
 - [`number\bigint\ubin_size`](../../docs/core_catalog/bindings/number.lm2#L1699)
 
-  get the size for an unsigned equivalent
+  получить размер unsigned эквивалента
 
   **Форма вызова:**
 
@@ -4268,19 +4268,19 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\libtommath\ubin_size(a := input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bn_mp_ubin_size.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_ubin_size.c#L6) · [tommath.h:744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L744)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_626bb659695a1e30).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_626bb659695a1e30).
 
 - [`number\bigint\unsigned_bin_size`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_191d70292c07264e)
 
-  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [tommath.h:734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L734)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_191d70292c07264e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_191d70292c07264e).
 
 <a id="family-rational-4"></a>
 ### Рациональные числа
@@ -4292,7 +4292,7 @@ C99Help_base_libtommath\Examples\usage\run()
 
 - [`number\bigint\mp_rat_alloc`](../../docs/core_catalog/bindings/number.lm2#L1363)
 
-  Allocates a fresh zero-valued `mpq_t` on the heap, returning NULL in case of error. The only possible error is out-of-memory.
+  Выделяет в heap новый `mpq_t` с нулевым значением, возвращая NULL в случае ошибки. Единственная возможная ошибка — нехватка memory.
 
   **Форма вызова:**
 
@@ -4300,15 +4300,15 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\imath\mp_rat_alloc()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [imrat.h:61](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L61) · [imrat.h:63](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L63)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_6f86228b28f84d07).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_6f86228b28f84d07).
 
 - [`number\bigint\mp_rat_clear`](../../docs/core_catalog/bindings/number.lm2#L572)
 
-  Releases the storage used by `r`.
+  Освобождает storage, используемое `r`.
 
   **Форма вызова:**
 
@@ -4316,15 +4316,15 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\imath\mp_rat_clear(r := input_r)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:98](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L98) · [imrat.h:99](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L99)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_30bff19178cfebf1).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_30bff19178cfebf1).
 
 - [`number\bigint\mp_rat_copy`](../../docs/core_catalog/bindings/number.lm2#L474)
 
-  Sets `c` to a copy of the value of `a`. No new memory is allocated unless a term of `a` has more significant digits than the corresponding term of `c` has allocated.
+  Устанавливает `c` в копию значения `a`. Новая memory не выделяется, если только терм `a` не имеет более значащих цифр, чем выделенный соответствующий терм `c`.
 
   **Форма вызова:**
 
@@ -4332,15 +4332,15 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\imath\mp_rat_copy(a := input_a; c := input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:120](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L120) · [imrat.h:123](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L123)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_7a4fc3b0b31d2e1c).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_7a4fc3b0b31d2e1c).
 
 - [`number\bigint\mp_rat_free`](../../docs/core_catalog/bindings/number.lm2#L579)
 
-  Releases the storage used by `r` and also `r` itself. This should only be used for `r` allocated by `mp_rat_alloc()`.
+  Освобождает storage, используемое `r`, а также сам `r`. Это следует использовать только для `r`, выделенного `mp_rat_alloc()`.
 
   **Форма вызова:**
 
@@ -4348,15 +4348,15 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\imath\mp_rat_free(r := input_r)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:101](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L101) · [imrat.h:103](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L103)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_3b6f7a46509d55ae).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_3b6f7a46509d55ae).
 
 - [`number\bigint\mp_rat_init`](../../docs/core_catalog/bindings/number.lm2#L537)
 
-  Initializes `r` with 1-digit precision and sets it to zero. This function cannot fail unless `r` is NULL.
+  Инициализирует `r` с точностью до цифры 1 и устанавливает ее в ноль. Эта function не может завершиться ошибкой, если `r` не равен NULL.
 
   **Форма вызова:**
 
@@ -4364,15 +4364,15 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\imath\mp_rat_init(r := input_r)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:57](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L57) · [imrat.h:59](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L59)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_207f48dc405c5b5b).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_207f48dc405c5b5b).
 
 - [`number\bigint\mp_rat_init_copy`](../../docs/core_catalog/bindings/number.lm2#L501)
 
-  Initializes `r` to be a copy of an already-initialized value in `old`. The new copy does not share storage with the original.
+  Инициализирует `r` как копию уже инициализированного значения в `old`. Новая копия не использует общее storage с оригиналом.
 
   **Форма вызова:**
 
@@ -4380,15 +4380,15 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\imath\mp_rat_init_copy(r := input_r; old := input_old)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:78](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L78) · [imrat.h:80](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L80)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b8a62edcae53a666).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_b8a62edcae53a666).
 
 - [`number\bigint\mp_rat_init_size`](../../docs/core_catalog/bindings/number.lm2#L1175)
 
-  Initializes `r` with at least `n_prec` digits of storage for the numerator and `d_prec` digits of storage for the denominator, and value zero.
+  Инициализирует `r`, используя не менее `n_prec` цифр для хранения числителя и `d_prec` цифр для хранения знаменателя, а также нулевое значение.
 
   **Форма вызова:**
 
@@ -4396,10 +4396,10 @@ C99Help_base_libtommath\Examples\usage\run()
   number\bigint\imath\mp_rat_init_size(r := input_r; n_prec := input_n_prec; d_prec := input_d_prec)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [imrat.h:71](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L71) · [imrat.h:76](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L76)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_99022c396b0b89b3).
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_99022c396b0b89b3).
 
 [Все группы операторов](../operators.ru.md)

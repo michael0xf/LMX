@@ -28,17 +28,17 @@
 
 - [`document\netcdf\nc_get_att`](../../docs/core_catalog/bindings/document.lm2#L66614)
 
-  Read an attribute of any type.
+  Чтение атрибута любого type.
 
-  **Результат:** ::NC_NOERR for success.
-  ::NC_EBADID Bad ncid.
-  ::NC_ENOTVAR Bad varid.
-  ::NC_EBADNAME Bad name. See `object_name`.
-  ::NC_EINVAL Invalid parameters.
-  ::NC_ENOTATT Can't find attribute.
-  ::NC_ECHAR Can't convert to or from NC_CHAR.
-  ::NC_ENOMEM Out of memory.
-  ::NC_ERANGE Data conversion went out of range.
+  **Результат:** ::NC_NOERR для успеха.
+  ::NC_EBADID Неверный NCID.
+  ::NC_ENOTVAR Неверный вариант.
+  ::NC_EBADNAME Плохое имя. См. `object_name`.
+  ::NC_EINVAL Недопустимые parameter.
+  ::NC_ENOTATT Невозможно найти атрибут.
+  ::NC_ECHAR Невозможно преобразовать в или из NC_CHAR.
+  ::NC_ENOMEM Недостаточно memory.
+  ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
 
   **Пример из документации:**
 
@@ -64,23 +64,23 @@
         if (nc_close(ncid)) ERR;
   ```
 
-  Example included in the pinned source documentation; not executed here.
+  Пример из документации закреплённой версии исходников; здесь не запускался.
 
   Источник: [dattget.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattget.c#L73) · [netcdf.h:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L848)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ec90447970c63479).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_ec90447970c63479).
 
 - [`document\netcdf\nc_get_att_double`](../../docs/core_catalog/bindings/document.lm2#L66721)
 
-  **Результат:** ::NC_NOERR for success.
-  ::NC_EBADID Bad ncid.
-  ::NC_ENOTVAR Bad varid.
-  ::NC_EBADNAME Bad name. See `object_name`.
-  ::NC_EINVAL Invalid parameters.
-  ::NC_ENOTATT Can't find attribute.
-  ::NC_ECHAR Can't convert to or from NC_CHAR.
-  ::NC_ENOMEM Out of memory.
-  ::NC_ERANGE Data conversion went out of range.
+  **Результат:** ::NC_NOERR для успеха.
+  ::NC_EBADID Неверный NCID.
+  ::NC_ENOTVAR Неверный вариант.
+  ::NC_EBADNAME Плохое имя. См. `object_name`.
+  ::NC_EINVAL Недопустимые parameter.
+  ::NC_ENOTATT Невозможно найти атрибут.
+  ::NC_ECHAR Невозможно преобразовать в или из NC_CHAR.
+  ::NC_ENOMEM Недостаточно memory.
+  ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
 
   **Форма вызова:**
 
@@ -88,23 +88,23 @@
   document\netcdf\netcdf\nc_get_att_double(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dattget.c:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattget.c#L429) · [netcdf.h:1206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1206)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d0bb6a1b91793fc7).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_d0bb6a1b91793fc7).
 
 - [`document\netcdf\nc_get_att_float`](../../docs/core_catalog/bindings/document.lm2#L66740)
 
-  **Результат:** ::NC_NOERR for success.
-  ::NC_EBADID Bad ncid.
-  ::NC_ENOTVAR Bad varid.
-  ::NC_EBADNAME Bad name. See `object_name`.
-  ::NC_EINVAL Invalid parameters.
-  ::NC_ENOTATT Can't find attribute.
-  ::NC_ECHAR Can't convert to or from NC_CHAR.
-  ::NC_ENOMEM Out of memory.
-  ::NC_ERANGE Data conversion went out of range.
+  **Результат:** ::NC_NOERR для успеха.
+  ::NC_EBADID Неверный NCID.
+  ::NC_ENOTVAR Неверный вариант.
+  ::NC_EBADNAME Плохое имя. См. `object_name`.
+  ::NC_EINVAL Недопустимые parameter.
+  ::NC_ENOTATT Невозможно найти атрибут.
+  ::NC_ECHAR Невозможно преобразовать в или из NC_CHAR.
+  ::NC_ENOMEM Недостаточно memory.
+  ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
 
   **Форма вызова:**
 
@@ -112,23 +112,23 @@
   document\netcdf\netcdf\nc_get_att_float(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dattget.c:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattget.c#L396) · [netcdf.h:1199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1199)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_3de94b188d5ef7d4).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_3de94b188d5ef7d4).
 
 - [`document\netcdf\nc_get_att_int`](../../docs/core_catalog/bindings/document.lm2#L66780)
 
-  **Результат:** ::NC_NOERR for success.
-  ::NC_EBADID Bad ncid.
-  ::NC_ENOTVAR Bad varid.
-  ::NC_EBADNAME Bad name. See `object_name`.
-  ::NC_EINVAL Invalid parameters.
-  ::NC_ENOTATT Can't find attribute.
-  ::NC_ECHAR Can't convert to or from NC_CHAR.
-  ::NC_ENOMEM Out of memory.
-  ::NC_ERANGE Data conversion went out of range.
+  **Результат:** ::NC_NOERR для успеха.
+  ::NC_EBADID Неверный NCID.
+  ::NC_ENOTVAR Неверный вариант.
+  ::NC_EBADNAME Плохое имя. См. `object_name`.
+  ::NC_EINVAL Недопустимые parameter.
+  ::NC_ENOTATT Невозможно найти атрибут.
+  ::NC_ECHAR Невозможно преобразовать в или из NC_CHAR.
+  ::NC_ENOMEM Недостаточно memory.
+  ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
 
   **Форма вызова:**
 
@@ -136,23 +136,23 @@
   document\netcdf\netcdf\nc_get_att_int(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dattget.c:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattget.c#L330) · [netcdf.h:1185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1185)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f0633a4ea3210327).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_f0633a4ea3210327).
 
 - [`document\netcdf\nc_get_att_long`](../../docs/core_catalog/bindings/document.lm2#L66642)
 
-  **Результат:** ::NC_NOERR for success.
-  ::NC_EBADID Bad ncid.
-  ::NC_ENOTVAR Bad varid.
-  ::NC_EBADNAME Bad name. See `object_name`.
-  ::NC_EINVAL Invalid parameters.
-  ::NC_ENOTATT Can't find attribute.
-  ::NC_ECHAR Can't convert to or from NC_CHAR.
-  ::NC_ENOMEM Out of memory.
-  ::NC_ERANGE Data conversion went out of range.
+  **Результат:** ::NC_NOERR для успеха.
+  ::NC_EBADID Неверный NCID.
+  ::NC_ENOTVAR Неверный вариант.
+  ::NC_EBADNAME Плохое имя. См. `object_name`.
+  ::NC_EINVAL Недопустимые parameter.
+  ::NC_ENOTATT Невозможно найти атрибут.
+  ::NC_ECHAR Невозможно преобразовать в или из NC_CHAR.
+  ::NC_ENOMEM Недостаточно memory.
+  ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
 
   **Форма вызова:**
 
@@ -160,23 +160,23 @@
   document\netcdf\netcdf\nc_get_att_long(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dattget.c:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattget.c#L363) · [netcdf.h:1192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1192)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ec36786a402d453f).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_ec36786a402d453f).
 
 - [`document\netcdf\nc_get_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L65867)
 
-  **Результат:** ::NC_NOERR for success.
-  ::NC_EBADID Bad ncid.
-  ::NC_ENOTVAR Bad varid.
-  ::NC_EBADNAME Bad name. See `object_name`.
-  ::NC_EINVAL Invalid parameters.
-  ::NC_ENOTATT Can't find attribute.
-  ::NC_ECHAR Can't convert to or from NC_CHAR.
-  ::NC_ENOMEM Out of memory.
-  ::NC_ERANGE Data conversion went out of range.
+  **Результат:** ::NC_NOERR для успеха.
+  ::NC_EBADID Неверный NCID.
+  ::NC_ENOTVAR Неверный вариант.
+  ::NC_EBADNAME Плохое имя. См. `object_name`.
+  ::NC_EINVAL Недопустимые parameter.
+  ::NC_ENOTATT Невозможно найти атрибут.
+  ::NC_ECHAR Невозможно преобразовать в или из NC_CHAR.
+  ::NC_ENOMEM Недостаточно memory.
+  ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
 
   **Форма вызова:**
 
@@ -184,23 +184,23 @@
   document\netcdf\netcdf\nc_get_att_longlong(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dattget.c:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattget.c#L561) · [netcdf.h:1227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1227)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_53c73747f21528fb).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_53c73747f21528fb).
 
 - [`document\netcdf\nc_get_att_schar`](../../docs/core_catalog/bindings/document.lm2#L66352)
 
-  **Результат:** ::NC_NOERR for success.
-  ::NC_EBADID Bad ncid.
-  ::NC_ENOTVAR Bad varid.
-  ::NC_EBADNAME Bad name. See `object_name`.
-  ::NC_EINVAL Invalid parameters.
-  ::NC_ENOTATT Can't find attribute.
-  ::NC_ECHAR Can't convert to or from NC_CHAR.
-  ::NC_ENOMEM Out of memory.
-  ::NC_ERANGE Data conversion went out of range.
+  **Результат:** ::NC_NOERR для успеха.
+  ::NC_EBADID Неверный NCID.
+  ::NC_ENOTVAR Неверный вариант.
+  ::NC_EBADNAME Плохое имя. См. `object_name`.
+  ::NC_EINVAL Недопустимые parameter.
+  ::NC_ENOTATT Невозможно найти атрибут.
+  ::NC_ECHAR Невозможно преобразовать в или из NC_CHAR.
+  ::NC_ENOMEM Недостаточно memory.
+  ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
 
   **Форма вызова:**
 
@@ -208,23 +208,23 @@
   document\netcdf\netcdf\nc_get_att_schar(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dattget.c:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattget.c#L231) · [netcdf.h:1171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1171)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6328fb1c4aebce5b).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_6328fb1c4aebce5b).
 
 - [`document\netcdf\nc_get_att_short`](../../docs/core_catalog/bindings/document.lm2#L66683)
 
-  **Результат:** ::NC_NOERR for success.
-  ::NC_EBADID Bad ncid.
-  ::NC_ENOTVAR Bad varid.
-  ::NC_EBADNAME Bad name. See `object_name`.
-  ::NC_EINVAL Invalid parameters.
-  ::NC_ENOTATT Can't find attribute.
-  ::NC_ECHAR Can't convert to or from NC_CHAR.
-  ::NC_ENOMEM Out of memory.
-  ::NC_ERANGE Data conversion went out of range.
+  **Результат:** ::NC_NOERR для успеха.
+  ::NC_EBADID Неверный NCID.
+  ::NC_ENOTVAR Неверный вариант.
+  ::NC_EBADNAME Плохое имя. См. `object_name`.
+  ::NC_EINVAL Недопустимые parameter.
+  ::NC_ENOTATT Невозможно найти атрибут.
+  ::NC_ECHAR Невозможно преобразовать в или из NC_CHAR.
+  ::NC_ENOMEM Недостаточно memory.
+  ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
 
   **Форма вызова:**
 
@@ -232,25 +232,25 @@
   document\netcdf\netcdf\nc_get_att_short(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dattget.c:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattget.c#L297) · [netcdf.h:1178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1178)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a99313390cdc41d8).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_a99313390cdc41d8).
 
 - [`document\netcdf\nc_get_att_string`](../../docs/core_catalog/bindings/document.lm2#L66800)
 
-  nc_get_att_string_example Example
+  nc_get_att_string_example Пример
 
-  **Результат:** ::NC_NOERR for success.
-  ::NC_EBADID Bad ncid.
-  ::NC_ENOTVAR Bad varid.
-  ::NC_EBADNAME Bad name. See `object_name`.
-  ::NC_EINVAL Invalid parameters.
-  ::NC_ENOTATT Can't find attribute.
-  ::NC_ECHAR Can't convert to or from NC_CHAR.
-  ::NC_ENOMEM Out of memory.
-  ::NC_ERANGE Data conversion went out of range.
+  **Результат:** ::NC_NOERR для успеха.
+  ::NC_EBADID Неверный NCID.
+  ::NC_ENOTVAR Неверный вариант.
+  ::NC_EBADNAME Плохое имя. См. `object_name`.
+  ::NC_EINVAL Недопустимые parameter.
+  ::NC_ENOTATT Невозможно найти атрибут.
+  ::NC_ECHAR Невозможно преобразовать в или из NC_CHAR.
+  ::NC_ENOMEM Недостаточно memory.
+  ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
 
   **Пример из документации:**
 
@@ -299,23 +299,23 @@
   }
   ```
 
-  Example included in the pinned source documentation; not executed here.
+  Пример из документации закреплённой версии исходников; здесь не запускался.
 
   Источник: [dattget.c:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattget.c#L627) · [netcdf.h:1157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1157)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9956775815528f87).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_9956775815528f87).
 
 - [`document\netcdf\nc_get_att_text`](../../docs/core_catalog/bindings/document.lm2#L66702)
 
-  **Результат:** ::NC_NOERR for success.
-  ::NC_EBADID Bad ncid.
-  ::NC_ENOTVAR Bad varid.
-  ::NC_EBADNAME Bad name. See `object_name`.
-  ::NC_EINVAL Invalid parameters.
-  ::NC_ENOTATT Can't find attribute.
-  ::NC_ECHAR Can't convert to or from NC_CHAR.
-  ::NC_ENOMEM Out of memory.
-  ::NC_ERANGE Data conversion went out of range.
+  **Результат:** ::NC_NOERR для успеха.
+  ::NC_EBADID Неверный NCID.
+  ::NC_ENOTVAR Неверный вариант.
+  ::NC_EBADNAME Плохое имя. См. `object_name`.
+  ::NC_EINVAL Недопустимые parameter.
+  ::NC_ENOTATT Невозможно найти атрибут.
+  ::NC_ECHAR Невозможно преобразовать в или из NC_CHAR.
+  ::NC_ENOMEM Недостаточно memory.
+  ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
 
   **Пример из документации:**
 
@@ -345,23 +345,23 @@
           ...
   ```
 
-  Example included in the pinned source documentation; not executed here.
+  Пример из документации закреплённой версии исходников; здесь не запускался.
 
   Источник: [dattget.c:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattget.c#L150) · [netcdf.h:1150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1150)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8ef9a8dbf6087055).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_8ef9a8dbf6087055).
 
 - [`document\netcdf\nc_get_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L66152)
 
-  **Результат:** ::NC_NOERR for success.
-  ::NC_EBADID Bad ncid.
-  ::NC_ENOTVAR Bad varid.
-  ::NC_EBADNAME Bad name. See `object_name`.
-  ::NC_EINVAL Invalid parameters.
-  ::NC_ENOTATT Can't find attribute.
-  ::NC_ECHAR Can't convert to or from NC_CHAR.
-  ::NC_ENOMEM Out of memory.
-  ::NC_ERANGE Data conversion went out of range.
+  **Результат:** ::NC_NOERR для успеха.
+  ::NC_EBADID Неверный NCID.
+  ::NC_ENOTVAR Неверный вариант.
+  ::NC_EBADNAME Плохое имя. См. `object_name`.
+  ::NC_EINVAL Недопустимые parameter.
+  ::NC_ENOTATT Невозможно найти атрибут.
+  ::NC_ECHAR Невозможно преобразовать в или из NC_CHAR.
+  ::NC_ENOMEM Недостаточно memory.
+  ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
 
   **Форма вызова:**
 
@@ -369,23 +369,23 @@
   document\netcdf\netcdf\nc_get_att_ubyte(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dattget.c:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattget.c#L462) · [netcdf.h:1906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1906)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e698beff0b16c2a8).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_e698beff0b16c2a8).
 
 - [`document\netcdf\nc_get_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L66163)
 
-  **Результат:** ::NC_NOERR for success.
-  ::NC_EBADID Bad ncid.
-  ::NC_ENOTVAR Bad varid.
-  ::NC_EBADNAME Bad name. See `object_name`.
-  ::NC_EINVAL Invalid parameters.
-  ::NC_ENOTATT Can't find attribute.
-  ::NC_ECHAR Can't convert to or from NC_CHAR.
-  ::NC_ENOMEM Out of memory.
-  ::NC_ERANGE Data conversion went out of range.
+  **Результат:** ::NC_NOERR для успеха.
+  ::NC_EBADID Неверный NCID.
+  ::NC_ENOTVAR Неверный вариант.
+  ::NC_EBADNAME Плохое имя. См. `object_name`.
+  ::NC_EINVAL Недопустимые parameter.
+  ::NC_ENOTATT Невозможно найти атрибут.
+  ::NC_ECHAR Невозможно преобразовать в или из NC_CHAR.
+  ::NC_ENOMEM Недостаточно memory.
+  ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
 
   **Форма вызова:**
 
@@ -393,23 +393,23 @@
   document\netcdf\netcdf\nc_get_att_uchar(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dattget.c:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattget.c#L264) · [netcdf.h:1164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1164)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_febe2ac4a6da117b).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_febe2ac4a6da117b).
 
 - [`document\netcdf\nc_get_att_uint`](../../docs/core_catalog/bindings/document.lm2#L66091)
 
-  **Результат:** ::NC_NOERR for success.
-  ::NC_EBADID Bad ncid.
-  ::NC_ENOTVAR Bad varid.
-  ::NC_EBADNAME Bad name. See `object_name`.
-  ::NC_EINVAL Invalid parameters.
-  ::NC_ENOTATT Can't find attribute.
-  ::NC_ECHAR Can't convert to or from NC_CHAR.
-  ::NC_ENOMEM Out of memory.
-  ::NC_ERANGE Data conversion went out of range.
+  **Результат:** ::NC_NOERR для успеха.
+  ::NC_EBADID Неверный NCID.
+  ::NC_ENOTVAR Неверный вариант.
+  ::NC_EBADNAME Плохое имя. См. `object_name`.
+  ::NC_EINVAL Недопустимые parameter.
+  ::NC_ENOTATT Невозможно найти атрибут.
+  ::NC_ECHAR Невозможно преобразовать в или из NC_CHAR.
+  ::NC_ENOMEM Недостаточно memory.
+  ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
 
   **Форма вызова:**
 
@@ -417,23 +417,23 @@
   document\netcdf\netcdf\nc_get_att_uint(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dattget.c:528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattget.c#L528) · [netcdf.h:1220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1220)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8147d1a8226717e6).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_8147d1a8226717e6).
 
 - [`document\netcdf\nc_get_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L66026)
 
-  **Результат:** ::NC_NOERR for success.
-  ::NC_EBADID Bad ncid.
-  ::NC_ENOTVAR Bad varid.
-  ::NC_EBADNAME Bad name. See `object_name`.
-  ::NC_EINVAL Invalid parameters.
-  ::NC_ENOTATT Can't find attribute.
-  ::NC_ECHAR Can't convert to or from NC_CHAR.
-  ::NC_ENOMEM Out of memory.
-  ::NC_ERANGE Data conversion went out of range.
+  **Результат:** ::NC_NOERR для успеха.
+  ::NC_EBADID Неверный NCID.
+  ::NC_ENOTVAR Неверный вариант.
+  ::NC_EBADNAME Плохое имя. См. `object_name`.
+  ::NC_EINVAL Недопустимые parameter.
+  ::NC_ENOTATT Невозможно найти атрибут.
+  ::NC_ECHAR Невозможно преобразовать в или из NC_CHAR.
+  ::NC_ENOMEM Недостаточно memory.
+  ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
 
   **Форма вызова:**
 
@@ -441,23 +441,23 @@
   document\netcdf\netcdf\nc_get_att_ulonglong(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dattget.c:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattget.c#L594) · [netcdf.h:1234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1234)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_34b7c3a634759ab0).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_34b7c3a634759ab0).
 
 - [`document\netcdf\nc_get_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L66110)
 
-  **Результат:** ::NC_NOERR for success.
-  ::NC_EBADID Bad ncid.
-  ::NC_ENOTVAR Bad varid.
-  ::NC_EBADNAME Bad name. See `object_name`.
-  ::NC_EINVAL Invalid parameters.
-  ::NC_ENOTATT Can't find attribute.
-  ::NC_ECHAR Can't convert to or from NC_CHAR.
-  ::NC_ENOMEM Out of memory.
-  ::NC_ERANGE Data conversion went out of range.
+  **Результат:** ::NC_NOERR для успеха.
+  ::NC_EBADID Неверный NCID.
+  ::NC_ENOTVAR Неверный вариант.
+  ::NC_EBADNAME Плохое имя. См. `object_name`.
+  ::NC_EINVAL Недопустимые parameter.
+  ::NC_ENOTATT Невозможно найти атрибут.
+  ::NC_ECHAR Невозможно преобразовать в или из NC_CHAR.
+  ::NC_ENOMEM Недостаточно memory.
+  ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
 
   **Форма вызова:**
 
@@ -465,11 +465,11 @@
   document\netcdf\netcdf\nc_get_att_ushort(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dattget.c:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattget.c#L495) · [netcdf.h:1213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1213)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_70e5a6c455b0500a).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_70e5a6c455b0500a).
 
 - [`document\netcdf\ncmpi_get_att`](../../docs/core_catalog/bindings/document.lm2#L79301)
 
@@ -479,11 +479,11 @@
   document\netcdf\pnetcdf\ncmpi_get_att(ncid := input_ncid; varid := input_varid; name := input_name; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L995)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_5bf26d665cbf8279).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_5bf26d665cbf8279).
 
 - [`document\netcdf\ncmpi_get_att_double`](../../docs/core_catalog/bindings/document.lm2#L79397)
 
@@ -493,11 +493,11 @@
   document\netcdf\pnetcdf\ncmpi_get_att_double(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:1013](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1013)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_d1b6bfac3c6537d5).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_d1b6bfac3c6537d5).
 
 - [`document\netcdf\ncmpi_get_att_float`](../../docs/core_catalog/bindings/document.lm2#L79413)
 
@@ -507,11 +507,11 @@
   document\netcdf\pnetcdf\ncmpi_get_att_float(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:1010](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1010)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_1740771b0e4394de).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_1740771b0e4394de).
 
 - [`document\netcdf\ncmpi_get_att_int`](../../docs/core_catalog/bindings/document.lm2#L79445)
 
@@ -521,11 +521,11 @@
   document\netcdf\pnetcdf\ncmpi_get_att_int(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:1007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1007)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ea97b15686a91967).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_ea97b15686a91967).
 
 - [`document\netcdf\ncmpi_get_att_long`](../../docs/core_catalog/bindings/document.lm2#L79333)
 
@@ -535,11 +535,11 @@
   document\netcdf\pnetcdf\ncmpi_get_att_long(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:1058](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1058)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_26ed0cbee9afa836).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_26ed0cbee9afa836).
 
 - [`document\netcdf\ncmpi_get_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L78942)
 
@@ -549,11 +549,11 @@
   document\netcdf\pnetcdf\ncmpi_get_att_longlong(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:1016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1016)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_80fd42f2678b8283).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_80fd42f2678b8283).
 
 - [`document\netcdf\ncmpi_get_att_schar`](../../docs/core_catalog/bindings/document.lm2#L78815)
 
@@ -563,11 +563,11 @@
   document\netcdf\pnetcdf\ncmpi_get_att_schar(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:1001](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1001)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_7dda4ae3200fccd4).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_7dda4ae3200fccd4).
 
 - [`document\netcdf\ncmpi_get_att_short`](../../docs/core_catalog/bindings/document.lm2#L79365)
 
@@ -577,11 +577,11 @@
   document\netcdf\pnetcdf\ncmpi_get_att_short(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:1004](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1004)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_055d6cd8d81dcf88).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_055d6cd8d81dcf88).
 
 - [`document\netcdf\ncmpi_get_att_text`](../../docs/core_catalog/bindings/document.lm2#L79381)
 
@@ -591,11 +591,11 @@
   document\netcdf\pnetcdf\ncmpi_get_att_text(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L998)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_045b503b18f64a36).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_045b503b18f64a36).
 
 - [`document\netcdf\ncmpi_get_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L78831)
 
@@ -605,11 +605,11 @@
   document\netcdf\pnetcdf\ncmpi_get_att_ubyte(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:1049](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1049)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_875893ba4bb37c80).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_875893ba4bb37c80).
 
 - [`document\netcdf\ncmpi_get_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L78839)
 
@@ -619,11 +619,11 @@
   document\netcdf\pnetcdf\ncmpi_get_att_uchar(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:1046](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1046)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_4c898ce0862af804).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_4c898ce0862af804).
 
 - [`document\netcdf\ncmpi_get_att_uint`](../../docs/core_catalog/bindings/document.lm2#L79111)
 
@@ -633,11 +633,11 @@
   document\netcdf\pnetcdf\ncmpi_get_att_uint(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:1055](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1055)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_c4707be97a933ca1).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_c4707be97a933ca1).
 
 - [`document\netcdf\ncmpi_get_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L79035)
 
@@ -647,11 +647,11 @@
   document\netcdf\pnetcdf\ncmpi_get_att_ulonglong(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:1061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1061)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_2447f8c699d27391).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_2447f8c699d27391).
 
 - [`document\netcdf\ncmpi_get_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L78875)
 
@@ -661,11 +661,11 @@
   document\netcdf\pnetcdf\ncmpi_get_att_ushort(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:1052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1052)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ec080dca2424f02a).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_ec080dca2424f02a).
 
 ### Запись значений атрибутов
 
@@ -678,9 +678,9 @@
 
 - [`document\netcdf\NC_RO_put_att`](../../docs/core_catalog/bindings/document.lm2#L66420)
 
-  Not allowed for read-only access.
+  Запрещен доступ read-only.
 
-  **Результат:** ::NC_EPERM Not allowed.
+  **Результат:** ::NC_EPERM Не разрешено.
 
   **Форма вызова:**
 
@@ -688,22 +688,21 @@
   document\netcdf\netcdf\NC_RO_put_att(ncid := input_ncid; varid := input_varid; name := input_name; datatype := input_datatype; len := input_len; value := input_value; arg7 := input_arg7)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dreadonly.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dreadonly.c#L46) · [netcdf_dispatch.h.in:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L174)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_959176b3a72a5430).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_959176b3a72a5430).
 
 - [`document\netcdf\nc_put_att`](../../docs/core_catalog/bindings/document.lm2#L66246)
 
-  Write an attribute of any type.
+  Напишите атрибут любого type.
 
-  **Результат:** ::NC_NOERR No error.
-  ::NC_EINVAL Invalid or global _FillValue.
-  ::NC_ENOTVAR Couldn't find varid.
-  ::NC_EBADTYPE Fill value and var must be same type.
-  ::NC_ENOMEM Out of memory
-  ::NC_ELATEFILL Too late to set fill value.
+  **Результат:** ::NC_NOERR Нет ошибок.
+  ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
+  ::NC_ENOTVAR Не удалось найти вариант.
+  ::NC_EBADTYPE Значение заполнения и переменная должны быть одного type.
+  ::NC_ENOMEM Недостаточно memory ::NC_ELATEFILL Слишком поздно устанавливать значение заполнения.
 
   **Пример из документации:**
 
@@ -735,20 +734,19 @@
        if (status != NC_NOERR) handle_error(status);
   ```
 
-  Example included in the pinned source documentation; not executed here.
+  Пример из документации закреплённой версии исходников; здесь не запускался.
 
   Источник: [dattput.c:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattput.c#L163) · [netcdf.h:843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L843)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_eebf060127c71c90).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_eebf060127c71c90).
 
 - [`document\netcdf\nc_put_att_double`](../../docs/core_catalog/bindings/document.lm2#L65933)
 
-  **Результат:** ::NC_NOERR No error.
-  ::NC_EINVAL Invalid or global _FillValue.
-  ::NC_ENOTVAR Couldn't find varid.
-  ::NC_EBADTYPE Fill value and var must be same type.
-  ::NC_ENOMEM Out of memory
-  ::NC_ELATEFILL Too late to set fill value.
+  **Результат:** ::NC_NOERR Нет ошибок.
+  ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
+  ::NC_ENOTVAR Не удалось найти вариант.
+  ::NC_EBADTYPE Значение заполнения и переменная должны быть одного type.
+  ::NC_ENOMEM Недостаточно memory ::NC_ELATEFILL Слишком поздно устанавливать значение заполнения.
 
   **Форма вызова:**
 
@@ -756,20 +754,19 @@
   document\netcdf\netcdf\nc_put_att_double(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dattput.c:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattput.c#L436) · [netcdf.h:1202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1202)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_dfbd7069f7a99e8a).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_dfbd7069f7a99e8a).
 
 - [`document\netcdf\nc_put_att_float`](../../docs/core_catalog/bindings/document.lm2#L66006)
 
-  **Результат:** ::NC_NOERR No error.
-  ::NC_EINVAL Invalid or global _FillValue.
-  ::NC_ENOTVAR Couldn't find varid.
-  ::NC_EBADTYPE Fill value and var must be same type.
-  ::NC_ENOMEM Out of memory
-  ::NC_ELATEFILL Too late to set fill value.
+  **Результат:** ::NC_NOERR Нет ошибок.
+  ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
+  ::NC_ENOTVAR Не удалось найти вариант.
+  ::NC_EBADTYPE Значение заполнения и переменная должны быть одного type.
+  ::NC_ENOMEM Недостаточно memory ::NC_ELATEFILL Слишком поздно устанавливать значение заполнения.
 
   **Форма вызова:**
 
@@ -777,20 +774,19 @@
   document\netcdf\netcdf\nc_put_att_float(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dattput.c:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattput.c#L402) · [netcdf.h:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1195)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_66a0407552c51613).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_66a0407552c51613).
 
 - [`document\netcdf\nc_put_att_int`](../../docs/core_catalog/bindings/document.lm2#L66269)
 
-  **Результат:** ::NC_NOERR No error.
-  ::NC_EINVAL Invalid or global _FillValue.
-  ::NC_ENOTVAR Couldn't find varid.
-  ::NC_EBADTYPE Fill value and var must be same type.
-  ::NC_ENOMEM Out of memory
-  ::NC_ELATEFILL Too late to set fill value.
+  **Результат:** ::NC_NOERR Нет ошибок.
+  ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
+  ::NC_ENOTVAR Не удалось найти вариант.
+  ::NC_EBADTYPE Значение заполнения и переменная должны быть одного type.
+  ::NC_ENOMEM Недостаточно memory ::NC_ELATEFILL Слишком поздно устанавливать значение заполнения.
 
   **Форма вызова:**
 
@@ -798,20 +794,19 @@
   document\netcdf\netcdf\nc_put_att_int(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dattput.c:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattput.c#L334) · [netcdf.h:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1181)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7ee46ba28cc7dcb6).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_7ee46ba28cc7dcb6).
 
 - [`document\netcdf\nc_put_att_long`](../../docs/core_catalog/bindings/document.lm2#L66072)
 
-  **Результат:** ::NC_NOERR No error.
-  ::NC_EINVAL Invalid or global _FillValue.
-  ::NC_ENOTVAR Couldn't find varid.
-  ::NC_EBADTYPE Fill value and var must be same type.
-  ::NC_ENOMEM Out of memory
-  ::NC_ELATEFILL Too late to set fill value.
+  **Результат:** ::NC_NOERR Нет ошибок.
+  ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
+  ::NC_ENOTVAR Не удалось найти вариант.
+  ::NC_EBADTYPE Значение заполнения и переменная должны быть одного type.
+  ::NC_ENOMEM Недостаточно memory ::NC_ELATEFILL Слишком поздно устанавливать значение заполнения.
 
   **Форма вызова:**
 
@@ -819,20 +814,19 @@
   document\netcdf\netcdf\nc_put_att_long(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dattput.c:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattput.c#L368) · [netcdf.h:1188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1188)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_605c14f0ea21384e).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_605c14f0ea21384e).
 
 - [`document\netcdf\nc_put_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L66443)
 
-  **Результат:** ::NC_NOERR No error.
-  ::NC_EINVAL Invalid or global _FillValue.
-  ::NC_ENOTVAR Couldn't find varid.
-  ::NC_EBADTYPE Fill value and var must be same type.
-  ::NC_ENOMEM Out of memory
-  ::NC_ELATEFILL Too late to set fill value.
+  **Результат:** ::NC_NOERR Нет ошибок.
+  ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
+  ::NC_ENOTVAR Не удалось найти вариант.
+  ::NC_EBADTYPE Значение заполнения и переменная должны быть одного type.
+  ::NC_ENOMEM Недостаточно memory ::NC_ELATEFILL Слишком поздно устанавливать значение заполнения.
 
   **Форма вызова:**
 
@@ -840,20 +834,19 @@
   document\netcdf\netcdf\nc_put_att_longlong(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dattput.c:572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattput.c#L572) · [netcdf.h:1223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1223)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_983b6ea09ddacccb).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_983b6ea09ddacccb).
 
 - [`document\netcdf\nc_put_att_schar`](../../docs/core_catalog/bindings/document.lm2#L65983)
 
-  **Результат:** ::NC_NOERR No error.
-  ::NC_EINVAL Invalid or global _FillValue.
-  ::NC_ENOTVAR Couldn't find varid.
-  ::NC_EBADTYPE Fill value and var must be same type.
-  ::NC_ENOMEM Out of memory
-  ::NC_ELATEFILL Too late to set fill value.
+  **Результат:** ::NC_NOERR Нет ошибок.
+  ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
+  ::NC_ENOTVAR Не удалось найти вариант.
+  ::NC_EBADTYPE Значение заполнения и переменная должны быть одного type.
+  ::NC_ENOMEM Недостаточно memory ::NC_ELATEFILL Слишком поздно устанавливать значение заполнения.
 
   **Форма вызова:**
 
@@ -861,20 +854,19 @@
   document\netcdf\netcdf\nc_put_att_schar(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dattput.c:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattput.c#L232) · [netcdf.h:1167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1167)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_036eaa37e78da882).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_036eaa37e78da882).
 
 - [`document\netcdf\nc_put_att_short`](../../docs/core_catalog/bindings/document.lm2#L66375)
 
-  **Результат:** ::NC_NOERR No error.
-  ::NC_EINVAL Invalid or global _FillValue.
-  ::NC_ENOTVAR Couldn't find varid.
-  ::NC_EBADTYPE Fill value and var must be same type.
-  ::NC_ENOMEM Out of memory
-  ::NC_ELATEFILL Too late to set fill value.
+  **Результат:** ::NC_NOERR Нет ошибок.
+  ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
+  ::NC_ENOTVAR Не удалось найти вариант.
+  ::NC_EBADTYPE Значение заполнения и переменная должны быть одного type.
+  ::NC_ENOMEM Недостаточно memory ::NC_ELATEFILL Слишком поздно устанавливать значение заполнения.
 
   **Форма вызова:**
 
@@ -882,20 +874,19 @@
   document\netcdf\netcdf\nc_put_att_short(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dattput.c:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattput.c#L300) · [netcdf.h:1174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1174)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f20388807a49f1ee).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_f20388807a49f1ee).
 
 - [`document\netcdf\nc_put_att_string`](../../docs/core_catalog/bindings/document.lm2#L66313)
 
-  **Результат:** ::NC_NOERR No error.
-  ::NC_EINVAL Invalid or global _FillValue.
-  ::NC_ENOTVAR Couldn't find varid.
-  ::NC_EBADTYPE Fill value and var must be same type.
-  ::NC_ENOMEM Out of memory
-  ::NC_ELATEFILL Too late to set fill value.
+  **Результат:** ::NC_NOERR Нет ошибок.
+  ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
+  ::NC_ENOTVAR Не удалось найти вариант.
+  ::NC_EBADTYPE Значение заполнения и переменная должны быть одного type.
+  ::NC_ENOMEM Недостаточно memory ::NC_ELATEFILL Слишком поздно устанавливать значение заполнения.
 
   **Форма вызова:**
 
@@ -903,22 +894,21 @@
   document\netcdf\netcdf\nc_put_att_string(ncid := input_ncid; varid := input_varid; name := input_name; len := input_len; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dattput.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattput.c#L48) · [netcdf.h:1153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1153)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_aa640125aac65fd6).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_aa640125aac65fd6).
 
 - [`document\netcdf\nc_put_att_text`](../../docs/core_catalog/bindings/document.lm2#L66222)
 
-  Begin {put,get}_att
+  Начать {put,get}_att
 
-  **Результат:** ::NC_NOERR No error.
-  ::NC_EINVAL Invalid or global _FillValue.
-  ::NC_ENOTVAR Couldn't find varid.
-  ::NC_EBADTYPE Fill value and var must be same type.
-  ::NC_ENOMEM Out of memory
-  ::NC_ELATEFILL Too late to set fill value.
+  **Результат:** ::NC_NOERR Нет ошибок.
+  ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
+  ::NC_ENOTVAR Не удалось найти вариант.
+  ::NC_EBADTYPE Значение заполнения и переменная должны быть одного type.
+  ::NC_ENOMEM Недостаточно memory ::NC_ELATEFILL Слишком поздно устанавливать значение заполнения.
 
   **Пример из документации:**
 
@@ -950,22 +940,21 @@
        if (status != NC_NOERR) handle_error(status);
   ```
 
-  Example included in the pinned source documentation; not executed here.
+  Пример из документации закреплённой версии исходников; здесь не запускался.
 
   Источник: [dattput.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattput.c#L85) · [netcdf.h:1144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1144)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_090a6d7088166c4a).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_090a6d7088166c4a).
 
 - [`document\netcdf\nc_put_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L66187)
 
-  Begin Deprecated, same as functions with "_ubyte" replaced by "_uchar"
+  Начало устаревшего, то же, что и function с заменой "_ubyte" на "_uchar".
 
-  **Результат:** ::NC_NOERR No error.
-  ::NC_EINVAL Invalid or global _FillValue.
-  ::NC_ENOTVAR Couldn't find varid.
-  ::NC_EBADTYPE Fill value and var must be same type.
-  ::NC_ENOMEM Out of memory
-  ::NC_ELATEFILL Too late to set fill value.
+  **Результат:** ::NC_NOERR Нет ошибок.
+  ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
+  ::NC_ENOTVAR Не удалось найти вариант.
+  ::NC_EBADTYPE Значение заполнения и переменная должны быть одного type.
+  ::NC_ENOMEM Недостаточно memory ::NC_ELATEFILL Слишком поздно устанавливать значение заполнения.
 
   **Форма вызова:**
 
@@ -973,20 +962,19 @@
   document\netcdf\netcdf\nc_put_att_ubyte(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dattput.c:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattput.c#L470) · [netcdf.h:1901](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1901)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7b5964304d38f6c4).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_7b5964304d38f6c4).
 
 - [`document\netcdf\nc_put_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L66200)
 
-  **Результат:** ::NC_NOERR No error.
-  ::NC_EINVAL Invalid or global _FillValue.
-  ::NC_ENOTVAR Couldn't find varid.
-  ::NC_EBADTYPE Fill value and var must be same type.
-  ::NC_ENOMEM Out of memory
-  ::NC_ELATEFILL Too late to set fill value.
+  **Результат:** ::NC_NOERR Нет ошибок.
+  ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
+  ::NC_ENOTVAR Не удалось найти вариант.
+  ::NC_EBADTYPE Значение заполнения и переменная должны быть одного type.
+  ::NC_ENOMEM Недостаточно memory ::NC_ELATEFILL Слишком поздно устанавливать значение заполнения.
 
   **Форма вызова:**
 
@@ -994,20 +982,19 @@
   document\netcdf\netcdf\nc_put_att_uchar(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dattput.c:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattput.c#L266) · [netcdf.h:1160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1160)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_329fa4ee191b3574).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_329fa4ee191b3574).
 
 - [`document\netcdf\nc_put_att_uint`](../../docs/core_catalog/bindings/document.lm2#L66049)
 
-  **Результат:** ::NC_NOERR No error.
-  ::NC_EINVAL Invalid or global _FillValue.
-  ::NC_ENOTVAR Couldn't find varid.
-  ::NC_EBADTYPE Fill value and var must be same type.
-  ::NC_ENOMEM Out of memory
-  ::NC_ELATEFILL Too late to set fill value.
+  **Результат:** ::NC_NOERR Нет ошибок.
+  ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
+  ::NC_ENOTVAR Не удалось найти вариант.
+  ::NC_EBADTYPE Значение заполнения и переменная должны быть одного type.
+  ::NC_ENOMEM Недостаточно memory ::NC_ELATEFILL Слишком поздно устанавливать значение заполнения.
 
   **Форма вызова:**
 
@@ -1015,20 +1002,19 @@
   document\netcdf\netcdf\nc_put_att_uint(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dattput.c:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattput.c#L538) · [netcdf.h:1216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1216)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_87a553618a5233ab).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_87a553618a5233ab).
 
 - [`document\netcdf\nc_put_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L66133)
 
-  **Результат:** ::NC_NOERR No error.
-  ::NC_EINVAL Invalid or global _FillValue.
-  ::NC_ENOTVAR Couldn't find varid.
-  ::NC_EBADTYPE Fill value and var must be same type.
-  ::NC_ENOMEM Out of memory
-  ::NC_ELATEFILL Too late to set fill value.
+  **Результат:** ::NC_NOERR Нет ошибок.
+  ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
+  ::NC_ENOTVAR Не удалось найти вариант.
+  ::NC_EBADTYPE Значение заполнения и переменная должны быть одного type.
+  ::NC_ENOMEM Недостаточно memory ::NC_ELATEFILL Слишком поздно устанавливать значение заполнения.
 
   **Форма вызова:**
 
@@ -1036,20 +1022,19 @@
   document\netcdf\netcdf\nc_put_att_ulonglong(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dattput.c:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattput.c#L607) · [netcdf.h:1230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1230)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6890c5a73bcbb01a).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_6890c5a73bcbb01a).
 
 - [`document\netcdf\nc_put_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L66292)
 
-  **Результат:** ::NC_NOERR No error.
-  ::NC_EINVAL Invalid or global _FillValue.
-  ::NC_ENOTVAR Couldn't find varid.
-  ::NC_EBADTYPE Fill value and var must be same type.
-  ::NC_ENOMEM Out of memory
-  ::NC_ELATEFILL Too late to set fill value.
+  **Результат:** ::NC_NOERR Нет ошибок.
+  ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
+  ::NC_ENOTVAR Не удалось найти вариант.
+  ::NC_EBADTYPE Значение заполнения и переменная должны быть одного type.
+  ::NC_ENOMEM Недостаточно memory ::NC_ELATEFILL Слишком поздно устанавливать значение заполнения.
 
   **Форма вызова:**
 
@@ -1057,11 +1042,11 @@
   document\netcdf\netcdf\nc_put_att_ushort(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dattput.c:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattput.c#L504) · [netcdf.h:1209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1209)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_0f56d712779c364d).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_0f56d712779c364d).
 
 - [`document\netcdf\ncmpi_put_att`](../../docs/core_catalog/bindings/document.lm2#L79209)
 
@@ -1071,11 +1056,11 @@
   document\netcdf\pnetcdf\ncmpi_put_att(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; nelems := input_nelems; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:963](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L963)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_8ec9eb08aaecd495).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_8ec9eb08aaecd495).
 
 - [`document\netcdf\ncmpi_put_att_double`](../../docs/core_catalog/bindings/document.lm2#L79055)
 
@@ -1085,11 +1070,11 @@
   document\netcdf\pnetcdf\ncmpi_put_att_double(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L987)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_f0140ee0def37938).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_f0140ee0def37938).
 
 - [`document\netcdf\ncmpi_put_att_float`](../../docs/core_catalog/bindings/document.lm2#L78962)
 
@@ -1099,11 +1084,11 @@
   document\netcdf\pnetcdf\ncmpi_put_att_float(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L983)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_6dd9df466869fac7).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_6dd9df466869fac7).
 
 - [`document\netcdf\ncmpi_put_att_int`](../../docs/core_catalog/bindings/document.lm2#L79000)
 
@@ -1113,11 +1098,11 @@
   document\netcdf\pnetcdf\ncmpi_put_att_int(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L979)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_caa623482c9e28f0).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_caa623482c9e28f0).
 
 - [`document\netcdf\ncmpi_put_att_long`](../../docs/core_catalog/bindings/document.lm2#L78895)
 
@@ -1127,11 +1112,11 @@
   document\netcdf\pnetcdf\ncmpi_put_att_long(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:1038](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1038)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_6cdf1a4bb1b2c804).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_6cdf1a4bb1b2c804).
 
 - [`document\netcdf\ncmpi_put_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L79169)
 
@@ -1141,11 +1126,11 @@
   document\netcdf\pnetcdf\ncmpi_put_att_longlong(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L991)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ede3eaa28a54b8e1).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_ede3eaa28a54b8e1).
 
 - [`document\netcdf\ncmpi_put_att_schar`](../../docs/core_catalog/bindings/document.lm2#L79075)
 
@@ -1155,11 +1140,11 @@
   document\netcdf\pnetcdf\ncmpi_put_att_schar(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L971)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_218d8299d9b48f08).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_218d8299d9b48f08).
 
 - [`document\netcdf\ncmpi_put_att_short`](../../docs/core_catalog/bindings/document.lm2#L79189)
 
@@ -1169,11 +1154,11 @@
   document\netcdf\pnetcdf\ncmpi_put_att_short(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L975)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_3983461961fa37fd).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_3983461961fa37fd).
 
 - [`document\netcdf\ncmpi_put_att_text`](../../docs/core_catalog/bindings/document.lm2#L79129)
 
@@ -1183,11 +1168,11 @@
   document\netcdf\pnetcdf\ncmpi_put_att_text(ncid := input_ncid; varid := input_varid; name := input_name; len := input_len; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L967)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_0dff5c4a57943f4e).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_0dff5c4a57943f4e).
 
 - [`document\netcdf\ncmpi_put_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L78915)
 
@@ -1197,15 +1182,15 @@
   document\netcdf\pnetcdf\ncmpi_put_att_ubyte(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1026)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ef8dfec9877f05f9).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_ef8dfec9877f05f9).
 
 - [`document\netcdf\ncmpi_put_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L78926)
 
-  skip types: uchar, ubyte, ushort, uint, long, ulonglong string
+  type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
 
   **Форма вызова:**
 
@@ -1213,11 +1198,11 @@
   document\netcdf\pnetcdf\ncmpi_put_att_uchar(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:1019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1019) · [pnetcdf.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1022)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_66a4a48c8069dba1).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_66a4a48c8069dba1).
 
 - [`document\netcdf\ncmpi_put_att_uint`](../../docs/core_catalog/bindings/document.lm2#L79149)
 
@@ -1227,11 +1212,11 @@
   document\netcdf\pnetcdf\ncmpi_put_att_uint(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:1034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1034)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_a8f51d4f55b153f7).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_a8f51d4f55b153f7).
 
 - [`document\netcdf\ncmpi_put_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L79095)
 
@@ -1241,11 +1226,11 @@
   document\netcdf\pnetcdf\ncmpi_put_att_ulonglong(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:1042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1042)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_cce02e20ad83951a).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_cce02e20ad83951a).
 
 - [`document\netcdf\ncmpi_put_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L78859)
 
@@ -1255,11 +1240,11 @@
   document\netcdf\pnetcdf\ncmpi_put_att_ushort(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1030)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_02bd2e9a24e21ea7).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_02bd2e9a24e21ea7).
 
 ### Имена, типы и изменение атрибутов
 
@@ -1272,9 +1257,9 @@
 
 - [`document\netcdf\NC_RO_del_att`](../../docs/core_catalog/bindings/document.lm2#L66495)
 
-  Not allowed for read-only access.
+  Запрещен доступ read-only.
 
-  **Результат:** ::NC_EPERM Not allowed.
+  **Результат:** ::NC_EPERM Не разрешено.
 
   **Форма вызова:**
 
@@ -1282,17 +1267,17 @@
   document\netcdf\netcdf\NC_RO_del_att(ncid := input_ncid; varid := input_varid; arg3 := input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dreadonly.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dreadonly.c#L30) · [netcdf_dispatch.h.in:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L173)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5e6c2d94647a7e11).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_5e6c2d94647a7e11).
 
 - [`document\netcdf\NC_RO_rename_att`](../../docs/core_catalog/bindings/document.lm2#L65885)
 
-  Not allowed for read-only access.
+  Запрещен доступ read-only.
 
-  **Результат:** ::NC_EPERM Not allowed.
+  **Результат:** ::NC_EPERM Не разрешено.
 
   **Форма вызова:**
 
@@ -1300,15 +1285,15 @@
   document\netcdf\netcdf\NC_RO_rename_att(ncid := input_ncid; varid := input_varid; name := input_name; newname := input_newname)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dreadonly.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dreadonly.c#L13) · [netcdf_dispatch.h.in:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L171)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4e6bf0e50a261b9a).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_4e6bf0e50a261b9a).
 
 - [`document\netcdf\cdl_hdr_inq_attr`](../../docs/core_catalog/bindings/document.lm2#L81794)
 
-  Returns the metadata of an attribute of a given attribute ID, specified by it ID 'attrid' of a given variable, specified by its ID, 'varid'. The returned metadata includes the attribute's name, external netCDF data type, number of elements, and a pointer to its contents in the external format, i.e. in Big-Endian. Note users should not alter the contents pointed by arguments 'name' and 'value'.
+  Возвращает метаданные атрибута заданного атрибута ID, указанного им ID 'attrid'  данной переменной, указанной его ID, 'varid'. . Возвращаемые метаданные включают имя атрибута, внешний datatype netCDF, количество элементов и pointer на его содержимое во внешнем format, т. е. в Big-Endian. Примечание. Пользователи не должны изменять содержимое, указанное argument 'name' и 'value'.
 
   **Форма вызова:**
 
@@ -1316,17 +1301,17 @@
   document\netcdf\pnetcdf\cdl_hdr_inq_attr(hid := input_hid; varid := input_varid; attrid := input_attrid; name := input_name; xtype := input_xtype; nelems := input_nelems; value := input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cdl_header_parser.c:885](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/cdl_header_parser.c#L885) · [pnetcdf.h.in:4603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L4603)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_1247483f74d200c0).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_1247483f74d200c0).
 
 - [`document\netcdf\nc_copy_att`](../../docs/core_catalog/bindings/document.lm2#L66584)
 
-  Copy an attribute from one open file to another.
+  Скопируйте атрибут из одного открытого файла в другой.
 
-  **Результат:** ::NC_NOERR No error.
+  **Результат:** ::NC_NOERR Нет ошибок.
 
   **Форма вызова:**
 
@@ -1334,25 +1319,25 @@
   document\netcdf\netcdf\nc_copy_att(ncid_in := input_ncid_in; varid_in := input_varid_in; name := input_name; ncid_out := input_ncid_out; varid_out := input_varid_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dcopy.c:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcopy.c#L565) · [netcdf.h:1135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1135)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_432dc4b2bdbb89f9).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_432dc4b2bdbb89f9).
 
 - [`document\netcdf\nc_del_att`](../../docs/core_catalog/bindings/document.lm2#L66523)
 
-  Delete an attribute.
+  Удалить атрибут.
 
-  **Результат:** ::NC_NOERR No error.
-  ::NC_EBADID Bad ncid.
-  ::NC_ENOTVAR Bad varid.
-  ::NC_EBADNAME Bad name.
-  ::NC_EINVAL Name not provided.
-  ::NC_EPERM File was opened read only.
-  ::NC_ENOTINDEFINE File is not in define mode.
-  ::NC_ENOTATT Attribute not found.
-  ::NC_EATTMETA Failure at HDF5 layer.
+  **Результат:** ::NC_NOERR Нет ошибок.
+  ::NC_EBADID Неверный NCID.
+  ::NC_ENOTVAR Неверный вариант.
+  ::NC_EBADNAME Плохое имя.
+  ::NC_EINVAL Имя не указано.
+  ::NC_EPERM Файл открыт read-only.
+  ::NC_ENOTINDEFINE Файл не находится в режиме определения.
+  ::NC_ENOTATT Атрибут не найден.
+  ::NC_EATTMETA Сбой на уровне HDF5.
 
   **Пример из документации:**
 
@@ -1377,25 +1362,25 @@
        if (status != NC_NOERR) handle_error(status);
   ```
 
-  Example included in the pinned source documentation; not executed here.
+  Пример из документации закреплённой версии исходников; здесь не запускался.
 
   Источник: [datt.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/datt.c#L122) · [netcdf.h:1141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1141)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8b2d1b01827551b1).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_8b2d1b01827551b1).
 
 - [`document\netcdf\nc_inq_att`](../../docs/core_catalog/bindings/document.lm2#L65960)
 
-  Begin _att
+  Начать _att
 
-  **Результат:** ::NC_NOERR no error.
-  ::NC_EBADID bad ncid.
-  ::NC_ENOTVAR bad varid.
-  ::NC_EBADGRPID bad group ID.
-  ::NC_EBADNAME bad name.
-  ::NC_ENOTATT attribute not found.
-  ::NC_ECHAR illegal conversion to or from NC_CHAR.
-  ::NC_ENOMEM out of memory.
-  ::NC_ERANGE range error when converting data.
+  **Результат:** ::NC_NOERR ошибки нет.
+  ::NC_EBADID некорректный ncid.
+  ::NC_ENOTVAR некорректный varid.
+  ::NC_EBADGRPID некорректный group ID.
+  ::NC_EBADNAME некорректное имя.
+  ::NC_ENOTATT attribute не найден.
+  ::NC_ECHAR недопустимое преобразование в NC_CHAR или из него.
+  ::NC_ENOMEM недостаточно memory.
+  ::NC_ERANGE выход за допустимый диапазон при преобразовании данных.
 
   **Пример из документации:**
 
@@ -1421,23 +1406,23 @@
        if (status != NC_NOERR) handle_error(status);
   ```
 
-  Example included in the pinned source documentation; not executed here.
+  Пример из документации закреплённой версии исходников; здесь не запускался.
 
   Источник: [dattinq.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattinq.c#L17) · [netcdf.h:1116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1116)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_134d1bc1992ff74a).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_134d1bc1992ff74a).
 
 - [`document\netcdf\nc_inq_attid`](../../docs/core_catalog/bindings/document.lm2#L66762)
 
-  nc_inq_attid_example Example
+  nc_inq_attid_example Пример
 
-  **Результат:** ::NC_NOERR no error.
-  ::NC_EBADID bad ncid.
-  ::NC_ENOTVAR bad varid.
-  ::NC_EBADGRPID bad group ID.
-  ::NC_EBADNAME bad name.
-  ::NC_ENOTATT attribute not found.
-  ::NC_ENOMEM out of memory.
+  **Результат:** ::NC_NOERR нет ошибок.
+  ::NC_EBADID плохой NCID.
+  ::NC_ENOTVAR плохой вариант.
+  ::NC_EBADGRPID неверная группа ID.
+  ::NC_EBADNAME неправильное имя.
+  ::Атрибут NC_ENOTATT не найден.
+  ::NC_ENOMEM недостаточно memory.
 
   **Пример из документации:**
 
@@ -1473,25 +1458,25 @@
            if (nc_close(ncid)) ERR;
   ```
 
-  Example included in the pinned source documentation; not executed here.
+  Пример из документации закреплённой версии исходников; здесь не запускался.
 
   Источник: [dattinq.c:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattinq.c#L95) · [netcdf.h:1123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1123)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_df6952c08ae1e43c).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_df6952c08ae1e43c).
 
 - [`document\netcdf\nc_inq_attlen`](../../docs/core_catalog/bindings/document.lm2#L66822)
 
-  nc_inq_attlen_example Example
+  nc_inq_attlen_example Пример
 
-  **Результат:** ::NC_NOERR no error.
-  ::NC_EBADID bad ncid.
-  ::NC_ENOTVAR bad varid.
-  ::NC_EBADGRPID bad group ID.
-  ::NC_EBADNAME bad name.
-  ::NC_ENOTATT attribute not found.
-  ::NC_ECHAR illegal conversion to or from NC_CHAR.
-  ::NC_ENOMEM out of memory.
-  ::NC_ERANGE range error when converting data.
+  **Результат:** ::NC_NOERR ошибки нет.
+  ::NC_EBADID некорректный ncid.
+  ::NC_ENOTVAR некорректный varid.
+  ::NC_EBADGRPID некорректный group ID.
+  ::NC_EBADNAME некорректное имя.
+  ::NC_ENOTATT attribute не найден.
+  ::NC_ECHAR недопустимое преобразование в NC_CHAR или из него.
+  ::NC_ENOMEM недостаточно memory.
+  ::NC_ERANGE выход за допустимый диапазон при преобразовании данных.
 
   **Пример из документации:**
 
@@ -1518,25 +1503,25 @@
 
   ```
 
-  Example included in the pinned source documentation; not executed here.
+  Пример из документации закреплённой версии исходников; здесь не запускался.
 
   Источник: [dattinq.c:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattinq.c#L366) · [netcdf.h:1129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1129)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_063563c6093871fa).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_063563c6093871fa).
 
 - [`document\netcdf\nc_inq_attname`](../../docs/core_catalog/bindings/document.lm2#L69715)
 
-  nc_inq_attname_example Example
+  nc_inq_attname_example Пример
 
-  **Результат:** ::NC_NOERR no error.
-  ::NC_EBADID bad ncid.
-  ::NC_ENOTVAR bad varid.
-  ::NC_EBADGRPID bad group ID.
-  ::NC_EBADNAME bad name.
-  ::NC_ENOTATT attribute not found.
-  ::NC_ECHAR illegal conversion to or from NC_CHAR.
-  ::NC_ENOMEM out of memory.
-  ::NC_ERANGE range error when converting data.
+  **Результат:** ::NC_NOERR ошибки нет.
+  ::NC_EBADID некорректный ncid.
+  ::NC_ENOTVAR некорректный varid.
+  ::NC_EBADGRPID некорректный group ID.
+  ::NC_EBADNAME некорректное имя.
+  ::NC_ENOTATT attribute не найден.
+  ::NC_ECHAR недопустимое преобразование в NC_CHAR или из него.
+  ::NC_ENOMEM недостаточно memory.
+  ::NC_ERANGE выход за допустимый диапазон при преобразовании данных.
 
   **Пример из документации:**
 
@@ -1585,25 +1570,25 @@
 
   ```
 
-  Example included in the pinned source documentation; not executed here.
+  Пример из документации закреплённой версии исходников; здесь не запускался.
 
   Источник: [dattinq.c:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattinq.c#L172) · [netcdf.h:1132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1132)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9f7f07c4ca4727eb).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_9f7f07c4ca4727eb).
 
 - [`document\netcdf\nc_inq_atttype`](../../docs/core_catalog/bindings/document.lm2#L66664)
 
-  nc_inq_atttype_example Example
+  nc_inq_atttype_example Пример
 
-  **Результат:** ::NC_NOERR no error.
-  ::NC_EBADID bad ncid.
-  ::NC_ENOTVAR bad varid.
-  ::NC_EBADGRPID bad group ID.
-  ::NC_EBADNAME bad name.
-  ::NC_ENOTATT attribute not found.
-  ::NC_ECHAR illegal conversion to or from NC_CHAR.
-  ::NC_ENOMEM out of memory.
-  ::NC_ERANGE range error when converting data.
+  **Результат:** ::NC_NOERR ошибки нет.
+  ::NC_EBADID некорректный ncid.
+  ::NC_ENOTVAR некорректный varid.
+  ::NC_EBADGRPID некорректный group ID.
+  ::NC_EBADNAME некорректное имя.
+  ::NC_ENOTATT attribute не найден.
+  ::NC_ECHAR недопустимое преобразование в NC_CHAR или из него.
+  ::NC_ENOMEM недостаточно memory.
+  ::NC_ERANGE выход за допустимый диапазон при преобразовании данных.
 
   **Пример из документации:**
 
@@ -1622,28 +1607,28 @@
 
   ```
 
-  Example included in the pinned source documentation; not executed here.
+  Пример из документации закреплённой версии исходников; здесь не запускался.
 
   Источник: [dattinq.c:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattinq.c#L309) · [netcdf.h:1126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1126)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d1e231228cbede5c).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_d1e231228cbede5c).
 
 - [`document\netcdf\nc_rename_att`](../../docs/core_catalog/bindings/document.lm2#L65901)
 
-  Rename an attribute.
+  Переименуйте атрибут.
 
-  **Результат:** ::NC_NOERR No error.
-  ::NC_EBADID Bad ncid.
-  ::NC_ENOTVAR Bad varid.
-  ::NC_EBADNAME Bad name.
-  ::NC_EMAXNAME New name too long.
-  ::NC_EINVAL Name or new name not provided.
-  ::NC_ENAMEINUSE Name already in use.
-  ::NC_EPERM File was opened read only.
-  ::NC_ENOTINDEFINE File is not in define mode.
-  ::NC_ENOTATT Attribute not found.
-  ::NC_EHDFERR Failure at HDF5 layer.
-  ::NC_ENOMEM Out of memory.
+  **Результат:** ::NC_NOERR — ошибок нет.
+  ::NC_EBADID — неверный ncid.
+  ::NC_ENOTVAR — неверный varid.
+  ::NC_EBADNAME — недопустимое имя.
+  ::NC_EMAXNAME — новое имя слишком длинное.
+  ::NC_EINVAL — имя или новое имя не указано.
+  ::NC_ENAMEINUSE — имя уже используется.
+  ::NC_EPERM — файл был открыт read-only.
+  ::NC_ENOTINDEFINE — файл не находится в режиме определения.
+  ::NC_ENOTATT — атрибут не найден.
+  ::NC_EHDFERR — ошибка на уровне HDF5.
+  ::NC_ENOMEM — недостаточно memory.
 
   **Пример из документации:**
 
@@ -1664,15 +1649,15 @@
        if (status != NC_NOERR) handle_error(status);
   ```
 
-  Example included in the pinned source documentation; not executed here.
+  Пример из документации закреплённой версии исходников; здесь не запускался.
 
   Источник: [datt.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/datt.c#L56) · [netcdf.h:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1138)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_dafab09c9d2a89fb).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_dafab09c9d2a89fb).
 
 - [`document\netcdf\ncattcopy`](../../docs/core_catalog/bindings/document.lm2#L66594)
 
-  **Результат:** 0 for success or -1 for failure.
+  **Результат:** 0 для успеха или -1 для неудачи.
 
   **Форма вызова:**
 
@@ -1680,15 +1665,15 @@
   document\netcdf\netcdf\ncattcopy(ncid_in := input_ncid_in; varid_in := input_varid_in; name := input_name; ncid_out := input_ncid_out; varid_out := input_varid_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dv2i.c:1495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L1495) · [netcdf.h:2091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2091)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8e9783c87486e1a2).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_8e9783c87486e1a2).
 
 - [`document\netcdf\ncattdel`](../../docs/core_catalog/bindings/document.lm2#L66542)
 
-  **Результат:** 1 for success or -1 for failure.
+  **Результат:** 1 для успеха или -1 для неудачи.
 
   **Форма вызова:**
 
@@ -1696,15 +1681,15 @@
   document\netcdf\netcdf\ncattdel(ncid := input_ncid; varid := input_varid; name := input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dv2i.c:1590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L1590) · [netcdf.h:2101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2101)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9d2a5e2658d08006).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_9d2a5e2658d08006).
 
 - [`document\netcdf\ncattget`](../../docs/core_catalog/bindings/document.lm2#L66623)
 
-  **Результат:** 1 for success or -1 for failure.
+  **Результат:** 1 для успеха или -1 для неудачи.
 
   **Форма вызова:**
 
@@ -1712,16 +1697,15 @@
   document\netcdf\netcdf\ncattget(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dv2i.c:1464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L1464) · [netcdf.h:2088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2088)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b57e992ea353a4f4).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_b57e992ea353a4f4).
 
 - [`document\netcdf\ncattinq`](../../docs/core_catalog/bindings/document.lm2#L66333)
 
-  **Результат:** 1 for success or -1 for failure. (That's a delightful
-  artifact of a by-gone era of C programming, isn't it?)
+  **Результат:** 1 для успеха или -1 для неудачи. (Это восхитительный артефакт ушедшей эпохи программирования на C, не так ли?)
 
   **Форма вызова:**
 
@@ -1729,15 +1713,15 @@
   document\netcdf\netcdf\ncattinq(ncid := input_ncid; varid := input_varid; name := input_name; xtypep := input_xtypep; lenp := input_lenp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dv2i.c:1423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L1423) · [netcdf.h:2085](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2085)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_39f60bce86f569df).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_39f60bce86f569df).
 
 - [`document\netcdf\ncattname`](../../docs/core_catalog/bindings/document.lm2#L69724)
 
-  **Результат:** attnum for success or -1 for failure.
+  **Результат:** attnum в случае успеха или -1 в случае неудачи.
 
   **Форма вызова:**
 
@@ -1745,15 +1729,15 @@
   document\netcdf\netcdf\ncattname(ncid := input_ncid; varid := input_varid; attnum := input_attnum; name := input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dv2i.c:1528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L1528) · [netcdf.h:2095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2095)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7197bf271aee6b6a).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_7197bf271aee6b6a).
 
 - [`document\netcdf\ncattput`](../../docs/core_catalog/bindings/document.lm2#L66396)
 
-  **Результат:** dimid or -1 for failure.
+  **Результат:** dimid или -1 в случае сбоя.
 
   **Форма вызова:**
 
@@ -1761,15 +1745,15 @@
   document\netcdf\netcdf\ncattput(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dv2i.c:1388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L1388) · [netcdf.h:2081](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2081)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_33cbc6002fe23da1).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_33cbc6002fe23da1).
 
 - [`document\netcdf\ncattrename`](../../docs/core_catalog/bindings/document.lm2#L65910)
 
-  **Результат:** 1 for success or -1 for failure.
+  **Результат:** 1 для успеха или -1 для неудачи.
 
   **Форма вызова:**
 
@@ -1777,11 +1761,11 @@
   document\netcdf\netcdf\ncattrename(ncid := input_ncid; varid := input_varid; name := input_name; newname := input_newname)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [dv2i.c:1559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L1559) · [netcdf.h:2098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2098)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_2aabf8533281692c).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_2aabf8533281692c).
 
 - [`document\netcdf\ncmpi_buffer_attach`](../../docs/core_catalog/bindings/document.lm2#L72780)
 
@@ -1791,15 +1775,15 @@
   document\netcdf\pnetcdf\ncmpi_buffer_attach(ncid := input_ncid; bufsize := input_bufsize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:2359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L2359)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_d44df06b0844984f).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_d44df06b0844984f).
 
 - [`document\netcdf\ncmpi_copy_att`](../../docs/core_catalog/bindings/document.lm2#L79285)
 
-  This is a collective subroutine. ncid_out must be in define mode. If varid_in's attribute name has already existed in varid_out, it means to overwrite the attribute in varid_out. In this case, if the space used by varid_in's attribute is larger than varid_out's, then this API must be called when the file is in define mode.
+  Это коллективная подпрограмма. ncid_out должен находиться в режиме определения. Если имя атрибута varid_in уже существовало в varid_out, это означает перезапись атрибута в varid_out. В этом случае, если пространство, используемое атрибутом varid_in, больше, чем пространство varid_out, то этот API должен вызываться, когда файл находится в режиме определения.
 
   **Форма вызова:**
 
@@ -1807,15 +1791,15 @@
   document\netcdf\pnetcdf\ncmpi_copy_att(ncid_in := input_ncid_in; varid_in := input_varid_in; name := input_name; ncid_out := input_ncid_out; varid_out := input_varid_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [attribute.c:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/attribute.c#L121) · [pnetcdf.h.in:953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L953)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_4dc5cedf13904416).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_4dc5cedf13904416).
 
 - [`document\netcdf\ncmpi_del_att`](../../docs/core_catalog/bindings/document.lm2#L79237)
 
-  This is a collective subroutine. This API must be called in define mode.
+  Это коллективная подпрограмма. Этот API должен вызываться в режиме определения.
 
   **Форма вызова:**
 
@@ -1823,15 +1807,15 @@
   document\netcdf\pnetcdf\ncmpi_del_att(ncid := input_ncid; varid := input_varid; name := input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [attribute.c:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/attribute.c#L359) · [pnetcdf.h.in:960](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L960)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_c4182c5ff9cd4987).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_c4182c5ff9cd4987).
 
 - [`document\netcdf\ncmpi_inq_att`](../../docs/core_catalog/bindings/document.lm2#L79019)
 
-  Begin _att
+  Начать _att
 
   **Форма вызова:**
 
@@ -1839,15 +1823,15 @@
   document\netcdf\pnetcdf\ncmpi_inq_att(ncid := input_ncid; varid := input_varid; name := input_name; xtypep := input_xtypep; lenp := input_lenp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:934](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L934) · [pnetcdf.h.in:937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L937)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_bf81029f20c0b446).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_bf81029f20c0b446).
 
 - [`document\netcdf\ncmpi_inq_attid`](../../docs/core_catalog/bindings/document.lm2#L79430)
 
-  This is an independent subroutine.
+  Это независимая подпрограмма.
 
   **Форма вызова:**
 
@@ -1855,11 +1839,11 @@
   document\netcdf\pnetcdf\ncmpi_inq_attid(ncid := input_ncid; varid := input_varid; name := input_name; idp := input_idp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [attribute.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/attribute.c#L71) · [pnetcdf.h.in:941](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L941)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_5b393f524c68bdf7).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_5b393f524c68bdf7).
 
 - [`document\netcdf\ncmpi_inq_attlen`](../../docs/core_catalog/bindings/document.lm2#L79317)
 
@@ -1869,11 +1853,11 @@
   document\netcdf\pnetcdf\ncmpi_inq_attlen(ncid := input_ncid; varid := input_varid; name := input_name; lenp := input_lenp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:947](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L947)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_9c1ea272f2a3f1ec).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_9c1ea272f2a3f1ec).
 
 - [`document\netcdf\ncmpi_inq_attname`](../../docs/core_catalog/bindings/document.lm2#L81768)
 
@@ -1883,11 +1867,11 @@
   document\netcdf\pnetcdf\ncmpi_inq_attname(ncid := input_ncid; varid := input_varid; attnum := input_attnum; name := input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L950)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_597e9806f1e1c288).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_597e9806f1e1c288).
 
 - [`document\netcdf\ncmpi_inq_atttype`](../../docs/core_catalog/bindings/document.lm2#L79349)
 
@@ -1897,15 +1881,15 @@
   document\netcdf\pnetcdf\ncmpi_inq_atttype(ncid := input_ncid; varid := input_varid; name := input_name; xtypep := input_xtypep)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [pnetcdf.h.in:944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L944)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_4d005fc3566de7cf).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_4d005fc3566de7cf).
 
 - [`document\netcdf\ncmpi_rename_att`](../../docs/core_catalog/bindings/document.lm2#L78980)
 
-  This is a collective subroutine. If the new name is longer than the old name, this API must be called in define mode.
+  Это коллективная подпрограмма. Если новое имя длиннее старого, этот API должен быть вызван в режиме определения.
 
   **Форма вызова:**
 
@@ -1913,10 +1897,10 @@
   document\netcdf\pnetcdf\ncmpi_rename_att(ncid := input_ncid; varid := input_varid; name := input_name; newname := input_newname)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [attribute.c:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/attribute.c#L234) · [pnetcdf.h.in:957](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L957)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_4e68fc05ebf35908).
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_4e68fc05ebf35908).
 
 [Все группы операторов](../operators.ru.md) · [Многомерные научные данные](document-netcdf.ru.md)

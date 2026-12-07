@@ -35,17 +35,17 @@
   db\sql\postgresql_libpq\PQtransactionStatus(conn := input_conn)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [libpq-fe.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L408)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_aaca8b2eac1f832c).
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_aaca8b2eac1f832c).
 
 - [`db\sql\dbd_transaction_end`](../../docs/core_catalog/bindings/db.lm2#L17879)
 
-  apr_dbd_transaction_end: end a transaction (commit on success, rollback on error). May be a no-op.
+  apr_dbd_transaction_end: завершить транзакцию (фиксация в случае успеха, откат в случае ошибки). Может быть, нет операции.
 
-  **Результат:** 0 for success or error code
+  **Результат:** 0 для кода успеха или ошибки.
 
   **Форма вызова:**
 
@@ -53,17 +53,17 @@
   db\sql\apr_util\dbd_transaction_end(driver := input_driver; pool := input_pool; trans := input_trans)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_dbd.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L226) · [apr_dbd.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L235)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_7db1e1860bf07ebe).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_7db1e1860bf07ebe).
 
 - [`db\sql\dbd_transaction_mode_get`](../../docs/core_catalog/bindings/db.lm2#L17703)
 
-  apr_dbd_transaction_mode_get: get the mode of transaction
+  apr_dbd_transaction_mode_get: получить режим транзакции
 
-  **Результат:** mode of transaction
+  **Результат:** способ транзакции
 
   **Форма вызова:**
 
@@ -71,17 +71,17 @@
   db\sql\apr_util\dbd_transaction_mode_get(driver := input_driver; trans := input_trans)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_dbd.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L243) · [apr_dbd.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L249)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_0de1514c4ba9fff3).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_0de1514c4ba9fff3).
 
 - [`db\sql\dbd_transaction_mode_set`](../../docs/core_catalog/bindings/db.lm2#L17640)
 
-  apr_dbd_transaction_mode_set: set the mode of transaction
+  apr_dbd_transaction_mode_set: установить режим транзакции
 
-  **Результат:** the mode of transaction in force after the call
+  **Результат:** режим транзакции, действующий после звонка
 
   **Форма вызова:**
 
@@ -89,17 +89,17 @@
   db\sql\apr_util\dbd_transaction_mode_set(driver := input_driver; trans := input_trans; mode := input_mode)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_dbd.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L252) · [apr_dbd.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L259)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3f9f461b6f2e2de6).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_3f9f461b6f2e2de6).
 
 - [`db\sql\dbd_transaction_start`](../../docs/core_catalog/bindings/db.lm2#L17934)
 
-  apr_dbd_transaction_start: start a transaction. May be a no-op.
+  apr_dbd_transaction_start: начать транзакцию. Может быть, нет операции.
 
-  **Результат:** 0 for success or error code
+  **Результат:** 0 для кода успеха или ошибки.
 
   **Форма вызова:**
 
@@ -107,15 +107,15 @@
   db\sql\apr_util\dbd_transaction_start(driver := input_driver; pool := input_pool; handle := input_handle; trans := input_trans)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [apr_dbd.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L207) · [apr_dbd.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L221)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_737c2c23dc136946).
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_737c2c23dc136946).
 
 - [`db\sql\commit_hook`](../../docs/core_catalog/bindings/db.lm2#L21393)
 
-  * CAPI3REF: Commit And Rollback Notification Callbacks * METHOD: sqlite3 * * ^The sqlite3_commit_hook() interface registers a callback * function to be invoked whenever a transaction is [COMMIT | committed]. * ^Any callback set by a previous call to sqlite3_commit_hook() * for the same database connection is overridden. * ^The sqlite3_rollback_hook() interface registers a callback * function to be invoked whenever a transaction is [ROLLBACK | rolled back]. * ^Any callback set by a previous call to sqlite3_rollback_hook() * for the same database connection is overridden. * ^The pArg argument is passed through to the callback. * ^If the callback on a commit hook function returns non-zero, * then the commit is converted into a rollback. * * ^The sqlite3_commit_hook(D,C,P) and sqlite3_rollback_hook(D,C,P) functions * return the P argument from the previous call of the same function * on the same [database connection] D, or NULL for * the first call for each function on D. * * The commit and rollback hook callbacks are not reentrant. * The callback implementation must not do anything that will modify * the database connection that invoked the callback. Any actions * to modify the database connection must be deferred until after the * completion of the [sqlite3_step()] call that triggered the commit * or rollback hook in the first place. * Note that running any other SQL statements, including SELECT statements, * or merely calling [sqlite3_prepare_v2()] and [sqlite3_step()] will modify * the database connections for the meaning of "modify" in this paragraph. * * ^Registering a NULL function disables the callback. * * ^When the commit hook callback routine returns zero, the [COMMIT] * operation is allowed to continue normally. ^If the commit hook * returns non-zero, then the [COMMIT] is converted into a [ROLLBACK]. * ^The rollback hook is invoked on a rollback that results from a commit * hook returning non-zero, just as it would be with any other rollback. * * ^For the purposes of this API, a transaction is said to have been * rolled back if an explicit "ROLLBACK" statement is executed, or * an error or constraint causes an implicit rollback to occur. * ^The rollback callback is not invoked if a transaction is * automatically rolled back because the database connection is closed. * * See also the [sqlite3_update_hook()] interface.
+  * CAPI3REF: callback уведомлений о фиксации и откате * METHOD: sqlite3 * * ^Интерфейс sqlite3_commit_hook() регистрирует callback *, которая будет вызываться всякий раз, когда транзакция [COMMIT | совершено]. * ^Любой callback, установленный предыдущим вызовом sqlite3_commit_hook() * для того же соединения с базой данных, переопределяется. * ^Интерфейс sqlite3_rollback_hook() регистрирует callback, * которая будет вызываться всякий раз, когда транзакция [ROLLBACK | откатился назад]. * ^Любой callback, установленный предыдущим вызовом sqlite3_rollback_hook() * для того же соединения с базой данных, переопределяется. * ^argument pArg передается callback. * ^Если callback function фиксации фиксации возвращает ненулевое значение, * тогда фиксация преобразуется в откат. * * ^function sqlite3_commit_hook(D,C,P) и sqlite3_rollback_hook(D,C,P) * возвращают argument P из предыдущего вызова той же function * в том же [подключении к базе данных] D, или NULL для * первого вызова каждой function в D. * * callback фиксации и отката не являются реентерабельными. * Реализация callback не должна делать ничего, что могло бы изменить * соединение с базой данных, вызвавшее callback. Любые действия * по изменению соединения с базой данных должны быть отложены до тех пор, пока * не завершится вызов [sqlite3_step()], который в первую очередь инициировал фиксацию * или откат. * Обратите внимание, что выполнение любых других операторов SQL, включая операторы SELECT, * или простой вызов [sqlite3_prepare_v2()] и [sqlite3_step()] изменит * соединения с базой данных по смыслу "modify" в этом параграфе. * * ^Регистрация function NULL отключает callback. * * ^Когда процедура callback перехватчика фиксации возвращает ноль, операция [COMMIT] * может продолжаться в обычном режиме. ^Если хук фиксации * возвращает ненулевое значение, то [COMMIT] преобразуется в [ROLLBACK]. * ^Хук отката вызывается при откате, который является результатом * хука фиксации, возвращающего ненулевое значение, как и при любом другом откате. * * ^Для целей настоящего API считается, что транзакция была * откатана, если выполняется явный оператор "ROLLBACK" или * ошибка или ограничение вызывают неявный откат. * ^callback отката не вызывается, если транзакция * автоматически откатывается из-за закрытия соединения с базой данных. * * См. также интерфейс [sqlite3_update_hook()].
 
   **Форма вызова:**
 
@@ -123,15 +123,15 @@
   db\sql\sqlite3\commit_hook(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.h:7164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7164) · [sqlite3.h:7211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7211)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_18b9c5930973fb5a).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_18b9c5930973fb5a).
 
 - [`db\sql\get_autocommit`](../../docs/core_catalog/bindings/db.lm2#L24624)
 
-  * CAPI3REF: Test For Auto-Commit Mode * KEYWORDS: {autocommit mode} * METHOD: sqlite3 * * ^The sqlite3_get_autocommit() interface returns non-zero or * zero if the given database connection is or is not in autocommit mode, * respectively. ^Autocommit mode is on by default. * ^Autocommit mode is disabled by a [BEGIN] statement. * ^Autocommit mode is re-enabled by a [COMMIT] or [ROLLBACK]. * * If certain kinds of errors occur on a statement within a multi-statement * transaction (errors including [SQLITE_FULL], [SQLITE_IOERR], * [SQLITE_NOMEM], [SQLITE_BUSY], and [SQLITE_INTERRUPT]) then the * transaction might be rolled back automatically. The only way to * find out whether SQLite automatically rolled back the transaction after * an error is to use this function. * * If another thread changes the autocommit status of the database * connection while this routine is running, then the return value * is undefined.
+  * CAPI3REF: проверка режима автоматической фиксации * KEYWORDS: {режим автоматической фиксации} * METHOD: sqlite3 * * ^Интерфейс sqlite3_get_autocommit() возвращает ненулевое значение или * ноль, если данное соединение с базой данных находится или не находится в режиме автоматической фиксации * соответственно. ^Режим автофиксации включен по умолчанию. * ^Режим автофиксации отключается оператором [BEGIN]. * ^Режим автофиксации повторно включается с помощью [COMMIT] или [ROLLBACK]. * * Если в операторе в транзакции, состоящей из нескольких операторов, * возникают определенные виды ошибок (ошибки, включая [SQLITE_FULL], [SQLITE_IOERR], * [SQLITE_NOMEM], [SQLITE_BUSY],  и [SQLITE_INTERRUPT]), * транзакция может быть автоматически отменена. Единственный способ * узнать, автоматически ли SQLite откатил транзакцию после * ошибки, — это использовать эту function. * * Если другой thread изменит статус автофиксации соединения с базой данных * во время работы этой процедуры, то return value * будет неопределенным.
 
   **Форма вызова:**
 
@@ -139,11 +139,11 @@
   db\sql\sqlite3\get_autocommit(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:192348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192348) · [sqlite3.h:6996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6996)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_1c39635259c472c1).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_1c39635259c472c1).
 
 - [`db\sql\rollback_hook`](../../docs/core_catalog/bindings/db.lm2#L22343)
 
@@ -153,11 +153,11 @@
   db\sql\sqlite3\rollback_hook(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.h:7212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7212)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8541dc0d6cda2251).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_8541dc0d6cda2251).
 
 ### Резервное копирование
 
@@ -167,7 +167,7 @@
 
 - [`db\sql\backup_finish`](../../docs/core_catalog/bindings/db.lm2#L24748)
 
-  * Release all resources associated with an sqlite3_backup* handle.
+  * Освободите все ресурсы, связанные с handle sqlite3_backup*.
 
   **Форма вызова:**
 
@@ -175,15 +175,15 @@
   db\sql\sqlite3\backup_finish(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:84983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L84983) · [sqlite3.h:9843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9843)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_848f9f2442847981).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_848f9f2442847981).
 
 - [`db\sql\backup_init`](../../docs/core_catalog/bindings/db.lm2#L22122)
 
-  * CAPI3REF: Online Backup API. * * The backup API copies the content of one database into another. * It is useful either for creating backups of databases or * for copying in-memory databases to or from persistent files. * * See Also: [Using the SQLite Online Backup API] * * ^SQLite holds a write transaction open on the destination database file * for the duration of the backup operation. * ^The source database is read-locked only while it is being read; * it is not locked continuously for the entire backup operation. * ^Thus, the backup may be performed on a live source database without * preventing other database connections from * reading or writing to the source database while the backup is underway. * * ^(To perform a backup operation: * <ol> * <li> sqlite3_backup_init() is called once to initialize the * backup, * <li> sqlite3_backup_step() is called one or more times to transfer * the data between the two databases, and finally * <li> sqlite3_backup_finish() is called to release all resources * associated with the backup operation. * </ol>)^ * There should be exactly one call to sqlite3_backup_finish() for each * successful call to sqlite3_backup_init(). * * [[sqlite3_backup_init()]] sqlite3_backup_init() * * ^The D and N arguments to sqlite3_backup_init(D,N,S,M) are the * [database connection] associated with the destination database * and the database name, respectively. * ^The database name is "main" for the main database, "temp" for the * temporary database, or the name specified after the AS keyword in * an [ATTACH] statement for an attached database. * ^The S and M arguments passed to * sqlite3_backup_init(D,N,S,M) identify the [database connection] * and database name of the source database, respectively. * ^The source and destination [database connections] (parameters S and D) * must be different or else sqlite3_backup_init(D,N,S,M) will fail with * an error. * * ^A call to sqlite3_backup_init() will fail, returning NULL, if * there is already a read or read-write transaction open on the * destination database. * * ^If an error occurs within sqlite3_backup_init(D,N,S,M), then NULL is * returned and an error code and error message are stored in the * destination [database connection] D. * ^The error code and message for the failed call to sqlite3_backup_init() * can be retrieved using the [sqlite3_errcode()], [sqlite3_errmsg()], and/or * [sqlite3_errmsg16()] functions. * ^A successful call to sqlite3_backup_init() returns a pointer to an * [sqlite3_backup] object. * ^The [sqlite3_backup] object may be used with the sqlite3_backup_step() and * sqlite3_backup_finish() functions to perform the specified backup * operation. * * [[sqlite3_backup_step()]] sqlite3_backup_step() * * ^Function sqlite3_backup_step(B,N) will copy up to N pages between * the source and destination databases specified by [sqlite3_backup] object B. * ^If N is negative, all remaining source pages are copied. * ^If sqlite3_backup_step(B,N) successfully copies N pages and there * are still more pages to be copied, then the function returns [SQLITE_OK]. * ^If sqlite3_backup_step(B,N) successfully finishes copying all pages * from source to destination, then it returns [SQLITE_DONE]. * ^If an error occurs while running sqlite3_backup_step(B,N), * then an [error code] is returned. ^As well as [SQLITE_OK] and * [SQLITE_DONE], a call to sqlite3_backup_step() may return [SQLITE_READONLY], * [SQLITE_NOMEM], [SQLITE_BUSY], [SQLITE_LOCKED], or an * [SQLITE_IOERR_ACCESS | SQLITE_IOERR_XXX] extended error code. * * ^(The sqlite3_backup_step() might return [SQLITE_READONLY] if * <ol> * <li> the destination database was opened read-only, or * <li> the destination database is using write-ahead-log journaling * and the destination and source page sizes differ, or * <li> the destination database is an in-memory database and the * destination and source page sizes differ. * </ol>)^ * * ^If sqlite3_backup_step() cannot obtain a required file-system lock, then * the [sqlite3_busy_handler | busy-handler function] * is invoked (if one is specified). ^If the * busy-handler returns non-zero before the lock is available, then * [SQLITE_BUSY] is returned to the caller. ^In this case the call to * sqlite3_backup_step() can be retried later. ^If the source * [database connection] * is being used to write to the source database when sqlite3_backup_step() * is called, then [SQLITE_LOCKED] is returned immediately. ^Again, in this * case the call to sqlite3_backup_step() can be retried later on. ^(If * [SQLITE_IOERR_ACCESS | SQLITE_IOERR_XXX], [SQLITE_NOMEM], or * [SQLITE_READONLY] is returned, then * there is no point in retrying the call to sqlite3_backup_step(). These * errors are considered fatal.)^ The application must accept * that the backup operation has failed and pass the backup operation handle * to the sqlite3_backup_finish() to release associated resources. * * ^The first call to sqlite3_backup_step() obtains an exclusive lock * on the destination file. ^The exclusive lock is not released until either * sqlite3_backup_finish() is called or the backup operation is complete * and sqlite3_backup_step() returns [SQLITE_DONE]. ^Every call to * sqlite3_backup_step() obtains a [shared lock] on the source database that * lasts for the duration of the sqlite3_backup_step() call. * ^Because the source database is not locked between calls to * sqlite3_backup_step(), the source database may be modified mid-way * through the backup process. ^If the source database is modified by an * external process or via a database connection other than the one being * used by the backup operation, then the backup will be automatically * restarted by the next call to sqlite3_backup_step(). ^If the source * database is modified by using the same database connection as is used * by the backup operation, then the backup database is automatically * updated at the same time. * * [[sqlite3_backup_finish()]] sqlite3_backup_finish() * * When sqlite3_backup_step() has returned [SQLITE_DONE], or when the * application wishes to abandon the backup operation, the application * should destroy the [sqlite3_backup] by passing it to sqlite3_backup_finish(). * ^The sqlite3_backup_finish() interfaces releases all * resources associated with the [sqlite3_backup] object. * ^If sqlite3_backup_step() has not yet returned [SQLITE_DONE], then any * active write-transaction on the destination database is rolled back. * The [sqlite3_backup] object is invalid * and may not be used following a call to sqlite3_backup_finish(). * * ^The value returned by sqlite3_backup_finish is [SQLITE_OK] if no * sqlite3_backup_step() errors occurred, regardless of whether or not * sqlite3_backup_step() completed. * ^If an out-of-memory condition or IO error occurred during any prior * sqlite3_backup_step() call on the same [sqlite3_backup] object, then * sqlite3_backup_finish() returns the corresponding [error code]. * * ^A return of [SQLITE_BUSY] or [SQLITE_LOCKED] from sqlite3_backup_step() * is not a permanent error and does not affect the return value of * sqlite3_backup_finish(). * * [[sqlite3_backup_remaining()]] [[sqlite3_backup_pagecount()]] * sqlite3_backup_remaining() and sqlite3_backup_pagecount() * * ^The sqlite3_backup_remaining() routine returns the number of pages still * to be backed up at the conclusion of the most recent sqlite3_backup_step(). * ^The sqlite3_backup_pagecount() routine returns the total number of pages * in the source database at the conclusion of the most recent * sqlite3_backup_step(). * ^(The values returned by these functions are only updated by * sqlite3_backup_step(). If the source database is modified in a way that * changes the size of the source database or the number of pages remaining, * those changes are not reflected in the output of sqlite3_backup_pagecount() * and sqlite3_backup_remaining() until after the next * sqlite3_backup_step().)^ * * Concurrent Usage of Database Handles * * ^The source [database connection] may be used by the application for other * purposes while a backup operation is underway or being initialized. * ^If SQLite is compiled and configured to support threadsafe database * connections, then the source database connection may be used concurrently * from within other threads. * * However, the application must guarantee that the destination * [database connection] is not passed to any other API (by any thread) after * sqlite3_backup_init() is called and before the corresponding call to * sqlite3_backup_finish(). SQLite does not currently check to see * if the application incorrectly accesses the destination [database connection] * and so no error code is reported, but the operations may malfunction * nevertheless. Use of the destination database connection while a * backup is in progress might also cause a mutex deadlock. * * If running in [shared cache mode], the application must * guarantee that the shared cache used by the destination database * is not accessed while the backup is running. In practice this means * that the application must guarantee that the disk file being * backed up to is not accessed by any connection within the process, * not just the specific connection that was passed to sqlite3_backup_init(). * * The [sqlite3_backup] object itself is partially threadsafe. Multiple * threads may safely make multiple concurrent calls to sqlite3_backup_step(). * However, the sqlite3_backup_remaining() and sqlite3_backup_pagecount() * APIs are not strictly speaking threadsafe. If they are invoked at the * same time as another thread is invoking sqlite3_backup_step() it is * possible that they return invalid values. * * Alternatives To Using The Backup API * * Other techniques for safely creating a consistent backup of an SQLite * database include: * * <ul> * <li> The [VACUUM INTO] command. * <li> The [sqlite3_rsync] utility program. * </ul>
+  * CAPI3REF: онлайн-резервное копирование API. * * Резервная копия API копирует содержимое одной базы данных в другую. * Это полезно либо для создания резервных копий баз данных, либо для * копирования баз данных в memory в постоянные файлы или из них. * * См. также: [Использование SQLite Online Backup API] * * ^SQLite сохраняет открытой транзакцию записи в целевом файле базы данных * на время операции резервного копирования. * ^Исходная база данных заблокирована для чтения только во время чтения; * он не заблокирован постоянно на протяжении всей операции резервного копирования. * ^Таким образом, резервное копирование может выполняться для активной исходной базы данных, * не препятствуя другим соединениям с базой данных * читать или записывать в исходную базу данных во время резервного копирования. * * ^(Для выполнения операции резервного копирования: * <ol> * <li> sqlite3_backup_init()  вызывается один раз для инициализации * резервной копии, * <li> sqlite3_backup_step()  вызывается один или несколько раз для передачи * данных между двумя базами данных и, наконец, * <li> sqlite3_backup_finish()  вызывается для освобождения всех ресурсов, * связанных с операцией резервного копирования. * </ol>)^ * Каждому успешному вызову sqlite3_backup_init() должен соответствовать ровно один вызов sqlite3_backup_finish(). * * [[sqlite3_backup_init()]] sqlite3_backup_init() * * ^Arguments D и N в sqlite3_backup_init(D,N,S,M) задают соответственно * [database connection] целевой database * и её имя. * ^Имя database — "main" для основной database, "temp" для * временной database или имя, указанное после keyword AS в * statement [ATTACH] для присоединённой database. * ^argument S и M, передаваемые в * sqlite3_backup_init(D,N,S,M), идентифицируют [соединение с базой данных] * и имя базы данных-источника соответственно. * ^Источник и пункт назначения [подключения к базе данных] (parameter S и D) * должны быть разными, иначе sqlite3_backup_init(D,N,S,M) завершится с * ошибкой. * * ^Вызов sqlite3_backup_init() завершится неудачей и вернет NULL, если * уже открыта транзакция чтения или чтения-записи в * целевой базе данных. * * ^Если ошибка возникает внутри sqlite3_backup_init(D,N,S,M), то NULL * возвращается, а error code и сообщение об ошибке сохраняются в * месте назначения [соединение с базой данных] D. * ^error code и сообщение о неудачном вызове sqlite3_backup_init() * можно получить с помощью [sqlite3_errcode()], [sqlite3_errmsg()], and/или * function [sqlite3_errmsg16()]. * ^Успешный вызов sqlite3_backup_init() возвращает pointer на object * [sqlite3_backup]. * ^object [sqlite3_backup] может использоваться с function sqlite3_backup_step() и * sqlite3_backup_finish() для выполнения указанной * операции резервного копирования. * * [[sqlite3_backup_step()]] sqlite3_backup_step() * * ^function sqlite3_backup_step(B,N) скопирует до N страниц между * исходной и целевой базами данных, указанными в [sqlite3_backup] object B. * ^Если N отрицательно, копируются все оставшиеся исходные страницы. * ^Если sqlite3_backup_step(B,N) успешно копирует N страниц и осталось * еще скопировать страницы, то function возвращает [SQLITE_OK]. * ^Если sqlite3_backup_step(B,N) успешно завершает копирование всех страниц * из источника в место назначения, он возвращает [SQLITE_DONE]. * ^Если при выполнении sqlite3_backup_step(B,N) возникает ошибка, * то возвращается [error code]. ^Помимо [SQLITE_OK] и * [SQLITE_DONE], вызов sqlite3_backup_step() может вернуть [SQLITE_READONLY], * [SQLITE_NOMEM], [SQLITE_BUSY], [SQLITE_LOCKED],  или * [SQLITE_IOERR_ACCESS | SQLITE_IOERR_XXX] расширенный error code. * * ^(sqlite3_backup_step() может вернуть [SQLITE_READONLY], если * <ol> * <li>  целевая база данных была открыта read-only, или * <li> целевая база данных использует журнал упреждающей записи * и размеры целевой и исходной страниц различаются, или * <li> целевая база данных является базой данных в memory и * размеры целевой и исходной страниц различаются. * </ol>)^ * * ^Если sqlite3_backup_step() не может получить необходимую lock файловой системы, * то [sqlite3_busy_handler | function busy-handler] * вызывается (если она указана). ^ Если * обработчик занятости возвращает ненулевое значение до того, как lock становится доступной, то * [SQLITE_BUSY] возвращается вызывающей стороне. ^В этом случае вызов * sqlite3_backup_step() можно повторить позже. ^Если источник * [соединение с базой данных] * используется для записи в исходную базу данных при вызове sqlite3_backup_step() *, то [SQLITE_LOCKED] возвращается немедленно. ^ Опять же, в этом * случае вызов sqlite3_backup_step() можно повторить позже. ^(Если возвращается * [SQLITE_IOERR_ACCESS | SQLITE_IOERR_XXX], [SQLITE_NOMEM], or * [SQLITE_READONLY], то * нет смысла повторять вызов sqlite3_backup_step(). Эти * ошибки считаются фатальными.)^ Приложение должно признать *, что операция резервного копирования не удалась, и передать handle операции резервного копирования * в sqlite3_backup_finish() для освобождения связанных ресурсов. * * ^Первый вызов sqlite3_backup_step() получает исключительную lock * файла назначения. ^Исключительная lock не снимается до тех пор, пока * не будет вызвана sqlite3_backup_finish() или не завершится операция резервного копирования * и sqlite3_backup_step() не вернет [SQLITE_DONE]. ^Каждый вызов * sqlite3_backup_step() получает [общую lock] исходной базы данных, которая * действует в течение всего времени вызова sqlite3_backup_step(). * ^Поскольку исходная база данных не блокируется между вызовами * sqlite3_backup_step(), исходная база данных может быть изменена в середине * процесса резервного копирования. ^Если исходная база данных изменена * внешним процессом или через соединение с базой данных, отличное от того, которое * используется операцией резервного копирования, то резервное копирование будет автоматически * перезапущено при следующем вызове sqlite3_backup_step(). ^Если исходная * база данных изменена с использованием того же соединения с базой данных, которое используется * при операции резервного копирования, то резервная база данных * автоматически обновляется в то же время. * * [[sqlite3_backup_finish()]] sqlite3_backup_finish() * * Когда sqlite3_backup_step() вернул [SQLITE_DONE] или когда * приложение хочет отказаться от операции резервного копирования, приложение * должно уничтожить [sqlite3_backup], передав его в sqlite3_backup_finish(). * ^Интерфейсы sqlite3_backup_finish() освобождают все * ресурсы, связанные с object [sqlite3_backup]. * ^Если sqlite3_backup_step() еще не вернул [SQLITE_DONE], то любая * активная транзакция записи в целевой базе данных откатывается. * object [sqlite3_backup] недействителен * и не может использоваться после вызова sqlite3_backup_finish(). * * ^Значение, возвращаемое sqlite3_backup_finish, равно [SQLITE_OK], если * sqlite3_backup_step() не произошло ошибок, независимо от того, * sqlite3_backup_step() завершена или нет. * ^Если во время любого предыдущего * sqlite3_backup_step() вызова того же object [sqlite3_backup] возникла ситуация нехватки memory или ошибка IO, то * sqlite3_backup_finish() возвращает соответствующий [error code]. * * ^Возврат [SQLITE_BUSY] или [SQLITE_LOCKED] из sqlite3_backup_step() * не является постоянной ошибкой и не влияет на return value * sqlite3_backup_finish(). * * [[sqlite3_backup_remaining()]] [[sqlite3_backup_pagecount()]] * sqlite3_backup_remaining()  и sqlite3_backup_pagecount() * * ^Процедура sqlite3_backup_remaining() возвращает количество страниц, * которые еще необходимо сохранить в резервной копии. вывод самого последнего sqlite3_backup_step(). * ^Процедура sqlite3_backup_pagecount() возвращает общее количество страниц * в исходной базе данных по завершении самого последнего * sqlite3_backup_step(). * ^(Значения, возвращаемые этими function, обновляются только с помощью * sqlite3_backup_step(). Если исходная база данных изменена таким образом, что * меняет размер исходной базы данных или количество оставшихся страниц, * эти изменения не отражаются в выводе sqlite3_backup_pagecount() * и sqlite3_backup_remaining() до следующего * sqlite3_backup_step().)^ * * Параллельное использование базы данных handle * * ^Источник [соединение с базой данных] может использоваться приложением для других * целей во время операции резервного копирования. или инициализируется. * ^Если SQLite скомпилирован и настроен для поддержки потоковобезопасных * соединений с базой данных, то соединение с исходной базой данных может использоваться * одновременно из других thread. * * Однако приложение должно гарантировать, что назначение * [соединение с базой данных] не будет передано какому-либо другому API (любым thread) после * sqlite3_backup_init() и до соответствующего вызова * sqlite3_backup_finish(). SQLite в настоящее время не проверяет *, обращается ли приложение к месту назначения [подключение к базе данных] * и поэтому error code не сообщается, но операции, тем не менее, могут работать неправильно *. Использование соединения с целевой базой данных во время * резервного копирования также может привести к взаимоблокировке mutex. * * При работе в [режиме общего cache] приложение должно * гарантировать, что общий cache, используемый целевой базой данных *, не будет доступен во время резервного копирования. На практике это означает, * что приложение должно гарантировать, что к файлу диска, на котором * создается резервная копия, не будет доступа ни для одного соединения внутри процесса, * а не только для конкретного соединения, которое было передано в sqlite3_backup_init(). * * Сам object [sqlite3_backup] частично потокобезопасен. Несколько * thread могут безопасно выполнять несколько одновременных вызовов sqlite3_backup_step(). * Однако API sqlite3_backup_remaining() и sqlite3_backup_pagecount() *, строго говоря, не являются потокобезопасными. Если они вызываются * в то же время, когда другой thread вызывает sqlite3_backup_step(), * возможно, что они возвращают недопустимые значения. * * Альтернативы использованию резервной копии API * * Другие методы безопасного создания согласованной резервной копии базы данных SQLite * включают: * * <ul> * <li> The [VACUUM INTO] command. * <li> Утилита [sqlite3_rsync]. * </ul>
 
   **Форма вызова:**
 
@@ -191,15 +191,15 @@
   db\sql\sqlite3\backup_init(pDest := input_pDest; zDestName := input_zDestName; pSource := input_pSource; zSourceName := input_zSourceName)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.h:9640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9640) · [sqlite3.h:9836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9836)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_47dbd8a055218cee).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_47dbd8a055218cee).
 
 - [`db\sql\backup_pagecount`](../../docs/core_catalog/bindings/db.lm2#L24754)
 
-  * Return the total number of pages in the source database as of the most * recent call to sqlite3_backup_step().
+  * Возвращает общее количество страниц в исходной базе данных на момент * самого последнего вызова sqlite3_backup_step().
 
   **Форма вызова:**
 
@@ -207,15 +207,15 @@
   db\sql\sqlite3\backup_pagecount(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:85052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L85052) · [sqlite3.h:9845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9845)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_634eb57b6bb82d58).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_634eb57b6bb82d58).
 
 - [`db\sql\backup_remaining`](../../docs/core_catalog/bindings/db.lm2#L24760)
 
-  * Return the number of pages still to be backed up as of the most recent * call to sqlite3_backup_step().
+  * Возвращает количество страниц, подлежащих резервному копированию, на момент последнего * вызова sqlite3_backup_step().
 
   **Форма вызова:**
 
@@ -223,15 +223,15 @@
   db\sql\sqlite3\backup_remaining(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:85038](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L85038) · [sqlite3.h:9844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9844)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8e71cdc34bef7cba).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_8e71cdc34bef7cba).
 
 - [`db\sql\backup_step`](../../docs/core_catalog/bindings/db.lm2#L21320)
 
-  * Copy nPage pages from the source b-tree to the destination.
+  * Скопируйте страницы nPage из исходного b-дерева в место назначения.
 
   **Форма вызова:**
 
@@ -239,11 +239,11 @@
   db\sql\sqlite3\backup_step(p := input_p; nPage := input_nPage)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:84710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L84710) · [sqlite3.h:9842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9842)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_2b921eceea567b06).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_2b921eceea567b06).
 
 ### Snapshots и сериализация
 
@@ -254,7 +254,7 @@
 
 - [`db\sql\snapshot_cmp`](../../docs/core_catalog/bindings/db.lm2#L25028)
 
-  * CAPI3REF: Compare the ages of two snapshot handles. * METHOD: sqlite3_snapshot * * The sqlite3_snapshot_cmp(P1, P2) interface is used to compare the ages * of two valid snapshot handles. * * If the two snapshot handles are not associated with the same database * file, the result of the comparison is undefined. * * Additionally, the result of the comparison is only valid if both of the * snapshot handles were obtained by calling sqlite3_snapshot_get() since the * last time the wal file was deleted. The wal file is deleted when the * database is changed back to rollback mode or when the number of database * clients drops to zero. If either snapshot handle was obtained before the * wal file was last deleted, the value returned by this function * is undefined. * * Otherwise, this API returns a negative value if P1 refers to an older * snapshot than P2, zero if the two handles refer to the same database * snapshot, and a positive value if P1 is a newer snapshot than P2. * * This interface is only available if SQLite is compiled with the * [SQLITE_ENABLE_SNAPSHOT] option.
+  * CAPI3REF: Сравните возраст двух handle моментальных снимков. * METHOD: sqlite3_snapshot * * Интерфейс sqlite3_snapshot_cmp(P1, P2)  используется для сравнения возраста * двух действительных handle моментальных снимков. * * Если два handle снимка не связаны с одним и тем же * файлом базы данных, результат сравнения не определен. * * Кроме того, результат сравнения действителен только в том случае, если * оба handle моментального снимка были получены путем вызова sqlite3_snapshot_get() с момента * последнего удаления файла wal. Файл wal удаляется, когда база данных * возвращается в режим отката или когда количество клиентов * базы данных падает до нуля. Если какой-либо handle моментального снимка был получен до того, как * файл wal был последний раз удален, значение, возвращаемое этой function *, не определено. * * В противном случае этот API возвращает отрицательное значение, если P1 ссылается на * более старый снимок, чем P2, ноль, если два handle ссылаются на один и тот же снимок * базы данных, и положительное значение, если P1 является более новым снимком, чем P2. * * Этот интерфейс доступен только в том случае, если SQLite скомпилирован с опцией * [SQLITE_ENABLE_SNAPSHOT].
 
   **Форма вызова:**
 
@@ -262,15 +262,15 @@
   db\sql\sqlite3\snapshot_cmp(p1 := input_p1; p2 := input_p2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:71527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L71527) · [sqlite3.h:11163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11163)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cad4b378a2cf8565).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_cad4b378a2cf8565).
 
 - [`db\sql\snapshot_free`](../../docs/core_catalog/bindings/db.lm2#L25013)
 
-  * CAPI3REF: Destroy a snapshot * DESTRUCTOR: sqlite3_snapshot * * ^The [sqlite3_snapshot_free(P)] interface destroys [sqlite3_snapshot] P. * The application must eventually free every [sqlite3_snapshot] object * using this routine to avoid a memory leak. * * The [sqlite3_snapshot_free()] interface is only available when the * [SQLITE_ENABLE_SNAPSHOT] compile-time option is used.
+  * CAPI3REF: Уничтожить снимок * DESTRUCTOR: sqlite3_snapshot * * ^Интерфейс [sqlite3_snapshot_free(P)] уничтожает [sqlite3_snapshot] P. * Приложение должно в конечном итоге освободить каждый object [sqlite3_snapshot] *, используя эту процедуру, чтобы избежать утечки memory. * * Интерфейс [sqlite3_snapshot_free()] доступен только тогда, когда используется * опция времени компиляции [SQLITE_ENABLE_SNAPSHOT].
 
   **Форма вызова:**
 
@@ -278,15 +278,15 @@
   db\sql\sqlite3\snapshot_free(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:193566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193566) · [sqlite3.h:11150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11150)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_36de700cd1d32470).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_36de700cd1d32470).
 
 - [`db\sql\snapshot_get`](../../docs/core_catalog/bindings/db.lm2#L22159)
 
-  * CAPI3REF: Record A Database Snapshot * CONSTRUCTOR: sqlite3_snapshot * * ^The [sqlite3_snapshot_get(D,S,P)] interface attempts to make a * new [sqlite3_snapshot] object that records the current state of * schema S in database connection D. ^On success, the * [sqlite3_snapshot_get(D,S,P)] interface writes a pointer to the newly * created [sqlite3_snapshot] object into *P and returns SQLITE_OK. * If there is not already a read-transaction open on schema S when * this function is called, one is opened automatically. * * If a read-transaction is opened by this function, then it is guaranteed * that the returned snapshot object may not be invalidated by a database * writer or checkpointer until after the read-transaction is closed. This * is not guaranteed if a read-transaction is already open when this * function is called. In that case, any subsequent write or checkpoint * operation on the database may invalidate the returned snapshot handle, * even while the read-transaction remains open. * * The following must be true for this function to succeed. If any of * the following statements are false when sqlite3_snapshot_get() is * called, SQLITE_ERROR is returned. The final value of *P is undefined * in this case. * * <ul> * <li> The database handle must not be in [autocommit mode]. * * <li> Schema S of [database connection] D must be a [WAL mode] database. * * <li> There must not be a write transaction open on schema S of database * connection D. * * <li> One or more transactions must have been written to the current wal * file since it was created on disk (by any connection). This means * that a snapshot cannot be taken on a wal mode database with no wal * file immediately after it is first opened. At least one transaction * must be written to it first. * </ul> * * This function may also return SQLITE_NOMEM. If it is called with the * database handle in autocommit mode but fails for some other reason, * whether or not a read transaction is opened on schema S is undefined. * * The [sqlite3_snapshot] object returned from a successful call to * [sqlite3_snapshot_get()] must be freed using [sqlite3_snapshot_free()] * to avoid a memory leak. * * The [sqlite3_snapshot_get()] interface is only available when the * [SQLITE_ENABLE_SNAPSHOT] compile-time option is used.
+  * CAPI3REF: Запись снимка базы данных * CONSTRUCTOR: sqlite3_snapshot * * ^Интерфейс [sqlite3_snapshot_get(D,S,P)] пытается создать * новый object [sqlite3_snapshot], который записывает текущее состояние * схемы S в соединении с базой данных D. ^В случае успеха интерфейс * [sqlite3_snapshot_get(D,S,P)] записывает pointer на вновь созданный * object [sqlite3_snapshot] в *P и возвращает SQLITE_OK. * Если на схеме S еще нет открытой транзакции чтения, * когда вызывается эта function, она открывается автоматически. * * Если этой function открывается транзакция чтения, то гарантируется, * что возвращенный object моментального снимка не может быть признан недействительным средством записи * базы данных или контрольным pointer до тех пор, пока транзакция чтения не будет закрыта. Это * не гарантируется, если транзакция чтения уже открыта на момент вызова этой * function. В этом случае любая последующая операция записи или контрольной точки * в базе данных может сделать недействительным handle возвращенного снимка, * даже если транзакция чтения остается открытой. * * Для успешного выполнения этой function должно выполняться следующее. Если какое-либо из * следующих утверждений ложно при вызове sqlite3_snapshot_get() *, возвращается SQLITE_ERROR. В этом случае окончательное значение *P не определено *. * * <ul> * <li> handle базы данных не должен находиться в [режиме автофиксации]. * * <li> Схема S [подключения к базе данных] D должна быть базой данных [режим WAL]. * * <li> Не должно быть открытой транзакции записи в схеме S соединения базы данных * D. * * <li> Одна или несколько транзакций должны быть записаны в текущий * файл wal, поскольку он был создан на диске (любым соединением). Это означает, * что моментальный снимок базы данных в режиме wal без файла wal невозможно сделать сразу после ее первого открытия. Сначала в него должна быть записана хотя бы одна транзакция*. * </ul> * * Эта function также может возвращать SQLITE_NOMEM. Если он вызывается с * handle базы данных в режиме автофиксации, но завершается неудачно по какой-либо другой причине, * будет ли открыта транзакция чтения в схеме S, не определено. * * object [sqlite3_snapshot], возвращенный в результате успешного вызова * [sqlite3_snapshot_get()], должен быть освобожден с помощью [sqlite3_snapshot_free()] * во избежание утечки memory. * * Интерфейс [sqlite3_snapshot_get()] доступен только при использовании опции * [SQLITE_ENABLE_SNAPSHOT] времени компиляции.
 
   **Форма вызова:**
 
@@ -294,15 +294,15 @@
   db\sql\sqlite3\snapshot_get(db := input_db; zSchema := input_zSchema; ppSnapshot := input_ppSnapshot)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:193438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193438) · [sqlite3.h:11044](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11044)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d304c51f744ac869).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_d304c51f744ac869).
 
 - [`db\sql\snapshot_open`](../../docs/core_catalog/bindings/db.lm2#L22201)
 
-  * CAPI3REF: Start a read transaction on an historical snapshot * METHOD: sqlite3_snapshot * * ^The [sqlite3_snapshot_open(D,S,P)] interface either starts a new read * transaction or upgrades an existing one for schema S of * [database connection] D such that the read transaction refers to * historical [snapshot] P, rather than the most recent change to the * database. ^The [sqlite3_snapshot_open()] interface returns SQLITE_OK * on success or an appropriate [error code] if it fails. * * ^In order to succeed, the database connection must not be in * [autocommit mode] when [sqlite3_snapshot_open(D,S,P)] is called. If there * is already a read transaction open on schema S, then the database handle * must have no active statements (SELECT statements that have been passed * to sqlite3_step() but not sqlite3_reset() or sqlite3_finalize()). * SQLITE_ERROR is returned if either of these conditions is violated, or * if schema S does not exist, or if the snapshot object is invalid. * * ^A call to sqlite3_snapshot_open() will fail to open if the specified * snapshot has been overwritten by a [checkpoint]. In this case * SQLITE_ERROR_SNAPSHOT is returned. * * If there is already a read transaction open when this function is * invoked, then the same read transaction remains open (on the same * database snapshot) if SQLITE_ERROR, SQLITE_BUSY or SQLITE_ERROR_SNAPSHOT * is returned. If another error code - for example SQLITE_PROTOCOL or an * SQLITE_IOERR error code - is returned, then the final state of the * read transaction is undefined. If SQLITE_OK is returned, then the * read transaction is now open on database snapshot P. * * ^(A call to [sqlite3_snapshot_open(D,S,P)] will fail if the * database connection D does not know that the database file for * schema S is in [WAL mode]. A database connection might not know * that the database file is in [WAL mode] if there has been no prior * I/O on that database connection, or if the database entered [WAL mode] * after the most recent I/O on the database connection.)^ * (Hint: Run "[PRAGMA application_id]" against a newly opened * database connection in order to make it ready to use snapshots.) * * The [sqlite3_snapshot_open()] interface is only available when the * [SQLITE_ENABLE_SNAPSHOT] compile-time option is used.
+  * CAPI3REF: Запуск транзакции чтения для исторического снимка * METHOD: sqlite3_snapshot * * ^Интерфейс [sqlite3_snapshot_open(D,S,P)] либо запускает новую транзакцию чтения *, либо обновляет существующую для схемы S * [соединение с базой данных] D так, что транзакция чтения ссылается на * исторический [снимок] P, а не на самое последнее изменение в * базе данных. ^Интерфейс [sqlite3_snapshot_open()] возвращает SQLITE_OK * в случае успеха или соответствующий [error code] в случае неудачи. * * ^Для успеха соединение с базой данных не должно * находиться в [режиме автофиксации] при вызове [sqlite3_snapshot_open(D,S,P)]. Если * уже открыта транзакция чтения в схеме S, то handle базы данных * не должен иметь активных операторов (инструкции SELECT, которые были переданы * в sqlite3_step(), но не в sqlite3_reset() или sqlite3_finalize()). * SQLITE_ERROR , возвращаются, если любое из этих условий нарушено, или * если схема S не существует, или если object моментального снимка недействителен. * * ^A Вызов sqlite3_snapshot_open() не сможет открыться, если указанный * снимок был перезаписан [контрольной точкой]. В этом случае * SQLITE_ERROR_SNAPSHOT * * Если при вызове этой function уже есть открытая транзакция чтения, то та же транзакция чтения остается открытой (в том же * снимке базы данных), если возвращается SQLITE_ERROR, SQLITE_BUSY  или SQLITE_ERROR_SNAPSHOT *. Если возвращается другой error code. пример SQLITE_PROTOCOL или error code * SQLITE_IOERR - тогда окончательное состояние * транзакции чтения не определено. Если возвращается SQLITE_OK, то * транзакция чтения теперь открыта для снимка базы данных P. * * ^(Вызов [sqlite3_snapshot_open(D,S,P)] завершится неудачей, если * соединение с базой данных D не знает, что файл базы данных для. * схема S находится в [режиме WAL]. Соединение с базой данных может не знать *, что файл базы данных находится в [режиме WAL], если ранее не было * операций ввода-вывода в этом соединении с базой данных или если база данных перешла в [режим WAL] * после последнего ввода-вывода в соединении с базой данных.)^ * (Подсказка: запустите "[PRAGMA application_id]" для нового * открытого соединения с базой данных, чтобы подготовить его к использованию снимков.) * * Интерфейс [sqlite3_snapshot_open()] доступен только при использовании * [SQLITE_ENABLE_SNAPSHOT] параметра времени компиляции.
 
   **Форма вызова:**
 
@@ -310,15 +310,15 @@
   db\sql\sqlite3\snapshot_open(db := input_db; zSchema := input_zSchema; pSnapshot := input_pSnapshot)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:193479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193479) · [sqlite3.h:11101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11101)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_9c09a16711476334).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_9c09a16711476334).
 
 - [`db\sql\snapshot_recover`](../../docs/core_catalog/bindings/db.lm2#L21626)
 
-  * CAPI3REF: Recover snapshots from a wal file * METHOD: sqlite3_snapshot * * If a [WAL file] remains on disk after all database connections close * (either through the use of the [SQLITE_FCNTL_PERSIST_WAL] [file control] * or because the last process to have the database opened exited without * calling [sqlite3_close()]) and a new connection is subsequently opened * on that database and [WAL file], the [sqlite3_snapshot_open()] interface * will only be able to open the last transaction added to the WAL file * even though the WAL file contains other valid transactions. * * This function attempts to scan the WAL file associated with database zDb * of database handle db and make all valid snapshots available to * sqlite3_snapshot_open(). It is an error if there is already a read * transaction open on the database, or if the database is not a WAL mode * database. * * SQLITE_OK is returned if successful, or an SQLite error code otherwise. * * This interface is only available if SQLite is compiled with the * [SQLITE_ENABLE_SNAPSHOT] option.
+  * CAPI3REF: восстановление снимков из файла wal * METHOD: sqlite3_snapshot * * Если [файл WAL] остается на диске после закрытия всех соединений с базой данных * (либо с помощью [SQLITE_FCNTL_PERSIST_WAL] [управления файлами] *, либо потому, что последний процесс, открывавший базу данных, завершился без * вызова [sqlite3_close()]) и впоследствии открывается * новое соединение с этой базой данных и [файлом WAL], интерфейс [sqlite3_snapshot_open()] * сможет открыть только последнюю транзакцию, добавленную в файл WAL *, даже если файл WAL содержит другие действительные транзакции. * * Эта function пытается сканировать файл WAL, связанный с базой данных zDb * handle базы данных db, и сделать все действительные снимки доступными для * sqlite3_snapshot_open(). Это ошибка, если в базе данных уже открыта * транзакция чтения или если база данных не является * базой данных режима WAL. * * SQLITE_OK возвращается в случае успеха или error code SQLite в противном случае. * * Этот интерфейс доступен только в том случае, если SQLite скомпилирован с опцией * [SQLITE_ENABLE_SNAPSHOT].
 
   **Форма вызова:**
 
@@ -326,11 +326,11 @@
   db\sql\sqlite3\snapshot_recover(db := input_db; zDb := input_zDb)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:193534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193534) · [sqlite3.h:11193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11193)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7f77e63380f1b9c3).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_7f77e63380f1b9c3).
 
 ### WAL и сохранение состояния
 
@@ -346,7 +346,7 @@
 
 - [`db\sql\wal_autocheckpoint`](../../docs/core_catalog/bindings/db.lm2#L23167)
 
-  * CAPI3REF: Configure an auto-checkpoint * METHOD: sqlite3 * * ^The [sqlite3_wal_autocheckpoint(D,N)] is a wrapper around * [sqlite3_wal_hook()] that causes any database on [database connection] D * to automatically [checkpoint] * after committing a transaction if there are N or * more frames in the [write-ahead log] file. ^Passing zero or * a negative value as the N parameter disables automatic * checkpoints entirely. * * ^The callback registered by this function replaces any existing callback * registered using [sqlite3_wal_hook()]. ^Likewise, registering a callback * using [sqlite3_wal_hook()] disables the automatic checkpoint mechanism * configured by this function. * * ^The [wal_autocheckpoint pragma] can be used to invoke this interface * from SQL. * * ^Checkpoints initiated by this mechanism are * [sqlite3_wal_checkpoint_v2|PASSIVE]. * * ^Every new [database connection] defaults to having the auto-checkpoint * enabled with a threshold of 1000 or [SQLITE_DEFAULT_WAL_AUTOCHECKPOINT] * pages. * * ^The use of this interface is only necessary if the default setting * is found to be suboptimal for a particular application.
+  * CAPI3REF: Настройка автоматической контрольной точки * METHOD: sqlite3 * * ^[sqlite3_wal_autocheckpoint(D,N)] — это оболочка вокруг * [sqlite3_wal_hook()], которая приводит к тому, что любая база данных в [подключение к базе данных] D * автоматически переходит в [контрольную точку] * после фиксации транзакции, если в ней есть N или * больше frame. [журнал упреждающей записи]. ^Передача нуля или * отрицательного значения в качестве parameter N полностью отключает автоматические * контрольные точки. * * ^callback, зарегистрированный этой function, заменяет любой существующий callback, * зарегистрированный с помощью [sqlite3_wal_hook()]. ^Аналогично, регистрация callback * с помощью [sqlite3_wal_hook()] отключает механизм автоматической проверки *, настроенный этой function. * * ^[прагма wal_autocheckpoint] может использоваться для вызова этого интерфейса * из SQL. * * ^Проверочные точки, инициируемые этим механизмом: * [sqlite3_wal_checkpoint_v2|PASSIVE]. * * ^Каждое новое [подключение к базе данных] по умолчанию включает автоматическую контрольную точку * с порогом 1000 или [SQLITE_DEFAULT_WAL_AUTOCHECKPOINT] * страниц. * * ^Использование этого интерфейса необходимо только в том случае, если настройка по умолчанию * окажется неоптимальной для конкретного приложения.
 
   **Форма вызова:**
 
@@ -354,15 +354,15 @@
   db\sql\sqlite3\wal_autocheckpoint(db := input_db; N := input_N)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:190871](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190871) · [sqlite3.h:10097](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10097)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_80d10de21a109dd1).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_80d10de21a109dd1).
 
 - [`db\sql\wal_checkpoint`](../../docs/core_catalog/bindings/db.lm2#L21636)
 
-  * CAPI3REF: Checkpoint a database * METHOD: sqlite3 * * ^(The sqlite3_wal_checkpoint(D,X) is equivalent to * [sqlite3_wal_checkpoint_v2](D,X,[SQLITE_CHECKPOINT_PASSIVE],0,0).)^ * * In brief, sqlite3_wal_checkpoint(D,X) causes the content in the * [write-ahead log] for database X on [database connection] D to be * transferred into the database file and for the write-ahead log to * be reset. See the [checkpointing] documentation for addition * information. * * This interface used to be the only way to cause a checkpoint to * occur. But then the newer and more powerful [sqlite3_wal_checkpoint_v2()] * interface was added. This interface is retained for backwards * compatibility and as a convenience for applications that need to manually * start a callback but which do not need the full power (and corresponding * complication) of [sqlite3_wal_checkpoint_v2()].
+  * CAPI3REF: контрольная точка базы данных * METHOD: sqlite3 * * ^(sqlite3_wal_checkpoint(D,X) эквивалентен * [sqlite3_wal_checkpoint_v2](D,X,[SQLITE_CHECKPOINT_PASSIVE],0,0).)^ * * Вкратце, sqlite3_wal_checkpoint(D,X) вызывает содержимое в * [Журнал упреждающей записи] для базы данных X в [подключении к базе данных] D должен быть * перенесен в файл базы данных и для * сброса журнала упреждающей записи. Дополнительную * информацию см. в документации по [контрольным точкам]. * * Этот интерфейс был единственным способом вызвать * контрольную точку. Но затем был добавлен более новый и более мощный интерфейс [sqlite3_wal_checkpoint_v2()] *. Этот интерфейс сохранен для * обратной совместимости и для удобства * запустить callback, но для которого не требуются все возможности (и соответствующие * усложнения) [sqlite3_wal_checkpoint_v2()].
 
   **Форма вызова:**
 
@@ -370,15 +370,15 @@
   db\sql\sqlite3\wal_checkpoint(db := input_db; zDb := input_zDb)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:190998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190998) · [sqlite3.h:10129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10129)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0a1c8391469b1256).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_0a1c8391469b1256).
 
 - [`db\sql\wal_checkpoint_v2`](../../docs/core_catalog/bindings/db.lm2#L22069)
 
-  * CAPI3REF: Checkpoint a database * METHOD: sqlite3 * * ^(The sqlite3_wal_checkpoint_v2(D,X,M,L,C) interface runs a checkpoint * operation on database X of [database connection] D in mode M. Status * information is written back into integers pointed to by L and C.)^ * ^(The M parameter must be a valid [checkpoint mode]:)^ * * <dl> * <dt>SQLITE_CHECKPOINT_PASSIVE<dd> * ^Checkpoint as many frames as possible without waiting for any database * readers or writers to finish, then sync the database file if all frames * in the log were checkpointed. ^The [busy-handler callback] * is never invoked in the SQLITE_CHECKPOINT_PASSIVE mode. * ^On the other hand, passive mode might leave the checkpoint unfinished * if there are concurrent readers or writers. * * <dt>SQLITE_CHECKPOINT_FULL<dd> * ^This mode blocks (it invokes the * [sqlite3_busy_handler|busy-handler callback]) until there is no * database writer and all readers are reading from the most recent database * snapshot. ^It then checkpoints all frames in the log file and syncs the * database file. ^This mode blocks new database writers while it is pending, * but new database readers are allowed to continue unimpeded. * * <dt>SQLITE_CHECKPOINT_RESTART<dd> * ^This mode works the same way as SQLITE_CHECKPOINT_FULL with the addition * that after checkpointing the log file it blocks (calls the * [busy-handler callback]) * until all readers are reading from the database file only. ^This ensures * that the next writer will restart the log file from the beginning. * ^Like SQLITE_CHECKPOINT_FULL, this mode blocks new * database writer attempts while it is pending, but does not impede readers. * * <dt>SQLITE_CHECKPOINT_TRUNCATE<dd> * ^This mode works the same way as SQLITE_CHECKPOINT_RESTART with the * addition that it also truncates the log file to zero bytes just prior * to a successful return. * * <dt>SQLITE_CHECKPOINT_NOOP<dd> * ^This mode always checkpoints zero frames. The only reason to invoke * a NOOP checkpoint is to access the values returned by * sqlite3_wal_checkpoint_v2() via output parameters *pnLog and *pnCkpt. * </dl> * * ^If pnLog is not NULL, then *pnLog is set to the total number of frames in * the log file or to -1 if the checkpoint could not run because * of an error or because the database is not in [WAL mode]. ^If pnCkpt is not * NULL,then *pnCkpt is set to the total number of checkpointed frames in the * log file (including any that were already checkpointed before the function * was called) or to -1 if the checkpoint could not run due to an error or * because the database is not in WAL mode. ^Note that upon successful * completion of an SQLITE_CHECKPOINT_TRUNCATE, the log file will have been * truncated to zero bytes and so both *pnLog and *pnCkpt will be set to zero. * * ^All calls obtain an exclusive "checkpoint" lock on the database file. ^If * any other process is running a checkpoint operation at the same time, the * lock cannot be obtained and SQLITE_BUSY is returned. ^Even if there is a * busy-handler configured, it will not be invoked in this case. * * ^The SQLITE_CHECKPOINT_FULL, RESTART and TRUNCATE modes also obtain the * exclusive "writer" lock on the database file. ^If the writer lock cannot be * obtained immediately, and a busy-handler is configured, it is invoked and * the writer lock retried until either the busy-handler returns 0 or the lock * is successfully obtained. ^The busy-handler is also invoked while waiting for * database readers as described above. ^If the busy-handler returns 0 before * the writer lock is obtained or while waiting for database readers, the * checkpoint operation proceeds from that point in the same way as * SQLITE_CHECKPOINT_PASSIVE - checkpointing as many frames as possible * without blocking any further. ^SQLITE_BUSY is returned in this case. * * ^If parameter zDb is NULL or points to a zero length string, then the * specified operation is attempted on all WAL databases [attached] to * [database connection] db. In this case the * values written to output parameters *pnLog and *pnCkpt are undefined. ^If * an SQLITE_BUSY error is encountered when processing one or more of the * attached WAL databases, the operation is still attempted on any remaining * attached databases and SQLITE_BUSY is returned at the end. ^If any other * error occurs while processing an attached database, processing is abandoned * and the error code is returned to the caller immediately. ^If no error * (SQLITE_BUSY or otherwise) is encountered while processing the attached * databases, SQLITE_OK is returned. * * ^If database zDb is the name of an attached database that is not in WAL * mode, SQLITE_OK is returned and both *pnLog and *pnCkpt set to -1. ^If * zDb is not NULL (or a zero length string) and is not the name of any * attached database, SQLITE_ERROR is returned to the caller. * * ^Unless it returns SQLITE_MISUSE, * the sqlite3_wal_checkpoint_v2() interface * sets the error information that is queried by * [sqlite3_errcode()] and [sqlite3_errmsg()]. * * ^The [PRAGMA wal_checkpoint] command can be used to invoke this interface * from SQL.
+  * CAPI3REF: контрольная точка базы данных * METHOD: sqlite3 * * ^(Интерфейс sqlite3_wal_checkpoint_v2(D,X,M,L,C) запускает операцию контрольной точки * для базы данных X [подключение к базе данных] D в режиме M. Информация о состоянии * записывается обратно в integer, на которые указывают L и C.)^ * ^(parameter M должен быть допустимым [контрольная точка mode]:)^ * * <dl> * <dt>SQLITE_CHECKPOINT_PASSIVE<dd> * ^Проверьте как можно больше frame, не дожидаясь завершения операций чтения или записи базы данных, затем синхронизируйте файл базы данных, если все frame * в журнале были отмечены контрольными точками. ^callback обработчика занятости * никогда не вызывается в режиме SQLITE_CHECKPOINT_PASSIVE. * ^С другой стороны, пассивный режим может оставить контрольную точку незавершенной, * если есть одновременные операции чтения или записи. * * <dt>SQLITE_CHECKPOINT_FULL<dd> * ^Этот режим блокируется (он вызывает * [sqlite3_busy_handler|callback обработчика занятости]) до тех пор, пока не исчезнет * модуль записи базы данных и все читатели не начнут читать из самого последнего * снимка базы данных. ^Затем он проверяет все frame в файле журнала и синхронизирует * файл базы данных. ^Этот режим блокирует новые средства записи базы данных, * но новым читателям базы данных разрешено беспрепятственно продолжать работу. * * <dt>SQLITE_CHECKPOINT_RESTART<dd> * ^Этот режим работает так же, как SQLITE_CHECKPOINT_FULL, с тем дополнением, * что после проверки файла журнала он блокируется (вызывает * [callback обработчика занятости]) * до тех пор, пока все читатели не будут читать только из файла базы данных. ^Это гарантирует, * что следующий автор перезапустит файл журнала с самого начала. * ^Как и SQLITE_CHECKPOINT_FULL, этот режим блокирует новые * попытки записи базы данных, пока они ожидаются, но не препятствует чтению. * * <dt>SQLITE_CHECKPOINT_TRUNCATE<dd> * ^Этот режим работает так же, как и SQLITE_CHECKPOINT_RESTART, с тем * дополнением, что он также обрезает файл журнала до нуля непосредственно перед * успешным возвратом. * * <dt>SQLITE_CHECKPOINT_NOOP<dd> * ^Этот режим всегда проверяет нулевые frame. Единственная причина для вызова * контрольной точки NOOP — доступ к значениям, возвращаемым * sqlite3_wal_checkpoint_v2() через выходные parameter *pnLog и *pnCkpt. * </dl> * * ^Если pnLog не NULL, то *pnLog устанавливается на общее количество frame в * файл журнала или в -1, если контрольная точка не может быть запущена из-за * ошибки или потому, что база данных не находится в [режиме WAL]. ^ Если pnCkpt не * NULL, то *pnCkpt устанавливается на общее количество frame с контрольными точками в * файле журнала (включая те, которые уже были отмечены контрольными точками до вызова function *) или на -1, если контрольная точка не может быть запущена из-за ошибки или * потому что база данных не находится в базе данных. Режим WAL. ^Обратите внимание, что после успешного * завершения SQLITE_CHECKPOINT_TRUNCATE файл журнала будет * усечен до нуля byte, и поэтому *pnLog и *pnCkpt будут установлены в ноль. * * ^Все вызовы получают эксклюзивную lock "checkpoint" для файла базы данных. ^ Если * какой-либо другой процесс одновременно выполняет операцию контрольной точки, * lock не может быть получена и возвращается SQLITE_BUSY. ^Даже если настроен * обработчик занятости, в этом случае он не будет вызываться. * * ^Режимы SQLITE_CHECKPOINT_FULL, RESTART  и TRUNCATE также получают * эксклюзивную lock "writer" для файла базы данных. ^Если lock записи невозможно * получить немедленно и настроен обработчик занятости, она вызывается и * lock записи повторяется до тех пор, пока обработчик занятости не вернет 0 или lock * не будет успешно получена. ^Обработчик занятости также вызывается во время ожидания * чтения базы данных, как описано выше. ^ Если обработчик занятости возвращает 0 до * получения lock записи или во время ожидания чтения базы данных, * операция контрольной точки продолжается с этой точки так же, как * SQLITE_CHECKPOINT_PASSIVE - проверка как можно большего количества frame * без дальнейшей lock. В этом случае возвращается ^SQLITE_BUSY. * * ^Если parameter zDb равен NULL или указывает на string нулевой длины, то указанная * операция предпринимается для всех баз данных WAL, [присоединенных] к * [подключению к базе данных] db. В этом случае значения *, записанные в выходные parameter *pnLog и *pnCkpt, не определены. ^Если * возникает ошибка SQLITE_BUSY при обработке одной или нескольких * присоединенных баз данных WAL, операция по-прежнему предпринимается для всех оставшихся * присоединенных баз данных, и в конце возвращается SQLITE_BUSY. ^Если при обработке присоединенной базы данных возникает любая другая * ошибка, обработка прекращается * и вызывающей стороне немедленно возвращается error code. ^Если при обработке присоединенных * баз данных не обнаружено ошибок * (SQLITE_BUSY или другая), возвращается SQLITE_OK. * * ^Если база данных zDb — это имя подключенной базы данных, которая не находится в режиме WAL *, возвращается SQLITE_OK, и для *pnLog и *pnCkpt устанавливается значение -1. ^ Если * zDb не является NULL (или string нулевой длины) и не является именем какой-либо * присоединенной базы данных, вызывающей стороне возвращается SQLITE_ERROR. * * ^Если он не возвращает SQLITE_MISUSE, * интерфейс sqlite3_wal_checkpoint_v2() * устанавливает информацию об ошибке, запрашиваемую * [sqlite3_errcode()] и [sqlite3_errmsg()]. * * ^Команду [PRAGMA wal_checkpoint]  можно использовать для вызова этого интерфейса * из SQL.
 
   **Форма вызова:**
 
@@ -386,15 +386,15 @@
   db\sql\sqlite3\wal_checkpoint_v2(db := input_db; zDb := input_zDb; eMode := input_eMode; pnLog := input_pnLog; pnCkpt := input_pnCkpt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.h:10151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10151) · [sqlite3.h:10248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10248)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4e031fb5a1b3cb62).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_4e031fb5a1b3cb62).
 
 - [`db\sql\wal_hook`](../../docs/core_catalog/bindings/db.lm2#L21521)
 
-  * CAPI3REF: Write-Ahead Log Commit Hook * METHOD: sqlite3 * * ^The [sqlite3_wal_hook()] function is used to register a callback that * is invoked each time data is committed to a database in wal mode. * * ^(The callback is invoked by SQLite after the commit has taken place and * the associated write-lock on the database released)^, so the implementation * may read, write or [checkpoint] the database as required. * * ^The first parameter passed to the callback function when it is invoked * is a copy of the third parameter passed to sqlite3_wal_hook() when * registering the callback. ^The second is a copy of the database handle. * ^The third parameter is the name of the database that was written to - * either "main" or the name of an [ATTACH]-ed database. ^The fourth parameter * is the number of pages currently in the write-ahead log file, * including those that were just committed. * * ^The callback function should normally return [SQLITE_OK]. ^If an error * code is returned, that error will propagate back up through the * SQLite code base to cause the statement that provoked the callback * to report an error, though the commit will have still occurred. If the * callback returns [SQLITE_ROW] or [SQLITE_DONE], or if it returns a value * that does not correspond to any valid SQLite error code, the results * are undefined. * * ^A single database handle may have at most a single write-ahead log * callback registered at one time. ^Calling [sqlite3_wal_hook()] * replaces the default behavior or previously registered write-ahead * log callback. * * ^The return value is a copy of the third parameter from the * previous call, if any, or 0. * * ^The [sqlite3_wal_autocheckpoint()] interface and the * [wal_autocheckpoint pragma] both invoke [sqlite3_wal_hook()] and * will overwrite any prior [sqlite3_wal_hook()] settings. * * ^If a write-ahead log callback is set using this function then * [sqlite3_wal_checkpoint_v2()] or [PRAGMA wal_checkpoint] * should be invoked periodically to keep the write-ahead log file * from growing without bound. * * ^Passing a NULL pointer for the callback disables automatic * checkpointing entirely. To re-enable the default behavior, call * sqlite3_wal_autocheckpoint(db,1000) or use [PRAGMA wal_checkpoint].
+  * CAPI3REF: Перехватчик фиксации журнала упреждающей записи * METHOD: sqlite3 * * ^function [sqlite3_wal_hook()] используется для регистрации callback, который * вызывается каждый раз, когда данные фиксируются в базе данных в режиме wal. * * ^(callback вызывается SQLite после того, как произошла фиксация и * снята соответствующая lock записи в базе данных)^, поэтому реализация * может читать, записывать или [контрольную точку] базу данных по мере необходимости. * * ^Первый parameter, передаваемый в callback при ее вызове, * является копией третьего parameter, передаваемого в sqlite3_wal_hook() при * регистрации callback. ^Второй — это копия handle базы данных. * ^Третий parameter — это имя базы данных, в которую была записана запись — * либо "main", либо имя базы данных с именем [ATTACH]. ^Четвертый parameter * — это количество страниц в файле журнала упреждающей записи, * включая те, которые были только что зафиксированы. * * ^callback обычно должна возвращать [SQLITE_OK]. ^Если возвращается error code, * эта ошибка будет распространяться обратно через * базу кода SQLite, заставляя оператор, который спровоцировал callback, * сообщить об ошибке, хотя фиксация все равно произойдет. Если callback * возвращает [SQLITE_ROW] или [SQLITE_DONE] или если он возвращает значение *, которое не соответствует ни одному допустимому error code SQLite, результаты * не определены. * * ^Один handle базы данных может иметь не более одного callback * журнала упреждающей записи, зарегистрированного одновременно. ^Вызов [sqlite3_wal_hook()] * заменяет поведение по умолчанию или ранее зарегистрированный callback с упреждающей записью * в журнал. * * ^return value — это копия третьего parameter из * предыдущего вызова, если таковой имеется, или 0. * * ^Интерфейс [sqlite3_wal_autocheckpoint()] и * [прагма wal_autocheckpoint] вызывают [sqlite3_wal_hook()] и * перезаписывают любые предыдущие настройки [sqlite3_wal_hook()]. * * ^Если с помощью этой function установлен callback журнала упреждающей записи, то * [sqlite3_wal_checkpoint_v2()] или [PRAGMA wal_checkpoint] * ] следует периодически вызывать, чтобы файл журнала упреждающей записи * не рос без ограничений. * * ^Передача pointer NULL для callback полностью отключает автоматическое * создание контрольных точек. Чтобы снова включить поведение по умолчанию, вызовите * sqlite3_wal_autocheckpoint(db,1000) или используйте [PRAGMA wal_checkpoint].
 
   **Форма вызова:**
 
@@ -402,15 +402,15 @@
   db\sql\sqlite3\wal_hook(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.h:10043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10043) · [sqlite3.h:10091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10091)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5f23495b42d7a29c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_5f23495b42d7a29c).
 
 - [`db\sql\sqlite3changegroup_add`](../../docs/core_catalog/bindings/db.lm2#L22609)
 
-  * CAPI3REF: Add A Changeset To A Changegroup * METHOD: sqlite3_changegroup * * Add all changes within the changeset (or patchset) in buffer pData (size * nData bytes) to the changegroup. * * If the buffer contains a patchset, then all prior calls to this function * on the same changegroup object must also have specified patchsets. Or, if * the buffer contains a changeset, so must have the earlier calls to this * function. Otherwise, SQLITE_ERROR is returned and no changes are added * to the changegroup. * * Rows within the changeset and changegroup are identified by the values in * their PRIMARY KEY columns. A change in the changeset is considered to * apply to the same row as a change already present in the changegroup if * the two rows have the same primary key. * * Changes to rows that do not already appear in the changegroup are * simply copied into it. Or, if both the new changeset and the changegroup * contain changes that apply to a single row, the final contents of the * changegroup depends on the type of each change, as follows: * * <table border=1 style="margin-left:8ex;margin-right:8ex"> * <tr><th style="white-space:pre">Existing Change </th> * <th style="white-space:pre">New Change </th> * <th>Output Change * <tr><td>INSERT <td>INSERT <td> * The new change is ignored. This case does not occur if the new * changeset was recorded immediately after the changesets already * added to the changegroup. * <tr><td>INSERT <td>UPDATE <td> * The INSERT change remains in the changegroup. The values in the * INSERT change are modified as if the row was inserted by the * existing change and then updated according to the new change. * <tr><td>INSERT <td>DELETE <td> * The existing INSERT is removed from the changegroup. The DELETE is * not added. * <tr><td>UPDATE <td>INSERT <td> * The new change is ignored. This case does not occur if the new * changeset was recorded immediately after the changesets already * added to the changegroup. * <tr><td>UPDATE <td>UPDATE <td> * The existing UPDATE remains within the changegroup. It is amended * so that the accompanying values are as if the row was updated once * by the existing change and then again by the new change. * <tr><td>UPDATE <td>DELETE <td> * The existing UPDATE is replaced by the new DELETE within the * changegroup. * <tr><td>DELETE <td>INSERT <td> * If one or more of the column values in the row inserted by the * new change differ from those in the row deleted by the existing * change, the existing DELETE is replaced by an UPDATE within the * changegroup. Otherwise, if the inserted row is exactly the same * as the deleted row, the existing DELETE is simply discarded. * <tr><td>DELETE <td>UPDATE <td> * The new change is ignored. This case does not occur if the new * changeset was recorded immediately after the changesets already * added to the changegroup. * <tr><td>DELETE <td>DELETE <td> * The new change is ignored. This case does not occur if the new * changeset was recorded immediately after the changesets already * added to the changegroup. * </table> * * If the new changeset contains changes to a table that is already present * in the changegroup, then the number of columns and the position of the * primary key columns for the table must be consistent. If this is not the * case, this function fails with SQLITE_SCHEMA. Except, if the changegroup * object has been configured with a database schema using the * sqlite3changegroup_schema() API, then it is possible to combine changesets * with different numbers of columns for a single table, provided that * they are otherwise compatible. * * If the input changeset appears to be corrupt and the corruption is * detected, SQLITE_CORRUPT is returned. Or, if an out-of-memory condition * occurs during processing, this function returns SQLITE_NOMEM. * * In all cases, if an error occurs the state of the final contents of the * changegroup is undefined. If no error occurs, SQLITE_OK is returned.
+  * CAPI3REF: Добавить набор изменений в группу изменений * METHOD: sqlite3_changegroup * * Добавьте все изменения в наборе изменений (или наборе исправлений) в buffer pData (размер * nData byte) в группу изменений. * * Если buffer содержит набор исправлений, то все предыдущие вызовы этой function * для того же object группы изменений также должны иметь указанные наборы исправлений. Или, если * buffer содержит набор изменений, то же самое должно быть и с более ранними вызовами этой * function. В противном случае возвращается SQLITE_ERROR и никакие изменения * в группу изменений не добавляются. * * Строки в наборе изменений и группе изменений идентифицируются * по значениям в их столбцах PRIMARY KEY . Считается, что изменение в наборе изменений * применяется к той же строке, что и изменение, уже присутствующее в группе изменений, если * две строки имеют один и тот же первичный ключ. * * Изменения в строках, которых еще нет в группе изменений, * просто копируются в нее. Или, если и новый набор изменений, и группа изменений * содержат изменения, применимые к одной строке, окончательное содержимое * группы изменений зависит от type каждого изменения следующим образом: * * <table border=1 style="margin-left:8ex;margin-right:8ex"> * <tr><th style="white-space:pre">Существующее изменение </th> * <th style="white-space:pre">Новое изменение </th> * <th>Выходное изменение * <tr><td>INSERT <td>INSERT <td> * Новое изменение игнорируется. Этого случая не происходит, если новый * набор изменений был записан сразу после того, как наборы изменений уже были * добавлены в группу изменений. * <tr><td>INSERT <td>UPDATE <td> *  Изменение INSERT остается в группе изменений. Значения в изменении * INSERT изменяются так, как если бы строка была вставлена ​​* существующим изменением, а затем обновлена ​​в соответствии с новым изменением. * <tr><td>INSERT <td>DELETE <td> * Существующий INSERT удален из группы изменений. DELETE * не добавлен. * <tr><td>UPDATE <td>INSERT <td> * Новое изменение игнорируется. Этого случая не происходит, если новый * набор изменений был записан сразу после того, как наборы изменений уже были * добавлены в группу изменений. * <tr><td>UPDATE <td>UPDATE <td> * Существующий UPDATE остается в группе изменений. В нее * вносятся поправки, так что сопутствующие значения выглядят так, как если бы строка была обновлена один раз * существующим изменением, а затем еще раз новым изменением. * <tr><td>UPDATE <td>DELETE <td> * Существующий UPDATE заменяется новым DELETE в * группе изменений. * <tr><td>DELETE <td>INSERT <td> * Если одно или несколько значений столбца в строке, вставленной * новым изменением, отличаются от значений в строке, удаленной * существующим изменением, существующий DELETE заменяется на UPDATE в * группе изменений. В противном случае, если вставленная строка * точно такая же, как удаленная, существующая строка DELETE просто отбрасывается. * <tr><td>DELETE <td>UPDATE <td> * Новое изменение игнорируется. Этого случая не происходит, если новый * набор изменений был записан сразу после того, как наборы изменений уже были * добавлены в группу изменений. * <tr><td>DELETE <td>DELETE <td> * Новое изменение игнорируется. Этого случая не происходит, если новый * набор изменений был записан сразу после того, как наборы изменений уже были * добавлены в группу изменений. * </table> * * Если новый набор изменений содержит изменения в таблице, которая уже присутствует * в группе изменений, то количество столбцов и положение * столбцов первичного ключа для таблицы должны быть согласованными. Если это не так *, эта function завершается сбоем с SQLITE_SCHEMA. За исключением случаев, когда object группы изменений * настроен со схемой базы данных с использованием * sqlite3changegroup_schema() API, , тогда можно комбинировать наборы изменений * с различным количеством столбцов для одной таблицы, при условии, что * они совместимы в остальном. * * Если входной набор изменений выглядит поврежденным и повреждение * обнаружено, возвращается SQLITE_CORRUPT. Или, если во время обработки * возникает нехватка memory, эта function возвращает SQLITE_NOMEM. * * Во всех случаях, если происходит ошибка, состояние окончательного содержимого * группы изменений не определено. Если ошибок не возникает, возвращается SQLITE_OK.
 
   **Форма вызова:**
 
@@ -418,15 +418,15 @@
   db\sql\sqlite3\sqlite3changegroup_add(arg1 := input_arg1; nData := input_nData; pData := input_pData)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:241864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241864) · [sqlite3.h:12553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12553)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a4a5f269247467f5).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_a4a5f269247467f5).
 
 - [`db\sql\sqlite3changegroup_add_change`](../../docs/core_catalog/bindings/db.lm2#L22661)
 
-  * CAPI3REF: Add A Single Change To A Changegroup * METHOD: sqlite3_changegroup * * This function adds the single change currently indicated by the iterator * passed as the second argument to the changegroup object. The rules for * adding the change are just as described for [sqlite3changegroup_add()]. * * If the change is successfully added to the changegroup, SQLITE_OK is * returned. Otherwise, an SQLite error code is returned. * * The iterator must point to a valid entry when this function is called. * If it does not, SQLITE_ERROR is returned and no change is added to the * changegroup. Additionally, the iterator must not have been opened with * the SQLITE_CHANGESETAPPLY_INVERT flag. In this case SQLITE_ERROR is also * returned.
+  * CAPI3REF: добавление одного изменения в группу изменений. * METHOD: sqlite3_changegroup * * Эта function добавляет единственное изменение, указанное в настоящий момент iterator, * переданным в качестве второго argument object группы изменений. Правила * добавления изменения такие же, как описано для [sqlite3changegroup_add()]. * * Если изменение успешно добавлено в группу изменений, * возвращается SQLITE_OK. В противном случае возвращается error code SQLite. * * iterator должен указывать на допустимую запись при вызове этой function. * Если это не так, возвращается SQLITE_ERROR, и в * группу изменений не добавляется никаких изменений. Кроме того, iterator не должен быть * открыт с flag SQLITE_CHANGESETAPPLY_INVERT. В этом случае также * возвращается SQLITE_ERROR.
 
   **Форма вызова:**
 
@@ -434,15 +434,15 @@
   db\sql\sqlite3\sqlite3changegroup_add_change(arg1 := input_arg1; arg2 := input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:241880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241880) · [sqlite3.h:12636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12636)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_1b0af884a9d4dbc5).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_1b0af884a9d4dbc5).
 
 - [`db\sql\sqlite3changegroup_add_strm`](../../docs/core_catalog/bindings/db.lm2#L22441)
 
-  * Streaming versions of changegroup_add().
+  * Потоковые версии changegroup_add().
 
   **Форма вызова:**
 
@@ -450,15 +450,15 @@
   db\sql\sqlite3\sqlite3changegroup_add_strm(arg1 := input_arg1; xInput := input_xInput; pIn := input_pIn)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:241914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241914) · [sqlite3.h:13399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13399)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_6db4532509aadad7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_6db4532509aadad7).
 
 - [`db\sql\sqlite3changegroup_change_begin`](../../docs/core_catalog/bindings/db.lm2#L22478)
 
-  * CAPI3REF: Begin adding a change to a changegroup * * This API is used, in concert with other sqlite3changegroup_change_xxx() * APIs, to add changes to a changegroup object one at a time. To add a * single change, the caller must: * * 1. Invoke sqlite3changegroup_change_begin() to indicate the type of * change (INSERT, UPDATE or DELETE), the affected table and whether * or not the change should be marked as indirect. * * 2. Invoke sqlite3changegroup_change_int64() or one of the other four * value functions - _null(), _double(), _text() or _blob() - one or * more times to specify old.* and new.* values for the change being * constructed. * * 3. Invoke sqlite3changegroup_change_finish() to either finish adding * the change to the group, or to discard the change altogether. * * The first argument to this function must be a pointer to the existing * changegroup object that the change will be added to. The second argument * must be SQLITE_INSERT, SQLITE_UPDATE or SQLITE_DELETE. The third is the * name of the table that the change affects, and the fourth is a boolean * flag specifying whether the change should be marked as "indirect" (if * bIndirect is non-zero) or not indirect (if bIndirect is zero). * * Following a successful call to this function, this function may not be * called again on the same changegroup object until after * sqlite3changegroup_change_finish() has been called. Doing so is an * SQLITE_MISUSE error. * * The changegroup object passed as the first argument must be already * configured with schema data for the specified table. It may be configured * either by calling sqlite3changegroup_schema() with a database that contains * the table, or sqlite3changegroup_add() with a changeset that contains the * table. If the changegroup object has not been configured with a schema for * the specified table when this function is called, SQLITE_ERROR is returned. * * If successful, SQLITE_OK is returned. Otherwise, if an error occurs, an * SQLite error code is returned. In this case, if argument pzErr is non-NULL, * then (*pzErr) may be set to point to a buffer containing a utf-8 formated, * nul-terminated, English language error message. It is the responsibility * of the caller to eventually free this buffer using sqlite3_free().
+  * CAPI3REF: Начало добавления изменения в группу изменений. * * Этот API используется совместно с другими API-интерфейсами sqlite3changegroup_change_xxx() * для добавления изменений в object группы изменений по одному. Чтобы добавить * одно изменение, вызывающая сторона должна: * * 1. Вызовите sqlite3changegroup_change_begin(), чтобы указать type * изменения (INSERT, UPDATE  или DELETE), затрагиваемую таблицу и следует ли * помечать изменение как косвенное. * * 2. Вызовите sqlite3changegroup_change_int64() или одну из других четырех * function значений — _null(), _double(), _text() или _blob() — один или * несколько раз, чтобы указать значения old.* и new.* для * создаваемого изменения. * * 3. Вызовите sqlite3changegroup_change_finish(), чтобы либо завершить добавление * изменения в группу, либо вообще отменить изменение. * * Первый argument этой function должен быть pointer на существующий * object группы изменений, к которому будет добавлено изменение. Второй argument * должен быть SQLITE_INSERT, SQLITE_UPDATE  или SQLITE_DELETE. Третий — это * имя таблицы, на которую влияет изменение, а четвертый — boolean * flag, определяющий, должно ли изменение быть помечено как "indirect" (если * bIndirect ненулевое значение) или не косвенно (если bIndirect равно нулю). * * После успешного вызова этой function эту function нельзя * вызывать снова для того же object группы изменений до тех пор, пока * не будет вызвана sqlite3changegroup_change_finish(). Это ошибка * SQLITE_MISUSE. * * object группы изменений, переданный в качестве первого argument, должен быть уже * настроен с использованием данных схемы для указанной таблицы. Его можно настроить * либо вызовом sqlite3changegroup_schema() с базой данных, * содержащей таблицу, либо sqlite3changegroup_add() с набором изменений, содержащим * таблицу. Если object группы изменений не был настроен со схемой для * указанной таблицы при вызове этой function, возвращается SQLITE_ERROR. * * В случае успеха возвращается SQLITE_OK. В противном случае при возникновении ошибки возвращается error code * SQLite. В этом случае, если argument pzErr не является NULL, * тогда (*pzErr) может быть установлен так, чтобы указывать на buffer, содержащий сообщение об ошибке на английском языке в формате utf-8 * с нулевым завершением. Ответственность * за освобождение этого buffer с помощью sqlite3_free() лежит на вызывающем object.
 
   **Форма вызова:**
 
@@ -466,15 +466,15 @@
   db\sql\sqlite3\sqlite3changegroup_change_begin(arg1 := input_arg1; eOp := input_eOp; zTab := input_zTab; bIndirect := input_bIndirect; pzErr := input_pzErr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:242389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242389) · [sqlite3.h:13492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13492)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ef390ffb8ee283be).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_ef390ffb8ee283be).
 
 - [`db\sql\sqlite3changegroup_change_double`](../../docs/core_catalog/bindings/db.lm2#L22576)
 
-  * CAPI3REF: Add an double to a changegroup * * This function is similar to sqlite3changegroup_change_int64(). Except that * it configures the change currently being constructed with a real value * instead of a 64-bit integer.
+  * CAPI3REF: добавьте double в группу изменений * * Эта function аналогична sqlite3changegroup_change_int64(). За исключением того, что * оно настраивает создаваемое в данный момент изменение с реальным значением * вместо integer 64-bit.
 
   **Форма вызова:**
 
@@ -482,15 +482,15 @@
   db\sql\sqlite3\sqlite3changegroup_change_double(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:242521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242521) · [sqlite3.h:13591](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13591)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_6901362ece7ab082).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_6901362ece7ab082).
 
 - [`db\sql\sqlite3changegroup_change_finish`](../../docs/core_catalog/bindings/db.lm2#L22627)
 
-  * CAPI3REF: Finish adding one-at-at-time changes to a changegroup * * This function may only be called following a successful call to * sqlite3changegroup_change_begin(). Otherwise, it is an SQLITE_MISUSE error. * * If parameter bDiscard is non-zero, then the current change is simply * discarded. In this case this function is always successful and SQLITE_OK * returned. * * If parameter bDiscard is zero, then an attempt is made to add the current * change to the changegroup. Assuming the changegroup is configured to * produce a changeset (not a patchset), this requires that: * * * If the change is an INSERT or DELETE, then a value must be specified * for all columns of the new.* or old.* record, respectively. * * * If the change is an UPDATE record, then values must be provided for * the PRIMARY KEY columns of the old.* record, but must not be provided * for PRIMARY KEY columns of the new.* record. * * * If the change is an UPDATE record, then for each non-PRIMARY KEY * column in the old.* record for which a value has been provided, a * value must also be provided for the same column in the new.* record. * Similarly, for each non-PK column in the old.* record for which * a value is not provided, a value must not be provided for the same * column in the new.* record. * * * All values specified for PRIMARY KEY columns must be non-NULL. * * Otherwise, it is an error. * * If the changegroup already contains a change for the same row (identified * by PRIMARY KEY columns), then the current change is combined with the * existing change in the same way as for sqlite3changegroup_add(). * * For a patchset, all of the above rules apply except that it doesn't matter * whether or not values are provided for the non-PK old.* record columns * for an UPDATE or DELETE change. This means that code used to produce * a changeset using the sqlite3changegroup_change_xxx() APIs may also * be used to produce patchsets. * * If the call is successful, SQLITE_OK is returned. Otherwise, if an error * occurs, an SQLite error code is returned. If an error is returned and * parameter pzErr is not NULL, then (*pzErr) may be set to point to a buffer * containing a nul-terminated, utf-8 encoded, English language error message. * It is the responsibility of the caller to eventually free any such error * message buffer using sqlite3_free().
+  * CAPI3REF: завершить добавление по одному изменений в группу изменений. * * Эту function можно вызвать только после успешного вызова * sqlite3changegroup_change_begin(). В противном случае это ошибка SQLITE_MISUSE. * * Если parameter bDiscard ненулевой, то текущее изменение просто * отбрасывается. В этом случае эта function всегда завершается успешно и возвращает SQLITE_OK *. * * Если parameter bDiscard равен нулю, то предпринимается попытка добавить * текущее изменение в группу изменений. Предполагая, что группа изменений настроена на * создание набора изменений (а не набора исправлений), для этого необходимо, чтобы: * * * Если изменение представляет собой INSERT или DELETE, то значение должно быть указано * для всех столбцов новой.* или старой.* record соответственно. * * * Если изменение представляет собой record UPDATE, то значения должны быть указаны * для столбцов PRIMARY KEY  старой.* record, но не должны указываться * для столбцов PRIMARY KEY  новой.* record. * * * Если изменение представляет собой record UPDATE, то для каждого столбца, отличного от PRIMARY KEY * , в старой record.*, для которого было указано значение, * значение также должно быть указано для того же столбца в новой record.*. * Аналогично, для каждого столбца, отличного от PK, в старой record.*, для которого * значение не указано, значение не должно быть указано для того же * столбца в новой record.*. * * * Все значения, указанные для столбцов PRIMARY KEY , не должны быть NULL. * * В противном случае это ошибка. * * Если группа изменений уже содержит изменение для той же строки (идентифицированное * столбцами PRIMARY KEY ), то текущее изменение объединяется с * существующим изменением таким же образом, как для sqlite3changegroup_add(). * * Для набора исправлений применяются все вышеперечисленные правила, за исключением того, что не имеет значения * предоставлены ли значения для столбцов record old.*, отличных от PK, * для изменений UPDATE или DELETE. Это означает, что код, используемый для создания * набора изменений с использованием API sqlite3changegroup_change_xxx(), также может * использоваться для создания наборов исправлений. * * Если вызов успешен, возвращается SQLITE_OK. В противном случае, * если возникает ошибка, возвращается error code SQLite. Если возвращается ошибка и * parameter pzErr не равен NULL, то (*pzErr) можно установить так, чтобы он указывал на buffer, * содержащий сообщение об ошибке на английском языке, заканчивающееся нулем, в кодировке utf-8. * Ответственность за освобождение buffer сообщений об ошибках в конечном итоге * с помощью sqlite3_free() лежит на вызывающей стороне.
 
   **Форма вызова:**
 
@@ -498,15 +498,15 @@
   db\sql\sqlite3\sqlite3changegroup_change_finish(arg1 := input_arg1; bDiscard := input_bDiscard; pzErr := input_pzErr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:242595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242595) · [sqlite3.h:13626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13626)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3eb5bfbaa0183d53).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_3eb5bfbaa0183d53).
 
 - [`db\sql\sqlite3changegroup_change_int64`](../../docs/core_catalog/bindings/db.lm2#L22557)
 
-  * CAPI3REF: Add a 64-bit integer to a changegroup * * This function may only be called between a successful call to * sqlite3changegroup_change_begin() and its matching * sqlite3changegroup_change_finish() call. If it is called at any * other time, it is an SQLITE_MISUSE error. Calling this function * specifies a 64-bit integer value to be used in the change currently being * added to the changegroup object passed as the first argument. * * The second parameter, bNew, specifies whether the value is to be part of * the new.* (if bNew is non-zero) or old.* (if bNew is zero) record of * the change under construction. If this does not match the type of change * specified by the preceding call to sqlite3changegroup_change_begin() (i.e. * an old.* value for an SQLITE_INSERT change, or a new.* value for an * SQLITE_DELETE), then SQLITE_ERROR is returned. * * The third parameter specifies the column of the old.* or new.* record that * the value will be a part of. If the specified table has an explicit primary * key, then this is the index of the table column, numbered from 0 in the order * specified within the CREATE TABLE statement. Or, if the table uses an * implicit rowid key, then the column 0 is the rowid and the explicit columns * are numbered starting from 1. If the iCol parameter is less than 0 or greater * than the index of the last column in the table, SQLITE_RANGE is returned. * * The fourth parameter is the integer value to use as part of the old.* or * new.* record. * * If this call is successful, SQLITE_OK is returned. Otherwise, if an * error occurs, an SQLite error code is returned.
+  * CAPI3REF: Добавьте битовое integer 64 в группу изменений. * * Эту function можно вызывать только между успешным вызовом * sqlite3changegroup_change_begin() и соответствующим * вызовом sqlite3changegroup_change_finish(). Если он вызывается в любое * другое время, это ошибка SQLITE_MISUSE. Вызов этой function * определяет integer значение 64, которое будет использоваться в текущем * изменении, добавляемом в object группы изменений, передаваемый в качестве первого argument. * * Второй parameter, bNew, указывает, должно ли значение быть частью * новой.* (если bNew не равно нулю) или старой.* (если bNew равно нулю) record * создаваемого изменения. Если это не соответствует type изменения, * указанному предыдущим вызовом sqlite3changegroup_change_begin() (т.е. * старому.* значению для изменения SQLITE_INSERT или новому.* значению * для SQLITE_DELETE), то возвращается SQLITE_ERROR. * * Третий parameter указывает столбец старой.* или новой.* record, частью которой * будет значение. Если указанная таблица имеет явный * первичный ключ, то это index столбца таблицы, пронумерованный от 0 в порядке, * указанном в операторе CREATE TABLE . Или, если в таблице используется * неявный ключ идентификатора строки, то столбец 0 является идентификатором строки, а явные столбцы * нумеруются, начиная с 1. Если parameter iCol меньше 0 или больше * index последнего столбца в таблице, возвращается SQLITE_RANGE. * * Четвертый parameter — это integer значение, которое будет использоваться как часть старой.* или * новой.* record. * * Если этот вызов успешен, возвращается SQLITE_OK. В противном случае, если возникает ошибка *, возвращается error code SQLite.
 
   **Форма вызова:**
 
@@ -514,15 +514,15 @@
   db\sql\sqlite3\sqlite3changegroup_change_int64(arg1 := input_arg1; bNew := input_bNew; iCol := input_iCol; iVal := input_iVal)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:242481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242481) · [sqlite3.h:13544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13544)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5e60b5306dcf627a).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_5e60b5306dcf627a).
 
 - [`db\sql\sqlite3changegroup_change_null`](../../docs/core_catalog/bindings/db.lm2#L22495)
 
-  * CAPI3REF: Add a NULL to a changegroup * * This function is similar to sqlite3changegroup_change_int64(). Except that * it configures the change currently under construction with a NULL value * instead of a 64-bit integer.
+  * CAPI3REF: добавьте NULL в группу изменений * * Эта function аналогична sqlite3changegroup_change_int64(). За исключением того, что * оно настраивает разрабатываемое в настоящее время изменение со значением NULL * вместо битового integer 64.
 
   **Форма вызова:**
 
@@ -530,15 +530,15 @@
   db\sql\sqlite3\sqlite3changegroup_change_null(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:242502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242502) · [sqlite3.h:13582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13582)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_25d9f9da26106d93).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_25d9f9da26106d93).
 
 - [`db\sql\sqlite3changegroup_change_text`](../../docs/core_catalog/bindings/db.lm2#L22516)
 
-  * CAPI3REF: Add a text value to a changegroup * * This function is similar to sqlite3changegroup_change_int64(). It configures * the currently accumulated change with a text value instead of a 64-bit * integer. Parameter pVal points to a buffer containing the text encoded using * utf-8. Parameter nVal may either be the size of the text value in bytes, or * else a negative value, in which case the buffer pVal points to is assumed to * be nul-terminated.
+  * CAPI3REF: добавление текстового значения в группу изменений * * Эта function аналогична sqlite3changegroup_change_int64(). Он конфигурирует * текущие накопленные изменения с помощью текстового значения вместо 64-битного * integer. parameter pVal указывает на buffer, содержащий текст, закодированный с помощью *utf-8. parameter nVal может быть либо размером текстового значения в byte, либо * в противном случае отрицательным значением, и в этом случае buffer, на который указывает pVal, предполагается, * заканчивающийся нулем.
 
   **Форма вызова:**
 
@@ -546,15 +546,15 @@
   db\sql\sqlite3\sqlite3changegroup_change_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; pVal := input_pVal; nVal := input_nVal)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:242542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242542) · [sqlite3.h:13600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13600)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_eb98eeb0137f011e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_eb98eeb0137f011e).
 
 - [`db\sql\sqlite3changegroup_config`](../../docs/core_catalog/bindings/db.lm2#L22592)
 
-  * CAPI3REF: Configure a changegroup object * * Configure the changegroup object passed as the first argument. * At present the only valid value for the second parameter is * [SQLITE_CHANGEGROUP_CONFIG_PATCHSET].
+  * CAPI3REF: Настройте object группы изменений * * Настройте object группы изменений, передаваемый в качестве первого argument. * В настоящее время единственным допустимым значением второго parameter является * [SQLITE_CHANGEGROUP_CONFIG_PATCHSET].
 
   **Форма вызова:**
 
@@ -562,15 +562,15 @@
   db\sql\sqlite3\sqlite3changegroup_config(arg1 := input_arg1; arg2 := input_arg2; pArg := input_pArg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:241812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241812) · [sqlite3.h:13455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13455)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4bb73412a4a2d046).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_4bb73412a4a2d046).
 
 - [`db\sql\sqlite3changegroup_delete`](../../docs/core_catalog/bindings/db.lm2#L24792)
 
-  * CAPI3REF: Delete A Changegroup Object * DESTRUCTOR: sqlite3_changegroup
+  * CAPI3REF: удалить object группы изменений * DESTRUCTOR: sqlite3_changegroup
 
   **Форма вызова:**
 
@@ -578,15 +578,15 @@
   db\sql\sqlite3\sqlite3changegroup_delete(arg1 := input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:241944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241944) · [sqlite3.h:12691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12691)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_437514c827c5037a).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_437514c827c5037a).
 
 - [`db\sql\sqlite3changegroup_new`](../../docs/core_catalog/bindings/db.lm2#L25415)
 
-  * CAPI3REF: Create A New Changegroup Object * CONSTRUCTOR: sqlite3_changegroup * * An sqlite3_changegroup object is used to combine two or more changesets * (or patchsets) into a single changeset (or patchset). A single changegroup * object may combine changesets or patchsets, but not both. The output is * always in the same format as the input. * * If successful, this function returns SQLITE_OK and populates (*pp) with * a pointer to a new sqlite3_changegroup object before returning. The caller * should eventually free the returned object using a call to * sqlite3changegroup_delete(). If an error occurs, an SQLite error code * (i.e. SQLITE_NOMEM) is returned and *pp is set to NULL. * * The usual usage pattern for an sqlite3_changegroup object is as follows: * * <ul> * <li> It is created using a call to sqlite3changegroup_new(). * * <li> Zero or more changesets (or patchsets) are added to the object * by calling sqlite3changegroup_add(). * * <li> The result of combining all input changesets together is obtained * by the application via a call to sqlite3changegroup_output(). * * <li> The object is deleted using a call to sqlite3changegroup_delete(). * </ul> * * Any number of calls to add() and output() may be made between the calls to * new() and delete(), and in any order. * * As well as the regular sqlite3changegroup_add() and * sqlite3changegroup_output() functions, also available are the streaming * versions sqlite3changegroup_add_strm() and sqlite3changegroup_output_strm().
+  * CAPI3REF: Создать новый object группы изменений * CONSTRUCTOR: sqlite3_changegroup * * object sqlite3_changegroup используется для объединения двух или более наборов изменений * (или наборов исправлений) в один набор изменений (или набор исправлений). Один object группы изменений* может объединять наборы изменений или наборы исправлений, но не оба сразу. Выходные данные * всегда имеют тот же format, что и входные. * * В случае успеха эта function возвращает SQLITE_OK и заполняет (*pp) pointer на новый object sqlite3_changegroup перед возвратом. Вызывающий * должен в конечном итоге освободить возвращенный object, вызвав * sqlite3changegroup_delete(). В случае возникновения ошибки возвращается error code SQLite * (т. е. SQLITE_NOMEM), а для *pp устанавливается значение NULL. * * Обычный шаблон использования object sqlite3_changegroup следующий: * * <ul> * <li> Он создается с помощью вызова sqlite3changegroup_new(). * * <li> Ноль или несколько наборов изменений (или наборов патчей) добавляются к object * путем вызова sqlite3changegroup_add(). * * <li> . Результат объединения всех входных наборов изменений получается * приложением посредством вызова sqlite3changegroup_output(). * * <li> The object удаляется с помощью вызова sqlite3changegroup_delete(). * </ul> * * Любое количество вызовов add() и output() может быть сделано между вызовами * new() и delete() и в любом порядке. * * Помимо обычных function sqlite3changegroup_add() и * sqlite3changegroup_output(), также доступны потоковые * версии sqlite3changegroup_add_strm() и sqlite3changegroup_output_strm().
 
   **Форма вызова:**
 
@@ -594,15 +594,15 @@
   db\sql\sqlite3\sqlite3changegroup_new(pp := input_pp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:241796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241796) · [sqlite3.h:12483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12483)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_727374fec09cac73).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_727374fec09cac73).
 
 - [`db\sql\sqlite3changegroup_output`](../../docs/core_catalog/bindings/db.lm2#L22679)
 
-  * CAPI3REF: Obtain A Composite Changeset From A Changegroup * METHOD: sqlite3_changegroup * * Obtain a buffer containing a changeset (or patchset) representing the * current contents of the changegroup. If the inputs to the changegroup * were themselves changesets, the output is a changeset. Or, if the * inputs were patchsets, the output is also a patchset. * * As with the output of the sqlite3session_changeset() and * sqlite3session_patchset() functions, all changes related to a single * table are grouped together in the output of this function. Tables appear * in the same order as for the very first changeset added to the changegroup. * If the second or subsequent changesets added to the changegroup contain * changes for tables that do not appear in the first changeset, they are * appended onto the end of the output changeset, again in the order in * which they are first encountered. * * If an error occurs, an SQLite error code is returned and the output * variables (*pnData) and (*ppData) are set to 0. Otherwise, SQLITE_OK * is returned and the output variables are set to the size of and a * pointer to the output buffer, respectively. In this case it is the * responsibility of the caller to eventually free the buffer using a * call to sqlite3_free().
+  * CAPI3REF: Получить составной набор изменений из группы изменений. * METHOD: sqlite3_changegroup * * Получить buffer, содержащий набор изменений (или набор исправлений), * представляющий текущее содержимое группы изменений. Если входные данные группы изменений * сами по себе были наборами изменений, то выходные данные являются набором изменений. Или, если входные данные * были наборами исправлений, выходные данные также являются набором исправлений. * * Как и в случае с выводом function sqlite3session_changeset() и * sqlite3session_patchset(), все изменения, относящиеся к одной * таблице, группируются вместе в выводе этой function. Таблицы отображаются * в том же порядке, что и для самого первого набора изменений, добавленного в группу изменений. * Если второй или последующие наборы изменений, добавленные в группу изменений, содержат * изменения для таблиц, которых нет в первом наборе изменений, они * добавляются в конец выходного набора изменений, опять же в том порядке, * в котором они впервые встречаются. * * При возникновении ошибки возвращается error code SQLite, а выходным * переменным (*pnData) и (*ppData) присваивается значение 0. В противном случае возвращается SQLITE_OK *, а выходным переменным присваиваются размер и * pointer на output buffer соответственно. В этом случае * ответственность за освобождение buffer лежит на вызывающем * вызове sqlite3_free().
 
   **Форма вызова:**
 
@@ -610,15 +610,15 @@
   db\sql\sqlite3\sqlite3changegroup_output(arg1 := input_arg1; pnData := input_pnData; ppData := input_ppData)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:241902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241902) · [sqlite3.h:12660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12660)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ca3450039d05d6c3).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_ca3450039d05d6c3).
 
 - [`db\sql\sqlite3changegroup_output_strm`](../../docs/core_catalog/bindings/db.lm2#L22456)
 
-  * Streaming versions of changegroup_output().
+  * Потоковые версии changegroup_output().
 
   **Форма вызова:**
 
@@ -626,15 +626,15 @@
   db\sql\sqlite3\sqlite3changegroup_output_strm(arg1 := input_arg1; xOutput := input_xOutput; pOut := input_pOut)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:241933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241933) · [sqlite3.h:13403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13403)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a92f59441818cabf).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_a92f59441818cabf).
 
 - [`db\sql\sqlite3changegroup_schema`](../../docs/core_catalog/bindings/db.lm2#L22645)
 
-  * CAPI3REF: Add a Schema to a Changegroup * METHOD: sqlite3_changegroup_schema * * This method may be used to optionally enforce the rule that the changesets * added to the changegroup handle must match the schema of database zDb * ("main", "temp", or the name of an attached database). If * sqlite3changegroup_add() is called to add a changeset that is not compatible * with the configured schema, SQLITE_SCHEMA is returned and the changegroup * object is left in an undefined state. * * A changeset schema is considered compatible with the database schema in * the same way as for sqlite3changeset_apply(). Specifically, for each * table in the changeset, there exists a database table with: * * <ul> * <li> The name identified by the changeset, and * <li> at least as many columns as recorded in the changeset, and * <li> the primary key columns in the same position as recorded in * the changeset. * </ul> * * The output of the changegroup object always has the same schema as the * database nominated using this function. In cases where changesets passed * to sqlite3changegroup_add() have fewer columns than the corresponding table * in the database schema, these are filled in using the default column * values from the database schema. This makes it possible to combined * changesets that have different numbers of columns for a single table * within a changegroup, provided that they are otherwise compatible.
+  * CAPI3REF: добавление схемы в группу изменений. * METHOD: sqlite3_changegroup_schema * * Этот method может использоваться для опционального применения правила, согласно которому наборы изменений, * добавленные в handle группы изменений, должны соответствовать схеме базы данных zDb * ("main", "temp",  или имени присоединенной базы данных). Если * sqlite3changegroup_add() вызывается для добавления набора изменений, * несовместимого с настроенной схемой, возвращается SQLITE_SCHEMA, а object группы изменений * остается в неопределенном состоянии. * * Схема набора изменений считается совместимой со схемой базы данных * так же, как и для sqlite3changeset_apply(). В частности, для каждой * таблицы в наборе изменений существует таблица базы данных с: * * <ul> * <li> Именем, указанным в наборе изменений, * <li> как минимум с таким же количеством столбцов, как записано в наборе изменений, и * <li> столбцами первичного ключа в той же позиции, что записано в * наборе изменений. * </ul> * * Выходные данные object группы изменений всегда имеют ту же схему, что и * база данных, назначенная с помощью этой function. В тех случаях, когда наборы изменений, переданные * в sqlite3changegroup_add(), содержат меньше столбцов, чем соответствующая таблица * в схеме базы данных, они заполняются с использованием значений столбцов по умолчанию * из схемы базы данных. Это позволяет комбинировать * наборы изменений, которые имеют разное количество столбцов для одной таблицы * внутри группы изменений, при условии, что в остальном они совместимы.
 
   **Форма вызова:**
 
@@ -642,15 +642,15 @@
   db\sql\sqlite3\sqlite3changegroup_schema(arg1 := input_arg1; arg2 := input_arg2; zDb := input_zDb)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:241839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241839) · [sqlite3.h:12521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12521)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b20764d7b0196c9b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_b20764d7b0196c9b).
 
 - [`db\sql\sqlite3rebaser_configure`](../../docs/core_catalog/bindings/db.lm2#L23450)
 
-  * CAPI3REF: Configure a changeset rebaser object. * EXPERIMENTAL * * Configure the changeset rebaser object to rebase changesets according * to the conflict resolutions described by buffer pRebase (size nRebase * bytes), which must have been obtained from a previous call to * sqlite3changeset_apply_v2().
+  * CAPI3REF: Настройте object перебазирования набора изменений. * EXPERIMENTAL * * Настройте object перебазирования набора изменений для перебазирования наборов изменений * в соответствии с разрешениями конфликтов, описанными buffer pRebase (размер nRebase * byte), который должен быть получен в результате предыдущего вызова * sqlite3changeset_apply_v2().
 
   **Форма вызова:**
 
@@ -658,15 +658,15 @@
   db\sql\sqlite3\sqlite3rebaser_configure(arg1 := input_arg1; nRebase := input_nRebase; pRebase := input_pRebase)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:242300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242300) · [sqlite3.h:13181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13181)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f2a3208cfcb6b88d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_f2a3208cfcb6b88d).
 
 - [`db\sql\sqlite3rebaser_create`](../../docs/core_catalog/bindings/db.lm2#L25428)
 
-  * CAPI3REF: Create a changeset rebaser object. * EXPERIMENTAL * * Allocate a new changeset rebaser object. If successful, set (*ppNew) to * point to the new object and return SQLITE_OK. Otherwise, if an error * occurs, return an SQLite error code (e.g. SQLITE_NOMEM) and set (*ppNew) * to NULL.
+  * CAPI3REF: Создайте object ребазера набора изменений. * EXPERIMENTAL * * Выделите новый object ребазера набора изменений. В случае успеха установите (*ppNew), чтобы * указать на новый object и вернуть SQLITE_OK. В противном случае, если возникает ошибка *, верните error code SQLite (например, SQLITE_NOMEM) и установите (*ppNew) * на NULL.
 
   **Форма вызова:**
 
@@ -674,15 +674,15 @@
   db\sql\sqlite3\sqlite3rebaser_create(ppNew := input_ppNew)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:242283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242283) · [sqlite3.h:13170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13170)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b0291872bd99dc07).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_b0291872bd99dc07).
 
 - [`db\sql\sqlite3rebaser_delete`](../../docs/core_catalog/bindings/db.lm2#L24956)
 
-  * CAPI3REF: Delete a changeset rebaser object. * EXPERIMENTAL * * Delete the changeset rebaser object and all associated resources. There * should be one call to this function for each successful invocation * of sqlite3rebaser_create().
+  * CAPI3REF: Удалить object ребазера набора изменений. * EXPERIMENTAL * * Удалите object ребазера набора изменений и все связанные ресурсы. Для * каждого успешного вызова * sqlite3rebaser_create() должен быть один вызов этой function.
 
   **Форма вызова:**
 
@@ -690,15 +690,15 @@
   db\sql\sqlite3\sqlite3rebaser_delete(p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:242357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242357) · [sqlite3.h:13215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13215)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a2f6946f1d136e90).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_a2f6946f1d136e90).
 
 - [`db\sql\sqlite3rebaser_rebase`](../../docs/core_catalog/bindings/db.lm2#L23433)
 
-  * CAPI3REF: Rebase a changeset * EXPERIMENTAL * * Argument pIn must point to a buffer containing a changeset nIn bytes * in size. This function allocates and populates a buffer with a copy * of the changeset rebased according to the configuration of the * rebaser object passed as the first argument. If successful, (*ppOut) * is set to point to the new buffer containing the rebased changeset and * (*pnOut) to its size in bytes and SQLITE_OK returned. It is the * responsibility of the caller to eventually free the new buffer using * sqlite3_free(). Otherwise, if an error occurs, (*ppOut) and (*pnOut) * are set to zero and an SQLite error code returned.
+  * CAPI3REF: Перебазировать набор изменений * EXPERIMENTAL * * argument pIn должен указывать на buffer, содержащий набор изменений размером * nIn в byte. Эта function выделяет и заполняет buffer копией * набора изменений, перебазированного в соответствии с конфигурацией * object rebaser, переданного в качестве первого argument. В случае успеха (*ppOut) * устанавливается так, чтобы указывать на новый buffer, содержащий перебазированный набор изменений, а * (*pnOut) — на его размер в byte, и возвращается SQLITE_OK. Вызвавшая сторона несет ответственность за освобождение нового buffer с помощью * sqlite3_free(). В противном случае, если возникает ошибка, (*ppOut) и (*pnOut) * устанавливаются в ноль и возвращается error code SQLite.
 
   **Форма вызова:**
 
@@ -706,15 +706,15 @@
   db\sql\sqlite3\sqlite3rebaser_rebase(arg1 := input_arg1; nIn := input_nIn; pIn := input_pIn; pnOut := input_pnOut; ppOut := input_ppOut)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:242317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242317) · [sqlite3.h:13195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13195)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_deb542c4af9d8b92).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_deb542c4af9d8b92).
 
 - [`db\sql\sqlite3rebaser_rebase_strm`](../../docs/core_catalog/bindings/db.lm2#L23411)
 
-  * Rebase a changeset according to current rebaser configuration
+  * Перебазируйте набор изменений в соответствии с текущей конфигурацией ребазера.
 
   **Форма вызова:**
 
@@ -722,15 +722,15 @@
   db\sql\sqlite3\sqlite3rebaser_rebase_strm(pRebaser := input_pRebaser; xInput := input_xInput; pIn := input_pIn; xOutput := input_xOutput; pOut := input_pOut)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:242336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242336) · [sqlite3.h:13407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13407)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_beeccb619a412569).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_beeccb619a412569).
 
 - [`db\sql\sqlite3session_attach`](../../docs/core_catalog/bindings/db.lm2#L23575)
 
-  * CAPI3REF: Attach A Table To A Session Object * METHOD: sqlite3_session * * If argument zTab is not NULL, then it is the name of a table to attach * to the session object passed as the first argument. All subsequent changes * made to the table while the session object is enabled will be recorded. See * documentation for [sqlite3session_changeset()] for further details. * * Or, if argument zTab is NULL, then changes are recorded for all tables * in the database. If additional tables are added to the database (by * executing "CREATE TABLE" statements) after this call is made, changes for * the new tables are also recorded. * * Changes can only be recorded for tables that have a PRIMARY KEY explicitly * defined as part of their CREATE TABLE statement. It does not matter if the * PRIMARY KEY is an "INTEGER PRIMARY KEY" (rowid alias) or not. The PRIMARY * KEY may consist of a single column, or may be a composite key. * * It is not an error if the named table does not exist in the database. Nor * is it an error if the named table does not have a PRIMARY KEY. However, * no changes will be recorded in either of these scenarios. * * Changes are not recorded for individual rows that have NULL values stored * in one or more of their PRIMARY KEY columns. * * SQLITE_OK is returned if the call completes without error. Or, if an error * occurs, an SQLite error code (e.g. SQLITE_NOMEM) is returned. * * <h3>Special sqlite_stat1 Handling</h3> * * As of SQLite version 3.22.0, the "sqlite_stat1" table is an exception to * some of the rules above. In SQLite, the schema of sqlite_stat1 is: * * CREATE TABLE sqlite_stat1(tbl,idx,stat) * * * Even though sqlite_stat1 does not have a PRIMARY KEY, changes are * recorded for it as if the PRIMARY KEY is (tbl,idx). Additionally, changes * are recorded for rows for which (idx IS NULL) is true. However, for such * rows a zero-length blob (SQL value X'') is stored in the changeset or * patchset instead of a NULL value. This allows such changesets to be * manipulated by legacy implementations of sqlite3changeset_invert(), * concat() and similar. * * The sqlite3changeset_apply() function automatically converts the * zero-length blob back to a NULL value when updating the sqlite_stat1 * table. However, if the application calls sqlite3changeset_new(), * sqlite3changeset_old() or sqlite3changeset_conflict on a changeset * iterator directly (including on a changeset iterator passed to a * conflict-handler callback) then the X'' value is returned. The application * must translate X'' to NULL itself if required. * * Legacy (older than 3.22.0) versions of the sessions module cannot capture * changes made to the sqlite_stat1 table. Legacy versions of the * sqlite3changeset_apply() function silently ignore any modifications to the * sqlite_stat1 table that are part of a changeset or patchset.
+  * CAPI3REF: присоединение таблицы к object сеанса * METHOD: sqlite3_session * * Если argument zTab не равен NULL, то это имя таблицы, * прикрепляемой к object сеанса, передаваемое в качестве первого argument. Все последующие изменения *, внесенные в таблицу, пока object сеанса включен, будут записаны. См. * документацию для [sqlite3session_changeset()] для получения более подробной информации. * * Или, если argument zTab равен NULL, то изменения записываются для всех таблиц * в базе данных. Если в базу данных добавляются дополнительные таблицы (путем * выполнения операторов "CREATE TABLE") после выполнения этого вызова, изменения для * новых таблиц также записываются. * * Изменения могут быть записаны только для таблиц, в которых PRIMARY KEY  явно * определен как часть оператора CREATE TABLE . Не имеет значения, является ли * PRIMARY KEY  "INTEGER PRIMARY KEY" (псевдоним строки) или нет. PRIMARY * KEY  может состоять из одного столбца или быть составным ключом. * * Это не ошибка, если именованная таблица не существует в базе данных. Также * это не ошибка, если именованная таблица не имеет PRIMARY KEY. Однако * никакие изменения не будут записаны ни в одном из этих сценариев. * * Изменения не записываются для отдельных строк, значения NULL которых хранятся * в одном или нескольких столбцах PRIMARY KEY . * * SQLITE_OK возвращается, если вызов завершается без ошибок. Или, если возникает ошибка *, возвращается error code SQLite (например, SQLITE_NOMEM). * * <h3>Special sqlite_stat1 Handling</h3> * * Начиная с версии SQLite 3.22.0, , таблица "sqlite_stat1" является исключением из * некоторых правил, приведенных выше. В SQLite схема sqlite_stat1 выглядит так: * * CREATE TABLE sqlite_stat1(tbl,idx,stat) * * * Несмотря на то, что sqlite_stat1 не имеет PRIMARY KEY, , изменения * записываются для него так, как будто PRIMARY KEY is (tbl,idx). Дополнительно изменения * записываются для строк, для которых (idx IS NULL)  имеет значение true. Однако для таких * строк в наборе изменений или * наборе исправлений хранится большой двоичный object нулевой длины (значение SQL X'') вместо значения NULL. Это позволяет * манипулировать такими наборами изменений с помощью устаревших реализаций sqlite3changeset_invert(), * concat() и им подобных. * * function sqlite3changeset_apply() автоматически преобразует * большой двоичный object нулевой длины обратно в значение NULL при обновлении * таблицы sqlite_stat1. Однако если приложение вызывает sqlite3changeset_new(), * sqlite3changeset_old() or sqlite3changeset_conflict непосредственно в iterator набора изменений * (в том числе в iterator набора изменений, переданном в callback * обработчика конфликтов), тогда возвращается значение X''. Приложение * должно само преобразовать X'' в NULL, если это необходимо. * * Устаревшие версии (версии модуля сеансов старше 3.22.0)  не могут * фиксировать изменения, внесенные в таблицу sqlite_stat1. Устаревшие версии function * sqlite3changeset_apply() молча игнорируют любые изменения в * таблице sqlite_stat1, которые являются частью набора изменений или набора исправлений.
 
   **Форма вызова:**
 
@@ -738,15 +738,15 @@
   db\sql\sqlite3\sqlite3session_attach(pSession := input_pSession; zTab := input_zTab)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.h:11765](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11765) · [sqlite3.h:11823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11823)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4626439567666dd2).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_4626439567666dd2).
 
 - [`db\sql\sqlite3session_config`](../../docs/core_catalog/bindings/db.lm2#L21201)
 
-  * CAPI3REF: Configure global parameters * * The sqlite3session_config() interface is used to make global configuration * changes to the sessions module in order to tune it to the specific needs * of the application. * * The sqlite3session_config() interface is not threadsafe. If it is invoked * while any other thread is inside any other sessions method then the * results are undefined. Furthermore, if it is invoked after any sessions * related objects have been created, the results are also undefined. * * The first argument to the sqlite3session_config() function must be one * of the SQLITE_SESSION_CONFIG_XXX constants defined below. The * interpretation of the (void*) value passed as the second parameter and * the effect of calling this function depends on the value of the first * parameter. * * <dl> * <dt>SQLITE_SESSION_CONFIG_STRMSIZE<dd> * By default, the sessions module streaming interfaces attempt to input * and output data in approximately 1 KiB chunks. This operand may be used * to set and query the value of this configuration setting. The pointer * passed as the second argument must point to a value of type (int). * If this value is greater than 0, it is used as the new streaming data * chunk size for both input and output. Before returning, the (int) value * pointed to by pArg is set to the final value of the streaming interface * chunk size. * </dl> * * This function returns SQLITE_OK if successful, or an SQLite error code * otherwise.
+  * CAPI3REF: Настройка глобальных parameter * * Интерфейс sqlite3session_config() используется для внесения глобальных конфигурационных * изменений в модуль сеансов с целью настройки его под конкретные нужды * приложения. * * Интерфейс sqlite3session_config() не является потокобезопасным. Если он вызывается * в то время, как любой другой thread находится внутри любого другого method сеанса, * результаты не определены. Более того, если он вызывается после создания любых object, связанных с сеансами *, результаты также не определены. * * Первый argument function sqlite3session_config() должен быть одной из * констант SQLITE_SESSION_CONFIG_XXX, определенных ниже. * Интерпретация значения (void*), передаваемого в качестве второго parameter, и * эффект вызова этой function зависит от значения * первого parameter. * * <dl> * <dt>SQLITE_SESSION_CONFIG_STRMSIZE<dd> * По умолчанию интерфейсы потоковой передачи модуля сеансов пытаются вводить * и выводить данные порциями примерно 1 KiB. Этот операнд может использоваться * для установки и запроса значения этого parameter конфигурации. pointer *, передаваемый в качестве второго argument, должен указывать на значение type (int). * Если это значение больше, чем 0, оно используется в качестве нового размера фрагмента * потоковых данных как для ввода, так и для вывода. Перед возвратом значение (int), * на которое указывает pArg, устанавливается на конечное значение размера фрагмента интерфейса потоковой передачи *. * </dl> * * Эта function возвращает SQLITE_OK в случае успеха или error code SQLite * в противном случае.
 
   **Форма вызова:**
 
@@ -754,15 +754,15 @@
   db\sql\sqlite3\sqlite3session_config(op := input_op; pArg := input_pArg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:242368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242368) · [sqlite3.h:13415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13415)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ec6ed651229c9f77).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_ec6ed651229c9f77).
 
 - [`db\sql\sqlite3session_create`](../../docs/core_catalog/bindings/db.lm2#L22102)
 
-  * CAPI3REF: Create A New Session Object * CONSTRUCTOR: sqlite3_session * * Create a new session object attached to database handle db. If successful, * a pointer to the new object is written to *ppSession and SQLITE_OK is * returned. If an error occurs, *ppSession is set to NULL and an SQLite * error code (e.g. SQLITE_NOMEM) is returned. * * It is possible to create multiple session objects attached to a single * database handle. * * Session objects created using this function should be deleted using the * [sqlite3session_delete()] function before the database handle that they * are attached to is itself closed. If the database handle is closed before * the session object is deleted, then the results of calling any session * module function, including [sqlite3session_delete()] on the session object * are undefined. * * Because the session module uses the [sqlite3_preupdate_hook()] API, it * is not possible for an application to register a pre-update hook on a * database handle that has one or more session objects attached. Nor is * it possible to create a session object attached to a database handle for * which a pre-update hook is already defined. The results of attempting * either of these things are undefined. * * The session object will be used to create changesets for tables in * database zDb, where zDb is either "main", or "temp", or the name of an * attached database. It is not an error if database zDb is not attached * to the database when the session object is created.
+  * CAPI3REF: Создать новый object сеанса * CONSTRUCTOR: sqlite3_session * * Создать новый object сеанса, прикрепленный к handle базы данных db. В случае успеха * pointer на новый object записывается в *ppSession и * возвращается SQLITE_OK. В случае возникновения ошибки для *ppSession устанавливается значение NULL и возвращается error code SQLite * (например, SQLITE_NOMEM). * * Возможно создание нескольких object сеанса, прикрепленных к одному * handle базы данных. * * object сеанса, созданные с помощью этой function, должны быть удалены с помощью function * [sqlite3session_delete()] до того, как handle базы данных, к которому они * присоединены, сам закроется. Если handle базы данных закрыт до * удаления object сеанса, то результаты вызова любой function модуля сеанса *, включая [sqlite3session_delete()] для object сеанса *, не определены. * * Поскольку модуль сеанса использует [sqlite3_preupdate_hook()] API, it *, приложение не может зарегистрировать ловушку предварительного обновления * для handle базы данных, к которому прикреплен один или несколько object сеанса. Также * невозможно создать object сеанса, прикрепленный к handle базы данных, * для которого уже определен крючок предварительного обновления. Результаты попытки * любой из этих вещей не определены. * * object сеанса будет использоваться для создания наборов изменений для таблиц в * базе данных zDb, где zDb — это либо "main", либо "temp", либо имя * присоединенной базы данных. Это не ошибка, если база данных zDb не присоединена * к базе данных при создании object сеанса.
 
   **Форма вызова:**
 
@@ -770,15 +770,15 @@
   db\sql\sqlite3\sqlite3session_create(db := input_db; zDb := input_zDb; ppSession := input_ppSession)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.h:11617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11617) · [sqlite3.h:11648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11648)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7962fd7e9d2a92a1).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_7962fd7e9d2a92a1).
 
 - [`db\sql\sqlite3session_delete`](../../docs/core_catalog/bindings/db.lm2#L25001)
 
-  * CAPI3REF: Delete A Session Object * DESTRUCTOR: sqlite3_session * * Delete a session object previously allocated using * [sqlite3session_create()]. Once a session object has been deleted, the * results of attempting to use pSession with any other session module * function are undefined. * * Session objects must be deleted before the database handle to which they * are attached is closed. Refer to the documentation for * [sqlite3session_create()] for details.
+  * CAPI3REF: удалить object сеанса * DESTRUCTOR: sqlite3_session * * Удалить object сеанса, ранее выделенный с помощью * [sqlite3session_create()]. После удаления object сеанса * результаты попытки использования pSession с любой другой function модуля сеанса * не определены. * * object сеанса должны быть удалены до закрытия handle базы данных, к которому они * прикреплены. Подробности см. в документации * [sqlite3session_create()].
 
   **Форма вызова:**
 
@@ -786,15 +786,15 @@
   db\sql\sqlite3\sqlite3session_delete(pSession := input_pSession)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:237476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L237476) · [sqlite3.h:11654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11654)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d2ffd7ed60140f23).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_d2ffd7ed60140f23).
 
 - [`db\sql\sqlite3session_diff`](../../docs/core_catalog/bindings/db.lm2#L23560)
 
-  * CAPI3REF: Load The Difference Between Tables Into A Session * METHOD: sqlite3_session * * If it is not already attached to the session object passed as the first * argument, this function attaches table zTbl in the same manner as the * [sqlite3session_attach()] function. If zTbl does not exist, or if it * does not have a primary key, this function is a no-op (but does not return * an error). * * Argument zFromDb must be the name of a database ("main", "temp" etc.) * attached to the same database handle as the session object that contains * a table compatible with the table attached to the session by this function. * A table is considered compatible if it: * * <ul> * <li> Has the same name, * <li> Has the same set of columns declared in the same order, and * <li> Has the same PRIMARY KEY definition. * </ul> * * If the tables are not compatible, SQLITE_SCHEMA is returned. If the tables * are compatible but do not have any PRIMARY KEY columns, it is not an error * but no changes are added to the session object. As with other session * APIs, tables without PRIMARY KEYs are simply ignored. * * This function adds a set of changes to the session object that could be * used to update the table in database zFrom (call this the "from-table") * so that its content is the same as the table attached to the session * object (call this the "to-table"). Specifically: * * <ul> * <li> For each row (primary key) that exists in the to-table but not in * the from-table, an INSERT record is added to the session object. * * <li> For each row (primary key) that exists in the to-table but not in * the from-table, a DELETE record is added to the session object. * * <li> For each row (primary key) that exists in both tables, but features * different non-PK values in each, an UPDATE record is added to the * session. * </ul> * * To clarify, if this function is called and then a changeset constructed * using [sqlite3session_changeset()], then after applying that changeset to * database zFrom the contents of the two compatible tables would be * identical. * * Unless the call to this function is a no-op as described above, it is an * error if database zFrom does not exist or does not contain the required * compatible table. * * If the operation is successful, SQLITE_OK is returned. Otherwise, an SQLite * error code. In this case, if argument pzErrMsg is not NULL, *pzErrMsg * may be set to point to a buffer containing an English language error * message. It is the responsibility of the caller to free this buffer using * sqlite3_free().
+  * CAPI3REF: загрузка разницы между таблицами в сеанс * METHOD: sqlite3_session * * Если он еще не прикреплен к object сеанса, переданному в качестве первого * argument, эта function присоединяет таблицу zTbl таким же образом, как * function [sqlite3session_attach()]. Если zTbl не существует или * не имеет первичного ключа, эта function неактивна (но не возвращает * ошибку). * * argument zFromDb должен быть именем базы данных ("main", "temp" etc.) * прикрепленным к тому же handle базы данных, что и object сеанса, который содержит * таблицу, совместимую с таблицей, прикрепленной к сеансу с помощью этой function. * Таблица считается совместимой, если она: * * <ul> * <li>  имеет одинаковое имя, * <li> имеет одинаковый набор столбцов, объявленных в том же порядке, и * <li> имеет одинаковое определение PRIMARY KEY . * </ul> * * Если таблицы несовместимы, возвращается SQLITE_SCHEMA. Если таблицы * совместимы, но не содержат столбцов PRIMARY KEY , это не является ошибкой, * но никакие изменения в object сеанса не добавляются. Как и в случае с другими сеансовыми * API, таблицы без ключей PRIMARY просто игнорируются. * * Эта function добавляет набор изменений к object сеанса, который можно * использовать для обновления таблицы в базе данных zFrom (назовем ее "from-table") * так, чтобы ее содержимое было таким же, как таблица, прикрепленная к object сеанса * (назовем ее "to-table"). В частности: * * <ul> * <li> Для каждой строки (первичного ключа), которая существует в таблице to, но не в * таблице from, к object сеанса добавляется record INSERT. * * <li> Для каждой строки (первичного ключа), которая существует в таблице to, но не в * таблице from, к object сеанса добавляется record DELETE. * * <li> Для каждой строки (первичного ключа), которая существует в обеих таблицах, но содержит * разные значения, отличные от PK, в * сеанс добавляется record UPDATE. * </ul> * * Чтобы уточнить: если эта function вызывается, а затем создается набор изменений * с использованием [sqlite3session_changeset()], то после применения этого набора изменений к * базе данных zFrom содержимое двух совместимых таблиц будет * идентичным. * * Если вызов этой function не является пустым, как описано выше, это * ошибка, если база данных zFrom не существует или не содержит требуемой * совместимой таблицы. * * Если операция прошла успешно, возвращается SQLITE_OK. В противном случае error code SQLite*. В этом случае, если argument pzErrMsg не равен NULL, *pzErrMsg * , можно установить его так, чтобы он указывал на buffer, содержащий * сообщение об ошибке на английском языке. Ответственность за освобождение этого buffer с помощью * sqlite3_free() лежит на вызывающем object.
 
   **Форма вызова:**
 
@@ -802,15 +802,15 @@
   db\sql\sqlite3\sqlite3session_diff(pSession := input_pSession; zFromDb := input_zFromDb; zTbl := input_zTbl; pzErrMsg := input_pzErrMsg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.h:11975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11975) · [sqlite3.h:12033](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12033)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8bca689cbb705c6e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_8bca689cbb705c6e).
 
 - [`db\sql\sqlite3session_enable`](../../docs/core_catalog/bindings/db.lm2#L23590)
 
-  * CAPI3REF: Enable Or Disable A Session Object * METHOD: sqlite3_session * * Enable or disable the recording of changes by a session object. When * enabled, a session object records changes made to the database. When * disabled - it does not. A newly created session object is enabled. * Refer to the documentation for [sqlite3session_changeset()] for further * details regarding how enabling and disabling a session object affects * the eventual changesets. * * Passing zero to this function disables the session. Passing a value * greater than zero enables it. Passing a value less than zero is a * no-op, and may be used to query the current state of the session. * * The return value indicates the final state of the session object: 0 if * the session is disabled, or 1 if it is enabled.
+  * CAPI3REF: включить или отключить object сеанса * METHOD: sqlite3_session * * Включить или отключить record изменений object сеанса. Если * включено, object сеанса записывает изменения, внесенные в базу данных. При * отключении - нет. Вновь созданный object сеанса включен. * Обратитесь к документации по [sqlite3session_changeset()] для получения более подробной * информации о том, как включение и отключение object сеанса влияет * на возможные наборы изменений. * * Передача нуля в эту function отключает сеанс. Передача значения * больше нуля включает это. Передача значения меньше нуля является * недействующей операцией и может использоваться для запроса текущего состояния сеанса. * * return value указывает окончательное состояние object сеанса: 0, если * сеанс отключен, или 1, если он включен.
 
   **Форма вызова:**
 
@@ -818,15 +818,15 @@
   db\sql\sqlite3\sqlite3session_enable(pSession := input_pSession; bEnable := input_bEnable)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:238349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238349) · [sqlite3.h:11715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11715)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8144953da61c8de2).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_8144953da61c8de2).
 
 - [`db\sql\sqlite3session_indirect`](../../docs/core_catalog/bindings/db.lm2#L23605)
 
-  * CAPI3REF: Set Or Clear the Indirect Change Flag * METHOD: sqlite3_session * * Each change recorded by a session object is marked as either direct or * indirect. A change is marked as indirect if either: * * <ul> * <li> The session object "indirect" flag is set when the change is * made, or * <li> The change is made by an SQL trigger or foreign key action * instead of directly as a result of a users SQL statement. * </ul> * * If a single row is affected by more than one operation within a session, * then the change is considered indirect if all operations meet the criteria * for an indirect change above, or direct otherwise. * * This function is used to set, clear or query the session object indirect * flag. If the second argument passed to this function is zero, then the * indirect flag is cleared. If it is greater than zero, the indirect flag * is set. Passing a value less than zero does not modify the current value * of the indirect flag, and may be used to query the current state of the * indirect flag for the specified session object. * * The return value indicates the final state of the indirect flag: 0 if * it is clear, or 1 if it is set.
+  * CAPI3REF: установка или снятие flag косвенного изменения * METHOD: sqlite3_session * * Каждое изменение, записанное object сеанса, помечается как прямое или * косвенное. Изменение помечается как косвенное, если: * * <ul> * <li> flag object сеанса "indirect" устанавливается при * внесении изменения, или * <li> Изменение вносится триггером SQL или действием внешнего ключа *, а не непосредственно в результате оператора SQL пользователя. * </ul> * * Если на одну строку влияет более чем одна операция в течение сеанса, * тогда изменение считается косвенным, если все операции соответствуют критериям * для косвенного изменения, указанным выше, или прямым в противном случае. * * Эта function используется для установки, очистки или запроса косвенного * flag object сеанса. Если второй argument, переданный в эту function, равен нулю, то косвенный flag * сбрасывается. Если оно больше нуля, устанавливается косвенный flag *. Передача значения меньше нуля не изменяет * текущее значение косвенного flag и может использоваться для запроса текущего состояния * косвенного flag для указанного object сеанса. * * return value указывает окончательное состояние косвенного flag: 0, если * он сброшен, или 1, если он установлен.
 
   **Форма вызова:**
 
@@ -834,15 +834,15 @@
   db\sql\sqlite3\sqlite3session_indirect(pSession := input_pSession; bIndirect := input_bIndirect)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:238363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238363) · [sqlite3.h:11735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11735)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d54dc8c78a1edcd3).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_d54dc8c78a1edcd3).
 
 - [`db\sql\sqlite3session_isempty`](../../docs/core_catalog/bindings/db.lm2#L24989)
 
-  * CAPI3REF: Test if a changeset has recorded any changes. * * Return non-zero if no changes to attached tables have been recorded by * the session object passed as the first argument. Otherwise, if one or * more changes have been recorded, return zero. * * Even if this function returns zero, it is possible that calling * [sqlite3session_changeset()] on the session handle may still return a * changeset that contains no changes. This can happen when a row in * an attached table is modified and then later on the original values * are restored. However, if this function returns non-zero, then it is * guaranteed that a call to sqlite3session_changeset() will return a * changeset containing zero changes.
+  * CAPI3REF: Проверьте, записаны ли в наборе изменений какие-либо изменения. * * Возвращает ненулевое значение, если никакие изменения в присоединенных таблицах не были записаны * object сеанса, переданным в качестве первого argument. В противном случае, если было записано одно или * несколько изменений, верните ноль. * * Даже если эта function возвращает ноль, возможно, что вызов * [sqlite3session_changeset()] для handle сеанса все равно может вернуть * набор изменений, не содержащий никаких изменений. Это может произойти, когда строка в * присоединенной таблице изменяется, а затем позднее * восстанавливаются исходные значения. Однако, если эта function возвращает ненулевое значение, то * гарантировано, что вызов sqlite3session_changeset() вернет * набор изменений, содержащий нулевые изменения.
 
   **Форма вызова:**
 
@@ -850,15 +850,15 @@
   db\sql\sqlite3\sqlite3session_isempty(pSession := input_pSession)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:238377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238377) · [sqlite3.h:12076](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12076)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cbcc6ec156c6ab6c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_cbcc6ec156c6ab6c).
 
 - [`db\sql\sqlite3session_memory_used`](../../docs/core_catalog/bindings/db.lm2#L24977)
 
-  * CAPI3REF: Query for the amount of heap memory used by a session object. * * This API returns the total amount of heap memory in bytes currently * used by the session object passed as the only argument.
+  * CAPI3REF: Запрос объема динамической memory, используемой object сеанса. * * Этот API возвращает общий объем динамической memory в byte, * используемый в данный момент object сеанса, переданным в качестве единственного argument.
 
   **Форма вызова:**
 
@@ -866,15 +866,15 @@
   db\sql\sqlite3\sqlite3session_memory_used(pSession := input_pSession)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:238394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238394) · [sqlite3.h:12093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12093)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_bc6c53a119a941c5).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_bc6c53a119a941c5).
 
 - [`db\sql\sqlite3session_object_config`](../../docs/core_catalog/bindings/db.lm2#L23622)
 
-  * CAPI3REF: Configure a Session Object * METHOD: sqlite3_session * * This method is used to configure a session object after it has been * created. At present the only valid values for the second parameter are * [SQLITE_SESSION_OBJCONFIG_SIZE] and [SQLITE_SESSION_OBJCONFIG_ROWID]. *
+  * CAPI3REF: Настройка object сеанса * METHOD: sqlite3_session * * Этот method используется для настройки object сеанса * после его создания. В настоящее время единственными допустимыми значениями второго parameter являются * [SQLITE_SESSION_OBJCONFIG_SIZE] и [SQLITE_SESSION_OBJCONFIG_ROWID]. *
 
   **Форма вызова:**
 
@@ -882,15 +882,15 @@
   db\sql\sqlite3\sqlite3session_object_config(arg1 := input_arg1; op := input_op; pArg := input_pArg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:238401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238401) · [sqlite3.h:11669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11669)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_566fc9d9dd64a5f0).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_566fc9d9dd64a5f0).
 
 - [`db\sql\sqlite3session_patchset`](../../docs/core_catalog/bindings/db.lm2#L23657)
 
-  * CAPI3REF: Generate A Patchset From A Session Object * METHOD: sqlite3_session * * The differences between a patchset and a changeset are that: * * <ul> * <li> DELETE records consist of the primary key fields only. The * original values of other fields are omitted. * <li> The original values of any modified fields are omitted from * UPDATE records. * </ul> * * A patchset blob may be used with up to date versions of all * sqlite3changeset_xxx API functions except for sqlite3changeset_invert(), * which returns SQLITE_CORRUPT if it is passed a patchset. Similarly, * attempting to use a patchset blob with old versions of the * sqlite3changeset_xxx APIs also provokes an SQLITE_CORRUPT error. * * Because the non-primary key "old.*" fields are omitted, no * SQLITE_CHANGESET_DATA conflicts can be detected or reported if a patchset * is passed to the sqlite3changeset_apply() API. Other conflict types work * in the same way as for changesets. * * Changes within a patchset are ordered in the same way as for changesets * generated by the sqlite3session_changeset() function (i.e. all changes for * a single table are grouped together, tables appear in the order in which * they were attached to the session object).
+  * CAPI3REF: Создание набора исправлений из object сеанса * METHOD: sqlite3_session * *  Различия между набором исправлений и набором изменений заключаются в следующем: * * record <ul> * <li> DELETE  состоят только из field первичного ключа. * Исходные значения других field опускаются. * <li> Исходные значения всех измененных field исключаются из record * UPDATE. * </ul> * * Большой двоичный object набора исправлений может использоваться с актуальными версиями всех * sqlite3changeset_xxx API  function, за исключением sqlite3changeset_invert(), * которая возвращает SQLITE_CORRUPT, если ему передан набор исправлений. Аналогично, * попытка использовать большой двоичный object набора исправлений со старыми версиями API * sqlite3changeset_xxx также вызывает ошибку SQLITE_CORRUPT. * * Поскольку field "old.*", не относящиеся к первичному ключу, опущены, * конфликты SQLITE_CHANGESET_DATA не могут быть обнаружены или сообщены, если набор исправлений * передается в sqlite3changeset_apply() API. . Другие type конфликтов работают * так же, как и для наборов изменений. * * Изменения внутри патчсета упорядочиваются так же, как и для наборов изменений, * сгенерированных function sqlite3session_changeset() (т.е. все изменения для * одной таблицы группируются вместе, таблицы отображаются в том порядке, в котором * они были прикреплены к object сеанса).
 
   **Форма вызова:**
 
@@ -898,15 +898,15 @@
   db\sql\sqlite3\sqlite3session_patchset(pSession := input_pSession; pnPatchset := input_pnPatchset; ppPatchset := input_ppPatchset)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.h:12041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12041) · [sqlite3.h:12070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12070)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ebcad9c7f9975360).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_ebcad9c7f9975360).
 
 - [`db\sql\sqlite3session_patchset_strm`](../../docs/core_catalog/bindings/db.lm2#L23540)
 
-  * Streaming version of sqlite3session_patchset().
+  * Потоковая версия sqlite3session_patchset().
 
   **Форма вызова:**
 
@@ -914,15 +914,15 @@
   db\sql\sqlite3\sqlite3session_patchset_strm(pSession := input_pSession; xOutput := input_xOutput; pOut := input_pOut)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.c:238321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238321) · [sqlite3.h:13394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13394)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_faa40046c9489353).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_faa40046c9489353).
 
 - [`db\sql\sqlite3session_table_filter`](../../docs/core_catalog/bindings/db.lm2#L23517)
 
-  * CAPI3REF: Set a table filter on a Session Object. * METHOD: sqlite3_session * * The second argument (xFilter) is the "filter callback". For changes to rows * in tables that are not attached to the Session object, the filter is called * to determine whether changes to the table's rows should be tracked or not. * If xFilter returns 0, changes are not tracked. Note that once a table is * attached, xFilter will not be called again.
+  * CAPI3REF: Установите фильтр таблицы для object сеанса. * METHOD: sqlite3_session * * Второй argument (xFilter) — это "filter callback". Для изменений строк * в таблицах, которые не привязаны к object Session, вызывается фильтр *, чтобы определить, следует ли отслеживать изменения в строках таблицы или нет. * Если xFilter возвращает 0, изменения не отслеживаются. Обратите внимание, что после * присоединения таблицы xFilter больше не будет вызываться.
 
   **Форма вызова:**
 
@@ -930,10 +930,10 @@
   db\sql\sqlite3\sqlite3session_table_filter(pSession := input_pSession; xFilter := input_xFilter; pCtx := input_pCtx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sqlite3.h:11828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11828) · [sqlite3.h:11838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11838)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_93208dd99399029e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_93208dd99399029e).
 
 [Все группы операторов](../operators.ru.md) · [Базы данных SQL](db-sql.ru.md)

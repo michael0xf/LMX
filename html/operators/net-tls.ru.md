@@ -49,11 +49,11 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_ciphersuite_from_id(ciphersuite_id := input_ciphersuite_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_ciphersuites.h:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ciphersuites.h#L464)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3338ccb25d7041a2).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3338ccb25d7041a2).
 
 - [`net\tls\mbedtls_ssl_ciphersuite_from_string`](../../docs/core_catalog/bindings/net.lm2#L26801)
 
@@ -63,17 +63,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_ciphersuite_from_string(ciphersuite_name := input_ciphersuite_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_ciphersuites.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ciphersuites.h#L463)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_935e8501d1dce361).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_935e8501d1dce361).
 
 - [`net\tls\mbedtls_ssl_conf_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L27299)
 
-  Set the supported Application Layer Protocols.
+  Установите поддерживаемые протоколы прикладного уровня.
 
-  **Результат:** 0 on success, or MBEDTLS_ERR_SSL_BAD_INPUT_DATA.
+  **Результат:** 0 в случае успеха или MBEDTLS_ERR_SSL_BAD_INPUT_DATA.
 
   **Форма вызова:**
 
@@ -81,15 +81,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_alpn_protocols(conf := input_conf; protos := input_protos)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4302) · [ssl.h:4314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4314)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_83efa9ea40a5edff).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_83efa9ea40a5edff).
 
 - [`net\tls\mbedtls_ssl_conf_async_private_cb`](../../docs/core_catalog/bindings/net.lm2#L27963)
 
-  Configure asynchronous private key operation callbacks.
+  Настройте callback асинхронных операций с private key.
 
   **Форма вызова:**
 
@@ -97,15 +97,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_async_private_cb(conf := input_conf; f_async_sign := input_f_async_sign; f_async_decrypt := input_f_async_decrypt; f_async_resume := input_f_async_resume; f_async_cancel := input_f_async_cancel; config_data := input_config_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2976](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2976) · [ssl.h:3006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3006)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9edee5b021cad9a7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9edee5b021cad9a7).
 
 - [`net\tls\mbedtls_ssl_conf_ca_cb`](../../docs/core_catalog/bindings/net.lm2#L27582)
 
-  Set the trusted certificate callback.
+  Установите callback доверенного сертификата.
 
   **Форма вызова:**
 
@@ -113,15 +113,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_ca_cb(conf := input_conf; f_ca_cb := input_f_ca_cb; p_ca_cb := input_p_ca_cb)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:3641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3641) · [ssl.h:3692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3692)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_636168f3d6784d04).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_636168f3d6784d04).
 
 - [`net\tls\mbedtls_ssl_conf_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L28025)
 
-  Set the data required to verify peer certificate
+  Установите данные, необходимые для проверки однорангового сертификата
 
   **Форма вызова:**
 
@@ -129,19 +129,18 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_ca_chain(conf := input_conf; ca_chain := input_ca_chain; ca_crl := input_ca_crl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:3605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3605) · [ssl.h:3616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3616)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_99e0bffd0e9bad2c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_99e0bffd0e9bad2c).
 
 - [`net\tls\mbedtls_ssl_conf_cid`](../../docs/core_catalog/bindings/net.lm2#L28046)
 
-  Specify the length of Connection IDs for incoming encrypted DTLS records, as well as the behaviour on unexpected CIDs.
+  Укажите длину Connection IDs для входящих зашифрованных record DTLS, а также поведение при неожиданных CIDs.
 
-  **Результат:** `0` on success.
-  #MBEDTLS_ERR_SSL_BAD_INPUT_DATA if `len`
-  is too large.
+  **Результат:** `0` об успехе.
+  #MBEDTLS_ERR_SSL_BAD_INPUT_DATA, если `len` слишком велик.
 
   **Форма вызова:**
 
@@ -149,15 +148,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_cid(conf := input_conf; len := input_len; ignore_other_cids := input_ignore_other_cids)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_tls.c:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L80) · [ssl.h:3555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3555)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_beea4094105e208d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_beea4094105e208d).
 
 - [`net\tls\mbedtls_ssl_conf_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L27332)
 
-  Set the list of allowed ciphersuites and the preference order. First in the list has the highest preference.
+  Установите список разрешенных наборов шифров и порядок предпочтений. Первый в списке имеет наибольшее предпочтение.
 
   **Форма вызова:**
 
@@ -165,15 +164,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_ciphersuites(conf := input_conf; ciphersuites := input_ciphersuites)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:3461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3461) · [ssl.h:3502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3502)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_575a324f28f19b2b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_575a324f28f19b2b).
 
 - [`net\tls\mbedtls_ssl_conf_curves`](../../docs/core_catalog/bindings/net.lm2#L27357)
 
-  Set the allowed curves in order of preference.
+  Установите разрешенные кривые в порядке предпочтения.
 
   **Форма вызова:**
 
@@ -181,15 +180,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_curves(conf := input_conf; curves := input_curves)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_tls.c:2757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L2757) · [ssl.h:3954](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3954)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_28875745a6781058).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_28875745a6781058).
 
 - [`net\tls\mbedtls_ssl_conf_dbg`](../../docs/core_catalog/bindings/net.lm2#L27512)
 
-  Set the debug callback
+  Установите callback отладки
 
   **Форма вызова:**
 
@@ -197,17 +196,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_dbg(conf := input_conf; f_dbg := input_f_dbg; p_dbg := input_p_dbg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2270) · [ssl.h:2284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2284)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f251fdbbd8f9ebf1).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f251fdbbd8f9ebf1).
 
 - [`net\tls\mbedtls_ssl_conf_dh_param_bin`](../../docs/core_catalog/bindings/net.lm2#L27448)
 
-  Set the Diffie-Hellman public P and G values from big-endian binary presentations. (Default values: MBEDTLS_DHM_RFC3526_MODP_2048_[PG]_BIN)
+  Установите общедоступные значения P и G Диффи-Хеллмана из двоичных представлений с прямым порядком байтов. (Значения по умолчанию: MBEDTLS_DHM_RFC3526_MODP_2048_[PG]_BIN)
 
-  **Результат:** 0 if successful
+  **Результат:** 0 в случае успеха
 
   **Форма вызова:**
 
@@ -215,17 +214,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_dh_param_bin(conf := input_conf; dhm_P := input_dhm_P; P_len := input_P_len; dhm_G := input_dhm_G; G_len := input_G_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:3910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3910) · [ssl.h:3923](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3923)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_456cdf4bbaeb4793).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_456cdf4bbaeb4793).
 
 - [`net\tls\mbedtls_ssl_conf_dh_param_ctx`](../../docs/core_catalog/bindings/net.lm2#L27921)
 
-  Set the Diffie-Hellman public P and G values, read from existing context (server-side only)
+  Установите общедоступные значения P и G Диффи-Хеллмана, считанные из существующего context (только на стороне сервера)
 
-  **Результат:** 0 if successful
+  **Результат:** 0 в случае успеха
 
   **Форма вызова:**
 
@@ -233,15 +232,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_dh_param_ctx(conf := input_conf; dhm_ctx := input_dhm_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:3927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3927) · [ssl.h:3936](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3936)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d8d62ef6d03e5580).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d8d62ef6d03e5580).
 
 - [`net\tls\mbedtls_ssl_conf_dhm_min_bitlen`](../../docs/core_catalog/bindings/net.lm2#L28058)
 
-  Set the minimum length for Diffie-Hellman parameters. (Client-side only.) (Default: 1024 bits.)
+  Установите минимальную длину для parameter Диффи-Хеллмана. (Только на стороне клиента.) (По умолчанию: bit 1024.)
 
   **Форма вызова:**
 
@@ -249,15 +248,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_dhm_min_bitlen(conf := input_conf; bitlen := input_bitlen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_tls.c:2722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L2722) · [ssl.h:3940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3940)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fc09e4af65bfeac0).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_fc09e4af65bfeac0).
 
 - [`net\tls\mbedtls_ssl_conf_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L27388)
 
-  Set DN hints sent to client in CertificateRequest message
+  Установите подсказки DN, отправляемые клиенту в сообщении CertificateRequest.
 
   **Форма вызова:**
 
@@ -265,15 +264,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_dn_hints(conf := input_conf; crt := input_crt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:3621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3621) · [ssl.h:3633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3633)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_95ffe9d92893b6e1).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_95ffe9d92893b6e1).
 
 - [`net\tls\mbedtls_ssl_conf_dtls_anti_replay`](../../docs/core_catalog/bindings/net.lm2#L27688)
 
-  Enable or disable anti-replay protection for DTLS. (DTLS only, no effect on TLS.) Default: enabled.
+  Включите или отключите защиту от повторного воспроизведения только для DTLS. (DTLS , не влияет на TLS.) По умолчанию: включено.
 
   **Форма вызова:**
 
@@ -281,15 +280,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_dtls_anti_replay(conf := input_conf; mode := input_mode)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:3149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3149) · [ssl.h:3164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3164)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0e91d0d2ca784c53).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0e91d0d2ca784c53).
 
 - [`net\tls\mbedtls_ssl_conf_dtls_badmac_limit`](../../docs/core_catalog/bindings/net.lm2#L28070)
 
-  Set a limit on the number of records with a bad MAC before terminating the connection. (DTLS only, no effect on TLS.) Default: 0 (disabled).
+  Установите ограничение на количество record с плохим MAC перед разрывом соединения. (Только DTLS, не влияет на TLS.) По умолчанию: 0 (отключено).
 
   **Форма вызова:**
 
@@ -297,15 +296,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_dtls_badmac_limit(conf := input_conf; limit := input_limit)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:3167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3167) · [ssl.h:3190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3190)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8d244d84ae50caae).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8d244d84ae50caae).
 
 - [`net\tls\mbedtls_ssl_conf_dtls_cookies`](../../docs/core_catalog/bindings/net.lm2#L27979)
 
-  Register callbacks for DTLS cookies (Server only. DTLS only.)
+  Зарегистрируйте callback для файлов cookie DTLS (только для сервера. Только для DTLS.)
 
   **Форма вызова:**
 
@@ -313,19 +312,18 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_dtls_cookies(conf := input_conf; f_cookie_write := input_f_cookie_write; f_cookie_check := input_f_cookie_check; p_cookie := input_p_cookie)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:3090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3090) · [ssl.h:3118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3118)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_035ba72b033d8629).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_035ba72b033d8629).
 
 - [`net\tls\mbedtls_ssl_conf_dtls_srtp_protection_profiles`](../../docs/core_catalog/bindings/net.lm2#L27375)
 
-  Set the supported DTLS-SRTP protection profiles.
+  Установите поддерживаемые профили защиты DTLS-SRTP .
 
-  **Результат:** 0 on success
-  #MBEDTLS_ERR_SSL_BAD_INPUT_DATA when the list of
-  protection profiles is incorrect.
+  **Результат:** 0 об успехе
+  #MBEDTLS_ERR_SSL_BAD_INPUT_DATA, если список профилей защиты неверен.
 
   **Форма вызова:**
 
@@ -333,15 +331,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_dtls_srtp_protection_profiles(conf := input_conf; profiles := input_profiles)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4362) · [ssl.h:4381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4381)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_236598e8b073a198).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_236598e8b073a198).
 
 - [`net\tls\mbedtls_ssl_conf_early_data`](../../docs/core_catalog/bindings/net.lm2#L27736)
 
-  Set the early data mode Default: disabled on server and client
+  Установить режим ранних данных. По умолчанию: отключен на сервере и клиенте.
 
   **Форма вызова:**
 
@@ -349,15 +347,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_early_data(conf := input_conf; early_data_enabled := input_early_data_enabled)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2174) · [ssl.h:2200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2200)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d4b3d70f72276dfa).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d4b3d70f72276dfa).
 
 - [`net\tls\mbedtls_ssl_conf_endpoint`](../../docs/core_catalog/bindings/net.lm2#L27747)
 
-  Set the current endpoint type
+  Установите текущий type конечной точки
 
   **Форма вызова:**
 
@@ -365,15 +363,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_endpoint(conf := input_conf; endpoint := input_endpoint)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_tls.c:1628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L1628) · [ssl.h:2108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2108)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b70d269742e02fdc).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b70d269742e02fdc).
 
 - [`net\tls\mbedtls_ssl_conf_extended_master_secret`](../../docs/core_catalog/bindings/net.lm2#L27666)
 
-  Enable or disable Extended Master Secret negotiation. (Default: MBEDTLS_SSL_EXTENDED_MS_ENABLED)
+  Включите или отключите согласование расширенного главного секрета. (По умолчанию: MBEDTLS_SSL_EXTENDED_MS_ENABLED)
 
   **Форма вызова:**
 
@@ -381,15 +379,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_extended_master_secret(conf := input_conf; ems := input_ems)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4539) · [ssl.h:4550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4550)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5686907876a2099b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5686907876a2099b).
 
 - [`net\tls\mbedtls_ssl_conf_groups`](../../docs/core_catalog/bindings/net.lm2#L27413)
 
-  Set the allowed groups in order of preference.
+  Установите разрешенные группы в порядке предпочтения.
 
   **Форма вызова:**
 
@@ -397,17 +395,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_groups(conf := input_conf; groups := input_groups)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_tls.c:2774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L2774) · [ssl.h:4000](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4000)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_76a7427e60b16453).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_76a7427e60b16453).
 
 - [`net\tls\mbedtls_ssl_conf_max_frag_len`](../../docs/core_catalog/bindings/net.lm2#L27498)
 
-  Set the maximum fragment length to emit and/or negotiate. (Typical: the smaller of #MBEDTLS_SSL_IN_CONTENT_LEN and #MBEDTLS_SSL_OUT_CONTENT_LEN, usually `2^14` bytes) (Server: set maximum fragment length to emit, usually negotiated by the client during handshake) (Client: set maximum fragment length to emit *and* negotiate with the server during handshake) (Default: #MBEDTLS_SSL_MAX_FRAG_LEN_NONE)
+  Установите максимальную длину фрагмента для отправки и/или согласования. (Типично: меньшее из #MBEDTLS_SSL_IN_CONTENT_LEN и #MBEDTLS_SSL_OUT_CONTENT_LEN, обычно `2^14` byte) (Сервер: устанавливает максимальную длину отправляемого фрагмента, обычно согласовывается клиентом во время рукопожатия) (Клиент: устанавливает максимальную длину отправляемого фрагмента *и* согласовывает с сервером во время рукопожатия) (По умолчанию: #MBEDTLS_SSL_MAX_FRAG_LEN_NONE)
 
-  **Результат:** 0 if successful or MBEDTLS_ERR_SSL_BAD_INPUT_DATA
+  **Результат:** 0 в случае успеха или MBEDTLS_ERR_SSL_BAD_INPUT_DATA.
 
   **Форма вызова:**
 
@@ -415,15 +413,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_max_frag_len(conf := input_conf; mfl_code := input_mfl_code)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4568) · [ssl.h:4606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4606)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_045f75a2976a6e08).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_045f75a2976a6e08).
 
 - [`net\tls\mbedtls_ssl_conf_preference_order`](../../docs/core_catalog/bindings/net.lm2#L27772)
 
-  Pick the ciphersuites order according to the second parameter in the SSL Server module (MBEDTLS_SSL_SRV_C). (Default, if never called: MBEDTLS_SSL_SRV_CIPHERSUITE_ORDER_SERVER)
+  Выберите порядок наборов шифров в соответствии со вторым parameter в модуле сервера SSL (MBEDTLS_SSL_SRV_C). (По умолчанию, если никогда не вызывалось: MBEDTLS_SSL_SRV_CIPHERSUITE_ORDER_SERVER)
 
   **Форма вызова:**
 
@@ -431,15 +429,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_preference_order(conf := input_conf; order := input_order)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4610](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4610) · [ssl.h:4619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4619)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b4dcd35d4717429d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b4dcd35d4717429d).
 
 - [`net\tls\mbedtls_ssl_conf_rng`](../../docs/core_catalog/bindings/net.lm2#L27935)
 
-  Set the random number generator callback
+  Установите callback генератора случайных чисел
 
   **Форма вызова:**
 
@@ -447,15 +445,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_rng(conf := input_conf; f_rng := input_f_rng; p_rng := input_p_rng)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2255) · [ssl.h:2266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2266)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c4441e224880d7ce).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c4441e224880d7ce).
 
 - [`net\tls\mbedtls_ssl_conf_sig_algs`](../../docs/core_catalog/bindings/net.lm2#L27427)
 
-  Configure allowed signature algorithms for use in TLS key exchange.
+  Настройте разрешенные алгоритмы подписи для использования при key exchange TLS.
 
   **Форма вызова:**
 
@@ -463,15 +461,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_sig_algs(conf := input_conf; sig_algs := input_sig_algs)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_tls.c:2744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L2744) · [ssl.h:4077](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4077)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_56116e47fd87ab04).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_56116e47fd87ab04).
 
 - [`net\tls\mbedtls_ssl_conf_sig_hashes`](../../docs/core_catalog/bindings/net.lm2#L27344)
 
-  Set the allowed hashes for signatures during the handshake.
+  Установите разрешенные хэши для подписей во время рукопожатия.
 
   **Форма вызова:**
 
@@ -479,15 +477,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_sig_hashes(conf := input_conf; hashes := input_hashes)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_tls.c:2734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L2734) · [ssl.h:4042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4042)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_dc2280a87ea9452a).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_dc2280a87ea9452a).
 
 - [`net\tls\mbedtls_ssl_conf_transport`](../../docs/core_catalog/bindings/net.lm2#L27823)
 
-  Set the transport type (TLS or DTLS). Default: TLS
+  Установите type транспорта (TLS или DTLS). По умолчанию: TLS.
 
   **Форма вызова:**
 
@@ -495,21 +493,20 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_transport(conf := input_conf; transport := input_transport)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2129) · [ssl.h:2143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2143)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a9686cb055999dbb).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a9686cb055999dbb).
 
 - [`net\tls\mbedtls_ssl_context_load`](../../docs/core_catalog/bindings/net.lm2#L28170)
 
-  Load serialized connection data to an SSL context.
+  Загрузите данные сериализованного соединения в context SSL.
 
-  **Результат:** `0` if successful.
-  #MBEDTLS_ERR_SSL_ALLOC_FAILED if memory allocation failed.
-  #MBEDTLS_ERR_SSL_VERSION_MISMATCH if the serialized data
-  comes from a different Mbed TLS version or build.
-  #MBEDTLS_ERR_SSL_BAD_INPUT_DATA if input data is invalid.
+  **Результат:** `0` в случае успеха.
+  #MBEDTLS_ERR_SSL_ALLOC_FAILED, если не удалось выделить memory.
+  #MBEDTLS_ERR_SSL_VERSION_MISMATCH, если сериализованные данные получены из другой версии или сборки Mbed TLS.
+  #MBEDTLS_ERR_SSL_BAD_INPUT_DATA, если входные данные недействительны.
 
   **Форма вызова:**
 
@@ -517,24 +514,20 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_context_load(ssl := input_ssl; buf := input_buf; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_tls.c:5596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L5596) · [ssl.h:5678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5678)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b740677474e23180).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b740677474e23180).
 
 - [`net\tls\mbedtls_ssl_context_save`](../../docs/core_catalog/bindings/net.lm2#L28275)
 
-  Save an active connection as serialized data in a buffer. This allows the freeing or re-using of the SSL context while still picking up the connection later in a way that it entirely transparent to the peer.
+  Сохраните активное соединение как сериализованные данные в buffer. Это позволяет освободить или повторно использовать context SSL, сохраняя при этом соединение позднее таким образом, чтобы оно было полностью прозрачным для однорангового узла.
 
-  **Результат:** `0` if successful.
-  #MBEDTLS_ERR_SSL_BUFFER_TOO_SMALL if `buf` is too small.
-  #MBEDTLS_ERR_SSL_ALLOC_FAILED if memory allocation failed
-  while resetting the context.
-  #MBEDTLS_ERR_SSL_BAD_INPUT_DATA if a handshake is in
-  progress, or there is pending data for reading or sending,
-  or the connection does not use DTLS 1.2 with an AEAD
-  ciphersuite, or renegotiation is enabled.
+  **Результат:** `0` в случае успеха.
+  #MBEDTLS_ERR_SSL_BUFFER_TOO_SMALL, если `buf` слишком мал.
+  #MBEDTLS_ERR_SSL_ALLOC_FAILED, если при сбросе context не удалось выделить memory.
+  #MBEDTLS_ERR_SSL_BAD_INPUT_DATA, если выполняется рукопожатие, или имеются ожидающие данные для чтения или отправки, или соединение не использует DTLS 1.2  с набором шифров AEAD, или включено повторное согласование.
 
   **Форма вызова:**
 
@@ -542,11 +535,11 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_context_save(ssl := input_ssl; buf := input_buf; buf_len := input_buf_len; olen := input_olen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_tls.c:5089](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L5089) · [ssl.h:5604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5604)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d355874ce8776f86).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d355874ce8776f86).
 
 - [`net\tls\mbedtls_ssl_list_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L28781)
 
@@ -556,17 +549,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_list_ciphersuites()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   Источник: [ssl_ciphersuites.h:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ciphersuites.h#L461)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cf03703c910fc4c0).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_cf03703c910fc4c0).
 
 - [`net\tls\mbedtls_ssl_tls_prf`](../../docs/core_catalog/bindings/net.lm2#L27162)
 
-  TLS-PRF function for key derivation.
+  TLS-PRF function для получения ключей.
 
-  **Результат:** 0 on success. An SSL specific error on failure.
+  **Результат:** 0 об успехе. Конкретная ошибка SSL при сбое.
 
   **Форма вызова:**
 
@@ -574,11 +567,11 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_tls_prf(prf := input_prf; secret := input_secret; slen := input_slen; label := input_label; random := input_random; rlen := input_rlen; dstbuf := input_dstbuf; dlen := input_dlen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:5827](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5827) · [ssl.h:5842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5842)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8dc63f728a2243a3).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8dc63f728a2243a3).
 
 ### Чтение состояния и параметров
 
@@ -599,11 +592,11 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_id(info := input_info)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_ciphersuites.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ciphersuites.h#L471)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1c862de0c6bdf45a).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1c862de0c6bdf45a).
 
 - [`net\tls\mbedtls_ssl_ciphersuite_get_name`](../../docs/core_catalog/bindings/net.lm2#L26834)
 
@@ -613,18 +606,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_name(info := input_info)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_ciphersuites.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ciphersuites.h#L466)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9f976055b824ec16).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9f976055b824ec16).
 
 - [`net\tls\mbedtls_ssl_conf_get_async_config_data`](../../docs/core_catalog/bindings/net.lm2#L26875)
 
-  Retrieve the configuration data set by mbedtls_ssl_conf_async_private_cb().
+  Получите данные конфигурации, установленные с помощью mbedtls_ssl_conf_async_private_cb().
 
-  **Результат:** The configuration data set by
-  mbedtls_ssl_conf_async_private_cb().
+  **Результат:** Данные конфигурации устанавливаются с помощью mbedtls_ssl_conf_async_private_cb().
 
   **Форма вызова:**
 
@@ -632,18 +624,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_get_async_config_data(conf := input_conf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:3013](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3013) · [ssl.h:3021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3021)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fef002cc15ab010a).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_fef002cc15ab010a).
 
 - [`net\tls\mbedtls_ssl_conf_get_endpoint`](../../docs/core_catalog/bindings/net.lm2#L26864)
 
-  Get the current endpoint type
+  Получить текущий type конечной точки
 
-  **Результат:** Endpoint type, either MBEDTLS_SSL_IS_CLIENT
-  or MBEDTLS_SSL_IS_SERVER
+  **Результат:** type конечной точки: MBEDTLS_SSL_IS_CLIENT или MBEDTLS_SSL_IS_SERVER.
 
   **Форма вызова:**
 
@@ -651,17 +642,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_get_endpoint(conf := input_conf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2116) · [ssl.h:2124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2124)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6b9ebe2a57d44dcc).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6b9ebe2a57d44dcc).
 
 - [`net\tls\mbedtls_ssl_conf_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L28820)
 
-  Retrieve the user data in an SSL configuration as an integer.
+  Получите пользовательские данные в конфигурации SSL в виде integer.
 
-  **Результат:** The current value of the user data.
+  **Результат:** Текущее значение пользовательских данных.
 
   **Форма вызова:**
 
@@ -669,17 +660,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_get_user_data_n(conf := input_conf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2896](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2896) · [ssl.h:2906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2906)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6978dad60671b81e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6978dad60671b81e).
 
 - [`net\tls\mbedtls_ssl_conf_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L28831)
 
-  Retrieve the user data in an SSL configuration as a pointer.
+  Получите пользовательские данные в конфигурации SSL в виде pointer.
 
-  **Результат:** The current value of the user data.
+  **Результат:** Текущее значение пользовательских данных.
 
   **Форма вызова:**
 
@@ -687,15 +678,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_get_user_data_p(conf := input_conf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2880) · [ssl.h:2890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2890)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8b056455ebcbac4f).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8b056455ebcbac4f).
 
 - [`net\tls\mbedtls_ssl_conf_max_early_data_size`](../../docs/core_catalog/bindings/net.lm2#L27606)
 
-  Set the maximum amount of 0-RTT data in bytes Default: #MBEDTLS_SSL_MAX_EARLY_DATA_SIZE
+  Установите максимальный объем данных 0-RTT  в byte. По умолчанию: #MBEDTLS_SSL_MAX_EARLY_DATA_SIZE.
 
   **Форма вызова:**
 
@@ -703,15 +694,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_max_early_data_size(conf := input_conf; max_early_data_size := input_max_early_data_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2204) · [ssl.h:2228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2228)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7d1ac4a11c210731).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7d1ac4a11c210731).
 
 - [`net\tls\mbedtls_ssl_conf_max_tls_version`](../../docs/core_catalog/bindings/net.lm2#L27538)
 
-  Set the maximum supported version sent from the client side and/or accepted at the server side.
+  Установите максимальную поддерживаемую версию, отправляемую со стороны клиента и/или принимаемую на стороне сервера.
 
   **Форма вызова:**
 
@@ -719,15 +710,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_max_tls_version(conf := input_conf; tls_version := input_tls_version)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4448) · [ssl.h:4460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4460)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5ad3b61b879d62d9).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5ad3b61b879d62d9).
 
 - [`net\tls\mbedtls_ssl_conf_max_version`](../../docs/core_catalog/bindings/net.lm2#L27851)
 
-  Set the maximum supported version sent from the client side and/or accepted at the server side.
+  Установите максимальную поддерживаемую версию, отправляемую со стороны клиента и/или принимаемую на стороне сервера.
 
   **Форма вызова:**
 
@@ -735,15 +726,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_max_version(conf := input_conf; major := input_major; minor := input_minor)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4427) · [ssl.h:4444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4444)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2bf02a9c1d512f2e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2bf02a9c1d512f2e).
 
 - [`net\tls\mbedtls_ssl_conf_min_tls_version`](../../docs/core_catalog/bindings/net.lm2#L27546)
 
-  Set the minimum supported version sent from the client side and/or accepted at the server side.
+  Установите минимальную поддерживаемую версию, отправляемую со стороны клиента и/или принимаемую на стороне сервера.
 
   **Форма вызова:**
 
@@ -751,15 +742,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_min_tls_version(conf := input_conf; tls_version := input_tls_version)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4505) · [ssl.h:4517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4517)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_850a5aa1e4685be1).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_850a5aa1e4685be1).
 
 - [`net\tls\mbedtls_ssl_conf_min_version`](../../docs/core_catalog/bindings/net.lm2#L27860)
 
-  Set the minimum accepted SSL/TLS protocol version
+  Установите минимально допустимую версию протокола SSL/TLS .
 
   **Форма вызова:**
 
@@ -767,15 +758,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_min_version(conf := input_conf; major := input_major; minor := input_minor)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4467) · [ssl.h:4501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4501)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0718942e0dc46e19).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0718942e0dc46e19).
 
 - [`net\tls\mbedtls_ssl_conf_srtp_mki_value_supported`](../../docs/core_catalog/bindings/net.lm2#L27811)
 
-  Manage support for mki(master key id) value in use_srtp extension. MKI is an optional part of SRTP used for key management and re-keying. See RFC3711 section 3.1 for details. The default value is #MBEDTLS_SSL_DTLS_SRTP_MKI_UNSUPPORTED.
+  Управление поддержкой значения mki (идентификатор master key) в расширении use_srtp. MKI — это дополнительная часть SRTP, используемая для управления ключами и повторного набора ключей. Подробности см. в разделе RFC3711 3.1. Значение по умолчанию — #MBEDTLS_SSL_DTLS_SRTP_MKI_UNSUPPORTED.
 
   **Форма вызова:**
 
@@ -783,17 +774,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_srtp_mki_value_supported(conf := input_conf; support_mki_value := input_support_mki_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4346) · [ssl.h:4359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4359)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_74e5bd03726241c8).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_74e5bd03726241c8).
 
 - [`net\tls\mbedtls_ssl_context_get_config`](../../docs/core_catalog/bindings/net.lm2#L26913)
 
-  Return the SSL configuration structure associated with the given SSL context.
+  Верните structure конфигурации SSL, связанную с данным context SSL.
 
-  **Результат:** Pointer to the SSL configuration associated with `ssl.`
+  **Результат:** pointer на конфигурацию SSL, связанную с `ssl.`.
 
   **Форма вызова:**
 
@@ -801,17 +792,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_context_get_config(ssl := input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2288) · [ssl.h:2298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2298)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a383c763e28b1a0b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a383c763e28b1a0b).
 
 - [`net\tls\mbedtls_ssl_dtls_srtp_set_mki_value`](../../docs/core_catalog/bindings/net.lm2#L28291)
 
-  Set the mki_value for the current DTLS-SRTP session.
+  Установите mki_value для текущего сеанса DTLS-SRTP .
 
-  **Результат:** 0 on success
+  **Результат:** 0 об успехе
   #MBEDTLS_ERR_SSL_BAD_INPUT_DATA
   #MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE
 
@@ -821,17 +812,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_dtls_srtp_set_mki_value(ssl := input_ssl; mki_value := input_mki_value; mki_len := input_mki_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4385) · [ssl.h:4401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4401)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_746d5dc7eeae7f45).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_746d5dc7eeae7f45).
 
 - [`net\tls\mbedtls_ssl_get_alpn_protocol`](../../docs/core_catalog/bindings/net.lm2#L26888)
 
-  Get the name of the negotiated Application Layer Protocol. This function should be called after the handshake is completed.
+  Получите имя согласованного протокола прикладного уровня. Эту function следует вызывать после завершения рукопожатия.
 
-  **Результат:** Protocol name, or NULL if no protocol was negotiated.
+  **Результат:** Имя протокола или NULL, если протокол не согласован.
 
   **Форма вызова:**
 
@@ -839,20 +830,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_get_alpn_protocol(ssl := input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4316) · [ssl.h:4325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4325)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_50148febf4a6ceb3).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_50148febf4a6ceb3).
 
 - [`net\tls\mbedtls_ssl_get_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L27003)
 
-  Retrieve the asynchronous operation user context.
+  Получите пользовательский context асинхронной операции.
 
-  **Результат:** The asynchronous operation user context that was last
-  set during the current handshake. If
-  mbedtls_ssl_set_async_operation_data() has not yet been
-  called during the current handshake, this function returns
+  **Результат:** Пользовательский context асинхронной операции, который последний раз был установлен во время текущего установления связи. Если mbedtls_ssl_set_async_operation_data() еще не был вызван во время текущего рукопожатия, эта function возвращает
 
   **Форма вызова:**
 
@@ -860,18 +848,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_get_async_operation_data(ssl := input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:3023](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3023) · [ssl.h:3037](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3037)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_23eb3b692f81f948).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_23eb3b692f81f948).
 
 - [`net\tls\mbedtls_ssl_get_bytes_avail`](../../docs/core_catalog/bindings/net.lm2#L27014)
 
-  Return the number of application data bytes remaining to be read from the current record.
+  Возвращает количество byte данных приложения, оставшихся для чтения из текущей record.
 
-  **Результат:** How many bytes are available in the application
-  data record read buffer.
+  **Результат:** Сколько byte доступно в buffer чтения record данных приложения.
 
   **Форма вызова:**
 
@@ -879,17 +866,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_get_bytes_avail(ssl := input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_msg.c:5585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_msg.c#L5585) · [ssl.h:4852](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4852)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6172b6075fb989a5).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6172b6075fb989a5).
 
 - [`net\tls\mbedtls_ssl_get_ciphersuite`](../../docs/core_catalog/bindings/net.lm2#L26895)
 
-  Return the name of the current ciphersuite
+  Вернуть имя текущего набора шифров
 
-  **Результат:** a string containing the ciphersuite name
+  **Результат:** string, содержащая имя набора шифров
 
   **Форма вызова:**
 
@@ -897,17 +884,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_get_ciphersuite(ssl := input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4892](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4892) · [ssl.h:4899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4899)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2d5fd9f597860cbd).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2d5fd9f597860cbd).
 
 - [`net\tls\mbedtls_ssl_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L26812)
 
-  Return the ID of the ciphersuite associated with the given name
+  Вернуть ID набора шифров, связанного с данным именем.
 
-  **Результат:** the ID with the ciphersuite or 0 if not found
+  **Результат:** ID с набором шифров или 0, если не найден
 
   **Форма вызова:**
 
@@ -915,17 +902,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_id(ciphersuite_name := input_ciphersuite_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2043) · [ssl.h:2051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2051)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_91a400a77cbc5c84).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_91a400a77cbc5c84).
 
 - [`net\tls\mbedtls_ssl_get_ciphersuite_id_from_ssl`](../../docs/core_catalog/bindings/net.lm2#L26969)
 
-  Return the id of the current ciphersuite
+  Вернуть идентификатор текущего набора шифров
 
-  **Результат:** a ciphersuite id
+  **Результат:** идентификатор набора шифров
 
   **Форма вызова:**
 
@@ -933,17 +920,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_id_from_ssl(ssl := input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4883) · [ssl.h:4890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4890)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d35309cea96c41a1).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d35309cea96c41a1).
 
 - [`net\tls\mbedtls_ssl_get_ciphersuite_name`](../../docs/core_catalog/bindings/net.lm2#L26824)
 
-  Return the name of the ciphersuite associated with the given ID
+  Вернуть имя набора шифров, связанного с данным ID.
 
-  **Результат:** a string containing the ciphersuite name
+  **Результат:** string, содержащая имя набора шифров
 
   **Форма вызова:**
 
@@ -951,35 +938,25 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_name(ciphersuite_id := input_ciphersuite_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2033](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2033) · [ssl.h:2041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2041)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4ffa4f0e043501b9).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4ffa4f0e043501b9).
 
 - [`net\tls\mbedtls_ssl_get_early_data_status`](../../docs/core_catalog/bindings/net.lm2#L28896)
 
-  Get the status of the negotiation of the use of early data.
+  Получите статус переговоров об использовании ранних данных.
 
-  **Результат:** #MBEDTLS_ERR_SSL_BAD_INPUT_DATA if this function is called
-  from the server-side.
+  **Результат:** #MBEDTLS_ERR_SSL_BAD_INPUT_DATA, если эта function вызывается со стороны сервера.
 
-  #MBEDTLS_ERR_SSL_BAD_INPUT_DATA if this function is called
-  prior to completion of the handshake.
+  #MBEDTLS_ERR_SSL_BAD_INPUT_DATA, если эта function вызывается до завершения рукопожатия.
 
-  #MBEDTLS_SSL_EARLY_DATA_STATUS_NOT_INDICATED if the client
-  has not indicated the use of early data to the server.
+  #MBEDTLS_SSL_EARLY_DATA_STATUS_NOT_INDICATED, если клиент не указал серверу использование ранних данных.
 
-  #MBEDTLS_SSL_EARLY_DATA_STATUS_ACCEPTED if the client has
-  indicated the use of early data and the server has accepted
-  it.
+  #MBEDTLS_SSL_EARLY_DATA_STATUS_ACCEPTED, если клиент указал использование ранних данных и сервер их принял.
 
-  #MBEDTLS_SSL_EARLY_DATA_STATUS_REJECTED if the client has
-  indicated the use of early data but the server has rejected
-  it. In this situation, the client may want to re-send the
-  early data it may have tried to send by calling
-  mbedtls_ssl_write_early_data() as ordinary post-handshake
-  application data by calling mbedtls_ssl_write().
+  #MBEDTLS_SSL_EARLY_DATA_STATUS_REJECTED, если клиент указал на использование ранних данных, но сервер отклонил их. В этой ситуации клиент может захотеть повторно отправить ранние данные, которые он, возможно, пытался отправить, вызвав mbedtls_ssl_write_early_data(), как обычные данные приложения после установления связи, вызвав mbedtls_ssl_write().
 
   **Форма вызова:**
 
@@ -987,18 +964,18 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_get_early_data_status(ssl := input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:5565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5565) · [ssl.h:5591](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5591)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0100501611ea13cf).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0100501611ea13cf).
 
 - [`net\tls\mbedtls_ssl_get_own_cid`](../../docs/core_catalog/bindings/net.lm2#L28627)
 
-  Get information about our request for usage of the CID extension in the current connection.
+  Получите информацию о нашем запросе на использование расширения CID в текущем соединении.
 
-  **Результат:** `0` on success.
-  A negative error code on failure.
+  **Результат:** `0` об успехе.
+  Отрицательный error code в случае сбоя.
 
   **Форма вызова:**
 
@@ -1006,11 +983,11 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_get_own_cid(ssl := input_ssl; enabled := input_enabled; own_cid := input_own_cid; own_cid_len := input_own_cid_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2434) · [ssl.h:2463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2463)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d765d7283e12cfd7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d765d7283e12cfd7).
 
 - [`net\tls\mbedtls_ssl_get_srtp_profile_as_string`](../../docs/core_catalog/bindings/net.lm2#L27047)
 
@@ -1020,17 +997,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_get_srtp_profile_as_string(profile := input_profile)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4330)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4dee9d12cbe5c8c2).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4dee9d12cbe5c8c2).
 
 - [`net\tls\mbedtls_ssl_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L28871)
 
-  Retrieve the user data in an SSL context as an integer.
+  Получите пользовательские данные в context SSL как integer.
 
-  **Результат:** The current value of the user data.
+  **Результат:** Текущее значение пользовательских данных.
 
   **Форма вызова:**
 
@@ -1038,17 +1015,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_get_user_data_n(ssl := input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2959](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2959) · [ssl.h:2969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2969)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5a1425638fdc2ff2).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5a1425638fdc2ff2).
 
 - [`net\tls\mbedtls_ssl_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L28962)
 
-  Retrieve the user data in an SSL context as a pointer.
+  Получите пользовательские данные в context SSL в виде pointer.
 
-  **Результат:** The current value of the user data.
+  **Результат:** Текущее значение пользовательских данных.
 
   **Форма вызова:**
 
@@ -1056,17 +1033,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_get_user_data_p(ssl := input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2943) · [ssl.h:2953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2953)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3da6c841da593ff3).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3da6c841da593ff3).
 
 - [`net\tls\mbedtls_ssl_get_version`](../../docs/core_catalog/bindings/net.lm2#L26902)
 
-  Return the current TLS version
+  Вернуть текущую версию TLS
 
-  **Результат:** a string containing the TLS version
+  **Результат:** string, содержащая версию TLS
 
   **Форма вызова:**
 
@@ -1074,17 +1051,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_get_version(ssl := input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4919](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4919) · [ssl.h:4926](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4926)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_02859286543d80c9).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_02859286543d80c9).
 
 - [`net\tls\mbedtls_ssl_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L26938)
 
-  Return the (D)TLS protocol version negotiated in the given connection.
+  Возвращает версию протокола (D)TLS, согласованную в данном соединении.
 
-  **Результат:** The negotiated protocol version.
+  **Результат:** Согласованная версия протокола.
 
   **Форма вызова:**
 
@@ -1092,11 +1069,11 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_get_version_number(ssl := input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4902) · [ssl.h:4913](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4913)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3c1138d6a45cb1bb).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3c1138d6a45cb1bb).
 
 ### Настройки и обработчики
 
@@ -1113,7 +1090,7 @@ TLS защищает уже выбранное транспортное соед
 
 - [`net\tls\mbedtls_ssl_conf_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L27643)
 
-  Set the user data in an SSL configuration to an integer.
+  Задайте для пользовательских данных в конфигурации SSL integer.
 
   **Форма вызова:**
 
@@ -1121,15 +1098,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_set_user_data_n(conf := input_conf; n := input_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2866) · [ssl.h:2873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2873)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ab04621720bcbf2c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ab04621720bcbf2c).
 
 - [`net\tls\mbedtls_ssl_conf_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L27890)
 
-  Set the user data in an SSL configuration to a pointer.
+  Установите пользовательские данные в конфигурации SSL в pointer.
 
   **Форма вызова:**
 
@@ -1137,18 +1114,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_set_user_data_p(conf := input_conf; p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2849) · [ssl.h:2859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2859)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_27e770f665a69aae).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_27e770f665a69aae).
 
 - [`net\tls\mbedtls_ssl_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L27878)
 
-  Load reasonable default SSL configuration values. (You need to call mbedtls_ssl_config_init() first.)
+  Загрузите разумные значения конфигурации по умолчанию SSL. (Сначала вам необходимо вызвать mbedtls_ssl_config_init().)
 
-  **Результат:** 0 if successful, or
-  MBEDTLS_ERR_XXX_ALLOC_FAILED on memory allocation error.
+  **Результат:** 0 в случае успеха или MBEDTLS_ERR_XXX_ALLOC_FAILED в случае ошибки memory allocation.
 
   **Форма вызова:**
 
@@ -1156,15 +1132,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_config_defaults(conf := input_conf; endpoint := input_endpoint; transport := input_transport; preset := input_preset)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_tls.c:5924](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L5924) · [ssl.h:5784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5784)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c557f7a29541c419).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c557f7a29541c419).
 
 - [`net\tls\mbedtls_ssl_cookie_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L28673)
 
-  Set expiration delay for cookies (Default MBEDTLS_SSL_COOKIE_TIMEOUT)
+  Установить задержку истечения срока действия файлов cookie (по умолчанию MBEDTLS_SSL_COOKIE_TIMEOUT).
 
   **Форма вызова:**
 
@@ -1172,15 +1148,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_cookie_set_timeout(ctx := input_ctx; delay := input_delay)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_cookie.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cookie.h#L76) · [ssl_cookie.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cookie.h#L85)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ff3bc3e9556d562f).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ff3bc3e9556d562f).
 
 - [`net\tls\mbedtls_ssl_cookie_setup`](../../docs/core_catalog/bindings/net.lm2#L28688)
 
-  Setup cookie context (generate keys)
+  Настройка context cookie (генерация ключей)
 
   **Форма вызова:**
 
@@ -1188,15 +1164,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_cookie_setup(ctx := input_ctx; f_rng := input_f_rng; p_rng := input_p_rng)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_cookie.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cookie.h#L69) · [ssl_cookie.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cookie.h#L72)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_52882d721535dfaa).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_52882d721535dfaa).
 
 - [`net\tls\mbedtls_ssl_set_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L28464)
 
-  Retrieve the asynchronous operation user context.
+  Получите пользовательский context асинхронной операции.
 
   **Форма вызова:**
 
@@ -1204,15 +1180,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_async_operation_data(ssl := input_ssl; ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:3039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3039) · [ssl.h:3050](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3050)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_edfb86301c55ae30).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_edfb86301c55ae30).
 
 - [`net\tls\mbedtls_ssl_set_bio`](../../docs/core_catalog/bindings/net.lm2#L28493)
 
-  Set the underlying BIO callbacks for write, read and read-with-timeout.
+  Установите базовые callback BIO для записи, чтения и чтения с timeout.
 
   **Форма вызова:**
 
@@ -1220,19 +1196,18 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_bio(ssl := input_ssl; p_bio := input_p_bio; f_send := input_f_send; f_recv := input_f_recv; f_recv_timeout := input_f_recv_timeout)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2304) · [ssl.h:2334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2334)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1d272ce0b9947dce).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1d272ce0b9947dce).
 
 - [`net\tls\mbedtls_ssl_set_cid`](../../docs/core_catalog/bindings/net.lm2#L28451)
 
-  Configure the use of the Connection ID (CID) extension in subsequent handshakes.
+  Настройте использование расширения Connection ID (CID)  при последующих рукопожатиях.
 
-  **Результат:** `0` on success. In this case, the CID configuration
-  applies to subsequent handshakes.
-  A negative error code on failure.
+  **Результат:** `0` об успехе. В этом случае конфигурация CID применяется к последующим подтверждениям связи.
+  Отрицательный error code в случае сбоя.
 
   **Форма вызова:**
 
@@ -1240,19 +1215,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_cid(ssl := input_ssl; enable := input_enable; own_cid := input_own_cid; own_cid_len := input_own_cid_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2345) · [ssl.h:2429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2429)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_14165147fe78d4fd).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_14165147fe78d4fd).
 
 - [`net\tls\mbedtls_ssl_set_client_transport_id`](../../docs/core_catalog/bindings/net.lm2#L28220)
 
-  Set client's transport-level identification info. (Server only. DTLS only.)
+  Установите идентификационную информацию транспортного уровня клиента. (Только сервер. Только DTLS.)
 
-  **Результат:** 0 on success,
-  MBEDTLS_ERR_SSL_BAD_INPUT_DATA if used on client,
-  MBEDTLS_ERR_SSL_ALLOC_FAILED if out of memory.
+  **Результат:** 0 в случае успеха, MBEDTLS_ERR_SSL_BAD_INPUT_DATA, если используется на клиенте, MBEDTLS_ERR_SSL_ALLOC_FAILED, если недостаточно memory.
 
   **Форма вызова:**
 
@@ -1260,15 +1233,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_client_transport_id(ssl := input_ssl; info := input_info; ilen := input_ilen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:3123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3123) · [ssl.h:3142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3142)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f7a52eaa387f3e70).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f7a52eaa387f3e70).
 
 - [`net\tls\mbedtls_ssl_set_datagram_packing`](../../docs/core_catalog/bindings/net.lm2#L28660)
 
-  Allow or disallow packing of multiple handshake records within a single datagram.
+  Разрешить или запретить упаковку нескольких record рукопожатия в одну datagram.
 
   **Форма вызова:**
 
@@ -1276,15 +1249,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_datagram_packing(ssl := input_ssl; allow_packing := input_allow_packing)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:3194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3194) · [ssl.h:3222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3222)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6d2a68c5d8606f29).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6d2a68c5d8606f29).
 
 - [`net\tls\mbedtls_ssl_set_hs_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L28553)
 
-  Set the data required to verify peer certificate for the current handshake
+  Установите данные, необходимые для проверки сертификата узла для текущего рукопожатия.
 
   **Форма вызова:**
 
@@ -1292,15 +1265,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_hs_ca_chain(ssl := input_ssl; ca_chain := input_ca_chain; ca_crl := input_ca_crl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4189) · [ssl.h:4200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4200)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a0da4bfe23e3516c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a0da4bfe23e3516c).
 
 - [`net\tls\mbedtls_ssl_set_hs_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L28150)
 
-  Set DN hints sent to client in CertificateRequest message
+  Установите подсказки DN, отправляемые клиенту в сообщении CertificateRequest.
 
   **Форма вызова:**
 
@@ -1308,17 +1281,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_hs_dn_hints(ssl := input_ssl; crt := input_crt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4205) · [ssl.h:4215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4215)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_66000048fce30246).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_66000048fce30246).
 
 - [`net\tls\mbedtls_ssl_set_hs_ecjpake_password`](../../docs/core_catalog/bindings/net.lm2#L28250)
 
-  Set the EC J-PAKE password for current handshake.
+  Установите пароль EC J-PAKE для текущего рукопожатия.
 
-  **Результат:** 0 on success, or a negative error code.
+  **Результат:** 0 в случае успеха или отрицательный error code.
 
   **Форма вызова:**
 
@@ -1326,17 +1299,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password(ssl := input_ssl; pw := input_pw; pw_len := input_pw_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4261) · [ssl.h:4279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4279)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7123b2f4605509cb).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7123b2f4605509cb).
 
 - [`net\tls\mbedtls_ssl_set_hs_ecjpake_password_opaque`](../../docs/core_catalog/bindings/net.lm2#L28388)
 
-  Set the EC J-PAKE opaque password for current handshake.
+  Установите непрозрачный пароль EC J-PAKE для текущего рукопожатия.
 
-  **Результат:** 0 on success, or a negative error code.
+  **Результат:** 0 в случае успеха или отрицательный error code.
 
   **Форма вызова:**
 
@@ -1344,15 +1317,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(ssl := input_ssl; pwd := input_pwd)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4283) · [ssl.h:4297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4297)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_696d0506754a164e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_696d0506754a164e).
 
 - [`net\tls\mbedtls_ssl_set_mtu`](../../docs/core_catalog/bindings/net.lm2#L28403)
 
-  Set the Maximum Transport Unit (MTU). Special value: 0 means unset (no limit). This represents the maximum size of a datagram payload handled by the transport layer (usually UDP) as determined by the network link and stack. In practice, this controls the maximum size datagram the DTLS layer will pass to the f_send() callback set using `mbedtls_ssl_set_bio`().
+  Установите максимальную транспортную единицу (MTU). Специальное значение: 0 означает «не установлено» (без ограничений). Это представляет собой максимальный размер payload datagram, обрабатываемой транспортным уровнем (обычно UDP), определяемый сетевым каналом и stack. На практике это контролирует датаграмму максимального размера, которую уровень DTLS будет передавать callback f_send(), установленному с помощью `mbedtls_ssl_set_bio`().
 
   **Форма вызова:**
 
@@ -1360,15 +1333,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_mtu(ssl := input_ssl; mtu := input_mtu)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2512) · [ssl.h:2551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2551)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f06cf9086c412951).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f06cf9086c412951).
 
 - [`net\tls\mbedtls_ssl_set_timer_cb`](../../docs/core_catalog/bindings/net.lm2#L28509)
 
-  Set the timer callbacks (Mandatory for DTLS.)
+  Установите callback таймера (обязательно для DTLS.)
 
   **Форма вызова:**
 
@@ -1376,15 +1349,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_timer_cb(ssl := input_ssl; p_timer := input_p_timer; f_set_timer := input_f_set_timer; f_get_timer := input_f_get_timer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2644) · [ssl.h:2664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2664)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5190f7ba22d80092).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5190f7ba22d80092).
 
 - [`net\tls\mbedtls_ssl_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L28415)
 
-  Set the user data in an SSL context to an integer.
+  Установите для пользовательских данных в context SSL integer.
 
   **Форма вызова:**
 
@@ -1392,15 +1365,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_user_data_n(ssl := input_ssl; n := input_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2929) · [ssl.h:2936](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2936)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ce7b1bebd0defa8d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ce7b1bebd0defa8d).
 
 - [`net\tls\mbedtls_ssl_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L28475)
 
-  Set the user data in an SSL context to a pointer.
+  Установите пользовательские данные в context SSL в pointer.
 
   **Форма вызова:**
 
@@ -1408,18 +1381,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_user_data_p(ssl := input_ssl; p := input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2912](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2912) · [ssl.h:2922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2922)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_69508b38a00b7247).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_69508b38a00b7247).
 
 - [`net\tls\mbedtls_ssl_setup`](../../docs/core_catalog/bindings/net.lm2#L28117)
 
-  Set up an SSL context for use
+  Настройте context SSL для использования.
 
-  **Результат:** 0 if successful, or MBEDTLS_ERR_SSL_ALLOC_FAILED if
-  memory allocation failed
+  **Результат:** 0 в случае успеха или MBEDTLS_ERR_SSL_ALLOC_FAILED, если memory allocation не удалось.
 
   **Форма вызова:**
 
@@ -1427,11 +1399,11 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_setup(ssl := input_ssl; conf := input_conf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_tls.c:1380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L1380) · [ssl.h:2062](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2062)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_00457f07f7cc4342).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_00457f07f7cc4342).
 
 ### Завершение и освобождение
 
@@ -1441,7 +1413,7 @@ TLS защищает уже выбранное транспортное соед
 
 - [`net\tls\mbedtls_ssl_config_free`](../../docs/core_catalog/bindings/net.lm2#L28840)
 
-  Free an SSL configuration context
+  Освободите context конфигурации SSL.
 
   **Форма вызова:**
 
@@ -1449,15 +1421,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_config_free(conf := input_conf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_tls.c:6153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L6153) · [ssl.h:5802](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5802)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_322be2c7778cc2f9).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_322be2c7778cc2f9).
 
 - [`net\tls\mbedtls_ssl_cookie_free`](../../docs/core_catalog/bindings/net.lm2#L28987)
 
-  Free cookie context
+  Бесплатный context файлов cookie
 
   **Форма вызова:**
 
@@ -1465,15 +1437,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_cookie_free(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_cookie.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cookie.h#L87) · [ssl_cookie.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cookie.h#L90)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_46d14b012a9b2b06).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_46d14b012a9b2b06).
 
 - [`net\tls\mbedtls_ssl_free`](../../docs/core_catalog/bindings/net.lm2#L28971)
 
-  Free referenced items in an SSL context and clear memory
+  Бесплатные элементы, на которые имеются ссылки, в context SSL и очистка memory.
 
   **Форма вызова:**
 
@@ -1481,11 +1453,11 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_free(ssl := input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_tls.c:5613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L5613) · [ssl.h:5596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5596)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_144d5377e6f3d506).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_144d5377e6f3d506).
 
 ### Подготовка и сброс состояния
 
@@ -1495,7 +1467,7 @@ TLS защищает уже выбранное транспортное соед
 
 - [`net\tls\mbedtls_ssl_config_init`](../../docs/core_catalog/bindings/net.lm2#L28847)
 
-  Initialize an SSL configuration context Just makes the context ready for mbedtls_ssl_config_defaults() or mbedtls_ssl_config_free().
+  Инициализируйте context конфигурации SSL. Просто подготавливает context для mbedtls_ssl_config_defaults() или mbedtls_ssl_config_free().
 
   **Форма вызова:**
 
@@ -1503,15 +1475,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_config_init(conf := input_conf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_tls.c:5688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L5688) · [ssl.h:5772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5772)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_35bc1a3d2b1a0f1a).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_35bc1a3d2b1a0f1a).
 
 - [`net\tls\mbedtls_ssl_cookie_init`](../../docs/core_catalog/bindings/net.lm2#L28993)
 
-  Initialize cookie context
+  Инициализировать context cookie
 
   **Форма вызова:**
 
@@ -1519,15 +1491,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_cookie_init(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_cookie.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_cookie.c#L55) · [ssl_cookie.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cookie.h#L64)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1320d2d257c02851).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1320d2d257c02851).
 
 - [`net\tls\mbedtls_ssl_init`](../../docs/core_catalog/bindings/net.lm2#L28977)
 
-  Initialize an SSL context Just makes the context ready for mbedtls_ssl_setup() or mbedtls_ssl_free()
+  Инициализировать context SSL. Просто подготавливает context для mbedtls_ssl_setup() или mbedtls_ssl_free().
 
   **Форма вызова:**
 
@@ -1535,11 +1507,11 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_init(ssl := input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_tls.c:1313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L1313) · [ssl.h:2053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2053)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3b844e25a57e75b7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3b844e25a57e75b7).
 
 <a id="purpose-identity"></a>
 ## Сертификаты и проверка узла
@@ -1563,17 +1535,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(info := input_info)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_ciphersuites.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ciphersuites.h#L476)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c2247abdfd7ddbcf).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c2247abdfd7ddbcf).
 
 - [`net\tls\mbedtls_ssl_get_hostname`](../../docs/core_catalog/bindings/net.lm2#L28860)
 
-  Get the hostname that checked against the received server certificate. It is used to set the ServerName TLS extension, too, if that extension is enabled. (client-side only)
+  Получите имя хоста, сверенное с полученным сертификатом сервера. Он также используется для установки расширения ServerName TLS, если это расширение включено. (только на стороне клиента)
 
-  **Результат:** const pointer to the hostname value
+  **Результат:** константный pointer на значение имени хоста
 
   **Форма вызова:**
 
@@ -1581,22 +1553,21 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_get_hostname(ssl := input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4132) · [ssl.h:4142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4142)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_614fe4d72c306c5e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_614fe4d72c306c5e).
 
 - [`net\tls\mbedtls_ssl_get_hs_sni`](../../docs/core_catalog/bindings/net.lm2#L28646)
 
-  Retrieve SNI extension value for the current handshake. Available in `f_cert_cb` of `mbedtls_ssl_conf_cert_cb`(), this is the same value passed to `f_sni` callback of mbedtls_ssl_conf_sni() and may be used instead of mbedtls_ssl_conf_sni().
+  Получите значение расширения SNI для текущего рукопожатия. Доступно в `f_cert_cb` для `mbedtls_ssl_conf_cert_cb`(). Это то же значение, которое передается в callback `f_sni` для mbedtls_ssl_conf_sni() и может использоваться вместо mbedtls_ssl_conf_sni().
 
-  **Результат:** const pointer to SNI extension value.
-  - value is valid only when called in `f_cert_cb`
-  registered with `mbedtls_ssl_conf_cert_cb`().
-  - value is NULL if SNI extension is not present.
-  - value is not '\0'-terminated. Use `name_len` for len.
-  - value must not be freed.
+  **Результат:** const pointer на значение расширения SNI.
+  - значение действительно только при вызове в `f_cert_cb`, зарегистрированном с помощью `mbedtls_ssl_conf_cert_cb`().
+  - значение NULL, если расширение SNI отсутствует.
+  - значение не заканчивается '\0'. Используйте `name_len` для длины.
+  - ценность не должна быть освобождена.
 
   **Форма вызова:**
 
@@ -1604,24 +1575,20 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_get_hs_sni(ssl := input_ssl; name_len := input_name_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4149) · [ssl.h:4167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4167)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7db9d97f32407e0e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7db9d97f32407e0e).
 
 - [`net\tls\mbedtls_ssl_get_peer_cert`](../../docs/core_catalog/bindings/net.lm2#L26927)
 
-  Return the peer certificate from the current connection.
+  Верните сертификат узла из текущего соединения.
 
-  **Результат:** The current peer certificate, if available.
-  The returned certificate is owned by the SSL context and
-  is valid only until the next call to the SSL API.
-  `NULL` if no peer certificate is available. This might
-  be because the chosen ciphersuite doesn't use CRTs
-  (PSK-based ciphersuites, for example), or because
-  #MBEDTLS_SSL_KEEP_PEER_CERTIFICATE has been disabled,
-  allowing the stack to free the peer's CRT to save memory.
+  **Результат:** Текущий сертификат узла, если он доступен.
+  Возвращенный сертификат принадлежит context SSL и действителен только до следующего вызова SSL API.
+  `NULL` , если сертификат узла недоступен. Это может быть связано с тем, что выбранный набор шифров не использует CRT (например, наборы шифров на основе PSK) или потому, что
+  #MBEDTLS_SSL_KEEP_PEER_CERTIFICATE отключен, что позволяет stack освободить CRT узла для экономии memory.
 
   **Форма вызова:**
 
@@ -1629,18 +1596,18 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_get_peer_cert(ssl := input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4986) · [ssl.h:5016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5016)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_759374ca3404d3ea).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_759374ca3404d3ea).
 
 - [`net\tls\mbedtls_ssl_get_peer_cid`](../../docs/core_catalog/bindings/net.lm2#L28604)
 
-  Get information about the use of the CID extension in the current connection.
+  Получите информацию об использовании расширения CID в текущем соединении.
 
-  **Результат:** `0` on success.
-  A negative error code on failure.
+  **Результат:** `0` об успехе.
+  Отрицательный error code в случае сбоя.
 
   **Форма вызова:**
 
@@ -1648,22 +1615,19 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_get_peer_cid(ssl := input_ssl; enabled := input_enabled; peer_cid := input_peer_cid; peer_cid_len := input_peer_cid_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2468) · [ssl.h:2505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2505)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d25abd9b26373505).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d25abd9b26373505).
 
 - [`net\tls\mbedtls_ssl_get_verify_result`](../../docs/core_catalog/bindings/net.lm2#L26951)
 
-  Return the result of the certificate verification
+  Вернуть результат проверки сертификата
 
-  **Результат:** `0` if the certificate verification was successful.
-  \c -1u if the result is not available. This may happen
-  e.g. if the handshake aborts early, or a verification
-  callback returned a fatal error.
-  A bitwise combination of `MBEDTLS_X509_BADCERT_XXX`
-  and `MBEDTLS_X509_BADCRL_XXX` failure flags; see x509.h.
+  **Результат:** `0`, если проверка сертификата прошла успешно.
+  \c -1u, если результат недоступен. Это может произойти, например. если рукопожатие прерывается раньше времени или callback проверки возвратил фатальную ошибку.
+  Побитовая комбинация flag сбоя `MBEDTLS_X509_BADCERT_XXX` и `MBEDTLS_X509_BADCRL_XXX`; см. x509.h.
 
   **Форма вызова:**
 
@@ -1671,11 +1635,11 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_get_verify_result(ssl := input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_tls.c:3159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L3159) · [ssl.h:4869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4869)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2d3b708c51367862).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2d3b708c51367862).
 
 ### Операции над рабочим состоянием
 
@@ -1690,7 +1654,7 @@ TLS защищает уже выбранное транспортное соед
 
 - [`net\tls\mbedtls_ssl_conf_authmode`](../../docs/core_catalog/bindings/net.lm2#L27716)
 
-  Set the certificate verification mode Default: NONE on server, REQUIRED on client
+  Установите режим проверки сертификата. По умолчанию: NONE на сервере, REQUIRED на клиенте.
 
   **Форма вызова:**
 
@@ -1698,15 +1662,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_authmode(conf := input_conf; authmode := input_authmode)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2145) · [ssl.h:2171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2171)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3b6825a8d9244aae).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3b6825a8d9244aae).
 
 - [`net\tls\mbedtls_ssl_conf_cert_cb`](../../docs/core_catalog/bindings/net.lm2#L27525)
 
-  Set the certificate selection callback (server-side only).
+  Установите callback выбора сертификата (только на стороне сервера).
 
   **Форма вызова:**
 
@@ -1714,15 +1678,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_cert_cb(conf := input_conf; f_cert_cb := input_f_cert_cb)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2670) · [ssl.h:2680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2680)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8770af14e4ebc429).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8770af14e4ebc429).
 
 - [`net\tls\mbedtls_ssl_conf_cert_profile`](../../docs/core_catalog/bindings/net.lm2#L27400)
 
-  Set the X.509 security profile used for verification
+  Установите профиль безопасности X.509, используемый для проверки.
 
   **Форма вызова:**
 
@@ -1730,15 +1694,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_cert_profile(conf := input_conf; profile := input_profile)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:3592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3592) · [ssl.h:3602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3602)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2a830d4dc1a740bb).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2a830d4dc1a740bb).
 
 - [`net\tls\mbedtls_ssl_conf_cert_req_ca_list`](../../docs/core_catalog/bindings/net.lm2#L27655)
 
-  Whether to send a list of acceptable CAs in CertificateRequest messages. (Default: do send)
+  Отправлять ли список приемлемых центров сертификации в сообщениях CertificateRequest. (По умолчанию: отправить)
 
   **Форма вызова:**
 
@@ -1746,17 +1710,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_cert_req_ca_list(conf := input_conf; cert_req_ca_list := input_cert_req_ca_list)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4554) · [ssl.h:4563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4563)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cc996aa48e9e86b8).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_cc996aa48e9e86b8).
 
 - [`net\tls\mbedtls_ssl_conf_own_cert`](../../docs/core_catalog/bindings/net.lm2#L28011)
 
-  Set own certificate chain and private key
+  Установите собственную цепочку сертификатов и private key.
 
-  **Результат:** 0 on success or MBEDTLS_ERR_SSL_ALLOC_FAILED
+  **Результат:** 0 в случае успеха или MBEDTLS_ERR_SSL_ALLOC_FAILED
 
   **Форма вызова:**
 
@@ -1764,20 +1728,19 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_own_cert(conf := input_conf; own_cert := input_own_cert; pk_key := input_pk_key)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:3697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3697) · [ssl.h:3733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3733)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d7a6fe34ea72de88).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d7a6fe34ea72de88).
 
 - [`net\tls\mbedtls_ssl_conf_psk`](../../docs/core_catalog/bindings/net.lm2#L27468)
 
-  Configure pre-shared keys (PSKs) and their identities to be used in PSK-based ciphersuites.
+  Настройте предварительно общие ключи (PSK) и их идентификаторы для использования в наборах шифров на основе PSK.
 
-  **Результат:** `0` if successful.
-  #MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE if no more PSKs
-  can be configured. In this case, the old PSK(s) remain intact.
-  Another negative error code on other kinds of failure.
+  **Результат:** `0` в случае успеха.
+  #MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE, если больше PSK настроить невозможно. В этом случае старые PSK(s) остаются нетронутыми.
+  Еще один отрицательный error code при других видах сбоев.
 
   **Форма вызова:**
 
@@ -1785,15 +1748,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_psk(conf := input_conf; psk := input_psk; psk_len := input_psk_len; psk_identity := input_psk_identity; psk_identity_len := input_psk_identity_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:3739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3739) · [ssl.h:3771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3771)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_22dd9c17076d8f0b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_22dd9c17076d8f0b).
 
 - [`net\tls\mbedtls_ssl_conf_psk_cb`](../../docs/core_catalog/bindings/net.lm2#L27255)
 
-  Set the PSK callback (server-side only).
+  Установите callback PSK (только на стороне сервера).
 
   **Форма вызова:**
 
@@ -1801,20 +1764,19 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_psk_cb(conf := input_conf; f_psk := input_f_psk; p_psk := input_p_psk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:3864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3864) · [ssl.h:3902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3902)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cf25b9a938aa3ce6).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_cf25b9a938aa3ce6).
 
 - [`net\tls\mbedtls_ssl_conf_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L27568)
 
-  Configure one or more opaque pre-shared keys (PSKs) and their identities to be used in PSK-based ciphersuites.
+  Настройте один или несколько непрозрачных предварительных общих ключей (PSK) и их идентификаторы для использования в наборах шифров на основе PSK.
 
-  **Результат:** `0` if successful.
-  #MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE if no more PSKs
-  can be configured. In this case, the old PSK(s) remain intact.
-  Another negative error code on other kinds of failure.
+  **Результат:** `0` в случае успеха.
+  #MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE, если больше PSK настроить невозможно. В этом случае старые PSK(s) остаются нетронутыми.
+  Еще один отрицательный error code при других видах сбоев.
 
   **Форма вызова:**
 
@@ -1822,15 +1784,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_psk_opaque(conf := input_conf; psk := input_psk; psk_identity := input_psk_identity; psk_identity_len := input_psk_identity_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:3776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3776) · [ssl.h:3813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3813)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_86cda8e0f50add2e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_86cda8e0f50add2e).
 
 - [`net\tls\mbedtls_ssl_conf_sni`](../../docs/core_catalog/bindings/net.lm2#L27268)
 
-  Set server side ServerName TLS extension callback (optional, server-side only).
+  Установите callback расширения ServerName TLS на стороне сервера (необязательно, только на стороне сервера).
 
   **Форма вызова:**
 
@@ -1838,15 +1800,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_sni(conf := input_conf; f_sni := input_f_sni; p_sni := input_p_sni)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4232) · [ssl.h:4254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4254)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_191de635002098c2).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_191de635002098c2).
 
 - [`net\tls\mbedtls_ssl_conf_tls13_key_exchange_modes`](../../docs/core_catalog/bindings/net.lm2#L27319)
 
-  Set the supported key exchange modes for TLS 1.3 connections.
+  Установите поддерживаемые режимы key exchange для подключений TLS 1.3 .
 
   **Форма вызова:**
 
@@ -1854,15 +1816,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_tls13_key_exchange_modes(conf := input_conf; kex_modes := input_kex_modes)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:3506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3506) · [ssl.h:3548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3548)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_521d96346ac7d9fd).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_521d96346ac7d9fd).
 
 - [`net\tls\mbedtls_ssl_conf_verify`](../../docs/core_catalog/bindings/net.lm2#L27283)
 
-  Set the verification callback (Optional).
+  Установите callback для проверки (необязательно).
 
   **Форма вызова:**
 
@@ -1870,19 +1832,19 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_verify(conf := input_conf; f_vrfy := input_f_vrfy; p_vrfy := input_p_vrfy)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2235) · [ssl.h:2250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2250)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4b40080bc0605811).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4b40080bc0605811).
 
 - [`net\tls\mbedtls_ssl_export_keying_material`](../../docs/core_catalog/bindings/net.lm2#L28581)
 
-  TLS-Exporter to derive shared symmetric keys between server and client.
+  TLS-Exporter для получения общих симметричных ключей между сервером и клиентом.
 
-  **Результат:** 0 on success.
-  MBEDTLS_ERR_SSL_BAD_INPUT_DATA if the handshake is not yet completed.
-  An SSL-specific error on failure.
+  **Результат:** 0 об успехе.
+  MBEDTLS_ERR_SSL_BAD_INPUT_DATA, если рукопожатие еще не завершено.
+  Ошибка, специфичная для SSL, при сбое.
 
   **Форма вызова:**
 
@@ -1890,11 +1852,11 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_export_keying_material(ssl := input_ssl; out := input_out; key_len := input_key_len; label := input_label; label_len := input_label_len; context := input_context; context_len := input_context_len; use_context := input_use_context)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:5855](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5855) · [ssl.h:5877](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5877)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_51321357f28e9167).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_51321357f28e9167).
 
 ### Настройки и обработчики
 
@@ -1908,7 +1870,7 @@ TLS защищает уже выбранное транспортное соед
 
 - [`net\tls\mbedtls_ssl_set_export_keys_cb`](../../docs/core_catalog/bindings/net.lm2#L28523)
 
-  Configure a key export callback. (Default: none.)
+  Настройте callback экспорта ключа. (По умолчанию: нет.)
 
   **Форма вызова:**
 
@@ -1916,23 +1878,20 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_export_keys_cb(ssl := input_ssl; f_export_keys := input_f_export_keys; p_export_keys := input_p_export_keys)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2827](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2827) · [ssl.h:2845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2845)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bb1d0c75f781b9a2).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_bb1d0c75f781b9a2).
 
 - [`net\tls\mbedtls_ssl_set_hostname`](../../docs/core_catalog/bindings/net.lm2#L28103)
 
-  Set or reset the hostname to check against the received peer certificate. On a client, this also sets the ServerName TLS extension, if that extension is enabled. On a TLS 1.3 client, this also sets the server name in the session resumption ticket, if that feature is enabled.
+  Установите или сбросьте имя хоста, чтобы сверить его с полученным сертификатом узла. На клиенте это также устанавливает расширение ServerName TLS, если это расширение включено. На клиенте TLS 1.3  это также устанавливает имя сервера в билете возобновления сеанса, если эта функция включена.
 
-  **Результат:** 0 if successful, #MBEDTLS_ERR_SSL_ALLOC_FAILED on
-  allocation failure, #MBEDTLS_ERR_SSL_BAD_INPUT_DATA on
-  too long input hostname.
+  **Результат:** 0 в случае успеха, #MBEDTLS_ERR_SSL_ALLOC_FAILED в случае ошибки выделения, #MBEDTLS_ERR_SSL_BAD_INPUT_DATA в случае слишком длинного имени хоста.
 
-  Hostname set to the one provided on success (cleared
-  when NULL). On allocation failure hostname is cleared.
-  On too long input failure, old hostname is unchanged.
+  Имя хоста устанавливается на то, которое указано в случае успеха (очищается при NULL). При ошибке выделения имя хоста очищается.
+  При слишком длинном сбое ввода старое имя хоста не изменяется.
 
   **Форма вызова:**
 
@@ -1940,15 +1899,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_hostname(ssl := input_ssl; hostname := input_hostname)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4099) · [ssl.h:4130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4130)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ef3fc7f8e0868f6a).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ef3fc7f8e0868f6a).
 
 - [`net\tls\mbedtls_ssl_set_hs_authmode`](../../docs/core_catalog/bindings/net.lm2#L28427)
 
-  Set authmode for the current handshake.
+  Установите режим авторизации для текущего рукопожатия.
 
   **Форма вызова:**
 
@@ -1956,17 +1915,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_hs_authmode(ssl := input_ssl; authmode := input_authmode)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4219) · [ssl.h:4229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4229)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d4dce6d4da36ff3e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d4dce6d4da36ff3e).
 
 - [`net\tls\mbedtls_ssl_set_hs_own_cert`](../../docs/core_catalog/bindings/net.lm2#L28539)
 
-  Set own certificate and key for the current handshake
+  Установите собственный сертификат и ключ для текущего рукопожатия
 
-  **Результат:** 0 on success or MBEDTLS_ERR_SSL_ALLOC_FAILED
+  **Результат:** 0 в случае успеха или MBEDTLS_ERR_SSL_ALLOC_FAILED
 
   **Форма вызова:**
 
@@ -1974,18 +1933,18 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_hs_own_cert(ssl := input_ssl; own_cert := input_own_cert; pk_key := input_pk_key)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4170) · [ssl.h:4185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4185)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_07c08b398ed5ed70).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_07c08b398ed5ed70).
 
 - [`net\tls\mbedtls_ssl_set_hs_psk`](../../docs/core_catalog/bindings/net.lm2#L28235)
 
-  Set the pre-shared Key (PSK) for the current handshake.
+  Установите общий ключ (PSK) для текущего рукопожатия.
 
-  **Результат:** `0` if successful.
-  An `MBEDTLS_ERR_SSL_XXX` error code on failure.
+  **Результат:** `0` в случае успеха.
+  error code `MBEDTLS_ERR_SSL_XXX` при сбое.
 
   **Форма вызова:**
 
@@ -1993,18 +1952,18 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_hs_psk(ssl := input_ssl; psk := input_psk; psk_len := input_psk_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:3819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3819) · [ssl.h:3835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3835)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7c703521245ac206).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7c703521245ac206).
 
 - [`net\tls\mbedtls_ssl_set_hs_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L28375)
 
-  Set an opaque pre-shared Key (PSK) for the current handshake.
+  Установите непрозрачный общий ключ (PSK) для текущего рукопожатия.
 
-  **Результат:** `0` if successful.
-  An `MBEDTLS_ERR_SSL_XXX` error code on failure.
+  **Результат:** `0` в случае успеха.
+  error code `MBEDTLS_ERR_SSL_XXX` при сбое.
 
   **Форма вызова:**
 
@@ -2012,15 +1971,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(ssl := input_ssl; psk := input_psk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:3839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3839) · [ssl.h:3859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3859)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fd684eab918b6822).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_fd684eab918b6822).
 
 - [`net\tls\mbedtls_ssl_set_verify`](../../docs/core_catalog/bindings/net.lm2#L28085)
 
-  Set a connection-specific verification callback (optional).
+  Установите callback для проверки конкретного соединения (optional).
 
   **Форма вызова:**
 
@@ -2028,11 +1987,11 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_verify(ssl := input_ssl; f_vrfy := input_f_vrfy; p_vrfy := input_p_vrfy)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2555) · [ssl.h:2573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2573)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_de0a20a80d83050f).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_de0a20a80d83050f).
 
 <a id="purpose-handshake"></a>
 ## Установление защищённого соединения
@@ -2047,7 +2006,7 @@ Handshake согласует параметры и проверяет сторо
 
 - [`net\tls\mbedtls_ssl_conf_handshake_timeout`](../../docs/core_catalog/bindings/net.lm2#L27631)
 
-  Set retransmit timeout values for the DTLS handshake. (DTLS only, no effect on TLS.)
+  Установите значения timeout повторной передачи для подтверждения связи DTLS. (Только для DTLS, на TLS это не влияет.)
 
   **Форма вызова:**
 
@@ -2055,15 +2014,15 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_conf_handshake_timeout(conf := input_conf; min := input_min; max := input_max)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:3225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3225) · [ssl.h:3256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3256)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5cce765a69ec5b16).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5cce765a69ec5b16).
 
 - [`net\tls\mbedtls_ssl_conf_legacy_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L27701)
 
-  Prevent or allow legacy renegotiation. (Default: MBEDTLS_SSL_LEGACY_NO_RENEGOTIATION)
+  Предотвратите или разрешите пересмотр устаревших условий. (По умолчанию: MBEDTLS_SSL_LEGACY_NO_RENEGOTIATION)
 
   **Форма вызова:**
 
@@ -2071,15 +2030,15 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_conf_legacy_renegotiation(conf := input_conf; allow_legacy := input_allow_legacy)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4714) · [ssl.h:4741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4741)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_557c9f02c85d8a28).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_557c9f02c85d8a28).
 
 - [`net\tls\mbedtls_ssl_conf_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L27785)
 
-  Enable / Disable renegotiation support for connection when initiated by peer (Default: MBEDTLS_SSL_RENEGOTIATION_DISABLED)
+  Включить/отключить поддержку повторного согласования для соединения, инициированного узлом (по умолчанию: MBEDTLS_SSL_RENEGOTIATION_DISABLED)
 
   **Форма вызова:**
 
@@ -2087,15 +2046,15 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_conf_renegotiation(conf := input_conf; renegotiation := input_renegotiation)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4694) · [ssl.h:4711](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4711)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_46fe76af87eaed95).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_46fe76af87eaed95).
 
 - [`net\tls\mbedtls_ssl_conf_renegotiation_enforced`](../../docs/core_catalog/bindings/net.lm2#L27759)
 
-  Enforce renegotiation requests. (Default: enforced, max_records = 16)
+  Принудительно выполнять запросы на повторное согласование. (По умолчанию: принудительно, max_records = 16)
 
   **Форма вызова:**
 
@@ -2103,15 +2062,15 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_conf_renegotiation_enforced(conf := input_conf; max_records := input_max_records)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4744) · [ssl.h:4781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4781)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_45c988ea5d84160b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_45c988ea5d84160b).
 
 - [`net\tls\mbedtls_ssl_conf_renegotiation_period`](../../docs/core_catalog/bindings/net.lm2#L27480)
 
-  Set record counter threshold for periodic renegotiation. (Default: 2^48 - 1)
+  Установите порог счетчика record для периодического повторного согласования. (По умолчанию: 2^48 - 1)
 
   **Форма вызова:**
 
@@ -2119,15 +2078,15 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_conf_renegotiation_period(conf := input_conf; period := input_period)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4783) · [ssl.h:4808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4808)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4e0fca0091589b19).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4e0fca0091589b19).
 
 - [`net\tls\mbedtls_ssl_get_dtls_srtp_negotiation_result`](../../docs/core_catalog/bindings/net.lm2#L27112)
 
-  Get the negotiated DTLS-SRTP information: Protection profile and MKI value.
+  Получите согласованную информацию DTLS-SRTP : профиль защиты и значение MKI.
 
   **Форма вызова:**
 
@@ -2135,46 +2094,25 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_get_dtls_srtp_negotiation_result(ssl := input_ssl; dtls_srtp_info := input_dtls_srtp_info)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4404) · [ssl.h:4422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4422)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9ccc437a7b7e35df).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9ccc437a7b7e35df).
 
 - [`net\tls\mbedtls_ssl_handshake`](../../docs/core_catalog/bindings/net.lm2#L28918)
 
-  Perform the SSL handshake
+  Выполните рукопожатие SSL.
 
-  **Результат:** `0` if successful.
-  #MBEDTLS_ERR_SSL_WANT_READ or #MBEDTLS_ERR_SSL_WANT_WRITE
-  if the handshake is incomplete and waiting for data to
-  be available for reading from or writing to the underlying
-  transport - in this case you must call this function again
-  when the underlying transport is ready for the operation.
-  #MBEDTLS_ERR_SSL_ASYNC_IN_PROGRESS if an asynchronous
-  operation is in progress (see
-  mbedtls_ssl_conf_async_private_cb()) - in this case you
-  must call this function again when the operation is ready.
-  #MBEDTLS_ERR_SSL_CRYPTO_IN_PROGRESS if a cryptographic
-  operation is in progress (see mbedtls_ecp_set_max_ops()) -
-  in this case you must call this function again to complete
-  the handshake when you're done attending other tasks.
-  #MBEDTLS_ERR_SSL_HELLO_VERIFY_REQUIRED if DTLS is in use
-  and the client did not demonstrate reachability yet - in
-  this case you must stop using the context (see below).
-  #MBEDTLS_ERR_SSL_RECEIVED_NEW_SESSION_TICKET if a TLS 1.3
-  NewSessionTicket message has been received. See the
-  documentation of mbedtls_ssl_read() for more information
-  about this error code.
-  #MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA if early data, as
-  defined in RFC 8446 (TLS 1.3 specification), has been
-  received as part of the handshake. This is server specific
-  and may occur only if the early data feature has been
-  enabled on server (see mbedtls_ssl_conf_early_data()
-  documentation). You must call mbedtls_ssl_read_early_data()
-  to read the early data before resuming the handshake.
-  Another SSL error code - in this case you must stop using
-  the context (see below).
+  **Результат:** `0` в случае успеха.
+  #MBEDTLS_ERR_SSL_WANT_READ или #MBEDTLS_ERR_SSL_WANT_WRITE, если подтверждение связи не завершено и ожидает доступности данных для чтения или записи в базовый транспорт — в этом случае вы должны вызвать эту function еще раз, когда базовый транспорт готов к операции.
+  #MBEDTLS_ERR_SSL_ASYNC_IN_PROGRESS, если выполняется асинхронная операция (см. mbedtls_ssl_conf_async_private_cb()) — в этом случае вы должны снова вызвать эту function, когда операция будет готова.
+  #MBEDTLS_ERR_SSL_CRYPTO_IN_PROGRESS, если выполняется криптографическая операция (см. mbedtls_ecp_set_max_ops()) — в этом случае вам необходимо снова вызвать эту function, чтобы завершить рукопожатие, когда вы закончите выполнять другие задачи.
+  #MBEDTLS_ERR_SSL_HELLO_VERIFY_REQUIRED, если DTLS используется и клиент еще не продемонстрировал доступность - в этом случае необходимо прекратить использование context (см. ниже).
+  #MBEDTLS_ERR_SSL_RECEIVED_NEW_SESSION_TICKET, если получено сообщение TLS 1.3
+  NewSessionTicket. Дополнительную информацию об этом error code см. в документации mbedtls_ssl_read().
+  #MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA, если ранние данные, как определено в спецификации RFC 8446 (TLS 1.3 ), были получены как часть рукопожатия. Это зависит от сервера и может произойти только в том случае, если на сервере включена function ранних данных (см. документацию mbedtls_ssl_conf_early_data()). Вы должны вызвать mbedtls_ssl_read_early_data(), чтобы прочитать ранние данные, прежде чем возобновлять рукопожатие.
+  Еще один error code SSL — в этом случае необходимо прекратить использование context (см. ниже).
 
   **Форма вызова:**
 
@@ -2182,17 +2120,17 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_handshake(ssl := input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_tls.c:4674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L4674) · [ssl.h:5051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5051)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f26d693f39a2ab5d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f26d693f39a2ab5d).
 
 - [`net\tls\mbedtls_ssl_handshake_step`](../../docs/core_catalog/bindings/net.lm2#L28925)
 
-  Perform a single step of the SSL handshake
+  Выполните один шаг рукопожатия SSL.
 
-  **Результат:** See mbedtls_ssl_handshake().
+  **Результат:** См. mbedtls_ssl_handshake().
 
   **Форма вызова:**
 
@@ -2200,17 +2138,17 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_handshake_step(ssl := input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:5151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5151) · [ssl.h:5186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5186)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e9b59fe02771060d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e9b59fe02771060d).
 
 - [`net\tls\mbedtls_ssl_is_handshake_over`](../../docs/core_catalog/bindings/net.lm2#L28934)
 
-  After calling mbedtls_ssl_handshake() to start the SSL handshake you can call this function to check whether the handshake is over for a given SSL context. This function should be also used to determine when to stop calling mbedtls_handshake_step() for that context.
+  После вызова mbedtls_ssl_handshake() для запуска рукопожатия SSL вы можете вызвать эту function, чтобы проверить, завершилось ли рукопожатие для данного context SSL. Эту function также следует использовать для определения момента прекращения вызова mbedtls_handshake_step() для этого context.
 
-  **Результат:** `1` if handshake is over, `0` if it is still ongoing.
+  **Результат:** `1`, если рукопожатие завершено, `0`, если оно все еще продолжается.
 
   **Форма вызова:**
 
@@ -2218,19 +2156,17 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl := input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:5135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5135) · [ssl.h:5146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5146)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5287956b5db49442).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5287956b5db49442).
 
 - [`net\tls\mbedtls_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L28943)
 
-  Initiate an SSL renegotiation on the running connection. Client: perform the renegotiation right now. Server: request renegotiation, which will be performed during the next call to mbedtls_ssl_read() if honored by client.
+  Инициируйте повторное согласование SSL в работающем соединении. Клиент: выполните повторное согласование прямо сейчас. Сервер: повторное согласование запроса, которое будет выполнено во время следующего вызова mbedtls_ssl_read(), если оно будет выполнено клиентом.
 
-  **Результат:** 0 if successful, or any mbedtls_ssl_handshake() return
-  value except #MBEDTLS_ERR_SSL_CLIENT_RECONNECT that can't
-  happen during a renegotiation.
+  **Результат:** 0 в случае успеха или любое return value mbedtls_ssl_handshake(), за исключением #MBEDTLS_ERR_SSL_CLIENT_RECONNECT, которое не может произойти во время повторного согласования.
 
   **Форма вызова:**
 
@@ -2238,11 +2174,11 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_renegotiate(ssl := input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_tls.c:4784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L4784) · [ssl.h:5189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5189)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bd50ad5e9fb2bb40).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_bd50ad5e9fb2bb40).
 
 <a id="purpose-sessions"></a>
 ## Сессии и возобновление
@@ -2257,7 +2193,7 @@ Handshake согласует параметры и проверяет сторо
 
 - [`net\tls\mbedtls_ssl_cache_free`](../../docs/core_catalog/bindings/net.lm2#L28802)
 
-  Free referenced items in a cache context and clear memory
+  Бесплатные ссылочные элементы в context cache и очистка memory.
 
   **Форма вызова:**
 
@@ -2265,15 +2201,15 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_cache_free(cache := input_cache)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_cache.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L176) · [ssl_cache.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L181)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_795ffe3e44f5d086).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_795ffe3e44f5d086).
 
 - [`net\tls\mbedtls_ssl_session_free`](../../docs/core_catalog/bindings/net.lm2#L29003)
 
-  Free referenced items in an SSL session including the peer certificate and clear memory
+  Бесплатные ссылочные элементы в сеансе SSL, включая сертификат узла и очистку memory.
 
   **Форма вызова:**
 
@@ -2281,15 +2217,15 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_session_free(session := input_session)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:5816](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5816) · [ssl.h:5825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5825)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_51219455e6be4ce9).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_51219455e6be4ce9).
 
 - [`net\tls\mbedtls_ssl_ticket_free`](../../docs/core_catalog/bindings/net.lm2#L29019)
 
-  Free a context's content and zeroize it.
+  Освободите содержимое context и обнулите его.
 
   **Форма вызова:**
 
@@ -2297,11 +2233,11 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_ticket_free(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_ticket.c:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_ticket.c#L532) · [ssl_ticket.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ticket.h#L188)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8ade087c28481a06).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8ade087c28481a06).
 
 ### Чтение состояния и параметров
 
@@ -2314,12 +2250,10 @@ Handshake согласует параметры и проверяет сторо
 
 - [`net\tls\mbedtls_ssl_cache_get`](../../docs/core_catalog/bindings/net.lm2#L27217)
 
-  Cache get callback implementation (Thread-safe if MBEDTLS_THREADING_C is enabled)
+  Реализация callback для получения cache (thread-safe, если включен MBEDTLS_THREADING_C)
 
-  **Результат:** `0` on success.
-  #MBEDTLS_ERR_SSL_CACHE_ENTRY_NOT_FOUND if there is
-  no cache entry with specified session ID found, or
-  any other negative error code for other failures.
+  **Результат:** `0` об успехе.
+  #MBEDTLS_ERR_SSL_CACHE_ENTRY_NOT_FOUND, если не найдена запись в cache с указанным сеансом ID или любой другой отрицательный error code для других сбоев.
 
   **Форма вызова:**
 
@@ -2327,17 +2261,17 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_cache_get(data := input_data; session_id := input_session_id; session_id_len := input_session_id_len; session := input_session)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_cache.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L83) · [ssl_cache.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L99)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3b801434d69547ce).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3b801434d69547ce).
 
 - [`net\tls\mbedtls_ssl_cache_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L28793)
 
-  Get the cache timeout
+  Получить timeout cache
 
-  **Результат:** cache entry timeout in seconds
+  **Результат:** timeout записи в cache в секундах
 
   **Форма вызова:**
 
@@ -2345,20 +2279,18 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_cache_get_timeout(cache := input_cache)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_cache.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L152) · [ssl_cache.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L161)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ed315a64c0c37275).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ed315a64c0c37275).
 
 - [`net\tls\mbedtls_ssl_get_session`](../../docs/core_catalog/bindings/net.lm2#L27097)
 
-  Export a session in order to resume it later.
+  Экспортируйте сеанс, чтобы возобновить его позже.
 
-  **Результат:** `0` if successful. In this case, `session` can be used for
-  session resumption by passing it to mbedtls_ssl_set_session(),
-  and serialized for storage via mbedtls_ssl_session_save().
-  Another negative error code on other kinds of failure.
+  **Результат:** `0` в случае успеха. В этом случае `session` можно использовать для возобновления сеанса, передав его в mbedtls_ssl_set_session(), и сериализовать для хранения через mbedtls_ssl_session_save().
+  Еще один отрицательный error code при других видах сбоев.
 
   **Форма вызова:**
 
@@ -2366,17 +2298,17 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_get_session(ssl := input_ssl; session := input_session)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:5020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5020) · [ssl.h:5047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5047)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_16a88148c20e61af).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_16a88148c20e61af).
 
 - [`net\tls\mbedtls_ssl_session_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L27026)
 
-  Get the ciphersuite-id.
+  Получите идентификатор набора шифров.
 
-  **Результат:** int represetation for ciphersuite.
+  **Результат:** Пресет int для набора шифров.
 
   **Форма вызова:**
 
@@ -2384,17 +2316,17 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_session_get_ciphersuite_id(session := input_session)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2815](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2815) · [ssl.h:2822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2822)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_621c7744588a72c0).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_621c7744588a72c0).
 
 - [`net\tls\mbedtls_ssl_session_get_id_len`](../../docs/core_catalog/bindings/net.lm2#L27037)
 
-  Get the size of the session-id.
+  Получите размер идентификатора сеанса.
 
-  **Результат:** size_t size of session-id buffer.
+  **Результат:** size_t размер buffer идентификатора сеанса.
 
   **Форма вызова:**
 
@@ -2402,18 +2334,17 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session := input_session)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2803](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2803) · [ssl.h:2810](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2810)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ef1f92a96f78ef03).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ef1f92a96f78ef03).
 
 - [`net\tls\mbedtls_ssl_session_get_ticket_creation_time`](../../docs/core_catalog/bindings/net.lm2#L28725)
 
-  Get the creation time of a session ticket.
+  Получите время создания билета сеанса.
 
-  **Результат:** 0 on success,
-  MBEDTLS_ERR_SSL_BAD_INPUT_DATA if an input is not valid.
+  **Результат:** 0 в случае успеха, MBEDTLS_ERR_SSL_BAD_INPUT_DATA, если ввод недействителен.
 
   **Форма вызова:**
 
@@ -2421,11 +2352,11 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_session_get_ticket_creation_time(session := input_session; ticket_creation_time := input_ticket_creation_time)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2762) · [ssl.h:2775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2775)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f0a43f64786f0690).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f0a43f64786f0690).
 
 ### Подготовка и сброс состояния
 
@@ -2438,7 +2369,7 @@ Handshake согласует параметры и проверяет сторо
 
 - [`net\tls\mbedtls_ssl_cache_init`](../../docs/core_catalog/bindings/net.lm2#L28808)
 
-  Initialize an SSL cache context
+  Инициализируйте context cache SSL.
 
   **Форма вызова:**
 
@@ -2446,15 +2377,15 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_cache_init(cache := input_cache)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_cache.c:7](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_cache.c#L7) · [ssl_cache.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L76)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3774247418e53f58).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3774247418e53f58).
 
 - [`net\tls\mbedtls_ssl_conf_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L27594)
 
-  Number of NewSessionTicket messages for the server to send after handshake completion.
+  Количество сообщений NewSessionTicket, которые сервер должен отправить после завершения рукопожатия.
 
   **Форма вызова:**
 
@@ -2462,15 +2393,15 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_conf_new_session_tickets(conf := input_conf; num_tickets := input_num_tickets)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4670) · [ssl.h:4687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4687)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_25e68b32fc89861d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_25e68b32fc89861d).
 
 - [`net\tls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L27797)
 
-  Enable / Disable handling of TLS 1.3 NewSessionTicket messages (client only, TLS 1.3 only).
+  Включить/отключить обработку сообщений TLS 1.3 NewSessionTicket (только клиент, TLS 1.3 only).
 
   **Форма вызова:**
 
@@ -2478,15 +2409,15 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets(conf := input_conf; signal_new_session_tickets := input_signal_new_session_tickets)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4636) · [ssl.h:4661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4661)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_97edd31bdd160c62).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_97edd31bdd160c62).
 
 - [`net\tls\mbedtls_ssl_session_init`](../../docs/core_catalog/bindings/net.lm2#L29009)
 
-  Initialize SSL session structure
+  Инициализировать structure сеанса SSL
 
   **Форма вызова:**
 
@@ -2494,18 +2425,17 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_session_init(session := input_session)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:5809](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5809) · [ssl.h:5814](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5814)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f99d2d402dc93103).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f99d2d402dc93103).
 
 - [`net\tls\mbedtls_ssl_session_reset`](../../docs/core_catalog/bindings/net.lm2#L28951)
 
-  Reset an already initialized SSL context for re-use while retaining application-set variables, function pointers and data.
+  Сбросьте уже инициализированный context SSL для повторного использования, сохранив при этом заданные приложением переменные, pointer function и данные.
 
-  **Результат:** 0 if successful, or MBEDTLS_ERR_SSL_ALLOC_FAILED or
-  MBEDTLS_ERR_SSL_HW_ACCEL_FAILED
+  **Результат:** 0 в случае успеха, или MBEDTLS_ERR_SSL_ALLOC_FAILED или MBEDTLS_ERR_SSL_HW_ACCEL_FAILED.
 
   **Форма вызова:**
 
@@ -2513,15 +2443,15 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_session_reset(ssl := input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_tls.c:1619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L1619) · [ssl.h:2097](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2097)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_947631777c9cecc2).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_947631777c9cecc2).
 
 - [`net\tls\mbedtls_ssl_ticket_init`](../../docs/core_catalog/bindings/net.lm2#L29025)
 
-  Initialize a ticket context. (Just make it ready for mbedtls_ssl_ticket_setup() or mbedtls_ssl_ticket_free().)
+  Инициализируйте context заявки. (Просто подготовьте его для mbedtls_ssl_ticket_setup() или mbedtls_ssl_ticket_free().)
 
   **Форма вызова:**
 
@@ -2529,11 +2459,11 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_ticket_init(ctx := input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_ticket.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_ticket.c#L33) · [ssl_ticket.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ticket.h#L87)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_00b9df1e1a7d7dd1).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_00b9df1e1a7d7dd1).
 
 ### Операции над рабочим состоянием
 
@@ -2548,12 +2478,10 @@ Handshake согласует параметры и проверяет сторо
 
 - [`net\tls\mbedtls_ssl_cache_remove`](../../docs/core_catalog/bindings/net.lm2#L27179)
 
-  Remove the cache entry by the session ID (Thread-safe if MBEDTLS_THREADING_C is enabled)
+  Удалить запись cache сеанса ID (thread-safe, если MBEDTLS_THREADING_C включен)
 
-  **Результат:** `0` on success. This indicates the cache entry for
-  the session with provided ID is removed or does not
-  exist.
-  A negative error code on failure.
+  **Результат:** `0` об успехе. Это указывает на то, что запись cache для сеанса с предоставленным ID удалена или не существует.
+  Отрицательный error code в случае сбоя.
 
   **Форма вызова:**
 
@@ -2561,15 +2489,15 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_cache_remove(data := input_data; session_id := input_session_id; session_id_len := input_session_id_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_cache.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L122) · [ssl_cache.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L136)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_162ac2f2b9b4b41d).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_162ac2f2b9b4b41d).
 
 - [`net\tls\mbedtls_ssl_conf_session_cache`](../../docs/core_catalog/bindings/net.lm2#L27907)
 
-  Set the session cache callbacks (server-side only) If not set, no session resuming is done (except if session tickets are enabled too).
+  Установите callback cache сеанса (только на стороне сервера). Если этот параметр не установлен, возобновление сеанса не выполняется (за исключением случаев, когда билеты сеанса также включены).
 
   **Форма вызова:**
 
@@ -2577,15 +2505,15 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_conf_session_cache(conf := input_conf; p_cache := input_p_cache; f_get_cache := input_f_get_cache; f_set_cache := input_f_set_cache)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:3260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3260) · [ssl.h:3297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3297)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_239c49c960ed4308).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_239c49c960ed4308).
 
 - [`net\tls\mbedtls_ssl_conf_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L27835)
 
-  Enable / Disable TLS 1.2 session tickets (client only, TLS 1.2 only). Enabled by default.
+  Включить/отключить билеты сеанса TLS 1.2  (только клиент, TLS 1.2 only). Включено по умолчанию.
 
   **Форма вызова:**
 
@@ -2593,15 +2521,15 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_conf_session_tickets(conf := input_conf; use_tickets := input_use_tickets)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4623) · [ssl.h:4633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4633)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3bcb30552182a80f).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3bcb30552182a80f).
 
 - [`net\tls\mbedtls_ssl_conf_session_tickets_cb`](../../docs/core_catalog/bindings/net.lm2#L27995)
 
-  Configure SSL session ticket callbacks (server only). (Default: none.)
+  Настройте callback билета сеанса SSL (только для сервера). (По умолчанию: нет.)
 
   **Форма вызова:**
 
@@ -2609,24 +2537,21 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_conf_session_tickets_cb(conf := input_conf; f_ticket_write := input_f_ticket_write; f_ticket_parse := input_f_ticket_parse; p_ticket := input_p_ticket)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2742) · [ssl.h:2756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2756)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_90356865043fcfd7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_90356865043fcfd7).
 
 - [`net\tls\mbedtls_ssl_session_load`](../../docs/core_catalog/bindings/net.lm2#L28711)
 
-  Load serialized session data into a session structure. On client, this can be used for loading saved sessions before resuming them with mbedtls_ssl_set_session(). On server, this can be used for alternative implementations of session cache or session tickets.
+  Загрузите сериализованные данные сеанса в structure сеанса. На клиенте это можно использовать для загрузки сохраненных сеансов перед их возобновлением с помощью mbedtls_ssl_set_session(). На сервере это можно использовать для альтернативных реализаций cache сеансов или билетов сеансов.
 
-  **Результат:** `0` if successful.
-  #MBEDTLS_ERR_SSL_ALLOC_FAILED if memory allocation failed.
-  #MBEDTLS_ERR_SSL_BAD_INPUT_DATA if input data is invalid.
-  #MBEDTLS_ERR_SSL_VERSION_MISMATCH if the serialized data
-  was generated in a different version or configuration of
-  Mbed TLS.
-  Another negative value for other kinds of errors (for
-  example, unsupported features in the embedded certificate).
+  **Результат:** `0` в случае успеха.
+  #MBEDTLS_ERR_SSL_ALLOC_FAILED, если не удалось выделить memory.
+  #MBEDTLS_ERR_SSL_BAD_INPUT_DATA, если входные данные недействительны.
+  #MBEDTLS_ERR_SSL_VERSION_MISMATCH, если сериализованные данные были созданы в другой версии или конфигурации Mbed TLS.
+  Еще одно отрицательное значение для других типов ошибок (например, неподдерживаемых функций встроенного сертификата).
 
   **Форма вызова:**
 
@@ -2634,21 +2559,19 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_session_load(session := input_session; buf := input_buf; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_tls.c:4533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L4533) · [ssl.h:3353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3353)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_682fff43be86772f).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_682fff43be86772f).
 
 - [`net\tls\mbedtls_ssl_session_save`](../../docs/core_catalog/bindings/net.lm2#L27136)
 
-  Save session structure as serialized data in a buffer. On client, this can be used for saving session data, potentially in non-volatile storage, for resuming later. On server, this can be used for alternative implementations of session cache or session tickets.
+  Сохраните structure сеанса как сериализованные данные в buffer. На клиенте это можно использовать для сохранения данных сеанса, возможно, в энергонезависимом storage, для последующего возобновления. На сервере это можно использовать для альтернативных реализаций cache сеансов или билетов сеансов.
 
-  **Результат:** `0` if successful.
-  #MBEDTLS_ERR_SSL_BUFFER_TOO_SMALL if `buf` is too small.
-  #MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE if the
-  MBEDTLS_SSL_SESSION_TICKETS configuration option is disabled
-  and the session is a TLS 1.3 session.
+  **Результат:** `0` в случае успеха.
+  #MBEDTLS_ERR_SSL_BUFFER_TOO_SMALL, если `buf` слишком мал.
+  #MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE, если опция конфигурации MBEDTLS_SSL_SESSION_TICKETS отключена и сеанс является сеансом TLS 1.3 .
 
   **Форма вызова:**
 
@@ -2656,18 +2579,17 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_session_save(session := input_session; buf := input_buf; buf_len := input_buf_len; olen := input_olen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_tls.c:4456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L4456) · [ssl.h:3410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3410)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0645b3c25608b8d4).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0645b3c25608b8d4).
 
 - [`net\tls\mbedtls_ssl_ticket_rotate`](../../docs/core_catalog/bindings/net.lm2#L28750)
 
-  Rotate session ticket encryption key to new specified key. Provides for external control of session ticket encryption key rotation, e.g. for synchronization between different machines. If this function is not used, or if not called before ticket lifetime expires, then a new session ticket encryption key is generated internally in order to avoid unbounded session ticket encryption key lifetimes.
+  Заменить cryptographic key билета сеанса на новый указанный ключ. Обеспечивает внешнее управление ротацией cryptographic key билетов сеанса, например. для синхронизации между разными машинами. Если эта function не используется или не вызывается до истечения срока действия билета, новый cryptographic key билета сеанса генерируется внутри системы, чтобы избежать неограниченного lifetime cryptographic key билета сеанса.
 
-  **Результат:** 0 if successful,
-  or a specific MBEDTLS_ERR_XXX error code
+  **Результат:** 0 в случае успеха или конкретный error code MBEDTLS_ERR_XXX.
 
   **Форма вызова:**
 
@@ -2675,11 +2597,11 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_ticket_rotate(ctx := input_ctx; name := input_name; nlength := input_nlength; k := input_k; klength := input_klength; lifetime := input_lifetime)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_ticket.c:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_ticket.c#L151) · [ssl_ticket.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ticket.h#L131)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_38a897fd3d13785c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_38a897fd3d13785c).
 
 ### Настройки и обработчики
 
@@ -2693,10 +2615,10 @@ Handshake согласует параметры и проверяет сторо
 
 - [`net\tls\mbedtls_ssl_cache_set`](../../docs/core_catalog/bindings/net.lm2#L27197)
 
-  Cache set callback implementation (Thread-safe if MBEDTLS_THREADING_C is enabled)
+  Реализация callback набора cache (thread-safe, если включен MBEDTLS_THREADING_C)
 
-  **Результат:** `0` on success.
-  A negative error code on failure.
+  **Результат:** `0` об успехе.
+  Отрицательный error code в случае сбоя.
 
   **Форма вызова:**
 
@@ -2704,15 +2626,15 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_cache_set(data := input_data; session_id := input_session_id; session_id_len := input_session_id_len; session := input_session)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_cache.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L104) · [ssl_cache.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L117)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_84d2646f16f8e5af).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_84d2646f16f8e5af).
 
 - [`net\tls\mbedtls_ssl_cache_set_max_entries`](../../docs/core_catalog/bindings/net.lm2#L27229)
 
-  Set the maximum number of cache entries (Default: MBEDTLS_SSL_CACHE_DEFAULT_MAX_ENTRIES (50))
+  Установите максимальное количество записей в cache (по умолчанию: MBEDTLS_SSL_CACHE_DEFAULT_MAX_ENTRIES (50))).
 
   **Форма вызова:**
 
@@ -2720,15 +2642,15 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_cache_set_max_entries(cache := input_cache; max := input_max)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_cache.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L167) · [ssl_cache.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L174)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_da91bcd33e2bf95e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_da91bcd33e2bf95e).
 
 - [`net\tls\mbedtls_ssl_cache_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L27240)
 
-  Set the cache timeout (Default: MBEDTLS_SSL_CACHE_DEFAULT_TIMEOUT (1 day))
+  Установите timeout cache (по умолчанию: MBEDTLS_SSL_CACHE_DEFAULT_TIMEOUT (1 day))
 
   **Форма вызова:**
 
@@ -2736,23 +2658,19 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_cache_set_timeout(cache := input_cache; timeout := input_timeout)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_cache.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L141) · [ssl_cache.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L150)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_dfa84f879f80a18e).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_dfa84f879f80a18e).
 
 - [`net\tls\mbedtls_ssl_set_session`](../../docs/core_catalog/bindings/net.lm2#L28137)
 
-  Load a session for session resumption.
+  Загрузите сеанс для возобновления сеанса.
 
-  **Результат:** `0` if successful.
-  `MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE` if the session
-  could not be loaded because one session has already been
-  loaded. This error is non-fatal, and has no observable
-  effect on the SSL context or the session that was attempted
-  to be loaded.
-  Another negative error code on other kinds of failure.
+  **Результат:** `0` в случае успеха.
+  `MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE`, если сеанс не удалось загрузить, поскольку один сеанс уже загружен. Эта ошибка не является фатальной и не оказывает заметного влияния на context SSL или сеанс, который пытались загрузить.
+  Еще один отрицательный error code при других видах сбоев.
 
   **Форма вызова:**
 
@@ -2760,18 +2678,17 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_set_session(ssl := input_ssl; session := input_session)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:3304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3304) · [ssl.h:3350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3350)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b5c6e7cc0487f26a).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b5c6e7cc0487f26a).
 
 - [`net\tls\mbedtls_ssl_ticket_setup`](../../docs/core_catalog/bindings/net.lm2#L28772)
 
-  Prepare context to be actually used
+  Подготовьте context для фактического использования
 
-  **Результат:** 0 if successful,
-  or a specific MBEDTLS_ERR_XXX error code
+  **Результат:** 0 в случае успеха или конкретный error code MBEDTLS_ERR_XXX.
 
   **Форма вызова:**
 
@@ -2779,11 +2696,11 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_ticket_setup(ctx := input_ctx; f_rng := input_f_rng; p_rng := input_p_rng; cipher := input_cipher; lifetime := input_lifetime)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_ticket.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ticket.h#L96) · [ssl_ticket.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ticket.h#L126)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ef3a85f25783b92b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ef3a85f25783b92b).
 
 <a id="purpose-io"></a>
 ## Защищённая передача данных
@@ -2798,9 +2715,9 @@ Read и write обрабатывают прикладные байты чере�
 
 - [`net\tls\mbedtls_ssl_check_pending`](../../docs/core_catalog/bindings/net.lm2#L26962)
 
-  Check if there is data already read from the underlying transport but not yet processed.
+  Проверьте, есть ли данные, уже прочитанные из базового транспорта, но еще не обработанные.
 
-  **Результат:** 0 if nothing's pending, 1 otherwise.
+  **Результат:** 0, если ничего не ожидается, 1 в противном случае.
 
   **Форма вызова:**
 
@@ -2808,29 +2725,22 @@ Read и write обрабатывают прикладные байты чере�
   net\tls\mbedtls\mbedtls_ssl_check_pending(ssl := input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4812) · [ssl.h:4850](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4850)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8fa7b1f1b08677fa).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8fa7b1f1b08677fa).
 
 - [`net\tls\mbedtls_ssl_check_record`](../../docs/core_catalog/bindings/net.lm2#L27079)
 
-  Check whether a buffer contains a valid and authentic record that has not been seen before. (DTLS only).
+  Проверьте, содержит ли buffer действительную и аутентичную record, которую раньше не видели. (только DTLS).
 
-  **Результат:** `0` if the record is valid and authentic and has not been
-  seen before.
-  MBEDTLS_ERR_SSL_INVALID_MAC if the check completed
-  successfully but the record was found to be not authentic.
-  MBEDTLS_ERR_SSL_INVALID_RECORD if the check completed
-  successfully but the record was found to be invalid for
-  a reason different from authenticity checking.
-  MBEDTLS_ERR_SSL_UNEXPECTED_RECORD if the check completed
-  successfully but the record was found to be unexpected
-  in the state of the SSL context, including replayed records.
-  Another negative error code on different kinds of failure.
-  In this case, the SSL context becomes unusable and needs
-  to be freed or reset before reuse.
+  **Результат:** `0`, если record действительна и подлинна и ранее не наблюдалась.
+  MBEDTLS_ERR_SSL_INVALID_MAC, если проверка завершилась успешно, но record оказалась неподлинной.
+  MBEDTLS_ERR_SSL_INVALID_RECORD, если проверка завершилась успешно, но record оказалась недействительной по причине, отличной от проверки подлинности.
+  MBEDTLS_ERR_SSL_UNEXPECTED_RECORD, если проверка завершилась успешно, но record оказалась неожиданной в состоянии context SSL, включая воспроизведенные record.
+  Еще один отрицательный error code при разного рода сбоях.
+  В этом случае context SSL становится непригодным для использования, и его необходимо освободить или сбросить перед повторным использованием.
 
   **Форма вызова:**
 
@@ -2838,17 +2748,17 @@ Read и write обрабатывают прикладные байты чере�
   net\tls\mbedtls\mbedtls_ssl_check_record(ssl := input_ssl; buf := input_buf; buflen := input_buflen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2596) · [ssl.h:2640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2640)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_23c458326d72f4b2).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_23c458326d72f4b2).
 
 - [`net\tls\mbedtls_ssl_close_notify`](../../docs/core_catalog/bindings/net.lm2#L28882)
 
-  Notify the peer that the connection is being closed
+  Уведомить партнера о закрытии соединения
 
-  **Результат:** 0 if successful, or a specific SSL error code.
+  **Результат:** 0 в случае успеха или конкретный error code SSL.
 
   **Форма вызова:**
 
@@ -2856,15 +2766,15 @@ Read и write обрабатывают прикладные байты чере�
   net\tls\mbedtls\mbedtls_ssl_close_notify(ssl := input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:5408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5408) · [ssl.h:5421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5421)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_52e3d2c9f9f76d64).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_52e3d2c9f9f76d64).
 
 - [`net\tls\mbedtls_ssl_conf_encrypt_then_mac`](../../docs/core_catalog/bindings/net.lm2#L27677)
 
-  Enable or disable Encrypt-then-MAC (Default: MBEDTLS_SSL_ETM_ENABLED)
+  Включить или отключить Encrypt-then-MAC (по умолчанию: MBEDTLS_SSL_ETM_ENABLED)
 
   **Форма вызова:**
 
@@ -2872,15 +2782,15 @@ Read и write обрабатывают прикладные байты чере�
   net\tls\mbedtls\mbedtls_ssl_conf_encrypt_then_mac(conf := input_conf; etm := input_etm)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4524) · [ssl.h:4535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4535)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5a501fe645e0815c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5a501fe645e0815c).
 
 - [`net\tls\mbedtls_ssl_conf_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L27617)
 
-  Set the timeout period for mbedtls_ssl_read() (Default: no timeout.)
+  Установите период timeout для mbedtls_ssl_read() (по умолчанию: без timeout.)
 
   **Форма вызова:**
 
@@ -2888,18 +2798,17 @@ Read и write обрабатывают прикладные байты чере�
   net\tls\mbedtls\mbedtls_ssl_conf_read_timeout(conf := input_conf; timeout := input_timeout)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:2578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2578) · [ssl.h:2594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2594)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b4a957069c7ee4e1).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b4a957069c7ee4e1).
 
 - [`net\tls\mbedtls_ssl_get_max_in_record_payload`](../../docs/core_catalog/bindings/net.lm2#L26976)
 
-  Return the current maximum incoming record payload in bytes.
+  Возвращает текущую максимальную payload входящей record в byte.
 
-  **Результат:** Current maximum payload for an incoming record,
-  or a negative error code.
+  **Результат:** Текущая максимальная payload для входящей record или отрицательный error code.
 
   **Форма вызова:**
 
@@ -2907,18 +2816,17 @@ Read и write обрабатывают прикладные байты чере�
   net\tls\mbedtls\mbedtls_ssl_get_max_in_record_payload(ssl := input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4965) · [ssl.h:4983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4983)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e33f031aa69524f7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e33f031aa69524f7).
 
 - [`net\tls\mbedtls_ssl_get_max_out_record_payload`](../../docs/core_catalog/bindings/net.lm2#L26983)
 
-  Return the current maximum outgoing record payload in bytes.
+  Возвращает текущую максимальную payload исходящей record в byte.
 
-  **Результат:** Current maximum payload for an outgoing record,
-  or a negative error code.
+  **Результат:** Текущая максимальная payload для исходящей record или отрицательный error code.
 
   **Форма вызова:**
 
@@ -2926,17 +2834,17 @@ Read и write обрабатывают прикладные байты чере�
   net\tls\mbedtls\mbedtls_ssl_get_max_out_record_payload(ssl := input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4938](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4938) · [ssl.h:4963](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4963)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2fbdc3f591a2ed36).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2fbdc3f591a2ed36).
 
 - [`net\tls\mbedtls_ssl_get_record_expansion`](../../docs/core_catalog/bindings/net.lm2#L26990)
 
-  Return the (maximum) number of bytes added by the record layer: header + encryption/MAC overhead (inc. padding)
+  Возвращает (максимальное) количество byte, добавленных слоем record: заголовок + шифрование/заголовок MAC (включая заполнение)
 
-  **Результат:** Current maximum record expansion in bytes
+  **Результат:** Текущее максимальное расширение record в byte
 
   **Форма вызова:**
 
@@ -2944,62 +2852,26 @@ Read и write обрабатывают прикладные байты чере�
   net\tls\mbedtls\mbedtls_ssl_get_record_expansion(ssl := input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:4928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4928) · [ssl.h:4936](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4936)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f9b59591795aeb7c).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f9b59591795aeb7c).
 
 - [`net\tls\mbedtls_ssl_read`](../../docs/core_catalog/bindings/net.lm2#L28329)
 
-  Read at most 'len' application data bytes
+  Прочитать не более 'len' byte данных приложения.
 
-  **Результат:** The (positive) number of bytes read if successful.
-  `0` if the read end of the underlying transport was closed
-  without sending a CloseNotify beforehand, which might happen
-  because of various reasons (internal error of an underlying
-  stack, non-conformant peer not sending a CloseNotify and
-  such) - in this case you must stop using the context
-  (see below).
-  #MBEDTLS_ERR_SSL_PEER_CLOSE_NOTIFY if the underlying
-  transport is still functional, but the peer has
-  acknowledged to not send anything anymore.
-  #MBEDTLS_ERR_SSL_WANT_READ or #MBEDTLS_ERR_SSL_WANT_WRITE
-  if the handshake is incomplete and waiting for data to
-  be available for reading from or writing to the underlying
-  transport - in this case you must call this function again
-  when the underlying transport is ready for the operation.
-  #MBEDTLS_ERR_SSL_ASYNC_IN_PROGRESS if an asynchronous
-  operation is in progress (see
-  mbedtls_ssl_conf_async_private_cb()) - in this case you
-  must call this function again when the operation is ready.
-  #MBEDTLS_ERR_SSL_CRYPTO_IN_PROGRESS if a cryptographic
-  operation is in progress (see mbedtls_ecp_set_max_ops()) -
-  in this case you must call this function again to complete
-  the handshake when you're done attending other tasks.
-  #MBEDTLS_ERR_SSL_CLIENT_RECONNECT if we're at the server
-  side of a DTLS connection and the client is initiating a
-  new connection using the same source port. See below.
-  #MBEDTLS_ERR_SSL_RECEIVED_NEW_SESSION_TICKET if a TLS 1.3
-  NewSessionTicket message has been received.
-  This error code is only returned on the client side. It is
-  only returned if handling of TLS 1.3 NewSessionTicket
-  messages has been enabled through
-  mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets().
-  This error code indicates that a TLS 1.3 NewSessionTicket
-  message has been received and parsed successfully by the
-  client. The ticket data can be retrieved from the SSL
-  context by calling mbedtls_ssl_get_session(). It remains
-  available until the next call to mbedtls_ssl_read().
-  #MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA if early data, as
-  defined in RFC 8446 (TLS 1.3 specification), has been
-  received as part of the handshake. This is server specific
-  and may occur only if the early data feature has been
-  enabled on server (see mbedtls_ssl_conf_early_data()
-  documentation). You must call mbedtls_ssl_read_early_data()
-  to read the early data before resuming the handshake.
-  Another SSL error code - in this case you must stop using
-  the context (see below).
+  **Результат:** При успехе — положительное число прочитанных byte.
+  `0`, если принимающая сторона нижележащего транспорта была закрыта без предварительной отправки CloseNotify. Это может происходить по разным причинам: из-за внутренней ошибки нижележащего stack, нарушения протокола удалённой стороной, не отправляющей CloseNotify, и т. п. В этом случае необходимо прекратить использование context (см. ниже).
+  #MBEDTLS_ERR_SSL_PEER_CLOSE_NOTIFY, если нижележащий транспорт ещё работает, но удалённая сторона сообщила, что больше не будет отправлять данные.
+  #MBEDTLS_ERR_SSL_WANT_READ или #MBEDTLS_ERR_SSL_WANT_WRITE, если согласование соединения ещё не завершено и ожидает возможности чтения из нижележащего транспорта или записи в него. В этом случае необходимо снова вызвать function, когда транспорт будет готов к соответствующей операции.
+  #MBEDTLS_ERR_SSL_ASYNC_IN_PROGRESS, если выполняется асинхронная операция (см. mbedtls_ssl_conf_async_private_cb()). В этом случае необходимо снова вызвать function после завершения операции.
+  #MBEDTLS_ERR_SSL_CRYPTO_IN_PROGRESS, если выполняется криптографическая операция (см. mbedtls_ecp_set_max_ops()). В этом случае, закончив обработку других задач, необходимо снова вызвать function, чтобы завершить согласование соединения.
+  #MBEDTLS_ERR_SSL_CLIENT_RECONNECT, если это серверная сторона соединения DTLS и клиент начинает новое соединение с того же исходного порта. См. ниже.
+  #MBEDTLS_ERR_SSL_RECEIVED_NEW_SESSION_TICKET, если получено сообщение NewSessionTicket протокола TLS 1.3. Этот error code возвращается только на клиентской стороне и только при включённой обработке сообщений TLS 1.3 NewSessionTicket через mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets(). Он означает, что клиент успешно получил и разобрал такое сообщение. Данные билета можно получить из context SSL вызовом mbedtls_ssl_get_session(); они остаются доступны до следующего вызова mbedtls_ssl_read().
+  #MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA, если во время согласования соединения получены ранние данные, определённые в RFC 8446 (спецификации TLS 1.3). Этот случай возможен только на сервере и только при включённой поддержке ранних данных (см. документацию mbedtls_ssl_conf_early_data()). Прежде чем продолжить согласование, необходимо прочитать ранние данные вызовом mbedtls_ssl_read_early_data().
+  Другой error code SSL означает, что необходимо прекратить использование context (см. ниже).
 
   **Форма вызова:**
 
@@ -3007,24 +2879,20 @@ Read и write обрабатывают прикладные байты чере�
   net\tls\mbedtls\mbedtls_ssl_read(ssl := input_ssl; buf := input_buf; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_msg.c:5986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_msg.c#L5986) · [ssl.h:5215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5215)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b9e14ce70bc29964).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b9e14ce70bc29964).
 
 - [`net\tls\mbedtls_ssl_read_early_data`](../../docs/core_catalog/bindings/net.lm2#L28342)
 
-  Read at most 'len' bytes of early data
+  Прочитайте не более 'len' byte ранних данных.
 
-  **Результат:** The (positive) number of bytes read if successful.
-  #MBEDTLS_ERR_SSL_BAD_INPUT_DATA if input data is invalid.
-  #MBEDTLS_ERR_SSL_CANNOT_READ_EARLY_DATA if it is not
-  possible to read early data for the SSL context `ssl.` Note
-  that this function is intended to be called for an SSL
-  context `ssl` only after a call to mbedtls_ssl_handshake(),
-  mbedtls_ssl_handshake_step(), mbedtls_ssl_read() or
-  mbedtls_ssl_write() for `ssl` that has returned
+  **Результат:** (Положительное) количество byte, прочитанных в случае успеха.
+  #MBEDTLS_ERR_SSL_BAD_INPUT_DATA, если входные данные недействительны.
+  #MBEDTLS_ERR_SSL_CANNOT_READ_EARLY_DATA, если невозможно прочитать ранние данные для context SSL `ssl.`. Обратите внимание, что эта function предназначена для вызова для context SSL `ssl` только после вызова mbedtls_ssl_handshake(),
+  mbedtls_ssl_handshake_step(), mbedtls_ssl_read()  или mbedtls_ssl_write() для `ssl`, который вернулся
   #MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA.
 
   **Форма вызова:**
@@ -3033,17 +2901,17 @@ Read и write обрабатывают прикладные байты чере�
   net\tls\mbedtls\mbedtls_ssl_read_early_data(ssl := input_ssl; buf := input_buf; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:5426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5426) · [ssl.h:5473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5473)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_89b2578404f024d7).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_89b2578404f024d7).
 
 - [`net\tls\mbedtls_ssl_send_alert_message`](../../docs/core_catalog/bindings/net.lm2#L28359)
 
-  Send an alert message
+  Отправить предупреждающее сообщение
 
-  **Результат:** 0 if successful, or a specific SSL error code.
+  **Результат:** 0 в случае успеха или конкретный error code SSL.
 
   **Форма вызова:**
 
@@ -3051,44 +2919,24 @@ Read и write обрабатывают прикладные байты чере�
   net\tls\mbedtls\mbedtls_ssl_send_alert_message(ssl := input_ssl; level := input_level; message := input_message)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:5389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5389) · [ssl.h:5405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5405)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_23c0f54abfb64c04).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_23c0f54abfb64c04).
 
 - [`net\tls\mbedtls_ssl_write`](../../docs/core_catalog/bindings/net.lm2#L28192)
 
-  Try to write exactly 'len' application data bytes
+  Попробуйте записать ровно 'len' byte данных приложения
 
-  **Результат:** The (non-negative) number of bytes actually written if
-  successful (may be less than `len`).
-  #MBEDTLS_ERR_SSL_WANT_READ or #MBEDTLS_ERR_SSL_WANT_WRITE
-  if the handshake is incomplete and waiting for data to
-  be available for reading from or writing to the underlying
-  transport - in this case you must call this function again
-  when the underlying transport is ready for the operation.
-  #MBEDTLS_ERR_SSL_ASYNC_IN_PROGRESS if an asynchronous
-  operation is in progress (see
-  mbedtls_ssl_conf_async_private_cb()) - in this case you
-  must call this function again when the operation is ready.
-  #MBEDTLS_ERR_SSL_CRYPTO_IN_PROGRESS if a cryptographic
-  operation is in progress (see mbedtls_ecp_set_max_ops()) -
-  in this case you must call this function again to complete
-  the handshake when you're done attending other tasks.
-  #MBEDTLS_ERR_SSL_RECEIVED_NEW_SESSION_TICKET if a TLS 1.3
-  NewSessionTicket message has been received. See the
-  documentation of mbedtls_ssl_read() for more information
-  about this error code.
-  #MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA if early data, as
-  defined in RFC 8446 (TLS 1.3 specification), has been
-  received as part of the handshake. This is server specific
-  and may occur only if the early data feature has been
-  enabled on server (see mbedtls_ssl_conf_early_data()
-  documentation). You must call mbedtls_ssl_read_early_data()
-  to read the early data before resuming the handshake.
-  Another SSL error code - in this case you must stop using
-  the context (see below).
+  **Результат:** (Неотрицательное) количество byte, фактически записанных в случае успеха (может быть меньше `len`).
+  #MBEDTLS_ERR_SSL_WANT_READ или #MBEDTLS_ERR_SSL_WANT_WRITE, если подтверждение связи не завершено и ожидает доступности данных для чтения или записи в базовый транспорт — в этом случае вы должны вызвать эту function еще раз, когда базовый транспорт готов к операции.
+  #MBEDTLS_ERR_SSL_ASYNC_IN_PROGRESS, если выполняется асинхронная операция (см. mbedtls_ssl_conf_async_private_cb()) — в этом случае вы должны снова вызвать эту function, когда операция будет готова.
+  #MBEDTLS_ERR_SSL_CRYPTO_IN_PROGRESS, если выполняется криптографическая операция (см. mbedtls_ecp_set_max_ops()) — в этом случае вам необходимо снова вызвать эту function, чтобы завершить рукопожатие, когда вы закончите выполнять другие задачи.
+  #MBEDTLS_ERR_SSL_RECEIVED_NEW_SESSION_TICKET, если получено сообщение TLS 1.3
+  NewSessionTicket. Дополнительную информацию об этом error code см. в документации mbedtls_ssl_read().
+  #MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA, если ранние данные, как определено в спецификации RFC 8446 (TLS 1.3 ), были получены как часть рукопожатия. Это зависит от сервера и может произойти только в том случае, если на сервере включена function ранних данных (см. документацию mbedtls_ssl_conf_early_data()). Вы должны вызвать mbedtls_ssl_read_early_data(), чтобы прочитать ранние данные, прежде чем возобновить рукопожатие.
+  Еще один error code SSL — в этом случае необходимо прекратить использование context (см. ниже).
 
   **Форма вызова:**
 
@@ -3096,25 +2944,22 @@ Read и write обрабатывают прикладные байты чере�
   net\tls\mbedtls\mbedtls_ssl_write(ssl := input_ssl; buf := input_buf; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl_msg.c:6252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_msg.c#L6252) · [ssl.h:5314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5314)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_da5046946eac0683).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_da5046946eac0683).
 
 - [`net\tls\mbedtls_ssl_write_early_data`](../../docs/core_catalog/bindings/net.lm2#L28204)
 
-  Try to write exactly 'len' application data bytes while performing the handshake (early data).
+  Попробуйте записать ровно 'len' byte данных приложения во время выполнения рукопожатия (ранние данные).
 
-  **Результат:** The (non-negative) number of bytes actually written if
-  successful (may be less than `len`).
+  **Результат:** (Неотрицательное) количество byte, фактически записанных в случае успеха (может быть меньше `len`).
 
-  One additional specific error code compared to
-  mbedtls_ssl_write():
+  Еще один конкретный error code по сравнению с mbedtls_ssl_write():
   #MBEDTLS_ERR_SSL_CANNOT_WRITE_EARLY_DATA.
 
-  #MBEDTLS_ERR_SSL_CANNOT_WRITE_EARLY_DATA is returned when it
-  is not possible to write early data for the SSL context
+  #MBEDTLS_ERR_SSL_CANNOT_WRITE_EARLY_DATA возвращается, когда невозможно записать ранние данные для context SSL.
 
   **Форма вызова:**
 
@@ -3122,10 +2967,10 @@ Read и write обрабатывают прикладные байты чере�
   net\tls\mbedtls\mbedtls_ssl_write_early_data(ssl := input_ssl; buf := input_buf; len := input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ssl.h:5478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5478) · [ssl.h:5562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5562)
 
-  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6405ca305e26891b).
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6405ca305e26891b).
 
 [Все группы операторов](../operators.ru.md)

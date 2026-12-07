@@ -20,6 +20,8 @@ import subprocess
 import textwrap
 
 FORMAT = "lmx.native-method-help.v1"
+TRANSLATION_FORMAT = "lmx.native-method-help-translations.v1"
+RUSSIAN_TRANSLATIONS = Path(__file__).resolve().parents[1] / "bindings/method_help.ru.json"
 COMMENT = re.compile(r"/\*.*?\*/|(?m:^[ \t]*//[^\n]*(?:\n[ \t]*//[^\n]*)*)", re.S)
 PARAM = re.compile(r"^[@\\]param(?:\s*\[([^]]+)\])?\s+([A-Za-z_]\w*)\s*(.*)$")
 GNOME_PARAM = re.compile(r"^@([A-Za-z_]\w*):\s*(.*)$")
@@ -453,41 +455,102 @@ def _md(value):
     return str(value).replace("|", "\\|").replace("\n", " ")
 
 
-def render_markdown(record, language="en", compact=False):
+class HelpTranslations:
+    """Exact-source translations; new prose requires an explicit translation."""
+
+    def __init__(self, translations, source="Russian method-help catalogue"):
+        if not isinstance(translations, dict) or any(
+                not isinstance(key, str) or not key or
+                not isinstance(value, str) or not value.strip()
+                for key, value in translations.items()):
+            raise ValueError(f"Invalid method-help translations in {source}")
+        self.translations = translations
+        self.source = source
+
+    def __call__(self, text):
+        if not text:
+            return text
+        try:
+            return self.translations[text]
+        except KeyError:
+            preview = repr(text if len(text) <= 160 else text[:157] + "...")
+            raise ValueError(f"Missing Russian method-help translation in {self.source}: {preview}") from None
+
+
+@lru_cache(maxsize=4)
+def load_translations(path=RUSSIAN_TRANSLATIONS):
+    path = Path(path)
+    try:
+        document = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        raise ValueError(f"Missing Russian method-help catalogue: {path}") from None
+    if (not isinstance(document, dict) or document.get("format") != TRANSLATION_FORMAT or
+            document.get("language") != "ru"):
+        raise ValueError(f"Unsupported method-help translation catalogue: {path}")
+    return HelpTranslations(document.get("translations"), str(path))
+
+
+def record_translation_sources(record):
+    """Yield prose used by a full card, excluding code, identifiers and URLs."""
+    for argument in record.get("arguments", []):
+        if argument.get("description"):
+            yield argument["description"]
+    for field in ("summary", "details", "returns", "notes"):
+        if record.get(field):
+            yield record[field]
+    yield from record.get("native_build_requirements", [])
+    if not record["available"]:
+        yield from record.get("limitations", [])
+    for example in record.get("examples", [])[:3]:
+        if example.get("note"):
+            yield example["note"]
+    for source in record.get("sources", []):
+        if source.get("label"):
+            yield source["label"]
+
+
+def localized_help_file(path, language):
+    """English keeps its existing URL; Russian uses a sibling with the same IDs."""
+    base = re.sub(r"\.(?:en|ru)\.md$", ".md", path, flags=re.I)
+    return base[:-3] + ".ru.md" if language.lower().startswith("ru") else base
+
+
+def render_markdown(record, language="en", compact=False, translations=None):
     """Render source facts; compact output follows an existing Arguments block."""
     ru = language.lower().startswith("ru")
+    translate = (translations if translations is not None else load_translations()) if ru else lambda value: value
     lines = []
     if not compact:
         lines += ['<a id="' + record["help_anchor"] + '"></a>', "## `" + record["symbol"] + "`", "", "### " + ("Аргументы" if ru else "Arguments"), ""]
         if record["arguments"]:
-            lines += ["| " + ("Имя | Нативный тип | Назначение" if ru else "Name | Native type | Meaning") + " |", "|---|---|---|"]
+            lines += ["| " + ("Имя | Native type | Назначение" if ru else "Name | Native type | Meaning") + " |", "|---|---|---|"]
             for arg in record["arguments"]:
-                description = arg["description"] or ("Параметр исходного C-объявления." if ru else "Parameter of the source C declaration.")
+                description = translate(arg["description"]) or ("Параметр исходного C-объявления." if ru else "Parameter of the source C declaration.")
                 lines.append("| `" + _md(arg["name"]) + "` | `" + _md(arg["c_type"]) + "` | " + _md(description) + " |")
         elif record.get("argument_contract") == "unspecified":
             lines.append("C-объявление не задаёт прототип аргументов." if ru else "The C declaration does not specify an argument prototype.")
         else:
             lines.append("Без аргументов." if ru else "No arguments.")
         if record.get("argument_contract") == "variadic":
-            lines += ["", "Дополнительные аргументы вариативны; требуется конкретная нативная специализация." if ru else "Additional arguments are variadic; a concrete native specialization is required."]
+            lines += ["", "Дополнительные аргументы variadic; требуется конкретная native specialization." if ru else "Additional arguments are variadic; a concrete native specialization is required."]
         lines.append("")
         lines += ["```c", record["signature"], "```", ""]
     if record.get("native_build_requirements"):
-        lines += [("**Профиль нативной сборки:**" if ru else "**Native build profile:**"), ""]
-        lines += ["- " + requirement for requirement in record["native_build_requirements"]]
+        lines += ["**Native build profile:**", ""]
+        lines += ["- " + translate(requirement) for requirement in record["native_build_requirements"]]
         lines.append("")
     if record["summary"]:
-        lines += [record["summary"], ""]
+        lines += [translate(record["summary"]), ""]
     if record["details"] and not compact:
-        lines += [record["details"], ""]
+        lines += [translate(record["details"]), ""]
     if record["returns"]:
-        lines += [("**Результат:** " if ru else "**Result:** ") + record["returns"], ""]
+        lines += [("**Результат:** " if ru else "**Result:** ") + translate(record["returns"]), ""]
     elif not compact:
-        lines += [("**Нативный результат:** `" if ru else "**Native result:** `") + record["return_type"] + "`.", ""]
+        lines += ["**Native result:** `" + record["return_type"] + "`.", ""]
     if record.get("notes") and not compact:
-        lines += [record["notes"], ""]
+        lines += [translate(record["notes"]), ""]
     if not record["available"]:
-        lines += [("**Форма вызова:** " if ru else "**Call form:** ") + "; ".join(record["limitations"]), ""]
+        lines += [("**Форма вызова:** " if ru else "**Call form:** ") + "; ".join(translate(value) for value in record["limitations"]), ""]
     if record.get("examples"):
         for example in record["examples"][:1 if compact else 3]:
             title = {"upstream_documentation": "Upstream example", "upstream_excerpt": "Upstream usage excerpt", "written_lmx": "LMX example", "written_c": "C usage example", "call_shape": "Call shape"}.get(example["kind"], "Example")
@@ -495,15 +558,43 @@ def render_markdown(record, language="en", compact=False):
                 title = {"Upstream example": "Пример из документации", "Upstream usage excerpt": "Фрагмент исходного примера", "LMX example": "Пример LMX", "C usage example": "Пример использования C", "Call shape": "Форма вызова"}.get(title, "Пример")
             displayed = "\n".join(line if line.rstrip(" \t").endswith("\\") else line.rstrip(" \t")
                                   for line in example["code"].split("\n"))
-            lines += ["**" + title + ":**", "", "```" + example["language"], displayed, "```", "", example["note"], ""]
+            lines += ["**" + title + ":**", "", "```" + example["language"], displayed, "```", "", translate(example["note"]), ""]
     if record.get("sources"):
         sources = record["sources"][:2] if compact else record["sources"]
-        lines += [("Источник: " if ru else "Source: ") + " · ".join("[" + (s.get("label") or Path(s["path"]).name + ":" + str(s["line"])) + "](" + s["url"] + ")" for s in sources), ""]
+        lines += [("Источник: " if ru else "Source: ") + " · ".join("[" + (translate(s["label"]) if s.get("label") else Path(s["path"]).name + ":" + str(s["line"])) + "](" + s["url"] + ")" for s in sources), ""]
     if compact:
-        lines += [("[Полная справка](" if ru else "[Full method reference](") + "../../docs/core_catalog/" + record["help_file"] + "#" + record["help_anchor"] + ").", ""]
+        lines += [("[Полная справка](" if ru else "[Full method reference](") + "../../docs/core_catalog/" + localized_help_file(record["help_file"], language) + "#" + record["help_anchor"] + ").", ""]
     elif record["documentation"] == "declaration_only":
-        lines += ["The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.", ""]
+        lines += ["В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён." if ru else "The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.", ""]
     return "\n".join(lines)
+
+
+def render_help_pages(records, components, languages=("en", "ru"), translations=None):
+    """Render the retained index without re-extracting its pinned declarations."""
+    grouped = defaultdict(list)
+    for record in records.values():
+        grouped[record["component"]].append(record)
+    if any(language.lower().startswith("ru") for language in languages) and translations is None:
+        translations = load_translations()
+    outputs = {}
+    for component, rows in sorted(grouped.items()):
+        info = components.get(component, {})
+        ordered = sorted(rows, key=lambda record: (record["symbol"], record["id"]))
+        for language in languages:
+            ru = language.lower().startswith("ru")
+            if ru:
+                version = str(info.get("version") or "сохранённый снимок")
+                license_text = translations(info["license"]) if info.get("license") else "см. уведомления в исходниках"
+                lines = ["# " + component + " — справка по методам", "",
+                         "Закреплённая версия исходников: `" + version + "`. Лицензия: " + license_text + ".", "",
+                         "После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.", ""]
+            else:
+                lines = ["# " + component + " — method reference", "", "Pinned source version: `" + str(info.get("version") or "recorded snapshot") + "`. License: " + info.get("license", "see source notices") + ".", "", "Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.", ""]
+            for record in ordered:
+                lines += [render_markdown(record, language, translations=translations), ""]
+            path = localized_help_file("bindings/help/" + ident(component) + ".md", language)
+            outputs[path] = "\n".join(lines).rstrip("\n") + "\n"
+    return outputs
 
 
 class MethodHelp:
@@ -731,7 +822,7 @@ class MethodHelp:
     def add_unavailable(self, entry, binding):
         return self.register(entry, binding, available=False)
 
-    def output_files(self):
+    def output_files(self, languages=("en", "ru"), translations=None):
         grouped = defaultdict(list)
         counts = Counter()
         for record in self.records.values():
@@ -748,13 +839,9 @@ class MethodHelp:
                     "source_revision": self.revision, "evidence_issues": self.evidence_issues,
                     "definition": "Source prose coverage counts exact declaration comments or individually reviewed supplements, never a generated call shape.",
                     "gaps": [eid for eid, row in sorted(self.records.items()) if row["documentation"] == "declaration_only"]}
-        outputs = {}
-        for component, rows in sorted(grouped.items()):
-            info = self.components.get(component, {})
-            lines = ["# " + component + " — method reference", "", "Pinned source version: `" + str(info.get("version") or "recorded snapshot") + "`. License: " + info.get("license", "see source notices") + ".", "", "Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.", ""]
-            for record in sorted(rows, key=lambda r: (r["symbol"], r["id"])):
-                lines += [render_markdown(record), ""]
-            outputs["bindings/help/" + ident(component) + ".md"] = "\n".join(lines).rstrip("\n") + "\n"
+        if any(language.lower().startswith("ru") for language in languages) and translations is None:
+            translations = load_translations(self.root / "bindings/method_help.ru.json")
+        outputs = render_help_pages(self.records, self.components, languages, translations)
         document = {"format": FORMAT, "entries": dict(sorted(self.records.items())), "coverage": coverage,
                     "web_sources": self.web_sources}
         outputs["bindings/help/index.json.gz"] = gzip.compress(json.dumps(document, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode(), mtime=0)

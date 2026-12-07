@@ -582,7 +582,7 @@ def _sizeof(env, node):
             pass
         else:
             return _measured(env, node, Measure(type_))
-    result = analyse(Receiving(env, []), written)   # the operand of an operator, like a door's actual, has no places
+    result = analyse(env, written)   # an expression where the operator stands: typed and admitted, never evaluated
     if result.refusal is not None:
         return Result(refusal=result.refusal)
     if result.type is None:

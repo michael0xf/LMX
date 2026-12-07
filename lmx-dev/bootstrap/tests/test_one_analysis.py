@@ -95,7 +95,7 @@ class OneVerdict(unittest.TestCase):
                 self.assertEqual(refusal(f"size_t: m sizeof({expression})"), message)
 
     def test_an_admitted_sizeof_operand_is_accepted(self):
-        for expression in ("p - p", "p + n", "p && n", "n++", "\\p", "a[1]"):
+        for expression in ("p - p", "p + n", "p && n", "n++", "n := 3", "\\p", "a[1]"):
             with self.subTest(expression):
                 self.assertIsNone(refusal(f"size_t: m sizeof({expression})"))
 
@@ -123,8 +123,10 @@ class OneVerdict(unittest.TestCase):
         self.assertEqual(raised.exception.message, "a TYPE size needs an alignment that the data model ilp32 does not decide")
 
     def test_a_destination_in_an_actual_is_a_place_of_the_receiving_call(self):
-        for statement, name in (("c.puts(s := \"x\")", "s"), ("size_t: m sizeof(n := 3)", "n"),
-                                ("size_t: m length(n := 3)", "n"), ("int: m probe\\Pair\\run(1 + (n := 2))", "n")):
+        for statement, name in (("c.puts(s := \"x\")", "s"), ("size_t: m length(n := 3)", "n"),
+                                ("c.printf(\"%d\", sizeof(n := 3))", "n"),
+                                ("int: m probe\\Pair\\run(sizeof(n := 3))", "n"),
+                                ("int: m probe\\Pair\\run(1 + (n := 2))", "n")):
             with self.subTest(statement):
                 self.assertEqual(refusal(statement), f"unknown named argument {name!r}")
 

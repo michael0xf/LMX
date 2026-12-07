@@ -17,4 +17,5 @@ probe:
         probe\Seen\offsets := length(prefix) = sys\offsetof(KernelLinkFields; next)
         int: x 1
         size_t: counted sizeof: x++
-        probe\Seen\unevaluated := x = 1 && counted = sizeof(int)
+        size_t: assigned sizeof(x := 3)
+        probe\Seen\unevaluated := x = 1 && counted = sizeof(int) && assigned = sizeof(int)

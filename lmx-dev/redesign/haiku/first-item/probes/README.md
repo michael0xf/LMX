@@ -51,6 +51,17 @@ bash lmx-dev/redesign/haiku/first-item/probes/counters.sh <OUTDIR> <commit> [<co
 через `probes/emit_abi.py` и считает `measure_c.py` (сам файл не изменён). `emit_abi.py` — `emit.py` из
 `lmx-dev/review/fable-20261207/` с тем же изменением `abi=`, что и у пробы Astra (проверено diff).
 
+## ABI: протяжённость, зависящая от модели данных (ASTRA-05)
+
+```bash
+cd <dir> && python -B <repo>/lmx-dev/redesign/haiku/first-item/probes/abi_extent.py MODEL TARGET_OS
+```
+
+`MODEL` — `lp64` или `llp64`, `TARGET_OS` — `linux` или `win`. Скрипт переводит объявление `[4294967295UL + 2UL]int: a`
+и печатает протяжённость, которую вычислил транслятор, и вызов `lm_array` в выдаче. С суффиксом `U` (как в пробе 3)
+модели не различаются: `unsigned int` 32-битный в обеих, поэтому здесь `UL`. Результаты — в разделе «Пример ABI»
+журнала.
+
 ## Фикстура с условным оператором (F5)
 
 ```bash

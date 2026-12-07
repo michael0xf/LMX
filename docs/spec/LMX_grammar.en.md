@@ -1805,7 +1805,7 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
 
 ## 33. Structural-result EBNF
 
-In this projection, `Structure(...)` and `Frame(...)` describe the parse result. A Frame retains its head, body and completion reason separately. A comma separates fields; `;` closes a short form at its depth or, with no such form open, delimits anonymous Structures. Brackets, level changes, fences, blank lines and EOF retain their structural completion reasons. This describes the stored Structure; semantics determines its later use.
+In this projection, `Structure(...)` and `Frame(...)` describe the parse result. A Frame retains its head and its body. A comma separates fields; `;` closes a short form at its depth or, with no such form open, delimits anonymous Structures. How a body was completed — brackets, level changes, fences, blank lines or EOF — is a spelling and is not stored. This describes the stored Structure; semantics determines its later use.
 
 ```ebnf
     SourceFile
@@ -1826,7 +1826,7 @@ In this projection, `Structure(...)` and `Frame(...)` describe the parse result.
          |  MixStructure
 
     FrameElement(K)
-        ::= Frame(Head, BodyStructure, FrameBoundary)
+        ::= Frame(Head, BodyStructure)
 
     Head
         ::= BareIdentifier
@@ -1861,15 +1861,6 @@ In this projection, `Structure(...)` and `Frame(...)` describe the parse result.
 
     MixStructure
         ::= Structure(LocalRootBlock, MIX_BRACES)
-
-    FrameBoundary
-        ::= SEMICOLON_SHORT
-         |  RPAREN_BOUNDED
-         |  RBRACKET_BOUNDED
-         |  LEVEL_DECREASE
-         |  LEVEL_MARKER
-         |  BLANK_LINE_TO_ROOT
-         |  EOF
 
     // Written end/return/until remain ordinary fields at their source levels.
     // Semantic interpretation uses their original occurrences at those levels.

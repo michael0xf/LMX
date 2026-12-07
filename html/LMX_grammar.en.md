@@ -787,7 +787,7 @@ Square brackets bound their own source region:
 [arr2]
 ```
 
-The first group contains three fields, the second is empty and the third contains one atom, `arr2`. Nested forms inside square brackets follow the common rules for levels, literals and separators. The graph retains both the contents and their written form.
+The first group contains three fields, the second is empty and the third contains one atom, `arr2`. Nested forms inside square brackets follow the common rules for levels, literals and separators. The graph retains the contents as a Structure headed `[`.
 
 <a id="sized-array-postfix"></a>
 ### 5.2 Square prefixes
@@ -855,7 +855,7 @@ All four body forms can be combined inside a square region:
 ]
 ```
 
-There are four fields: the Frames `round`, `short` and `block`, followed by an anonymous square Structure. Each of these four Structures contains two numeric fields. The graph retains their boundaries and the written form of each body.
+There are four fields: the Frames `round`, `short` and `block`, followed by an anonymous square Structure. Each of these four Structures contains two numeric fields. The graph retains each Structure and its fields; whether a body was written in parentheses, in short form or as a block is a spelling and is not retained.
 
 An ordinary nonblank line break inside a continuing bounded form adds no group boundary. A change in source level follows the common nesting rules from the [section on levels](#levels).
 
@@ -899,7 +899,7 @@ a .(2)[*] b
 .(d)myFunc(A, B)
 ```
 
-The parentheses contain an ordinary source form. The parser retains its boundaries and its attachment to the following item. An immediate `.(` is recognized before its dot can become part of a number or level notation. Inside a literal, comment or exact name, these characters remain contents.
+The parentheses contain an ordinary source form. The parser retains it as a group attached to the following item. An immediate `.(` is recognized before its dot can become part of a number or level notation. Inside a literal, comment or exact name, these characters remain contents.
 
 The modifier's meaning as operation depth and its Array-processing rules are described in the [section on operation depth](LMX_semantics.en.md#operation-depth).
 
@@ -1001,7 +1001,7 @@ The document end completes short and vertical forms. Open brackets, quotes, and 
 <a id="graph-records-and-execution"></a>
 #### 7.2.1 The retained result
 
-Parsing retains field order, nesting, heads, written boundaries, comments and Mix markup. This representation can be used to reconstruct the source form.
+Parsing retains field order, nesting, heads, comments and Mix markup as structure. Spellings — indentation, fences, blank lines, separators, short, block and bracketed forms — leave no record of their own; `sys\toLmx` prints the retained structure in the standard formatting.
 
 The terminal primitive field `int: value 5` retains the name `value` and the pair `{int 5}`. `int: value other` retains its full structural form. The compact primitive record is described under [value representation](LMX_semantics.en.md#type-reference-layout).
 
@@ -1013,7 +1013,7 @@ Structured:
     int: value other
 ```
 
-In `Plain`, the name `value` is linked to the pair `{int 5}`: the written `int` remains part of the data. `Structured` contains a complete Frame headed by `int`, with two fields, `value` and `other`. In both cases, the graph can reconstruct the entire written form.
+In `Plain`, the name `value` is linked to the pair `{int 5}`: the written `int` remains part of the data. `Structured` contains a complete Frame headed by `int`, with two fields, `value` and `other`. In both cases the graph retains the complete structure, and `sys\toLmx` prints it in the standard formatting.
 
 <a id="foreign"></a>
 ### 7.3 Compact heads with dots
@@ -1436,7 +1436,7 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
 <a id="normal-form"></a>
 ### 8.2 Structural result
 
-In the following schema, `Structure(...)` and `Frame(...)` describe the parse result. A Frame separately retains its head, body and the boundary at which the body ended. `FrameBoundary` identifies that boundary: a semicolon, a matching bracket, a level decrease, a marker, a blank line or the end of input.
+In the following schema, `Structure(...)` and `Frame(...)` describe the parse result. A Frame retains its head and its body. How the body was completed — a semicolon, a matching bracket, a level decrease, a marker, a blank line or the end of input — is a spelling and is not retained.
 
 A comma separates fields. A semicolon closes a short form at its depth or, with no such form open, delimits anonymous Structures. These boundaries govern graph construction; method execution and expression evaluation are described by semantics.
 
@@ -1459,7 +1459,7 @@ A comma separates fields. A semicolon closes a short form at its depth or, with 
          |  MixStructure
 
     FrameElement(K)
-        ::= Frame(Head, BodyStructure, FrameBoundary)
+        ::= Frame(Head, BodyStructure)
 
     Head
         ::= BareIdentifier
@@ -1494,15 +1494,6 @@ A comma separates fields. A semicolon closes a short form at its depth or, with 
 
     MixStructure
         ::= Structure(LocalRootBlock, MIX_BRACES)
-
-    FrameBoundary
-        ::= SEMICOLON_SHORT
-         |  RPAREN_BOUNDED
-         |  RBRACKET_BOUNDED
-         |  LEVEL_DECREASE
-         |  LEVEL_MARKER
-         |  BLANK_LINE_TO_ROOT
-         |  EOF
 
     // Written end/return/until remain ordinary fields at their source levels.
     // Semantic interpretation uses their original occurrences at those levels.

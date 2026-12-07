@@ -33,7 +33,7 @@ RunningLane:
             @lmx: owner (cast: (@lmx) \slot\owner)
             if: Thread\item_to_int\running(owner) = 0
                 return: Manager\status\ok
-            @lmx: lane RunningWork\arena_entry_argument\prepare(arena; @payload\begin; schedule)
+            @lmx: lane RunningWork\arena_entry_argument\prepare(arena @payload\begin schedule)
             if: lane = 0
                 return: Manager\status\invalid
             \slot\lane := lane
@@ -52,8 +52,8 @@ RunningLane:
             @lmx: owner (cast: (@lmx) \slot\owner)
             while: Thread\item_to_int\running(owner) != 0 && Schedule\item_to_int\read(schedule) = Schedule\state\waiting
                 ulong: now Clock\ulong\now()
-                Thread\item_entry_now\turn(owner; 0; now)
-                Schedule\item_now\tick(schedule; now)
+                Thread\item_entry_now\turn(owner 0 now)
+                Schedule\item_now\tick(schedule now)
                 Platform\ms\milliseconds(1U)
             Thread\item_to_int\finish(owner)
             return: Manager\status\ok

@@ -21,7 +21,7 @@ RunningWork:
             @: handle (cast: (@) \fields\thread)
             @c.LmxCallback: callback (cast: (@c.LmxCallback) \fields\callback)
             \fields\started := 1
-            if: Platform\carrier_callback\start(handle; callback) != 0
+            if: Platform\carrier_callback\start(handle callback) != 0
                 \fields\started := 0
                 join()
                 return: 1
@@ -63,24 +63,24 @@ RunningWork:
                 return: 0
             return: item
         prepare:
-            @lmx: item RuntimeRecords\arena_parent_count\create_shape(arena; 0; sizeof(RunningWorkFields) / sizeof(@))
+            @lmx: item RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(RunningWorkFields) / sizeof(@))
             if: item = 0
                 return: 0
             @RunningWorkFields: fields (cast: (@RunningWorkFields) item\storage)
-            fields\entry := RuntimeRecords\arena_value_to_ref_ref\make(arena; entry)
-            fields\argument := RuntimeRecords\arena_value_to_ref_ref\make(arena; argument)
-            fields\thread := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
-            fields\callback := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
-            fields\finished := RuntimeRecords\arena_value_to_ref_int\make(arena; 0)
-            fields\started := RuntimeRecords\arena_value_to_ref_int\make(arena; 0)
-            fields\status := RuntimeRecords\arena_value_to_ref_int\make(arena; 0)
+            fields\entry := RuntimeRecords\arena_value_to_ref_ref\make(arena entry)
+            fields\argument := RuntimeRecords\arena_value_to_ref_ref\make(arena argument)
+            fields\thread := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+            fields\callback := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+            fields\finished := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+            fields\started := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+            fields\status := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
             if: RuntimeRecords\item\complete(item) = 0
                 return: 0
             @: handle Platform\ref\create()
             if: handle = 0
                 return: 0
             @Bridge: bridge @payload\begin
-            @c.LmxCallback: callback sys\c\callback(bridge; item)
+            @c.LmxCallback: callback sys\c\callback(bridge item)
             if: callback = 0
                 Memory\address\free(handle)
                 return: 0
@@ -92,7 +92,7 @@ RunningWork:
         @Call: entry
         return: @lmx
         start:
-            return: arena_entry_argument\start(arena; entry; 0)
+            return: arena_entry_argument\start(arena entry 0)
     payload:
         @: payload
         return: int
@@ -103,6 +103,6 @@ RunningWork:
             @RunningWorkFields: fields (cast: (@RunningWorkFields) item\storage)
             @Call: entry (cast: (@Call) \fields\entry)
             int: outcome entry(\fields\argument)
-            Memory\flag_value\store(fields\status; outcome)
-            Memory\flag_value\release(fields\finished; 1)
+            Memory\flag_value\store(fields\status outcome)
+            Memory\flag_value\release(fields\finished 1)
             return: outcome

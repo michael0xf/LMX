@@ -12,7 +12,7 @@ ExecutorMailCheck:
             @lmx: thread Thread\ref_lmx\current()
             if: thread = 0 || lexical != 0 || result = 0 || Thread\item_to_ref_KernelArena\arena(thread) != arena
                 return: 1
-            @lmx: incoming ThreadMail\item_queue_to_ref_lmx\take(thread; Post\lane\inbox)
+            @lmx: incoming ThreadMail\item_queue_to_ref_lmx\take(thread Post\lane\inbox)
             @MessageFields: message Message\item_to_ref_MessageFields\fields(incoming)
             if: message = 0
                 return: 2
@@ -25,35 +25,35 @@ ExecutorMailCheck:
             @lmx: arguments settings\mainArgs
             if: parent != Thread\item_to_ref_lmx\parent(thread) || parent_arena = 0 || arguments\length != 2U
                 return: 3
-            if: Retention\owner_value\read(arena; (cast: (@byte) envelope\sender)) != Types\arena_item\pointer(arena; Types\arena_to_ref_lmx\message(arena))
+            if: Retention\owner_value\read(arena, (cast: (@byte) envelope\sender)) != Types\arena_item\pointer(arena Types\arena_to_ref_lmx\message(arena))
                 return: 4
-            @lmx: program (cast: (@lmx) Records\owner_index_to_ref\read(arguments; 0U))
-            @lmx: option (cast: (@lmx) Records\owner_index_to_ref\read(arguments; 1U))
-            if: program\length != 3U || Memory\left_right_count\compare(program\storage; "lmx"; 3U) != 0 || option\length != 15U || Memory\left_right_count\compare(option\storage; "arg with spaces"; 15U) != 0
+            @lmx: program (cast: (@lmx) Records\owner_index_to_ref\read(arguments 0U))
+            @lmx: option (cast: (@lmx) Records\owner_index_to_ref\read(arguments 1U))
+            if: program\length != 3U || Memory\left_right_count\compare(program\storage "lmx" 3U) != 0 || option\length != 15U || Memory\left_right_count\compare(option\storage "arg with spaces" 15U) != 0
                 return: 5
             @lmx: environment settings\environment
             @ExecutorEnvironmentFields: host (cast: (@ExecutorEnvironmentFields) environment\storage)
             @lmx: directory host\workingDirectory
             if: directory\length = 0U || environment\parent != payload || directory\parent != environment
                 return: 6
-            if: Arena\arena_address\owns_value(arena; (cast: (@byte) environment)) = 0 || Arena\arena_address\owns_address(arena; (cast: (@byte) directory\storage)) = 0 || Arena\arena_address\owns_value(parent_arena; (cast: (@byte) environment)) != 0
+            if: Arena\arena_address\owns_value(arena, (cast: (@byte) environment)) = 0 || Arena\arena_address\owns_address(arena, (cast: (@byte) directory\storage)) = 0 || Arena\arena_address\owns_value(parent_arena, (cast: (@byte) environment)) != 0
                 return: 7
-            @KernelArena: donor Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena); 8192U)
+            @KernelArena: donor Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) 8192U)
             if: donor = 0
                 return: 8
-            @lmx: answer ExecutorMail\arena_code_output_output_count_error_error_count\create(donor; 37; "A\0B"; 3U; "failure text"; 12U)
-            @lmx: letter ExecutorMail\arena_sender_payload\create(donor; thread; answer)
+            @lmx: answer ExecutorMail\arena_code_output_output_count_error_error_count\create(donor 37 "A\0B" 3U "failure text" 12U)
+            @lmx: letter ExecutorMail\arena_sender_payload\create(donor thread answer)
             if: letter = 0
                 Ownership\arena\release(donor)
                 return: 9
-            if: ThreadMail\arena_item_target_donor_queue\accept(parent_arena; parent; letter; donor; Post\lane\inbox) != Post\status\ok
+            if: ThreadMail\arena_item_target_donor_queue\accept(parent_arena parent letter donor Post\lane\inbox) != Post\status\ok
                 Ownership\arena\release(donor)
                 return: 10
             \result := 0
             return: 0
     return: int
     run:
-        @lmx: launch Executor\chunk_size_turn_limit_close_limit\open(8192U; 1000U; 10000U)
+        @lmx: launch Executor\chunk_size_turn_limit_close_limit\open(8192U 1000U 10000U)
         if: launch = 0
             return: 1
         @ExecutorFields: fields Executor\item_to_ref_ExecutorFields\fields(launch)
@@ -68,43 +68,43 @@ ExecutorMailCheck:
         # the settings go through R0's own service, where R0 registered itself at open (the stub is registered nowhere):
         # with R0 unregistered the service does not find it, releases the letter's arena and the post is refused
         @lmx: service (cast: (@lmx) \fields\service)
-        if: service = 0 || Service\service_address_to_ref_lmx\find(service; thread) != thread || \r0\service != service
+        if: service = 0 || Service\service_address_to_ref_lmx\find(service thread) != thread || \r0\service != service
             return: 28
-        @@char: lost_argv (cast: (@@char) Memory\count_size\allocate(1U; sizeof(@)))
+        @@char: lost_argv (cast: (@@char) Memory\count_size\allocate(1U sizeof(@)))
         if: lost_argv = 0
             return: 29
         lost_argv[0] := "lmx"
-        if: Service\service_target\unregister(service; thread) != Service\status\ok
+        if: Service\service_target\unregister(service thread) != Service\status\ok
             Memory\address\free(lost_argv)
             return: 30
-        int: lost ExecutorMail\item_argc_argv\post(launch; 1; lost_argv)
+        int: lost ExecutorMail\item_argc_argv\post(launch 1 lost_argv)
         Memory\address\free(lost_argv)
-        if: lost = 0 || ThreadMail\item_queue_to_size_t\count(thread; Post\lane\inbox) != 0U || Service\arena_service_target_target_arena\register(arena; service; thread; arena) != Service\status\ok
+        if: lost = 0 || ThreadMail\item_queue_to_size_t\count(thread Post\lane\inbox) != 0U || Service\arena_service_target_target_arena\register(arena service thread arena) != Service\status\ok
             return: 31
         # an envelope and its settings take a payload of their own arena: the message is published and freed with it
-        @lmx: foreign RuntimeRecords\arena_parent_count\create_shape(parent_arena; 0; 1U)
-        if: foreign = 0 || ExecutorMail\arena_sender_payload\create(arena; thread; foreign) != 0
+        @lmx: foreign RuntimeRecords\arena_parent_count\create_shape(parent_arena 0 1U)
+        if: foreign = 0 || ExecutorMail\arena_sender_payload\create(arena thread foreign) != 0
             return: 23
         @Calls\Body: action @arena_lexical_result\run
-        if: Calls\arena_graph_body\put(arena; graph; action) != 0
+        if: Calls\arena_graph_body\put(arena graph action) != 0
             return: 3
-        @@char: argv (cast: (@@char) Memory\count_size\allocate(2U; sizeof(@)))
+        @@char: argv (cast: (@@char) Memory\count_size\allocate(2U sizeof(@)))
         if: argv = 0
             return: 4
         argv[0] := "lmx"
         argv[1] := "arg with spaces"
-        int: posted ExecutorMail\item_argc_argv\post(launch; 2; argv)
+        int: posted ExecutorMail\item_argc_argv\post(launch 2 argv)
         Memory\address\free(argv)
-        if: posted != 0 || ThreadMail\item_queue_to_size_t\count(thread; Post\lane\inbox) != 1U || \r0\graph != graph || graph\length != 0U
+        if: posted != 0 || ThreadMail\item_queue_to_size_t\count(thread Post\lane\inbox) != 1U || \r0\graph != graph || graph\length != 0U
             return: 5
-        @lmx: raw_sender ExecutorMail\item_code_output_output_count_error_error_count\send(launch; 71; "wrong"; 5U; 0; 0U)
+        @lmx: raw_sender ExecutorMail\item_code_output_output_count_error_error_count\send(launch 71 "wrong" 5U 0 0U)
         @MessageFields: raw_message Message\item_to_ref_MessageFields\fields(raw_sender)
         if: raw_message = 0
             return: 6
         @lmx: raw_graph (cast: (@lmx) \raw_message\graph)
         @ExecutorEnvelopeFields: raw_fields (cast: (@ExecutorEnvelopeFields) raw_graph\storage)
         raw_fields\sender := (cast: (@@) parent)
-        @lmx: wrong_code ExecutorMail\item_code_output_output_count_error_error_count\send(launch; 72; "wrong"; 5U; 0; 0U)
+        @lmx: wrong_code ExecutorMail\item_code_output_output_count_error_error_count\send(launch 72 "wrong" 5U 0 0U)
         @MessageFields: wrong_message Message\item_to_ref_MessageFields\fields(wrong_code)
         if: wrong_message = 0
             return: 7
@@ -112,71 +112,71 @@ ExecutorMailCheck:
         @ExecutorEnvelopeFields: wrong_fields (cast: (@ExecutorEnvelopeFields) wrong_graph\storage)
         @ExecutorExitFields: wrong (cast: (@ExecutorExitFields) wrong_fields\payload\storage)
         wrong\code := (cast: (@int) wrong\standard_output)
-        @lmx: other_sender ExecutorMail\item_code_output_output_count_error_error_count\send(launch; 73; "wrong"; 5U; 0; 0U)
+        @lmx: other_sender ExecutorMail\item_code_output_output_count_error_error_count\send(launch 73 "wrong" 5U 0 0U)
         @MessageFields: other_message Message\item_to_ref_MessageFields\fields(other_sender)
         if: other_message = 0
             return: 8
         @lmx: other_graph (cast: (@lmx) \other_message\graph)
         @ExecutorEnvelopeFields: other_fields (cast: (@ExecutorEnvelopeFields) other_graph\storage)
         \other_fields\sender := parent
-        if: Executor\item_entry_ticks_now\step(launch; 0; 1U; Clock\ulong\now()) != 0 || \r0\body_status != 0
+        if: Executor\item_entry_ticks_now\step(launch 0 1U Clock\ulong\now()) != 0 || \r0\body_status != 0
             return: 9
-        if: ThreadMail\item_queue_to_size_t\count(thread; Post\lane\inbox) != 0U || ThreadMail\item_queue_to_size_t\count(parent; Post\lane\inbox) != 4U
+        if: ThreadMail\item_queue_to_size_t\count(thread Post\lane\inbox) != 0U || ThreadMail\item_queue_to_size_t\count(parent Post\lane\inbox) != 4U
             return: 10
         @ThreadFields: stub Thread\item_to_ref_ThreadFields\fields(parent)
         @lmx: box (cast: (@lmx) \stub\mail)
-        @lmx: letters Post\arena_box_parent\inbox(parent_arena; box; parent)
+        @lmx: letters Post\arena_box_parent\inbox(parent_arena box parent)
         if: letters = 0 || letters\length != 4U
             return: 11
-        @lmx: answer (cast: (@lmx) Records\owner_index_to_ref\read(letters; 3U))
+        @lmx: answer (cast: (@lmx) Records\owner_index_to_ref\read(letters 3U))
         @MessageFields: flags Message\item_to_ref_MessageFields\fields(answer)
         if: flags = 0 || Memory\flag\load(flags\success) != 0 || Memory\flag\load(r0\success) != 0
             return: 12
-        @: out Platform\path_mode\open("executor-mail-stdout.bin"; "w+b")
-        @: err Platform\path_mode\open("executor-mail-stderr.bin"; "w+b")
+        @: out Platform\path_mode\open("executor-mail-stdout.bin" "w+b")
+        @: err Platform\path_mode\open("executor-mail-stderr.bin" "w+b")
         if: out = 0 || err = 0
             return: 13
         int: code -1
-        if: ExecutorMail\item_out_err_code\take(launch; out; err; @code) != 0 || code != 37
+        if: ExecutorMail\item_out_err_code\take(launch out err @code) != 0 || code != 37
             return: 14
         if: Memory\flag\load(flags\success) != 1 || Memory\flag\load(flags\running) != 1 || Memory\flag\load(flags\handoff_ready) != 0
             return: 15
-        if: ThreadMail\item_queue_to_size_t\count(parent; Post\lane\inbox) != 0U
+        if: ThreadMail\item_queue_to_size_t\count(parent Post\lane\inbox) != 0U
             return: 16
-        @char: buffer (cast: (@char) Memory\count_size\allocate(32U; 1U))
+        @char: buffer (cast: (@char) Memory\count_size\allocate(32U 1U))
         if: buffer = 0
             return: 17
         Platform\stream\rewind(out)
-        if: Platform\stream_bytes_count\read(out; buffer; 32U) != 3U || Memory\left_right_count\compare(buffer; "A\0B"; 3U) != 0
+        if: Platform\stream_bytes_count\read(out buffer 32U) != 3U || Memory\left_right_count\compare(buffer "A\0B" 3U) != 0
             return: 18
         Platform\stream\rewind(err)
-        if: Platform\stream_bytes_count\read(err; buffer; 32U) != 12U || Memory\left_right_count\compare(buffer; "failure text"; 12U) != 0
+        if: Platform\stream_bytes_count\read(err buffer 32U) != 12U || Memory\left_right_count\compare(buffer "failure text" 12U) != 0
             return: 19
         Memory\address\free(buffer)
         Platform\stream\close(out)
         Platform\stream\close(err)
-        Memory\flag_value\store(r0\success; 1)
-        if: ExecutorMail\item_out_err_code\take(launch; 0; 0; @code) != 0 || code != 0
+        Memory\flag_value\store(r0\success 1)
+        if: ExecutorMail\item_out_err_code\take(launch 0 0 @code) != 0 || code != 0
             return: 20
-        Memory\flag_value\store(r0\success; 0)
-        if: ExecutorMail\item_out_err_code\take(launch; 0; 0; @code) != 0 || code != 1
+        Memory\flag_value\store(r0\success 0)
+        if: ExecutorMail\item_out_err_code\take(launch 0 0 @code) != 0 || code != 1
             return: 21
         # the verdict text of a stopped R0 is the former one (lmx_root.lm2 host_take, "R0 was stopped")
-        @: verdict Platform\path_mode\open("executor-mail-verdict.bin"; "w+b")
+        @: verdict Platform\path_mode\open("executor-mail-verdict.bin" "w+b")
         if: verdict = 0
             return: 24
-        Memory\flag_value\store(r0\running; 0)
-        if: ExecutorMail\item_out_err_code\take(launch; 0; verdict; @code) != 0 || code != 1
+        Memory\flag_value\store(r0\running 0)
+        if: ExecutorMail\item_out_err_code\take(launch 0 verdict @code) != 0 || code != 1
             return: 25
         Platform\stream\rewind(verdict)
-        @char: verdict_text (cast: (@char) Memory\count_size\allocate(256U; 1U))
+        @char: verdict_text (cast: (@char) Memory\count_size\allocate(256U 1U))
         if: verdict_text = 0
             return: 26
-        if: Platform\stream_bytes_count\read(verdict; verdict_text; 256U) != Memory\text\measure("lmx: R0 closed without an exit Message and with success = 0: R0 was stopped (an uncaught throw or a stop request)\n") || Memory\left_right_count\compare(verdict_text; "lmx: R0 closed without an exit Message and with success = 0: R0 was stopped (an uncaught throw or a stop request)\n"; Memory\text\measure("lmx: R0 closed without an exit Message and with success = 0: R0 was stopped (an uncaught throw or a stop request)\n")) != 0
+        if: Platform\stream_bytes_count\read(verdict verdict_text 256U) != Memory\text\measure("lmx: R0 closed without an exit Message and with success = 0: R0 was stopped (an uncaught throw or a stop request)\n") || Memory\left_right_count\compare(verdict_text "lmx: R0 closed without an exit Message and with success = 0: R0 was stopped (an uncaught throw or a stop request)\n" Memory\text\measure("lmx: R0 closed without an exit Message and with success = 0: R0 was stopped (an uncaught throw or a stop request)\n")) != 0
             return: 27
         Memory\address\free(verdict_text)
         Platform\stream\close(verdict)
-        if: Collection\arena_thread\collect(parent_arena; parent) != 0 || Executor\item_to_int\close(launch) != 0
+        if: Collection\arena_thread\collect(parent_arena parent) != 0 || Executor\item_to_int\close(launch) != 0
             return: 22
         Platform\text\line("kernel executor mail: settings, typed exit, output bytes and receipt PASS")
         return: 0

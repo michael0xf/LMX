@@ -26,12 +26,12 @@ Ownership:
         splice:
             @KernelRootFields: into (cast: (@KernelRootFields) destination\root\storage)
             @KernelRootFields: from (cast: (@KernelRootFields) source\root\storage)
-            destination_source\append_chains(into\slot_names; from\slot_names)
-            destination_source\append_chains(into\declarations; from\declarations)
-            destination_source\append_chains(into\native; from\native)
-            destination_source\append_chains(into\comments; from\comments)
-            destination_source\append_reserves(into\reserves; from\reserves)
-            destination_source\append_absents(into\absents; from\absents)
+            destination_source\append_chains(into\slot_names from\slot_names)
+            destination_source\append_chains(into\declarations from\declarations)
+            destination_source\append_chains(into\native from\native)
+            destination_source\append_chains(into\comments from\comments)
+            destination_source\append_reserves(into\reserves from\reserves)
+            destination_source\append_absents(into\absents from\absents)
             @lmx: owner (cast: (@lmx) \from\owner)
             if: \from\thread = owner
                 @ThreadFields: thread (cast: (@ThreadFields) owner\storage)
@@ -41,15 +41,15 @@ Ownership:
                     \slot\arena := 0
             if: source\first != 0
                 if: destination\last = 0
-                    Memory\cell_value\release(@destination\first; source\first)
+                    Memory\cell_value\release(@destination\first source\first)
                 else:
-                    Memory\cell_value\release(@destination\last\next; source\first)
+                    Memory\cell_value\release(@destination\last\next source\first)
                 destination\last := source\last
             if: source\eternal_first != 0
                 if: destination\eternal_last = 0
-                    Memory\cell_value\release(@destination\eternal_first; source\eternal_first)
+                    Memory\cell_value\release(@destination\eternal_first source\eternal_first)
                 else:
-                    Memory\cell_value\release(@destination\eternal_last\next; source\eternal_first)
+                    Memory\cell_value\release(@destination\eternal_last\next source\eternal_first)
                 destination\eternal_last := source\eternal_last
             \from\owner := 0
             \from\thread := 0

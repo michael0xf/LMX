@@ -31,13 +31,13 @@ Manager:
         create:
             if: arena = 0 || Message\item_to_int\is_thread(owner) = 0
                 return: 0
-            @lmx: item RuntimeRecords\arena_parent_count\create_shape(arena; owner; sizeof(ManagerFields) / sizeof(@))
+            @lmx: item RuntimeRecords\arena_parent_count\create_shape(arena, owner, sizeof(ManagerFields) / sizeof(@))
             if: item = 0
                 return: 0
             @ManagerFields: fields (cast: (@ManagerFields) item\storage)
-            fields\owner := RuntimeRecords\arena_value_to_ref_ref\make(arena; owner)
-            fields\cursor := RuntimeRecords\arena_value_to_ref_size_t\make(arena; 0U)
-            fields\api := RuntimeRecords\arena_value_to_ref_ref\make(arena; @API)
+            fields\owner := RuntimeRecords\arena_value_to_ref_ref\make(arena owner)
+            fields\cursor := RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
+            fields\api := RuntimeRecords\arena_value_to_ref_ref\make(arena @API)
             if: RuntimeRecords\item\complete(item) = 0
                 return: 0
             return: item
@@ -76,7 +76,7 @@ Manager:
                 return: status\invalid
             @lmx: child (cast: (@lmx) \slot\owner)
             @lmx: parent Thread\item_to_ref_lmx\parent(child)
-            if: parent = 0 || item_owner\bind(item; parent) != status\ok || Thread\parent_child\contains(parent; child) = 0
+            if: parent = 0 || item_owner\bind(item parent) != status\ok || Thread\parent_child\contains(parent child) = 0
                 return: status\invalid
             return: status\ok
         remove:
@@ -86,7 +86,7 @@ Manager:
                 return: status\invalid
             @lmx: child (cast: (@lmx) \slot\owner)
             @lmx: parent (cast: (@lmx) \fields\owner)
-            if: parent = 0 || Thread\item_to_ref_lmx\parent(child) != parent || Thread\parent_child\contains(parent; child) = 0
+            if: parent = 0 || Thread\item_to_ref_lmx\parent(child) != parent || Thread\parent_child\contains(parent child) = 0
                 return: status\invalid
             return: status\ok
     item_to_ref_lmx:
@@ -103,7 +103,7 @@ Manager:
                 return: 0
             if: \fields\cursor >= count
                 \fields\cursor := 0U
-            @lmx: child Thread\item_index\at(owner; \fields\cursor)
+            @lmx: child Thread\item_index\at(owner, \fields\cursor)
             \fields\cursor += 1U
             if: child = 0
                 return: 0
@@ -135,8 +135,8 @@ Manager:
             @lmx: child (cast: (@lmx) \slot\owner)
             if: child = 0
                 return: status\invalid
-            int: outcome Thread\item_entry_now\turn(child; 0; reading)
-            Schedule\item_now\tick(schedule; reading)
+            int: outcome Thread\item_entry_now\turn(child 0 reading)
+            Schedule\item_now\tick(schedule reading)
             if: Thread\item_to_int\running(child) = 0
                 Thread\item_to_int\finish(child)
             if: outcome = Thread\status\invalid
@@ -155,7 +155,7 @@ Manager:
             ulong: reading now
             uint: index 0U
             while: index < budget
-                int: outcome item_now\step(manager; reading)
+                int: outcome item_now\step(manager reading)
                 if: outcome = status\empty
                     return: status\ok
                 if: outcome != status\ok
@@ -167,4 +167,4 @@ Manager:
             if: fields = 0
                 return: status\invalid
             @API: api (cast: (@API) \fields\api)
-            return: api\round(item; ticks; now)
+            return: api\round(item ticks now)

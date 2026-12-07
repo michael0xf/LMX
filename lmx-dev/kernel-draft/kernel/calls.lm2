@@ -18,16 +18,16 @@ Calls:
         put:
             if: arena = 0 || graph = 0 || body = 0
                 return: 1
-            if: Arena\arena_address\owns_value(arena; (cast: (@byte) graph)) = 0
+            if: Arena\arena_address\owns_value(arena, (cast: (@byte) graph)) = 0
                 return: 1
-            @lmx: entry RuntimeRecords\arena_parent_count\create_shape(arena; graph; sizeof(NativeEntryFields) / sizeof(@))
+            @lmx: entry RuntimeRecords\arena_parent_count\create_shape(arena, graph, sizeof(NativeEntryFields) / sizeof(@))
             if: entry = 0
                 return: 1
             @NativeEntryFields: fields (cast: (@NativeEntryFields) entry\storage)
-            fields\body := RuntimeRecords\arena_value_to_ref_ref\make(arena; body)
+            fields\body := RuntimeRecords\arena_value_to_ref_ref\make(arena body)
             if: fields\body = 0
                 return: 1
-            return: Tables\arena_key_value\native(arena; graph; entry)
+            return: Tables\arena_key_value\native(arena graph entry)
     arena_graph_result:
         @KernelArena: arena
         @lmx: graph
@@ -37,12 +37,12 @@ Calls:
             if: arena = 0 || graph = 0 || result = 0
                 return: 1
             @: body_value 0
-            if: Tables\arena_key_body\read(arena; graph; @body_value) != 0
+            if: Tables\arena_key_body\read(arena graph @body_value) != 0
                 return: 1
             if: body_value = 0
-                @KernelArena: owner GraphTransfer\arena_address\find(arena; (cast: (@byte) graph))
+                @KernelArena: owner GraphTransfer\arena_address\find(arena, (cast: (@byte) graph))
                 if: owner != 0 && owner != arena
-                    if: Tables\arena_key_body\read(owner; graph; @body_value) != 0
+                    if: Tables\arena_key_body\read(owner graph @body_value) != 0
                         return: 1
             if: body_value = 0
                 if: graph\length = 0U
@@ -58,7 +58,7 @@ Calls:
             invocation\result := result
             invocation\body := body
             @Bridge: bridge @Calls\payload\body
-            @c.LmxCallback: packet sys\c\callback(bridge; @invocation)
+            @c.LmxCallback: packet sys\c\callback(bridge @invocation)
             int: outcome c.lmx_callback_call(packet)
             c.lmx_callback_release(packet)
             return: outcome
@@ -73,7 +73,7 @@ Calls:
             invocation\lexical := lexical
             invocation\host := entry
             @Bridge: bridge @Calls\payload\host
-            @c.LmxCallback: packet sys\c\callback(bridge; @invocation)
+            @c.LmxCallback: packet sys\c\callback(bridge @invocation)
             int: outcome c.lmx_callback_call(packet)
             c.lmx_callback_release(packet)
             return: outcome
@@ -87,7 +87,7 @@ Calls:
             @Body: body (cast: (@Body) invocation\body)
             if: body = 0
                 return: 1
-            return: body(invocation\arena; invocation\lexical; invocation\result)
+            return: body(invocation\arena invocation\lexical invocation\result)
         host:
             @CallInvocation: invocation (cast: (@CallInvocation) payload)
             if: invocation = 0

@@ -20,8 +20,8 @@ RunningCheck:
             if: fields = 0 || result = 0
                 return: 1
             \result := 42
-            Memory\flag_value\store(fields\success; 1)
-            Memory\flag_value\store(fields\running; 0)
+            Memory\flag_value\store(fields\success 1)
+            Memory\flag_value\store(fields\running 0)
             return: 0
     arena_lexical_result:
         @KernelArena: arena
@@ -34,7 +34,7 @@ RunningCheck:
             if: fields = 0 || arena != Thread\item_to_ref_KernelArena\arena(current) || lexical != 0
                 return: 1
             @lmx: graph (cast: (@lmx) \fields\graph)
-            @int: written (cast: (@int) Records\owner_index_to_ref\read(graph; 0U))
+            @int: written (cast: (@int) Records\owner_index_to_ref\read(graph 0U))
             if: written = 0
                 return: 2
             \written := isolation
@@ -46,21 +46,21 @@ RunningCheck:
             @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(current)
             if: fields = 0 || arena != Thread\item_to_ref_KernelArena\arena(current) || lexical != 0
                 return: 1
-            @lmx: child Thread\item_index\at(current; 0U)
+            @lmx: child Thread\item_index\at(current 0U)
             if: child = 0
                 return: 2
             isolation := 37
-            if: Thread\item_entry_now\turn(child; 0; Clock\ulong\now()) != 0
+            if: Thread\item_entry_now\turn(child 0 Clock\ulong\now()) != 0
                 return: 3
             if: Thread\ref_lmx\current() != current || isolation != 37
                 return: 4
             @ThreadFields: child_fields Thread\item_to_ref_ThreadFields\fields(child)
             @lmx: child_graph (cast: (@lmx) \child_fields\graph)
-            @int: child_value (cast: (@int) Records\owner_index_to_ref\read(child_graph; 0U))
+            @int: child_value (cast: (@int) Records\owner_index_to_ref\read(child_graph 0U))
             if: child_value = 0 || \child_value != 5
                 return: 5
             @lmx: graph (cast: (@lmx) \fields\graph)
-            @int: written (cast: (@int) Records\owner_index_to_ref\read(graph; 0U))
+            @int: written (cast: (@int) Records\owner_index_to_ref\read(graph 0U))
             if: written = 0
                 return: 6
             \written := isolation
@@ -71,40 +71,40 @@ RunningCheck:
         size_t: before Clock\size_t\now()
         if: before = 0U || Clock\size_t\half() = 0U
             return: 1
-        if: Clock\start_now\between(100U; 99U) != 0U || Clock\start_now\between(10U; 25U) != 15U
+        if: Clock\start_now\between(100U 99U) != 0U || Clock\start_now\between(10U 25U) != 15U
             return: 2
-        if: Clock\deadline_now_to_int\passed(2U; 1U) != 0 || Clock\deadline_now_to_int\passed(2U; 2U) = 0
+        if: Clock\deadline_now_to_int\passed(2U 1U) != 0 || Clock\deadline_now_to_int\passed(2U 2U) = 0
             return: 3
         size_t: maximum (cast: (size_t) -1)
-        if: Clock\deadline_now_to_int\passed(2U; maximum) != 0 || Clock\deadline_now_to_size_t\milliseconds(2U; maximum) != 3U
+        if: Clock\deadline_now_to_int\passed(2U maximum) != 0 || Clock\deadline_now_to_size_t\milliseconds(2U maximum) != 3U
             return: 4
-        if: Clock\deadline_now_to_size_t\milliseconds(before - 1U; before) != 0U
+        if: Clock\deadline_now_to_size_t\milliseconds(before - 1U, before) != 0U
             return: 5
-        if: Clock\stamp_now\read(1U; 0U) != 0U || Clock\stamp_now\read((cast: (ulong) -1); 0U) != 1U || Clock\stamp_now\read(100U; 120U) != 20U
+        if: Clock\stamp_now\read(1U 0U) != 0U || Clock\stamp_now\read((cast: (ulong) -1) 0U) != 1U || Clock\stamp_now\read(100U 120U) != 20U
             return: 18
-        if: Clock\stamp_now\read(1U; 0U) >= 100U || Clock\stamp_now\read(1U; 1U) >= 100U
+        if: Clock\stamp_now\read(1U 0U) >= 100U || Clock\stamp_now\read(1U 1U) >= 100U
             return: 28
         @KernelArena: arena Arena\chunk_size\create(4096U)
         if: arena = 0 || Types\arena_to_int\start(arena) != 0
             return: 6
-        @lmx: graph Graph\arena_parent_count\create(arena; 0; 0U)
-        @lmx: thread Thread\arena_graph_limit\create(arena; graph; 200U)
+        @lmx: graph Graph\arena_parent_count\create(arena 0 0U)
+        @lmx: thread Thread\arena_graph_limit\create(arena graph 200U)
         if: thread = 0
             return: 7
         @ThreadFields: created Thread\item_to_ref_ThreadFields\fields(thread)
         if: created = 0 || \created\mail_api = 0
             return: 19
         @Calls\Body: entry @arena_graph_result\finish
-        if: Calls\arena_graph_body\put(arena; graph; entry) != 0
+        if: Calls\arena_graph_body\put(arena graph entry) != 0
             return: 8
         @lmx: schedule Thread\item_to_ref_lmx\schedule(thread)
-        if: Schedule\item_now\wait(schedule; Clock\ulong\now()) != 0
+        if: Schedule\item_now\wait(schedule Clock\ulong\now()) != 0
             return: 9
-        if: RunningLane\arena_schedule\start(arena; schedule) != 0
+        if: RunningLane\arena_schedule\start(arena schedule) != 0
             return: 10
         size_t: bound Clock\size_t\now() + 2000U
         while: RunningLane\schedule\ended(schedule) = 0
-            if: Clock\deadline_now_to_int\passed(bound; Clock\size_t\now()) != 0
+            if: Clock\deadline_now_to_int\passed(bound Clock\size_t\now()) != 0
                 return: 11
             Platform\ms\milliseconds(1U)
         if: RunningLane\schedule\join(schedule) != 0 || Thread\ref_lmx\current() != 0
@@ -114,14 +114,14 @@ RunningCheck:
             return: 13
         if: Memory\flag\load(fields\handoff_ready) != 1
             return: 14
-        @lmx: watch ProcessDeadline\arena_deadline\arm(arena; Clock\size_t\now() + 50U)
+        @lmx: watch ProcessDeadline\arena_deadline\arm(arena, Clock\size_t\now() + 50U)
         if: watch = 0 || ProcessDeadline\item\disarm(watch) != 0 || ProcessDeadline\item\disarm(watch) != 0
             return: 15
         Platform\ms\milliseconds(75U)
-        @lmx: work RunningWork\arena_entry\start(arena; @RunningCheck\argument\run)
+        @lmx: work RunningWork\arena_entry\start(arena @RunningCheck\argument\run)
         if: work = 0 || RunningWork\item\join(work) != 0 || RunningWork\item\running(work) != 0 || RunningWork\item\result(work) != 23
             return: 17
-        if: Post\arena_box_to_int\close(arena; (cast: (@lmx) \fields\mail)) != 0
+        if: Post\arena_box_to_int\close(arena, (cast: (@lmx) \fields\mail)) != 0
             return: 16
         Arena\arena\release(arena)
         int: nested_result nested_check()
@@ -131,28 +131,28 @@ RunningCheck:
         return: 0
     nested_check:
         @KernelArena: canonical Message\chunk_size\open(4096U)
-        @KernelArena: parent_arena Message\canonical_chunk_size\open(canonical; 4096U)
-        @KernelArena: child_arena Message\canonical_chunk_size\open(canonical; 4096U)
+        @KernelArena: parent_arena Message\canonical_chunk_size\open(canonical 4096U)
+        @KernelArena: child_arena Message\canonical_chunk_size\open(canonical 4096U)
         if: canonical = 0 || parent_arena = 0 || child_arena = 0
             return: 20
-        @lmx: parent_graph Graph\arena_parent_count\create(parent_arena; 0; 1U)
-        @lmx: child_graph Graph\arena_parent_count\create(child_arena; 0; 1U)
-        @int: parent_value RuntimeRecords\arena_value_to_ref_int\make(parent_arena; 0)
-        @int: child_value RuntimeRecords\arena_value_to_ref_int\make(child_arena; 0)
-        if: Graph\arena_owner_index_value\put(parent_arena; parent_graph; 0U; (cast: (@byte) parent_value)) != 0 || Graph\arena_owner_index_value\put(child_arena; child_graph; 0U; (cast: (@byte) child_value)) != 0
+        @lmx: parent_graph Graph\arena_parent_count\create(parent_arena 0 1U)
+        @lmx: child_graph Graph\arena_parent_count\create(child_arena 0 1U)
+        @int: parent_value RuntimeRecords\arena_value_to_ref_int\make(parent_arena 0)
+        @int: child_value RuntimeRecords\arena_value_to_ref_int\make(child_arena 0)
+        if: Graph\arena_owner_index_value\put(parent_arena, parent_graph, 0U, (cast: (@byte) parent_value)) != 0 || Graph\arena_owner_index_value\put(child_arena, child_graph, 0U, (cast: (@byte) child_value)) != 0
             return: 21
-        @lmx: parent Thread\arena_graph_limit\create(parent_arena; parent_graph; 1000U)
-        @lmx: child Thread\arena_graph_limit\create(child_arena; child_graph; 1000U)
-        if: parent = 0 || child = 0 || Thread\arena_parent_child\add(parent_arena; parent; child) != 0
+        @lmx: parent Thread\arena_graph_limit\create(parent_arena parent_graph 1000U)
+        @lmx: child Thread\arena_graph_limit\create(child_arena child_graph 1000U)
+        if: parent = 0 || child = 0 || Thread\arena_parent_child\add(parent_arena parent child) != 0
             return: 22
-        if: Calls\arena_graph_body\put(parent_arena; parent_graph; @arena_lexical_result\parent) != 0 || Calls\arena_graph_body\put(child_arena; child_graph; @arena_lexical_result\child) != 0
+        if: Calls\arena_graph_body\put(parent_arena parent_graph @arena_lexical_result\parent) != 0 || Calls\arena_graph_body\put(child_arena child_graph @arena_lexical_result\child) != 0
             return: 23
         isolation := 11
-        if: Thread\item_entry_now\turn(parent; 0; Clock\ulong\now()) != 0
+        if: Thread\item_entry_now\turn(parent 0 Clock\ulong\now()) != 0
             return: 24
         if: Thread\ref_lmx\current() != 0 || isolation != 11 || \parent_value != 37 || \child_value != 5
             return: 25
-        if: Thread\parent_child\remove(parent; child) != 0 || ThreadMail\arena_item\close(child_arena; child) != 0 || ThreadMail\arena_item\close(parent_arena; parent) != 0
+        if: Thread\parent_child\remove(parent child) != 0 || ThreadMail\arena_item\close(child_arena child) != 0 || ThreadMail\arena_item\close(parent_arena parent) != 0
             return: 26
         if: Ownership\arena\release(child_arena) != 0 || Ownership\arena\release(parent_arena) != 0 || Ownership\arena\release(canonical) != 0
             return: 27
@@ -161,7 +161,7 @@ RunningCheck:
         @KernelArena: arena Arena\chunk_size\create(4096U)
         if: arena = 0 || Types\arena_to_int\start(arena) != 0
             return: 1
-        @lmx: watch ProcessDeadline\arena_deadline\arm(arena; Clock\size_t\now() + 20U)
+        @lmx: watch ProcessDeadline\arena_deadline\arm(arena, Clock\size_t\now() + 20U)
         if: watch = 0
             return: 2
         while: 1

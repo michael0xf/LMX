@@ -11,25 +11,25 @@ Checkpoint:
             if: Types\arena_to_ref_KernelArena\canonical(arena) = arena
                 return: 0
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
-            @lmx: point RuntimeRecords\arena_parent_count\create_shape(scratch; scratch\root; sizeof(CheckpointFields) / sizeof(@))
+            @lmx: point RuntimeRecords\arena_parent_count\create_shape(scratch, scratch\root, sizeof(CheckpointFields) / sizeof(@))
             if: point = 0
                 return: 0
             @CheckpointFields: saved (cast: (@CheckpointFields) point\storage)
-            saved\arena := RuntimeRecords\arena_value_to_ref_ref\make(scratch; arena)
-            saved\last := RuntimeRecords\arena_value_to_ref_ref\make(scratch; arena\last)
-            saved\used := RuntimeRecords\arena_value_to_ref_size_t\make(scratch; arena\last\used)
-            saved\root := RuntimeRecords\arena_value_to_ref_ref\make(scratch; arena\root)
-            saved\ready := RuntimeRecords\arena_value_to_ref_int\make(scratch; arena\ready)
-            saved\slot_names := RuntimeRecords\arena_value_to_ref_ref\make(scratch; \roots\slot_names)
-            saved\declarations := RuntimeRecords\arena_value_to_ref_ref\make(scratch; \roots\declarations)
-            saved\native := RuntimeRecords\arena_value_to_ref_ref\make(scratch; \roots\native)
-            saved\reserves := RuntimeRecords\arena_value_to_ref_ref\make(scratch; \roots\reserves)
-            saved\comments := RuntimeRecords\arena_value_to_ref_ref\make(scratch; \roots\comments)
-            saved\absents := RuntimeRecords\arena_value_to_ref_ref\make(scratch; \roots\absents)
-            saved\owner := RuntimeRecords\arena_value_to_ref_ref\make(scratch; \roots\owner)
-            saved\thread := RuntimeRecords\arena_value_to_ref_ref\make(scratch; \roots\thread)
-            saved\execution_roots := RuntimeRecords\arena_value_to_ref_ref\make(scratch; \roots\execution_roots)
-            saved\opened := RuntimeRecords\arena_value_to_ref_int\make(scratch; \roots\opened)
+            saved\arena := RuntimeRecords\arena_value_to_ref_ref\make(scratch arena)
+            saved\last := RuntimeRecords\arena_value_to_ref_ref\make(scratch arena\last)
+            saved\used := RuntimeRecords\arena_value_to_ref_size_t\make(scratch arena\last\used)
+            saved\root := RuntimeRecords\arena_value_to_ref_ref\make(scratch arena\root)
+            saved\ready := RuntimeRecords\arena_value_to_ref_int\make(scratch arena\ready)
+            saved\slot_names := RuntimeRecords\arena_value_to_ref_ref\make(scratch, \roots\slot_names)
+            saved\declarations := RuntimeRecords\arena_value_to_ref_ref\make(scratch, \roots\declarations)
+            saved\native := RuntimeRecords\arena_value_to_ref_ref\make(scratch, \roots\native)
+            saved\reserves := RuntimeRecords\arena_value_to_ref_ref\make(scratch, \roots\reserves)
+            saved\comments := RuntimeRecords\arena_value_to_ref_ref\make(scratch, \roots\comments)
+            saved\absents := RuntimeRecords\arena_value_to_ref_ref\make(scratch, \roots\absents)
+            saved\owner := RuntimeRecords\arena_value_to_ref_ref\make(scratch, \roots\owner)
+            saved\thread := RuntimeRecords\arena_value_to_ref_ref\make(scratch, \roots\thread)
+            saved\execution_roots := RuntimeRecords\arena_value_to_ref_ref\make(scratch, \roots\execution_roots)
+            saved\opened := RuntimeRecords\arena_value_to_ref_int\make(scratch, \roots\opened)
             if: RuntimeRecords\item\complete(point) = 0
                 return: 0
             return: point
@@ -55,7 +55,7 @@ Checkpoint:
             if: \roots\execution_roots != \saved\execution_roots
                 return: 1
             @KernelChunk: chunk last\next
-            Memory\cell_value\release(@last\next; 0)
+            Memory\cell_value\release(@last\next 0)
             arena\last := last
             last\used := \saved\used
             while: chunk != 0

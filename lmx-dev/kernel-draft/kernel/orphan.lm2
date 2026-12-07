@@ -10,12 +10,12 @@ Orphan:
         create:
             if: arena = 0 || Thread\item_to_ref_lmx\children(owner) = 0
                 return: 0
-            @lmx: ledger RuntimeRecords\arena_parent_count\create_shape(arena; owner; sizeof(OrphanFields) / sizeof(@))
+            @lmx: ledger RuntimeRecords\arena_parent_count\create_shape(arena, owner, sizeof(OrphanFields) / sizeof(@))
             if: ledger = 0
                 return: 0
             @OrphanFields: fields (cast: (@OrphanFields) ledger\storage)
-            fields\owner := RuntimeRecords\arena_value_to_ref_ref\make(arena; owner)
-            fields\reclaimed := RuntimeRecords\arena_value_to_ref_size_t\make(arena; 0U)
+            fields\owner := RuntimeRecords\arena_value_to_ref_ref\make(arena owner)
+            fields\reclaimed := RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
             if: RuntimeRecords\item\complete(ledger) = 0
                 return: 0
             return: ledger
@@ -37,7 +37,7 @@ Orphan:
             size_t: index 0U
             size_t: total 0U
             while: index < Thread\item_to_size_t\count(owner)
-                @lmx: child Thread\item_index\at(owner; index)
+                @lmx: child Thread\item_index\at(owner index)
                 @ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(child)
                 if: thread != 0 && \thread\orphaned != 0
                     total += 1U
@@ -64,7 +64,7 @@ Orphan:
             @lmx: previous Thread\item_to_ref_lmx\parent(child)
             if: previous = 0 || previous = owner
                 return: status\invalid
-            int: refused Reparent\child_proposed\preflight(child; owner)
+            int: refused Reparent\child_proposed\preflight(child owner)
             if: refused = Reparent\status\owner_refused
                 return: status\owner_refused
             if: refused != Reparent\status\ok
@@ -79,29 +79,29 @@ Orphan:
             int: placing 0
             if: registry != 0 && \thread\service = 0
                 placing := 1
-            if: Thread\parent_child\contains(previous; child) = 0 || Thread\arena_parent_child\addable(arena; owner; child) != 0
+            if: Thread\parent_child\contains(previous child) = 0 || Thread\arena_parent_child\addable(arena owner child) != 0
                 return: status\invalid
-            if: placing != 0 && Service\arena_service_target_target_arena\registrable(arena; registry; child; child_arena) != 0
+            if: placing != 0 && Service\arena_service_target_target_arena\registrable(arena registry child child_arena) != 0
                 return: status\invalid
             # the first change is the reservation of the room of the move: the members array of the owner and the registry; it allocates and
             # changes no visible state, so the steps after it find their room ready
             @lmx: owner_children Thread\item_to_ref_lmx\children(owner)
-            if: Arrays\arena_item_count\reserve(arena; owner_children; owner_children\length + 1U) != 0
+            if: Arrays\arena_item_count\reserve(arena, owner_children, owner_children\length + 1U) != 0
                 return: status\invalid
             if: placing != 0
                 @ServiceFields: registry_fields Service\service_to_ref_ServiceFields\fields(registry)
-                if: Service\arena_service_need\reserve(arena; registry; \registry_fields\count + 1U) != Service\status\ok
+                if: Service\arena_service_need\reserve(arena, registry, \registry_fields\count + 1U) != Service\status\ok
                     return: status\invalid
             # the changes have no checks and no rollback
-            Thread\parent_child\remove(previous; child)
-            Thread\arena_parent_child\append(arena; owner; child)
+            Thread\parent_child\remove(previous child)
+            Thread\arena_parent_child\append(arena owner child)
             if: placing != 0
-                Service\arena_service_target_target_arena\place(arena; registry; child; child_arena)
+                Service\arena_service_target_target_arena\place(arena registry child child_arena)
             @lmx: schedule (cast: (@lmx) \thread\slot)
-            Schedule\item_now\wait(schedule; now)
+            Schedule\item_now\wait(schedule now)
             @lmx: manager Thread\item_to_ref_lmx\manager(owner)
             if: manager != 0
-                Manager\item_schedule\add(manager; schedule)
+                Manager\item_schedule\add(manager schedule)
             \thread\orphaned := 1
             \thread\orphan_started := now
             \thread\orphan_limit := limit
@@ -123,20 +123,20 @@ Orphan:
             @lmx: owner (cast: (@lmx) \fields\owner)
             @lmx: registry (cast: (@lmx) \thread\service)
             # the checks of every step come first and change nothing: the registration and the membership to remove, the release of the arena
-            if: Thread\parent_child\contains(owner; child) = 0 || Ownership\arena\releasable(arena) != 0
+            if: Thread\parent_child\contains(owner child) = 0 || Ownership\arena\releasable(arena) != 0
                 return: status\invalid
-            if: registry != 0 && Service\service_address_to_ref_lmx\find(registry; child) = 0
+            if: registry != 0 && Service\service_address_to_ref_lmx\find(registry child) = 0
                 return: status\invalid
             # the changes: the lane exits first, the mail closes next (it refuses before it changes anything), then only forms without checks
             @lmx: schedule (cast: (@lmx) \thread\slot)
             if: RunningLane\schedule\join(schedule) != 0
                 return: status\invalid
             if: \thread\mail != 0
-                if: ThreadMail\arena_item\close(arena; child) != 0
+                if: ThreadMail\arena_item\close(arena child) != 0
                     return: status\invalid
             if: registry != 0
-                Service\service_target\unregister(registry; child)
-            Thread\parent_child\remove(owner; child)
+                Service\service_target\unregister(registry child)
+            Thread\parent_child\remove(owner child)
             \thread\orphaned := 0
             \thread\orphan_started := 0U
             \thread\orphan_limit := 0U
@@ -154,7 +154,7 @@ Orphan:
             @lmx: owner (cast: (@lmx) \fields\owner)
             size_t: index 0U
             while: index < Thread\item_to_size_t\count(owner)
-                @lmx: child Thread\item_index\at(owner; index)
+                @lmx: child Thread\item_index\at(owner index)
                 @ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(child)
                 if: thread = 0
                     return: status\invalid
@@ -164,12 +164,12 @@ Orphan:
                         return: status\invalid
                     if: Settle\item\ready(child) != 0
                         if: Memory\flag\load(thread\success) != 0 || now - \thread\orphan_started >= \thread\orphan_limit
-                            if: ledger_child\reclaim(ledger; child) != 0
+                            if: ledger_child\reclaim(ledger child) != 0
                                 return: status\invalid
                             reclaimed := 1
                     else:
                         if: now - \thread\orphan_started >= \thread\orphan_limit
-                            if: Thread\item_now_deadline\request(child; now; 0U) != 0 || Thread\item_now\close(child; now) != 0
+                            if: Thread\item_now_deadline\request(child now 0U) != 0 || Thread\item_now\close(child now) != 0
                                 return: status\invalid
                 if: reclaimed = 0
                     index += 1U
@@ -184,7 +184,7 @@ Orphan:
             @lmx: subject (cast: (@lmx) \fields\owner)
             size_t: index 0U
             while: index < Thread\item_to_size_t\count(subject)
-                @lmx: child Thread\item_index\at(subject; index)
+                @lmx: child Thread\item_index\at(subject index)
                 @ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(child)
                 if: thread = 0
                     return: status\invalid

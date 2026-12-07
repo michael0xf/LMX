@@ -35,11 +35,11 @@ Turn:
             else:
                 # a refused publication changes nothing; the turn then drops the prepared list itself, as the executor does (CORE 7: a failed
                 # turn discards its unpublished work). The reservation of the room is the first change: it comes before the post box moves
-                if: Child\parent_arena\publishable(item; arena) != 0 || Child\parent_arena\provide(item; arena) != 0
+                if: Child\parent_arena\publishable(item arena) != 0 || Child\parent_arena\provide(item arena) != 0
                     Child\parent\drop_prepared(item)
                     return: 1
                 Post\box_to_int\publish(mail)
-                if: Child\parent_arena\commit(item; arena) != 0
+                if: Child\parent_arena\commit(item arena) != 0
                     return: 1
             if: \fields\parent != 0
                 size_t: mark Memory\counter\load(fields\alive)
@@ -47,18 +47,18 @@ Turn:
                     size_t: stamp (cast: (size_t) now)
                     if: stamp = 0U
                         stamp := 1U
-                    Memory\counter_value\store(fields\alive; stamp)
+                    Memory\counter_value\store(fields\alive stamp)
                 else:
                     @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields((cast: (@lmx) \fields\slot))
                     if: slot != 0 && \slot\limit != 0U
-                        if: Clock\stamp_now\read((cast: (ulong) mark); now) >= \slot\limit
-                            Memory\flag_value\store(fields\running; 0)
-                            Memory\flag_value\store(fields\handoff_ready; 1)
-            if: Thread\item_now\poll_children(item; now) != 0
+                        if: Clock\stamp_now\read((cast: (ulong) mark) now) >= \slot\limit
+                            Memory\flag_value\store(fields\running 0)
+                            Memory\flag_value\store(fields\handoff_ready 1)
+            if: Thread\item_now\poll_children(item now) != 0
                 return: 1
             if: Memory\flag\load(fields\running) = 0
-                if: Thread\item_now_deadline\children(item; now; 0U) != 0
+                if: Thread\item_now_deadline\children(item now 0U) != 0
                     return: 1
             if: arena = 0
                 return: 0
-            return: Collection\arena_thread\collect(arena; item)
+            return: Collection\arena_thread\collect(arena item)

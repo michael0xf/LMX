@@ -12,53 +12,53 @@ ExecutorMail:
         create:
             if: arena = 0 || (count != 0U && bytes = 0)
                 return: 0
-            @lmx: item Records\arena_description_parent_count\create(arena; Types\arena_to_ref_lmx\characters(arena); parent; count)
+            @lmx: item Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\characters(arena) parent count)
             if: item = 0
                 return: 0
             if: count != 0U
-                Memory\destination_source_count\copy(item\storage; bytes; count)
+                Memory\destination_source_count\copy(item\storage bytes count)
             return: item
     arena:
         @KernelArena: arena
         return: @lmx
         create:
-            @char: buffer (cast: (@char) Memory\count_size\allocate(4096U; 1U))
+            @char: buffer (cast: (@char) Memory\count_size\allocate(4096U 1U))
             if: buffer = 0
                 return: 0
-            if: Platform\buffer_size\current(buffer; 4096U) = 0
+            if: Platform\buffer_size\current(buffer 4096U) = 0
                 Memory\address\free(buffer)
                 return: 0
-            @lmx: branch RuntimeRecords\arena_parent_count\create_shape(arena; 0; sizeof(ExecutorEnvironmentFields) / sizeof(@))
+            @lmx: branch RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(ExecutorEnvironmentFields) / sizeof(@))
             if: branch = 0
                 Memory\address\free(buffer)
                 return: 0
             @ExecutorEnvironmentFields: fields (cast: (@ExecutorEnvironmentFields) branch\storage)
-            fields\workingDirectory := arena_parent_bytes_count\create(arena; branch; buffer; Memory\text\measure(buffer))
+            fields\workingDirectory := arena_parent_bytes_count\create(arena branch buffer Memory\text\measure(buffer))
             Memory\address\free(buffer)
             if: fields\workingDirectory = 0
                 return: 0
             return: branch
         exit:
-            return: ExecutorMail\arena_code_output_output_count_error_error_count\create(arena; 0; 0; 0U; 0; 0U)
+            return: ExecutorMail\arena_code_output_output_count_error_error_count\create(arena 0 0 0U 0 0U)
     arena_sender_payload:
         @KernelArena: arena
         @lmx: sender
         @lmx: payload
         return: @lmx
         create:
-            if: arena = 0 || Message\item_to_int\is_message(sender) = 0 || payload = 0 || Arena\arena_address\owns_value(arena; (cast: (@byte) payload)) = 0
+            if: arena = 0 || Message\item_to_int\is_message(sender) = 0 || payload = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) payload)) = 0
                 return: 0
-            @lmx: graph RuntimeRecords\arena_parent_count\create_shape(arena; 0; sizeof(ExecutorEnvelopeFields) / sizeof(@))
+            @lmx: graph RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(ExecutorEnvelopeFields) / sizeof(@))
             if: graph = 0
                 return: 0
             @lmx: pointer_type Types\arena_to_ref_lmx\message_pointer(arena)
             @ExecutorEnvelopeFields: fields (cast: (@ExecutorEnvelopeFields) graph\storage)
-            fields\sender := (cast: (@@) Records\arena_description_source\write(arena; pointer_type; @sender))
+            fields\sender := (cast: (@@) Records\arena_description_source\write(arena pointer_type @sender))
             fields\payload := payload
             payload\parent := graph
             if: fields\sender = 0
                 return: 0
-            return: Message\arena_graph\plain(arena; graph)
+            return: Message\arena_graph\plain(arena graph)
     arena_sender_argc_argv_environment:
         @KernelArena: arena
         @lmx: sender
@@ -67,17 +67,17 @@ ExecutorMail:
         @lmx: environment
         return: @lmx
         create:
-            if: argc < 1 || argv = 0 || environment = 0 || Arena\arena_address\owns_value(arena; (cast: (@byte) environment)) = 0
+            if: argc < 1 || argv = 0 || environment = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) environment)) = 0
                 return: 0
-            @lmx: payload RuntimeRecords\arena_parent_count\create_shape(arena; 0; sizeof(ExecutorSettingsFields) / sizeof(@))
-            @lmx: arguments RuntimeRecords\arena_parent_count\create_array(arena; payload; (cast: (size_t) argc))
+            @lmx: payload RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(ExecutorSettingsFields) / sizeof(@))
+            @lmx: arguments RuntimeRecords\arena_parent_count\create_array(arena, payload, (cast: (size_t) argc))
             if: payload = 0 || arguments = 0
                 return: 0
             @@: slots (cast: (@@) arguments\storage)
             int: index 0
             while: index < argc
                 @char: bytes argv[index]
-                @lmx: argument arena_parent_bytes_count\create(arena; arguments; bytes; Memory\text\measure(bytes))
+                @lmx: argument arena_parent_bytes_count\create(arena arguments bytes Memory\text\measure(bytes))
                 if: argument = 0
                     return: 0
                 slots[index] := argument
@@ -86,7 +86,7 @@ ExecutorMail:
             fields\mainArgs := arguments
             fields\environment := environment
             environment\parent := payload
-            return: arena_sender_payload\create(arena; sender; payload)
+            return: arena_sender_payload\create(arena sender payload)
     item_argc_argv:
         @lmx: item
         int: argc
@@ -97,18 +97,18 @@ ExecutorMail:
             if: fields = 0 || \fields\state != Executor\state\opened || argc < 1 || argv = 0
                 return: 1
             @KernelArena: parent_arena (cast: (@KernelArena) \fields\parent_arena)
-            @KernelArena: donor Message\canonical_chunk_size\open((cast: (@KernelArena) \fields\canonical); parent_arena\chunk_size)
+            @KernelArena: donor Message\canonical_chunk_size\open((cast: (@KernelArena) \fields\canonical) parent_arena\chunk_size)
             if: donor = 0
                 return: 1
             @lmx: environment ExecutorMail\arena\create(donor)
             if: environment = 0
                 Ownership\arena\release(donor)
                 return: 1
-            @lmx: letter arena_sender_argc_argv_environment\create(donor; (cast: (@lmx) \fields\parent); argc; argv; environment)
+            @lmx: letter arena_sender_argc_argv_environment\create(donor, (cast: (@lmx) \fields\parent), argc, argv, environment)
             if: letter = 0
                 Ownership\arena\release(donor)
                 return: 1
-            int: result Service\service_address_letter_letter_arena\post((cast: (@lmx) \fields\service); \fields\thread; letter; donor)
+            int: result Service\service_address_letter_letter_arena\post((cast: (@lmx) \fields\service), \fields\thread, letter, donor)
             if: result != Service\status\ok
                 if: result != Service\status\missing
                     Ownership\arena\release(donor)
@@ -123,13 +123,13 @@ ExecutorMail:
         size_t: error_count
         return: @lmx
         create:
-            @lmx: payload RuntimeRecords\arena_parent_count\create_shape(arena; 0; sizeof(ExecutorExitFields) / sizeof(@))
+            @lmx: payload RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(ExecutorExitFields) / sizeof(@))
             if: payload = 0
                 return: 0
             @ExecutorExitFields: fields (cast: (@ExecutorExitFields) payload\storage)
-            fields\code := RuntimeRecords\arena_value_to_ref_int\make(arena; code)
-            fields\standard_output := arena_parent_bytes_count\create(arena; payload; output; output_count)
-            fields\standard_error := arena_parent_bytes_count\create(arena; payload; error; error_count)
+            fields\code := RuntimeRecords\arena_value_to_ref_int\make(arena code)
+            fields\standard_output := arena_parent_bytes_count\create(arena payload output output_count)
+            fields\standard_error := arena_parent_bytes_count\create(arena payload error error_count)
             if: RuntimeRecords\item\complete(payload) = 0
                 return: 0
             return: payload
@@ -146,15 +146,15 @@ ExecutorMail:
             if: fields = 0 || \fields\state != Executor\state\opened
                 return: 0
             @KernelArena: parent_arena (cast: (@KernelArena) \fields\parent_arena)
-            @KernelArena: donor Message\canonical_chunk_size\open((cast: (@KernelArena) \fields\canonical); parent_arena\chunk_size)
+            @KernelArena: donor Message\canonical_chunk_size\open((cast: (@KernelArena) \fields\canonical) parent_arena\chunk_size)
             if: donor = 0
                 return: 0
-            @lmx: payload arena_code_output_output_count_error_error_count\create(donor; code; output; output_count; error; error_count)
-            @lmx: letter arena_sender_payload\create(donor; (cast: (@lmx) \fields\thread); payload)
+            @lmx: payload arena_code_output_output_count_error_error_count\create(donor code output output_count error error_count)
+            @lmx: letter arena_sender_payload\create(donor, (cast: (@lmx) \fields\thread), payload)
             if: letter = 0
                 Ownership\arena\release(donor)
                 return: 0
-            if: ThreadMail\arena_item_target_donor_queue\accept(parent_arena; (cast: (@lmx) \fields\parent); letter; donor; Post\lane\inbox) != Post\status\ok
+            if: ThreadMail\arena_item_target_donor_queue\accept(parent_arena, (cast: (@lmx) \fields\parent), letter, donor, Post\lane\inbox) != Post\status\ok
                 Ownership\arena\release(donor)
                 return: 0
             return: letter
@@ -164,19 +164,19 @@ ExecutorMail:
         size_t: count
         return: int
         structure:
-            @lmx: description Retention\owner_value\read(arena; (cast: (@byte) item))
+            @lmx: description Retention\owner_value\read(arena, (cast: (@byte) item))
             if: description = 0
                 return: 0
             @KernelTypeFields: fields (cast: (@KernelTypeFields) description\storage)
             if: fields\family != Types\arena_to_ref_lmx\structure(arena) || item\length < count || item\length > (cast: (size_t) -1) / sizeof(@)
                 return: 0
-            return: Collection\arena_address_count\find(arena; (cast: (@byte) item\storage); item\length * sizeof(@)) != 0
+            return: Collection\arena_address_count\find(arena, (cast: (@byte) item\storage), item\length * sizeof(@)) != 0
     arena_item:
         @KernelArena: arena
         @lmx: item
         return: int
         valid:
-            @lmx: description Retention\owner_value\read(arena; (cast: (@byte) item))
+            @lmx: description Retention\owner_value\read(arena, (cast: (@byte) item))
             if: description = 0
                 return: 0
             @KernelTypeFields: fields (cast: (@KernelTypeFields) description\storage)
@@ -184,7 +184,7 @@ ExecutorMail:
                 return: 0
             if: item\length = 0U
                 return: 1
-            return: Collection\arena_address_count\find(arena; (cast: (@byte) item\storage); item\length) != 0
+            return: Collection\arena_address_count\find(arena, (cast: (@byte) item\storage), item\length) != 0
     arena_model_graph_sender:
         @KernelArena: arena
         @lmx: model
@@ -193,23 +193,23 @@ ExecutorMail:
         return: @lmx
         exit:
             size_t: count sizeof(ExecutorExitFields) / sizeof(@)
-            if: arena_item_count\structure(arena; graph; sizeof(ExecutorEnvelopeFields) / sizeof(@)) = 0 || arena_item_count\structure(arena; model; count) = 0
+            if: arena_item_count\structure(arena, graph, sizeof(ExecutorEnvelopeFields) / sizeof(@)) = 0 || arena_item_count\structure(arena model count) = 0
                 return: 0
             @ExecutorEnvelopeFields: envelope (cast: (@ExecutorEnvelopeFields) graph\storage)
-            @lmx: sender_type Retention\owner_value\read(arena; (cast: (@byte) envelope\sender))
+            @lmx: sender_type Retention\owner_value\read(arena, (cast: (@byte) envelope\sender))
             if: sender_type = 0
                 return: 0
             @KernelTypeFields: sender_shape (cast: (@KernelTypeFields) sender_type\storage)
             if: sender_shape\family != Types\arena_to_ref_lmx\pointer(arena) || \sender_shape\target != Types\arena_to_ref_lmx\message(arena) || \envelope\sender != sender
                 return: 0
             @lmx: payload envelope\payload
-            if: arena_item_count\structure(arena; payload; count) = 0
+            if: arena_item_count\structure(arena payload count) = 0
                 return: 0
             @ExecutorExitFields: actual (cast: (@ExecutorExitFields) payload\storage)
             @ExecutorExitFields: expected (cast: (@ExecutorExitFields) model\storage)
-            if: Retention\owner_value\read(arena; (cast: (@byte) actual\code)) != Types\arena_to_ref_lmx\integer(arena) || Retention\owner_value\read(arena; (cast: (@byte) expected\code)) != Types\arena_to_ref_lmx\integer(arena)
+            if: Retention\owner_value\read(arena, (cast: (@byte) actual\code)) != Types\arena_to_ref_lmx\integer(arena) || Retention\owner_value\read(arena, (cast: (@byte) expected\code)) != Types\arena_to_ref_lmx\integer(arena)
                 return: 0
-            if: arena_item\valid(arena; actual\standard_output) = 0 || arena_item\valid(arena; actual\standard_error) = 0 || arena_item\valid(arena; expected\standard_output) = 0 || arena_item\valid(arena; expected\standard_error) = 0
+            if: arena_item\valid(arena actual\standard_output) = 0 || arena_item\valid(arena actual\standard_error) = 0 || arena_item\valid(arena expected\standard_output) = 0 || arena_item\valid(arena expected\standard_error) = 0
                 return: 0
             return: payload
     payload_out_err:
@@ -222,10 +222,10 @@ ExecutorMail:
             @lmx: normal fields\standard_output
             @lmx: errors fields\standard_error
             if: out != 0 && normal\length != 0U
-                if: Platform\stream_bytes_count\write(out; normal\storage; normal\length) != normal\length
+                if: Platform\stream_bytes_count\write(out normal\storage normal\length) != normal\length
                     return: 1
             if: err != 0 && errors\length != 0U
-                if: Platform\stream_bytes_count\write(err; errors\storage; errors\length) != errors\length
+                if: Platform\stream_bytes_count\write(err errors\storage errors\length) != errors\length
                     return: 1
             return: 0
     item_out_err_code:
@@ -244,18 +244,18 @@ ExecutorMail:
             @lmx: model ExecutorMail\arena\exit(arena)
             if: model = 0
                 return: 1
-            while: ThreadMail\item_queue_to_size_t\count(parent; Post\lane\inbox) != 0U
-                @lmx: letter ThreadMail\item_queue_to_ref_lmx\take(parent; Post\lane\inbox)
+            while: ThreadMail\item_queue_to_size_t\count(parent Post\lane\inbox) != 0U
+                @lmx: letter ThreadMail\item_queue_to_ref_lmx\take(parent Post\lane\inbox)
                 @MessageFields: message Message\item_to_ref_MessageFields\fields(letter)
-                @lmx: payload arena_model_graph_sender\exit(arena; model; (cast: (@lmx) \message\graph); thread)
+                @lmx: payload arena_model_graph_sender\exit(arena, model, (cast: (@lmx) \message\graph), thread)
                 if: payload != 0
-                    @lmx: token ExecutionRoots\arena_value\retain(arena; (cast: (@byte) letter))
+                    @lmx: token ExecutionRoots\arena_value\retain(arena, (cast: (@byte) letter))
                     if: token = 0
                         return: 1
                     @ExecutorExitFields: result (cast: (@ExecutorExitFields) payload\storage)
                     int: exit_code \result\code
-                    int: written payload_out_err\write(payload; out; err)
-                    int: released ExecutionRoots\arena_token\release(arena; token)
+                    int: written payload_out_err\write(payload out err)
+                    int: released ExecutionRoots\arena_token\release(arena token)
                     if: written != 0 || released != 0
                         return: 1
                     \code := exit_code
@@ -269,9 +269,9 @@ ExecutorMail:
                 \code := 1
                 if: err != 0
                     if: Memory\flag\load(r0\running) = 0
-                        if: Platform\stream_text\write(err; "lmx: R0 closed without an exit Message and with success = 0: R0 was stopped (an uncaught throw or a stop request)\n") < 0
+                        if: Platform\stream_text\write(err "lmx: R0 closed without an exit Message and with success = 0: R0 was stopped (an uncaught throw or a stop request)\n") < 0
                             return: 1
                     else:
-                        if: Platform\stream_text\write(err; "lmx: R0 closed without an exit Message and with success = 0: its turn ended without setting success\n") < 0
+                        if: Platform\stream_text\write(err "lmx: R0 closed without an exit Message and with success = 0: its turn ended without setting success\n") < 0
                             return: 1
             return: 0

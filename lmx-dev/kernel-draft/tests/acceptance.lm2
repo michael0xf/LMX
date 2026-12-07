@@ -7,33 +7,33 @@ DraftAcceptance:
         @char: selected Platform\name\environment("LMX_KERNEL_TEST_CASE")
         if: selected = 0
             return: 250
-        if: Memory\left_right\compare(selected; "base") = 0
+        if: Memory\left_right\compare(selected "base") = 0
             return: DraftChecks\run()
-        if: Memory\left_right\compare(selected; "physical") = 0
+        if: Memory\left_right\compare(selected "physical") = 0
             return: PhysicalCheck\run()
-        if: Memory\left_right\compare(selected; "names") = 0
+        if: Memory\left_right\compare(selected "names") = 0
             return: NamesCheck\run()
-        if: Memory\left_right\compare(selected; "graph_tables") = 0
+        if: Memory\left_right\compare(selected "graph_tables") = 0
             return: GraphTablesCheck\run()
-        if: Memory\left_right\compare(selected; "arrays") = 0
+        if: Memory\left_right\compare(selected "arrays") = 0
             return: ArrayCheck\run()
-        if: Memory\left_right\compare(selected; "places") = 0
+        if: Memory\left_right\compare(selected "places") = 0
             return: PlacesCheck\run()
-        if: Memory\left_right\compare(selected; "mail") = 0
+        if: Memory\left_right\compare(selected "mail") = 0
             return: MailCheck\run()
-        if: Memory\left_right\compare(selected; "memory") = 0
+        if: Memory\left_right\compare(selected "memory") = 0
             return: MemoryCheck\run()
-        if: Memory\left_right\compare(selected; "ownership") = 0
+        if: Memory\left_right\compare(selected "ownership") = 0
             return: OwnershipCheck\run()
-        if: Memory\left_right\compare(selected; "thread") = 0
+        if: Memory\left_right\compare(selected "thread") = 0
             return: ThreadCheck\run()
-        if: Memory\left_right\compare(selected; "running") = 0
+        if: Memory\left_right\compare(selected "running") = 0
             return: RunningCheck\run()
-        if: Memory\left_right\compare(selected; "executor") = 0
+        if: Memory\left_right\compare(selected "executor") = 0
             ExecutorCheck\R0()
             return: 0
-        if: Memory\left_right\compare(selected; "executor_mail") = 0
+        if: Memory\left_right\compare(selected "executor_mail") = 0
             return: ExecutorMailCheck\run()
-        if: Memory\left_right\compare(selected; "deadline_expiry") = 0
+        if: Memory\left_right\compare(selected "deadline_expiry") = 0
             return: RunningCheck\expired()
         return: 251

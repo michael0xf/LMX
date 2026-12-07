@@ -9,13 +9,13 @@ Graph:
         create:
             if: arena = 0 || arena\ready = 0 || count > (cast: (size_t) -1) / sizeof(@)
                 return: 0
-            @lmx: result Records\arena_description_parent_count\create(arena; Types\arena_to_ref_lmx\structure(arena); parent; count)
+            @lmx: result Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) parent count)
             if: result = 0 || count = 0U
                 return: result
             @lmx: absent_type Types\arena_to_ref_lmx\absent_pointer(arena)
             if: absent_type = 0
                 return: 0
-            @byte: absent Records\arena_description\intern(arena; absent_type)
+            @byte: absent Records\arena_description\intern(arena absent_type)
             if: absent = 0
                 return: 0
             @@: fields (cast: (@@) result\storage)
@@ -34,7 +34,7 @@ Graph:
         put:
             if: arena = 0 || arena\ready = 0 || owner = 0 || value = 0
                 return: 1
-            if: Arena\arena_address\owns_value(arena; (cast: (@byte) owner)) = 0 || index >= owner\length
+            if: Arena\arena_address\owns_value(arena, (cast: (@byte) owner)) = 0 || index >= owner\length
                 return: 1
             if: Records\value\type_of((cast: (@byte) owner)) != Types\arena_to_ref_lmx\structure(arena)
                 return: 1
@@ -53,7 +53,7 @@ Graph:
         copy_slots:
             if: arena = 0 || arena\ready = 0 || source = 0 || destination = 0
                 return: 1
-            if: Arena\arena_address\owns_value(arena; (cast: (@byte) source)) = 0 || Arena\arena_address\owns_value(arena; (cast: (@byte) destination)) = 0
+            if: Arena\arena_address\owns_value(arena, (cast: (@byte) source)) = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) destination)) = 0
                 return: 1
             @lmx: structure_type Types\arena_to_ref_lmx\structure(arena)
             if: Records\value\type_of((cast: (@byte) source)) != structure_type || Records\value\type_of((cast: (@byte) destination)) != structure_type
@@ -68,5 +68,5 @@ Graph:
                 return: 0
             @@: from (cast: (@@) source\storage)
             @@: into (cast: (@@) destination\storage)
-            Memory\destination_source_count\move(@into[destination_index]; @from[source_index]; count * sizeof(@))
+            Memory\destination_source_count\move(@into[destination_index], @from[source_index], count * sizeof(@))
             return: 0

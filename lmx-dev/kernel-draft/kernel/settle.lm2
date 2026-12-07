@@ -24,7 +24,7 @@ Settle:
                 return: status\invalid
             size_t: checked 0U
             while: checked < Thread\item_to_size_t\count(subject)
-                @lmx: first Thread\item_index\at(subject; checked)
+                @lmx: first Thread\item_index\at(subject checked)
                 @ThreadFields: first_fields Thread\item_to_ref_ThreadFields\fields(first)
                 @KernelArena: first_arena Thread\item_to_ref_KernelArena\arena(first)
                 if: first_fields = 0 || first_arena = 0
@@ -35,23 +35,23 @@ Settle:
                 live := 0
                 size_t: index 0U
                 while: index < Thread\item_to_size_t\count(subject)
-                    @lmx: child Thread\item_index\at(subject; index)
+                    @lmx: child Thread\item_index\at(subject index)
                     @ThreadFields: child_fields Thread\item_to_ref_ThreadFields\fields(child)
                     @KernelArena: child_arena Thread\item_to_ref_KernelArena\arena(child)
-                    if: Thread\item_now_deadline\request(child; Clock\ulong\now(); inherited) != 0
+                    if: Thread\item_now_deadline\request(child Clock\ulong\now() inherited) != 0
                         return: status\invalid
                     if: Thread\item_to_int\lane_ended(child) != 0
-                        if: item_arena_deadline\one_level(child; child_arena; inherited) != 0
+                        if: item_arena_deadline\one_level(child child_arena inherited) != 0
                             return: status\invalid
-                        Memory\flag_value\store(child_fields\handoff_ready; 1)
+                        Memory\flag_value\store(child_fields\handoff_ready 1)
                     else:
                         live := 1
                     index += 1U
                 @lmx: manager Thread\item_to_ref_lmx\manager(subject)
                 if: manager != 0
-                    if: Manager\item_ticks_now\round(manager; 1U; Clock\ulong\now()) != 0
+                    if: Manager\item_ticks_now\round(manager 1U Clock\ulong\now()) != 0
                         return: status\invalid
-                if: item_arena_now\children(subject; owner_arena; Clock\ulong\now()) != 0
+                if: item_arena_now\children(subject owner_arena Clock\ulong\now()) != 0
                     return: status\invalid
                 if: Thread\item_to_size_t\count(subject) != 0U
                     live := 1
@@ -76,7 +76,7 @@ Settle:
             if: \fields\mail = 0
                 return: status\invalid
             @@: result (cast: (@@) \fields\result)
-            if: result != 0 && Arena\arena_address_count\owns(into; (cast: (@byte) result); sizeof(@)) = 0
+            if: result != 0 && Arena\arena_address_count\owns(into, (cast: (@byte) result), sizeof(@)) = 0
                 return: status\invalid
             if: Thread\item_to_int\lane_ended(target) = 0
                 return: status\deferred
@@ -84,38 +84,38 @@ Settle:
             if: RunningLane\schedule\join(schedule) != 0
                 return: status\invalid
             if: Thread\item_to_size_t\count(target) != 0U
-                if: item_arena_now\children(target; child_arena; reading) != 0
+                if: item_arena_now\children(target child_arena reading) != 0
                     return: status\invalid
                 if: Thread\item_to_size_t\count(target) != 0U
                     size_t: deadline Thread\item_to_size_t\read(target)
-                    Thread\item_now_deadline\children(target; reading; deadline)
+                    Thread\item_now_deadline\children(target reading deadline)
                     return: status\deferred
             int: success Memory\flag\load(fields\success)
             @lmx: registry (cast: (@lmx) \fields\service)
             # checks of every step after the mail close, nothing changes: the registration to remove, the membership to remove,
             # then the release of the arena or its handoff into the parent
-            if: registry != 0 && Service\service_address_to_ref_lmx\find(registry; target) = 0
+            if: registry != 0 && Service\service_address_to_ref_lmx\find(registry target) = 0
                 return: status\invalid
-            if: Thread\parent_child\contains(owner; target) = 0
+            if: Thread\parent_child\contains(owner target) = 0
                 return: status\invalid
             if: success != 0
                 if: Ownership\arena\releasable(child_arena) != 0
                     return: status\invalid
             else:
-                if: Child\parent_arena_child_arena_message\attachable(into; child_arena; target) != 0
+                if: Child\parent_arena_child_arena_message\attachable(into child_arena target) != 0
                     return: status\invalid
             # changes: the mail closes first (it refuses before it changes anything), the rest have no checks and no rollback
-            if: ThreadMail\arena_item\close(child_arena; target) != 0
+            if: ThreadMail\arena_item\close(child_arena target) != 0
                 return: status\invalid
             if: registry != 0
-                Service\service_target\unregister(registry; target)
-            Thread\parent_child\remove(owner; target)
+                Service\service_target\unregister(registry target)
+            Thread\parent_child\remove(owner target)
             if: success != 0
                 Arena\arena\release(child_arena)
                 if: result != 0
                     \result := 0
             else:
-                Child\parent_arena_child_arena_message\hand(into; child_arena; target)
+                Child\parent_arena_child_arena_message\hand(into child_arena target)
             return: status\ok
     item_arena_now:
         @lmx: item
@@ -128,19 +128,19 @@ Settle:
             ulong: reading now
             if: owner = 0
                 return: status\invalid
-            Thread\item_now\poll_children(owner; reading)
+            Thread\item_now\poll_children(owner reading)
             size_t: index 0U
             while: index < Thread\item_to_size_t\count(owner)
-                @lmx: child Thread\item_index\at(owner; index)
+                @lmx: child Thread\item_index\at(owner index)
                 @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(child)
                 if: fields = 0
                     return: status\invalid
-                if: \fields\stopped != 0U && Thread\item_now\close(child; reading) != 0
+                if: \fields\stopped != 0U && Thread\item_now\close(child reading) != 0
                     return: status\invalid
                 if: \fields\orphaned != 0 || Settle\item\ready(child) = 0
                     index += 1U
                 else:
-                    int: outcome parent_parent_arena_child_now\one(owner; owner_arena; child; reading)
+                    int: outcome parent_parent_arena_child_now\one(owner owner_arena child reading)
                     if: outcome = status\deferred
                         index += 1U
                     else:

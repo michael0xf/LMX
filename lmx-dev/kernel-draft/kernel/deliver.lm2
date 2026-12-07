@@ -29,7 +29,7 @@ Deliver:
             while: walk != 0 && walk != postman
                 child := walk
                 walk := Thread\item_to_ref_lmx\parent(walk)
-            if: walk != postman || child = 0 || Thread\parent_child\contains(postman; child) = 0
+            if: walk != postman || child = 0 || Thread\parent_child\contains(postman child) = 0
                 return: 0
             return: child
         next:
@@ -50,7 +50,7 @@ Deliver:
                 return: status\invalid
             if: postman = destination
                 return: status\here
-            if: postman_destination_to_ref_lmx\child(postman; destination) != 0
+            if: postman_destination_to_ref_lmx\child(postman destination) != 0
                 return: status\down
             return: status\up
     arena_postman_letter_destination_donor:
@@ -61,12 +61,12 @@ Deliver:
         @KernelArena: donor
         return: int
         send:
-            if: arena = 0 || letter = 0 || postman_destination_to_int\step(postman; destination) = status\invalid
+            if: arena = 0 || letter = 0 || postman_destination_to_int\step(postman destination) = status\invalid
                 return: status\invalid
-            @lmx: next postman_destination_to_ref_lmx\next(postman; destination)
+            @lmx: next postman_destination_to_ref_lmx\next(postman destination)
             if: next = 0
                 return: status\refused
-            if: ThreadMail\arena_item_target_donor_queue\accept(arena; next; letter; donor; Post\lane\inbox) != Post\status\ok
+            if: ThreadMail\arena_item_target_donor_queue\accept(arena next letter donor Post\lane\inbox) != Post\status\ok
                 return: status\refused
             return: status\ok
     arena_destination_payload:
@@ -77,19 +77,19 @@ Deliver:
         create:
             if: arena = 0 || Message\item_to_int\is_thread(destination) = 0 || payload = 0
                 return: 0
-            if: Arena\arena_address\owns_value(arena; (cast: (@byte) payload)) = 0
+            if: Arena\arena_address\owns_value(arena, (cast: (@byte) payload)) = 0
                 return: 0
-            @lmx: graph Graph\arena_parent_count\create(arena; 0; envelope_fields\count)
+            @lmx: graph Graph\arena_parent_count\create(arena 0 envelope_fields\count)
             if: graph = 0
                 return: 0
             @lmx: address_type Types\arena_to_ref_lmx\thread_pointer(arena)
-            @byte: address Records\arena_description_source\write(arena; address_type; @destination)
+            @byte: address Records\arena_description_source\write(arena address_type @destination)
             if: address = 0
                 return: 0
             @@: slots (cast: (@@) graph\storage)
             slots[envelope_fields\address] := address
             slots[envelope_fields\payload] := payload
-            return: Message\arena_graph\plain(arena; graph)
+            return: Message\arena_graph\plain(arena graph)
     letter:
         @lmx: letter
         return: @lmx
@@ -100,7 +100,7 @@ Deliver:
             @lmx: graph (cast: (@lmx) \fields\graph)
             if: graph = 0 || graph\length < envelope_fields\count || graph\storage = 0
                 return: 0
-            @byte: value (cast: (@byte) Records\owner_index_to_ref\read(graph; envelope_fields\address))
+            @byte: value (cast: (@byte) Records\owner_index_to_ref\read(graph envelope_fields\address))
             if: value = 0
                 return: 0
             @lmx: description Records\value\type_of(value)
@@ -130,17 +130,17 @@ Deliver:
         create:
             if: arena = 0 || Message\item_to_int\is_thread(postman) = 0
                 return: 0
-            if: Arena\arena_address\owns_value(arena; (cast: (@byte) registry)) = 0
+            if: Arena\arena_address\owns_value(arena, (cast: (@byte) registry)) = 0
                 return: 0
             if: Service\service_to_ref_ServiceFields\fields(registry) = 0 || Thread\item_to_ref_KernelArena\arena(postman) = 0
                 return: 0
-            @lmx: item RuntimeRecords\arena_parent_count\create_shape(arena; arena\root; sizeof(DeliverServiceFields) / sizeof(@))
+            @lmx: item RuntimeRecords\arena_parent_count\create_shape(arena, arena\root, sizeof(DeliverServiceFields) / sizeof(@))
             if: item = 0
                 return: 0
             @DeliverServiceFields: fields (cast: (@DeliverServiceFields) item\storage)
-            fields\postman := RuntimeRecords\arena_value_to_ref_ref\make(arena; postman)
-            fields\registry := RuntimeRecords\arena_value_to_ref_ref\make(arena; registry)
-            fields\api := RuntimeRecords\arena_value_to_ref_ref\make(arena; @API)
+            fields\postman := RuntimeRecords\arena_value_to_ref_ref\make(arena postman)
+            fields\registry := RuntimeRecords\arena_value_to_ref_ref\make(arena registry)
+            fields\api := RuntimeRecords\arena_value_to_ref_ref\make(arena @API)
             if: RuntimeRecords\item\complete(item) = 0
                 return: 0
             return: item
@@ -152,7 +152,7 @@ Deliver:
             @DeliverServiceFields: fields service_to_ref_DeliverServiceFields\fields(service)
             if: fields = 0
                 return: 0
-            return: Service\service_address_to_ref_lmx\find((cast: (@lmx) \fields\registry); address)
+            return: Service\service_address_to_ref_lmx\find((cast: (@lmx) \fields\registry) address)
     service_letter_donor:
         @lmx: service
         @lmx: letter
@@ -166,7 +166,7 @@ Deliver:
             @KernelArena: arena Thread\item_to_ref_KernelArena\arena(postman)
             if: arena = 0
                 return: status\invalid
-            if: ThreadMail\arena_item_target_donor_queue\accept(arena; postman; letter; donor; Post\lane\inbox) != Post\status\ok
+            if: ThreadMail\arena_item_target_donor_queue\accept(arena postman letter donor Post\lane\inbox) != Post\status\ok
                 return: status\refused
             return: status\ok
     service_to_int:
@@ -189,7 +189,7 @@ Deliver:
             size_t: remaining Post\box_to_size_t\inbox(box)
             if: remaining = 0U
                 return: status\ok
-            @lmx: cursor Post\arena_box_to_ref_lmx\open(arena; box)
+            @lmx: cursor Post\arena_box_to_ref_lmx\open(arena box)
             if: cursor = 0
                 return: status\refused
             while: remaining != 0U
@@ -202,13 +202,13 @@ Deliver:
                     Post\cursor_to_int\close(cursor)
                     return: status\invalid
                 if: destination != postman
-                    @lmx: next postman_destination_to_ref_lmx\next(postman; destination)
+                    @lmx: next postman_destination_to_ref_lmx\next(postman destination)
                     @ThreadFields: target Thread\item_to_ref_ThreadFields\fields(next)
                     @KernelArena: target_arena Thread\item_to_ref_KernelArena\arena(next)
                     if: target = 0 || target_arena = 0 || \target\mail = 0
                         Post\cursor_to_int\close(cursor)
                         return: status\refused
-                    int: sent Post\source_arena_cursor_destination_arena_destination\send(arena; cursor; target_arena; (cast: (@lmx) \target\mail))
+                    int: sent Post\source_arena_cursor_destination_arena_destination\send(arena, cursor, target_arena, (cast: (@lmx) \target\mail))
                     if: sent != Post\status\ok
                         Post\cursor_to_int\close(cursor)
                         return: status\refused
@@ -222,14 +222,14 @@ Deliver:
         create:
             if: arena = 0
                 return: 0
-            @lmx: graph Graph\arena_parent_count\create(arena; 0; 0U)
+            @lmx: graph Graph\arena_parent_count\create(arena 0 0U)
             if: graph = 0
                 return: 0
-            @lmx: item Thread\arena_graph_limit\create(arena; graph; limit)
+            @lmx: item Thread\arena_graph_limit\create(arena graph limit)
             if: item = 0
                 return: 0
-            if: Calls\arena_graph_body\put(arena; graph; @arena_lexical_result\run) != 0
-                ThreadMail\arena_item\close(arena; item)
+            if: Calls\arena_graph_body\put(arena graph @arena_lexical_result\run) != 0
+                ThreadMail\arena_item\close(arena item)
                 return: 0
             return: item
     arena_lexical_result:

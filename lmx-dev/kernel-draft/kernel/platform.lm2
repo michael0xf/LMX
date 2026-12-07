@@ -91,14 +91,14 @@ Platform:
             ref:
                 return: @
                 create:
-                    return: Memory\count_size\allocate(1U; sizeof(c.HANDLE))
+                    return: Memory\count_size\allocate(1U sizeof(c.HANDLE))
             carrier_callback:
                 @: carrier
                 @c.LmxCallback: callback
                 return: int
                 start:
                     @c.HANDLE: slot (cast: (@c.HANDLE) carrier)
-                    \slot := c.CreateThread(c.NULL; 0U; c.lmx_callback_win32; callback; 0U; c.NULL)
+                    \slot := c.CreateThread(c.NULL 0U c.lmx_callback_win32 callback 0U c.NULL)
                     @: created (cast: (@) \slot)
                     return: (cast: (int) (created = 0))
             carrier:
@@ -106,19 +106,19 @@ Platform:
                 return: int
                 join:
                     @c.HANDLE: slot (cast: (@c.HANDLE) carrier)
-                    ulong: waited (cast: (ulong) c.WaitForSingleObject(\slot; c.INFINITE))
+                    ulong: waited (cast: (ulong) c.WaitForSingleObject(\slot c.INFINITE))
                     ulong: done (cast: (ulong) c.WAIT_OBJECT_0)
                     if: waited != done
                         return: 1
                     c.CloseHandle(\slot)
-                    Memory\destination_value_count\fill(carrier; 0; sizeof(c.HANDLE))
+                    Memory\destination_value_count\fill(carrier 0 sizeof(c.HANDLE))
                     return: 0
             buffer_size:
                 @char: buffer
                 size_t: size
                 return: @char
                 current:
-                    return: c._getcwd(buffer; (cast: (int) size))
+                    return: c._getcwd(buffer, (cast: (int) size))
         default:
             size_t:
                 return: size_t
@@ -132,7 +132,7 @@ Platform:
                 return: uint64_t
                 read:
                     c.timespec: reading sys\c\zero(c.timespec)
-                    if: c.clock_gettime(c.CLOCK_MONOTONIC; @reading) != 0
+                    if: c.clock_gettime(c.CLOCK_MONOTONIC @reading) != 0
                         return: 0U
                     return: (cast: (uint64_t) reading\tv_sec) * 1000U + (cast: (uint64_t) reading\tv_nsec) / 1000000U
             ms:
@@ -144,28 +144,28 @@ Platform:
                     c.timespec: interval sys\c\zero(c.timespec)
                     interval\tv_sec := (cast: (c.time_t) (ms / 1000U))
                     interval\tv_nsec := (cast: (long) ((ms % 1000U) * 1000000U))
-                    c.nanosleep(@interval; c.NULL)
+                    c.nanosleep(@interval c.NULL)
                     return: 0
             ref:
                 return: @
                 create:
-                    return: Memory\count_size\allocate(1U; sizeof(c.pthread_t))
+                    return: Memory\count_size\allocate(1U sizeof(c.pthread_t))
             carrier_callback:
                 @: carrier
                 @c.LmxCallback: callback
                 return: int
                 start:
                     @c.pthread_t: handle (cast: (@c.pthread_t) carrier)
-                    return: c.pthread_create(handle; c.NULL; c.lmx_callback_posix; callback)
+                    return: c.pthread_create(handle c.NULL c.lmx_callback_posix callback)
             carrier:
                 @: carrier
                 return: int
                 join:
                     @c.pthread_t: handle (cast: (@c.pthread_t) carrier)
-                    return: c.pthread_join(\handle; c.NULL)
+                    return: c.pthread_join(\handle c.NULL)
             buffer_size:
                 @char: buffer
                 size_t: size
                 return: @char
                 current:
-                    return: c.getcwd(buffer; size)
+                    return: c.getcwd(buffer size)

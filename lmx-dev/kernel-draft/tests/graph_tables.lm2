@@ -9,57 +9,57 @@ GraphTablesCheck:
         @KernelArena: arena Arena\chunk_size\create(128U)
         if: arena = 0
             return: 1
-        if: Types\arena_canonical\start(arena; canonical) != 0
+        if: Types\arena_canonical\start(arena canonical) != 0
             return: 21
-        @lmx: data Graph\arena_parent_count\create(arena; 0; 4U)
+        @lmx: data Graph\arena_parent_count\create(arena 0 4U)
         if: data = 0 || data\length != 4U || data\parent != 0
             return: 2
         @@: slots (cast: (@@) data\storage)
-        @lmx: absent_type Types\arena_item\absent(arena; Types\arena_to_ref_lmx\pointer(arena))
+        @lmx: absent_type Types\arena_item\absent(arena Types\arena_to_ref_lmx\pointer(arena))
         if: Records\value\type_of((cast: (@byte) slots[0])) != absent_type || Types\item\bytes(absent_type) != 0U
             return: 3
         if: slots[0] != slots[1] || slots[1] != slots[2] || slots[2] != slots[3]
             return: 22
-        @lmx: first Graph\arena_parent_count\create(arena; data; 0U)
-        @lmx: second Graph\arena_parent_count\create(arena; data; 0U)
+        @lmx: first Graph\arena_parent_count\create(arena data 0U)
+        @lmx: second Graph\arena_parent_count\create(arena data 0U)
         int: number 77
-        @byte: scalar Records\arena_description_source\write(arena; Types\arena_to_ref_lmx\integer(arena); @number)
-        if: Graph\arena_owner_index_value\put(arena; data; 0U; (cast: (@byte) first)) != 0 || Graph\arena_owner_index_value\put(arena; data; 1U; (cast: (@byte) second)) != 0 || Graph\arena_owner_index_value\put(arena; data; 2U; scalar) != 0
+        @byte: scalar Records\arena_description_source\write(arena Types\arena_to_ref_lmx\integer(arena) @number)
+        if: Graph\arena_owner_index_value\put(arena, data, 0U, (cast: (@byte) first)) != 0 || Graph\arena_owner_index_value\put(arena, data, 1U, (cast: (@byte) second)) != 0 || Graph\arena_owner_index_value\put(arena data 2U scalar) != 0
             return: 4
-        if: Names\arena_slot_bytes_count\bind(arena; @slots[0]; "zero"; 4U) != 0 || Names\arena_slot_bytes_count\bind(arena; @slots[1]; "one"; 3U) != 0
+        if: Names\arena_slot_bytes_count\bind(arena @slots[0] "zero" 4U) != 0 || Names\arena_slot_bytes_count\bind(arena @slots[1] "one" 3U) != 0
             return: 5
-        @lmx: original_name Names\arena_slot\lookup(arena; @slots[1])
-        if: Graph\arena_source_source_index_destination_destination_index_count\copy_slots(arena; data; 0U; data; 1U; 3U) != 0
+        @lmx: original_name Names\arena_slot\lookup(arena @slots[1])
+        if: Graph\arena_source_source_index_destination_destination_index_count\copy_slots(arena data 0U data 1U 3U) != 0
             return: 6
         if: slots[0] != first || slots[1] != first || slots[2] != second || slots[3] != scalar
             return: 7
-        if: first\parent != data || second\parent != data || Names\arena_slot\lookup(arena; @slots[1]) != original_name
+        if: first\parent != data || second\parent != data || Names\arena_slot\lookup(arena @slots[1]) != original_name
             return: 8
-        if: Graph\arena_source_source_index_destination_destination_index_count\copy_slots(arena; data; 3U; data; 0U; 2U) = 0 || Graph\arena_owner_index_value\put(arena; data; 4U; scalar) = 0
+        if: Graph\arena_source_source_index_destination_destination_index_count\copy_slots(arena data 3U data 0U 2U) = 0 || Graph\arena_owner_index_value\put(arena data 4U scalar) = 0
             return: 9
-        @lmx: descriptor_a Graph\arena_parent_count\create(arena; 0; 0U)
-        @lmx: descriptor_b Graph\arena_parent_count\create(arena; 0; 0U)
+        @lmx: descriptor_a Graph\arena_parent_count\create(arena 0 0U)
+        @lmx: descriptor_b Graph\arena_parent_count\create(arena 0 0U)
         @KernelChunk: last arena\last
         size_t: used last\used
-        if: Tables\arena_key\native(arena; first) != 0 || arena\last != last || last\used != used
+        if: Tables\arena_key\native(arena first) != 0 || arena\last != last || last\used != used
             return: 10
-        if: Tables\arena_key_value\native(arena; first; descriptor_a) != 0 || Tables\arena_key\native(arena; first) != descriptor_a
+        if: Tables\arena_key_value\native(arena first descriptor_a) != 0 || Tables\arena_key\native(arena first) != descriptor_a
             return: 11
         if: first\parent != data || first\length != 0U || first\storage != 0
             return: 12
         last := arena\last
         used := last\used
-        if: Tables\arena_key_value\native(arena; first; descriptor_b) != 0 || arena\last != last || last\used != used
+        if: Tables\arena_key_value\native(arena first descriptor_b) != 0 || arena\last != last || last\used != used
             return: 13
-        if: Tables\arena_key\native(arena; first) != descriptor_b || Tables\arena_key\comment(arena; first) != 0
+        if: Tables\arena_key\native(arena first) != descriptor_b || Tables\arena_key\comment(arena first) != 0
             return: 14
-        if: Tables\arena_key_value\comment(arena; first; descriptor_a) != 0 || Tables\arena_key\comment(arena; first) != descriptor_a || Tables\arena_key\native(arena; first) != descriptor_b
+        if: Tables\arena_key_value\comment(arena first descriptor_a) != 0 || Tables\arena_key\comment(arena first) != descriptor_a || Tables\arena_key\native(arena first) != descriptor_b
             return: 15
-        if: Tables\arena_key_value\native(arena; first; 0) = 0
+        if: Tables\arena_key_value\native(arena first 0) = 0
             return: 16
-        if: Graph\arena_owner_index_value\put(arena; data; 0U; (cast: (@byte) second)) != 0 || Tables\arena_key\native(arena; first) != descriptor_b
+        if: Graph\arena_owner_index_value\put(arena, data, 0U, (cast: (@byte) second)) != 0 || Tables\arena_key\native(arena first) != descriptor_b
             return: 17
-        if: Tables\arena_key\native(canonical; first) != 0 || Tables\arena_key\comment(canonical; first) != 0
+        if: Tables\arena_key\native(canonical first) != 0 || Tables\arena_key\comment(canonical first) != 0
             return: 18
         Arena\arena\release(arena)
         Arena\arena\release(canonical)

@@ -11,18 +11,18 @@ Schedule:
         create:
             if: owner = 0 || limit = 0U
                 return: 0
-            if: Arena\arena_address\owns_value(arena; (cast: (@byte) owner)) = 0 || Message\item_to_int\is_thread(owner) = 0
+            if: Arena\arena_address\owns_value(arena, (cast: (@byte) owner)) = 0 || Message\item_to_int\is_thread(owner) = 0
                 return: 0
-            @lmx: result RuntimeRecords\arena_parent_count\create_shape(arena; owner; sizeof(ScheduleFields) / sizeof(@))
+            @lmx: result RuntimeRecords\arena_parent_count\create_shape(arena, owner, sizeof(ScheduleFields) / sizeof(@))
             if: result = 0
                 return: 0
             @ScheduleFields: fields (cast: (@ScheduleFields) result\storage)
-            fields\owner := RuntimeRecords\arena_value_to_ref_ref\make(arena; owner)
-            fields\arena := RuntimeRecords\arena_value_to_ref_ref\make(arena; arena)
-            fields\started := RuntimeRecords\arena_value_to_ref_ulong\make(arena; 0U)
-            fields\limit := RuntimeRecords\arena_value_to_ref_ulong\make(arena; limit)
-            fields\state := RuntimeRecords\arena_value_to_ref_int\make(arena; state\idle)
-            fields\lane := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
+            fields\owner := RuntimeRecords\arena_value_to_ref_ref\make(arena owner)
+            fields\arena := RuntimeRecords\arena_value_to_ref_ref\make(arena arena)
+            fields\started := RuntimeRecords\arena_value_to_ref_ulong\make(arena 0U)
+            fields\limit := RuntimeRecords\arena_value_to_ref_ulong\make(arena limit)
+            fields\state := RuntimeRecords\arena_value_to_ref_int\make(arena state\idle)
+            fields\lane := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
             if: RuntimeRecords\item\complete(result) = 0
                 return: 0
             return: result

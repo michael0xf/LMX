@@ -24,15 +24,15 @@ Names:
                 while: entry != 0
                     @KernelLinkFields: fields (cast: (@KernelLinkFields) entry\storage)
                     @lmx: existing fields\value
-                    if: existing\length = count && (count = 0U || Memory\left_right_count\compare(existing\storage; bytes; count) = 0)
+                    if: existing\length = count && (count = 0U || Memory\left_right_count\compare(existing\storage bytes count) = 0)
                         return: existing
                     entry := (cast: (@lmx) \fields\next)
-                @lmx: spelling Records\arena_description_parent_count\create(arena; Types\arena_to_ref_lmx\characters(arena); arena\root; count)
+                @lmx: spelling Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\characters(arena) arena\root count)
                 if: spelling = 0
                     return: 0
                 if: count != 0U
-                    Memory\destination_source_count\copy(spelling\storage; bytes; count)
-                @lmx: added spelling_next\create(spelling; head)
+                    Memory\destination_source_count\copy(spelling\storage bytes count)
+                @lmx: added spelling_next\create(spelling head)
                 if: added = 0
                     return: 0
                 \head_place := added
@@ -44,10 +44,10 @@ Names:
                 return: @lmx
                 create:
                     @: next_address next
-                    @byte: next_record Records\arena_description_source\write(arena; Types\arena_to_ref_lmx\pointer(arena); @next_address)
+                    @byte: next_record Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @next_address)
                     if: next_record = 0
                         return: 0
-                    @lmx: entry Records\arena_description_parent_count\create(arena; Types\arena_to_ref_lmx\structure(arena); arena\root; sizeof(KernelLinkFields) / sizeof(@))
+                    @lmx: entry Records\arena_description_parent_count\create(arena, Types\arena_to_ref_lmx\structure(arena), arena\root, sizeof(KernelLinkFields) / sizeof(@))
                     if: entry = 0
                         return: 0
                     @KernelLinkFields: fields (cast: (@KernelLinkFields) entry\storage)
@@ -83,21 +83,21 @@ Names:
                 return: 1
             if: arena\root = 0
                 return: 1
-            if: Arena\arena_address\owns_address(arena; (cast: (@byte) slot)) = 0
+            if: Arena\arena_address\owns_address(arena, (cast: (@byte) slot)) = 0
                 return: 1
-            @lmx: existing Names\arena_slot\lookup(arena; slot)
+            @lmx: existing Names\arena_slot\lookup(arena slot)
             if: existing != 0
-                if: existing\length = count && (count = 0U || Memory\left_right_count\compare(existing\storage; bytes; count) = 0)
+                if: existing\length = count && (count = 0U || Memory\left_right_count\compare(existing\storage bytes count) = 0)
                     return: 0
                 return: 1
             ---
-            @lmx: spelling Names\arena_bytes_count\intern(arena; bytes; count)
+            @lmx: spelling Names\arena_bytes_count\intern(arena bytes count)
             if: spelling = 0
                 return: 1
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             @@: head_place roots\slot_names
             @lmx: head (cast: (@lmx) \head_place)
-            @lmx: added spelling_next\create(spelling; head)
+            @lmx: added spelling_next\create(spelling head)
             if: added = 0
                 return: 1
             \head_place := added
@@ -110,13 +110,13 @@ Names:
             create:
                 @: slot_address slot
                 @: next_address next
-                @byte: slot_record Records\arena_description_source\write(arena; Types\arena_to_ref_lmx\pointer(arena); @slot_address)
+                @byte: slot_record Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @slot_address)
                 if: slot_record = 0
                     return: 0
-                @byte: next_record Records\arena_description_source\write(arena; Types\arena_to_ref_lmx\pointer(arena); @next_address)
+                @byte: next_record Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @next_address)
                 if: next_record = 0
                     return: 0
-                @lmx: entry Records\arena_description_parent_count\create(arena; Types\arena_to_ref_lmx\structure(arena); arena\root; sizeof(KernelAssociationFields) / sizeof(@))
+                @lmx: entry Records\arena_description_parent_count\create(arena, Types\arena_to_ref_lmx\structure(arena), arena\root, sizeof(KernelAssociationFields) / sizeof(@))
                 if: entry = 0
                     return: 0
                 @KernelAssociationFields: fields (cast: (@KernelAssociationFields) entry\storage)
@@ -154,13 +154,13 @@ Names:
                 return: 1
             if: arena\root = 0
                 return: 1
-            if: Arena\arena_address\owns_address(arena; (cast: (@byte) structure)) = 0 || Arena\arena_address\owns_address(arena; (cast: (@byte) slot)) = 0
+            if: Arena\arena_address\owns_address(arena, (cast: (@byte) structure)) = 0 || Arena\arena_address\owns_address(arena, (cast: (@byte) slot)) = 0
                 return: 1
             if: Records\value\type_of((cast: (@byte) structure)) != Types\arena_to_ref_lmx\structure(arena) || \slot != structure
                 return: 1
-            if: Names\arena_slot\lookup(arena; slot) = 0
+            if: Names\arena_slot\lookup(arena slot) = 0
                 return: 1
-            @@: existing Names\arena_structure\find(arena; structure)
+            @@: existing Names\arena_structure\find(arena structure)
             if: existing != 0
                 return: (cast: (int) (existing != slot))
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
@@ -179,16 +179,16 @@ Names:
                 @: structure_address structure
                 @: slot_address slot
                 @: next_address next
-                @byte: structure_record Records\arena_description_source\write(arena; Types\arena_to_ref_lmx\pointer(arena); @structure_address)
+                @byte: structure_record Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @structure_address)
                 if: structure_record = 0
                     return: 0
-                @byte: slot_record Records\arena_description_source\write(arena; Types\arena_to_ref_lmx\pointer(arena); @slot_address)
+                @byte: slot_record Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @slot_address)
                 if: slot_record = 0
                     return: 0
-                @byte: next_record Records\arena_description_source\write(arena; Types\arena_to_ref_lmx\pointer(arena); @next_address)
+                @byte: next_record Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @next_address)
                 if: next_record = 0
                     return: 0
-                @lmx: entry Records\arena_description_parent_count\create(arena; Types\arena_to_ref_lmx\structure(arena); arena\root; sizeof(KernelAssociationFields) / sizeof(@))
+                @lmx: entry Records\arena_description_parent_count\create(arena, Types\arena_to_ref_lmx\structure(arena), arena\root, sizeof(KernelAssociationFields) / sizeof(@))
                 if: entry = 0
                     return: 0
                 @KernelAssociationFields: fields (cast: (@KernelAssociationFields) entry\storage)

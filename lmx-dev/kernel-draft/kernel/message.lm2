@@ -9,11 +9,11 @@ Message:
             if: Types\arena_to_int\start(arena) != 0
                 Arena\arena\release(arena)
                 return: 0
-            @lmx: graph Graph\arena_parent_count\create(arena; 0; 0U)
+            @lmx: graph Graph\arena_parent_count\create(arena 0 0U)
             if: graph = 0
                 Arena\arena\release(arena)
                 return: 0
-            @lmx: owner arena_graph\plain(arena; graph)
+            @lmx: owner arena_graph\plain(arena graph)
             if: owner = 0
                 Arena\arena\release(arena)
                 return: 0
@@ -26,7 +26,7 @@ Message:
             @KernelArena: arena Arena\chunk_size\create(chunk_size)
             if: arena = 0
                 return: 0
-            if: Types\arena_canonical\start(arena; canonical) != 0
+            if: Types\arena_canonical\start(arena canonical) != 0
                 Arena\arena\release(arena)
                 return: 0
             return: arena
@@ -41,11 +41,11 @@ Message:
             if: Types\arena_to_ref_KernelArena\canonical(arena) != Types\arena_to_ref_KernelArena\canonical(view)
                 return: 0
             @KernelArena: owner arena
-            if: Arena\arena_address\owns_value(arena; (cast: (@byte) item)) = 0
-                owner := GraphTransfer\arena_address\find(view; (cast: (@byte) item))
+            if: Arena\arena_address\owns_value(arena, (cast: (@byte) item)) = 0
+                owner := GraphTransfer\arena_address\find(view, (cast: (@byte) item))
             if: owner = 0
                 return: 0
-            @lmx: description Retention\owner_value\read(owner; (cast: (@byte) item))
+            @lmx: description Retention\owner_value\read(owner, (cast: (@byte) item))
             if: description = 0
                 return: 0
             @KernelTypeFields: fields (cast: (@KernelTypeFields) description\storage)
@@ -59,11 +59,11 @@ Message:
         plain:
             if: arena = 0 || arena\ready = 0
                 return: 0
-            return: arena_graph_view_description_count\create(arena; graph; arena; Types\arena_to_ref_lmx\message(arena); sizeof(MessageFields) / sizeof(@))
+            return: arena_graph_view_description_count\create(arena, graph, arena, Types\arena_to_ref_lmx\message(arena), sizeof(MessageFields) / sizeof(@))
         thread:
             if: arena = 0 || arena\ready = 0
                 return: 0
-            return: arena_graph_view_description_count\create(arena; graph; arena; Types\arena_to_ref_lmx\thread(arena); sizeof(ThreadFields) / sizeof(@))
+            return: arena_graph_view_description_count\create(arena, graph, arena, Types\arena_to_ref_lmx\thread(arena), sizeof(ThreadFields) / sizeof(@))
     arena_graph_view:
         @KernelArena: arena
         @lmx: graph
@@ -72,11 +72,11 @@ Message:
         plain:
             if: arena = 0 || arena\ready = 0
                 return: 0
-            return: arena_graph_view_description_count\create(arena; graph; view; Types\arena_to_ref_lmx\message(arena); sizeof(MessageFields) / sizeof(@))
+            return: arena_graph_view_description_count\create(arena, graph, view, Types\arena_to_ref_lmx\message(arena), sizeof(MessageFields) / sizeof(@))
         thread:
             if: arena = 0 || arena\ready = 0
                 return: 0
-            return: arena_graph_view_description_count\create(arena; graph; view; Types\arena_to_ref_lmx\thread(arena); sizeof(ThreadFields) / sizeof(@))
+            return: arena_graph_view_description_count\create(arena, graph, view, Types\arena_to_ref_lmx\thread(arena), sizeof(ThreadFields) / sizeof(@))
     arena_graph_view_description_count:
         @KernelArena: arena
         @lmx: graph
@@ -85,40 +85,40 @@ Message:
         size_t: count
         return: @lmx
         create:
-            if: arena_item_view\graph(arena; graph; view) = 0
+            if: arena_item_view\graph(arena graph view) = 0
                 return: 0
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             if: \roots\owner != 0
                 return: 0
-            @lmx: item Records\arena_description_parent_count\create(arena; description; arena\root; count)
+            @lmx: item Records\arena_description_parent_count\create(arena description arena\root count)
             if: item = 0
                 return: 0
             @MessageFields: message (cast: (@MessageFields) item\storage)
-            message\running := RuntimeRecords\arena_value_to_ref_int\make(arena; 1)
-            message\success := RuntimeRecords\arena_value_to_ref_int\make(arena; 0)
-            message\handoff_ready := RuntimeRecords\arena_value_to_ref_int\make(arena; 0)
-            message\graph := RuntimeRecords\arena_value_to_ref_ref\make(arena; graph)
+            message\running := RuntimeRecords\arena_value_to_ref_int\make(arena 1)
+            message\success := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+            message\handoff_ready := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+            message\graph := RuntimeRecords\arena_value_to_ref_ref\make(arena graph)
             if: description = Types\arena_to_ref_lmx\thread(arena)
                 @ThreadFields: thread (cast: (@ThreadFields) item\storage)
-                thread\mail := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
-                thread\slot := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
-                thread\turn := RuntimeRecords\arena_value_to_ref_uint\make(arena; 0U)
-                thread\state := RuntimeRecords\arena_value_to_ref_int\make(arena; 0)
-                thread\body_status := RuntimeRecords\arena_value_to_ref_int\make(arena; 0)
-                thread\prepared := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
-                thread\parent := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
-                thread\service := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
-                thread\children := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
-                thread\alive := RuntimeRecords\arena_value_to_ref_size_t\make(arena; 0U)
-                thread\stopped := RuntimeRecords\arena_value_to_ref_ulong\make(arena; 0U)
-                thread\close_deadline := RuntimeRecords\arena_value_to_ref_size_t\make(arena; 0U)
-                thread\orphaned := RuntimeRecords\arena_value_to_ref_int\make(arena; 0)
-                thread\orphan_started := RuntimeRecords\arena_value_to_ref_ulong\make(arena; 0U)
-                thread\orphan_limit := RuntimeRecords\arena_value_to_ref_ulong\make(arena; 0U)
-                thread\result := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
-                thread\manager := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
-                thread\api := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
-                thread\mail_api := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
+                thread\mail := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+                thread\slot := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+                thread\turn := RuntimeRecords\arena_value_to_ref_uint\make(arena 0U)
+                thread\state := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+                thread\body_status := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+                thread\prepared := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+                thread\parent := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+                thread\service := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+                thread\children := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+                thread\alive := RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
+                thread\stopped := RuntimeRecords\arena_value_to_ref_ulong\make(arena 0U)
+                thread\close_deadline := RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
+                thread\orphaned := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+                thread\orphan_started := RuntimeRecords\arena_value_to_ref_ulong\make(arena 0U)
+                thread\orphan_limit := RuntimeRecords\arena_value_to_ref_ulong\make(arena 0U)
+                thread\result := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+                thread\manager := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+                thread\api := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+                thread\mail_api := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
             if: RuntimeRecords\item\complete(item) = 0
                 return: 0
             \roots\owner := item

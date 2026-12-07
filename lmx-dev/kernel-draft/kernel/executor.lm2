@@ -25,69 +25,69 @@ Executor:
             @KernelArena: canonical Message\chunk_size\open(chunk_size)
             if: canonical = 0
                 return: 0
-            @KernelArena: parent_arena Message\canonical_chunk_size\open(canonical; chunk_size)
-            @KernelArena: arena Message\canonical_chunk_size\open(canonical; chunk_size)
+            @KernelArena: parent_arena Message\canonical_chunk_size\open(canonical chunk_size)
+            @KernelArena: arena Message\canonical_chunk_size\open(canonical chunk_size)
             if: parent_arena = 0 || arena = 0
-                canonical_parent_arena_arena\allocation(canonical; parent_arena; arena)
+                canonical_parent_arena_arena\allocation(canonical parent_arena arena)
                 return: 0
-            @lmx: parent_graph Graph\arena_parent_count\create(parent_arena; 0; 0U)
-            @lmx: parent Thread\arena_graph_limit\create(parent_arena; parent_graph; turn_limit)
+            @lmx: parent_graph Graph\arena_parent_count\create(parent_arena 0 0U)
+            @lmx: parent Thread\arena_graph_limit\create(parent_arena parent_graph turn_limit)
             if: parent = 0
-                canonical_parent_arena_arena\allocation(canonical; parent_arena; arena)
+                canonical_parent_arena_arena\allocation(canonical parent_arena arena)
                 return: 0
-            if: Thread\arena_item\scheduler_open(parent_arena; parent) != 0
-                canonical_parent_arena_arena\allocation(canonical; parent_arena; arena)
+            if: Thread\arena_item\scheduler_open(parent_arena parent) != 0
+                canonical_parent_arena_arena\allocation(canonical parent_arena arena)
                 return: 0
             if: Thread\item_to_int\enter(parent) != 0
-                canonical_parent_arena_arena\allocation(canonical; parent_arena; arena)
+                canonical_parent_arena_arena\allocation(canonical parent_arena arena)
                 return: 0
-            @lmx: thread Child\parent_source_arena_child_arena_result_graph_eternal_roots_limit\reserve(parent; parent_arena; arena; 0; parent_graph; 0; turn_limit)
+            @lmx: thread Child\parent_source_arena_child_arena_result_graph_eternal_roots_limit\reserve(parent parent_arena arena 0 parent_graph 0 turn_limit)
             Thread\item_to_int\leave(parent)
             if: thread = 0
-                canonical_parent_arena_arena\allocation(canonical; parent_arena; arena)
+                canonical_parent_arena_arena\allocation(canonical parent_arena arena)
                 return: 0
-            if: Child\parent_arena\publish(parent; parent_arena) != 0
+            if: Child\parent_arena\publish(parent parent_arena) != 0
                 if: Child\parent\drop_prepared(parent) = 0
-                    canonical_parent_arena_arena\allocation(canonical; parent_arena; 0)
+                    canonical_parent_arena_arena\allocation(canonical parent_arena 0)
                 return: 0
-            if: Thread\arena_item\scheduler_open(arena; thread) != 0
-                canonical_parent_arena_arena\allocation(canonical; parent_arena; arena)
+            if: Thread\arena_item\scheduler_open(arena thread) != 0
+                canonical_parent_arena_arena\allocation(canonical parent_arena arena)
                 return: 0
             @lmx: service Service\arena\create(arena)
-            @lmx: orphans Orphan\arena_owner\create(arena; thread)
+            @lmx: orphans Orphan\arena_owner\create(arena thread)
             if: service = 0 || orphans = 0
-                canonical_parent_arena_arena\allocation(canonical; parent_arena; arena)
+                canonical_parent_arena_arena\allocation(canonical parent_arena arena)
                 return: 0
             # the stub is registered nowhere: R0 registers itself in its own service, and every child published into R0 follows it there
-            if: Service\arena_service_target_target_arena\register(arena; service; thread; arena) != Service\status\ok
-                canonical_parent_arena_arena\allocation(canonical; parent_arena; arena)
+            if: Service\arena_service_target_target_arena\register(arena service thread arena) != Service\status\ok
+                canonical_parent_arena_arena\allocation(canonical parent_arena arena)
                 return: 0
-            @lmx: item RuntimeRecords\arena_parent_count\create_shape(arena; thread; sizeof(ExecutorFields) / sizeof(@))
+            @lmx: item RuntimeRecords\arena_parent_count\create_shape(arena, thread, sizeof(ExecutorFields) / sizeof(@))
             if: item = 0
-                canonical_parent_arena_arena\allocation(canonical; parent_arena; arena)
+                canonical_parent_arena_arena\allocation(canonical parent_arena arena)
                 return: 0
             @ExecutorFields: fields (cast: (@ExecutorFields) item\storage)
-            fields\canonical := RuntimeRecords\arena_value_to_ref_ref\make(arena; canonical)
-            fields\parent_arena := RuntimeRecords\arena_value_to_ref_ref\make(arena; parent_arena)
-            fields\parent := RuntimeRecords\arena_value_to_ref_ref\make(arena; parent)
-            fields\arena := RuntimeRecords\arena_value_to_ref_ref\make(arena; arena)
-            fields\thread := RuntimeRecords\arena_value_to_ref_ref\make(arena; thread)
-            fields\service := RuntimeRecords\arena_value_to_ref_ref\make(arena; service)
-            fields\orphans := RuntimeRecords\arena_value_to_ref_ref\make(arena; orphans)
-            fields\root_token := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
-            fields\world := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
-            fields\close_limit := RuntimeRecords\arena_value_to_ref_size_t\make(arena; close_limit)
-            fields\state := RuntimeRecords\arena_value_to_ref_int\make(arena; state\preparing)
+            fields\canonical := RuntimeRecords\arena_value_to_ref_ref\make(arena canonical)
+            fields\parent_arena := RuntimeRecords\arena_value_to_ref_ref\make(arena parent_arena)
+            fields\parent := RuntimeRecords\arena_value_to_ref_ref\make(arena parent)
+            fields\arena := RuntimeRecords\arena_value_to_ref_ref\make(arena arena)
+            fields\thread := RuntimeRecords\arena_value_to_ref_ref\make(arena thread)
+            fields\service := RuntimeRecords\arena_value_to_ref_ref\make(arena service)
+            fields\orphans := RuntimeRecords\arena_value_to_ref_ref\make(arena orphans)
+            fields\root_token := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+            fields\world := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+            fields\close_limit := RuntimeRecords\arena_value_to_ref_size_t\make(arena close_limit)
+            fields\state := RuntimeRecords\arena_value_to_ref_int\make(arena state\preparing)
             if: RuntimeRecords\item\complete(item) = 0
-                canonical_parent_arena_arena\allocation(canonical; parent_arena; arena)
+                canonical_parent_arena_arena\allocation(canonical parent_arena arena)
                 return: 0
             @lmx: schedule Thread\item_to_ref_lmx\schedule(thread)
-            if: Schedule\item_now\wait(schedule; Clock\ulong\now()) != 0
-                canonical_parent_arena_arena\allocation(canonical; parent_arena; arena)
+            if: Schedule\item_now\wait(schedule Clock\ulong\now()) != 0
+                canonical_parent_arena_arena\allocation(canonical parent_arena arena)
                 return: 0
-            @lmx: token ExecutionRoots\arena_value\retain(arena; (cast: (@byte) item))
+            @lmx: token ExecutionRoots\arena_value\retain(arena, (cast: (@byte) item))
             if: token = 0
-                canonical_parent_arena_arena\allocation(canonical; parent_arena; arena)
+                canonical_parent_arena_arena\allocation(canonical parent_arena arena)
                 return: 0
             \fields\root_token := token
             @KernelRootFields: canonical_roots (cast: (@KernelRootFields) canonical\root\storage)
@@ -114,15 +114,15 @@ Executor:
                     @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(thread)
                     if: fields != 0
                         if: \fields\parent = parent && parent != 0
-                            Thread\parent_child\remove(parent; thread)
+                            Thread\parent_child\remove(parent thread)
                         if: \fields\service != 0
-                            Service\service_target\unregister((cast: (@lmx) \fields\service); thread)
+                            Service\service_target\unregister((cast: (@lmx) \fields\service) thread)
                         if: \fields\mail != 0
-                            ThreadMail\arena_item\close(arena; thread)
+                            ThreadMail\arena_item\close(arena thread)
             if: parent != 0
                 @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(parent)
                 if: fields != 0 && \fields\mail != 0
-                    ThreadMail\arena_item\close(parent_arena; parent)
+                    ThreadMail\arena_item\close(parent_arena parent)
             Ownership\arena\release(arena)
             Ownership\arena\release(parent_arena)
             Ownership\arena\release(canonical)
@@ -140,27 +140,27 @@ Executor:
             @lmx: parent (cast: (@lmx) \fields\parent)
             @KernelArena: arena (cast: (@KernelArena) \fields\arena)
             @ThreadFields: thread_fields Thread\item_to_ref_ThreadFields\fields(thread)
-            if: Thread\item_now\poll_children(parent; now) != 0
+            if: Thread\item_now\poll_children(parent now) != 0
                 return: status\invalid
-            int: outcome Thread\item_entry_now\turn(thread; entry; now)
+            int: outcome Thread\item_entry_now\turn(thread entry now)
             if: outcome != Thread\status\ok
                 return: status\done
             @lmx: schedule Thread\item_to_ref_lmx\schedule(thread)
-            if: Schedule\item_now\tick(schedule; now) = Schedule\state\overdue
+            if: Schedule\item_now\tick(schedule now) = Schedule\state\overdue
                 return: status\done
             @size_t: world (cast: (@size_t) \fields\world)
             if: world != 0
                 size_t: stamp Memory\counter\load(world)
                 @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
                 if: stamp != 0U && slot != 0 && now - (cast: (ulong) stamp) >= \slot\limit
-                    Memory\flag_value\store(thread_fields\running; 0)
+                    Memory\flag_value\store(thread_fields\running 0)
                     return: status\done
             @lmx: manager Thread\item_to_ref_lmx\manager(thread)
-            if: Manager\item_ticks_now\round(manager; ticks; now) != 0
+            if: Manager\item_ticks_now\round(manager ticks now) != 0
                 return: status\invalid
-            if: Orphan\ledger_now\maintain((cast: (@lmx) \fields\orphans); now) != 0
+            if: Orphan\ledger_now\maintain((cast: (@lmx) \fields\orphans) now) != 0
                 return: status\invalid
-            if: Settle\item_arena_now\children(thread; arena; now) != 0
+            if: Settle\item_arena_now\children(thread arena now) != 0
                 return: status\invalid
             return: status\ok
     item_world:
@@ -181,7 +181,7 @@ Executor:
             @ExecutorFields: fields item_to_ref_ExecutorFields\fields(item)
             if: fields = 0 || \fields\state != state\opened
                 return: 1
-            return: Schedule\item_now\wait(Thread\item_to_ref_lmx\schedule((cast: (@lmx) \fields\thread)); now)
+            return: Schedule\item_now\wait(Thread\item_to_ref_lmx\schedule((cast: (@lmx) \fields\thread)) now)
     item_entry:
         @lmx: item
         @Calls\Host: entry
@@ -193,7 +193,7 @@ Executor:
             @lmx: thread (cast: (@lmx) \fields\thread)
             @ThreadFields: thread_fields Thread\item_to_ref_ThreadFields\fields(thread)
             while: Thread\item_to_int\running(thread) != 0 && Memory\flag\load(thread_fields\success) = 0
-                int: outcome item_entry_ticks_now\step(item; entry; 1U; Clock\ulong\now())
+                int: outcome item_entry_ticks_now\step(item entry 1U Clock\ulong\now())
                 if: outcome = status\done
                     return: status\ok
                 if: outcome != status\ok
@@ -224,10 +224,10 @@ Executor:
                 @KernelLinkFields: link (cast: (@KernelLinkFields) held\storage)
                 if: \link\next != 0
                     return: 1
-            @lmx: watchdog ProcessDeadline\arena_deadline\arm(arena; deadline)
+            @lmx: watchdog ProcessDeadline\arena_deadline\arm(arena deadline)
             if: watchdog = 0
                 return: 1
-            int: outcome item_deadline\finish(item; deadline)
+            int: outcome item_deadline\finish(item deadline)
             # disarm has no refusal
             ProcessDeadline\item\disarm(watchdog)
             if: outcome != 0
@@ -257,29 +257,29 @@ Executor:
             @ThreadFields: thread_fields Thread\item_to_ref_ThreadFields\fields(thread)
             @ThreadFields: parent_fields Thread\item_to_ref_ThreadFields\fields(parent)
             # checks, nothing changes: R0 is registered in its own service and is a child of the stub, and both mailboxes can close
-            if: Service\service_address_to_ref_lmx\find(service; thread) = 0 || Thread\parent_child\contains(parent; thread) = 0
+            if: Service\service_address_to_ref_lmx\find(service thread) = 0 || Thread\parent_child\contains(parent thread) = 0
                 return: 1
-            if: \parent_fields\mail != 0 && ThreadMail\arena_item\closable(parent_arena; parent) != 0
+            if: \parent_fields\mail != 0 && ThreadMail\arena_item\closable(parent_arena parent) != 0
                 return: 1
-            if: \thread_fields\mail != 0 && ThreadMail\arena_item\closable(arena; thread) != 0
+            if: \thread_fields\mail != 0 && ThreadMail\arena_item\closable(arena thread) != 0
                 return: 1
             # changes: the orphan marks end and R0 stops, then the refusable per-child pass (resumable, R8)
             if: Orphan\ledger_to_int\release((cast: (@lmx) \fields\orphans)) != 0
                 return: 1
-            Memory\flag_value\store(thread_fields\running; 0)
-            if: Settle\item_arena_deadline\one_level(thread; arena; deadline) != 0
+            Memory\flag_value\store(thread_fields\running 0)
+            if: Settle\item_arena_deadline\one_level(thread arena deadline) != 0
                 return: 1
             # the mailbox closes are checked above: only the forms without checks run here, and a mailbox that is already closed
             # (mail = 0) is not closed again
             if: \parent_fields\mail != 0
-                ThreadMail\arena_item\shut(parent_arena; parent)
+                ThreadMail\arena_item\shut(parent_arena parent)
             if: \thread_fields\mail != 0
-                ThreadMail\arena_item\shut(arena; thread)
-            Service\service_target\unregister(service; thread)
-            Thread\parent_child\remove(parent; thread)
+                ThreadMail\arena_item\shut(arena thread)
+            Service\service_target\unregister(service thread)
+            Thread\parent_child\remove(parent thread)
             Service\service_to_int\release(service)
             @lmx: token (cast: (@lmx) \fields\root_token)
             if: token != 0
-                ExecutionRoots\arena_token\release(arena; token)
+                ExecutionRoots\arena_token\release(arena token)
             \fields\root_token := 0
             return: 0

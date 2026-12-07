@@ -22,11 +22,11 @@ ThreadMail:
                 return: Post\status\invalid
             @lmx: box (cast: (@lmx) \fields\mail)
             if: queue = Post\lane\inbox
-                return: Post\arena_box_target_donor\accept(arena; box; target; donor)
+                return: Post\arena_box_target_donor\accept(arena box target donor)
             if: queue = Post\lane\outbox
                 if: donor != 0 && donor != arena
                     return: Post\status\refused
-                return: Post\arena_box_target\stage(arena; box; target)
+                return: Post\arena_box_target\stage(arena box target)
             return: Post\status\invalid
     item_queue_to_ref_lmx:
         @lmx: item
@@ -41,7 +41,7 @@ ThreadMail:
             if: queue = Post\lane\inbox
                 if: arena = 0
                     return: 0
-                return: Post\arena_box_to_ref_lmx\take_receive(arena; box)
+                return: Post\arena_box_to_ref_lmx\take_receive(arena box)
             if: queue = Post\lane\outbox
                 return: Post\box_to_ref_lmx\outbox(box)
             return: 0
@@ -53,7 +53,7 @@ ThreadMail:
             @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(item)
             if: fields = 0 || \fields\mail = 0
                 return: 0U
-            return: Post\box_queue_to_size_t\call((cast: (@lmx) \fields\mail); queue)
+            return: Post\box_queue_to_size_t\call((cast: (@lmx) \fields\mail) queue)
     arena_item:
         @KernelArena: arena
         @lmx: item
@@ -63,13 +63,13 @@ ThreadMail:
             if: fields = 0 || \fields\mail = 0
                 return: Post\status\invalid
             @lmx: box (cast: (@lmx) \fields\mail)
-            if: Post\arena_box_to_int\closable(arena; box) != Post\status\ok
+            if: Post\arena_box_to_int\closable(arena box) != Post\status\ok
                 return: Post\status\invalid
             return: Post\status\ok
         shut:
             @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(item)
             @lmx: box (cast: (@lmx) \fields\mail)
-            Post\arena_box_to_int\shut(arena; box)
+            Post\arena_box_to_int\shut(arena box)
             \fields\mail := 0
             return: Post\status\ok
         close:
@@ -81,7 +81,7 @@ ThreadMail:
         @lmx: item
         return: @lmx
         take:
-            @lmx: letter item_queue_to_ref_lmx\take(item; Post\lane\inbox)
+            @lmx: letter item_queue_to_ref_lmx\take(item Post\lane\inbox)
             @MessageFields: fields Message\item_to_ref_MessageFields\fields(letter)
             if: fields = 0
                 return: 0
@@ -109,7 +109,7 @@ ThreadMail:
             if: fields = 0 || \fields\mail = 0
                 return: Post\status\ok
             @lmx: box (cast: (@lmx) \fields\mail)
-            @lmx: cursor Post\arena_box_to_ref_lmx\open(arena; box)
+            @lmx: cursor Post\arena_box_to_ref_lmx\open(arena box)
             if: cursor = 0
                 return: Post\status\full
             while: 1
@@ -123,15 +123,15 @@ ThreadMail:
                     @lmx: description Records\value\type_of((cast: (@byte) graph))
                     @KernelTypeFields: type (cast: (@KernelTypeFields) description\storage)
                     if: type\family = Types\arena_to_ref_lmx\structure(arena)
-                        @lmx: value (cast: (@lmx) Records\owner_index_to_ref\read(graph; payload\position))
+                        @lmx: value (cast: (@lmx) Records\owner_index_to_ref\read(graph payload\position))
                         if: value != 0
                             int: answer decision\no
-                            int: status admit(arena; value; model; @answer)
+                            int: status admit(arena value model @answer)
                             if: status != 0
                                 Post\cursor_to_int\close(cursor)
                                 return: status
                             if: answer != decision\no
-                                target := Post\arena_cursor\take(arena; cursor)
+                                target := Post\arena_cursor\take(arena cursor)
                                 Post\cursor_to_int\close(cursor)
                                 if: target = 0
                                     return: Post\status\invalid

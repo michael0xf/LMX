@@ -11,7 +11,7 @@ Tables:
             if: arena = 0 || arena\root = 0 || key = 0
                 return: 1
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
-            @lmx: row Tables\head_key\find(roots\native; key)
+            @lmx: row Tables\head_key\find(roots\native key)
             if: row = 0
                 return: 0
             @KernelAssociationFields: association (cast: (@KernelAssociationFields) row\storage)
@@ -41,7 +41,7 @@ Tables:
             @@: head
             return: @lmx
             lookup:
-                @lmx: row Tables\head_key\find(head; key)
+                @lmx: row Tables\head_key\find(head key)
                 if: row = 0
                     return: 0
                 @KernelAssociationFields: fields (cast: (@KernelAssociationFields) row\storage)
@@ -67,19 +67,19 @@ Tables:
             install:
                 if: key = 0 || value = 0 || head = 0
                     return: 1
-                @lmx: row Tables\head_key\find(head; key)
+                @lmx: row Tables\head_key\find(head key)
                 if: row != 0
                     @KernelAssociationFields: fields (cast: (@KernelAssociationFields) row\storage)
                     fields\value := value
                     return: 0
-                row := Records\arena_description_parent_count\create(arena; Types\arena_to_ref_lmx\structure(arena); arena\root; sizeof(KernelAssociationFields) / sizeof(@))
+                row := Records\arena_description_parent_count\create(arena, Types\arena_to_ref_lmx\structure(arena), arena\root, sizeof(KernelAssociationFields) / sizeof(@))
                 if: row = 0
                     return: 1
                 @KernelAssociationFields: fields (cast: (@KernelAssociationFields) row\storage)
                 @: previous \head
-                fields\key := (cast: (@@) Records\arena_description_source\write(arena; Types\arena_to_ref_lmx\pointer(arena); @key))
+                fields\key := (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @key))
                 fields\value := value
-                fields\next := (cast: (@@) Records\arena_description_source\write(arena; Types\arena_to_ref_lmx\pointer(arena); @previous))
+                fields\next := (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @previous))
                 if: fields\key = 0 || fields\next = 0
                     return: 1
                 \head := row

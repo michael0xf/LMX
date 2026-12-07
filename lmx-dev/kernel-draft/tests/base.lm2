@@ -18,11 +18,11 @@ DraftChecks:
             return: 7
         @lmx: int_type Types\arena_to_ref_lmx\integer(arena)
         int: expected 81
-        @int: value (cast: (@int) Records\arena_description_source\write(arena; int_type; @expected))
+        @int: value (cast: (@int) Records\arena_description_source\write(arena int_type @expected))
         if: value = 0 || \value != 81 || Records\value\type_of((cast: (@byte) value)) != int_type
             return: 3
-        @lmx: a Names\arena_bytes_count\intern(arena; "alpha"; 5U)
-        @lmx: b Names\arena_bytes_count\intern(arena; "alpha"; 5U)
+        @lmx: a Names\arena_bytes_count\intern(arena "alpha" 5U)
+        @lmx: b Names\arena_bytes_count\intern(arena "alpha" 5U)
         if: a = 0 || a != b || a\length != 5U || a\parent != arena\root
             return: 4
         Platform\text\line("kernel base: PASS")

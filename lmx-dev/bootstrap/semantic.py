@@ -32,7 +32,8 @@ from typing import Callable
 from arrays import extent_count, string_length
 from ctables import C_CONSTANTS, CHAR, FOREIGN_MEMBERS, INT, SIZE, VOID
 from layout import Undecided, literal_size, member_offset, size_align
-from model import Field, Program, Scope, Type, c_member_base, match_actuals, method_parameters, pointer_signature
+from model import (Field, Program, Scope, Type, c_member_base, match_actuals, method_parameters, pointer_signature,
+                   unqualified)
 from numeric import (NumericABI, StaticError, arithmetic_type, literal_type, static_binary, static_convert,
                      static_unary)
 from syntax import (ASSIGNMENT_OPERATORS, BootstrapError, Expr, Token, bare, destination_root, expr_path,
@@ -82,9 +83,9 @@ class Callee:
         return list(self.scope.fields.values()) if self.kind == "reference" else []
 
     def result(self) -> Type:
-        """The declared result of a method or a reference."""
+        """The TYPE of the value a call of the method or reference gives: its declared result, unqualified."""
         declared = self.scope.parent.result if self.kind == "method" else self.scope.result
-        return declared or VOID
+        return unqualified(declared) or VOID
 
 
 @dataclass(frozen=True)
@@ -108,6 +109,7 @@ class Result:
     # a method or reference call: the one pairing (index or None, node, token); None when the pairing failed
     actuals: tuple | None = ()
     measure: Measure | None = None         # an operator: what it measures
+    const: bool = False                    # the destination is a const place, which is not written
 
 
 UNKNOWN = Result()
@@ -115,6 +117,11 @@ UNKNOWN = Result()
 
 def refused(message: str, token: Token | None) -> Result:
     return Result(refusal=BootstrapError(message, token))
+
+
+def place_of(type_: Type, place: bool = True, scope: Scope | None = None) -> Result:
+    """The analysis of a node naming a place of TYPE `type_`: a const qualifier is the place's, not its value's."""
+    return Result(unqualified(type_), place=place, scope=scope, const=type_.const)
 
 
 def condition_refusal(type_: Type) -> str | None:
@@ -214,6 +221,7 @@ class Operator:
     admit: Callable        # (env, operator, node, *results) -> (TYPE | None, message | None)
     place: bool = False
     static: Callable | None = None   # (abi, node, *statics) -> Static
+    writes: bool = False             # it writes its PLACE side
 
 
 def _known(*results: Result) -> bool:
@@ -275,7 +283,7 @@ def _compound(base: str) -> Operator:
     def admit(env, operator, node, left, right):
         _, message = BINARY[base].admit(env, base, node, left, right)
         return left.type, message
-    return Operator((PLACE, VALUE), admit, place=True)
+    return Operator((PLACE, VALUE), admit, place=True, writes=True)
 
 
 BINARY: dict[str, Operator] = {
@@ -286,15 +294,18 @@ BINARY: dict[str, Operator] = {
     **{name: Operator((VALUE, VALUE), _comparison, static=_static_binary) for name in COMPARISONS},
     **{name: Operator((VALUE, VALUE), _arithmetic, static=_static_binary)
        for name in ("*", "/", "%", "&", "|", "^", "<<", ">>")},
-    ":=": Operator((PLACE, VALUE), _assignment, place=True),
+    ":=": Operator((PLACE, VALUE), _assignment, place=True, writes=True),
 }
 BINARY.update({name: _compound(name[:-1]) for name in ASSIGNMENT_OPERATORS if name != ":="})
 ASSIGNMENTS = ASSIGNMENT_OPERATORS
 
 
 def _address(env, operator, node, side):
-    pointer = Type("pointer", "", side.type)
-    if side.scope is not None or side.type.kind in ("record", "array") or side.place:
+    # the address of a const cell keeps the qualifier on its target; @ of a Structure or an Array denotes that object,
+    # not the binding, so it carries none
+    structural = side.type.kind in ("record", "array")
+    pointer = Type("pointer", "", side.type if structural else replace(side.type, const=side.const))
+    if side.scope is not None or structural or side.place:
         return pointer, None
     return pointer, "address requires an addressable place"
 
@@ -327,8 +338,8 @@ def _negation(env, operator, node, side):
 UNARY: dict[str, Operator] = {
     "@": Operator((PLACE,), _address),
     "\\": Operator((VALUE,), _dereference, place=True),
-    "++": Operator((PLACE,), _update),
-    "--": Operator((PLACE,), _update),
+    "++": Operator((PLACE,), _update, writes=True),
+    "--": Operator((PLACE,), _update, writes=True),
     "+": Operator((VALUE,), _numeric, static=_static_unary),
     "-": Operator((VALUE,), _numeric, static=_static_unary),
     "~": Operator((VALUE,), _numeric, static=_static_unary),
@@ -336,7 +347,10 @@ UNARY: dict[str, Operator] = {
 }
 
 
-def _side_refusal(role: str, node: Expr, side: Result) -> BootstrapError | None:
+CONST_WRITE = "a const place is not written"
+
+
+def _side_refusal(operator: Operator, role: str, node: Expr, side: Result) -> BootstrapError | None:
     """A side's own refusal, else what its role requires of it."""
     if side.refusal is not None or side.type is None:
         return side.refusal
@@ -344,6 +358,8 @@ def _side_refusal(role: str, node: Expr, side: Result) -> BootstrapError | None:
         # `@` and the updates name their requirement in their admission
         if node.kind == "binary" and not side.place:
             return BootstrapError("assignment requires a writable place", node.token)
+        if operator.writes and side.const:
+            return BootstrapError(CONST_WRITE, node.token)
         return None
     if side.type.kind == "void":
         return BootstrapError("a procedure has no value", node.token)
@@ -356,7 +372,7 @@ def _side_refusal(role: str, node: Expr, side: Result) -> BootstrapError | None:
 def _apply(env, operator: Operator, node: Expr, sides: list[Result]) -> Result:
     refusal = None
     for role, side in zip(operator.sides, sides):
-        refusal = _side_refusal(role, node, side)
+        refusal = _side_refusal(operator, role, node, side)
         if refusal is not None:
             break
     type_ = message = None
@@ -365,6 +381,8 @@ def _apply(env, operator: Operator, node: Expr, sides: list[Result]) -> Result:
         type_, message = operator.admit(env, node.value, node, *sides)
     if refusal is None and message is not None:
         refusal = BootstrapError(message, node.token)
+    if operator.place and isinstance(type_, Type):
+        return replace(place_of(type_), refusal=refusal)
     return Result(type_, place=operator.place, refusal=refusal)
 
 
@@ -419,6 +437,7 @@ def _cast(env, node):
     refusal = inner.refusal
     if refusal is None and inner.type is not None and inner.type.kind == "void":
         refusal = BootstrapError("a procedure has no value", node.token)
+    target = unqualified(target)
     return Result(target, refusal=refusal, static=_static_cast(env.abi, inner.static, target))
 
 
@@ -453,10 +472,10 @@ def _index(env, node):
                 return refused("coordinate indexing requires every Array axis; one index is the flat form", node.token)
             if sum(n is None for n in array.extent) > 1 or (None in array.extent and 0 in array.extent):
                 return refused("Array coordinates need dimensions derivable from written TYPE and length", node.token)
-        return Result(array.target, place=True)
+        return place_of(array.target)
     if base.type.kind != "pointer" or not isinstance(base.type.target, Type) or base.type.target.kind == "void":
         return refused("index requires an Array or typed pointer", node.token)
-    return Result(base.type.target, place=True)
+    return place_of(base.type.target)
 
 
 def _unary(env, node):
@@ -726,7 +745,7 @@ class Receiving:
         field = self.places.get(node.value)
         if field is None:
             return refused(f"unknown named argument {node.value!r}", node.token)
-        return Result(field.type, place=True)
+        return place_of(field.type)
 
     def path(self, node, base):
         return self.base.path(node, base)

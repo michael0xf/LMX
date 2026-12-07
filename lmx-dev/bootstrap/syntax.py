@@ -57,6 +57,12 @@ class Statement:
     leading_comments: list[str] = field(default_factory=list)
     level: int = 0
     block: int = 0
+    # const: (model.expand_const): the analysis reads the declarations a written const: qualifies in its place, while the
+    # clean graph keeps what is written
+    const: bool = False                                  # a declaration qualified by a written const:
+    qualified: list["Statement"] | None = None           # a written const:, the declarations it qualifies
+    written_children: list["Statement"] | None = None    # the written body, where children is the analysed one
+    ordinal: int | None = None                           # the written position in the list, where analysed ones differ
 
 
 @dataclass

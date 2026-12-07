@@ -7,7 +7,7 @@ declarations. Neither DATA nor CODE requires a word on a multilevel dedent.
 
 from __future__ import annotations
 
-from semantic import Result, UNKNOWN, analyse
+from semantic import Result, UNKNOWN, analyse, place_of
 from syntax import BootstrapError, Statement, application, bare, destination_root, head_colon
 
 
@@ -23,7 +23,7 @@ def end_frame(stmt: Statement) -> bool:
 def _result_of(target) -> Result:
     from model import Field, Scope, Type
     if isinstance(target, Field):
-        return Result(target.type, place=True)
+        return place_of(target.type)
     if isinstance(target, Scope):
         return Result(Type("record", target.name, target), scope=target)
     return UNKNOWN

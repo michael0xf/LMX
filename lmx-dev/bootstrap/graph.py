@@ -61,6 +61,16 @@ def _head_items(tokens: list[Token]) -> list[_Item]:
     return result
 
 
+def written_body(stmt: Statement) -> list[Statement]:
+    """The body as written: const: gives the analysis its declarations in the body's place (model.expand_const)."""
+    return stmt.children if stmt.written_children is None else stmt.written_children
+
+
+def written_arguments(stmt: Statement) -> list[Statement] | None:
+    """The arguments of a one-line const: or const(...): they are projected as the statements of its block form are."""
+    return stmt.qualified if stmt.qualified is not None and not stmt.children else None
+
+
 def _items(tokens: list[Token]) -> list[_Item]:
     segments = split_top_level(tokens)
     if len(segments) > 1:
@@ -147,7 +157,7 @@ class GraphEmitter:
             def collect(nodes: list[Statement]) -> None:
                 for node in nodes:
                     statements.append(node)
-                    collect(node.children)
+                    collect(written_body(node))
 
             collect(self.program.source_statements[filename])
             statements.sort(key=lambda node: (node.line, node.column))
@@ -329,8 +339,17 @@ class GraphEmitter:
         field = self.program.fields_by_node.get(id(stmt))
         if field is not None and self.terminal(field, target, parent):
             return
+        arguments = written_arguments(stmt)
+        if arguments is not None:
+            wrapper = self.structure(target, parent, 2, 'Frame')
+            self.item(_Item('Head', children=[_Item('atom', stmt.tokens[0])]), f'{wrapper}->storage[0]', wrapper)
+            block = self.structure(f'{wrapper}->storage[1]', wrapper, len(arguments), 'Body')
+            for index, argument in enumerate(arguments):
+                self.statement(argument, f'{block}->storage[{index}]', block)
+            return
         fields = _items(stmt.tokens)
-        if stmt.children:
+        children = written_body(stmt)
+        if children:
             if len(fields) != 1 or fields[0].kind != 'Frame':
                 raise BootstrapError('vertical source fields need a Frame in this bootstrap slice', stmt.tokens[0])
             frame = fields[0]
@@ -341,10 +360,10 @@ class GraphEmitter:
                 contents = self.structure(f'{wrapper}->storage[1]', wrapper, len(body.children) + 1, 'Body')
                 for index, item in enumerate(body.children):
                     self.item(item, f'{contents}->storage[{index}]', contents)
-                block = self.structure(f'{contents}->storage[{len(body.children)}]', contents, len(stmt.children))
+                block = self.structure(f'{contents}->storage[{len(body.children)}]', contents, len(children))
             else:
-                block = self.structure(f'{wrapper}->storage[1]', wrapper, len(stmt.children), 'Body')
-            for index, child in enumerate(stmt.children):
+                block = self.structure(f'{wrapper}->storage[1]', wrapper, len(children), 'Body')
+            for index, child in enumerate(children):
                 self.statement(child, f'{block}->storage[{index}]', block)
         elif len(fields) == 1:
             self.item(fields[0], target, parent)
@@ -359,7 +378,7 @@ class GraphEmitter:
             name = f'lm_fill_scope_{index}'
             functions.append(name)
             self.line(f'Lmx *scope = {self.backend.scope_ref(scope)};')
-            for ordinal, statement in enumerate(scope.node.children):
+            for ordinal, statement in enumerate(written_body(scope.node)):
                 if id(statement) not in self.program.by_node:
                     self.statement(statement, f'scope->storage[{ordinal}]', 'scope')
             output.append(f'static void {name}(LmContext *e) {{\n' + '\n'.join(self.lines) + '\n}')
@@ -370,7 +389,7 @@ class GraphEmitter:
             parent = self.backend.scope_walk(scope.parent) if scope.parent else 'e->root'
             index = scope.index if scope.parent else self.backend.root_indices[id(scope)]
             target = f'{parent}->storage[{index}]'
-            self.line(f'{target} = lm_structure(e, e->structure_type, {parent}, {len(scope.node.children)});')
+            self.line(f'{target} = lm_structure(e, e->structure_type, {parent}, {len(written_body(scope.node))});')
             self.name(target, scope.name)
         self.line('lm_owners_init(e);')
         self.line('lm_prepare_requirements(e);')

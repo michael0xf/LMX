@@ -12,12 +12,12 @@ import json
 import re
 
 from model import (Type, Scope, Field, Signature, Program, analyze, declaration,
-                   member_owner, method_parameters, parse_type, pointer_signature, resolve)
+                   member_owner, method_parameters, parse_type, pointer_signature, resolve, unqualified)
 from syntax import BootstrapError, Expr, Statement, Token, bare, destination_root, expr_path, literal_value
 from runtime import PRELUDE
 from numeric import NumericABI, guard_c
 from semantic import (ASSIGNMENTS, COMPARISONS, LOGICAL, Callee, Measure, Result, analyse, analyse_elements,
-                      c_member, condition_refusal, converted, door_callee, refused, require_storage_type)
+                      c_member, condition_refusal, converted, door_callee, place_of, refused, require_storage_type)
 from ctables import (C_ATOMIC, C_CONSTANTS, C_RETURNS, CALLBACK_TYPES, CHAR, DOUBLE, FOREIGN_TYPES, INT, SIZE,
                      STRUCT_TAGS, STRUCTURE_REFERENCE, VOID)
 from arrays import extent_count, initializer_elements, string_length, validate_count
@@ -70,6 +70,11 @@ def record_scope(typ: Type) -> Scope | None:
     if typ.kind == "pointer" and isinstance(typ.target, Type):
         return record_scope(typ.target)
     return None
+
+
+# the written const record stays in the clean graph, so D\x does not select a declaration under const:
+CONST_FIELD_PATH = ("a const declaration is reached through its const record (D\\const\\x), "
+                    "which is outside the bootstrap subset")
 
 
 @dataclass(frozen=True)
@@ -227,6 +232,8 @@ class Backend:
     def require_record_model(self, scope: Scope, token: Token):
         if scope in self.record_models:
             return
+        if any(field.type.const for field in scope.fields.values()):
+            raise BootstrapError("const record fields are outside the bootstrap subset", token)
         if scope.is_method or scope.children or scope.signatures or scope.result is not None or len(scope.statements) != len(scope.fields):
             raise BootstrapError("bootstrap record instances require a plain field model; methods and nested named groups are outside this construction slice", token)
         self.record_models.append(scope)
@@ -263,6 +270,8 @@ class Backend:
         raise ValueError(f"unknown TYPE kind {typ.kind}")
 
     def type_name(self, typ: Type) -> str:
+        if typ.const:
+            return "const " + self.type_name(unqualified(typ))
         if typ.kind == "pointer":
             return "@" + (self.type_name(typ.target) if isinstance(typ.target, Type) else "")
         if typ.kind == "array":
@@ -302,7 +311,16 @@ class Backend:
         lines.append("}")
         return "\n".join(lines)
 
+    def requirement_ref(self, typ: Type) -> str:
+        """The TYPE description a requirement names: a const one is a distinct description over that of its value."""
+        value = self.type_ref(typ)
+        if not typ.const or typ.kind == "void":
+            return value
+        return self.static_type(f"lm_type_target(e, \"const\", {self.sizeof_type(typ)}, {self.alignof_type(typ)}, {value})")
+
     def type_ref(self, typ: Type) -> str:
+        """The TYPE description of a value of TYPE `typ`; a written qualifier belongs to a place (requirement_ref)."""
+        typ = unqualified(typ)
         spelling = self.type_name(typ)
         if typ.kind == "void":
             return self.static_type(f"lm_type(e, {quote(spelling)}, 0, 1)")
@@ -337,11 +355,11 @@ class Backend:
                 fields.sort(key=lambda field: field.name.encode("utf-8"))
             lines.extend(["    {", f"        Lmx *description = (Lmx *)e->requirements->storage[{index}];"])
             for position, field in enumerate(fields):
-                lines.append(f"        description->storage[{position}] = (void *){self.type_ref(field.type)};")
+                lines.append(f"        description->storage[{position}] = (void *){self.requirement_ref(field.type)};")
                 if kind == "record":
                     lines.append(f"        lm_name_at(e, &description->storage[{position}], {self.static_name(field.name)});")
             if kind == "signature":
-                lines.append(f"        description->storage[{len(fields)}] = (void *){self.type_ref(scope.result or VOID)};")
+                lines.append(f"        description->storage[{len(fields)}] = (void *){self.requirement_ref(scope.result or VOID)};")
                 lines.append(f"        lm_name_at(e, &description->storage[{len(fields)}], {self.static_name('return')});")
             lines.append("    }")
         lines.append("}")
@@ -462,13 +480,16 @@ class Backend:
         raise BootstrapError("call target has no supported method signature", expr.token)
 
     def compatible(self, expected: Type, actual: Value, token: Token | None):
-        if expected == actual.type:
+        # a value carries no qualifier; a pointer's target keeps one, so the address of a const cell is not supplied
+        # to a pointer that would write it
+        expected, got = unqualified(expected), unqualified(actual.type)
+        if expected == got:
             return
-        if expected.kind == "scalar" and actual.type.kind == "scalar":
+        if expected.kind == "scalar" and got.kind == "scalar":
             return
         if expected.kind == "pointer":
             signature = pointer_signature(expected)
-            actual_signature = pointer_signature(actual.type)
+            actual_signature = pointer_signature(got)
             if signature is not None and actual_signature is not None:
                 if ([f.type for f in signature.fields.values()] == [f.type for f in actual_signature.fields.values()]
                         and (signature.result or VOID) == (actual_signature.result or VOID)):
@@ -476,24 +497,24 @@ class Backend:
             if signature is not None and actual.scope is not None and actual.scope.is_method:
                 if [f.type for f in signature.fields.values()] == [f.type for f in actual.scope.parent.fields.values()] and (signature.result or VOID) == self.method_result(actual.scope):
                     return
-            if actual.type.kind == "pointer":
-                if (expected.target is None or actual.type.target is None
+            if got.kind == "pointer":
+                if (expected.target is None or got.target is None
                         or isinstance(expected.target, Type) and expected.target.kind == "void"
-                        or isinstance(actual.type.target, Type) and actual.type.target.kind == "void"
-                        or expected.target == actual.type.target
-                        or record_scope(expected) is not None and record_scope(expected) is record_scope(actual.type)):
+                        or isinstance(got.target, Type) and got.target.kind == "void"
+                        or expected.target == got.target
+                        or record_scope(expected) is not None and record_scope(expected) is record_scope(got)):
                     return
-            if actual.type.kind == "record" and record_scope(expected) is record_scope(actual.type):
+            if got.kind == "record" and record_scope(expected) is record_scope(got):
                 return
-            if actual.type.kind == "scalar" and actual.type.name not in ("float", "double", "ldouble"):
+            if got.kind == "scalar" and got.name not in ("float", "double", "ldouble"):
                 # Native L2 numeric addresses have the ordinary address interpretation.
                 return
-        if expected.kind == "array" and actual.type.kind == "array" and expected.target == actual.type.target:
-            if len(expected.extent) == len(actual.type.extent) and all(a is None or a == b for a, b in zip(expected.extent, actual.type.extent)):
+        if expected.kind == "array" and got.kind == "array" and expected.target == got.target:
+            if len(expected.extent) == len(got.extent) and all(a is None or a == b for a, b in zip(expected.extent, got.extent)):
                 return
-        if expected.kind == "record" and actual.type.kind == "record" and expected.target is actual.type.target:
+        if expected.kind == "record" and got.kind == "record" and expected.target is got.target:
             return
-        raise BootstrapError(f"cannot supply {self.type_name(actual.type)} to {self.type_name(expected)}", token)
+        raise BootstrapError(f"cannot supply {self.type_name(got)} to {self.type_name(expected)}", token)
 
     def convert(self, expected: Type, actual: Value, token: Token | None) -> str:
         self.compatible(expected, actual, token)
@@ -951,7 +972,7 @@ class Typing:
             return Result(typ)
         local = self.locals.get(expr.value)
         if local is not None:
-            return Result(local.type, place=local.place is not None, scope=local.scope)
+            return place_of(local.type, place=local.place is not None, scope=local.scope)
         if expr.value == "node":
             return structure(self.scope.parent if self.scope.is_method else self.scope)
         try:
@@ -959,7 +980,7 @@ class Typing:
         except BootstrapError as error:
             return Result(refusal=error)
         if isinstance(target, Field):
-            return Result(target.type, place=True)
+            return place_of(target.type)
         if isinstance(target, Scope):
             return structure(target)
         return refused("a signature is a TYPE, not an ordinary runtime value", expr.token)
@@ -989,6 +1010,8 @@ class Typing:
                 return structure(target)
             if not isinstance(target, Field):
                 return refused("path does not select a runtime value", expr.token)
+            if target.type.const:
+                return refused(CONST_FIELD_PATH, expr.token)
             if not self.b.terminal(target) or target.init is None:
                 return refused("graph access requires a ready terminal value; an uninitialized or computed declaration has no such place", target.node.tokens[0])
             return Result(target.type, place=True)
@@ -1000,6 +1023,8 @@ class Typing:
         field = record.fields.get(member)
         if field is None:
             return refused(f"record has no field {member!r}", expr.token)
+        if field.type.const:
+            return refused(CONST_FIELD_PATH, expr.token)
         if field.init is None and field.type.kind not in ("record", "array"):
             return refused("record field has no graph payload", expr.token)
         return Result(field.type, place=field.type.kind not in ("record", "array"))

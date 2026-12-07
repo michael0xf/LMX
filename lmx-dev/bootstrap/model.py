@@ -6,11 +6,11 @@ initializer, call an LMX method, or expand a source receiver into another graph.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 import re
 from typing import TYPE_CHECKING, Any
 
-from syntax import (BootstrapError, Expr, Statement, Token, bare, head_colon, is_assignment, parse_expression,
+from syntax import (BootstrapError, Expr, Statement, Token, bare, closing, head_colon, is_assignment, parse_expression,
                     parse_source, split_top_level)
 
 if TYPE_CHECKING:
@@ -23,6 +23,13 @@ class Type:
     name: str = ""
     target: Type | Scope | None = None
     extent: tuple[int | None, ...] = ()
+    # written const: (semantics 10): the requirement of a place that is not written; a value never carries it
+    const: bool = False
+
+
+def unqualified(type_: Type | None) -> Type | None:
+    """The TYPE of the value a place of TYPE `type_` holds."""
+    return replace(type_, const=False) if type_ is not None and type_.const else type_
 
 
 @dataclass(eq=False)
@@ -360,6 +367,9 @@ def parse_type(tokens: list[Token], scope: Scope, program: Program | None = None
     program = program or scope.program
     if not tokens:
         raise BootstrapError("empty TYPE", _token(scope))
+    if len(tokens) > 1 and tokens[0].text == "const" and tokens[1].text == ":":
+        # the written qualifier of a whole TYPE, as in a method's return: or a cast
+        return replace(parse_type(tokens[2:], scope, program), const=True)
     deferred: list[SizeError] = []
 
     def size(part: list[Token], what: str) -> int:
@@ -541,9 +551,9 @@ def _collect(stmt: Statement, parent: Scope | None, index: int, program: Program
         # DATA declaration checks follow role discovery. Identically headed
         # Frames can be repeated ordinary calls in an enclosing CODE context.
         parent.children.setdefault(name, scope)
-    for ordinal, child in enumerate(stmt.children):
+    for child in stmt.children:
         if _structure_name(child) is not None:
-            _collect(child, scope, ordinal, program)
+            _collect(child, scope, child.ordinal, program)
     return scope
 
 
@@ -559,6 +569,10 @@ def declaration(stmt: Statement, scope: Scope, program: Program | None = None,
     if _structure_name(stmt) is not None:
         return None
     type_ = parse_type(stmt.tokens[:colon], scope, program)
+    if stmt.const:
+        if foreign:
+            raise BootstrapError("a C layout field is not const-qualified in this bootstrap slice", stmt.tokens[0])
+        type_ = replace(type_, const=True)
     tail = stmt.tokens[colon + 1:]
     if not tail:
         raise BootstrapError("a typed declaration needs a name", stmt.tokens[colon])
@@ -582,7 +596,7 @@ def _prepare_c_tls(program: Program, root: Scope) -> None:
         raise BootstrapError("sys\\c\\tls: takes one tls group of scalar or native pointer fields", root.node.tokens[0])
     for index, stmt in enumerate(root.statements):
         item = declaration(stmt, root, program, index)
-        if item is None or item.type.kind not in ("scalar", "pointer"):
+        if item is None or item.type.kind not in ("scalar", "pointer") or item.type.const:
             raise BootstrapError("a C TLS field needs a scalar or native pointer TYPE", stmt.tokens[0])
         if (item.type.kind == "pointer" and isinstance(item.type.target, Type)
                 and item.type.target.kind not in ("void", "scalar", "c", "pointer")):
@@ -810,6 +824,98 @@ def select_os(statements: list[Statement], target_os: str | None, source: str) -
     return selected
 
 
+ANONYMOUS_CONST = ("const: (...) qualifies one anonymous Structure, which is outside the bootstrap subset; "
+                   "write const: or const(...) with the declarations")
+
+
+def _const_segments(stmt: Statement, region: list[Token]) -> list[Statement]:
+    """The arguments written after const: on its line: `;` closes a short form and the next one is const's again."""
+    segments = split_top_level(region, {";"})
+    if segments and not segments[-1]:
+        segments.pop()     # one trailing separator
+    if not segments or any(not segment for segment in segments):
+        raise BootstrapError("const: needs a declaration at each position", stmt.tokens[0])
+    return [Statement(segment, [], stmt.source, segment[0].line, segment[0].column, stmt.raw, level=stmt.level,
+                      block=stmt.block) for segment in segments]
+
+
+def _const_arguments(stmt: Statement) -> list[Statement] | None:
+    """The written arguments of a const: statement; None where stmt is not one.
+
+    Semantics 10: the modifier takes each argument in turn. const: D; E, const(D; E) and a block of declarations under
+    const: give two arguments, while const: (D; E) gives one anonymous Structure.
+    """
+    texts = [token.text for token in stmt.tokens[:2]]
+    if len(texts) < 2 or texts[0] != "const" or texts[1] not in (":", "("):
+        return None
+    if texts[1] == "(":
+        end = closing(stmt.tokens, 1)
+        if end != len(stmt.tokens) - 1 or stmt.children:
+            raise BootstrapError("const(...) is a whole statement of declarations", stmt.tokens[0])
+        return _const_segments(stmt, stmt.tokens[2:end])
+    region = stmt.tokens[2:]
+    if not region:
+        if not stmt.children:
+            raise BootstrapError("const: needs a declaration", stmt.tokens[0])
+        return stmt.children
+    if stmt.children:
+        raise BootstrapError("a nested declaration body is outside the bootstrap subset", stmt.tokens[0])
+    if region[0].text == "(" and closing(region, 0) == len(region) - 1:
+        raise BootstrapError(ANONYMOUS_CONST, region[0])
+    return _const_segments(stmt, region)
+
+
+def _qualify(stmt: Statement) -> list[Statement] | None:
+    """The declarations a const: statement qualifies, marked, through a nested const:; None where it is not one."""
+    arguments = _const_arguments(stmt)
+    if arguments is None:
+        return None
+    stmt.qualified = arguments
+    declarations: list[Statement] = []
+    for argument in arguments:
+        nested = _qualify(argument)
+        if nested is not None:
+            declarations.extend(nested)
+            continue
+        first = argument.tokens[0]
+        if first.text == "(" and closing(argument.tokens, 0) == len(argument.tokens) - 1:
+            raise BootstrapError(ANONYMOUS_CONST, first)
+        colon = head_colon(argument.tokens)
+        if colon == 1 and first.text in UNSUPPORTED_RECEIVERS:
+            raise BootstrapError(f"{first.text} is outside the bootstrap subset", first)
+        if (not colon or first.text in CONTROL or argument.children or _structure_name(argument) is not None
+                or _top_index(argument.tokens, "::") is not None):
+            raise BootstrapError("const: qualifies typed declarations in this bootstrap slice", first)
+        argument.const = True
+        declarations.append(argument)
+    return declarations
+
+
+def expand_const(statements: list[Statement]) -> list[Statement]:
+    """The analysed view of a written list: each const: gives way to the declarations it qualifies.
+
+    A statement keeps its written position (ordinal) and a changed body keeps the written one (written_children): the
+    clean graph is built from what is written.
+    """
+    analysed: list[Statement] = []
+    changed = False
+    for position, stmt in enumerate(statements):
+        if stmt.children:
+            body = expand_const(stmt.children)
+            if body is not stmt.children:
+                stmt.written_children, stmt.children = stmt.children, body
+        declarations = _qualify(stmt)
+        if declarations is None:
+            stmt.ordinal = position
+            analysed.append(stmt)
+            continue
+        changed = True
+        for item in declarations:
+            item.ordinal = position
+        analysed.extend(declarations)
+    return analysed if changed else statements
+
+
 def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | None = None,
             target_os: str | None = None) -> Program:
     program = Program(abi)
@@ -820,7 +926,7 @@ def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | Non
             raise BootstrapError(f"duplicate source input {path!r}", source=path)
         program.files.append(path)
         program.source_texts[path] = text
-        statements = select_os(parse_source(text, path), target_os, path)
+        statements = expand_const(select_os(parse_source(text, path), target_os, path))
         program.source_statements[path] = statements
         receivers = [stmt for stmt in statements if _c_layout_receiver(stmt)]
         tls_receivers = [stmt for stmt in statements if _c_tls_receiver(stmt)]
@@ -918,7 +1024,7 @@ def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | Non
                     or _top_index(stmt.tokens, "::") is not None):
                 continue
             if stmt in scope.node.children:
-                index = scope.node.children.index(stmt)
+                index = stmt.ordinal
             colon = head_colon(stmt.tokens)
             head = stmt.tokens[0].text
             if colon == 1 and head == "return":
@@ -939,7 +1045,7 @@ def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | Non
                 if not scope.is_method:
                     program.data_forms.add(id(stmt))
                 continue
-            if not scope.is_method and colon is not None:
+            if not scope.is_method and colon is not None and not stmt.const:
                 try:
                     parse_type(stmt.tokens[:colon], scope, program)
                 except SizeError:

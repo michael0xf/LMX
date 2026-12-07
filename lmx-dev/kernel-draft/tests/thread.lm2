@@ -1,13 +1,13 @@
 include: "<stdio.h>"
 
 ThreadCheck:
-    Host :: @host
-    Body :: @body
+    Host :: @lexical
+    Body :: @arena_lexical_result
     bindings:
-        @Host: answer @ThreadCheck\host\answer
-        @Host: success @ThreadCheck\host\success
-        @Body: fail @ThreadCheck\body\fail
-    host:
+        @Host: answer @ThreadCheck\lexical\answer
+        @Host: success @ThreadCheck\lexical\success
+        @Body: fail @ThreadCheck\arena_lexical_result\fail
+    lexical:
         @c.lmx: lexical
         return: int
         answer:
@@ -15,40 +15,40 @@ ThreadCheck:
                 return: -1
             return: 37
         success:
-            @c.lmx: item Thread\context\current()
-            @c.ThreadFields: fields Thread\value\fields(item)
+            @c.lmx: item Thread\ref_lmx\current()
+            @c.ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(item)
             if: lexical != 0 || fields = 0
                 return: 1
             c.__atomic_store_n(fields\success; 1; c.__ATOMIC_RELAXED)
             return: 19
-    body:
+    arena_lexical_result:
         @c.KernelArena: arena
         @c.lmx: lexical
         @int: result
         return: int
         fail:
-            @c.lmx: item Thread\context\current()
-            @c.ThreadFields: fields Thread\value\fields(item)
+            @c.lmx: item Thread\ref_lmx\current()
+            @c.ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(item)
             if: fields = 0 || lexical != 0 || result = 0
                 return: 1
             @c.lmx: graph (cast: (@c.lmx) \fields\graph)
-            @int: place (cast: (@int) Records\value\read(graph; 0U))
+            @int: place (cast: (@int) Records\owner_index_to_ref\read(graph; 0U))
             \place := 91
             \result := 73
             return: 17
     return: int
     run:
-        @c.KernelArena: canonical Message\process\open(4096U)
+        @c.KernelArena: canonical Message\chunk_size\open(4096U)
         if: canonical = 0
             return: 1
-        int: result suite\all(canonical)
+        int: result ThreadCheck\canonical\all(canonical)
         if: result != 0
             return: result
         if: Ownership\arena\release(canonical) != 0
             return: 2
         c.puts("kernel thread: PASS")
         return: 0
-    suite:
+    canonical:
         @c.KernelArena: canonical
         return: int
         all:
@@ -72,11 +72,11 @@ ThreadCheck:
             return: result
         flags:
             @c.KernelArena: arena Message\canonical_chunk_size\open(canonical; 4096U)
-            @c.lmx: graph Graph\shape\create(arena; 0; 0U)
+            @c.lmx: graph Graph\arena_parent_count\create(arena; 0; 0U)
             @c.lmx: message Message\arena_graph\plain(arena; graph)
-            if: message = 0 || Message\value\is_thread(message) != 0
+            if: message = 0 || Message\item_to_int\is_thread(message) != 0
                 return: 10
-            @c.MessageFields: fields Message\reference\fields(message)
+            @c.MessageFields: fields Message\item_to_ref_MessageFields\fields(message)
             int: bits 0
             while: bits < 8
                 int: running bits & 1
@@ -85,7 +85,7 @@ ThreadCheck:
                 c.__atomic_store_n(fields\handoff_ready; handoff; c.__ATOMIC_RELAXED)
                 c.__atomic_store_n(fields\success; success; c.__ATOMIC_RELAXED)
                 c.__atomic_store_n(fields\running; running; c.__ATOMIC_RELAXED)
-                if: Settle\value\ready(message) != (running = 0 && handoff != 0)
+                if: Settle\item\ready(message) != (running = 0 && handoff != 0)
                     return: 11
                 bits += 1
             if: Ownership\arena\release(arena) != 0
@@ -94,225 +94,225 @@ ThreadCheck:
         timing:
             @c.KernelArena: parent_arena 0
             @c.KernelArena: child_arena 0
-            @c.lmx: parent fixture\create(canonical; 20U; @parent_arena)
-            @c.lmx: child fixture\create(canonical; 20U; @child_arena)
-            if: parent = 0 || child = 0 || Thread\membership\add(parent_arena; parent; child) != 0
+            @c.lmx: parent canonical_limit_output\create(canonical; 20U; @parent_arena)
+            @c.lmx: child canonical_limit_output\create(canonical; 20U; @child_arena)
+            if: parent = 0 || child = 0 || Thread\arena_parent_child\add(parent_arena; parent; child) != 0
                 return: 20
-            @c.ThreadFields: fields Thread\value\fields(child)
-            if: Turn\boundary\finish(child; 100U; 0) != 0
+            @c.ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(child)
+            if: Turn\item_now_body_status\finish(child; 100U; 0) != 0
                 return: 21
             if: c.__atomic_load_n(fields\alive; c.__ATOMIC_RELAXED) != 100U
                 return: 22
-            if: Thread\cycle\poll_children(parent; 105U) != 0 || c.__atomic_load_n(fields\alive; c.__ATOMIC_RELAXED) != 0U
+            if: Thread\item_now\poll_children(parent; 105U) != 0 || c.__atomic_load_n(fields\alive; c.__ATOMIC_RELAXED) != 0U
                 return: 23
-            if: Turn\boundary\finish(child; 110U; 0) != 0 || Thread\cycle\poll_children(parent; 135U) != 0
+            if: Turn\item_now_body_status\finish(child; 110U; 0) != 0 || Thread\item_now\poll_children(parent; 135U) != 0
                 return: 24
-            if: \fields\stopped != 135U || Thread\control\running(child) != 0 || c.__atomic_load_n(fields\handoff_ready; c.__ATOMIC_RELAXED) != 0
+            if: \fields\stopped != 135U || Thread\item_to_int\running(child) != 0 || c.__atomic_load_n(fields\handoff_ready; c.__ATOMIC_RELAXED) != 0
                 return: 25
-            if: Thread\stop\request(child; 140U; 1000U) != 0 || Thread\stop\request(child; 150U; 2000U) != 0
+            if: Thread\item_now_deadline\request(child; 140U; 1000U) != 0 || Thread\item_now_deadline\request(child; 150U; 2000U) != 0
                 return: 26
-            if: \fields\stopped != 135U || Thread\deadline\read(child) != 1000U
+            if: \fields\stopped != 135U || Thread\item_to_size_t\read(child) != 1000U
                 return: 27
-            if: Thread\cycle\close(child; 154U) != 0 || c.__atomic_load_n(fields\handoff_ready; c.__ATOMIC_RELAXED) != 0
+            if: Thread\item_now\close(child; 154U) != 0 || c.__atomic_load_n(fields\handoff_ready; c.__ATOMIC_RELAXED) != 0
                 return: 28
-            if: Thread\cycle\close(child; 155U) != 0 || Settle\value\ready(child) = 0
+            if: Thread\item_now\close(child; 155U) != 0 || Settle\item\ready(child) = 0
                 return: 29
             if: c.__atomic_load_n(fields\success; c.__ATOMIC_RELAXED) != 0
                 return: 30
-            if: Thread\pair\remove(parent; child) != 0 || fixture_owner\close(child_arena; child) != 0 || fixture_owner\close(parent_arena; parent) != 0
+            if: Thread\parent_child\remove(parent; child) != 0 || arena_item\close(child_arena; child) != 0 || arena_item\close(parent_arena; parent) != 0
                 return: 31
             return: 0
         zero_time:
             @c.KernelArena: parent_arena 0
             @c.KernelArena: child_arena 0
-            @c.lmx: parent fixture\create(canonical; 20U; @parent_arena)
-            @c.lmx: child fixture\create(canonical; 20U; @child_arena)
-            if: parent = 0 || child = 0 || Thread\membership\add(parent_arena; parent; child) != 0
+            @c.lmx: parent canonical_limit_output\create(canonical; 20U; @parent_arena)
+            @c.lmx: child canonical_limit_output\create(canonical; 20U; @child_arena)
+            if: parent = 0 || child = 0 || Thread\arena_parent_child\add(parent_arena; parent; child) != 0
                 return: 70
-            @c.ThreadFields: fields Thread\value\fields(child)
-            if: Turn\boundary\finish(child; 0U; 0) != 0 || Turn\boundary\finish(child; 0U; 0) != 0 || Thread\cycle\poll_children(parent; 0U) != 0
+            @c.ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(child)
+            if: Turn\item_now_body_status\finish(child; 0U; 0) != 0 || Turn\item_now_body_status\finish(child; 0U; 0) != 0 || Thread\item_now\poll_children(parent; 0U) != 0
                 return: 71
-            if: Thread\control\running(child) = 0 || \fields\stopped != 0U || c.__atomic_load_n(fields\handoff_ready; c.__ATOMIC_RELAXED) != 0
+            if: Thread\item_to_int\running(child) = 0 || \fields\stopped != 0U || c.__atomic_load_n(fields\handoff_ready; c.__ATOMIC_RELAXED) != 0
                 return: 72
-            if: Thread\stop\request(child; 0U; 0U) != 0 || Thread\cycle\close(child; 0U) != 0 || Thread\stop\request(child; 10U; 0U) != 0
+            if: Thread\item_now_deadline\request(child; 0U; 0U) != 0 || Thread\item_now\close(child; 0U) != 0 || Thread\item_now_deadline\request(child; 10U; 0U) != 0
                 return: 73
             if: \fields\stopped != 1U || c.__atomic_load_n(fields\handoff_ready; c.__ATOMIC_RELAXED) != 0
                 return: 74
-            if: Thread\cycle\close(child; 20U) != 0 || c.__atomic_load_n(fields\handoff_ready; c.__ATOMIC_RELAXED) != 0
+            if: Thread\item_now\close(child; 20U) != 0 || c.__atomic_load_n(fields\handoff_ready; c.__ATOMIC_RELAXED) != 0
                 return: 75
-            if: Thread\cycle\close(child; 21U) != 0 || Settle\value\ready(child) = 0
+            if: Thread\item_now\close(child; 21U) != 0 || Settle\item\ready(child) = 0
                 return: 76
-            if: Thread\pair\remove(parent; child) != 0 || fixture_owner\close(child_arena; child) != 0 || fixture_owner\close(parent_arena; parent) != 0
+            if: Thread\parent_child\remove(parent; child) != 0 || arena_item\close(child_arena; child) != 0 || arena_item\close(parent_arena; parent) != 0
                 return: 77
             return: 0
         self_stop:
             @c.KernelArena: parent_arena 0
             @c.KernelArena: child_arena 0
             @c.KernelArena: grandchild_arena 0
-            @c.lmx: parent fixture\create(canonical; 20U; @parent_arena)
-            @c.lmx: child fixture\create(canonical; 20U; @child_arena)
-            @c.lmx: grandchild fixture\create(canonical; 20U; @grandchild_arena)
-            if: parent = 0 || child = 0 || grandchild = 0 || Thread\membership\add(parent_arena; parent; child) != 0 || Thread\membership\add(child_arena; child; grandchild) != 0
+            @c.lmx: parent canonical_limit_output\create(canonical; 20U; @parent_arena)
+            @c.lmx: child canonical_limit_output\create(canonical; 20U; @child_arena)
+            @c.lmx: grandchild canonical_limit_output\create(canonical; 20U; @grandchild_arena)
+            if: parent = 0 || child = 0 || grandchild = 0 || Thread\arena_parent_child\add(parent_arena; parent; child) != 0 || Thread\arena_parent_child\add(child_arena; child; grandchild) != 0
                 return: 60
-            @c.ThreadFields: fields Thread\value\fields(child)
-            @c.ThreadFields: nested Thread\value\fields(grandchild)
-            if: Turn\boundary\finish(child; 100U; 0) != 0 || Turn\boundary\finish(child; 119U; 0) != 0
+            @c.ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(child)
+            @c.ThreadFields: nested Thread\item_to_ref_ThreadFields\fields(grandchild)
+            if: Turn\item_now_body_status\finish(child; 100U; 0) != 0 || Turn\item_now_body_status\finish(child; 119U; 0) != 0
                 return: 61
-            if: Thread\control\running(child) = 0 || c.__atomic_load_n(fields\handoff_ready; c.__ATOMIC_RELAXED) != 0
+            if: Thread\item_to_int\running(child) = 0 || c.__atomic_load_n(fields\handoff_ready; c.__ATOMIC_RELAXED) != 0
                 return: 62
-            if: Turn\boundary\finish(child; 120U; 0) != 0 || Thread\control\running(child) != 0 || c.__atomic_load_n(fields\success; c.__ATOMIC_RELAXED) != 0 || c.__atomic_load_n(fields\handoff_ready; c.__ATOMIC_RELAXED) != 1
+            if: Turn\item_now_body_status\finish(child; 120U; 0) != 0 || Thread\item_to_int\running(child) != 0 || c.__atomic_load_n(fields\success; c.__ATOMIC_RELAXED) != 0 || c.__atomic_load_n(fields\handoff_ready; c.__ATOMIC_RELAXED) != 1
                 return: 63
-            if: Thread\control\running(grandchild) != 0 || \nested\stopped != 120U || c.__atomic_load_n(nested\handoff_ready; c.__ATOMIC_RELAXED) != 0
+            if: Thread\item_to_int\running(grandchild) != 0 || \nested\stopped != 120U || c.__atomic_load_n(nested\handoff_ready; c.__ATOMIC_RELAXED) != 0
                 return: 64
-            if: Thread\execution\turn(child; 0; 120U) != Thread\status\stopped || Thread\members\count(child) != 0U
+            if: Thread\item_entry_now\turn(child; 0; 120U) != Thread\status\stopped || Thread\item_to_size_t\count(child) != 0U
                 return: 65
-            if: Arena\value\owns(child_arena; (cast: (@byte) grandchild)) = 0 || Thread\storage\arena(grandchild) != 0
+            if: Arena\arena_address\owns_value(child_arena; (cast: (@byte) grandchild)) = 0 || Thread\item_to_ref_KernelArena\arena(grandchild) != 0
                 return: 66
-            if: Settle\cycle\children(parent; parent_arena; 125U) != 0 || Thread\members\count(parent) != 0U
+            if: Settle\item_arena_now\children(parent; parent_arena; 125U) != 0 || Thread\item_to_size_t\count(parent) != 0U
                 return: 67
-            if: Arena\value\owns(parent_arena; (cast: (@byte) child)) = 0 || Arena\value\owns(parent_arena; (cast: (@byte) grandchild)) = 0 || Thread\storage\arena(child) != 0
+            if: Arena\arena_address\owns_value(parent_arena; (cast: (@byte) child)) = 0 || Arena\arena_address\owns_value(parent_arena; (cast: (@byte) grandchild)) = 0 || Thread\item_to_ref_KernelArena\arena(child) != 0
                 return: 68
-            return: fixture_owner\close(parent_arena; parent)
+            return: arena_item\close(parent_arena; parent)
         boundaries:
             @c.KernelArena: arena 0
-            @c.lmx: item fixture\create(canonical; 1000U; @arena)
+            @c.lmx: item canonical_limit_output\create(canonical; 1000U; @arena)
             if: item = 0
                 return: 40
-            @c.ThreadFields: fields Thread\value\fields(item)
-            if: Thread\execution\turn(item; bindings\answer; 1U) != 0
+            @c.ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(item)
+            if: Thread\item_entry_now\turn(item; bindings\answer; 1U) != 0
                 return: 41
             if: c.__atomic_load_n(fields\running; c.__ATOMIC_RELAXED) != 1 || c.__atomic_load_n(fields\success; c.__ATOMIC_RELAXED) != 0 || c.__atomic_load_n(fields\handoff_ready; c.__ATOMIC_RELAXED) != 0
                 return: 42
-            if: \fields\turn != 1U || \fields\body_status != 0 || Thread\context\current() != 0
+            if: \fields\turn != 1U || \fields\body_status != 0 || Thread\ref_lmx\current() != 0
                 return: 43
-            if: Thread\execution\turn(item; bindings\success; 2U) != 0 || Settle\value\ready(item) = 0
+            if: Thread\item_entry_now\turn(item; bindings\success; 2U) != 0 || Settle\item\ready(item) = 0
                 return: 44
-            if: c.__atomic_load_n(fields\success; c.__ATOMIC_RELAXED) != 1 || Thread\control\running(item) != 0
+            if: c.__atomic_load_n(fields\success; c.__ATOMIC_RELAXED) != 1 || Thread\item_to_int\running(item) != 0
                 return: 45
-            if: fixture_owner\close(arena; item) != 0
+            if: arena_item\close(arena; item) != 0
                 return: 46
             arena := Message\canonical_chunk_size\open(canonical; 4096U)
-            @c.lmx: graph Graph\shape\create(arena; 0; 1U)
+            @c.lmx: graph Graph\arena_parent_count\create(arena; 0; 1U)
             int: initial 5
-            @byte: field Records\typed\write(arena; Types\owner\integer(arena); @initial)
-            if: Graph\slot\put(arena; graph; 0U; field) != 0
+            @byte: field Records\arena_description_source\write(arena; Types\arena_to_ref_lmx\integer(arena); @initial)
+            if: Graph\arena_owner_index_value\put(arena; graph; 0U; field) != 0
                 return: 47
-            item := Thread\creation\create(arena; graph; 1000U)
-            if: item = 0 || Calls\registration\put(arena; graph; bindings\fail) != 0
+            item := Thread\arena_graph_limit\create(arena; graph; 1000U)
+            if: item = 0 || Calls\arena_graph_body\put(arena; graph; bindings\fail) != 0
                 return: 48
-            fields := Thread\value\fields(item)
-            if: Thread\execution\turn(item; 0; 3U) != Thread\status\invalid
+            fields := Thread\item_to_ref_ThreadFields\fields(item)
+            if: Thread\item_entry_now\turn(item; 0; 3U) != Thread\status\invalid
                 return: 49
-            @int: written (cast: (@int) Records\value\read(graph; 0U))
-            if: \written != 91 || \fields\body_status != 17 || Settle\value\ready(item) = 0 || c.__atomic_load_n(fields\success; c.__ATOMIC_RELAXED) != 0
+            @int: written (cast: (@int) Records\owner_index_to_ref\read(graph; 0U))
+            if: \written != 91 || \fields\body_status != 17 || Settle\item\ready(item) = 0 || c.__atomic_load_n(fields\success; c.__ATOMIC_RELAXED) != 0
                 return: 50
-            if: fixture_owner\close(arena; item) != 0
+            if: arena_item\close(arena; item) != 0
                 return: 51
             return: 0
         settle_mail:
             @c.KernelArena: parent_arena 0
             @c.KernelArena: child_arena 0
-            @c.lmx: parent fixture\create(canonical; 20U; @parent_arena)
-            @c.lmx: child fixture\create(canonical; 20U; @child_arena)
-            if: parent = 0 || child = 0 || Thread\membership\add(parent_arena; parent; child) != 0
+            @c.lmx: parent canonical_limit_output\create(canonical; 20U; @parent_arena)
+            @c.lmx: child canonical_limit_output\create(canonical; 20U; @child_arena)
+            if: parent = 0 || child = 0 || Thread\arena_parent_child\add(parent_arena; parent; child) != 0
                 return: 80
-            @c.ThreadFields: fields Thread\value\fields(child)
+            @c.ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(child)
             \fields\mail := 0
-            if: Settle\pair\one(parent; parent_arena; child; 130U) != Settle\status\invalid || \fields\parent != parent
+            if: Settle\parent_parent_arena_child_now\one(parent; parent_arena; child; 130U) != Settle\status\invalid || \fields\parent != parent
                 return: 81
-            if: Thread\pair\remove(parent; child) != 0 || fixture_owner\close(child_arena; child) != 0 || fixture_owner\close(parent_arena; parent) != 0
+            if: Thread\parent_child\remove(parent; child) != 0 || arena_item\close(child_arena; child) != 0 || arena_item\close(parent_arena; parent) != 0
                 return: 82
             return: 0
         settle_check:
             @c.KernelArena: parent_arena 0
             @c.KernelArena: first_arena 0
             @c.KernelArena: second_arena 0
-            @c.lmx: parent fixture\create(canonical; 20U; @parent_arena)
-            @c.lmx: first fixture\create(canonical; 20U; @first_arena)
-            @c.lmx: second fixture\create(canonical; 20U; @second_arena)
-            if: parent = 0 || first = 0 || second = 0 || Thread\membership\add(parent_arena; parent; first) != 0 || Thread\membership\add(parent_arena; parent; second) != 0
+            @c.lmx: parent canonical_limit_output\create(canonical; 20U; @parent_arena)
+            @c.lmx: first canonical_limit_output\create(canonical; 20U; @first_arena)
+            @c.lmx: second canonical_limit_output\create(canonical; 20U; @second_arena)
+            if: parent = 0 || first = 0 || second = 0 || Thread\arena_parent_child\add(parent_arena; parent; first) != 0 || Thread\arena_parent_child\add(parent_arena; parent; second) != 0
                 return: 83
-            @c.ThreadFields: second_fields Thread\value\fields(second)
-            @c.ThreadFields: first_fields Thread\value\fields(first)
+            @c.ThreadFields: second_fields Thread\item_to_ref_ThreadFields\fields(second)
+            @c.ThreadFields: first_fields Thread\item_to_ref_ThreadFields\fields(first)
             @c.lmx: second_slot (cast: (@c.lmx) \second_fields\slot)
             \second_fields\slot := 0
-            if: Settle\closing\one_level(parent; parent_arena; 0U) != Settle\status\invalid || \first_fields\stopped != 0U
+            if: Settle\item_arena_deadline\one_level(parent; parent_arena; 0U) != Settle\status\invalid || \first_fields\stopped != 0U
                 return: 84
             \second_fields\slot := second_slot
-            if: Thread\pair\remove(parent; first) != 0 || Thread\pair\remove(parent; second) != 0 || fixture_owner\close(first_arena; first) != 0 || fixture_owner\close(second_arena; second) != 0 || fixture_owner\close(parent_arena; parent) != 0
+            if: Thread\parent_child\remove(parent; first) != 0 || Thread\parent_child\remove(parent; second) != 0 || arena_item\close(first_arena; first) != 0 || arena_item\close(second_arena; second) != 0 || arena_item\close(parent_arena; parent) != 0
                 return: 85
             return: 0
         shrinking:
             @c.KernelArena: parent_arena 0
             @c.KernelArena: first_arena 0
             @c.KernelArena: second_arena 0
-            @c.lmx: parent fixture\create(canonical; 20U; @parent_arena)
-            @c.lmx: first fixture\create(canonical; 20U; @first_arena)
-            @c.lmx: second fixture\create(canonical; 20U; @second_arena)
+            @c.lmx: parent canonical_limit_output\create(canonical; 20U; @parent_arena)
+            @c.lmx: first canonical_limit_output\create(canonical; 20U; @first_arena)
+            @c.lmx: second canonical_limit_output\create(canonical; 20U; @second_arena)
             if: parent = 0 || first = 0 || second = 0
                 return: 90
-            @c.ThreadFields: parent_fields Thread\value\fields(parent)
-            @c.ThreadFields: first_fields Thread\value\fields(first)
-            @c.ThreadFields: second_fields Thread\value\fields(second)
-            @c.lmx: children Thread\references\children(parent)
-            if: Thread\membership\addable(parent_arena; parent; first) != Thread\status\ok || Thread\members\count(parent) != 0U || \first_fields\parent != 0
+            @c.ThreadFields: parent_fields Thread\item_to_ref_ThreadFields\fields(parent)
+            @c.ThreadFields: first_fields Thread\item_to_ref_ThreadFields\fields(first)
+            @c.ThreadFields: second_fields Thread\item_to_ref_ThreadFields\fields(second)
+            @c.lmx: children Thread\item_to_ref_lmx\children(parent)
+            if: Thread\arena_parent_child\addable(parent_arena; parent; first) != Thread\status\ok || Thread\item_to_size_t\count(parent) != 0U || \first_fields\parent != 0
                 return: 91
-            if: Thread\membership\addable(parent_arena; parent; parent) != Thread\status\invalid || Thread\membership\addable(0; parent; first) != Thread\status\invalid || Thread\membership\addable(first_arena; parent; first) != Thread\status\invalid || Thread\members\count(parent) != 0U
+            if: Thread\arena_parent_child\addable(parent_arena; parent; parent) != Thread\status\invalid || Thread\arena_parent_child\addable(0; parent; first) != Thread\status\invalid || Thread\arena_parent_child\addable(first_arena; parent; first) != Thread\status\invalid || Thread\item_to_size_t\count(parent) != 0U
                 return: 92
-            if: Thread\membership\append(parent_arena; parent; first) != Thread\status\ok || Thread\members\count(parent) != 1U || \first_fields\parent != parent || Thread\indexed\at(parent; 0U) != first
+            if: Thread\arena_parent_child\append(parent_arena; parent; first) != Thread\status\ok || Thread\item_to_size_t\count(parent) != 1U || \first_fields\parent != parent || Thread\item_index\at(parent; 0U) != first
                 return: 93
-            if: Thread\membership\addable(parent_arena; parent; first) != Thread\status\invalid || Thread\membership\add(parent_arena; parent; first) != Thread\status\invalid || Thread\members\count(parent) != 1U
+            if: Thread\arena_parent_child\addable(parent_arena; parent; first) != Thread\status\invalid || Thread\arena_parent_child\add(parent_arena; parent; first) != Thread\status\invalid || Thread\item_to_size_t\count(parent) != 1U
                 return: 94
-            if: Thread\membership\add(parent_arena; parent; second) != Thread\status\ok || Thread\members\count(parent) != 2U
+            if: Thread\arena_parent_child\add(parent_arena; parent; second) != Thread\status\ok || Thread\item_to_size_t\count(parent) != 2U
                 return: 95
             @byte: kept (cast: (@byte) children\storage)
             @c.lmx: parent_slot (cast: (@c.lmx) \parent_fields\slot)
             \parent_fields\slot := 0
-            if: Thread\pair\remove(parent; first) != Thread\status\ok || Thread\members\count(parent) != 1U || \first_fields\parent != 0 || Thread\indexed\at(parent; 0U) != second
+            if: Thread\parent_child\remove(parent; first) != Thread\status\ok || Thread\item_to_size_t\count(parent) != 1U || \first_fields\parent != 0 || Thread\item_index\at(parent; 0U) != second
                 return: 96
             \parent_fields\slot := parent_slot
             @@: values (cast: (@@) children\storage)
             if: (cast: (@byte) children\storage) != kept || children\length != 1U || values[0] != second || values[1] != 0
                 return: 97
-            if: Thread\pair\remove(parent; first) != Thread\status\invalid || Thread\members\count(parent) != 1U || \second_fields\parent != parent
+            if: Thread\parent_child\remove(parent; first) != Thread\status\invalid || Thread\item_to_size_t\count(parent) != 1U || \second_fields\parent != parent
                 return: 98
-            if: Thread\pair\remove(parent; second) != Thread\status\ok || children\length != 0U || (cast: (@byte) children\storage) != kept || values[0] != 0
+            if: Thread\parent_child\remove(parent; second) != Thread\status\ok || children\length != 0U || (cast: (@byte) children\storage) != kept || values[0] != 0
                 return: 99
-            if: fixture_owner\close(first_arena; first) != 0 || fixture_owner\close(second_arena; second) != 0 || fixture_owner\close(parent_arena; parent) != 0
+            if: arena_item\close(first_arena; first) != 0 || arena_item\close(second_arena; second) != 0 || arena_item\close(parent_arena; parent) != 0
                 return: 100
             return: 0
         settle_refused:
             @c.KernelArena: parent_arena 0
             @c.KernelArena: child_arena 0
-            @c.lmx: parent fixture\create(canonical; 20U; @parent_arena)
-            @c.lmx: child fixture\create(canonical; 20U; @child_arena)
-            if: parent = 0 || child = 0 || Thread\membership\add(parent_arena; parent; child) != 0
+            @c.lmx: parent canonical_limit_output\create(canonical; 20U; @parent_arena)
+            @c.lmx: child canonical_limit_output\create(canonical; 20U; @child_arena)
+            if: parent = 0 || child = 0 || Thread\arena_parent_child\add(parent_arena; parent; child) != 0
                 return: 101
-            @c.ThreadFields: fields Thread\value\fields(child)
+            @c.ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(child)
             c.__atomic_store_n(fields\success; 1; c.__ATOMIC_RELAXED)
             # the arena of a finished child cannot be released while a token is held in it: the pair refuses before the mail is closed
             # or the membership touched, because every check of the later steps comes before the first change (R7)
-            @@: held RuntimeRecords\pointer\make(child_arena; 0)
-            @c.lmx: token ExecutionRoots\record\retain(child_arena; (cast: (@byte) held))
+            @@: held RuntimeRecords\arena_value_to_ref_ref\make(child_arena; 0)
+            @c.lmx: token ExecutionRoots\arena_value\retain(child_arena; (cast: (@byte) held))
             if: held = 0 || token = 0
                 return: 102
-            if: Settle\pair\one(parent; parent_arena; child; 130U) != Settle\status\invalid || \fields\mail = 0 || \fields\parent != parent || Thread\pair\contains(parent; child) = 0
+            if: Settle\parent_parent_arena_child_now\one(parent; parent_arena; child; 130U) != Settle\status\invalid || \fields\mail = 0 || \fields\parent != parent || Thread\parent_child\contains(parent; child) = 0
                 return: 103
-            if: ExecutionRoots\token\release(child_arena; token) != 0
+            if: ExecutionRoots\arena_token\release(child_arena; token) != 0
                 return: 104
             # a registration that is not there refuses the pair in the same way
             @c.lmx: registry Service\arena\create(parent_arena)
             if: registry = 0
                 return: 105
             \fields\service := registry
-            if: Settle\pair\one(parent; parent_arena; child; 130U) != Settle\status\invalid || \fields\mail = 0 || \fields\parent != parent || Thread\pair\contains(parent; child) = 0
+            if: Settle\parent_parent_arena_child_now\one(parent; parent_arena; child; 130U) != Settle\status\invalid || \fields\mail = 0 || \fields\parent != parent || Thread\parent_child\contains(parent; child) = 0
                 return: 106
             \fields\service := 0
             # with nothing refusing, the pair finishes: the arena of the child is released with it
-            if: Settle\pair\one(parent; parent_arena; child; 130U) != Settle\status\ok || Thread\members\count(parent) != 0U
+            if: Settle\parent_parent_arena_child_now\one(parent; parent_arena; child; 130U) != Settle\status\ok || Thread\item_to_size_t\count(parent) != 0U
                 return: 107
-            return: fixture_owner\close(parent_arena; parent)
-    fixture:
+            return: arena_item\close(parent_arena; parent)
+    canonical_limit_output:
         @c.KernelArena: canonical
         ulong: limit
         @@c.KernelArena: output
@@ -321,21 +321,21 @@ ThreadCheck:
             @c.KernelArena: arena Message\canonical_chunk_size\open(canonical; 4096U)
             if: arena = 0
                 return: 0
-            @c.lmx: graph Graph\shape\create(arena; 0; 0U)
-            @c.lmx: item Thread\creation\create(arena; graph; limit)
+            @c.lmx: graph Graph\arena_parent_count\create(arena; 0; 0U)
+            @c.lmx: item Thread\arena_graph_limit\create(arena; graph; limit)
             if: item = 0
                 Ownership\arena\release(arena)
                 return: 0
             \output := arena
             return: item
-    fixture_owner:
+    arena_item:
         @c.KernelArena: arena
         @c.lmx: item
         return: int
         close:
-            @c.ThreadFields: fields Thread\value\fields(item)
+            @c.ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: 1
-            if: \fields\mail != 0 && ThreadMail\owned\close(arena; item) != 0
+            if: \fields\mail != 0 && ThreadMail\arena_item\close(arena; item) != 0
                 return: 1
             return: Ownership\arena\release(arena)

@@ -3,32 +3,32 @@ include: "<stdlib.h>"
 include: "<string.h>"
 
 ExecutorMailCheck:
-    body:
+    arena_lexical_result:
         @c.KernelArena: arena
         @c.lmx: lexical
         @int: result
         return: int
         run:
-            @c.lmx: thread Thread\context\current()
-            if: thread = 0 || lexical != 0 || result = 0 || Thread\storage\arena(thread) != arena
+            @c.lmx: thread Thread\ref_lmx\current()
+            if: thread = 0 || lexical != 0 || result = 0 || Thread\item_to_ref_KernelArena\arena(thread) != arena
                 return: 1
-            @c.lmx: incoming ThreadMail\outgoing\take(thread; Post\lane\inbox)
-            @c.MessageFields: message Message\reference\fields(incoming)
+            @c.lmx: incoming ThreadMail\item_queue_to_ref_lmx\take(thread; Post\lane\inbox)
+            @c.MessageFields: message Message\item_to_ref_MessageFields\fields(incoming)
             if: message = 0
                 return: 2
             @c.lmx: graph (cast: (@c.lmx) \message\graph)
             @c.ExecutorEnvelopeFields: envelope (cast: (@c.ExecutorEnvelopeFields) graph\storage)
             @c.lmx: parent (cast: (@c.lmx) \envelope\sender)
-            @c.KernelArena: parent_arena Thread\storage\arena(parent)
+            @c.KernelArena: parent_arena Thread\item_to_ref_KernelArena\arena(parent)
             @c.lmx: payload envelope\payload
             @c.ExecutorSettingsFields: settings (cast: (@c.ExecutorSettingsFields) payload\storage)
             @c.lmx: arguments settings\mainArgs
-            if: parent != Thread\references\parent(thread) || parent_arena = 0 || arguments\length != 2U
+            if: parent != Thread\item_to_ref_lmx\parent(thread) || parent_arena = 0 || arguments\length != 2U
                 return: 3
-            if: Retention\descriptor\read(arena; (cast: (@byte) envelope\sender)) != Types\target\pointer(arena; Types\owner\message(arena))
+            if: Retention\owner_value\read(arena; (cast: (@byte) envelope\sender)) != Types\arena_item\pointer(arena; Types\arena_to_ref_lmx\message(arena))
                 return: 4
-            @c.lmx: program (cast: (@c.lmx) Records\value\read(arguments; 0U))
-            @c.lmx: option (cast: (@c.lmx) Records\value\read(arguments; 1U))
+            @c.lmx: program (cast: (@c.lmx) Records\owner_index_to_ref\read(arguments; 0U))
+            @c.lmx: option (cast: (@c.lmx) Records\owner_index_to_ref\read(arguments; 1U))
             if: program\length != 3U || c.memcmp(program\storage; "lmx"; 3U) != 0 || option\length != 15U || c.memcmp(option\storage; "arg with spaces"; 15U) != 0
                 return: 5
             @c.lmx: environment settings\environment
@@ -36,100 +36,100 @@ ExecutorMailCheck:
             @c.lmx: directory host\workingDirectory
             if: directory\length = 0U || environment\parent != payload || directory\parent != environment
                 return: 6
-            if: Arena\value\owns(arena; (cast: (@byte) environment)) = 0 || Arena\address\owns(arena; (cast: (@byte) directory\storage)) = 0 || Arena\value\owns(parent_arena; (cast: (@byte) environment)) != 0
+            if: Arena\arena_address\owns_value(arena; (cast: (@byte) environment)) = 0 || Arena\arena_address\owns_address(arena; (cast: (@byte) directory\storage)) = 0 || Arena\arena_address\owns_value(parent_arena; (cast: (@byte) environment)) != 0
                 return: 7
-            @c.KernelArena: donor Message\canonical_chunk_size\open(Types\context\canonical(arena); 8192U)
+            @c.KernelArena: donor Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena); 8192U)
             if: donor = 0
                 return: 8
-            @c.lmx: answer ExecutorMail\exit\create(donor; 37; "A\0B"; 3U; "failure text"; 12U)
-            @c.lmx: letter ExecutorMail\envelope\create(donor; thread; answer)
+            @c.lmx: answer ExecutorMail\arena_code_output_output_count_error_error_count\create(donor; 37; "A\0B"; 3U; "failure text"; 12U)
+            @c.lmx: letter ExecutorMail\arena_sender_payload\create(donor; thread; answer)
             if: letter = 0
                 Ownership\arena\release(donor)
                 return: 9
-            if: ThreadMail\incoming\accept(parent_arena; parent; letter; donor; Post\lane\inbox) != Post\status\ok
+            if: ThreadMail\arena_item_target_donor_queue\accept(parent_arena; parent; letter; donor; Post\lane\inbox) != Post\status\ok
                 Ownership\arena\release(donor)
                 return: 10
             \result := 0
             return: 0
     return: int
     run:
-        @c.lmx: launch Executor\configuration\open(8192U; 1000U; 10000U)
+        @c.lmx: launch Executor\chunk_size_turn_limit_close_limit\open(8192U; 1000U; 10000U)
         if: launch = 0
             return: 1
-        @c.ExecutorFields: fields Executor\value\fields(launch)
+        @c.ExecutorFields: fields Executor\item_to_ref_ExecutorFields\fields(launch)
         @c.KernelArena: arena (cast: (@c.KernelArena) \fields\arena)
         @c.KernelArena: parent_arena (cast: (@c.KernelArena) \fields\parent_arena)
         @c.lmx: thread (cast: (@c.lmx) \fields\thread)
         @c.lmx: parent (cast: (@c.lmx) \fields\parent)
-        @c.ThreadFields: r0 Thread\value\fields(thread)
+        @c.ThreadFields: r0 Thread\item_to_ref_ThreadFields\fields(thread)
         @c.lmx: graph (cast: (@c.lmx) \r0\graph)
         if: graph\length != 0U || graph\parent != 0
             return: 2
         # the settings go through R0's own service, where R0 registered itself at open (the stub is registered nowhere):
         # with R0 unregistered the service does not find it, releases the letter's arena and the post is refused
         @c.lmx: service (cast: (@c.lmx) \fields\service)
-        if: service = 0 || Service\key\find(service; thread) != thread || \r0\service != service
+        if: service = 0 || Service\service_address_to_ref_lmx\find(service; thread) != thread || \r0\service != service
             return: 28
         @@char: lost_argv (cast: (@@char) c.calloc(1U; c.sizeof(@)))
         if: lost_argv = 0
             return: 29
         lost_argv[0] := "lmx"
-        if: Service\target\unregister(service; thread) != Service\status\ok
+        if: Service\service_target\unregister(service; thread) != Service\status\ok
             c.free(lost_argv)
             return: 30
-        int: lost ExecutorMail\settings\post(launch; 1; lost_argv)
+        int: lost ExecutorMail\item_argc_argv\post(launch; 1; lost_argv)
         c.free(lost_argv)
-        if: lost = 0 || ThreadMail\population\count(thread; Post\lane\inbox) != 0U || Service\registration\register(arena; service; thread; arena) != Service\status\ok
+        if: lost = 0 || ThreadMail\item_queue_to_size_t\count(thread; Post\lane\inbox) != 0U || Service\arena_service_target_target_arena\register(arena; service; thread; arena) != Service\status\ok
             return: 31
         # an envelope and its settings take a payload of their own arena: the message is published and freed with it
-        @c.lmx: foreign RuntimeRecords\shape\create(parent_arena; 0; 1U)
-        if: foreign = 0 || ExecutorMail\envelope\create(arena; thread; foreign) != 0
+        @c.lmx: foreign RuntimeRecords\arena_parent_count\create_shape(parent_arena; 0; 1U)
+        if: foreign = 0 || ExecutorMail\arena_sender_payload\create(arena; thread; foreign) != 0
             return: 23
-        @Calls\Body: action @body\run
-        if: Calls\registration\put(arena; graph; action) != 0
+        @Calls\Body: action @arena_lexical_result\run
+        if: Calls\arena_graph_body\put(arena; graph; action) != 0
             return: 3
         @@char: argv (cast: (@@char) c.calloc(2U; c.sizeof(@)))
         if: argv = 0
             return: 4
         argv[0] := "lmx"
         argv[1] := "arg with spaces"
-        int: posted ExecutorMail\settings\post(launch; 2; argv)
+        int: posted ExecutorMail\item_argc_argv\post(launch; 2; argv)
         c.free(argv)
-        if: posted != 0 || ThreadMail\population\count(thread; Post\lane\inbox) != 1U || \r0\graph != graph || graph\length != 0U
+        if: posted != 0 || ThreadMail\item_queue_to_size_t\count(thread; Post\lane\inbox) != 1U || \r0\graph != graph || graph\length != 0U
             return: 5
-        @c.lmx: raw_sender ExecutorMail\reply\send(launch; 71; "wrong"; 5U; 0; 0U)
-        @c.MessageFields: raw_message Message\reference\fields(raw_sender)
+        @c.lmx: raw_sender ExecutorMail\item_code_output_output_count_error_error_count\send(launch; 71; "wrong"; 5U; 0; 0U)
+        @c.MessageFields: raw_message Message\item_to_ref_MessageFields\fields(raw_sender)
         if: raw_message = 0
             return: 6
         @c.lmx: raw_graph (cast: (@c.lmx) \raw_message\graph)
         @c.ExecutorEnvelopeFields: raw_fields (cast: (@c.ExecutorEnvelopeFields) raw_graph\storage)
         raw_fields\sender := (cast: (@@) parent)
-        @c.lmx: wrong_code ExecutorMail\reply\send(launch; 72; "wrong"; 5U; 0; 0U)
-        @c.MessageFields: wrong_message Message\reference\fields(wrong_code)
+        @c.lmx: wrong_code ExecutorMail\item_code_output_output_count_error_error_count\send(launch; 72; "wrong"; 5U; 0; 0U)
+        @c.MessageFields: wrong_message Message\item_to_ref_MessageFields\fields(wrong_code)
         if: wrong_message = 0
             return: 7
         @c.lmx: wrong_graph (cast: (@c.lmx) \wrong_message\graph)
         @c.ExecutorEnvelopeFields: wrong_fields (cast: (@c.ExecutorEnvelopeFields) wrong_graph\storage)
         @c.ExecutorExitFields: wrong (cast: (@c.ExecutorExitFields) wrong_fields\payload\storage)
         wrong\code := (cast: (@int) wrong\standard_output)
-        @c.lmx: other_sender ExecutorMail\reply\send(launch; 73; "wrong"; 5U; 0; 0U)
-        @c.MessageFields: other_message Message\reference\fields(other_sender)
+        @c.lmx: other_sender ExecutorMail\item_code_output_output_count_error_error_count\send(launch; 73; "wrong"; 5U; 0; 0U)
+        @c.MessageFields: other_message Message\item_to_ref_MessageFields\fields(other_sender)
         if: other_message = 0
             return: 8
         @c.lmx: other_graph (cast: (@c.lmx) \other_message\graph)
         @c.ExecutorEnvelopeFields: other_fields (cast: (@c.ExecutorEnvelopeFields) other_graph\storage)
         \other_fields\sender := parent
-        if: Executor\cycle\step(launch; 0; 1U; Clock\ticks\now()) != 0 || \r0\body_status != 0
+        if: Executor\item_entry_ticks_now\step(launch; 0; 1U; Clock\ulong\now()) != 0 || \r0\body_status != 0
             return: 9
-        if: ThreadMail\population\count(thread; Post\lane\inbox) != 0U || ThreadMail\population\count(parent; Post\lane\inbox) != 4U
+        if: ThreadMail\item_queue_to_size_t\count(thread; Post\lane\inbox) != 0U || ThreadMail\item_queue_to_size_t\count(parent; Post\lane\inbox) != 4U
             return: 10
-        @c.ThreadFields: stub Thread\value\fields(parent)
+        @c.ThreadFields: stub Thread\item_to_ref_ThreadFields\fields(parent)
         @c.lmx: box (cast: (@c.lmx) \stub\mail)
-        @c.lmx: letters Post\snapshot\inbox(parent_arena; box; parent)
+        @c.lmx: letters Post\arena_box_parent\inbox(parent_arena; box; parent)
         if: letters = 0 || letters\length != 4U
             return: 11
-        @c.lmx: answer (cast: (@c.lmx) Records\value\read(letters; 3U))
-        @c.MessageFields: flags Message\reference\fields(answer)
+        @c.lmx: answer (cast: (@c.lmx) Records\owner_index_to_ref\read(letters; 3U))
+        @c.MessageFields: flags Message\item_to_ref_MessageFields\fields(answer)
         if: flags = 0 || c.__atomic_load_n(flags\success; c.__ATOMIC_RELAXED) != 0 || c.__atomic_load_n(r0\success; c.__ATOMIC_RELAXED) != 0
             return: 12
         @c.FILE: out c.fopen("executor-mail-stdout.bin"; "w+b")
@@ -137,11 +137,11 @@ ExecutorMailCheck:
         if: out = 0 || err = 0
             return: 13
         int: code -1
-        if: ExecutorMail\host\take(launch; out; err; @code) != 0 || code != 37
+        if: ExecutorMail\item_out_err_code\take(launch; out; err; @code) != 0 || code != 37
             return: 14
         if: c.__atomic_load_n(flags\success; c.__ATOMIC_RELAXED) != 1 || c.__atomic_load_n(flags\running; c.__ATOMIC_RELAXED) != 1 || c.__atomic_load_n(flags\handoff_ready; c.__ATOMIC_RELAXED) != 0
             return: 15
-        if: ThreadMail\population\count(parent; Post\lane\inbox) != 0U
+        if: ThreadMail\item_queue_to_size_t\count(parent; Post\lane\inbox) != 0U
             return: 16
         @char: buffer (cast: (@char) c.calloc(32U; 1U))
         if: buffer = 0
@@ -156,17 +156,17 @@ ExecutorMailCheck:
         c.fclose(out)
         c.fclose(err)
         c.__atomic_store_n(r0\success; 1; c.__ATOMIC_RELAXED)
-        if: ExecutorMail\host\take(launch; 0; 0; @code) != 0 || code != 0
+        if: ExecutorMail\item_out_err_code\take(launch; 0; 0; @code) != 0 || code != 0
             return: 20
         c.__atomic_store_n(r0\success; 0; c.__ATOMIC_RELAXED)
-        if: ExecutorMail\host\take(launch; 0; 0; @code) != 0 || code != 1
+        if: ExecutorMail\item_out_err_code\take(launch; 0; 0; @code) != 0 || code != 1
             return: 21
         # the verdict text of a stopped R0 is the former one (lmx_root.lm2 host_take, "R0 was stopped")
         @c.FILE: verdict c.fopen("executor-mail-verdict.bin"; "w+b")
         if: verdict = 0
             return: 24
         c.__atomic_store_n(r0\running; 0; c.__ATOMIC_RELAXED)
-        if: ExecutorMail\host\take(launch; 0; verdict; @code) != 0 || code != 1
+        if: ExecutorMail\item_out_err_code\take(launch; 0; verdict; @code) != 0 || code != 1
             return: 25
         c.rewind(verdict)
         @char: verdict_text (cast: (@char) c.calloc(256U; 1U))
@@ -176,7 +176,7 @@ ExecutorMailCheck:
             return: 27
         c.free(verdict_text)
         c.fclose(verdict)
-        if: Collection\owner\collect(parent_arena; parent) != 0 || Executor\owner\close(launch) != 0
+        if: Collection\arena_thread\collect(parent_arena; parent) != 0 || Executor\item_to_int\close(launch) != 0
             return: 22
         c.puts("kernel executor mail: settings, typed exit, output bytes and receipt PASS")
         return: 0

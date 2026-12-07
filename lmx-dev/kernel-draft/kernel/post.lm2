@@ -11,16 +11,16 @@ Post:
         int: inbox 0
         int: outbox 1
         int: staged 2
-    Accept :: @interface_accept
-    Take :: @interface_take
-    Count :: @interface_count
-    Close :: @owned
+    Accept :: @arena_box_target_queue
+    Take :: @box_queue_to_ref_lmx
+    Count :: @box_queue_to_size_t
+    Close :: @arena_box_to_int
     API:
-        @Accept: accept @Post\interface_accept\call
-        @Take: take @Post\interface_take\call
-        @Count: count @Post\interface_count\call
-        @Close: close @Post\owned\close
-    reference:
+        @Accept: accept @Post\arena_box_target_queue\call
+        @Take: take @Post\box_queue_to_ref_lmx\call
+        @Count: count @Post\box_queue_to_size_t\call
+        @Close: close @Post\arena_box_to_int\close
+    box_to_ref_PostFields:
         @c.lmx: box
         return: @c.PostFields
         fields:
@@ -31,47 +31,47 @@ Post:
         @c.KernelArena: arena
         return: @c.lmx
         create:
-            @c.lmx: box RuntimeRecords\shape\create(arena; arena\root; c.sizeof(c.PostFields) / c.sizeof(@))
+            @c.lmx: box RuntimeRecords\arena_parent_count\create_shape(arena; arena\root; c.sizeof(c.PostFields) / c.sizeof(@))
             if: box = 0
                 return: 0
             @c.PostFields: fields (cast: (@c.PostFields) box\storage)
-            fields\inbox := RuntimeRecords\pointer\make(arena; 0)
-            fields\inbox_arena := RuntimeRecords\pointer\make(arena; 0)
-            fields\inbox_head := RuntimeRecords\number\make(arena; 0U)
-            fields\inbox_tail := RuntimeRecords\number\make(arena; 0U)
-            fields\monitor_owner := RuntimeRecords\number\make(arena; 0U)
-            fields\monitor_depth := RuntimeRecords\number\make(arena; 0U)
-            fields\monitor_held := RuntimeRecords\flag\make(arena; 0)
-            fields\outbox := RuntimeRecords\pointer\make(arena; 0)
-            fields\outbox_tail := RuntimeRecords\pointer\make(arena; 0)
-            fields\staged := RuntimeRecords\pointer\make(arena; 0)
-            fields\staged_tail := RuntimeRecords\pointer\make(arena; 0)
-            fields\free_nodes := RuntimeRecords\pointer\make(arena; 0)
-            fields\inbox_count := RuntimeRecords\number\make(arena; 0U)
-            fields\outbox_count := RuntimeRecords\number\make(arena; 0U)
-            fields\staged_count := RuntimeRecords\number\make(arena; 0U)
-            fields\api := RuntimeRecords\pointer\make(arena; (cast: (@) @API))
-            if: RuntimeRecords\fields\complete(box) = 0 || owned\open(arena; box) != status\ok
+            fields\inbox := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
+            fields\inbox_arena := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
+            fields\inbox_head := RuntimeRecords\arena_value_to_ref_size_t\make(arena; 0U)
+            fields\inbox_tail := RuntimeRecords\arena_value_to_ref_size_t\make(arena; 0U)
+            fields\monitor_owner := RuntimeRecords\arena_value_to_ref_size_t\make(arena; 0U)
+            fields\monitor_depth := RuntimeRecords\arena_value_to_ref_size_t\make(arena; 0U)
+            fields\monitor_held := RuntimeRecords\arena_value_to_ref_int\make(arena; 0)
+            fields\outbox := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
+            fields\outbox_tail := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
+            fields\staged := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
+            fields\staged_tail := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
+            fields\free_nodes := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
+            fields\inbox_count := RuntimeRecords\arena_value_to_ref_size_t\make(arena; 0U)
+            fields\outbox_count := RuntimeRecords\arena_value_to_ref_size_t\make(arena; 0U)
+            fields\staged_count := RuntimeRecords\arena_value_to_ref_size_t\make(arena; 0U)
+            fields\api := RuntimeRecords\arena_value_to_ref_ref\make(arena; (cast: (@) @API))
+            if: RuntimeRecords\item\complete(box) = 0 || arena_box_to_int\open(arena; box) != status\ok
                 return: 0
             return: box
-    owned:
+    arena_box_to_int:
         @c.KernelArena: arena
         @c.lmx: box
         return: int
         open:
-            @c.PostFields: fields reference\fields(box)
+            @c.PostFields: fields box_to_ref_PostFields\fields(box)
             if: arena = 0 || fields = 0
                 return: status\invalid
-            @c.KernelArena: canonical Types\context\canonical(arena)
+            @c.KernelArena: canonical Types\arena_to_ref_KernelArena\canonical(arena)
             @c.KernelArena: private_arena Message\canonical_chunk_size\open(canonical; arena\chunk_size)
             if: private_arena = 0
                 return: status\full
-            @c.lmx: graph Graph\shape\create(private_arena; private_arena\root; 0U)
+            @c.lmx: graph Graph\arena_parent_count\create(private_arena; private_arena\root; 0U)
             @c.lmx: owner Message\arena_graph\plain(private_arena; graph)
             if: owner = 0
-                Arena\owner\release(private_arena)
+                Arena\arena\release(private_arena)
                 return: status\full
-            @c.lmx: inbox ring_shape\create(private_arena; graph; 2U)
+            @c.lmx: inbox arena_parent_count\create(private_arena; graph; 2U)
             if: inbox = 0
                 Ownership\arena\release(private_arena)
                 return: status\full
@@ -79,14 +79,14 @@ Post:
             \fields\inbox := inbox
             return: status\ok
         closable:
-            @c.PostFields: fields reference\fields(box)
+            @c.PostFields: fields box_to_ref_PostFields\fields(box)
             if: fields = 0
                 return: status\invalid
-            if: monitor\enter(box) != status\ok
+            if: box_to_int\enter(box) != status\ok
                 return: status\invalid
             @c.lmx: inbox (cast: (@c.lmx) \fields\inbox)
             if: \fields\inbox_count != 0U && (inbox = 0 || inbox\length = 0U || inbox\storage = 0)
-                monitor\leave(box)
+                box_to_int\leave(box)
                 return: status\invalid
             @c.KernelArena: private_arena (cast: (@c.KernelArena) \fields\inbox_arena)
             size_t: checked 0U
@@ -97,17 +97,17 @@ Post:
                 @c.PostInboxSlotFields: slot (cast: (@c.PostInboxSlotFields) row\storage)
                 @c.KernelArena: donor (cast: (@c.KernelArena) \slot\source_arena)
                 if: donor != 0 && Ownership\arena\releasable(donor) != status\ok
-                    monitor\leave(box)
+                    box_to_int\leave(box)
                     return: status\invalid
                 checked += 1U
             if: private_arena != 0 && Ownership\arena\releasable(private_arena) != status\ok
-                monitor\leave(box)
+                box_to_int\leave(box)
                 return: status\invalid
-            monitor\leave(box)
+            box_to_int\leave(box)
             return: status\ok
         shut:
-            @c.PostFields: fields reference\fields(box)
-            monitor\enter(box)
+            @c.PostFields: fields box_to_ref_PostFields\fields(box)
+            box_to_int\enter(box)
             @c.lmx: inbox (cast: (@c.lmx) \fields\inbox)
             @c.KernelArena: private_arena (cast: (@c.KernelArena) \fields\inbox_arena)
             while: \fields\inbox_count != 0U
@@ -136,44 +136,44 @@ Post:
             \fields\inbox_count := 0U
             \fields\outbox_count := 0U
             \fields\staged_count := 0U
-            monitor\leave(box)
+            box_to_int\leave(box)
             return: status\ok
         close:
             int: admission closable()
             if: admission != status\ok
                 return: admission
             return: shut()
-    ring_shape:
+    arena_parent_count:
         @c.KernelArena: arena
         @c.lmx: parent
         size_t: count
         return: @c.lmx
         create:
-            @c.lmx: ring RuntimeRecords\array\create(arena; parent; count)
+            @c.lmx: ring RuntimeRecords\arena_parent_count\create_array(arena; parent; count)
             if: ring = 0
                 return: 0
             @@: slots (cast: (@@) ring\storage)
             size_t: index 0U
             while: index < count
-                @c.lmx: row RuntimeRecords\shape\create(arena; ring; c.sizeof(c.PostInboxSlotFields) / c.sizeof(@))
+                @c.lmx: row RuntimeRecords\arena_parent_count\create_shape(arena; ring; c.sizeof(c.PostInboxSlotFields) / c.sizeof(@))
                 if: row = 0
                     return: 0
                 @c.PostInboxSlotFields: fields (cast: (@c.PostInboxSlotFields) row\storage)
-                fields\target := RuntimeRecords\pointer\make(arena; 0)
-                fields\source_arena := RuntimeRecords\pointer\make(arena; 0)
-                if: RuntimeRecords\fields\complete(row) = 0
+                fields\target := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
+                fields\source_arena := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
+                if: RuntimeRecords\item\complete(row) = 0
                     return: 0
                 slots[index] := row
                 index += 1U
             return: ring
-    monitor:
+    box_to_int:
         @c.lmx: box
         return: int
         enter:
-            @c.PostFields: fields reference\fields(box)
+            @c.PostFields: fields box_to_ref_PostFields\fields(box)
             if: fields = 0
                 return: status\invalid
-            size_t: self Platform\thread\id()
+            size_t: self Platform\size_t\id()
             if: self = 0U
                 return: status\invalid
             if: c.__atomic_load_n(fields\monitor_owner; c.__ATOMIC_RELAXED) = self
@@ -188,10 +188,10 @@ Post:
             \fields\monitor_depth := 1U
             return: status\ok
         leave:
-            @c.PostFields: fields reference\fields(box)
+            @c.PostFields: fields box_to_ref_PostFields\fields(box)
             if: fields = 0
                 return: status\invalid
-            size_t: self Platform\thread\id()
+            size_t: self Platform\size_t\id()
             if: c.__atomic_load_n(fields\monitor_owner; c.__ATOMIC_RELAXED) != self || \fields\monitor_depth = 0U
                 return: status\invalid
             \fields\monitor_depth := \fields\monitor_depth - 1U
@@ -200,11 +200,8 @@ Post:
             c.__atomic_store_n(fields\monitor_owner; 0U; c.__ATOMIC_RELAXED)
             c.__atomic_store_n(fields\monitor_held; 0; c.__ATOMIC_RELEASE)
             return: status\ok
-    ring:
-        @c.lmx: box
-        return: int
         grow:
-            @c.PostFields: fields reference\fields(box)
+            @c.PostFields: fields box_to_ref_PostFields\fields(box)
             if: fields = 0
                 return: status\invalid
             @c.KernelArena: arena (cast: (@c.KernelArena) \fields\inbox_arena)
@@ -219,7 +216,7 @@ Post:
             size_t: capacity old\length + step
             if: capacity > (cast: (size_t) -1) / c.sizeof(@)
                 return: status\full
-            @c.lmx: grown ring_shape\create(arena; old\parent; capacity)
+            @c.lmx: grown arena_parent_count\create(arena; old\parent; capacity)
             if: grown = 0
                 return: status\full
             @@: from (cast: (@@) old\storage)
@@ -238,174 +235,8 @@ Post:
             \fields\inbox_head := 0U
             \fields\inbox_tail := \fields\inbox_count
             return: status\ok
-    admission:
-        @c.KernelArena: arena
-        @c.lmx: target
-        return: int
-        check:
-            if: target = 0 || Arena\value\owns(arena; (cast: (@byte) target)) = 0
-                return: status\refused
-            if: Message\value\is_message(target) = 0
-                return: status\refused
-            return: status\ok
-    transfer:
-        @c.KernelArena: arena
-        @c.lmx: box
-        @c.lmx: target
-        @c.KernelArena: donor
-        return: int
-        accept:
-            if: arena = 0 || box = 0 || target = 0
-                return: status\invalid
-            @c.KernelArena: home arena
-            if: donor != 0 && donor != arena
-                home := donor
-            if: admission\check(home; target) != status\ok
-                return: status\refused
-            if: monitor\enter(box) != status\ok
-                return: status\invalid
-            @c.PostFields: fields reference\fields(box)
-            @c.lmx: inbox (cast: (@c.lmx) \fields\inbox)
-            if: inbox = 0 || inbox\length = 0U || inbox\storage = 0
-                monitor\leave(box)
-                return: status\invalid
-            if: \fields\inbox_count >= inbox\length
-                int: result ring\grow(box)
-                if: result != status\ok
-                    monitor\leave(box)
-                    return: result
-                inbox := (cast: (@c.lmx) \fields\inbox)
-            size_t: at \fields\inbox_tail % inbox\length
-            @@: slots (cast: (@@) inbox\storage)
-            @c.lmx: row (cast: (@c.lmx) slots[at])
-            @c.PostInboxSlotFields: slot (cast: (@c.PostInboxSlotFields) row\storage)
-            \slot\target := target
-            if: donor != arena
-                \slot\source_arena := donor
-            else:
-                \slot\source_arena := 0
-            \fields\inbox_tail := (at + 1U) % inbox\length
-            \fields\inbox_count := \fields\inbox_count + 1U
-            monitor\leave(box)
-            return: status\ok
-    nodes:
-        @c.KernelArena: arena
-        @c.lmx: box
-        return: @c.lmx
-        take:
-            @c.PostFields: fields reference\fields(box)
-            if: fields = 0
-                return: 0
-            @c.lmx: row (cast: (@c.lmx) \fields\free_nodes)
-            if: row != 0
-                @c.PostLinkFields: link (cast: (@c.PostLinkFields) row\storage)
-                \fields\free_nodes := \link\next
-                \link\next := 0
-                return: row
-            row := RuntimeRecords\shape\create(arena; box; c.sizeof(c.PostLinkFields) / c.sizeof(@))
-            if: row = 0
-                return: 0
-            @c.PostLinkFields: link (cast: (@c.PostLinkFields) row\storage)
-            link\target := RuntimeRecords\pointer\make(arena; 0)
-            link\next := RuntimeRecords\pointer\make(arena; 0)
-            if: RuntimeRecords\fields\complete(row) = 0
-                return: 0
-            return: row
-    outgoing:
-        @c.KernelArena: arena
-        @c.lmx: box
-        @c.lmx: target
-        return: int
-        stage:
-            @c.PostFields: fields reference\fields(box)
-            if: fields = 0
-                return: status\invalid
-            if: admission\check(arena; target) != status\ok
-                return: status\refused
-            @c.lmx: row nodes\take(arena; box)
-            if: row = 0
-                return: status\full
-            @c.PostLinkFields: link (cast: (@c.PostLinkFields) row\storage)
-            \link\target := target
-            \link\next := 0
-            @c.lmx: tail (cast: (@c.lmx) \fields\staged_tail)
-            if: tail = 0
-                \fields\staged := row
-            else:
-                @c.PostLinkFields: previous (cast: (@c.PostLinkFields) tail\storage)
-                \previous\next := row
-            \fields\staged_tail := row
-            \fields\staged_count := \fields\staged_count + 1U
-            return: status\ok
-    receive:
-        @c.KernelArena: arena
-        @c.lmx: box
-        return: @c.lmx
-        take:
-            if: monitor\enter(box) != status\ok
-                return: 0
-            @c.PostFields: fields reference\fields(box)
-            @c.lmx: inbox (cast: (@c.lmx) \fields\inbox)
-            if: inbox = 0 || inbox\length = 0U || inbox\storage = 0 || \fields\inbox_count = 0U
-                monitor\leave(box)
-                return: 0
-            size_t: index \fields\inbox_head % inbox\length
-            @@: slots (cast: (@@) inbox\storage)
-            @c.lmx: row (cast: (@c.lmx) slots[index])
-            @c.PostInboxSlotFields: slot (cast: (@c.PostInboxSlotFields) row\storage)
-            @c.KernelArena: donor (cast: (@c.KernelArena) \slot\source_arena)
-            if: donor != 0
-                if: arena = 0 || Ownership\pair\attach(arena; donor) != 0
-                    monitor\leave(box)
-                    return: 0
-                Ownership\arena\release(donor)
-                \slot\source_arena := 0
-            @c.lmx: target (cast: (@c.lmx) \slot\target)
-            \slot\target := 0
-            \fields\inbox_head := (index + 1U) % inbox\length
-            \fields\inbox_count := \fields\inbox_count - 1U
-            monitor\leave(box)
-            completion\received(arena; target)
-            return: target
-    completion:
-        @c.KernelArena: arena
-        @c.lmx: target
-        received:
-            if: arena != 0 && target != 0 && Message\value\is_message(target) != 0 && Message\value\is_thread(target) = 0
-                @c.MessageFields: message Message\reference\fields(target)
-                c.__atomic_store_n(message\success; 1; c.__ATOMIC_RELAXED)
-    raw:
-        @c.lmx: box
-        return: @c.lmx
-        inbox:
-            return: receive\take(0; box)
-        outbox:
-            @c.PostFields: fields reference\fields(box)
-            if: fields = 0
-                return: 0
-            @c.lmx: row (cast: (@c.lmx) \fields\outbox)
-            if: row = 0
-                return: 0
-            @c.PostLinkFields: link (cast: (@c.PostLinkFields) row\storage)
-            @c.lmx: target (cast: (@c.lmx) \link\target)
-            \fields\outbox := \link\next
-            if: \fields\outbox = 0
-                \fields\outbox_tail := 0
-            \fields\outbox_count := \fields\outbox_count - 1U
-            \link\target := 0
-            \link\next := \fields\free_nodes
-            \fields\free_nodes := row
-            return: target
-        api:
-            @c.PostFields: fields reference\fields(box)
-            if: fields = 0
-                return: 0
-            return: (cast: (@c.lmx) \fields\api)
-    box:
-        @c.lmx: box
-        return: int
         publish:
-            @c.PostFields: fields reference\fields(box)
+            @c.PostFields: fields box_to_ref_PostFields\fields(box)
             if: fields = 0
                 return: status\invalid
             if: \fields\staged = 0
@@ -423,7 +254,7 @@ Post:
             \fields\staged_count := 0U
             return: status\ok
         discard:
-            @c.PostFields: fields reference\fields(box)
+            @c.PostFields: fields box_to_ref_PostFields\fields(box)
             if: fields = 0
                 return: status\invalid
             @c.lmx: row (cast: (@c.lmx) \fields\staged)
@@ -438,42 +269,215 @@ Post:
             \fields\staged_tail := 0
             \fields\staged_count := 0U
             return: status\ok
-    counts:
+    arena_target_to_int:
+        @c.KernelArena: arena
+        @c.lmx: target
+        return: int
+        check:
+            if: target = 0 || Arena\arena_address\owns_value(arena; (cast: (@byte) target)) = 0
+                return: status\refused
+            if: Message\item_to_int\is_message(target) = 0
+                return: status\refused
+            return: status\ok
+    arena_box_target_donor:
+        @c.KernelArena: arena
+        @c.lmx: box
+        @c.lmx: target
+        @c.KernelArena: donor
+        return: int
+        accept:
+            if: arena = 0 || box = 0 || target = 0
+                return: status\invalid
+            @c.KernelArena: home arena
+            if: donor != 0 && donor != arena
+                home := donor
+            if: arena_target_to_int\check(home; target) != status\ok
+                return: status\refused
+            if: box_to_int\enter(box) != status\ok
+                return: status\invalid
+            @c.PostFields: fields box_to_ref_PostFields\fields(box)
+            @c.lmx: inbox (cast: (@c.lmx) \fields\inbox)
+            if: inbox = 0 || inbox\length = 0U || inbox\storage = 0
+                box_to_int\leave(box)
+                return: status\invalid
+            if: \fields\inbox_count >= inbox\length
+                int: result box_to_int\grow(box)
+                if: result != status\ok
+                    box_to_int\leave(box)
+                    return: result
+                inbox := (cast: (@c.lmx) \fields\inbox)
+            size_t: at \fields\inbox_tail % inbox\length
+            @@: slots (cast: (@@) inbox\storage)
+            @c.lmx: row (cast: (@c.lmx) slots[at])
+            @c.PostInboxSlotFields: slot (cast: (@c.PostInboxSlotFields) row\storage)
+            \slot\target := target
+            if: donor != arena
+                \slot\source_arena := donor
+            else:
+                \slot\source_arena := 0
+            \fields\inbox_tail := (at + 1U) % inbox\length
+            \fields\inbox_count := \fields\inbox_count + 1U
+            box_to_int\leave(box)
+            return: status\ok
+    arena_box_to_ref_lmx:
+        @c.KernelArena: arena
+        @c.lmx: box
+        return: @c.lmx
+        take_nodes:
+            @c.PostFields: fields box_to_ref_PostFields\fields(box)
+            if: fields = 0
+                return: 0
+            @c.lmx: row (cast: (@c.lmx) \fields\free_nodes)
+            if: row != 0
+                @c.PostLinkFields: link (cast: (@c.PostLinkFields) row\storage)
+                \fields\free_nodes := \link\next
+                \link\next := 0
+                return: row
+            row := RuntimeRecords\arena_parent_count\create_shape(arena; box; c.sizeof(c.PostLinkFields) / c.sizeof(@))
+            if: row = 0
+                return: 0
+            @c.PostLinkFields: link (cast: (@c.PostLinkFields) row\storage)
+            link\target := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
+            link\next := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
+            if: RuntimeRecords\item\complete(row) = 0
+                return: 0
+            return: row
+        take_receive:
+            if: box_to_int\enter(box) != status\ok
+                return: 0
+            @c.PostFields: fields box_to_ref_PostFields\fields(box)
+            @c.lmx: inbox (cast: (@c.lmx) \fields\inbox)
+            if: inbox = 0 || inbox\length = 0U || inbox\storage = 0 || \fields\inbox_count = 0U
+                box_to_int\leave(box)
+                return: 0
+            size_t: index \fields\inbox_head % inbox\length
+            @@: slots (cast: (@@) inbox\storage)
+            @c.lmx: row (cast: (@c.lmx) slots[index])
+            @c.PostInboxSlotFields: slot (cast: (@c.PostInboxSlotFields) row\storage)
+            @c.KernelArena: donor (cast: (@c.KernelArena) \slot\source_arena)
+            if: donor != 0
+                if: arena = 0 || Ownership\destination_source_to_int\attach(arena; donor) != 0
+                    box_to_int\leave(box)
+                    return: 0
+                Ownership\arena\release(donor)
+                \slot\source_arena := 0
+            @c.lmx: target (cast: (@c.lmx) \slot\target)
+            \slot\target := 0
+            \fields\inbox_head := (index + 1U) % inbox\length
+            \fields\inbox_count := \fields\inbox_count - 1U
+            box_to_int\leave(box)
+            arena_target\received(arena; target)
+            return: target
+        open:
+            if: box_to_ref_PostFields\fields(box) = 0
+                return: 0
+            @c.lmx: cursor RuntimeRecords\arena_parent_count\create_shape(arena; box; c.sizeof(c.PostCursorFields) / c.sizeof(@))
+            if: cursor = 0
+                return: 0
+            @c.PostCursorFields: fields (cast: (@c.PostCursorFields) cursor\storage)
+            fields\box := RuntimeRecords\arena_value_to_ref_ref\make(arena; box)
+            fields\index := RuntimeRecords\arena_value_to_ref_size_t\make(arena; 0U)
+            fields\has_current := RuntimeRecords\arena_value_to_ref_int\make(arena; 0)
+            fields\open := RuntimeRecords\arena_value_to_ref_int\make(arena; 1)
+            if: RuntimeRecords\item\complete(cursor) = 0
+                return: 0
+            return: cursor
+    arena_box_target:
+        @c.KernelArena: arena
+        @c.lmx: box
+        @c.lmx: target
+        return: int
+        stage:
+            @c.PostFields: fields box_to_ref_PostFields\fields(box)
+            if: fields = 0
+                return: status\invalid
+            if: arena_target_to_int\check(arena; target) != status\ok
+                return: status\refused
+            @c.lmx: row arena_box_to_ref_lmx\take_nodes(arena; box)
+            if: row = 0
+                return: status\full
+            @c.PostLinkFields: link (cast: (@c.PostLinkFields) row\storage)
+            \link\target := target
+            \link\next := 0
+            @c.lmx: tail (cast: (@c.lmx) \fields\staged_tail)
+            if: tail = 0
+                \fields\staged := row
+            else:
+                @c.PostLinkFields: previous (cast: (@c.PostLinkFields) tail\storage)
+                \previous\next := row
+            \fields\staged_tail := row
+            \fields\staged_count := \fields\staged_count + 1U
+            return: status\ok
+    arena_target:
+        @c.KernelArena: arena
+        @c.lmx: target
+        received:
+            if: arena != 0 && target != 0 && Message\item_to_int\is_message(target) != 0 && Message\item_to_int\is_thread(target) = 0
+                @c.MessageFields: message Message\item_to_ref_MessageFields\fields(target)
+                c.__atomic_store_n(message\success; 1; c.__ATOMIC_RELAXED)
+    box_to_ref_lmx:
+        @c.lmx: box
+        return: @c.lmx
+        inbox:
+            return: arena_box_to_ref_lmx\take_receive(0; box)
+        outbox:
+            @c.PostFields: fields box_to_ref_PostFields\fields(box)
+            if: fields = 0
+                return: 0
+            @c.lmx: row (cast: (@c.lmx) \fields\outbox)
+            if: row = 0
+                return: 0
+            @c.PostLinkFields: link (cast: (@c.PostLinkFields) row\storage)
+            @c.lmx: target (cast: (@c.lmx) \link\target)
+            \fields\outbox := \link\next
+            if: \fields\outbox = 0
+                \fields\outbox_tail := 0
+            \fields\outbox_count := \fields\outbox_count - 1U
+            \link\target := 0
+            \link\next := \fields\free_nodes
+            \fields\free_nodes := row
+            return: target
+        api:
+            @c.PostFields: fields box_to_ref_PostFields\fields(box)
+            if: fields = 0
+                return: 0
+            return: (cast: (@c.lmx) \fields\api)
+    box_to_size_t:
         @c.lmx: box
         return: size_t
         inbox:
-            if: monitor\enter(box) != status\ok
+            if: box_to_int\enter(box) != status\ok
                 return: 0U
-            @c.PostFields: fields reference\fields(box)
+            @c.PostFields: fields box_to_ref_PostFields\fields(box)
             size_t: count \fields\inbox_count
-            monitor\leave(box)
+            box_to_int\leave(box)
             return: count
         outbox:
-            @c.PostFields: fields reference\fields(box)
+            @c.PostFields: fields box_to_ref_PostFields\fields(box)
             if: fields = 0
                 return: 0U
             return: \fields\outbox_count
         staged:
-            @c.PostFields: fields reference\fields(box)
+            @c.PostFields: fields box_to_ref_PostFields\fields(box)
             if: fields = 0
                 return: 0U
             return: \fields\staged_count
-    snapshot:
+    arena_box_parent:
         @c.KernelArena: arena
         @c.lmx: box
         @c.lmx: parent
         return: @c.lmx
         inbox:
-            if: monitor\enter(box) != status\ok
+            if: box_to_int\enter(box) != status\ok
                 return: 0
-            @c.PostFields: fields reference\fields(box)
+            @c.PostFields: fields box_to_ref_PostFields\fields(box)
             @c.lmx: ring (cast: (@c.lmx) \fields\inbox)
             if: ring = 0 || ring\length = 0U || ring\storage = 0
-                monitor\leave(box)
+                box_to_int\leave(box)
                 return: 0
-            @c.lmx: copy RuntimeRecords\array\create(arena; parent; \fields\inbox_count)
+            @c.lmx: copy RuntimeRecords\arena_parent_count\create_array(arena; parent; \fields\inbox_count)
             if: copy = 0
-                monitor\leave(box)
+                box_to_int\leave(box)
                 return: 0
             @@: source (cast: (@@) ring\storage)
             @@: destination (cast: (@@) copy\storage)
@@ -484,27 +488,9 @@ Post:
                 @c.PostInboxSlotFields: slot (cast: (@c.PostInboxSlotFields) row\storage)
                 destination[index] := \slot\target
                 index += 1U
-            monitor\leave(box)
+            box_to_int\leave(box)
             return: copy
-    cursor:
-        @c.KernelArena: arena
-        @c.lmx: box
-        return: @c.lmx
-        open:
-            if: reference\fields(box) = 0
-                return: 0
-            @c.lmx: cursor RuntimeRecords\shape\create(arena; box; c.sizeof(c.PostCursorFields) / c.sizeof(@))
-            if: cursor = 0
-                return: 0
-            @c.PostCursorFields: fields (cast: (@c.PostCursorFields) cursor\storage)
-            fields\box := RuntimeRecords\pointer\make(arena; box)
-            fields\index := RuntimeRecords\number\make(arena; 0U)
-            fields\has_current := RuntimeRecords\flag\make(arena; 0)
-            fields\open := RuntimeRecords\flag\make(arena; 1)
-            if: RuntimeRecords\fields\complete(cursor) = 0
-                return: 0
-            return: cursor
-    cursor_value:
+    cursor_to_ref_lmx:
         @c.lmx: cursor
         return: @c.lmx
         next:
@@ -512,15 +498,15 @@ Post:
                 return: 0
             @c.PostCursorFields: current (cast: (@c.PostCursorFields) cursor\storage)
             @c.lmx: box (cast: (@c.lmx) \current\box)
-            if: \current\open = 0 || box = 0 || monitor\enter(box) != status\ok
+            if: \current\open = 0 || box = 0 || box_to_int\enter(box) != status\ok
                 return: 0
-            @c.PostFields: fields reference\fields(box)
+            @c.PostFields: fields box_to_ref_PostFields\fields(box)
             @c.lmx: inbox (cast: (@c.lmx) \fields\inbox)
             if: \current\has_current != 0
                 \current\index := \current\index + 1U
             if: inbox = 0 || inbox\length = 0U || \current\index >= \fields\inbox_count
                 \current\has_current := 0
-                monitor\leave(box)
+                box_to_int\leave(box)
                 return: 0
             size_t: at (\fields\inbox_head + \current\index) % inbox\length
             @@: slots (cast: (@@) inbox\storage)
@@ -528,9 +514,9 @@ Post:
             @c.PostInboxSlotFields: slot (cast: (@c.PostInboxSlotFields) row\storage)
             @c.lmx: result (cast: (@c.lmx) \slot\target)
             \current\has_current := 1
-            monitor\leave(box)
+            box_to_int\leave(box)
             return: result
-    cursor_owned:
+    arena_cursor:
         @c.KernelArena: arena
         @c.lmx: cursor
         return: @c.lmx
@@ -539,13 +525,13 @@ Post:
                 return: 0
             @c.PostCursorFields: current (cast: (@c.PostCursorFields) cursor\storage)
             @c.lmx: box (cast: (@c.lmx) \current\box)
-            if: \current\open = 0 || \current\has_current = 0 || box = 0 || monitor\enter(box) != status\ok
+            if: \current\open = 0 || \current\has_current = 0 || box = 0 || box_to_int\enter(box) != status\ok
                 return: 0
-            @c.PostFields: fields reference\fields(box)
+            @c.PostFields: fields box_to_ref_PostFields\fields(box)
             @c.lmx: inbox (cast: (@c.lmx) \fields\inbox)
             if: inbox = 0 || inbox\length = 0U || \current\index >= \fields\inbox_count
                 \current\has_current := 0
-                monitor\leave(box)
+                box_to_int\leave(box)
                 return: 0
             size_t: at (\fields\inbox_head + \current\index) % inbox\length
             @@: slots (cast: (@@) inbox\storage)
@@ -553,8 +539,8 @@ Post:
             @c.PostInboxSlotFields: slot (cast: (@c.PostInboxSlotFields) row\storage)
             @c.KernelArena: donor (cast: (@c.KernelArena) \slot\source_arena)
             if: donor != 0
-                if: arena = 0 || Ownership\pair\attach(arena; donor) != 0
-                    monitor\leave(box)
+                if: arena = 0 || Ownership\destination_source_to_int\attach(arena; donor) != 0
+                    box_to_int\leave(box)
                     return: 0
                 Ownership\arena\release(donor)
                 \slot\source_arena := 0
@@ -582,10 +568,10 @@ Post:
             else:
                 \fields\inbox_tail := (\fields\inbox_head + \fields\inbox_count) % inbox\length
             \current\has_current := 0
-            monitor\leave(box)
-            completion\received(arena; result)
+            box_to_int\leave(box)
+            arena_target\received(arena; result)
             return: result
-    cursor_state:
+    cursor_to_int:
         @c.lmx: cursor
         return: int
         close:
@@ -597,7 +583,7 @@ Post:
             \fields\has_current := 0
             \fields\open := 0
             return: status\ok
-    monitor_pair:
+    source_destination:
         @c.lmx: source
         @c.lmx: destination
         return: int
@@ -609,12 +595,12 @@ Post:
             if: (cast: (uintptr_t) source) > (cast: (uintptr_t) destination)
                 first := destination
                 second := source
-            int: entered monitor\enter(first)
+            int: entered box_to_int\enter(first)
             if: entered != status\ok
                 return: entered
-            entered := monitor\enter(second)
+            entered := box_to_int\enter(second)
             if: entered != status\ok
-                monitor\leave(first)
+                box_to_int\leave(first)
             return: entered
         leave:
             if: source = 0 || destination = 0 || source = destination
@@ -624,12 +610,12 @@ Post:
             if: (cast: (uintptr_t) source) > (cast: (uintptr_t) destination)
                 first := destination
                 second := source
-            int: result monitor\leave(second)
-            int: other monitor\leave(first)
+            int: result box_to_int\leave(second)
+            int: other box_to_int\leave(first)
             if: result != status\ok
                 return: result
             return: other
-    relay:
+    source_arena_source_destination_arena_destination_index:
         @c.KernelArena: source_arena
         @c.lmx: source
         @c.KernelArena: destination_arena
@@ -637,12 +623,12 @@ Post:
         size_t: index
         return: int
         send:
-            if: source_arena = 0 || destination_arena = 0 || monitor_pair\enter(source; destination) != status\ok
+            if: source_arena = 0 || destination_arena = 0 || source_destination\enter(source; destination) != status\ok
                 return: status\invalid
-            @c.PostFields: fields reference\fields(source)
+            @c.PostFields: fields box_to_ref_PostFields\fields(source)
             @c.lmx: inbox (cast: (@c.lmx) \fields\inbox)
             if: inbox = 0 || inbox\length = 0U || inbox\storage = 0 || index >= \fields\inbox_count
-                monitor_pair\leave(source; destination)
+                source_destination\leave(source; destination)
                 return: status\invalid
             @@: slots (cast: (@@) inbox\storage)
             size_t: at (\fields\inbox_head + index) % inbox\length
@@ -651,11 +637,11 @@ Post:
             @c.lmx: target (cast: (@c.lmx) \slot\target)
             @c.KernelArena: donor (cast: (@c.KernelArena) \slot\source_arena)
             if: donor = 0 && source_arena != destination_arena
-                monitor_pair\leave(source; destination)
+                source_destination\leave(source; destination)
                 return: status\refused
-            int: accepted transfer\accept(destination_arena; destination; target; donor)
+            int: accepted arena_box_target_donor\accept(destination_arena; destination; target; donor)
             if: accepted != status\ok
-                monitor_pair\leave(source; destination)
+                source_destination\leave(source; destination)
                 return: accepted
             size_t: position index
             while: position + 1U < \fields\inbox_count
@@ -679,9 +665,9 @@ Post:
                 \fields\inbox_tail := 0U
             else:
                 \fields\inbox_tail := (\fields\inbox_head + \fields\inbox_count) % inbox\length
-            monitor_pair\leave(source; destination)
+            source_destination\leave(source; destination)
             return: status\ok
-    cursor_relay:
+    source_arena_cursor_destination_arena_destination:
         @c.KernelArena: source_arena
         @c.lmx: cursor
         @c.KernelArena: destination_arena
@@ -693,11 +679,11 @@ Post:
             @c.PostCursorFields: current (cast: (@c.PostCursorFields) cursor\storage)
             if: \current\open = 0 || \current\has_current = 0 || \current\box = 0
                 return: status\invalid
-            int: result relay\send(source_arena; (cast: (@c.lmx) \current\box); destination_arena; destination; \current\index)
+            int: result source_arena_source_destination_arena_destination_index\send(source_arena; (cast: (@c.lmx) \current\box); destination_arena; destination; \current\index)
             if: result = status\ok
                 \current\has_current := 0
             return: result
-    interface_accept:
+    arena_box_target_queue:
         @c.KernelArena: arena
         @c.lmx: box
         @c.lmx: target
@@ -705,29 +691,29 @@ Post:
         return: int
         call:
             if: queue = lane\inbox
-                return: transfer\accept(arena; box; target; 0)
+                return: arena_box_target_donor\accept(arena; box; target; 0)
             if: queue = lane\outbox
-                return: outgoing\stage(arena; box; target)
+                return: arena_box_target\stage(arena; box; target)
             return: status\invalid
-    interface_take:
+    box_queue_to_ref_lmx:
         @c.lmx: box
         int: queue
         return: @c.lmx
         call:
             if: queue = lane\inbox
-                return: raw\inbox(box)
+                return: box_to_ref_lmx\inbox(box)
             if: queue = lane\outbox
-                return: raw\outbox(box)
+                return: box_to_ref_lmx\outbox(box)
             return: 0
-    interface_count:
+    box_queue_to_size_t:
         @c.lmx: box
         int: queue
         return: size_t
         call:
             if: queue = lane\inbox
-                return: counts\inbox(box)
+                return: box_to_size_t\inbox(box)
             if: queue = lane\outbox
-                return: counts\outbox(box)
+                return: box_to_size_t\outbox(box)
             if: queue = lane\staged
-                return: counts\staged(box)
+                return: box_to_size_t\staged(box)
             return: 0U

@@ -2,7 +2,7 @@ Child:
     status:
         int: ok 0
         int: invalid 1
-    source:
+    source_arena_child_arena_graph_eternal_roots_limit:
         @c.KernelArena: source_arena
         @c.KernelArena: child_arena
         @c.lmx: graph
@@ -12,22 +12,22 @@ Child:
         create:
             if: source_arena = 0 || child_arena = 0 || graph = 0
                 return: 0
-            @c.KernelArena: scratch Message\canonical_chunk_size\open(Types\context\canonical(child_arena); child_arena\chunk_size)
+            @c.KernelArena: scratch Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(child_arena); child_arena\chunk_size)
             if: scratch = 0
                 return: 0
-            @c.lmx: checkpoint Checkpoint\pair\mark(scratch; child_arena)
+            @c.lmx: checkpoint Checkpoint\scratch_arena\mark(scratch; child_arena)
             if: checkpoint = 0
                 Ownership\arena\release(scratch)
                 return: 0
-            @c.lmx: copied GraphTransfer\request\copy(source_arena; child_arena; graph; eternal_roots)
+            @c.lmx: copied GraphTransfer\source_destination_graph_eternal_roots\copy(source_arena; child_arena; graph; eternal_roots)
             @c.lmx: child 0
             if: copied != 0
-                child := Thread\source\create(child_arena; copied; limit; source_arena)
+                child := Thread\arena_graph_limit_view\create(child_arena; copied; limit; source_arena)
             if: child = 0
-                Checkpoint\point\revert(child_arena; checkpoint)
+                Checkpoint\arena_point\revert(child_arena; checkpoint)
             Ownership\arena\release(scratch)
             return: child
-    reservation:
+    parent_source_arena_child_arena_result_graph_eternal_roots_limit:
         @c.lmx: parent
         @c.KernelArena: source_arena
         @c.KernelArena: child_arena
@@ -37,25 +37,25 @@ Child:
         ulong: limit
         return: @c.lmx
         reserve:
-            @c.ThreadFields: fields Thread\value\fields(parent)
+            @c.ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(parent)
             if: fields = 0 || source_arena = 0 || child_arena = 0 || \fields\state != Thread\state\turn
                 return: 0
             if: source_arena = child_arena
                 return: 0
-            if: result != 0 && Arena\address\owns(source_arena; (cast: (@byte) result)) = 0
+            if: result != 0 && Arena\arena_address\owns_address(source_arena; (cast: (@byte) result)) = 0
                 return: 0
-            @c.lmx: row RuntimeRecords\shape\create(source_arena; parent; c.sizeof(c.ReservationFields) / c.sizeof(@))
+            @c.lmx: row RuntimeRecords\arena_parent_count\create_shape(source_arena; parent; c.sizeof(c.ReservationFields) / c.sizeof(@))
             if: row = 0
                 return: 0
             @c.ReservationFields: entry (cast: (@c.ReservationFields) row\storage)
-            entry\result := RuntimeRecords\pointer\make(source_arena; result)
-            entry\message := RuntimeRecords\pointer\make(source_arena; 0)
-            entry\arena := RuntimeRecords\pointer\make(source_arena; child_arena)
-            entry\thread := RuntimeRecords\pointer\make(source_arena; 0)
-            entry\next := RuntimeRecords\pointer\make(source_arena; 0)
-            if: RuntimeRecords\fields\complete(row) = 0
+            entry\result := RuntimeRecords\arena_value_to_ref_ref\make(source_arena; result)
+            entry\message := RuntimeRecords\arena_value_to_ref_ref\make(source_arena; 0)
+            entry\arena := RuntimeRecords\arena_value_to_ref_ref\make(source_arena; child_arena)
+            entry\thread := RuntimeRecords\arena_value_to_ref_ref\make(source_arena; 0)
+            entry\next := RuntimeRecords\arena_value_to_ref_ref\make(source_arena; 0)
+            if: RuntimeRecords\item\complete(row) = 0
                 return: 0
-            @c.lmx: child source\create(source_arena; child_arena; graph; eternal_roots; limit)
+            @c.lmx: child source_arena_child_arena_graph_eternal_roots_limit\create(source_arena; child_arena; graph; eternal_roots; limit)
             if: child = 0
                 return: 0
             \entry\message := child
@@ -70,32 +70,32 @@ Child:
                     last := (cast: (@c.ReservationFields) tail\storage)
                 \last\next := row
             return: child
-    publication:
+    parent_arena:
         @c.lmx: parent
         @c.KernelArena: arena
         return: int
         publishable:
-            @c.ThreadFields: fields Thread\value\fields(parent)
+            @c.ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(parent)
             if: fields = 0 || arena = 0
                 return: status\invalid
-            @c.lmx: registry Thread\references\service(parent)
+            @c.lmx: registry Thread\item_to_ref_lmx\service(parent)
             @c.lmx: row (cast: (@c.lmx) \fields\prepared)
             while: row != 0
                 @c.ReservationFields: entry (cast: (@c.ReservationFields) row\storage)
                 @c.lmx: child (cast: (@c.lmx) \entry\thread)
                 @c.KernelArena: child_arena (cast: (@c.KernelArena) \entry\arena)
-                @c.ThreadFields: child_fields Thread\value\fields(child)
+                @c.ThreadFields: child_fields Thread\item_to_ref_ThreadFields\fields(child)
                 if: child_fields = 0 || child_arena = 0
                     return: status\invalid
-                if: Thread\membership\addable(arena; parent; child) != 0
+                if: Thread\arena_parent_child\addable(arena; parent; child) != 0
                     return: status\invalid
-                if: registry != 0 && Service\registration\registrable(arena; registry; child; child_arena) != 0
+                if: registry != 0 && Service\arena_service_target_target_arena\registrable(arena; registry; child; child_arena) != 0
                     return: status\invalid
                 row := (cast: (@c.lmx) \entry\next)
             return: status\ok
         provide:
-            @c.ThreadFields: fields Thread\value\fields(parent)
-            @c.lmx: registry Thread\references\service(parent)
+            @c.ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(parent)
+            @c.lmx: registry Thread\item_to_ref_lmx\service(parent)
             size_t: rows 0U
             @c.lmx: counted (cast: (@c.lmx) \fields\prepared)
             while: counted != 0
@@ -106,17 +106,17 @@ Child:
                 return: status\ok
             # the first change of a publication is the reservation of the room of every row: the capacity of the members array and of the
             # registry; it allocates and changes no visible state (length, content, links), so the rows below find their room ready
-            @c.lmx: children Thread\references\children(parent)
-            if: Arrays\size\reserve(arena; children; children\length + rows) != 0
+            @c.lmx: children Thread\item_to_ref_lmx\children(parent)
+            if: Arrays\arena_item_count\reserve(arena; children; children\length + rows) != 0
                 return: status\invalid
             if: registry != 0
-                @c.ServiceFields: registry_fields Service\reference\fields(registry)
-                if: Service\allocation\reserve(arena; registry; \registry_fields\count + rows) != Service\status\ok
+                @c.ServiceFields: registry_fields Service\service_to_ref_ServiceFields\fields(registry)
+                if: Service\arena_service_need\reserve(arena; registry; \registry_fields\count + rows) != Service\status\ok
                     return: status\invalid
             return: status\ok
         commit:
-            @c.ThreadFields: fields Thread\value\fields(parent)
-            @c.lmx: registry Thread\references\service(parent)
+            @c.ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(parent)
+            @c.lmx: registry Thread\item_to_ref_lmx\service(parent)
             @c.lmx: row (cast: (@c.lmx) \fields\prepared)
             while: row != 0
                 @c.ReservationFields: entry (cast: (@c.ReservationFields) row\storage)
@@ -124,11 +124,11 @@ Child:
                 @c.lmx: child (cast: (@c.lmx) \entry\thread)
                 @c.KernelArena: child_arena (cast: (@c.KernelArena) \entry\arena)
                 # the room is reserved by provide; what can still run out of memory is the record of a registration (see DECISIONS)
-                if: Thread\membership\append(arena; parent; child) != 0
+                if: Thread\arena_parent_child\append(arena; parent; child) != 0
                     return: status\invalid
-                if: registry != 0 && Service\registration\place(arena; registry; child; child_arena) != 0
+                if: registry != 0 && Service\arena_service_target_target_arena\place(arena; registry; child; child_arena) != 0
                     return: status\invalid
-                @c.ThreadFields: child_fields Thread\value\fields(child)
+                @c.ThreadFields: child_fields Thread\item_to_ref_ThreadFields\fields(child)
                 @@: result (cast: (@@) \entry\result)
                 \child_fields\result := result
                 if: result != 0
@@ -144,11 +144,11 @@ Child:
             if: provided != status\ok
                 return: provided
             return: commit()
-    owner:
+    parent:
         @c.lmx: parent
         return: int
         droppable:
-            @c.ThreadFields: fields Thread\value\fields(parent)
+            @c.ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(parent)
             if: fields = 0
                 return: status\invalid
             @c.lmx: row (cast: (@c.lmx) \fields\prepared)
@@ -158,24 +158,24 @@ Child:
                 if: Ownership\arena\releasable(arena) != 0
                     return: status\invalid
                 @c.lmx: child (cast: (@c.lmx) \entry\thread)
-                @c.ThreadFields: child_fields Thread\value\fields(child)
-                if: child_fields != 0 && \child_fields\mail != 0 && ThreadMail\owned\closable(arena; child) != 0
+                @c.ThreadFields: child_fields Thread\item_to_ref_ThreadFields\fields(child)
+                if: child_fields != 0 && \child_fields\mail != 0 && ThreadMail\arena_item\closable(arena; child) != 0
                     return: status\invalid
                 row := (cast: (@c.lmx) \entry\next)
             return: status\ok
         discard:
-            @c.ThreadFields: fields Thread\value\fields(parent)
+            @c.ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(parent)
             @c.lmx: row (cast: (@c.lmx) \fields\prepared)
             while: row != 0
                 @c.ReservationFields: entry (cast: (@c.ReservationFields) row\storage)
                 @c.lmx: next (cast: (@c.lmx) \entry\next)
                 @c.KernelArena: arena (cast: (@c.KernelArena) \entry\arena)
                 @c.lmx: child (cast: (@c.lmx) \entry\thread)
-                @c.ThreadFields: child_fields Thread\value\fields(child)
+                @c.ThreadFields: child_fields Thread\item_to_ref_ThreadFields\fields(child)
                 # droppable has checked the mailbox and the arena of every row: only forms without checks run here
                 if: child_fields != 0 && \child_fields\mail != 0
-                    ThreadMail\owned\shut(arena; child)
-                Arena\owner\release(arena)
+                    ThreadMail\arena_item\shut(arena; child)
+                Arena\arena\release(arena)
                 \fields\prepared := next
                 row := next
             return: status\ok
@@ -184,23 +184,23 @@ Child:
             if: admission != status\ok
                 return: admission
             return: discard()
-    handoff:
+    parent_arena_child_arena_message:
         @c.KernelArena: parent_arena
         @c.KernelArena: child_arena
         @c.lmx: message
         return: int
         attachable:
-            @c.MessageFields: fields Message\reference\fields(message)
+            @c.MessageFields: fields Message\item_to_ref_MessageFields\fields(message)
             if: parent_arena = 0 || child_arena = 0 || fields = 0
                 return: status\invalid
             if: c.__atomic_load_n(fields\handoff_ready; c.__ATOMIC_RELAXED) = 0
                 return: status\invalid
-            if: Ownership\pair\preflight(parent_arena; child_arena) != 0
+            if: Ownership\destination_source_to_int\preflight(parent_arena; child_arena) != 0
                 return: status\invalid
             return: status\ok
         hand:
-            Ownership\pair\splice(parent_arena; child_arena)
-            Arena\owner\release(child_arena)
+            Ownership\destination_source_to_int\splice(parent_arena; child_arena)
+            Arena\arena\release(child_arena)
             return: status\ok
         attach:
             int: admission attachable()

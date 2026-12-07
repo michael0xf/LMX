@@ -2,78 +2,78 @@ include: "<string.h>"
 NamesCheck:
     return: int
     run:
-        @c.KernelArena: arena Arena\configuration\create(128U)
+        @c.KernelArena: arena Arena\chunk_size\create(128U)
         if: arena = 0
             return: 1
-        if: Types\arena\start(arena) != 0
+        if: Types\arena_to_int\start(arena) != 0
             return: 32
-        @c.lmx: data Records\header\create(arena; Types\owner\structure(arena); 0; 2U)
-        @c.lmx: child Records\header\create(arena; Types\owner\structure(arena); data; 0U)
+        @c.lmx: data Records\arena_description_parent_count\create(arena; Types\arena_to_ref_lmx\structure(arena); 0; 2U)
+        @c.lmx: child Records\arena_description_parent_count\create(arena; Types\arena_to_ref_lmx\structure(arena); data; 0U)
         if: data = 0 || child = 0
             return: 2
         @@: slots (cast: (@@) data\storage)
         slots[0] := child
         slots[1] := child
-        if: Names\binding\bind(arena; @slots[0]; "alpha"; 5U) != 0 || Names\binding\bind(arena; @slots[1]; "beta"; 4U) != 0
+        if: Names\arena_slot_bytes_count\bind(arena; @slots[0]; "alpha"; 5U) != 0 || Names\arena_slot_bytes_count\bind(arena; @slots[1]; "beta"; 4U) != 0
             return: 3
-        @c.lmx: first Names\slot\lookup(arena; @slots[0])
-        @c.lmx: second Names\slot\lookup(arena; @slots[1])
+        @c.lmx: first Names\arena_slot\lookup(arena; @slots[0])
+        @c.lmx: second Names\arena_slot\lookup(arena; @slots[1])
         if: first = 0 || second = 0 || first = second || first\length != 5U || second\length != 4U
             return: 4
         if: c.memcmp(first\storage; "alpha"; 5U) != 0 || c.memcmp(second\storage; "beta"; 4U) != 0
             return: 5
-        if: first != Names\text\intern(arena; "alpha"; 5U) || first = Names\text\intern(arena; "`alpha`"; 7U)
+        if: first != Names\arena_bytes_count\intern(arena; "alpha"; 5U) || first = Names\arena_bytes_count\intern(arena; "`alpha`"; 7U)
             return: 6
-        if: Names\binding\bind(arena; @slots[0]; "gamma"; 5U) = 0 || Names\binding\bind(arena; @slots[0]; "alpha"; 5U) != 0
+        if: Names\arena_slot_bytes_count\bind(arena; @slots[0]; "gamma"; 5U) = 0 || Names\arena_slot_bytes_count\bind(arena; @slots[0]; "alpha"; 5U) != 0
             return: 7
-        if: Names\structure_slot\register(arena; child; @slots[1]) != 0 || Names\structure_slot\register(arena; child; @slots[1]) != 0
+        if: Names\arena_structure_slot\register(arena; child; @slots[1]) != 0 || Names\arena_structure_slot\register(arena; child; @slots[1]) != 0
             return: 12
-        if: Names\structure_slot\register(arena; child; @slots[0]) = 0 || Names\structure\find(arena; child) != @slots[1]
+        if: Names\arena_structure_slot\register(arena; child; @slots[0]) = 0 || Names\arena_structure\find(arena; child) != @slots[1]
             return: 13
         int: number 77
-        slots[0] := Records\typed\write(arena; Types\owner\integer(arena); @number)
-        if: Names\slot\lookup(arena; @slots[0]) != first || child\parent != data || slots[1] != child
+        slots[0] := Records\arena_description_source\write(arena; Types\arena_to_ref_lmx\integer(arena); @number)
+        if: Names\arena_slot\lookup(arena; @slots[0]) != first || child\parent != data || slots[1] != child
             return: 8
-        if: Records\address\type_of((cast: (@byte) first)) != Types\owner\characters(arena)
+        if: Records\value\type_of((cast: (@byte) first)) != Types\arena_to_ref_lmx\characters(arena)
             return: 9
-        @c.lmx: empty Names\text\intern(arena; 0; 0U)
-        if: empty = 0 || empty\length != 0U || empty\storage != 0 || empty != Names\text\intern(arena; 0; 0U)
+        @c.lmx: empty Names\arena_bytes_count\intern(arena; 0; 0U)
+        if: empty = 0 || empty\length != 0U || empty\storage != 0 || empty != Names\arena_bytes_count\intern(arena; 0; 0U)
             return: 10
         @: foreign 0
-        if: Names\binding\bind(arena; @foreign; "foreign"; 7U) = 0
+        if: Names\arena_slot_bytes_count\bind(arena; @foreign; "foreign"; 7U) = 0
             return: 11
-        @c.KernelArena: child_arena Arena\configuration\create(64U)
+        @c.KernelArena: child_arena Arena\chunk_size\create(64U)
         if: child_arena = 0 || Types\arena_canonical\start(child_arena; arena) != 0
             return: 14
         @c.KernelRootFields: original (cast: (@c.KernelRootFields) arena\root\storage)
         @c.KernelRootFields: child_state (cast: (@c.KernelRootFields) child_arena\root\storage)
-        if: Types\context\canonical(child_arena) != arena || original\type_rows != child_state\type_rows || original\names != child_state\names
+        if: Types\arena_to_ref_KernelArena\canonical(child_arena) != arena || original\type_rows != child_state\type_rows || original\names != child_state\names
             return: 26
         if: original\slot_names = child_state\slot_names || original\declarations = child_state\declarations || original\owner = child_state\owner || original\thread = child_state\thread
             return: 27
-        if: Names\text\intern(child_arena; "alpha"; 5U) != first || Types\owner\integer(child_arena) != Types\owner\integer(arena)
+        if: Names\arena_bytes_count\intern(child_arena; "alpha"; 5U) != first || Types\arena_to_ref_lmx\integer(child_arena) != Types\arena_to_ref_lmx\integer(arena)
             return: 15
-        if: Types\target\pointer(child_arena; Types\owner\integer(child_arena)) != Types\target\pointer(arena; Types\owner\integer(arena))
+        if: Types\arena_item\pointer(child_arena; Types\arena_to_ref_lmx\integer(child_arena)) != Types\arena_item\pointer(arena; Types\arena_to_ref_lmx\integer(arena))
             return: 16
-        @c.lmx: child_data Graph\shape\create(child_arena; 0; 2U)
+        @c.lmx: child_data Graph\arena_parent_count\create(child_arena; 0; 2U)
         if: child_data = 0
             return: 17
         @@: child_slots (cast: (@@) child_data\storage)
-        if: child_slots[0] != child_slots[1] || Arena\value\owns(child_arena; (cast: (@byte) child_slots[0])) = 0
+        if: child_slots[0] != child_slots[1] || Arena\arena_address\owns_value(child_arena; (cast: (@byte) child_slots[0])) = 0
             return: 28
-        if: Names\binding\bind(child_arena; @child_slots[0]; "alpha"; 5U) != 0 || Names\slot\lookup(child_arena; @child_slots[0]) != first
+        if: Names\arena_slot_bytes_count\bind(child_arena; @child_slots[0]; "alpha"; 5U) != 0 || Names\arena_slot\lookup(child_arena; @child_slots[0]) != first
             return: 18
-        if: Names\slot\lookup(arena; @child_slots[0]) != 0 || Names\slot\lookup(child_arena; @slots[0]) != 0
+        if: Names\arena_slot\lookup(arena; @child_slots[0]) != 0 || Names\arena_slot\lookup(child_arena; @slots[0]) != 0
             return: 19
-        @c.KernelArena: another Arena\configuration\create(32U)
-        if: another = 0 || Types\arena_canonical\start(another; arena) != 0 || Names\text\intern(another; "alpha"; 5U) != first
+        @c.KernelArena: another Arena\chunk_size\create(32U)
+        if: another = 0 || Types\arena_canonical\start(another; arena) != 0 || Names\arena_bytes_count\intern(another; "alpha"; 5U) != first
             return: 23
-        @c.lmx: other_data Graph\shape\create(another; 0; 1U)
-        if: other_data = 0 || Records\value\read(other_data; 0U) = child_slots[0]
+        @c.lmx: other_data Graph\arena_parent_count\create(another; 0; 1U)
+        if: other_data = 0 || Records\owner_index_to_ref\read(other_data; 0U) = child_slots[0]
             return: 24
-        Arena\owner\release(another)
-        Arena\owner\release(child_arena)
+        Arena\arena\release(another)
+        Arena\arena\release(child_arena)
         if: first\length != 5U || c.memcmp(first\storage; "alpha"; 5U) != 0
             return: 21
-        Arena\owner\release(arena)
+        Arena\arena\release(arena)
         return: 0

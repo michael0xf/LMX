@@ -5,7 +5,7 @@ Reparent:
         int: ok 0
         int: invalid 1
         int: owner_refused 2
-    search:
+    items_value:
         @c.lmx: items
         @: value
         return: int
@@ -17,38 +17,44 @@ Reparent:
                     return: 1
                 index += 1U
             return: 0
-    list:
+    arena_items_value:
         @c.KernelArena: arena
         @c.lmx: items
         @: value
         return: int
         append:
-            if: value = 0 || search\contains(items; value) != 0
+            if: value = 0 || items_value\contains(items; value) != 0
                 return: status\ok
             size_t: index items\length
-            if: Arrays\size\resize(arena; items; index + 1U) != 0
+            if: Arrays\arena_item_count\resize(arena; items; index + 1U) != 0
                 return: status\invalid
             @@: slots (cast: (@@) items\storage)
             slots[index] := value
             return: status\ok
-    ancestry:
+    child_proposed:
         @c.lmx: child
         @c.lmx: proposed
         return: int
         valid:
-            if: Message\value\is_thread(child) = 0 || Message\value\is_thread(proposed) = 0 || child = proposed
+            if: Message\item_to_int\is_thread(child) = 0 || Message\item_to_int\is_thread(proposed) = 0 || child = proposed
                 return: 0
-            @c.KernelArena: source Thread\storage\arena(child)
-            @c.KernelArena: destination Thread\storage\arena(proposed)
-            if: source = 0 || destination = 0 || Types\context\canonical(source) != Types\context\canonical(destination)
+            @c.KernelArena: source Thread\item_to_ref_KernelArena\arena(child)
+            @c.KernelArena: destination Thread\item_to_ref_KernelArena\arena(proposed)
+            if: source = 0 || destination = 0 || Types\arena_to_ref_KernelArena\canonical(source) != Types\arena_to_ref_KernelArena\canonical(destination)
                 return: 0
             @c.lmx: current proposed
             while: current != 0
                 if: current = child
                     return: 0
-                current := Thread\references\parent(current)
+                current := Thread\item_to_ref_lmx\parent(current)
             return: 1
-    visibility:
+        preflight:
+            @c.KernelArena: home Thread\item_to_ref_KernelArena\arena(child)
+            return: home_moved_view_proposed_external_prepare\run(home; child; home; proposed; 0; 0)
+        prepare:
+            @c.KernelArena: home Thread\item_to_ref_KernelArena\arena(child)
+            return: home_moved_view_proposed_external_prepare\run(home; child; home; proposed; 0; 1)
+    owner_subject_moved_proposed:
         @c.KernelArena: owner
         @c.lmx: subject
         @c.lmx: moved
@@ -57,14 +63,14 @@ Reparent:
         contains:
             @c.lmx: current subject
             while: current != 0
-                if: Thread\storage\arena(current) = owner
+                if: Thread\item_to_ref_KernelArena\arena(current) = owner
                     return: 1
                 if: current = moved
                     current := proposed
                 else:
-                    current := Thread\references\parent(current)
+                    current := Thread\item_to_ref_lmx\parent(current)
             return: 0
-    context:
+    scratch_moved_proposed_home_view_external:
         @c.KernelArena: scratch
         @c.lmx: moved
         @c.lmx: proposed
@@ -73,63 +79,63 @@ Reparent:
         int: external
         return: @c.lmx
         create:
-            @c.lmx: context RuntimeRecords\shape\create(scratch; scratch\root; c.sizeof(c.ReparentFields) / c.sizeof(@))
+            @c.lmx: context RuntimeRecords\arena_parent_count\create_shape(scratch; scratch\root; c.sizeof(c.ReparentFields) / c.sizeof(@))
             if: context = 0
                 return: 0
-            @c.lmx: subjects RuntimeRecords\array\create(scratch; context; 0U)
-            @c.lmx: branches RuntimeRecords\array\create(scratch; context; 0U)
-            @c.lmx: edges RuntimeRecords\array\create(scratch; context; 0U)
-            if: subjects = 0 || branches = 0 || edges = 0 || list\append(scratch; subjects; moved) != 0
+            @c.lmx: subjects RuntimeRecords\arena_parent_count\create_array(scratch; context; 0U)
+            @c.lmx: branches RuntimeRecords\arena_parent_count\create_array(scratch; context; 0U)
+            @c.lmx: edges RuntimeRecords\arena_parent_count\create_array(scratch; context; 0U)
+            if: subjects = 0 || branches = 0 || edges = 0 || arena_items_value\append(scratch; subjects; moved) != 0
                 return: 0
             @c.ReparentFields: fields (cast: (@c.ReparentFields) context\storage)
-            fields\moved := RuntimeRecords\pointer\make(scratch; moved)
-            fields\proposed := RuntimeRecords\pointer\make(scratch; proposed)
-            fields\scratch := RuntimeRecords\pointer\make(scratch; scratch)
-            fields\home := RuntimeRecords\pointer\make(scratch; home)
-            fields\view := RuntimeRecords\pointer\make(scratch; view)
-            fields\subjects := RuntimeRecords\pointer\make(scratch; subjects)
-            fields\branches := RuntimeRecords\pointer\make(scratch; branches)
-            fields\edges := RuntimeRecords\pointer\make(scratch; edges)
-            fields\external := RuntimeRecords\flag\make(scratch; external)
-            if: RuntimeRecords\fields\complete(context) = 0
+            fields\moved := RuntimeRecords\arena_value_to_ref_ref\make(scratch; moved)
+            fields\proposed := RuntimeRecords\arena_value_to_ref_ref\make(scratch; proposed)
+            fields\scratch := RuntimeRecords\arena_value_to_ref_ref\make(scratch; scratch)
+            fields\home := RuntimeRecords\arena_value_to_ref_ref\make(scratch; home)
+            fields\view := RuntimeRecords\arena_value_to_ref_ref\make(scratch; view)
+            fields\subjects := RuntimeRecords\arena_value_to_ref_ref\make(scratch; subjects)
+            fields\branches := RuntimeRecords\arena_value_to_ref_ref\make(scratch; branches)
+            fields\edges := RuntimeRecords\arena_value_to_ref_ref\make(scratch; edges)
+            fields\external := RuntimeRecords\arena_value_to_ref_int\make(scratch; external)
+            if: RuntimeRecords\item\complete(context) = 0
                 return: 0
             return: context
-    subject:
+    context_item:
         @c.lmx: context
         @c.lmx: item
         return: @c.KernelArena
         arena:
-            if: Message\value\is_thread(item) != 0
-                return: Thread\storage\arena(item)
+            if: Message\item_to_int\is_thread(item) != 0
+                return: Thread\item_to_ref_KernelArena\arena(item)
             @c.ReparentFields: fields (cast: (@c.ReparentFields) context\storage)
             if: \fields\external != 0 && \fields\moved = item
                 return: (cast: (@c.KernelArena) \fields\home)
             return: 0
-    ownership:
+    context_item_value:
         @c.lmx: context
         @c.lmx: item
         @byte: value
         return: @c.KernelArena
         find:
-            @c.KernelArena: home subject\arena(context; item)
-            @c.KernelArena: owner GraphTransfer\ownership\find(home; value)
+            @c.KernelArena: home context_item\arena(context; item)
+            @c.KernelArena: owner GraphTransfer\arena_address\find(home; value)
             if: owner != 0
                 return: owner
             @c.ReparentFields: fields (cast: (@c.ReparentFields) context\storage)
-            owner := GraphTransfer\ownership\find((cast: (@c.KernelArena) \fields\view); value)
+            owner := GraphTransfer\arena_address\find((cast: (@c.KernelArena) \fields\view); value)
             if: owner != 0 || \fields\external != 0
                 return: owner
             @c.lmx: proposed (cast: (@c.lmx) \fields\proposed)
             while: proposed != 0
-                @c.KernelArena: destination Thread\storage\arena(proposed)
+                @c.KernelArena: destination Thread\item_to_ref_KernelArena\arena(proposed)
                 if: destination = 0 || destination\root = 0
                     return: 0
                 @c.KernelRootFields: roots (cast: (@c.KernelRootFields) destination\root\storage)
-                if: Arena\address\owns(destination; value) != 0 || Arena\value\owns(destination; value) != 0 || value = \roots\owner
+                if: Arena\arena_address\owns_address(destination; value) != 0 || Arena\arena_address\owns_value(destination; value) != 0 || value = \roots\owner
                     return: destination
-                proposed := Thread\references\parent(proposed)
+                proposed := Thread\item_to_ref_lmx\parent(proposed)
             return: 0
-    selected:
+    context_owner_branch:
         @c.lmx: context
         @c.KernelArena: owner
         @c.lmx: branch
@@ -146,25 +152,25 @@ Reparent:
                 if: \fields\branch = branch
                     return: (cast: (int) (\fields\owner != owner))
                 index += 1U
-            @c.lmx: row RuntimeRecords\shape\create(scratch; branches; c.sizeof(c.ReparentBranchFields) / c.sizeof(@))
+            @c.lmx: row RuntimeRecords\arena_parent_count\create_shape(scratch; branches; c.sizeof(c.ReparentBranchFields) / c.sizeof(@))
             if: row = 0
                 return: status\invalid
             @c.ReparentBranchFields: fields (cast: (@c.ReparentBranchFields) row\storage)
-            fields\branch := RuntimeRecords\pointer\make(scratch; branch)
-            fields\owner := RuntimeRecords\pointer\make(scratch; owner)
-            if: RuntimeRecords\fields\complete(row) = 0 || Arrays\size\resize(scratch; branches; index + 1U) != 0
+            fields\branch := RuntimeRecords\arena_value_to_ref_ref\make(scratch; branch)
+            fields\owner := RuntimeRecords\arena_value_to_ref_ref\make(scratch; owner)
+            if: RuntimeRecords\item\complete(row) = 0 || Arrays\arena_item_count\resize(scratch; branches; index + 1U) != 0
                 return: status\invalid
             slots := (cast: (@@) branches\storage)
             slots[index] := row
             return: status\ok
-    edit:
+    context_owner_place_before:
         @c.lmx: context
         @c.KernelArena: owner
         @@: place
         @byte: before
         return: int
         append:
-            if: place = 0 || Retention\bytes\inside(owner; (cast: (@byte) place); c.sizeof(@)) = 0
+            if: place = 0 || Retention\arena_address_count\inside(owner; (cast: (@byte) place); c.sizeof(@)) = 0
                 return: status\invalid
             @: actual 0
             c.memcpy(@actual; place; c.sizeof(@))
@@ -181,20 +187,20 @@ Reparent:
                 if: \fields\place = place
                     return: (cast: (int) (\fields\before != before || \fields\owner != owner))
                 index += 1U
-            @c.lmx: row RuntimeRecords\shape\create(scratch; edges; c.sizeof(c.ReparentEdgeFields) / c.sizeof(@))
+            @c.lmx: row RuntimeRecords\arena_parent_count\create_shape(scratch; edges; c.sizeof(c.ReparentEdgeFields) / c.sizeof(@))
             if: row = 0
                 return: status\invalid
             @c.ReparentEdgeFields: fields (cast: (@c.ReparentEdgeFields) row\storage)
-            fields\place := RuntimeRecords\pointer\make(scratch; place)
-            fields\before := RuntimeRecords\pointer\make(scratch; before)
-            fields\after := RuntimeRecords\pointer\make(scratch; 0)
-            fields\owner := RuntimeRecords\pointer\make(scratch; owner)
-            if: RuntimeRecords\fields\complete(row) = 0 || Arrays\size\resize(scratch; edges; index + 1U) != 0
+            fields\place := RuntimeRecords\arena_value_to_ref_ref\make(scratch; place)
+            fields\before := RuntimeRecords\arena_value_to_ref_ref\make(scratch; before)
+            fields\after := RuntimeRecords\arena_value_to_ref_ref\make(scratch; 0)
+            fields\owner := RuntimeRecords\arena_value_to_ref_ref\make(scratch; owner)
+            if: RuntimeRecords\item\complete(row) = 0 || Arrays\arena_item_count\resize(scratch; edges; index + 1U) != 0
                 return: status\invalid
             slots := (cast: (@@) edges\storage)
             slots[index] := row
             return: status\ok
-    edge:
+    context_subject_todo_value_place:
         @c.lmx: context
         @c.lmx: subject
         @c.lmx: todo
@@ -205,18 +211,18 @@ Reparent:
             if: value = 0
                 return: status\ok
             @c.ReparentFields: state (cast: (@c.ReparentFields) context\storage)
-            @c.KernelArena: home Reparent\subject\arena(context; subject)
+            @c.KernelArena: home Reparent\context_item\arena(context; subject)
             if: home = 0
                 return: status\invalid
-            if: Retention\canonical\type(home; value) != 0
+            if: Retention\arena_value\type(home; value) != 0
                 return: status\ok
-            @c.KernelArena: owner ownership\find(context; subject; value)
+            @c.KernelArena: owner context_item_value\find(context; subject; value)
             if: owner = 0
                 if: \state\external = 0
                     return: status\ok
                 return: status\invalid
-            @c.lmx: description Retention\descriptor\read(owner; value)
-            if: description = Types\owner\message(home) || description = Types\owner\thread(home)
+            @c.lmx: description Retention\owner_value\read(owner; value)
+            if: description = Types\arena_to_ref_lmx\message(home) || description = Types\arena_to_ref_lmx\thread(home)
                 if: \state\external != 0
                     return: status\invalid
                 return: status\ok
@@ -224,70 +230,70 @@ Reparent:
             if: owner = home
                 if: description = 0
                     return: status\ok
-                return: list\append(scratch; todo; value)
+                return: arena_items_value\append(scratch; todo; value)
             @c.lmx: branch (cast: (@c.lmx) value)
             @c.lmx: moved (cast: (@c.lmx) \state\moved)
             @c.lmx: proposed (cast: (@c.lmx) \state\proposed)
-            if: \state\external = 0 && visibility\contains(owner; subject; moved; proposed) != 0
+            if: \state\external = 0 && owner_subject_moved_proposed\contains(owner; subject; moved; proposed) != 0
                 return: status\ok
-            if: selected\append(context; owner; branch) != 0
+            if: context_owner_branch\append(context; owner; branch) != 0
                 return: status\invalid
-            return: edit\append(context; home; place; value)
-    graph:
+            return: context_owner_place_before\append(context; home; place; value)
+    context_subject:
         @c.lmx: context
         @c.lmx: subject
         return: int
         scan:
             @c.ReparentFields: state (cast: (@c.ReparentFields) context\storage)
             @c.KernelArena: scratch (cast: (@c.KernelArena) \state\scratch)
-            @c.KernelArena: home Reparent\subject\arena(context; subject)
-            @c.MessageFields: message Message\reference\fields(subject)
+            @c.KernelArena: home Reparent\context_item\arena(context; subject)
+            @c.MessageFields: message Message\item_to_ref_MessageFields\fields(subject)
             if: home = 0 || message = 0
                 return: status\invalid
-            @c.lmx: todo RuntimeRecords\array\create(scratch; context; 0U)
-            if: todo = 0 || edge\follow(context; subject; todo; (cast: (@byte) \message\graph); message\graph) != 0
+            @c.lmx: todo RuntimeRecords\arena_parent_count\create_array(scratch; context; 0U)
+            if: todo = 0 || context_subject_todo_value_place\follow(context; subject; todo; (cast: (@byte) \message\graph); message\graph) != 0
                 return: status\invalid
             size_t: index 0U
             while: index < todo\length
                 @@: values (cast: (@@) todo\storage)
                 @byte: value (cast: (@byte) values[index])
-                @c.lmx: description Retention\descriptor\read(home; value)
+                @c.lmx: description Retention\owner_value\read(home; value)
                 if: description = 0
                     return: status\invalid
                 @c.KernelTypeFields: type (cast: (@c.KernelTypeFields) description\storage)
-                if: type\family = Types\owner\pointer(home)
+                if: type\family = Types\arena_to_ref_lmx\pointer(home)
                     @@: target (cast: (@@) value)
-                    if: edge\follow(context; subject; todo; (cast: (@byte) \target); target) != 0
+                    if: context_subject_todo_value_place\follow(context; subject; todo; (cast: (@byte) \target); target) != 0
                         return: status\invalid
-                if: type\family = Types\owner\structure(home) || type\family = Types\owner\characters(home)
+                if: type\family = Types\arena_to_ref_lmx\structure(home) || type\family = Types\arena_to_ref_lmx\characters(home)
                     @c.lmx: item (cast: (@c.lmx) value)
-                    if: edge\follow(context; subject; todo; (cast: (@byte) item\parent); (cast: (@@) @item\parent)) != 0
+                    if: context_subject_todo_value_place\follow(context; subject; todo; (cast: (@byte) item\parent); (cast: (@@) @item\parent)) != 0
                         return: status\invalid
                     size_t: width c.sizeof(@)
-                    @c.lmx: element Types\owner\pointer(home)
-                    if: type\family = Types\owner\characters(home)
-                        element := Arrays\element\dense(home; description)
+                    @c.lmx: element Types\arena_to_ref_lmx\pointer(home)
+                    if: type\family = Types\arena_to_ref_lmx\characters(home)
+                        element := Arrays\arena_description\dense(home; description)
                         if: element = 0
                             return: status\invalid
-                        width := Types\description\bytes(element)
+                        width := Types\item\bytes(element)
                     if: width = 0U || item\length > (cast: (size_t) -1) / width
                         return: status\invalid
-                    if: item\length != 0U && Retention\bytes\inside(home; (cast: (@byte) item\storage); item\length * width) = 0
+                    if: item\length != 0U && Retention\arena_address_count\inside(home; (cast: (@byte) item\storage); item\length * width) = 0
                         return: status\invalid
                     @c.KernelTypeFields: element_fields (cast: (@c.KernelTypeFields) element\storage)
-                    if: type\family = Types\owner\structure(home) || element_fields\family = Types\owner\pointer(home)
+                    if: type\family = Types\arena_to_ref_lmx\structure(home) || element_fields\family = Types\arena_to_ref_lmx\pointer(home)
                         @@: slots (cast: (@@) item\storage)
                         size_t: position 0U
                         while: position < item\length
-                            if: edge\follow(context; subject; todo; (cast: (@byte) slots[position]); @slots[position]) != 0
+                            if: context_subject_todo_value_place\follow(context; subject; todo; (cast: (@byte) slots[position]); @slots[position]) != 0
                                 return: status\invalid
                             position += 1U
                     @: body 0
-                    if: Tables\native_code\read(home; item; @body) != 0 || (body != 0 && \state\external != 0)
+                    if: Tables\arena_key_body\read(home; item; @body) != 0 || (body != 0 && \state\external != 0)
                         return: status\invalid
                 index += 1U
             return: status\ok
-    scan:
+    context:
         @c.lmx: context
         return: int
         subjects:
@@ -298,17 +304,17 @@ Reparent:
             while: index < subjects\length
                 @@: values (cast: (@@) subjects\storage)
                 @c.lmx: subject (cast: (@c.lmx) values[index])
-                if: graph\scan(context; subject) != 0
+                if: context_subject\scan(context; subject) != 0
                     return: status\invalid
                 size_t: position 0U
                 size_t: count 0U
-                if: Message\value\is_thread(subject) != 0
-                    count := Thread\members\count(subject)
+                if: Message\item_to_int\is_thread(subject) != 0
+                    count := Thread\item_to_size_t\count(subject)
                 while: position < count
-                    @c.lmx: child Thread\indexed\at(subject; position)
+                    @c.lmx: child Thread\item_index\at(subject; position)
                     if: child = 0
                         return: status\invalid
-                    if: list\append(scratch; subjects; child) != 0
+                    if: arena_items_value\append(scratch; subjects; child) != 0
                         return: status\invalid
                     position += 1U
                 index += 1U
@@ -316,7 +322,29 @@ Reparent:
             if: branches\length != 0U
                 return: status\owner_refused
             return: status\ok
-    staged:
+        perform:
+            int: result Reparent\context\subjects(context)
+            if: result != status\owner_refused
+                return: result
+            @c.ReparentFields: state (cast: (@c.ReparentFields) context\storage)
+            @c.KernelArena: scratch (cast: (@c.KernelArena) \state\scratch)
+            @c.KernelArena: home (cast: (@c.KernelArena) \state\home)
+            @c.KernelArena: view (cast: (@c.KernelArena) \state\view)
+            @c.KernelArena: arena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(home); home\chunk_size)
+            if: arena = 0
+                return: status\invalid
+            @c.lmx: root Graph\arena_parent_count\create(arena; 0; 0U)
+            @c.lmx: owner Message\arena_graph\plain(arena; root)
+            @c.lmx: transfer GraphTransfer\scratch_source_destination_eternal_roots\create(scratch; view; arena; 0)
+            result := status\invalid
+            if: owner != 0 && transfer != 0
+                @c.TransferFields: fields (cast: (@c.TransferFields) transfer\storage)
+                \fields\external := \state\external
+                \fields\materialize := 1
+                result := context_arena_transfer\publish(context; arena; transfer)
+            Ownership\arena\release(arena)
+            return: result
+    context_arena_transfer:
         @c.lmx: context
         @c.KernelArena: arena
         @c.lmx: transfer
@@ -329,16 +357,16 @@ Reparent:
             while: index < branches\length
                 @c.lmx: row (cast: (@c.lmx) selected[index])
                 @c.ReparentBranchFields: branch (cast: (@c.ReparentBranchFields) row\storage)
-                if: GraphTransfer\record\copy(transfer; (cast: (@byte) \branch\branch)) = 0
+                if: GraphTransfer\context_value\copy(transfer; (cast: (@byte) \branch\branch)) = 0
                     return: status\invalid
                 index += 1U
-            if: GraphTransfer\repair\pointers(transfer) != 0
+            if: GraphTransfer\context\pointers(transfer) != 0
                 return: status\invalid
             index := 0U
             while: index < branches\length
                 @c.lmx: row (cast: (@c.lmx) selected[index])
                 @c.ReparentBranchFields: branch (cast: (@c.ReparentBranchFields) row\storage)
-                @c.lmx: copied (cast: (@c.lmx) GraphTransfer\mapping\find(transfer; (cast: (@byte) \branch\branch)))
+                @c.lmx: copied (cast: (@c.lmx) GraphTransfer\context_source\find(transfer; (cast: (@byte) \branch\branch)))
                 if: copied = 0
                     return: status\invalid
                 index += 1U
@@ -348,12 +376,12 @@ Reparent:
             while: index < edges\length
                 @c.lmx: row (cast: (@c.lmx) changes[index])
                 @c.ReparentEdgeFields: edge (cast: (@c.ReparentEdgeFields) row\storage)
-                @byte: moved GraphTransfer\mapping\find(transfer; (cast: (@byte) \edge\before))
+                @byte: moved GraphTransfer\context_source\find(transfer; (cast: (@byte) \edge\before))
                 if: moved = 0
                     return: status\invalid
                 \edge\after := moved
                 @c.KernelArena: home (cast: (@c.KernelArena) \edge\owner)
-                if: Retention\bytes\inside(home; (cast: (@byte) \edge\place); c.sizeof(@)) = 0
+                if: Retention\arena_address_count\inside(home; (cast: (@byte) \edge\place); c.sizeof(@)) = 0
                     return: status\invalid
                 @: current 0
                 c.memcpy(@current; \edge\place; c.sizeof(@))
@@ -366,7 +394,7 @@ Reparent:
                 return: status\invalid
             @c.ReparentFields: state (cast: (@c.ReparentFields) context\storage)
             @c.KernelArena: destination (cast: (@c.KernelArena) \state\home)
-            if: Ownership\pair\attach(destination; arena) != 0
+            if: Ownership\destination_source_to_int\attach(destination; arena) != 0
                 return: status\invalid
             @c.lmx: edges (cast: (@c.lmx) \state\edges)
             @@: changes (cast: (@@) edges\storage)
@@ -378,32 +406,7 @@ Reparent:
                 c.memcpy(\edge\place; @value; c.sizeof(@))
                 index += 1U
             return: status\ok
-    preparation:
-        @c.lmx: context
-        return: int
-        perform:
-            int: result scan\subjects(context)
-            if: result != status\owner_refused
-                return: result
-            @c.ReparentFields: state (cast: (@c.ReparentFields) context\storage)
-            @c.KernelArena: scratch (cast: (@c.KernelArena) \state\scratch)
-            @c.KernelArena: home (cast: (@c.KernelArena) \state\home)
-            @c.KernelArena: view (cast: (@c.KernelArena) \state\view)
-            @c.KernelArena: arena Message\canonical_chunk_size\open(Types\context\canonical(home); home\chunk_size)
-            if: arena = 0
-                return: status\invalid
-            @c.lmx: root Graph\shape\create(arena; 0; 0U)
-            @c.lmx: owner Message\arena_graph\plain(arena; root)
-            @c.lmx: transfer GraphTransfer\session\create(scratch; view; arena; 0)
-            result := status\invalid
-            if: owner != 0 && transfer != 0
-                @c.TransferFields: fields (cast: (@c.TransferFields) transfer\storage)
-                \fields\external := \state\external
-                \fields\materialize := 1
-                result := staged\publish(context; arena; transfer)
-            Ownership\arena\release(arena)
-            return: result
-    operation:
+    home_moved_view_proposed_external_prepare:
         @c.KernelArena: home
         @c.lmx: moved
         @c.KernelArena: view
@@ -414,49 +417,39 @@ Reparent:
         run:
             if: moved = 0 || home = 0 || view = 0 || home\root = 0 || view\root = 0
                 return: status\invalid
-            if: Types\context\canonical(home) != Types\context\canonical(view)
+            if: Types\arena_to_ref_KernelArena\canonical(home) != Types\arena_to_ref_KernelArena\canonical(view)
                 return: status\invalid
-            if: external = 0 && ancestry\valid(moved; proposed) = 0
+            if: external = 0 && child_proposed\valid(moved; proposed) = 0
                 return: status\invalid
-            @c.KernelArena: scratch Message\canonical_chunk_size\open(Types\context\canonical(home); home\chunk_size)
+            @c.KernelArena: scratch Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(home); home\chunk_size)
             if: scratch = 0
                 return: status\invalid
-            @c.lmx: root Graph\shape\create(scratch; 0; 0U)
+            @c.lmx: root Graph\arena_parent_count\create(scratch; 0; 0U)
             @c.lmx: owner Message\arena_graph\plain(scratch; root)
-            @c.lmx: context Reparent\context\create(scratch; moved; proposed; home; view; external)
+            @c.lmx: context Reparent\scratch_moved_proposed_home_view_external\create(scratch; moved; proposed; home; view; external)
             int: result status\invalid
             if: owner != 0 && context != 0
                 if: prepare != 0
-                    result := preparation\perform(context)
+                    result := Reparent\context\perform(context)
                 else:
-                    result := scan\subjects(context)
+                    result := Reparent\context\subjects(context)
             Ownership\arena\release(scratch)
             return: result
-    pair:
-        @c.lmx: child
-        @c.lmx: proposed
-        return: int
-        preflight:
-            @c.KernelArena: home Thread\storage\arena(child)
-            return: operation\run(home; child; home; proposed; 0; 0)
-        prepare:
-            @c.KernelArena: home Thread\storage\arena(child)
-            return: operation\run(home; child; home; proposed; 0; 1)
-    external:
+    child:
         @c.lmx: child
         return: int
         preflight:
-            @c.KernelArena: home Thread\storage\arena(child)
-            return: operation\run(home; child; home; 0; 1; 0)
+            @c.KernelArena: home Thread\item_to_ref_KernelArena\arena(child)
+            return: home_moved_view_proposed_external_prepare\run(home; child; home; 0; 1; 0)
         prepare:
-            @c.KernelArena: home Thread\storage\arena(child)
-            return: operation\run(home; child; home; 0; 1; 1)
-    message:
+            @c.KernelArena: home Thread\item_to_ref_KernelArena\arena(child)
+            return: home_moved_view_proposed_external_prepare\run(home; child; home; 0; 1; 1)
+    arena_item_view:
         @c.KernelArena: arena
         @c.lmx: item
         @c.KernelArena: view
         return: int
         preflight:
-            return: operation\run(arena; item; view; 0; 1; 0)
+            return: home_moved_view_proposed_external_prepare\run(arena; item; view; 0; 1; 0)
         prepare:
-            return: operation\run(arena; item; view; 0; 1; 1)
+            return: home_moved_view_proposed_external_prepare\run(arena; item; view; 0; 1; 1)

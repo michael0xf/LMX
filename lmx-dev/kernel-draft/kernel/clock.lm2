@@ -1,20 +1,20 @@
 Clock:
-    wide:
+    uint64_t:
         return: uint64_t
         now:
-            return: Platform\clock\read()
-    ticks:
+            return: Platform\uint64_t\read()
+    ulong:
         return: ulong
         now:
-            return: (cast: (ulong) Platform\clock\read())
-    word:
+            return: (cast: (ulong) Platform\uint64_t\read())
+    size_t:
         return: size_t
         now:
-            return: (cast: (size_t) Platform\clock\read())
+            return: (cast: (size_t) Platform\uint64_t\read())
         half:
             size_t: zero 0U
             return: (zero - 1U) / 2U + 1U
-    elapsed:
+    start_now:
         uint64_t: start
         uint64_t: now
         return: uint64_t
@@ -22,12 +22,12 @@ Clock:
             if: now < start
                 return: 0U
             return: now - start
-    since:
+    start:
         uint64_t: start
         return: uint64_t
         read:
-            return: elapsed\between(start; wide\now())
-    stamp_age:
+            return: start_now\between(start; uint64_t\now())
+    stamp_now:
         ulong: stamp
         ulong: now
         return: ulong
@@ -35,17 +35,17 @@ Clock:
             if: stamp = 1U && now = 0U
                 return: 0U
             return: now - stamp
-    deadline:
+    deadline_now_to_int:
         size_t: deadline
         size_t: now
         return: int
         passed:
-            return: now - deadline < word\half()
-    waiting:
+            return: now - deadline < size_t\half()
+    deadline_now_to_size_t:
         size_t: deadline
         size_t: now
         return: size_t
         milliseconds:
-            if: Clock\deadline\passed(deadline; now) != 0
+            if: Clock\deadline_now_to_int\passed(deadline; now) != 0
                 return: 0U
             return: deadline - now

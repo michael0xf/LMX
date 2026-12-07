@@ -1,40 +1,40 @@
 include: "<stdio.h>"
 
 ProcessDeadline:
-    Entry :: @execution
-    bound:
+    Entry :: @payload
+    arena_deadline:
         @c.KernelArena: arena
         size_t: deadline
         return: @c.lmx
         arm:
             if: deadline = 0U
                 return: 0
-            size_t: wait Clock\waiting\milliseconds(deadline; Clock\word\now())
+            size_t: wait Clock\deadline_now_to_size_t\milliseconds(deadline; Clock\size_t\now())
             size_t: maximum (cast: (size_t) c.UINT_MAX) - 1U
             if: wait > maximum
                 wait := maximum
-            @c.lmx: item RuntimeRecords\shape\create(arena; 0; c.sizeof(c.ProcessDeadlineFields) / c.sizeof(@))
+            @c.lmx: item RuntimeRecords\arena_parent_count\create_shape(arena; 0; c.sizeof(c.ProcessDeadlineFields) / c.sizeof(@))
             if: item = 0
                 return: 0
             @c.ProcessDeadlineFields: fields (cast: (@c.ProcessDeadlineFields) item\storage)
-            fields\thread := RuntimeRecords\pointer\make(arena; 0)
-            fields\callback := RuntimeRecords\pointer\make(arena; 0)
-            fields\wait_ms := RuntimeRecords\unsigned_value\make(arena; (cast: (uint) wait))
-            fields\signaled := RuntimeRecords\flag\make(arena; 0)
-            fields\armed := RuntimeRecords\flag\make(arena; 0)
-            if: RuntimeRecords\fields\complete(item) = 0
+            fields\thread := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
+            fields\callback := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
+            fields\wait_ms := RuntimeRecords\arena_value_to_ref_uint\make(arena; (cast: (uint) wait))
+            fields\signaled := RuntimeRecords\arena_value_to_ref_int\make(arena; 0)
+            fields\armed := RuntimeRecords\arena_value_to_ref_int\make(arena; 0)
+            if: RuntimeRecords\item\complete(item) = 0
                 return: 0
-            @: handle Platform\carrier\create()
+            @: handle Platform\ref\create()
             if: handle = 0
                 return: 0
-            @Entry: entry @execution\watch
+            @Entry: entry @payload\watch
             @c.LmxCallback: callback sys\c\callback(entry; item)
             if: callback = 0
                 c.free(handle)
                 return: 0
             \fields\thread := handle
             \fields\callback := callback
-            if: Platform\launch\start(handle; callback) != 0
+            if: Platform\carrier_callback\start(handle; callback) != 0
                 \fields\thread := 0
                 \fields\callback := 0
                 c.lmx_callback_release(callback)
@@ -42,7 +42,7 @@ ProcessDeadline:
                 return: 0
             \fields\armed := 1
             return: item
-    value:
+    item:
         @c.lmx: item
         return: int
         disarm:
@@ -56,7 +56,7 @@ ProcessDeadline:
             @: handle (cast: (@) \fields\thread)
             @c.LmxCallback: callback (cast: (@c.LmxCallback) \fields\callback)
             c.__atomic_store_n(fields\signaled; 1; c.__ATOMIC_RELEASE)
-            if: Platform\joining\join(handle) != 0
+            if: Platform\carrier\join(handle) != 0
                 return: 1
             c.lmx_callback_release(callback)
             c.free(handle)
@@ -65,14 +65,14 @@ ProcessDeadline:
             \fields\wait_ms := 0U
             \fields\armed := 0
             return: 0
-    fatal:
+    int:
         return: int
         expire:
             c.fputs("lmx: the overall close deadline expired with the close still running; aborting rather than returning a partially closed runtime\n"; c.stderr)
             c.fflush(c.NULL)
             c.abort()
             return: 1
-    execution:
+    payload:
         @: payload
         return: int
         watch:
@@ -80,17 +80,17 @@ ProcessDeadline:
             if: item = 0 || item\storage = 0 || item\length != c.sizeof(c.ProcessDeadlineFields) / c.sizeof(@)
                 return: 1
             @c.ProcessDeadlineFields: fields (cast: (@c.ProcessDeadlineFields) item\storage)
-            size_t: limit Clock\word\now() + \fields\wait_ms
+            size_t: limit Clock\size_t\now() + \fields\wait_ms
             while: c.__atomic_load_n(fields\signaled; c.__ATOMIC_ACQUIRE) = 0
                 size_t: remaining 0U
                 if: \fields\wait_ms != 0U
-                    remaining := Clock\waiting\milliseconds(limit; Clock\word\now())
+                    remaining := Clock\deadline_now_to_size_t\milliseconds(limit; Clock\size_t\now())
                 if: remaining = 0U
                     break
                 if: remaining > 10U
                     remaining := 10U
-                if: Platform\pause\milliseconds((cast: (uint) remaining)) != 0
+                if: Platform\ms\milliseconds((cast: (uint) remaining)) != 0
                     break
             if: c.__atomic_load_n(fields\signaled; c.__ATOMIC_ACQUIRE) != 0
                 return: 0
-            return: fatal\expire()
+            return: int\expire()

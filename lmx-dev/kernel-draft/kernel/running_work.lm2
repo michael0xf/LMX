@@ -1,10 +1,10 @@
 RunningWork:
     Call :: @arguments
-    Bridge :: @execution
+    Bridge :: @payload
     arguments:
         @: argument
         return: int
-    value:
+    item:
         @c.lmx: item
         return: int
         running:
@@ -21,7 +21,7 @@ RunningWork:
             @: handle (cast: (@) \fields\thread)
             @c.LmxCallback: callback (cast: (@c.LmxCallback) \fields\callback)
             \fields\started := 1
-            if: Platform\launch\start(handle; callback) != 0
+            if: Platform\carrier_callback\start(handle; callback) != 0
                 \fields\started := 0
                 join()
                 return: 1
@@ -37,7 +37,7 @@ RunningWork:
             if: handle = 0 && callback = 0
                 return: 0
             if: \fields\started != 0
-                if: Platform\joining\join(handle) != 0
+                if: Platform\carrier\join(handle) != 0
                     return: 1
             c.lmx_callback_release(callback)
             c.free(handle)
@@ -52,34 +52,34 @@ RunningWork:
             if: running() != 0 || c.__atomic_load_n(fields\finished; c.__ATOMIC_ACQUIRE) = 0
                 return: 1
             return: \fields\status
-    creation:
+    arena_entry_argument:
         @c.KernelArena: arena
         @Call: entry
         @: argument
         return: @c.lmx
         start:
             @c.lmx: item prepare()
-            if: item = 0 || value\launch(item) != 0
+            if: item = 0 || RunningWork\item\launch(item) != 0
                 return: 0
             return: item
         prepare:
-            @c.lmx: item RuntimeRecords\shape\create(arena; 0; c.sizeof(c.RunningWorkFields) / c.sizeof(@))
+            @c.lmx: item RuntimeRecords\arena_parent_count\create_shape(arena; 0; c.sizeof(c.RunningWorkFields) / c.sizeof(@))
             if: item = 0
                 return: 0
             @c.RunningWorkFields: fields (cast: (@c.RunningWorkFields) item\storage)
-            fields\entry := RuntimeRecords\pointer\make(arena; entry)
-            fields\argument := RuntimeRecords\pointer\make(arena; argument)
-            fields\thread := RuntimeRecords\pointer\make(arena; 0)
-            fields\callback := RuntimeRecords\pointer\make(arena; 0)
-            fields\finished := RuntimeRecords\flag\make(arena; 0)
-            fields\started := RuntimeRecords\flag\make(arena; 0)
-            fields\status := RuntimeRecords\flag\make(arena; 0)
-            if: RuntimeRecords\fields\complete(item) = 0
+            fields\entry := RuntimeRecords\arena_value_to_ref_ref\make(arena; entry)
+            fields\argument := RuntimeRecords\arena_value_to_ref_ref\make(arena; argument)
+            fields\thread := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
+            fields\callback := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
+            fields\finished := RuntimeRecords\arena_value_to_ref_int\make(arena; 0)
+            fields\started := RuntimeRecords\arena_value_to_ref_int\make(arena; 0)
+            fields\status := RuntimeRecords\arena_value_to_ref_int\make(arena; 0)
+            if: RuntimeRecords\item\complete(item) = 0
                 return: 0
-            @: handle Platform\carrier\create()
+            @: handle Platform\ref\create()
             if: handle = 0
                 return: 0
-            @Bridge: bridge @execution\begin
+            @Bridge: bridge @payload\begin
             @c.LmxCallback: callback sys\c\callback(bridge; item)
             if: callback = 0
                 c.free(handle)
@@ -87,13 +87,13 @@ RunningWork:
             \fields\thread := handle
             \fields\callback := callback
             return: item
-    work:
+    arena_entry:
         @c.KernelArena: arena
         @Call: entry
         return: @c.lmx
         start:
-            return: creation\start(arena; entry; 0)
-    execution:
+            return: arena_entry_argument\start(arena; entry; 0)
+    payload:
         @: payload
         return: int
         begin:

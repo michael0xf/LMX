@@ -1,46 +1,46 @@
 include: "<stdlib.h>"
 
 Checkpoint:
-    pair:
+    scratch_arena:
         @c.KernelArena: scratch
         @c.KernelArena: arena
         return: @c.lmx
         mark:
             if: scratch = 0 || arena = 0 || scratch = arena || arena\root = 0 || arena\last = 0
                 return: 0
-            if: Types\context\canonical(arena) = arena
+            if: Types\arena_to_ref_KernelArena\canonical(arena) = arena
                 return: 0
             @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
-            @c.lmx: point RuntimeRecords\shape\create(scratch; scratch\root; c.sizeof(c.CheckpointFields) / c.sizeof(@))
+            @c.lmx: point RuntimeRecords\arena_parent_count\create_shape(scratch; scratch\root; c.sizeof(c.CheckpointFields) / c.sizeof(@))
             if: point = 0
                 return: 0
             @c.CheckpointFields: saved (cast: (@c.CheckpointFields) point\storage)
-            saved\arena := RuntimeRecords\pointer\make(scratch; arena)
-            saved\last := RuntimeRecords\pointer\make(scratch; arena\last)
-            saved\used := RuntimeRecords\number\make(scratch; arena\last\used)
-            saved\root := RuntimeRecords\pointer\make(scratch; arena\root)
-            saved\ready := RuntimeRecords\flag\make(scratch; arena\ready)
-            saved\slot_names := RuntimeRecords\pointer\make(scratch; \roots\slot_names)
-            saved\declarations := RuntimeRecords\pointer\make(scratch; \roots\declarations)
-            saved\native := RuntimeRecords\pointer\make(scratch; \roots\native)
-            saved\reserves := RuntimeRecords\pointer\make(scratch; \roots\reserves)
-            saved\comments := RuntimeRecords\pointer\make(scratch; \roots\comments)
-            saved\absents := RuntimeRecords\pointer\make(scratch; \roots\absents)
-            saved\owner := RuntimeRecords\pointer\make(scratch; \roots\owner)
-            saved\thread := RuntimeRecords\pointer\make(scratch; \roots\thread)
-            saved\execution_roots := RuntimeRecords\pointer\make(scratch; \roots\execution_roots)
-            saved\opened := RuntimeRecords\flag\make(scratch; \roots\opened)
-            if: RuntimeRecords\fields\complete(point) = 0
+            saved\arena := RuntimeRecords\arena_value_to_ref_ref\make(scratch; arena)
+            saved\last := RuntimeRecords\arena_value_to_ref_ref\make(scratch; arena\last)
+            saved\used := RuntimeRecords\arena_value_to_ref_size_t\make(scratch; arena\last\used)
+            saved\root := RuntimeRecords\arena_value_to_ref_ref\make(scratch; arena\root)
+            saved\ready := RuntimeRecords\arena_value_to_ref_int\make(scratch; arena\ready)
+            saved\slot_names := RuntimeRecords\arena_value_to_ref_ref\make(scratch; \roots\slot_names)
+            saved\declarations := RuntimeRecords\arena_value_to_ref_ref\make(scratch; \roots\declarations)
+            saved\native := RuntimeRecords\arena_value_to_ref_ref\make(scratch; \roots\native)
+            saved\reserves := RuntimeRecords\arena_value_to_ref_ref\make(scratch; \roots\reserves)
+            saved\comments := RuntimeRecords\arena_value_to_ref_ref\make(scratch; \roots\comments)
+            saved\absents := RuntimeRecords\arena_value_to_ref_ref\make(scratch; \roots\absents)
+            saved\owner := RuntimeRecords\arena_value_to_ref_ref\make(scratch; \roots\owner)
+            saved\thread := RuntimeRecords\arena_value_to_ref_ref\make(scratch; \roots\thread)
+            saved\execution_roots := RuntimeRecords\arena_value_to_ref_ref\make(scratch; \roots\execution_roots)
+            saved\opened := RuntimeRecords\arena_value_to_ref_int\make(scratch; \roots\opened)
+            if: RuntimeRecords\item\complete(point) = 0
                 return: 0
             return: point
-    point:
+    arena_point:
         @c.KernelArena: arena
         @c.lmx: point
         return: int
         revert:
             if: arena = 0 || point = 0 || point\length != c.sizeof(c.CheckpointFields) / c.sizeof(@) || point\storage = 0
                 return: 1
-            if: Types\context\canonical(arena) = arena
+            if: Types\arena_to_ref_KernelArena\canonical(arena) = arena
                 return: 1
             @c.CheckpointFields: saved (cast: (@c.CheckpointFields) point\storage)
             if: \saved\arena != arena || \saved\root != arena\root || \saved\last = 0

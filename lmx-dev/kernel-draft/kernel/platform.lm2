@@ -3,32 +3,32 @@ os:
         include: "<windows.h>"
         include: "<direct.h>"
         Platform:
-            thread:
+            size_t:
                 return: size_t
                 id:
                     return: (cast: (size_t) c.GetCurrentThreadId())
-            running:
+            int:
                 return: int
                 yield:
                     c.Sleep(0U)
                     return: 0
-            clock:
+            uint64_t:
                 return: uint64_t
                 read:
                     return: (cast: (uint64_t) c.GetTickCount64())
-            pause:
+            ms:
                 uint: ms
                 return: int
                 milliseconds:
                     if: ms = 0U
-                        return: running\yield()
+                        return: int\yield()
                     c.Sleep(ms)
                     return: 0
-            carrier:
+            ref:
                 return: @
                 create:
                     return: c.calloc(1U; c.sizeof(c.HANDLE))
-            launch:
+            carrier_callback:
                 @: carrier
                 @c.LmxCallback: callback
                 return: int
@@ -37,7 +37,7 @@ os:
                     \slot := c.CreateThread(c.NULL; 0U; c.lmx_callback_win32; callback; 0U; c.NULL)
                     @: created (cast: (@) \slot)
                     return: (cast: (int) (created = 0))
-            joining:
+            carrier:
                 @: carrier
                 return: int
                 join:
@@ -49,7 +49,7 @@ os:
                     c.CloseHandle(\slot)
                     c.memset(carrier; 0; c.sizeof(c.HANDLE))
                     return: 0
-            directory:
+            buffer_size:
                 @char: buffer
                 size_t: size
                 return: @char
@@ -61,50 +61,50 @@ os:
         include: "<time.h>"
         include: "<unistd.h>"
         Platform:
-            thread:
+            size_t:
                 return: size_t
                 id:
                     return: (cast: (size_t) c.pthread_self())
-            running:
+            int:
                 return: int
                 yield:
                     return: c.sched_yield()
-            clock:
+            uint64_t:
                 return: uint64_t
                 read:
                     c.timespec: reading sys\c\zero(c.timespec)
                     if: c.clock_gettime(c.CLOCK_MONOTONIC; @reading) != 0
                         return: 0U
                     return: (cast: (uint64_t) reading\tv_sec) * 1000U + (cast: (uint64_t) reading\tv_nsec) / 1000000U
-            pause:
+            ms:
                 uint: ms
                 return: int
                 milliseconds:
                     if: ms = 0U
-                        return: running\yield()
+                        return: int\yield()
                     c.timespec: interval sys\c\zero(c.timespec)
                     interval\tv_sec := (cast: (c.time_t) (ms / 1000U))
                     interval\tv_nsec := (cast: (long) ((ms % 1000U) * 1000000U))
                     c.nanosleep(@interval; c.NULL)
                     return: 0
-            carrier:
+            ref:
                 return: @
                 create:
                     return: c.calloc(1U; c.sizeof(c.pthread_t))
-            launch:
+            carrier_callback:
                 @: carrier
                 @c.LmxCallback: callback
                 return: int
                 start:
                     @c.pthread_t: handle (cast: (@c.pthread_t) carrier)
                     return: c.pthread_create(handle; c.NULL; c.lmx_callback_posix; callback)
-            joining:
+            carrier:
                 @: carrier
                 return: int
                 join:
                     @c.pthread_t: handle (cast: (@c.pthread_t) carrier)
                     return: c.pthread_join(\handle; c.NULL)
-            directory:
+            buffer_size:
                 @char: buffer
                 size_t: size
                 return: @char

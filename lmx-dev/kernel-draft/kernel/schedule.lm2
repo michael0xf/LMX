@@ -3,7 +3,7 @@ Schedule:
         int: idle 0
         int: waiting 1
         int: overdue 2
-    creation:
+    arena_owner_limit:
         @c.KernelArena: arena
         @c.lmx: owner
         ulong: limit
@@ -11,52 +11,52 @@ Schedule:
         create:
             if: owner = 0 || limit = 0U
                 return: 0
-            if: Arena\value\owns(arena; (cast: (@byte) owner)) = 0 || Message\value\is_thread(owner) = 0
+            if: Arena\arena_address\owns_value(arena; (cast: (@byte) owner)) = 0 || Message\item_to_int\is_thread(owner) = 0
                 return: 0
-            @c.lmx: result RuntimeRecords\shape\create(arena; owner; c.sizeof(c.ScheduleFields) / c.sizeof(@))
+            @c.lmx: result RuntimeRecords\arena_parent_count\create_shape(arena; owner; c.sizeof(c.ScheduleFields) / c.sizeof(@))
             if: result = 0
                 return: 0
             @c.ScheduleFields: fields (cast: (@c.ScheduleFields) result\storage)
-            fields\owner := RuntimeRecords\pointer\make(arena; owner)
-            fields\arena := RuntimeRecords\pointer\make(arena; arena)
-            fields\started := RuntimeRecords\clock_value\make(arena; 0U)
-            fields\limit := RuntimeRecords\clock_value\make(arena; limit)
-            fields\state := RuntimeRecords\flag\make(arena; state\idle)
-            fields\lane := RuntimeRecords\pointer\make(arena; 0)
-            if: RuntimeRecords\fields\complete(result) = 0
+            fields\owner := RuntimeRecords\arena_value_to_ref_ref\make(arena; owner)
+            fields\arena := RuntimeRecords\arena_value_to_ref_ref\make(arena; arena)
+            fields\started := RuntimeRecords\arena_value_to_ref_ulong\make(arena; 0U)
+            fields\limit := RuntimeRecords\arena_value_to_ref_ulong\make(arena; limit)
+            fields\state := RuntimeRecords\arena_value_to_ref_int\make(arena; state\idle)
+            fields\lane := RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
+            if: RuntimeRecords\item\complete(result) = 0
                 return: 0
             return: result
-    value:
+    item_to_ref_ScheduleFields:
         @c.lmx: item
         return: @c.ScheduleFields
         fields:
             if: item = 0 || item\storage = 0 || item\length != c.sizeof(c.ScheduleFields) / c.sizeof(@)
                 return: 0
             return: (cast: (@c.ScheduleFields) item\storage)
-    cycle:
+    item_now:
         @c.lmx: item
         ulong: now
         return: int
         wait:
-            @c.ScheduleFields: fields value\fields(item)
+            @c.ScheduleFields: fields item_to_ref_ScheduleFields\fields(item)
             if: fields = 0
                 return: 1
             \fields\started := now
             \fields\state := state\waiting
             return: 0
         tick:
-            @c.ScheduleFields: fields value\fields(item)
+            @c.ScheduleFields: fields item_to_ref_ScheduleFields\fields(item)
             if: fields = 0 || \fields\limit = 0U
                 return: 1
             if: \fields\state = state\waiting
                 if: now - \fields\started >= \fields\limit
                     \fields\state := state\overdue
             return: \fields\state
-    current:
+    item_to_int:
         @c.lmx: item
         return: int
         read:
-            @c.ScheduleFields: fields value\fields(item)
+            @c.ScheduleFields: fields item_to_ref_ScheduleFields\fields(item)
             if: fields = 0
                 return: 1
             return: \fields\state

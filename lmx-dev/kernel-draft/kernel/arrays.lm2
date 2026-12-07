@@ -1,7 +1,7 @@
 include: "<string.h>"
 
 Arrays:
-    facts:
+    arena_description_product_unknown:
         @c.KernelArena: arena
         @c.lmx: description
         @size_t: product
@@ -10,10 +10,10 @@ Arrays:
         read:
             if: description = 0 || product = 0 || unknown = 0
                 return: 1
-            if: Records\description\valid(arena; description) = 0
+            if: Records\arena_item\valid(arena; description) = 0
                 return: 1
             @c.KernelTypeFields: fields (cast: (@c.KernelTypeFields) description\storage)
-            if: fields\family != Types\owner\characters(arena)
+            if: fields\family != Types\arena_to_ref_lmx\characters(arena)
                 return: 1
             @c.lmx: shape (cast: (@c.lmx) \fields\axes)
             if: shape = 0 || shape\length = 0U
@@ -23,12 +23,12 @@ Arrays:
             int: zero 0
             size_t: i 0U
             while: i < shape\length
-                @byte: value (cast: (@byte) Records\value\read(shape; i))
-                @c.lmx: actual Records\address\type_of(value)
-                if: actual = Types\owner\absent_size(arena)
+                @byte: value (cast: (@byte) Records\owner_index_to_ref\read(shape; i))
+                @c.lmx: actual Records\value\type_of(value)
+                if: actual = Types\arena_to_ref_lmx\absent_size(arena)
                     missing += 1U
                 else:
-                    if: actual != Types\owner\size(arena)
+                    if: actual != Types\arena_to_ref_lmx\size(arena)
                         return: 1
                     @size_t: extent (cast: (@size_t) value)
                     if: \extent = 0U
@@ -41,8 +41,8 @@ Arrays:
             else:
                 i := 0U
                 while: i < shape\length
-                    @byte: value (cast: (@byte) Records\value\read(shape; i))
-                    if: Records\address\type_of(value) = Types\owner\size(arena)
+                    @byte: value (cast: (@byte) Records\owner_index_to_ref\read(shape; i))
+                    if: Records\value\type_of(value) = Types\arena_to_ref_lmx\size(arena)
                         @size_t: extent (cast: (@size_t) value)
                         if: factor > (cast: (size_t) -1) / \extent
                             return: 1
@@ -54,7 +54,7 @@ Arrays:
             \unknown := missing
             return: 0
     ---
-    constraint:
+    arena_description_count:
         @c.KernelArena: arena
         @c.lmx: description
         size_t: count
@@ -62,13 +62,13 @@ Arrays:
         admits:
             size_t: product 0U
             size_t: unknown 0U
-            if: facts\read(arena; description; @product; @unknown) != 0
+            if: arena_description_product_unknown\read(arena; description; @product; @unknown) != 0
                 return: 0
             if: unknown = 0U || product = 0U
                 return: count = product
             return: count % product = 0U
     ---
-    element:
+    arena_description:
         @c.KernelArena: arena
         @c.lmx: description
         return: @c.lmx
@@ -77,14 +77,14 @@ Arrays:
             @c.lmx: target (cast: (@c.lmx) \type_fields\target)
             if: target = 0
                 return: 0
-            if: target = Types\owner\character(arena) || target = Types\owner\integer(arena) || target = Types\owner\unsigned_integer(arena) || target = Types\owner\long_integer(arena) || target = Types\owner\size(arena) || target = Types\owner\real(arena)
+            if: target = Types\arena_to_ref_lmx\character(arena) || target = Types\arena_to_ref_lmx\integer(arena) || target = Types\arena_to_ref_lmx\unsigned_integer(arena) || target = Types\arena_to_ref_lmx\long_integer(arena) || target = Types\arena_to_ref_lmx\size(arena) || target = Types\arena_to_ref_lmx\real(arena)
                 return: target
             @c.KernelTypeFields: target_fields (cast: (@c.KernelTypeFields) target\storage)
-            if: target_fields\family = Types\owner\pointer(arena)
+            if: target_fields\family = Types\arena_to_ref_lmx\pointer(arena)
                 return: target
             return: 0
     ---
-    value:
+    arena_description_parent_count_source:
         @c.KernelArena: arena
         @c.lmx: description
         @c.lmx: parent
@@ -92,16 +92,16 @@ Arrays:
         @: source
         return: @c.lmx
         create:
-            if: constraint\admits(arena; description; count) = 0
+            if: arena_description_count\admits(arena; description; count) = 0
                 return: 0
-            @c.lmx: target element\dense(arena; description)
+            @c.lmx: target arena_description\dense(arena; description)
             if: target = 0
                 return: 0
-            size_t: item_size Types\description\bytes(target)
-            size_t: alignment Types\description\alignment(target)
+            size_t: item_size Types\item\bytes(target)
+            size_t: alignment Types\item\alignment(target)
             size_t: product 0U
             size_t: unknown 0U
-            if: facts\read(arena; description; @product; @unknown) != 0
+            if: arena_description_product_unknown\read(arena; description; @product; @unknown) != 0
                 return: 0
             size_t: capacity count
             @c.KernelTypeFields: type_fields (cast: (@c.KernelTypeFields) description\storage)
@@ -110,40 +110,40 @@ Arrays:
                 capacity := product
             if: item_size = 0U || capacity > (cast: (size_t) -1) / item_size
                 return: 0
-            @c.lmx: item Records\header\create(arena; description; parent; capacity)
+            @c.lmx: item Records\arena_description_parent_count\create(arena; description; parent; capacity)
             if: item = 0
                 return: 0
             item\length := count
             if: count != 0U && source != 0
                 c.memcpy(item\storage; source; count * item_size)
             if: unknown != 0U && capacity > count
-                if: reserve\put(arena; item; capacity; count) != 0
+                if: arena_item_capacity_count\put(arena; item; capacity; count) != 0
                     return: 0
             ---
             return: item
     ---
-    pair:
+    arena_destination_source:
         @c.KernelArena: arena
         @c.lmx: destination
         @c.lmx: source
         return: int
         assign:
-            if: arena = 0 || destination = 0 || source = 0 || destination\length != source\length || Arena\value\owns(arena; (cast: (@byte) destination)) = 0
+            if: arena = 0 || destination = 0 || source = 0 || destination\length != source\length || Arena\arena_address\owns_value(arena; (cast: (@byte) destination)) = 0
                 return: 1
-            @c.lmx: description Records\address\type_of((cast: (@byte) destination))
-            if: description != Records\address\type_of((cast: (@byte) source)) || constraint\admits(arena; description; destination\length) = 0
+            @c.lmx: description Records\value\type_of((cast: (@byte) destination))
+            if: description != Records\value\type_of((cast: (@byte) source)) || arena_description_count\admits(arena; description; destination\length) = 0
                 return: 1
-            @c.lmx: target element\dense(arena; description)
+            @c.lmx: target arena_description\dense(arena; description)
             if: target = 0
                 return: 1
-            size_t: item_size Types\description\bytes(target)
+            size_t: item_size Types\item\bytes(target)
             if: item_size = 0U || destination\length > (cast: (size_t) -1) / item_size
                 return: 1
             if: destination\length != 0U
                 c.memmove(destination\storage; source\storage; destination\length * item_size)
             return: 0
     ---
-    capacity:
+    arena_item_result:
         @c.KernelArena: arena
         @c.lmx: item
         @size_t: result
@@ -151,19 +151,19 @@ Arrays:
         read:
             if: item = 0 || result = 0
                 return: 1
-            @c.lmx: description Records\address\type_of((cast: (@byte) item))
+            @c.lmx: description Records\value\type_of((cast: (@byte) item))
             size_t: product 0U
             size_t: unknown 0U
-            if: facts\read(arena; description; @product; @unknown) != 0 || unknown = 0U
+            if: arena_description_product_unknown\read(arena; description; @product; @unknown) != 0 || unknown = 0U
                 return: 1
-            @size_t: place reserve_query\find(arena; item)
+            @size_t: place arena_item\find(arena; item)
             if: place = 0
                 \result := item\length
             else:
                 \result := \place
             return: 0
     ---
-    extent:
+    arena_item_axis_result:
         @c.KernelArena: arena
         @c.lmx: item
         size_t: axis
@@ -172,17 +172,17 @@ Arrays:
         read:
             if: item = 0 || result = 0
                 return: 1
-            @c.lmx: description Records\address\type_of((cast: (@byte) item))
+            @c.lmx: description Records\value\type_of((cast: (@byte) item))
             size_t: product 0U
             size_t: unknown 0U
-            if: facts\read(arena; description; @product; @unknown) != 0
+            if: arena_description_product_unknown\read(arena; description; @product; @unknown) != 0
                 return: 1
             @c.KernelTypeFields: type_fields (cast: (@c.KernelTypeFields) description\storage)
             @c.lmx: shape (cast: (@c.lmx) \type_fields\axes)
             if: axis >= shape\length
                 return: 1
-            @byte: value (cast: (@byte) Records\value\read(shape; axis))
-            if: Records\address\type_of(value) = Types\owner\size(arena)
+            @byte: value (cast: (@byte) Records\owner_index_to_ref\read(shape; axis))
+            if: Records\value\type_of(value) = Types\arena_to_ref_lmx\size(arena)
                 @size_t: extent (cast: (@size_t) value)
                 \result := \extent
                 return: 0
@@ -192,26 +192,26 @@ Arrays:
             \result := item\length / product
             return: 0
     ---
-    size:
+    arena_item_count:
         @c.KernelArena: arena
         @c.lmx: item
         size_t: count
         return: int
         reserve:
             # sys\reserve(S, n): the capacity of a dynamic Array becomes at least count; its length and its elements stay
-            if: arena = 0 || item = 0 || Arena\value\owns(arena; (cast: (@byte) item)) = 0
+            if: arena = 0 || item = 0 || Arena\arena_address\owns_value(arena; (cast: (@byte) item)) = 0
                 return: 1
-            @c.lmx: description Records\address\type_of((cast: (@byte) item))
+            @c.lmx: description Records\value\type_of((cast: (@byte) item))
             size_t: product 0U
             size_t: unknown 0U
-            if: facts\read(arena; description; @product; @unknown) != 0 || unknown = 0U
+            if: arena_description_product_unknown\read(arena; description; @product; @unknown) != 0 || unknown = 0U
                 return: 1
-            @c.lmx: target element\dense(arena; description)
+            @c.lmx: target arena_description\dense(arena; description)
             if: target = 0
                 return: 1
-            size_t: item_size Types\description\bytes(target)
+            size_t: item_size Types\item\bytes(target)
             size_t: old_capacity 0U
-            if: capacity\read(arena; item; @old_capacity) != 0
+            if: arena_item_result\read(arena; item; @old_capacity) != 0
                 return: 1
             if: count <= old_capacity
                 return: 0
@@ -225,39 +225,39 @@ Arrays:
                 new_capacity += padding
             if: item_size = 0U || new_capacity > (cast: (size_t) -1) / item_size
                 return: 1
-            @byte: backing Arena\request\allocate(arena; new_capacity * item_size; Types\description\alignment(target))
+            @byte: backing Arena\arena_count_alignment\allocate(arena; new_capacity * item_size; Types\item\alignment(target))
             if: backing = 0
                 return: 1
             if: item\length != 0U
                 c.memcpy(backing; item\storage; item\length * item_size)
             # the module path: inside this group the bare name reserve is this method, not the group of the capacity entries
-            if: Arrays\reserve\put(arena; item; new_capacity; item\length) != 0
+            if: Arrays\arena_item_capacity_count\put(arena; item; new_capacity; item\length) != 0
                 return: 1
             item\storage := backing
             return: 0
         resize:
-            if: arena = 0 || item = 0 || Arena\value\owns(arena; (cast: (@byte) item)) = 0
+            if: arena = 0 || item = 0 || Arena\arena_address\owns_value(arena; (cast: (@byte) item)) = 0
                 return: 1
-            @c.lmx: description Records\address\type_of((cast: (@byte) item))
+            @c.lmx: description Records\value\type_of((cast: (@byte) item))
             size_t: product 0U
             size_t: unknown 0U
-            if: facts\read(arena; description; @product; @unknown) != 0 || unknown = 0U || constraint\admits(arena; description; count) = 0
+            if: arena_description_product_unknown\read(arena; description; @product; @unknown) != 0 || unknown = 0U || arena_description_count\admits(arena; description; count) = 0
                 return: 1
             size_t: old_capacity 0U
-            if: capacity\read(arena; item; @old_capacity) != 0
+            if: arena_item_result\read(arena; item; @old_capacity) != 0
                 return: 1
             # growth reserves the capacity first (the length stays); the new length follows inside the capacity
             if: count > old_capacity && reserve() != 0
                 return: 1
             size_t: new_capacity 0U
-            if: capacity\read(arena; item; @new_capacity) != 0
+            if: arena_item_result\read(arena; item; @new_capacity) != 0
                 return: 1
-            if: Arrays\reserve\put(arena; item; new_capacity; count) != 0
+            if: Arrays\arena_item_capacity_count\put(arena; item; new_capacity; count) != 0
                 return: 1
             item\length := count
             return: 0
     ---
-    reserve_query:
+    arena_item:
         @c.KernelArena: arena
         @c.lmx: item
         return: @size_t
@@ -270,14 +270,14 @@ Arrays:
                     return: fields\capacity
                 row := (cast: (@c.lmx) \fields\next)
             return: 0
-    reserve:
+    arena_item_capacity_count:
         @c.KernelArena: arena
         @c.lmx: item
         size_t: capacity
         size_t: count
         return: int
         put:
-            if: arena = 0 || item = 0 || Arena\value\owns(arena; (cast: (@byte) item)) = 0
+            if: arena = 0 || item = 0 || Arena\arena_address\owns_value(arena; (cast: (@byte) item)) = 0
                 return: 1
             @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
             @@: previous roots\reserves
@@ -294,15 +294,15 @@ Arrays:
                 row := (cast: (@c.lmx) \previous)
             if: capacity <= count
                 return: 0
-            row := Records\header\create(arena; Types\owner\structure(arena); arena\root; c.sizeof(c.KernelReserveFields) / c.sizeof(@))
+            row := Records\arena_description_parent_count\create(arena; Types\arena_to_ref_lmx\structure(arena); arena\root; c.sizeof(c.KernelReserveFields) / c.sizeof(@))
             if: row = 0
                 return: 1
             @c.KernelReserveFields: fields (cast: (@c.KernelReserveFields) row\storage)
             @: head \roots\reserves
             @: address item
-            fields\key := (cast: (@@) Records\typed\write(arena; Types\owner\pointer(arena); @address))
-            fields\capacity := (cast: (@size_t) Records\typed\write(arena; Types\owner\size(arena); @capacity))
-            fields\next := (cast: (@@) Records\typed\write(arena; Types\owner\pointer(arena); @head))
+            fields\key := (cast: (@@) Records\arena_description_source\write(arena; Types\arena_to_ref_lmx\pointer(arena); @address))
+            fields\capacity := (cast: (@size_t) Records\arena_description_source\write(arena; Types\arena_to_ref_lmx\size(arena); @capacity))
+            fields\next := (cast: (@@) Records\arena_description_source\write(arena; Types\arena_to_ref_lmx\pointer(arena); @head))
             if: fields\key = 0 || fields\capacity = 0 || fields\next = 0
                 return: 1
             \roots\reserves := row

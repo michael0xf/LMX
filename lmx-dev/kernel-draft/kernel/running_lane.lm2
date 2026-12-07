@@ -1,59 +1,59 @@
 RunningLane:
-    value:
+    schedule:
         @c.lmx: schedule
         return: int
         ended:
-            @c.ScheduleFields: slot Schedule\value\fields(schedule)
+            @c.ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
             if: slot = 0 || \slot\lane = 0
                 return: 1
-            return: RunningWork\value\running((cast: (@c.lmx) \slot\lane)) = 0
+            return: RunningWork\item\running((cast: (@c.lmx) \slot\lane)) = 0
         reap:
             if: ended() = 0
                 return: Manager\status\ok
             return: join()
         join:
-            @c.ScheduleFields: slot Schedule\value\fields(schedule)
+            @c.ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
             if: slot = 0 || \slot\lane = 0
                 return: Manager\status\ok
-            int: outcome RunningWork\value\join((cast: (@c.lmx) \slot\lane))
+            int: outcome RunningWork\item\join((cast: (@c.lmx) \slot\lane))
             if: outcome != 0
                 return: Manager\status\invalid
             \slot\lane := 0
             return: Manager\status\ok
-    owned:
+    arena_schedule:
         @c.KernelArena: arena
         @c.lmx: schedule
         return: int
         start:
-            @c.ScheduleFields: slot Schedule\value\fields(schedule)
+            @c.ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
             if: slot = 0 || \slot\owner = 0 || \slot\arena != arena
                 return: Manager\status\invalid
             if: \slot\lane != 0
                 return: Manager\status\ok
             @c.lmx: owner (cast: (@c.lmx) \slot\owner)
-            if: Thread\control\running(owner) = 0
+            if: Thread\item_to_int\running(owner) = 0
                 return: Manager\status\ok
-            @c.lmx: lane RunningWork\creation\prepare(arena; @execution\begin; schedule)
+            @c.lmx: lane RunningWork\arena_entry_argument\prepare(arena; @payload\begin; schedule)
             if: lane = 0
                 return: Manager\status\invalid
             \slot\lane := lane
-            if: RunningWork\value\launch(lane) != 0
+            if: RunningWork\item\launch(lane) != 0
                 \slot\lane := 0
                 return: Manager\status\invalid
             return: Manager\status\ok
-    execution:
+    payload:
         @: payload
         return: int
         begin:
             @c.lmx: schedule (cast: (@c.lmx) payload)
-            @c.ScheduleFields: slot Schedule\value\fields(schedule)
+            @c.ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
             if: slot = 0 || \slot\owner = 0
                 return: Manager\status\invalid
             @c.lmx: owner (cast: (@c.lmx) \slot\owner)
-            while: Thread\control\running(owner) != 0 && Schedule\current\read(schedule) = Schedule\state\waiting
-                ulong: now Clock\ticks\now()
-                Thread\execution\turn(owner; 0; now)
-                Schedule\cycle\tick(schedule; now)
-                Platform\pause\milliseconds(1U)
-            Thread\control\finish(owner)
+            while: Thread\item_to_int\running(owner) != 0 && Schedule\item_to_int\read(schedule) = Schedule\state\waiting
+                ulong: now Clock\ulong\now()
+                Thread\item_entry_now\turn(owner; 0; now)
+                Schedule\item_now\tick(schedule; now)
+                Platform\ms\milliseconds(1U)
+            Thread\item_to_int\finish(owner)
             return: Manager\status\ok

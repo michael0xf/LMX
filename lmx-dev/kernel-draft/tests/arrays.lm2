@@ -1,110 +1,110 @@
 ArrayCheck:
     return: int
     run:
-        @c.KernelArena: arena Arena\configuration\create(512U)
+        @c.KernelArena: arena Arena\chunk_size\create(512U)
         if: arena = 0
             return: 1
-        if: Types\arena\start(arena) != 0
+        if: Types\arena_to_int\start(arena) != 0
             return: 24
-        @c.lmx: integer Types\owner\integer(arena)
-        @c.lmx: shape axes\pair(arena; 1; 2U; 1; 3U)
-        @c.lmx: same_shape axes\pair(arena; 1; 2U; 1; 3U)
-        @c.lmx: other_shape axes\pair(arena; 1; 3U; 1; 2U)
-        @c.lmx: fixed Types\array\intern(arena; integer; shape)
-        if: fixed = 0 || Types\array\intern(arena; integer; same_shape) != fixed || Types\array\intern(arena; integer; other_shape) = fixed
+        @c.lmx: integer Types\arena_to_ref_lmx\integer(arena)
+        @c.lmx: shape arena_first_known_first_second_known_second\pair(arena; 1; 2U; 1; 3U)
+        @c.lmx: same_shape arena_first_known_first_second_known_second\pair(arena; 1; 2U; 1; 3U)
+        @c.lmx: other_shape arena_first_known_first_second_known_second\pair(arena; 1; 3U; 1; 2U)
+        @c.lmx: fixed Types\arena_element_axes\intern(arena; integer; shape)
+        if: fixed = 0 || Types\arena_element_axes\intern(arena; integer; same_shape) != fixed || Types\arena_element_axes\intern(arena; integer; other_shape) = fixed
             return: 2
-        @size_t: original_axis (cast: (@size_t) Records\value\read(shape; 0U))
+        @size_t: original_axis (cast: (@size_t) Records\owner_index_to_ref\read(shape; 0U))
         \original_axis := 17U
-        if: Types\array\intern(arena; integer; same_shape) != fixed
+        if: Types\arena_element_axes\intern(arena; integer; same_shape) != fixed
             return: 3
         []int: source [1 2 3 4 5 6]
-        @c.lmx: parent Graph\shape\create(arena; 0; 0U)
-        @c.lmx: a Arrays\value\create(arena; fixed; parent; 6U; @source[0])
-        @c.lmx: b Arrays\value\create(arena; fixed; 0; 6U; 0)
+        @c.lmx: parent Graph\arena_parent_count\create(arena; 0; 0U)
+        @c.lmx: a Arrays\arena_description_parent_count_source\create(arena; fixed; parent; 6U; @source[0])
+        @c.lmx: b Arrays\arena_description_parent_count_source\create(arena; fixed; 0; 6U; 0)
         if: a = 0 || b = 0 || a = b || a\storage = b\storage || a\length != 6U
             return: 4
         @: old_storage b\storage
-        @c.lmx: old_type Records\address\type_of((cast: (@byte) b))
-        if: Arrays\pair\assign(arena; b; a) != 0 || b\storage != old_storage || b\parent != 0 || b\length != 6U || Records\address\type_of((cast: (@byte) b)) != old_type
+        @c.lmx: old_type Records\value\type_of((cast: (@byte) b))
+        if: Arrays\arena_destination_source\assign(arena; b; a) != 0 || b\storage != old_storage || b\parent != 0 || b\length != 6U || Records\value\type_of((cast: (@byte) b)) != old_type
             return: 5
         @int: values (cast: (@int) b\storage)
         if: values[0] != 1 || values[5] != 6 || (cast: (size_t) ((cast: (@byte) @values[1]) - (cast: (@byte) @values[0]))) != c.sizeof(int)
             return: 6
         size_t: answer 999U
-        if: Arrays\capacity\read(arena; a; @answer) = 0 || answer != 999U || Arrays\size\resize(arena; a; 9U) = 0
+        if: Arrays\arena_item_result\read(arena; a; @answer) = 0 || answer != 999U || Arrays\arena_item_count\resize(arena; a; 9U) = 0
             return: 7
-        if: Arrays\extent\read(arena; a; 0U; @answer) != 0 || answer != 2U || Arrays\extent\read(arena; a; 1U; @answer) != 0 || answer != 3U
+        if: Arrays\arena_item_axis_result\read(arena; a; 0U; @answer) != 0 || answer != 2U || Arrays\arena_item_axis_result\read(arena; a; 1U; @answer) != 0 || answer != 3U
             return: 8
-        @c.lmx: dynamic_shape axes\pair(arena; 0; 0U; 1; 3U)
-        @c.lmx: dynamic Types\array\intern(arena; integer; dynamic_shape)
-        @c.lmx: d Arrays\value\create(arena; dynamic; parent; 6U; @source[0])
-        if: d = 0 || Arrays\capacity\read(arena; d; @answer) != 0 || answer != 6U
+        @c.lmx: dynamic_shape arena_first_known_first_second_known_second\pair(arena; 0; 0U; 1; 3U)
+        @c.lmx: dynamic Types\arena_element_axes\intern(arena; integer; dynamic_shape)
+        @c.lmx: d Arrays\arena_description_parent_count_source\create(arena; dynamic; parent; 6U; @source[0])
+        if: d = 0 || Arrays\arena_item_result\read(arena; d; @answer) != 0 || answer != 6U
             return: 9
-        if: Arrays\extent\read(arena; d; 0U; @answer) != 0 || answer != 2U
+        if: Arrays\arena_item_axis_result\read(arena; d; 0U; @answer) != 0 || answer != 2U
             return: 10
         @: first_storage d\storage
-        if: Arrays\size\resize(arena; d; 7U) = 0 || d\length != 6U || d\storage != first_storage
+        if: Arrays\arena_item_count\resize(arena; d; 7U) = 0 || d\length != 6U || d\storage != first_storage
             return: 11
-        if: Arrays\size\resize(arena; d; 9U) != 0 || d\length != 9U || d\parent != parent || Records\address\type_of((cast: (@byte) d)) != dynamic
+        if: Arrays\arena_item_count\resize(arena; d; 9U) != 0 || d\length != 9U || d\parent != parent || Records\value\type_of((cast: (@byte) d)) != dynamic
             return: 12
         values := (cast: (@int) d\storage)
-        if: values[0] != 1 || values[5] != 6 || Arrays\capacity\read(arena; d; @answer) != 0 || answer < 9U || answer % 3U != 0U
+        if: values[0] != 1 || values[5] != 6 || Arrays\arena_item_result\read(arena; d; @answer) != 0 || answer < 9U || answer % 3U != 0U
             return: 13
-        @size_t: reserve Arrays\reserve_query\find(arena; d)
-        if: reserve = 0 || Records\address\type_of((cast: (@byte) reserve)) != Types\owner\size(arena) || Arena\address\owns(arena; (cast: (@byte) reserve)) = 0
+        @size_t: reserve Arrays\arena_item\find(arena; d)
+        if: reserve = 0 || Records\value\type_of((cast: (@byte) reserve)) != Types\arena_to_ref_lmx\size(arena) || Arena\arena_address\owns_address(arena; (cast: (@byte) reserve)) = 0
             return: 14
         @: resized_storage d\storage
-        if: Arrays\size\resize(arena; d; 3U) != 0 || d\length != 3U || d\storage != resized_storage || Arrays\extent\read(arena; d; 0U; @answer) != 0 || answer != 1U
+        if: Arrays\arena_item_count\resize(arena; d; 3U) != 0 || d\length != 3U || d\storage != resized_storage || Arrays\arena_item_axis_result\read(arena; d; 0U; @answer) != 0 || answer != 1U
             return: 15
-        @c.lmx: unknown_shape axes\pair(arena; 0; 0U; 0; 0U)
-        @c.lmx: unknown_type Types\array\intern(arena; integer; unknown_shape)
-        @c.lmx: unknown_array Arrays\value\create(arena; unknown_type; 0; 6U; @source[0])
+        @c.lmx: unknown_shape arena_first_known_first_second_known_second\pair(arena; 0; 0U; 0; 0U)
+        @c.lmx: unknown_type Types\arena_element_axes\intern(arena; integer; unknown_shape)
+        @c.lmx: unknown_array Arrays\arena_description_parent_count_source\create(arena; unknown_type; 0; 6U; @source[0])
         answer := 999U
-        if: unknown_array = 0 || Arrays\extent\read(arena; unknown_array; 0U; @answer) = 0 || answer != 999U || Arrays\extent\read(arena; unknown_array; 1U; @answer) = 0
+        if: unknown_array = 0 || Arrays\arena_item_axis_result\read(arena; unknown_array; 0U; @answer) = 0 || answer != 999U || Arrays\arena_item_axis_result\read(arena; unknown_array; 1U; @answer) = 0
             return: 16
-        @c.lmx: zero_shape axes\pair(arena; 1; 0U; 1; 3U)
-        @c.lmx: zero_type Types\array\intern(arena; integer; zero_shape)
-        @c.lmx: zero Arrays\value\create(arena; zero_type; parent; 0U; 0)
-        if: zero = 0 || zero\length != 0U || zero\parent != parent || zero\storage != 0 || Arrays\capacity\read(arena; zero; @answer) = 0
+        @c.lmx: zero_shape arena_first_known_first_second_known_second\pair(arena; 1; 0U; 1; 3U)
+        @c.lmx: zero_type Types\arena_element_axes\intern(arena; integer; zero_shape)
+        @c.lmx: zero Arrays\arena_description_parent_count_source\create(arena; zero_type; parent; 0U; 0)
+        if: zero = 0 || zero\length != 0U || zero\parent != parent || zero\storage != 0 || Arrays\arena_item_result\read(arena; zero; @answer) = 0
             return: 17
-        if: Types\target\absent(arena; fixed) != 0 || Arrays\value\create(arena; fixed; 0; 5U; 0) != 0
+        if: Types\arena_item\absent(arena; fixed) != 0 || Arrays\arena_description_parent_count_source\create(arena; fixed; 0; 5U; 0) != 0
             return: 18
-        @c.lmx: broad Types\target\pointer(arena; dynamic)
-        if: broad = 0 || broad != Types\target\pointer(arena; dynamic)
+        @c.lmx: broad Types\arena_item\pointer(arena; dynamic)
+        if: broad = 0 || broad != Types\arena_item\pointer(arena; dynamic)
             return: 19
-        @c.lmx: overlapping Records\header\create(arena; fixed; 0; 6U)
+        @c.lmx: overlapping Records\arena_description_parent_count\create(arena; fixed; 0; 6U)
         if: overlapping = 0
             return: 20
         overlapping\storage := a\storage
-        if: Arrays\pair\assign(arena; overlapping; a) != 0 || overlapping\storage != a\storage
+        if: Arrays\arena_destination_source\assign(arena; overlapping; a) != 0 || overlapping\storage != a\storage
             return: 21
-        @c.lmx: different Arrays\value\create(arena; unknown_type; 0; 6U; @source[0])
-        if: Arrays\pair\assign(arena; b; different) = 0 || b\storage != old_storage || values[0] != 1
+        @c.lmx: different Arrays\arena_description_parent_count_source\create(arena; unknown_type; 0; 6U; @source[0])
+        if: Arrays\arena_destination_source\assign(arena; b; different) = 0 || b\storage != old_storage || values[0] != 1
             return: 22
-        @c.lmx: empty Arrays\value\create(arena; unknown_type; 0; 0U; 0)
-        if: empty = 0 || empty\storage != 0 || Arrays\reserve_query\find(arena; empty) != 0 || Arrays\capacity\read(arena; empty; @answer) != 0 || answer != 0U
+        @c.lmx: empty Arrays\arena_description_parent_count_source\create(arena; unknown_type; 0; 0U; 0)
+        if: empty = 0 || empty\storage != 0 || Arrays\arena_item\find(arena; empty) != 0 || Arrays\arena_item_result\read(arena; empty; @answer) != 0 || answer != 0U
             return: 23
-        if: Arrays\size\resize(arena; d; 12U) != 0 || Arrays\reserve_query\find(arena; d) != 0
+        if: Arrays\arena_item_count\resize(arena; d; 12U) != 0 || Arrays\arena_item\find(arena; d) != 0
             return: 25
         # sys\reserve: the capacity grows, the length, the elements and the descriptor stay, and growth inside the reserve allocates nothing
-        @c.lmx: e Arrays\value\create(arena; dynamic; parent; 6U; @source[0])
-        if: e = 0 || Arrays\capacity\read(arena; e; @answer) != 0 || answer != 6U
+        @c.lmx: e Arrays\arena_description_parent_count_source\create(arena; dynamic; parent; 6U; @source[0])
+        if: e = 0 || Arrays\arena_item_result\read(arena; e; @answer) != 0 || answer != 6U
             return: 26
         @: before e\storage
-        if: Arrays\size\reserve(arena; e; 5U) != 0 || e\storage != before || e\length != 6U || Arrays\reserve_query\find(arena; e) != 0
+        if: Arrays\arena_item_count\reserve(arena; e; 5U) != 0 || e\storage != before || e\length != 6U || Arrays\arena_item\find(arena; e) != 0
             return: 27
-        if: Arrays\size\reserve(arena; e; 7U) != 0 || e\storage = before || e\length != 6U || e\parent != parent || Records\address\type_of((cast: (@byte) e)) != dynamic
+        if: Arrays\arena_item_count\reserve(arena; e; 7U) != 0 || e\storage = before || e\length != 6U || e\parent != parent || Records\value\type_of((cast: (@byte) e)) != dynamic
             return: 28
         values := (cast: (@int) e\storage)
-        if: values[0] != 1 || values[5] != 6 || Arrays\capacity\read(arena; e; @answer) != 0 || answer < 7U || answer % 3U != 0U || Arrays\reserve_query\find(arena; e) = 0
+        if: values[0] != 1 || values[5] != 6 || Arrays\arena_item_result\read(arena; e; @answer) != 0 || answer < 7U || answer % 3U != 0U || Arrays\arena_item\find(arena; e) = 0
             return: 29
         @: reserved e\storage
-        if: Arrays\size\resize(arena; e; 9U) != 0 || e\length != 9U || e\storage != reserved || Arrays\size\reserve(arena; e; 9U) != 0 || e\storage != reserved
+        if: Arrays\arena_item_count\resize(arena; e; 9U) != 0 || e\length != 9U || e\storage != reserved || Arrays\arena_item_count\reserve(arena; e; 9U) != 0 || e\storage != reserved
             return: 30
-        Arena\owner\release(arena)
+        Arena\arena\release(arena)
         return: 0
     ---
-    axes:
+    arena_first_known_first_second_known_second:
         @c.KernelArena: arena
         int: first_known
         size_t: first
@@ -112,18 +112,18 @@ ArrayCheck:
         size_t: second
         return: @c.lmx
         pair:
-            @c.lmx: result Graph\shape\create(arena; 0; 2U)
+            @c.lmx: result Graph\arena_parent_count\create(arena; 0; 2U)
             if: result = 0
                 return: 0
             @@: fields (cast: (@@) result\storage)
-            @c.lmx: first_type Types\owner\absent_size(arena)
+            @c.lmx: first_type Types\arena_to_ref_lmx\absent_size(arena)
             @c.lmx: second_type first_type
             if: first_known != 0
-                first_type := Types\owner\size(arena)
+                first_type := Types\arena_to_ref_lmx\size(arena)
             if: second_known != 0
-                second_type := Types\owner\size(arena)
-            fields[0] := Records\typed\write(arena; first_type; @first)
-            fields[1] := Records\typed\write(arena; second_type; @second)
+                second_type := Types\arena_to_ref_lmx\size(arena)
+            fields[0] := Records\arena_description_source\write(arena; first_type; @first)
+            fields[1] := Records\arena_description_source\write(arena; second_type; @second)
             if: fields[0] = 0 || fields[1] = 0
                 return: 0
             return: result

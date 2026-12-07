@@ -1,45 +1,45 @@
 Turn:
-    outcome:
+    item:
         @c.lmx: item
         return: int
         successful:
-            @c.ThreadFields: fields Thread\value\fields(item)
+            @c.ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: -1
             if: c.__atomic_load_n(fields\running; c.__ATOMIC_RELAXED) = 0 && c.__atomic_load_n(fields\success; c.__ATOMIC_RELAXED) = 0
                 return: 0
             return: 1
-    boundary:
+    item_now_body_status:
         @c.lmx: item
         ulong: now
         int: body_status
         return: int
         finish:
-            @c.ThreadFields: fields Thread\value\fields(item)
+            @c.ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(item)
             if: fields = 0 || \fields\mail = 0
                 return: 1
             @c.lmx: mail (cast: (@c.lmx) \fields\mail)
-            @c.KernelArena: arena Thread\storage\arena(item)
-            int: success outcome\successful(item)
+            @c.KernelArena: arena Thread\item_to_ref_KernelArena\arena(item)
+            int: success Turn\item\successful(item)
             if: success < 0
                 return: 1
             if: body_status != 0
                 success := 0
             # the checks of the boundary come first and change nothing; the box is not null (checked above), so its publish and discard have nothing to refuse
             if: success = 0
-                if: Child\owner\droppable(item) != 0
+                if: Child\parent\droppable(item) != 0
                     return: 1
-                Post\box\discard(mail)
-                if: Child\owner\discard(item) != 0
+                Post\box_to_int\discard(mail)
+                if: Child\parent\discard(item) != 0
                     return: 1
             else:
                 # a refused publication changes nothing; the turn then drops the prepared list itself, as the executor does (CORE 7: a failed
                 # turn discards its unpublished work). The reservation of the room is the first change: it comes before the post box moves
-                if: Child\publication\publishable(item; arena) != 0 || Child\publication\provide(item; arena) != 0
-                    Child\owner\drop_prepared(item)
+                if: Child\parent_arena\publishable(item; arena) != 0 || Child\parent_arena\provide(item; arena) != 0
+                    Child\parent\drop_prepared(item)
                     return: 1
-                Post\box\publish(mail)
-                if: Child\publication\commit(item; arena) != 0
+                Post\box_to_int\publish(mail)
+                if: Child\parent_arena\commit(item; arena) != 0
                     return: 1
             if: \fields\parent != 0
                 size_t: mark c.__atomic_load_n(fields\alive; c.__ATOMIC_RELAXED)
@@ -49,16 +49,16 @@ Turn:
                         stamp := 1U
                     c.__atomic_store_n(fields\alive; stamp; c.__ATOMIC_RELAXED)
                 else:
-                    @c.ScheduleFields: slot Schedule\value\fields((cast: (@c.lmx) \fields\slot))
+                    @c.ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields((cast: (@c.lmx) \fields\slot))
                     if: slot != 0 && \slot\limit != 0U
-                        if: Clock\stamp_age\read((cast: (ulong) mark); now) >= \slot\limit
+                        if: Clock\stamp_now\read((cast: (ulong) mark); now) >= \slot\limit
                             c.__atomic_store_n(fields\running; 0; c.__ATOMIC_RELAXED)
                             c.__atomic_store_n(fields\handoff_ready; 1; c.__ATOMIC_RELAXED)
-            if: Thread\cycle\poll_children(item; now) != 0
+            if: Thread\item_now\poll_children(item; now) != 0
                 return: 1
             if: c.__atomic_load_n(fields\running; c.__ATOMIC_RELAXED) = 0
-                if: Thread\stop\children(item; now; 0U) != 0
+                if: Thread\item_now_deadline\children(item; now; 0U) != 0
                     return: 1
             if: arena = 0
                 return: 0
-            return: Collection\owner\collect(arena; item)
+            return: Collection\arena_thread\collect(arena; item)

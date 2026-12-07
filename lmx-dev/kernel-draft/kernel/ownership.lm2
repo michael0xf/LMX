@@ -3,7 +3,7 @@ Ownership:
         int: ok 0
         int: invalid 1
         int: refused 2
-    pair:
+    destination_source_to_int:
         @c.KernelArena: destination
         @c.KernelArena: source
         return: int
@@ -12,8 +12,8 @@ Ownership:
                 return: status\invalid
             if: destination\root = 0 || source\root = 0
                 return: status\invalid
-            @c.KernelArena: canonical Types\context\canonical(destination)
-            if: canonical = 0 || canonical != Types\context\canonical(source) || source = canonical || destination = canonical
+            @c.KernelArena: canonical Types\arena_to_ref_KernelArena\canonical(destination)
+            if: canonical = 0 || canonical != Types\arena_to_ref_KernelArena\canonical(source) || source = canonical || destination = canonical
                 return: status\refused
             @c.KernelRootFields: roots (cast: (@c.KernelRootFields) source\root\storage)
             if: \roots\execution_roots != 0
@@ -26,12 +26,12 @@ Ownership:
         splice:
             @c.KernelRootFields: into (cast: (@c.KernelRootFields) destination\root\storage)
             @c.KernelRootFields: from (cast: (@c.KernelRootFields) source\root\storage)
-            chains\append(into\slot_names; from\slot_names)
-            chains\append(into\declarations; from\declarations)
-            chains\append(into\native; from\native)
-            chains\append(into\comments; from\comments)
-            reserves\append(into\reserves; from\reserves)
-            absents\append(into\absents; from\absents)
+            destination_source\append_chains(into\slot_names; from\slot_names)
+            destination_source\append_chains(into\declarations; from\declarations)
+            destination_source\append_chains(into\native; from\native)
+            destination_source\append_chains(into\comments; from\comments)
+            destination_source\append_reserves(into\reserves; from\reserves)
+            destination_source\append_absents(into\absents; from\absents)
             @c.lmx: owner (cast: (@c.lmx) \from\owner)
             if: \from\thread = owner
                 @c.ThreadFields: thread (cast: (@c.ThreadFields) owner\storage)
@@ -66,10 +66,10 @@ Ownership:
             if: admission != status\ok
                 return: admission
             return: splice()
-    chains:
+    destination_source:
         @@: destination
         @@: source
-        append:
+        append_chains:
             @c.lmx: head (cast: (@c.lmx) \destination)
             if: head = 0
                 \destination := \source
@@ -80,10 +80,7 @@ Ownership:
                     row := (cast: (@c.KernelAssociationFields) head\storage)
                 \row\next := \source
             \source := 0
-    reserves:
-        @@: destination
-        @@: source
-        append:
+        append_reserves:
             @c.lmx: head (cast: (@c.lmx) \destination)
             if: head = 0
                 \destination := \source
@@ -94,10 +91,7 @@ Ownership:
                     row := (cast: (@c.KernelReserveFields) head\storage)
                 \row\next := \source
             \source := 0
-    absents:
-        @@: destination
-        @@: source
-        append:
+        append_absents:
             @c.lmx: head (cast: (@c.lmx) \destination)
             if: head = 0
                 \destination := \source
@@ -158,5 +152,5 @@ Ownership:
                 return: status\ok
             if: releasable() != status\ok
                 return: status\refused
-            Arena\owner\release(arena)
+            Arena\arena\release(arena)
             return: status\ok

@@ -1,7 +1,7 @@
 include: "<string.h>"
 
 Graph:
-    shape:
+    arena_parent_count:
         @c.KernelArena: arena
         @c.lmx: parent
         size_t: count
@@ -9,13 +9,13 @@ Graph:
         create:
             if: arena = 0 || arena\ready = 0 || count > (cast: (size_t) -1) / c.sizeof(@)
                 return: 0
-            @c.lmx: result Records\header\create(arena; Types\owner\structure(arena); parent; count)
+            @c.lmx: result Records\arena_description_parent_count\create(arena; Types\arena_to_ref_lmx\structure(arena); parent; count)
             if: result = 0 || count = 0U
                 return: result
-            @c.lmx: absent_type Types\owner\absent_pointer(arena)
+            @c.lmx: absent_type Types\arena_to_ref_lmx\absent_pointer(arena)
             if: absent_type = 0
                 return: 0
-            @byte: absent Records\absent\intern(arena; absent_type)
+            @byte: absent Records\arena_description\intern(arena; absent_type)
             if: absent = 0
                 return: 0
             @@: fields (cast: (@@) result\storage)
@@ -25,7 +25,7 @@ Graph:
                 index += 1U
             return: result
     ---
-    slot:
+    arena_owner_index_value:
         @c.KernelArena: arena
         @c.lmx: owner
         size_t: index
@@ -34,15 +34,15 @@ Graph:
         put:
             if: arena = 0 || arena\ready = 0 || owner = 0 || value = 0
                 return: 1
-            if: Arena\value\owns(arena; (cast: (@byte) owner)) = 0 || index >= owner\length
+            if: Arena\arena_address\owns_value(arena; (cast: (@byte) owner)) = 0 || index >= owner\length
                 return: 1
-            if: Records\address\type_of((cast: (@byte) owner)) != Types\owner\structure(arena)
+            if: Records\value\type_of((cast: (@byte) owner)) != Types\arena_to_ref_lmx\structure(arena)
                 return: 1
             @@: fields (cast: (@@) owner\storage)
             fields[index] := value
             return: 0
     ---
-    span:
+    arena_source_source_index_destination_destination_index_count:
         @c.KernelArena: arena
         @c.lmx: source
         size_t: source_index
@@ -53,10 +53,10 @@ Graph:
         copy_slots:
             if: arena = 0 || arena\ready = 0 || source = 0 || destination = 0
                 return: 1
-            if: Arena\value\owns(arena; (cast: (@byte) source)) = 0 || Arena\value\owns(arena; (cast: (@byte) destination)) = 0
+            if: Arena\arena_address\owns_value(arena; (cast: (@byte) source)) = 0 || Arena\arena_address\owns_value(arena; (cast: (@byte) destination)) = 0
                 return: 1
-            @c.lmx: structure_type Types\owner\structure(arena)
-            if: Records\address\type_of((cast: (@byte) source)) != structure_type || Records\address\type_of((cast: (@byte) destination)) != structure_type
+            @c.lmx: structure_type Types\arena_to_ref_lmx\structure(arena)
+            if: Records\value\type_of((cast: (@byte) source)) != structure_type || Records\value\type_of((cast: (@byte) destination)) != structure_type
                 return: 1
             if: source_index > source\length || destination_index > destination\length
                 return: 1

@@ -1,7 +1,7 @@
 Calls:
     Body :: @body_data
     Host :: @host_data
-    Bridge :: @bridge
+    Bridge :: @payload
     body_data:
         @c.KernelArena: arena
         @c.lmx: lexical
@@ -10,7 +10,7 @@ Calls:
     host_data:
         @c.lmx: lexical
         return: int
-    registration:
+    arena_graph_body:
         @c.KernelArena: arena
         @c.lmx: graph
         @Body: body
@@ -18,17 +18,17 @@ Calls:
         put:
             if: arena = 0 || graph = 0 || body = 0
                 return: 1
-            if: Arena\value\owns(arena; (cast: (@byte) graph)) = 0
+            if: Arena\arena_address\owns_value(arena; (cast: (@byte) graph)) = 0
                 return: 1
-            @c.lmx: entry RuntimeRecords\shape\create(arena; graph; c.sizeof(c.NativeEntryFields) / c.sizeof(@))
+            @c.lmx: entry RuntimeRecords\arena_parent_count\create_shape(arena; graph; c.sizeof(c.NativeEntryFields) / c.sizeof(@))
             if: entry = 0
                 return: 1
             @c.NativeEntryFields: fields (cast: (@c.NativeEntryFields) entry\storage)
-            fields\body := RuntimeRecords\pointer\make(arena; body)
+            fields\body := RuntimeRecords\arena_value_to_ref_ref\make(arena; body)
             if: fields\body = 0
                 return: 1
-            return: Tables\entry\native(arena; graph; entry)
-    graph:
+            return: Tables\arena_key_value\native(arena; graph; entry)
+    arena_graph_result:
         @c.KernelArena: arena
         @c.lmx: graph
         @int: result
@@ -37,12 +37,12 @@ Calls:
             if: arena = 0 || graph = 0 || result = 0
                 return: 1
             @: body_value 0
-            if: Tables\native_code\read(arena; graph; @body_value) != 0
+            if: Tables\arena_key_body\read(arena; graph; @body_value) != 0
                 return: 1
             if: body_value = 0
-                @c.KernelArena: owner GraphTransfer\ownership\find(arena; (cast: (@byte) graph))
+                @c.KernelArena: owner GraphTransfer\arena_address\find(arena; (cast: (@byte) graph))
                 if: owner != 0 && owner != arena
-                    if: Tables\native_code\read(owner; graph; @body_value) != 0
+                    if: Tables\arena_key_body\read(owner; graph; @body_value) != 0
                         return: 1
             if: body_value = 0
                 if: graph\length = 0U
@@ -57,12 +57,12 @@ Calls:
             invocation\lexical := graph\parent
             invocation\result := result
             invocation\body := body
-            @Bridge: bridge @Calls\bridge\body
+            @Bridge: bridge @Calls\payload\body
             @c.LmxCallback: packet sys\c\callback(bridge; @invocation)
             int: outcome c.lmx_callback_call(packet)
             c.lmx_callback_release(packet)
             return: outcome
-    host:
+    entry_lexical:
         @Host: entry
         @c.lmx: lexical
         return: int
@@ -72,12 +72,12 @@ Calls:
             c.CallInvocation: invocation sys\c\zero(c.CallInvocation)
             invocation\lexical := lexical
             invocation\host := entry
-            @Bridge: bridge @Calls\bridge\host
+            @Bridge: bridge @Calls\payload\host
             @c.LmxCallback: packet sys\c\callback(bridge; @invocation)
             int: outcome c.lmx_callback_call(packet)
             c.lmx_callback_release(packet)
             return: outcome
-    bridge:
+    payload:
         @: payload
         return: int
         body:

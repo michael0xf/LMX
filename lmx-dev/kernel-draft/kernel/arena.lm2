@@ -2,7 +2,7 @@ include: "<stdlib.h>"
 include: "<stdint.h>"
 
 Arena:
-    configuration:
+    chunk_size:
         size_t: chunk_size
         return: @c.KernelArena
         create:
@@ -21,7 +21,7 @@ Arena:
             arena\ready := 0
             return: arena
     ---
-    request:
+    arena_count_alignment:
         @c.KernelArena: arena
         size_t: count
         size_t: alignment
@@ -35,7 +35,7 @@ Arena:
             if: arena\run != 0
                 tail := arena\eternal_last
             if: tail != 0
-                @byte: available room\take(tail)
+                @byte: available Arena\arena_count_alignment\chunk\take(tail)
                 if: available != 0
                     return: available
             ---
@@ -57,7 +57,7 @@ Arena:
             chunk\capacity := capacity
             chunk\used := 0U
             chunk\bytes := bytes
-            @byte: result room\take(chunk)
+            @byte: result Arena\arena_count_alignment\chunk\take(chunk)
             if: result = 0
                 c.free(bytes)
                 c.free(chunk)
@@ -76,7 +76,7 @@ Arena:
             arena\last := chunk
             return: result
         ---
-        room:
+        chunk:
             @c.KernelChunk: chunk
             return: @byte
             take:
@@ -91,7 +91,7 @@ Arena:
                 chunk\used := chunk\used + padding + count
                 return: start + padding
     ---
-    owner:
+    arena:
         @c.KernelArena: arena
         release:
             if: arena = 0
@@ -117,7 +117,7 @@ Arena:
                 sealed := next_sealed
             c.free(arena)
     ---
-    span:
+    arena_address_count:
         @c.KernelArena: arena
         @byte: address
         size_t: count
@@ -125,10 +125,10 @@ Arena:
         owns:
             if: arena = 0 || address = 0
                 return: 0
-            if: chain\holds(c.__atomic_load_n(@arena\first; c.__ATOMIC_ACQUIRE); address; count) != 0
+            if: head_address_count\holds(c.__atomic_load_n(@arena\first; c.__ATOMIC_ACQUIRE); address; count) != 0
                 return: 1
-            return: chain\holds(c.__atomic_load_n(@arena\eternal_first; c.__ATOMIC_ACQUIRE); address; count)
-    chain:
+            return: head_address_count\holds(c.__atomic_load_n(@arena\eternal_first; c.__ATOMIC_ACQUIRE); address; count)
+    head_address_count:
         @c.KernelChunk: head
         @byte: address
         size_t: count
@@ -144,18 +144,14 @@ Arena:
                         return: 1
                 chunk := c.__atomic_load_n(@chunk\next; c.__ATOMIC_ACQUIRE)
             return: 0
-    address:
+    arena_address:
         @c.KernelArena: arena
         @byte: address
         return: int
-        owns:
-            return: span\owns(arena; address; 1U)
-    value:
-        @c.KernelArena: arena
-        @byte: address
-        return: int
-        owns:
+        owns_address:
+            return: arena_address_count\owns(arena; address; 1U)
+        owns_value:
             if: address = 0 || (cast: (uintptr_t) address) < c.sizeof(@)
                 return: 0
             @byte: prefix (cast: (@byte) ((cast: (uintptr_t) address) - c.sizeof(@)))
-            return: span\owns(arena; prefix; c.sizeof(@))
+            return: arena_address_count\owns(arena; prefix; c.sizeof(@))

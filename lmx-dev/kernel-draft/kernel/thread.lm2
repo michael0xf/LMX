@@ -1,11 +1,11 @@
 Thread:
-    Call :: @control
-    Current :: @context
+    Call :: @item_to_int
+    Current :: @ref_lmx
     API:
-        @Call: enter @Thread\control\enter
-        @Call: leave @Thread\control\leave
-        @Call: running @Thread\control\running
-        @Current: current @Thread\context\current
+        @Call: enter @Thread\item_to_int\enter
+        @Call: leave @Thread\item_to_int\leave
+        @Call: running @Thread\item_to_int\running
+        @Current: current @Thread\ref_lmx\current
     status:
         int: ok 0
         int: invalid 1
@@ -15,75 +15,75 @@ Thread:
         int: idle 0
         int: turn 1
         int: done 2
-    value:
+    item_to_ref_ThreadFields:
         @c.lmx: item
         return: @c.ThreadFields
         fields:
-            if: Message\value\is_thread(item) = 0
+            if: Message\item_to_int\is_thread(item) = 0
                 return: 0
             return: (cast: (@c.ThreadFields) item\storage)
-    context:
+    ref_lmx:
         return: @c.lmx
         current:
             return: (cast: (@c.lmx) c.lmx_thread_current)
-    references:
+    item_to_ref_lmx:
         @c.lmx: item
         return: @c.lmx
         parent:
-            @c.ThreadFields: fields value\fields(item)
+            @c.ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: 0
             return: (cast: (@c.lmx) \fields\parent)
         children:
-            @c.ThreadFields: fields value\fields(item)
+            @c.ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: 0
             return: (cast: (@c.lmx) \fields\children)
         service:
-            @c.ThreadFields: fields value\fields(item)
+            @c.ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: 0
             return: (cast: (@c.lmx) \fields\service)
         manager:
-            @c.ThreadFields: fields value\fields(item)
+            @c.ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: 0
             return: (cast: (@c.lmx) \fields\manager)
         schedule:
-            @c.ThreadFields: fields value\fields(item)
+            @c.ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: 0
             return: (cast: (@c.lmx) \fields\slot)
         first:
-            return: indexed\at(item; 0U)
+            return: item_index\at(item; 0U)
         next:
-            @c.lmx: parent references\parent(item)
+            @c.lmx: parent item_to_ref_lmx\parent(item)
             size_t: index 0U
-            size_t: count members\count(parent)
+            size_t: count item_to_size_t\count(parent)
             while: index < count
-                if: indexed\at(parent; index) = item
-                    return: indexed\at(parent; index + 1U)
+                if: item_index\at(parent; index) = item
+                    return: item_index\at(parent; index + 1U)
                 index += 1U
             return: 0
-    storage:
+    item_to_ref_KernelArena:
         @c.lmx: item
         return: @c.KernelArena
         arena:
-            @c.ThreadFields: fields value\fields(item)
+            @c.ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: 0
-            @c.ScheduleFields: slot Schedule\value\fields((cast: (@c.lmx) \fields\slot))
+            @c.ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields((cast: (@c.lmx) \fields\slot))
             if: slot = 0
                 return: 0
             return: (cast: (@c.KernelArena) \slot\arena)
-    creation:
+    arena_graph_limit:
         @c.KernelArena: arena
         @c.lmx: graph
         ulong: limit
         return: @c.lmx
         create:
-            return: source\create(arena; graph; limit; arena)
-    source:
+            return: arena_graph_limit_view\create(arena; graph; limit; arena)
+    arena_graph_limit_view:
         @c.KernelArena: arena
         @c.lmx: graph
         ulong: limit
@@ -92,27 +92,27 @@ Thread:
         create:
             if: graph = 0 || limit = 0U
                 return: 0
-            @c.lmx: item Message\source_graph\thread(arena; graph; view)
+            @c.lmx: item Message\arena_graph_view\thread(arena; graph; view)
             if: item = 0
                 return: 0
-            @c.ThreadFields: fields value\fields(item)
+            @c.ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: 0
             \fields\mail_api := @ThreadMail\API
             @c.lmx: mail Post\arena\create(arena)
-            @c.lmx: slot Schedule\creation\create(arena; item; limit)
+            @c.lmx: slot Schedule\arena_owner_limit\create(arena; item; limit)
             if: mail = 0 || slot = 0
                 if: mail != 0
-                    Post\owned\close(arena; mail)
+                    Post\arena_box_to_int\close(arena; mail)
                 return: 0
-            if: source_tuple\bind(arena; item; graph; mail; slot; view) != status\ok
-                Post\owned\close(arena; mail)
+            if: arena_item_graph_mail_schedule_view\bind(arena; item; graph; mail; slot; view) != status\ok
+                Post\arena_box_to_int\close(arena; mail)
                 return: 0
-            if: owned\children_open(arena; item) != status\ok
-                Post\owned\close(arena; mail)
+            if: arena_item\children_open(arena; item) != status\ok
+                Post\arena_box_to_int\close(arena; mail)
                 return: 0
             return: item
-    tuple:
+    arena_item_graph_mail_schedule:
         @c.KernelArena: arena
         @c.lmx: item
         @c.lmx: graph
@@ -120,8 +120,8 @@ Thread:
         @c.lmx: schedule
         return: int
         bind:
-            return: source_tuple\bind(arena; item; graph; mail; schedule; arena)
-    source_tuple:
+            return: arena_item_graph_mail_schedule_view\bind(arena; item; graph; mail; schedule; arena)
+    arena_item_graph_mail_schedule_view:
         @c.KernelArena: arena
         @c.lmx: item
         @c.lmx: graph
@@ -132,15 +132,15 @@ Thread:
         bind:
             if: arena = 0 || item = 0 || graph = 0 || mail = 0 || schedule = 0
                 return: status\invalid
-            if: Arena\value\owns(arena; (cast: (@byte) item)) = 0 || Message\admission\graph(arena; graph; view) = 0
+            if: Arena\arena_address\owns_value(arena; (cast: (@byte) item)) = 0 || Message\arena_item_view\graph(arena; graph; view) = 0
                 return: status\invalid
-            if: Arena\value\owns(arena; (cast: (@byte) mail)) = 0 || Arena\value\owns(arena; (cast: (@byte) schedule)) = 0
+            if: Arena\arena_address\owns_value(arena; (cast: (@byte) mail)) = 0 || Arena\arena_address\owns_value(arena; (cast: (@byte) schedule)) = 0
                 return: status\invalid
-            @c.ThreadFields: fields value\fields(item)
-            @c.ScheduleFields: slot Schedule\value\fields(schedule)
+            @c.ThreadFields: fields item_to_ref_ThreadFields\fields(item)
+            @c.ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
             if: fields = 0 || slot = 0 || mail\length != c.sizeof(c.PostFields) / c.sizeof(@)
                 return: status\invalid
-            if: Records\address\type_of((cast: (@byte) graph)) != Types\owner\structure(arena)
+            if: Records\value\type_of((cast: (@byte) graph)) != Types\arena_to_ref_lmx\structure(arena)
                 return: status\invalid
             if: \slot\owner != item || \slot\arena != arena || \slot\started != 0U || \slot\limit = 0U || \slot\state != Schedule\state\idle || \slot\lane != 0
                 return: status\invalid
@@ -150,68 +150,73 @@ Thread:
             \fields\slot := schedule
             \fields\api := @API
             return: status\ok
-    owned:
+    arena_item:
         @c.KernelArena: arena
         @c.lmx: item
         return: int
         children_open:
-            @c.ThreadFields: fields value\fields(item)
+            @c.ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             if: fields = 0 || arena = 0 || \fields\children != 0
                 return: status\invalid
-            if: Arena\value\owns(arena; (cast: (@byte) item)) = 0
+            if: Arena\arena_address\owns_value(arena; (cast: (@byte) item)) = 0
                 return: status\invalid
-            @c.lmx: children RuntimeRecords\array\create(arena; item; 0U)
+            @c.lmx: children RuntimeRecords\arena_parent_count\create_array(arena; item; 0U)
             if: children = 0
                 return: status\invalid
             \fields\children := children
             return: status\ok
         scheduler_open:
-            @c.ThreadFields: fields value\fields(item)
+            @c.ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             if: fields = 0 || arena = 0 || \fields\manager != 0
                 return: status\invalid
-            if: Arena\value\owns(arena; (cast: (@byte) item)) = 0
+            if: Arena\arena_address\owns_value(arena; (cast: (@byte) item)) = 0
                 return: status\invalid
-            @c.lmx: manager Manager\creation\create(arena; item)
+            @c.lmx: manager Manager\arena_owner\create(arena; item)
             if: manager = 0
                 return: status\invalid
             \fields\manager := manager
             return: status\ok
-    members:
+    item_to_size_t:
         @c.lmx: item
         return: size_t
         count:
-            @c.lmx: children references\children(item)
+            @c.lmx: children item_to_ref_lmx\children(item)
             if: children = 0
                 return: 0U
             return: children\length
-    indexed:
+        read:
+            @c.ThreadFields: fields item_to_ref_ThreadFields\fields(item)
+            if: fields = 0
+                return: 0U
+            return: c.__atomic_load_n(fields\close_deadline; c.__ATOMIC_RELAXED)
+    item_index:
         @c.lmx: item
         size_t: index
         return: @c.lmx
         at:
-            @c.lmx: children references\children(item)
+            @c.lmx: children item_to_ref_lmx\children(item)
             if: children = 0 || index >= children\length
                 return: 0
             @@: values (cast: (@@) children\storage)
             return: (cast: (@c.lmx) values[index])
-    pair:
+    parent_child:
         @c.lmx: parent
         @c.lmx: child
         return: int
         contains:
             size_t: index 0U
-            size_t: count members\count(parent)
+            size_t: count item_to_size_t\count(parent)
             while: index < count
-                if: indexed\at(parent; index) = child
+                if: item_index\at(parent; index) = child
                     return: 1
                 index += 1U
             return: 0
         remove:
-            @c.ThreadFields: fields value\fields(child)
+            @c.ThreadFields: fields item_to_ref_ThreadFields\fields(child)
             if: fields = 0 || \fields\parent != parent
                 return: status\invalid
             # the array shrinks in place: no allocation, the storage and its capacity stay with the array
-            @c.lmx: children references\children(parent)
+            @c.lmx: children item_to_ref_lmx\children(parent)
             if: children = 0
                 return: status\invalid
             size_t: index 0U
@@ -227,36 +232,36 @@ Thread:
                     return: status\ok
                 index += 1U
             return: status\invalid
-    membership:
+    arena_parent_child:
         @c.KernelArena: arena
         @c.lmx: parent
         @c.lmx: child
         return: int
         addable:
-            @c.ThreadFields: fields value\fields(child)
-            if: fields = 0 || parent = child || pair\contains(parent; child) != 0
+            @c.ThreadFields: fields item_to_ref_ThreadFields\fields(child)
+            if: fields = 0 || parent = child || parent_child\contains(parent; child) != 0
                 return: status\invalid
-            if: Reparent\pair\preflight(child; parent) != 0
+            if: Reparent\child_proposed\preflight(child; parent) != 0
                 return: status\owner_refused
-            @c.lmx: children references\children(parent)
-            if: arena = 0 || children = 0 || Arena\value\owns(arena; (cast: (@byte) children)) = 0
+            @c.lmx: children item_to_ref_lmx\children(parent)
+            if: arena = 0 || children = 0 || Arena\arena_address\owns_value(arena; (cast: (@byte) children)) = 0
                 return: status\invalid
             if: children\length = (cast: (size_t) -1)
                 return: status\invalid
             return: status\ok
         append:
-            @c.ThreadFields: fields value\fields(child)
-            @c.lmx: children references\children(parent)
+            @c.ThreadFields: fields item_to_ref_ThreadFields\fields(child)
+            @c.lmx: children item_to_ref_lmx\children(parent)
             size_t: previous children\length
             # the one refusal left is the growth of the array running out of memory; it changes nothing
-            if: Arrays\size\resize(arena; children; previous + 1U) != 0
+            if: Arrays\arena_item_count\resize(arena; children; previous + 1U) != 0
                 return: status\invalid
             @@: values (cast: (@@) children\storage)
             values[previous] := child
             \fields\parent := parent
             return: status\ok
         add:
-            @c.ThreadFields: fields value\fields(child)
+            @c.ThreadFields: fields item_to_ref_ThreadFields\fields(child)
             # a child has one parent at a time; an adoption leaves the previous parent first and does not use this form
             if: fields != 0 && \fields\parent != 0
                 return: status\invalid
@@ -264,41 +269,41 @@ Thread:
             if: admission != status\ok
                 return: admission
             return: append()
-    adoption:
+    child_parent:
         @c.lmx: child
         @c.lmx: parent
         return: int
         move:
-            @c.ThreadFields: fields value\fields(child)
+            @c.ThreadFields: fields item_to_ref_ThreadFields\fields(child)
             if: fields = 0 || parent = 0
                 return: status\invalid
             @c.lmx: previous (cast: (@c.lmx) \fields\parent)
             if: previous = parent
                 return: status\invalid
-            @c.KernelArena: arena storage\arena(parent)
-            int: admission membership\addable(arena; parent; child)
+            @c.KernelArena: arena item_to_ref_KernelArena\arena(parent)
+            int: admission arena_parent_child\addable(arena; parent; child)
             if: admission != status\ok
                 return: admission
-            if: previous != 0 && pair\contains(previous; child) = 0
+            if: previous != 0 && parent_child\contains(previous; child) = 0
                 return: status\invalid
             # the first change is the reservation of the room in the new parent: it allocates and changes no visible state
-            @c.lmx: children references\children(parent)
-            if: Arrays\size\reserve(arena; children; children\length + 1U) != 0
+            @c.lmx: children item_to_ref_lmx\children(parent)
+            if: Arrays\arena_item_count\reserve(arena; children; children\length + 1U) != 0
                 return: status\invalid
             # the child is a member of previous (checked above) and the room is reserved: the changes below have nothing to refuse
             if: previous != 0
-                pair\remove(previous; child)
-            return: membership\append(arena; parent; child)
-    control:
+                parent_child\remove(previous; child)
+            return: arena_parent_child\append(arena; parent; child)
+    item_to_int:
         @c.lmx: item
         return: int
         running:
-            @c.ThreadFields: fields value\fields(item)
+            @c.ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: 0
             return: c.__atomic_load_n(fields\running; c.__ATOMIC_RELAXED)
         enter:
-            @c.ThreadFields: fields value\fields(item)
+            @c.ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: status\invalid
             if: \fields\state = state\done
@@ -313,7 +318,7 @@ Thread:
             c.lmx_thread_current := item
             return: status\ok
         leave:
-            @c.ThreadFields: fields value\fields(item)
+            @c.ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: status\invalid
             if: \fields\state = state\turn
@@ -324,41 +329,33 @@ Thread:
                 c.__atomic_store_n(fields\running; 0; c.__ATOMIC_RELAXED)
             return: status\ok
         finish:
-            if: value\fields(item) = 0
+            if: item_to_ref_ThreadFields\fields(item) = 0
                 return: status\invalid
             return: status\ok
         lane_ended:
-            @c.ThreadFields: fields value\fields(item)
+            @c.ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: 0
-            return: RunningLane\value\ended((cast: (@c.lmx) \fields\slot))
-    deadline:
-        @c.lmx: item
-        return: size_t
-        read:
-            @c.ThreadFields: fields value\fields(item)
-            if: fields = 0
-                return: 0U
-            return: c.__atomic_load_n(fields\close_deadline; c.__ATOMIC_RELAXED)
-    bound:
+            return: RunningLane\schedule\ended((cast: (@c.lmx) \fields\slot))
+    item_deadline:
         @c.lmx: item
         size_t: deadline
         return: int
         publish:
-            @c.ThreadFields: fields value\fields(item)
+            @c.ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             if: fields = 0 || deadline = 0U
                 return: 0
             if: c.__atomic_load_n(fields\close_deadline; c.__ATOMIC_RELAXED) != 0U
                 return: 0
             c.__atomic_store_n(fields\close_deadline; deadline; c.__ATOMIC_RELAXED)
             return: 1
-    stop:
+    item_now_deadline:
         @c.lmx: item
         ulong: now
         size_t: deadline
         return: int
         request:
-            @c.ThreadFields: fields value\fields(item)
+            @c.ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: status\invalid
             c.__atomic_store_n(fields\running; 0; c.__ATOMIC_RELAXED)
@@ -366,71 +363,71 @@ Thread:
                 \fields\stopped := now
                 if: now = 0U
                     \fields\stopped := 1U
-            bound\publish(item; deadline)
+            item_deadline\publish(item; deadline)
             return: status\ok
         children:
             @c.lmx: owner item
-            size_t: count members\count(item)
+            size_t: count item_to_size_t\count(item)
             size_t: index 0U
             while: index < count
-                @c.lmx: child indexed\at(owner; index)
-                if: stop\request(child; now; deadline) != status\ok || cycle\close(child; now) != status\ok
+                @c.lmx: child item_index\at(owner; index)
+                if: item_now_deadline\request(child; now; deadline) != status\ok || item_now\close(child; now) != status\ok
                     return: status\invalid
                 index += 1U
             return: status\ok
-    cycle:
+    item_now:
         @c.lmx: item
         ulong: now
         return: int
         close:
-            @c.ThreadFields: fields value\fields(item)
+            @c.ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: status\invalid
             if: \fields\stopped = 0U
                 return: status\ok
-            @c.ScheduleFields: slot Schedule\value\fields((cast: (@c.lmx) \fields\slot))
+            @c.ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields((cast: (@c.lmx) \fields\slot))
             if: slot != 0 && \slot\limit != 0U
-                if: Clock\stamp_age\read(\fields\stopped; now) >= \slot\limit
+                if: Clock\stamp_now\read(\fields\stopped; now) >= \slot\limit
                     c.__atomic_store_n(fields\handoff_ready; 1; c.__ATOMIC_RELAXED)
             return: status\ok
         poll_children:
             @c.lmx: owner item
-            size_t: count members\count(item)
+            size_t: count item_to_size_t\count(item)
             size_t: index 0U
             while: index < count
-                @c.lmx: child indexed\at(owner; index)
-                @c.ThreadFields: fields value\fields(child)
+                @c.lmx: child item_index\at(owner; index)
+                @c.ThreadFields: fields item_to_ref_ThreadFields\fields(child)
                 if: fields = 0
                     return: status\invalid
                 size_t: mark c.__atomic_load_n(fields\alive; c.__ATOMIC_RELAXED)
                 if: mark != 0U
-                    @c.ScheduleFields: slot Schedule\value\fields((cast: (@c.lmx) \fields\slot))
+                    @c.ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields((cast: (@c.lmx) \fields\slot))
                     int: overdue 0
                     if: slot != 0 && \slot\limit != 0U
-                        if: Clock\stamp_age\read((cast: (ulong) mark); now) >= \slot\limit
+                        if: Clock\stamp_now\read((cast: (ulong) mark); now) >= \slot\limit
                             overdue := 1
                     if: overdue = 0
                         c.__atomic_store_n(fields\alive; 0U; c.__ATOMIC_RELAXED)
                     else:
-                        stop\request(child; now; 0U)
-                        cycle\close(child; now)
+                        item_now_deadline\request(child; now; 0U)
+                        item_now\close(child; now)
                 index += 1U
             return: status\ok
-    poll:
+    int:
         return: int
         escape:
-            @c.lmx: item context\current()
-            @c.ThreadFields: fields value\fields(item)
+            @c.lmx: item ref_lmx\current()
+            @c.ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: 0
             return: c.__atomic_load_n(fields\running; c.__ATOMIC_RELAXED) = 0
         abort:
-            @c.lmx: item context\current()
-            @c.ThreadFields: fields value\fields(item)
+            @c.lmx: item ref_lmx\current()
+            @c.ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: 0
             return: c.__atomic_load_n(fields\success; c.__ATOMIC_RELAXED) != 0
-    execution:
+    item_entry_now:
         @c.lmx: item
         @Calls\Host: entry
         ulong: now
@@ -439,49 +436,49 @@ Thread:
             @c.lmx: current item
             @Calls\Host: action entry
             ulong: stamp now
-            @c.lmx: previous context\current()
-            @c.ThreadFields: fields value\fields(current)
+            @c.lmx: previous ref_lmx\current()
+            @c.ThreadFields: fields item_to_ref_ThreadFields\fields(current)
             if: fields = 0
                 return: status\invalid
             \fields\body_status := 0
-            int: entered control\enter(current)
+            int: entered item_to_int\enter(current)
             if: entered != status\ok
                 if: entered = status\stopped && c.__atomic_load_n(fields\running; c.__ATOMIC_RELAXED) = 0
-                    @c.KernelArena: arena storage\arena(current)
+                    @c.KernelArena: arena item_to_ref_KernelArena\arena(current)
                     if: arena != 0
-                        size_t: inherited deadline\read(current)
-                        int: closed Settle\closing\one_level(current; arena; inherited)
+                        size_t: inherited item_to_size_t\read(current)
+                        int: closed Settle\item_arena_deadline\one_level(current; arena; inherited)
                         c.lmx_thread_current := previous
                         if: closed != 0
                             return: status\invalid
                 c.lmx_thread_current := previous
                 return: entered
-            int: body invocation\dispatch(current; action)
+            int: body item_entry\dispatch(current; action)
             \fields\body_status := body
-            control\leave(current)
-            int: boundary Turn\boundary\finish(current; stamp; body)
+            item_to_int\leave(current)
+            int: boundary Turn\item_now_body_status\finish(current; stamp; body)
             c.lmx_thread_current := previous
             if: boundary != 0 || body != 0
                 return: status\invalid
             return: status\ok
-    invocation:
+    item_entry:
         @c.lmx: item
         @Calls\Host: entry
         return: int
         dispatch:
-            @c.ThreadFields: fields value\fields(item)
+            @c.ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: status\invalid
             @c.lmx: graph (cast: (@c.lmx) \fields\graph)
             if: graph = 0
                 return: 0
             if: entry != 0
-                return: Calls\host\invoke(entry; graph\parent)
-            @c.KernelArena: arena storage\arena(item)
+                return: Calls\entry_lexical\invoke(entry; graph\parent)
+            @c.KernelArena: arena item_to_ref_KernelArena\arena(item)
             if: arena = 0
                 return: status\invalid
             int: value 0
-            int: outcome Calls\graph\invoke(arena; graph; @value)
+            int: outcome Calls\arena_graph_result\invoke(arena; graph; @value)
             if: outcome != 0
                 c.__atomic_store_n(fields\running; 0; c.__ATOMIC_RELAXED)
             return: outcome

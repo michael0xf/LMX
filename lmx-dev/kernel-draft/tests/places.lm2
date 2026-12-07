@@ -1,7 +1,7 @@
 include: "<stdio.h>"
 
 PlacesCheck:
-    lexical:
+    a:
         int: a
         return: int
         read:
@@ -12,7 +12,7 @@ PlacesCheck:
             read(7)
             return: first * 10 + read()
     ---
-    shared:
+    x:
         int: x 3
         return: int
         read:
@@ -22,20 +22,20 @@ PlacesCheck:
         check:
             int: before read()
             @int: original @x
-            @int: nested address\get()
-            if: original != nested || original = @PlacesCheck\shared\x
+            @int: nested ref_int\get()
+            if: original != nested || original = @PlacesCheck\x\x
                 return: -1
             write(9)
-            if: \original != 9 || PlacesCheck\shared\x != 3
+            if: \original != 9 || PlacesCheck\x\x != 3
                 return: -2
             return: before * 100 + read() * 10 + x
         ---
-        address:
+        ref_int:
             return: @int
             get:
                 return: @x
     ---
-    recursive:
+    n:
         int: n
         return: int
         kept:
@@ -55,15 +55,15 @@ PlacesCheck:
     ---
     return: int
     run:
-        if: lexical\fill() != 17
+        if: a\fill() != 17
             return: 10
-        if: shared\check() != 399
+        if: x\check() != 399
             return: 11
-        if: PlacesCheck\shared\x != 3 || shared\read() != 3
+        if: PlacesCheck\x\x != 3 || x\read() != 3
             return: 12
-        if: recursive\check() != 1201
+        if: n\check() != 1201
             return: 13
-        if: recursive\shared(5) != 1
+        if: n\shared(5) != 1
             return: 14
         c.puts("DATA places: PASS")
         return: 0

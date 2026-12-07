@@ -22,6 +22,32 @@
 `build2/kernel-draft/verification-20261207-004708-864059e0cef9/` (PASS). Во втором прогоне входы до и после
 совпали, `stale=false`.
 
+<a id="part-b2-windows-build"></a>
+### Короткая проверка Б2 на цели Windows
+
+Те же исходники, цель `win` с моделью данных `llp64`, переведённая на хосте Windows и собранная MinGW GCC 13.1.0
+(`x86_64-posix-seh`) на `-O0` **без санитайзеров**. Полная проверка с ASAN/UBSAN остаётся на WSL. Исходники совпадают
+побайтно с коммитом `60d85eda0` (части Б2: `f4db5fa52` затравка, `a7faad81e` служба и драйвер, `e353b61ad` документы).
+
+```text
+python -B lmx-dev/bootstrap/check_kernel_draft.py --target-os win --data-model llp64 --no-sanitizers --cc C:/Qt/Tools/mingw1310_64/bin/gcc.exe
+```
+
+| Показатель | Значение |
+| --- | --- |
+| Результат | **PASS 14/14**, `stale=false`, входы до и после совпали (SHA-256 снимка `013f29c6bd11d1745f3b5656006ca7754540e99fdf073af4bac1e4d3c61f1f1f`) |
+| Перевод службой (цель `win`, `llp64`) | 823,2 с, `execution=completed`, `result=passed` |
+| Сборка C | 54,0 с, `-std=c99 -O0 -Wall -Wextra`, без санитайзеров |
+| Предупреждения C | **1**, `-Wint-to-pointer-cast` в намеренной отрицательной проверке `PhysicalCheck`; `-Wtype-limits`: **0** (на WSL до правки E было 814) |
+| Тринадцать обычных случаев | exit 0 (0,10–0,22 с каждый) |
+| `deadline_expiry` | ожидаемый exit **3** (`EXPECTED_EXIT` для `win`: `abort()` под MinGW), диагностика дедлайна в stderr; вместе с `Platform\launch` ветви `win:` это единственный случай, где её сторож действительно срабатывает |
+
+Отчёт: `build2/kernel-draft/verification-20261207-014522-ad5c757f1eb5/report.json`. Два замечания об этом прогоне.
+Первая попытка (`…013403…`) дала `indeterminate`: проверка устаревания в службе сравнивала явную цель с целью манифеста;
+исправлено до коммита `a7faad81e`, регрессия `test_a_check_with_an_explicit_target_is_not_reported_stale`. Две вещи,
+найденные именно сборкой под Windows: члены `stdout`/`stderr` записи `ExecutorExitFields` — макросы C (переименованы
+в `standard_output`/`standard_error`), а `c._getcwd` и `CreateThread(0; 0; …)` требуют описанного ABI и аргументов NULL.
+
 <a id="current-result"></a>
 ## Текущий source/native результат
 

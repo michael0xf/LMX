@@ -34,7 +34,7 @@
 | `message`, `thread`, `child`, `schedule`, `turn` | Четыре поля Message, полный префикс Thread, единственный children Array, prepared publication, ход, расписание, stop/deadline и общий parent handshake. |
 | `post`, `thread_mail`, `service`, `deliver` | Inbox/outbox/staged, target/donor pair, monitor/snapshot/cursor, selective receive, стабильный реестр и доставка через произвольный Thread. |
 | `manager`, `manager_running`, `running_lane`, `running_work`, `settle`, `orphan` | Stepped и настоящие OS lanes, завершение прямых детей, orphan retention и освобождение. |
-| `ownership`, `retention`, `graph_transfer`, `reparent` | Attach, физическая опись immutable-ветви, общий relocation map, циклы/sharing, preflight и подготовка внешних ссылок до изменения надзора. |
+| `ownership`, `retention`, `graph_transfer`, `reparent` | Attach обеих цепочек арены, вечная цепочка для `independent: immutable`, общий relocation map, циклы/sharing, preflight и подготовка внешних ссылок до изменения надзора. |
 | `checkpoint`, `collection`, `execution_roots` | Откат конструирования, стабильные адреса при GC, weak metadata fixed point, явные native continuation roots. |
 | `platform`, `clock`, `thread_tls`, `calls`, `process_deadline` | Нативные pthread/TLS/atomic/callback двери, монотонное время и ограничение общего закрытия; политика остаётся в LMX. |
 | `executor`, `executor_mail` | R0 под обычной структурной заглушкой, стандартное создание ребёнка, host settings через письмо и конечный typed exit consumer. |
@@ -86,15 +86,16 @@ Message имеет `running`, `success`, `handoff_ready`, `graph`. Первые 
 
 Общий договор [independent: immutable](../../html/LMX_semantics.en.md#eternal) сохраняет
 исходный адрес и арену допущенной ветви при merge. Каждый созданный экземпляр остаётся
-до уничтожения его арены. `Retention` хранит обычную физическую опись после семантического
-допуска; этот механизм не заменяет будущий source qualifier. `Reparent` выполняет preflight
-и подготовку допустимых ссылок перед сменой надзора. Явная внешняя подготовка материализует
-известные immutable-ветви; wire encoding и восстановление чужих canonical types ещё открыты.
+до уничтожения его арены: ветвь лежит в вечной цепочке арены ([часть Б](#part-b-contracts)),
+описи вечных записей нет. `Reparent` выполняет preflight и подготовку ссылок перед сменой
+надзора. Явная внешняя подготовка материализует зависимости от исходной арены; wire encoding и
+восстановление чужих canonical types ещё открыты.
 
 Collector освобождает целые недостижимые чанки, сохраняя адреса оставшихся значений.
-Он видит typed values и raw storage, снимок inbox и execution roots. Допущенная
-`independent: immutable` ветвь непрозрачна для GC: её заранее записанные физические
-интервалы удерживаются до смерти арены владельца, содержимое повторно не обходится.
+Он видит typed values и raw storage своей обходимой цепочки, снимок inbox и execution roots.
+Значение вне этой цепочки — чужое, каноническое или вечное — он не судит: не читает, не
+помечает и не освобождает. Поэтому ветвь `independent: immutable` из вечной цепочки он обходит
+стороной; она живёт до смерти арены владельца.
 Слабые таблицы обрабатываются до неподвижной точки по живым чанкам. Неподдержанный interior
 pointer или dense composite возвращает partial до pruning/sweep. Checkpoint относится
 к незавершённому выделению и публикации локальных голов; прежние программные эффекты
@@ -110,6 +111,25 @@ Message, который создаёт `Message\process\open`, — владел�
 остаётся полем арены и не служит графом ни одного Message: граф Message — корень языка
 ([CORE §7](../../docs/spec/CORE.md)). `MemoryCheck\run` (случай `memory`) утверждает, что граф такого Message — Structure
 длины 0, а не `arena\root`.
+
+<a id="part-b-contracts"></a>
+## Договоры части Б первого пункта плана
+
+Решения записаны в [дизайне части Б](../../design/plan-first-item/CONTRACTS-B.md). Для черновика они значат следующее.
+
+- **Блокировки только у почты** ([Б1](../../design/plan-first-item/CONTRACTS-B.md#b1-gate)). В аренах блокировок нет: между
+  аренами читаются только неизменяемые данные — общие описания типов и ветви `independent: immutable`.
+  Единственная синхронизация — монитор почтового ящика при доставке письма.
+- **Платформа — ветви `os`, как в прежнем ядре** ([Б2](../../design/plan-first-item/CONTRACTS-B.md#b2-platform)). В работе.
+- **Message канонической арены** ([Б3](../../design/plan-first-item/CONTRACTS-B.md#b3-message)) — раздел выше.
+- **Ветви `independent: immutable`** ([Б4](../../design/plan-first-item/CONTRACTS-B.md#b4-eternal)). Объявление с обоими словами
+  строится в прогоне арены: пока прогон открыт, память берётся из вечной цепочки. Сборщик судит
+  только значения своей обходимой цепочки. Присоединение арены переносит обе цепочки. Корни
+  пройденных вечных объявлений обходчик передаёт временным списком `eternal_roots` в
+  `GraphTransfer\request\copy` и `Child\source\create`: значение исходной арены из такой ветви
+  разделяется по ссылке, а не копируется. При смене родителя ядро само копирует достигнутые
+  значения, чей владелец выпадает из новой цепочки предков, в прогон промежуточной арены. Запись в
+  `immutable` отвергают интерпретатор и L3; защитных проверок ядро не делает.
 
 ## Как проверить
 

@@ -39,28 +39,6 @@ MailCheck:
             \result_arena := arena
             return: result
         ---
-    canonical_marker_result_arena:
-        @KernelArena: canonical
-        int: marker
-        @@KernelArena: result_arena
-        return: @lmx
-        create:
-            @KernelArena: arena Message\canonical_chunk_size\open(canonical 8192U)
-            if: arena = 0
-                return: 0
-            @lmx: graph Graph\arena_parent_count\create(arena 0 2U)
-            @lmx: payload Graph\arena_parent_count\create(arena graph 1U)
-            @byte: value Records\arena_description_source\write(arena Types\arena_to_ref_lmx\integer(arena) @marker)
-            if: graph = 0 || payload = 0 || value = 0
-                return: 0
-            if: Graph\arena_owner_index_value\put(arena payload 0U value) != 0 || Graph\arena_owner_index_value\put(arena, graph, 0U, (cast: (@byte) graph)) != 0 || Graph\arena_owner_index_value\put(arena, graph, 1U, (cast: (@byte) payload)) != 0
-                return: 0
-            @lmx: result Message\arena_graph\plain(arena graph)
-            if: result = 0
-                return: 0
-            \result_arena := arena
-            return: result
-        ---
     arena_payload_model_answer:
         @KernelArena: arena
         @lmx: payload
@@ -81,6 +59,28 @@ MailCheck:
         @lmx: thread
         @lmx: box
         return: int
+        canonical_marker_result_arena:
+            @KernelArena: canonical
+            int: marker
+            @@KernelArena: result_arena
+            return: @lmx
+            create:
+                @KernelArena: arena Message\canonical_chunk_size\open(canonical 8192U)
+                if: arena = 0
+                    return: 0
+                @lmx: graph Graph\arena_parent_count\create(arena 0 2U)
+                @lmx: payload Graph\arena_parent_count\create(arena graph 1U)
+                @byte: value Records\arena_description_source\write(arena Types\arena_to_ref_lmx\integer(arena) @marker)
+                if: graph = 0 || payload = 0 || value = 0
+                    return: 0
+                if: Graph\arena_owner_index_value\put(arena payload 0U value) != 0 || Graph\arena_owner_index_value\put(arena, graph, 0U, (cast: (@byte) graph)) != 0 || Graph\arena_owner_index_value\put(arena, graph, 1U, (cast: (@byte) payload)) != 0
+                    return: 0
+                @lmx: result Message\arena_graph\plain(arena graph)
+                if: result = 0
+                    return: 0
+                \result_arena := arena
+                return: result
+            ---
         all:
             int: result inbox()
             if: result != 0
@@ -103,7 +103,7 @@ MailCheck:
             return: relay()
         inbox:
             @KernelArena: donor 0
-            @lmx: letter MailCheck\canonical_marker_result_arena\create(canonical 11 @donor)
+            @lmx: letter canonical_marker_result_arena\create(canonical 11 @donor)
             if: letter = 0 || donor = 0
                 return: 10
             @MessageFields: message Message\item_to_ref_MessageFields\fields(letter)
@@ -136,7 +136,7 @@ MailCheck:
             size_t: index 0U
             while: index < 4U
                 @KernelArena: home 0
-                @lmx: item MailCheck\canonical_marker_result_arena\create(canonical, (cast: (int) index), @home)
+                @lmx: item canonical_marker_result_arena\create(canonical, (cast: (int) index), @home)
                 if: item = 0 || Post\arena_box_target_donor\accept(arena box item home) != Post\status\ok
                     return: 18
                 targets[index] := item
@@ -167,7 +167,7 @@ MailCheck:
             return: 0
         outgoing:
             @KernelArena: donor 0
-            @lmx: letter MailCheck\canonical_marker_result_arena\create(canonical 21 @donor)
+            @lmx: letter canonical_marker_result_arena\create(canonical 21 @donor)
             if: letter = 0 || Ownership\destination_source_to_int\attach(arena donor) != 0 || Ownership\arena\release(donor) != 0
                 return: 30
             if: ThreadMail\arena_item_target_donor_queue\accept(arena thread letter 0 Post\lane\outbox) != Post\status\ok
@@ -202,11 +202,11 @@ MailCheck:
             if: other_box = 0
                 return: 42
             @KernelArena: donor 0
-            @lmx: plain MailCheck\canonical_marker_result_arena\create(canonical 41 @donor)
+            @lmx: plain canonical_marker_result_arena\create(canonical 41 @donor)
             if: plain = 0 || donor = 0 || Post\arena_box_target_donor\accept(other_arena other_box plain donor) != Post\status\ok
                 return: 43
             @KernelArena: held 0
-            @lmx: stuck MailCheck\canonical_marker_result_arena\create(canonical 42 @held)
+            @lmx: stuck canonical_marker_result_arena\create(canonical 42 @held)
             if: stuck = 0 || held = 0 || Post\arena_box_target_donor\accept(other_arena other_box stuck held) != Post\status\ok
                 return: 44
             # a token retained in the arena of a letter refuses the release of that arena: the close of the box refuses and changes nothing
@@ -226,8 +226,8 @@ MailCheck:
         selection:
             @KernelArena: first_arena 0
             @KernelArena: second_arena 0
-            @lmx: first MailCheck\canonical_marker_result_arena\create(canonical 31 @first_arena)
-            @lmx: second MailCheck\canonical_marker_result_arena\create(canonical 32 @second_arena)
+            @lmx: first canonical_marker_result_arena\create(canonical 31 @first_arena)
+            @lmx: second canonical_marker_result_arena\create(canonical 32 @second_arena)
             if: first = 0 || second = 0
                 return: 50
             @MessageFields: first_fields Message\item_to_ref_MessageFields\fields(first)
@@ -294,14 +294,14 @@ MailCheck:
             if: \entry\target != thread || \entry\arena != arena || \entry\service != service
                 return: 68
             @KernelArena: letter_arena 0
-            @lmx: letter MailCheck\canonical_marker_result_arena\create(canonical 41 @letter_arena)
+            @lmx: letter canonical_marker_result_arena\create(canonical 41 @letter_arena)
             @lmx: destination (cast: (@lmx) peers[3])
             if: letter = 0 || Service\service_address_letter_letter_arena\post(service destination letter letter_arena) != Service\status\ok
                 return: 69
             if: ThreadMail\item_queue_to_ref_lmx\take(destination Post\lane\inbox) != letter || Service\service_address_to_ref_lmx\find(service destination) != destination
                 return: 70
             @KernelArena: missing_arena 0
-            @lmx: missing MailCheck\canonical_marker_result_arena\create(canonical 42 @missing_arena)
+            @lmx: missing canonical_marker_result_arena\create(canonical 42 @missing_arena)
             if: missing = 0 || Service\service_address_letter_letter_arena\post(service arena\root missing missing_arena) != Service\status\missing
                 return: 71
             if: Service\service_to_int\release(service) != Service\status\invalid || Service\service_to_size_t\count(service) != 7U
@@ -425,7 +425,7 @@ MailCheck:
             if: Memory\flag\load(upward_flags\success) != 0 || ThreadMail\item_queue_to_ref_lmx\take(thread Post\lane\inbox) != upward
                 return: 94
             @KernelArena: local_donor 0
-            @lmx: local MailCheck\canonical_marker_result_arena\create(canonical 51 @local_donor)
+            @lmx: local canonical_marker_result_arena\create(canonical 51 @local_donor)
             if: local = 0 || Ownership\destination_source_to_int\attach(middle_arena local_donor) != 0 || Ownership\arena\release(local_donor) != 0
                 return: 95
             @MessageFields: local_fields Message\item_to_ref_MessageFields\fields(local)

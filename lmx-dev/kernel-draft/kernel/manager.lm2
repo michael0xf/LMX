@@ -54,25 +54,25 @@ Manager:
             \fields\cursor := 0U
             return: status\ok
         ---
-    item_owner:
-        @lmx: item
-        @lmx: owner
-        return: int
-        bind:
-            @ManagerFields: fields item_to_ref_ManagerFields\fields(item)
-            if: fields = 0 || Message\item_to_int\is_thread(owner) = 0
-                return: status\invalid
-            if: \fields\owner != 0 && \fields\owner != owner
-                return: status\invalid
-            \fields\owner := owner
-            if: \fields\cursor > Thread\item_to_size_t\count(owner)
-                \fields\cursor := 0U
-            return: status\ok
-        ---
     item_schedule:
         @lmx: item
         @lmx: schedule
         return: int
+        item_owner:
+            @lmx: item
+            @lmx: owner
+            return: int
+            bind:
+                @ManagerFields: fields item_to_ref_ManagerFields\fields(item)
+                if: fields = 0 || Message\item_to_int\is_thread(owner) = 0
+                    return: status\invalid
+                if: \fields\owner != 0 && \fields\owner != owner
+                    return: status\invalid
+                \fields\owner := owner
+                if: \fields\cursor > Thread\item_to_size_t\count(owner)
+                    \fields\cursor := 0U
+                return: status\ok
+            ---
         add:
             @ManagerFields: fields item_to_ref_ManagerFields\fields(item)
             @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)

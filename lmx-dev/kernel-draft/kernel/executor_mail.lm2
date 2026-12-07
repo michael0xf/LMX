@@ -62,40 +62,40 @@ ExecutorMail:
                 return: 0
             return: Message\arena_graph\plain(arena graph)
         ---
-    arena_sender_argc_argv_environment:
-        @KernelArena: arena
-        @lmx: sender
-        int: argc
-        @@char: argv
-        @lmx: environment
-        return: @lmx
-        create:
-            if: argc < 1 || argv = 0 || environment = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) environment)) = 0
-                return: 0
-            @lmx: payload RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(ExecutorSettingsFields) / sizeof(@))
-            @lmx: arguments RuntimeRecords\arena_parent_count\create_array(arena, payload, (cast: (size_t) argc))
-            if: payload = 0 || arguments = 0
-                return: 0
-            @@: slots (cast: (@@) arguments\storage)
-            int: index 0
-            while: index < argc
-                @char: bytes argv[index]
-                @lmx: argument arena_parent_bytes_count\create(arena arguments bytes Memory\text\measure(bytes))
-                if: argument = 0
-                    return: 0
-                slots[index] := argument
-                index += 1
-            @ExecutorSettingsFields: fields (cast: (@ExecutorSettingsFields) payload\storage)
-            fields\mainArgs := arguments
-            fields\environment := environment
-            environment\parent := payload
-            return: arena_sender_payload\create(arena sender payload)
-        ---
     item_argc_argv:
         @lmx: item
         int: argc
         @@char: argv
         return: int
+        arena_sender_argc_argv_environment:
+            @KernelArena: arena
+            @lmx: sender
+            int: argc
+            @@char: argv
+            @lmx: environment
+            return: @lmx
+            create:
+                if: argc < 1 || argv = 0 || environment = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) environment)) = 0
+                    return: 0
+                @lmx: payload RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(ExecutorSettingsFields) / sizeof(@))
+                @lmx: arguments RuntimeRecords\arena_parent_count\create_array(arena, payload, (cast: (size_t) argc))
+                if: payload = 0 || arguments = 0
+                    return: 0
+                @@: slots (cast: (@@) arguments\storage)
+                int: index 0
+                while: index < argc
+                    @char: bytes argv[index]
+                    @lmx: argument arena_parent_bytes_count\create(arena arguments bytes Memory\text\measure(bytes))
+                    if: argument = 0
+                        return: 0
+                    slots[index] := argument
+                    index += 1
+                @ExecutorSettingsFields: fields (cast: (@ExecutorSettingsFields) payload\storage)
+                fields\mainArgs := arguments
+                fields\environment := environment
+                environment\parent := payload
+                return: arena_sender_payload\create(arena sender payload)
+            ---
         post:
             @ExecutorFields: fields Executor\item_to_ref_ExecutorFields\fields(item)
             if: fields = 0 || \fields\state != Executor\state\opened || argc < 1 || argv = 0
@@ -167,88 +167,88 @@ ExecutorMail:
                 return: 0
             return: letter
         ---
-    arena_item_count:
-        @KernelArena: arena
-        @lmx: item
-        size_t: count
-        return: int
-        structure:
-            @lmx: description Retention\owner_value\read(arena, (cast: (@byte) item))
-            if: description = 0
-                return: 0
-            @KernelTypeFields: fields (cast: (@KernelTypeFields) description\storage)
-            if: fields\family != Types\arena_to_ref_lmx\structure(arena) || item\length < count || item\length > (cast: (size_t) -1) / sizeof(@)
-                return: 0
-            return: Collection\arena_address_count\find(arena, (cast: (@byte) item\storage), item\length * sizeof(@)) != 0
-        ---
-    arena_item:
-        @KernelArena: arena
-        @lmx: item
-        return: int
-        valid:
-            @lmx: description Retention\owner_value\read(arena, (cast: (@byte) item))
-            if: description = 0
-                return: 0
-            @KernelTypeFields: fields (cast: (@KernelTypeFields) description\storage)
-            if: fields\family != Types\arena_to_ref_lmx\characters(arena) || \fields\target != Types\arena_to_ref_lmx\character(arena)
-                return: 0
-            if: item\length = 0U
-                return: 1
-            return: Collection\arena_address_count\find(arena, (cast: (@byte) item\storage), item\length) != 0
-        ---
-    arena_model_graph_sender:
-        @KernelArena: arena
-        @lmx: model
-        @lmx: graph
-        @lmx: sender
-        return: @lmx
-        exit:
-            size_t: count sizeof(ExecutorExitFields) / sizeof(@)
-            if: arena_item_count\structure(arena, graph, sizeof(ExecutorEnvelopeFields) / sizeof(@)) = 0 || arena_item_count\structure(arena model count) = 0
-                return: 0
-            @ExecutorEnvelopeFields: envelope (cast: (@ExecutorEnvelopeFields) graph\storage)
-            @lmx: sender_type Retention\owner_value\read(arena, (cast: (@byte) envelope\sender))
-            if: sender_type = 0
-                return: 0
-            @KernelTypeFields: sender_shape (cast: (@KernelTypeFields) sender_type\storage)
-            if: sender_shape\family != Types\arena_to_ref_lmx\pointer(arena) || \sender_shape\target != Types\arena_to_ref_lmx\message(arena) || \envelope\sender != sender
-                return: 0
-            @lmx: payload envelope\payload
-            if: arena_item_count\structure(arena payload count) = 0
-                return: 0
-            @ExecutorExitFields: actual (cast: (@ExecutorExitFields) payload\storage)
-            @ExecutorExitFields: expected (cast: (@ExecutorExitFields) model\storage)
-            if: Retention\owner_value\read(arena, (cast: (@byte) actual\code)) != Types\arena_to_ref_lmx\integer(arena) || Retention\owner_value\read(arena, (cast: (@byte) expected\code)) != Types\arena_to_ref_lmx\integer(arena)
-                return: 0
-            if: arena_item\valid(arena actual\standard_output) = 0 || arena_item\valid(arena actual\standard_error) = 0 || arena_item\valid(arena expected\standard_output) = 0 || arena_item\valid(arena expected\standard_error) = 0
-                return: 0
-            return: payload
-        ---
-    payload_out_err:
-        @lmx: payload
-        @: out
-        @: err
-        return: int
-        write:
-            @ExecutorExitFields: fields (cast: (@ExecutorExitFields) payload\storage)
-            @lmx: normal fields\standard_output
-            @lmx: errors fields\standard_error
-            if: out != 0 && normal\length != 0U
-                if: Platform\stream_bytes_count\write(out normal\storage normal\length) != normal\length
-                    return: 1
-                ---
-            if: err != 0 && errors\length != 0U
-                if: Platform\stream_bytes_count\write(err errors\storage errors\length) != errors\length
-                    return: 1
-                ---
-            return: 0
-        ---
     item_out_err_code:
         @lmx: item
         @: out
         @: err
         @int: code
         return: int
+        arena_model_graph_sender:
+            @KernelArena: arena
+            @lmx: model
+            @lmx: graph
+            @lmx: sender
+            return: @lmx
+            arena_item_count:
+                @KernelArena: arena
+                @lmx: item
+                size_t: count
+                return: int
+                structure:
+                    @lmx: description Retention\owner_value\read(arena, (cast: (@byte) item))
+                    if: description = 0
+                        return: 0
+                    @KernelTypeFields: fields (cast: (@KernelTypeFields) description\storage)
+                    if: fields\family != Types\arena_to_ref_lmx\structure(arena) || item\length < count || item\length > (cast: (size_t) -1) / sizeof(@)
+                        return: 0
+                    return: Collection\arena_address_count\find(arena, (cast: (@byte) item\storage), item\length * sizeof(@)) != 0
+                ---
+            arena_item:
+                @KernelArena: arena
+                @lmx: item
+                return: int
+                valid:
+                    @lmx: description Retention\owner_value\read(arena, (cast: (@byte) item))
+                    if: description = 0
+                        return: 0
+                    @KernelTypeFields: fields (cast: (@KernelTypeFields) description\storage)
+                    if: fields\family != Types\arena_to_ref_lmx\characters(arena) || \fields\target != Types\arena_to_ref_lmx\character(arena)
+                        return: 0
+                    if: item\length = 0U
+                        return: 1
+                    return: Collection\arena_address_count\find(arena, (cast: (@byte) item\storage), item\length) != 0
+                ---
+            exit:
+                size_t: count sizeof(ExecutorExitFields) / sizeof(@)
+                if: arena_item_count\structure(arena, graph, sizeof(ExecutorEnvelopeFields) / sizeof(@)) = 0 || arena_item_count\structure(arena model count) = 0
+                    return: 0
+                @ExecutorEnvelopeFields: envelope (cast: (@ExecutorEnvelopeFields) graph\storage)
+                @lmx: sender_type Retention\owner_value\read(arena, (cast: (@byte) envelope\sender))
+                if: sender_type = 0
+                    return: 0
+                @KernelTypeFields: sender_shape (cast: (@KernelTypeFields) sender_type\storage)
+                if: sender_shape\family != Types\arena_to_ref_lmx\pointer(arena) || \sender_shape\target != Types\arena_to_ref_lmx\message(arena) || \envelope\sender != sender
+                    return: 0
+                @lmx: payload envelope\payload
+                if: arena_item_count\structure(arena payload count) = 0
+                    return: 0
+                @ExecutorExitFields: actual (cast: (@ExecutorExitFields) payload\storage)
+                @ExecutorExitFields: expected (cast: (@ExecutorExitFields) model\storage)
+                if: Retention\owner_value\read(arena, (cast: (@byte) actual\code)) != Types\arena_to_ref_lmx\integer(arena) || Retention\owner_value\read(arena, (cast: (@byte) expected\code)) != Types\arena_to_ref_lmx\integer(arena)
+                    return: 0
+                if: arena_item\valid(arena actual\standard_output) = 0 || arena_item\valid(arena actual\standard_error) = 0 || arena_item\valid(arena expected\standard_output) = 0 || arena_item\valid(arena expected\standard_error) = 0
+                    return: 0
+                return: payload
+            ---
+        payload_out_err:
+            @lmx: payload
+            @: out
+            @: err
+            return: int
+            write:
+                @ExecutorExitFields: fields (cast: (@ExecutorExitFields) payload\storage)
+                @lmx: normal fields\standard_output
+                @lmx: errors fields\standard_error
+                if: out != 0 && normal\length != 0U
+                    if: Platform\stream_bytes_count\write(out normal\storage normal\length) != normal\length
+                        return: 1
+                    ---
+                if: err != 0 && errors\length != 0U
+                    if: Platform\stream_bytes_count\write(err errors\storage errors\length) != errors\length
+                        return: 1
+                    ---
+                return: 0
+            ---
         take:
             @ExecutorFields: fields Executor\item_to_ref_ExecutorFields\fields(item)
             if: fields = 0 || \fields\state != Executor\state\opened || code = 0

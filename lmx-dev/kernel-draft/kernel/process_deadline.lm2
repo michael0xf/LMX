@@ -67,15 +67,15 @@ ProcessDeadline:
             \fields\armed := 0
             return: 0
         ---
-    int:
-        return: int
-        expire:
-            Platform\text\abort("lmx: the overall close deadline expired with the close still running; aborting rather than returning a partially closed runtime\n")
-            return: 1
-        ---
     payload:
         @: payload
         return: int
+        int:
+            return: int
+            expire:
+                Platform\text\abort("lmx: the overall close deadline expired with the close still running; aborting rather than returning a partially closed runtime\n")
+                return: 1
+            ---
         watch:
             @lmx: item (cast: (@lmx) payload)
             if: item = 0 || item\storage = 0 || item\length != sizeof(ProcessDeadlineFields) / sizeof(@)

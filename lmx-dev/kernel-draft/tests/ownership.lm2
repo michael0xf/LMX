@@ -2,33 +2,6 @@ include: "<stdio.h>"
 include: "<string.h>"
 
 OwnershipCheck:
-    canonical_to_ref_KernelArena:
-        @KernelArena: canonical
-        return: @KernelArena
-        plain:
-            @KernelArena: arena Message\canonical_chunk_size\open(canonical 8192U)
-            if: arena = 0
-                return: 0
-            @lmx: graph Graph\arena_parent_count\create(arena 0 0U)
-            if: Message\arena_graph\plain(arena graph) = 0
-                Ownership\arena\release(arena)
-                return: 0
-            return: arena
-        ---
-    canonical_count:
-        @KernelArena: canonical
-        size_t: count
-        return: @KernelArena
-        create:
-            @KernelArena: arena Message\canonical_chunk_size\open(canonical 8192U)
-            if: arena = 0
-                return: 0
-            @lmx: graph Graph\arena_parent_count\create(arena 0 count)
-            if: Thread\arena_graph_limit\create(arena graph 10000U) = 0
-                Ownership\arena\release(arena)
-                return: 0
-            return: arena
-        ---
     arena_to_ref_lmx:
         @KernelArena: arena
         return: @lmx
@@ -39,33 +12,6 @@ OwnershipCheck:
             @lmx: thread owner()
             @MessageFields: message Message\item_to_ref_MessageFields\fields(thread)
             return: (cast: (@lmx) \message\graph)
-        ---
-    arena_to_int:
-        @KernelArena: arena
-        return: int
-        thread:
-            @lmx: item arena_to_ref_lmx\owner(arena)
-            Thread\item_to_int\leave(item)
-            @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(item)
-            if: \fields\mail != 0 && ThreadMail\arena_item\close(arena item) != 0
-                return: 1
-            return: Ownership\arena\release(arena)
-        ---
-    arena_number:
-        @KernelArena: arena
-        int: number
-        return: @lmx
-        create:
-            if: Retention\arena_to_int\open(arena) != 0
-                return: 0
-            @lmx: item Graph\arena_parent_count\create(arena 0 2U)
-            @int: scalar RuntimeRecords\arena_value_to_ref_int\make(arena number)
-            if: Retention\arena_to_int\close(arena) != 0 || item = 0 || scalar = 0
-                return: 0
-            @@: slots (cast: (@@) item\storage)
-            slots[0] := scalar
-            slots[1] := item
-            return: item
         ---
     arena_lexical_result:
         @KernelArena: arena
@@ -88,6 +34,60 @@ OwnershipCheck:
     canonical_to_int:
         @KernelArena: canonical
         return: int
+        canonical_to_ref_KernelArena:
+            @KernelArena: canonical
+            return: @KernelArena
+            plain:
+                @KernelArena: arena Message\canonical_chunk_size\open(canonical 8192U)
+                if: arena = 0
+                    return: 0
+                @lmx: graph Graph\arena_parent_count\create(arena 0 0U)
+                if: Message\arena_graph\plain(arena graph) = 0
+                    Ownership\arena\release(arena)
+                    return: 0
+                return: arena
+            ---
+        canonical_count:
+            @KernelArena: canonical
+            size_t: count
+            return: @KernelArena
+            create:
+                @KernelArena: arena Message\canonical_chunk_size\open(canonical 8192U)
+                if: arena = 0
+                    return: 0
+                @lmx: graph Graph\arena_parent_count\create(arena 0 count)
+                if: Thread\arena_graph_limit\create(arena graph 10000U) = 0
+                    Ownership\arena\release(arena)
+                    return: 0
+                return: arena
+            ---
+        arena_to_int:
+            @KernelArena: arena
+            return: int
+            thread:
+                @lmx: item arena_to_ref_lmx\owner(arena)
+                Thread\item_to_int\leave(item)
+                @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(item)
+                if: \fields\mail != 0 && ThreadMail\arena_item\close(arena item) != 0
+                    return: 1
+                return: Ownership\arena\release(arena)
+            ---
+        arena_number:
+            @KernelArena: arena
+            int: number
+            return: @lmx
+            create:
+                if: Retention\arena_to_int\open(arena) != 0
+                    return: 0
+                @lmx: item Graph\arena_parent_count\create(arena 0 2U)
+                @int: scalar RuntimeRecords\arena_value_to_ref_int\make(arena number)
+                if: Retention\arena_to_int\close(arena) != 0 || item = 0 || scalar = 0
+                    return: 0
+                @@: slots (cast: (@@) item\storage)
+                slots[0] := scalar
+                slots[1] := item
+                return: item
+            ---
         run_merge:
             @KernelArena: source canonical_to_ref_KernelArena\plain(canonical)
             @KernelArena: destination canonical_to_ref_KernelArena\plain(canonical)

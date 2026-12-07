@@ -7,6 +7,43 @@ Ownership:
         @KernelArena: destination
         @KernelArena: source
         return: int
+        destination_source:
+            @@: destination
+            @@: source
+            append_chains:
+                @lmx: head (cast: (@lmx) \destination)
+                if: head = 0
+                    \destination := \source
+                else:
+                    @KernelAssociationFields: row (cast: (@KernelAssociationFields) head\storage)
+                    while: \row\next != 0
+                        head := (cast: (@lmx) \row\next)
+                        row := (cast: (@KernelAssociationFields) head\storage)
+                    \row\next := \source
+                \source := 0
+            append_reserves:
+                @lmx: head (cast: (@lmx) \destination)
+                if: head = 0
+                    \destination := \source
+                else:
+                    @KernelReserveFields: row (cast: (@KernelReserveFields) head\storage)
+                    while: \row\next != 0
+                        head := (cast: (@lmx) \row\next)
+                        row := (cast: (@KernelReserveFields) head\storage)
+                    \row\next := \source
+                \source := 0
+            append_absents:
+                @lmx: head (cast: (@lmx) \destination)
+                if: head = 0
+                    \destination := \source
+                else:
+                    @KernelAbsentFields: row (cast: (@KernelAbsentFields) head\storage)
+                    while: \row\next != 0
+                        head := (cast: (@lmx) \row\next)
+                        row := (cast: (@KernelAbsentFields) head\storage)
+                    \row\next := \source
+                \source := 0
+            ---
         preflight:
             if: destination = 0 || source = 0 || destination = source
                 return: status\invalid
@@ -67,43 +104,6 @@ Ownership:
             if: admission != status\ok
                 return: admission
             return: splice()
-        ---
-    destination_source:
-        @@: destination
-        @@: source
-        append_chains:
-            @lmx: head (cast: (@lmx) \destination)
-            if: head = 0
-                \destination := \source
-            else:
-                @KernelAssociationFields: row (cast: (@KernelAssociationFields) head\storage)
-                while: \row\next != 0
-                    head := (cast: (@lmx) \row\next)
-                    row := (cast: (@KernelAssociationFields) head\storage)
-                \row\next := \source
-            \source := 0
-        append_reserves:
-            @lmx: head (cast: (@lmx) \destination)
-            if: head = 0
-                \destination := \source
-            else:
-                @KernelReserveFields: row (cast: (@KernelReserveFields) head\storage)
-                while: \row\next != 0
-                    head := (cast: (@lmx) \row\next)
-                    row := (cast: (@KernelReserveFields) head\storage)
-                \row\next := \source
-            \source := 0
-        append_absents:
-            @lmx: head (cast: (@lmx) \destination)
-            if: head = 0
-                \destination := \source
-            else:
-                @KernelAbsentFields: row (cast: (@KernelAbsentFields) head\storage)
-                while: \row\next != 0
-                    head := (cast: (@lmx) \row\next)
-                    row := (cast: (@KernelAbsentFields) head\storage)
-                \row\next := \source
-            \source := 0
         ---
     arena:
         @KernelArena: arena

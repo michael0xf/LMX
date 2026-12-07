@@ -81,12 +81,6 @@ Platform:
                 id:
                     return: (cast: (size_t) c.GetCurrentThreadId())
                 ---
-            int:
-                return: int
-                yield:
-                    c.Sleep(0U)
-                    return: 0
-                ---
             uint64_t:
                 return: uint64_t
                 read:
@@ -95,6 +89,12 @@ Platform:
             ms:
                 uint: ms
                 return: int
+                int:
+                    return: int
+                    yield:
+                        c.Sleep(0U)
+                        return: 0
+                    ---
                 milliseconds:
                     if: ms = 0U
                         return: int\yield()
@@ -143,11 +143,6 @@ Platform:
                 id:
                     return: (cast: (size_t) c.pthread_self())
                 ---
-            int:
-                return: int
-                yield:
-                    return: c.sched_yield()
-                ---
             uint64_t:
                 return: uint64_t
                 read:
@@ -159,6 +154,11 @@ Platform:
             ms:
                 uint: ms
                 return: int
+                int:
+                    return: int
+                    yield:
+                        return: c.sched_yield()
+                    ---
                 milliseconds:
                     if: ms = 0U
                         return: int\yield()

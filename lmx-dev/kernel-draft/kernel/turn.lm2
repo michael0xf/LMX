@@ -1,27 +1,27 @@
 Turn:
-    item:
-        @lmx: item
-        return: int
-        successful:
-            @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(item)
-            if: fields = 0
-                return: -1
-            if: Memory\flag\load(fields\running) = 0 && Memory\flag\load(fields\success) = 0
-                return: 0
-            return: 1
-        ---
     item_now_body_status:
         @lmx: item
         ulong: now
         int: body_status
         return: int
+        item_to_int:
+            @lmx: item
+            return: int
+            successful:
+                @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(item)
+                if: fields = 0
+                    return: -1
+                if: Memory\flag\load(fields\running) = 0 && Memory\flag\load(fields\success) = 0
+                    return: 0
+                return: 1
+            ---
         finish:
             @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(item)
             if: fields = 0 || \fields\mail = 0
                 return: 1
             @lmx: mail (cast: (@lmx) \fields\mail)
             @KernelArena: arena Thread\item_to_ref_KernelArena\arena(item)
-            int: success Turn\item\successful(item)
+            int: success item_to_int\successful(item)
             if: success < 0
                 return: 1
             if: body_status != 0

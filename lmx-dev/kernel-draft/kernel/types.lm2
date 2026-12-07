@@ -4,6 +4,189 @@ Types:
     arena_to_int:
         @KernelArena: arena
         return: int
+        arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type:
+            @KernelArena: arena
+            @lmx: meta
+            @lmx: size
+            @lmx: pointer
+            @lmx: structure
+            @lmx: character
+            @lmx: integer
+            @lmx: unsigned_integer
+            @lmx: long_integer
+            @lmx: real
+            @lmx: characters
+            @lmx: absent_size
+            @lmx: message
+            @lmx: thread_type
+            return: @lmx
+            build:
+                if: item_family_bytes_alignment_target\fill(meta meta sizeof(lmx) sys\alignof(lmx) 0) != 0
+                    return: 0
+                if: item_family_bytes_alignment_target\fill(size size sizeof(size_t) sys\alignof(size_t) 0) != 0
+                    return: 0
+                if: item_family_bytes_alignment_target\fill(pointer pointer sizeof(@) sys\alignof(@) 0) != 0
+                    return: 0
+                if: item_family_bytes_alignment_target\fill(structure structure sizeof(lmx) sys\alignof(lmx) 0) != 0
+                    return: 0
+                if: item_family_bytes_alignment_target\fill(character character sizeof(char) 1U 0) != 0
+                    return: 0
+                if: item_family_bytes_alignment_target\fill(integer integer sizeof(int) sys\alignof(int) 0) != 0
+                    return: 0
+                if: item_family_bytes_alignment_target\fill(unsigned_integer unsigned_integer sizeof(uint) sys\alignof(uint) 0) != 0
+                    return: 0
+                if: item_family_bytes_alignment_target\fill(long_integer long_integer sizeof(ulong) sys\alignof(ulong) 0) != 0
+                    return: 0
+                if: item_family_bytes_alignment_target\fill(real real sizeof(double) sys\alignof(double) 0) != 0
+                    return: 0
+                if: item_family_bytes_alignment_target\fill(characters characters sizeof(lmx) sys\alignof(lmx) character) != 0
+                    return: 0
+                if: item_family_bytes_alignment_target\fill(absent_size absent_size 0U 1U size) != 0
+                    return: 0
+                if: item_family_bytes_alignment_target\fill(message structure sizeof(lmx) sys\alignof(lmx) 0) != 0
+                    return: 0
+                if: item_family_bytes_alignment_target\fill(thread_type structure sizeof(lmx) sys\alignof(lmx) 0) != 0
+                    return: 0
+                @lmx: root (cast: (@lmx) Records\arena_description_bytes_alignment_source\write(arena structure sizeof(lmx) sys\alignof(lmx) 0))
+                @byte: root_storage Arena\arena_count_alignment\allocate(arena sizeof(KernelRootFields) sys\alignof(@))
+                if: root = 0 || root_storage = 0
+                    return: 0
+                root\parent := 0
+                root\length := sizeof(KernelRootFields) / sizeof(@)
+                root\storage := root_storage
+                Memory\destination_value_count\fill(root_storage 0 sizeof(KernelRootFields))
+                @KernelRootFields: roots (cast: (@KernelRootFields) root_storage)
+                roots\meta := meta
+                meta\parent := root
+                roots\size := size
+                size\parent := root
+                roots\pointer := pointer
+                pointer\parent := root
+                roots\structure := structure
+                structure\parent := root
+                roots\character := character
+                character\parent := root
+                roots\integer := integer
+                integer\parent := root
+                roots\unsigned_integer := unsigned_integer
+                unsigned_integer\parent := root
+                roots\long_integer := long_integer
+                long_integer\parent := root
+                roots\real := real
+                real\parent := root
+                roots\characters := characters
+                characters\parent := root
+                roots\absent_size := absent_size
+                absent_size\parent := root
+                roots\message := message
+                message\parent := root
+                roots\thread_type := thread_type
+                thread_type\parent := root
+                @: empty 0
+                roots\type_rows := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
+                if: roots\type_rows = 0
+                    return: 0
+                roots\names := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
+                if: roots\names = 0
+                    return: 0
+                roots\slot_names := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
+                if: roots\slot_names = 0
+                    return: 0
+                roots\declarations := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
+                if: roots\declarations = 0
+                    return: 0
+                roots\native := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
+                if: roots\native = 0
+                    return: 0
+                roots\reserves := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
+                if: roots\reserves = 0
+                    return: 0
+                roots\comments := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
+                if: roots\comments = 0
+                    return: 0
+                roots\absents := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
+                if: roots\absents = 0
+                    return: 0
+                roots\execution_roots := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
+                if: roots\execution_roots = 0
+                    return: 0
+                roots\owner := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
+                if: roots\owner = 0
+                    return: 0
+                roots\thread := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
+                if: roots\thread = 0
+                    return: 0
+                @: own_address arena
+                int: zero 0
+                roots\canonical := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @own_address))
+                roots\opened := (cast: (@int) Records\arena_description_bytes_alignment_source\write(arena integer sizeof(int) sys\alignof(int) @zero))
+                if: roots\canonical = 0 || roots\opened = 0
+                    return: 0
+                @lmx: axes (cast: (@lmx) Records\arena_description_bytes_alignment_source\write(arena structure sizeof(lmx) sys\alignof(lmx) 0))
+                @byte: axis_slots Arena\arena_count_alignment\allocate(arena sizeof(@) sys\alignof(@))
+                @byte: absent Records\arena_description_bytes_alignment_source\write(arena absent_size 0U 1U 0)
+                if: axes = 0 || axis_slots = 0 || absent = 0
+                    return: 0
+                axes\parent := characters
+                axes\length := 1U
+                axes\storage := axis_slots
+                @@: axis_values (cast: (@@) axis_slots)
+                axis_values[0] := absent
+                @KernelTypeFields: character_fields (cast: (@KernelTypeFields) characters\storage)
+                \character_fields\axes := axes
+                []@lmx: primary [meta size pointer structure character integer unsigned_integer long_integer real characters absent_size message thread_type]
+                size_t: index 0U
+                @lmx: previous 0
+                while: index < length(primary)
+                    @lmx: item primary[index]
+                    if: Records\value\type_of((cast: (@byte) item)) != meta || item\length != sizeof(KernelTypeFields) / sizeof(@)
+                        return: 0
+                    @lmx: row (cast: (@lmx) Records\arena_description_bytes_alignment_source\write(arena structure sizeof(lmx) sys\alignof(lmx) 0))
+                    @byte: storage Arena\arena_count_alignment\allocate(arena sizeof(KernelLinkFields) sys\alignof(@))
+                    @: previous_address previous
+                    @byte: next_place Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @previous_address)
+                    if: row = 0 || storage = 0 || next_place = 0
+                        return: 0
+                    row\parent := root
+                    row\length := sizeof(KernelLinkFields) / sizeof(@)
+                    row\storage := storage
+                    @KernelLinkFields: values (cast: (@KernelLinkFields) storage)
+                    values\value := item
+                    values\next := (cast: (@@) next_place)
+                    previous := row
+                    index += 1U
+                \roots\type_rows := previous
+                return: root
+            item_family_bytes_alignment_target:
+                @lmx: item
+                @lmx: family
+                size_t: bytes
+                size_t: alignment
+                @lmx: target
+                return: int
+                fill:
+                    @@: prefix (cast: (@@) ((cast: (@byte) item) - sizeof(@)))
+                    \prefix := meta
+                    @byte: storage Arena\arena_count_alignment\allocate(arena sizeof(KernelTypeFields) sys\alignof(@))
+                    if: storage = 0
+                        return: 1
+                    item\parent := 0
+                    item\length := sizeof(KernelTypeFields) / sizeof(@)
+                    item\storage := storage
+                    @KernelTypeFields: fields (cast: (@KernelTypeFields) storage)
+                    fields\family := family
+                    fields\bytes := (cast: (@size_t) Records\arena_description_bytes_alignment_source\write(arena size sizeof(size_t) sys\alignof(size_t) @bytes))
+                    fields\alignment := (cast: (@size_t) Records\arena_description_bytes_alignment_source\write(arena size sizeof(size_t) sys\alignof(size_t) @alignment))
+                    @: target_address target
+                    @: empty 0
+                    fields\target := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @target_address))
+                    fields\axes := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
+                    fields\requirements := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
+                    if: fields\bytes = 0 || fields\alignment = 0 || fields\target = 0 || fields\axes = 0 || fields\requirements = 0
+                        return: 1
+                    return: 0
+                ---
+            ---
         start:
             if: arena = 0 || arena\ready != 0 || arena\root != 0
                 return: 1
@@ -65,189 +248,6 @@ Types:
             if: roots\pointer_array = 0
                 return: 1
             return: 0
-        ---
-    arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type:
-        @KernelArena: arena
-        @lmx: meta
-        @lmx: size
-        @lmx: pointer
-        @lmx: structure
-        @lmx: character
-        @lmx: integer
-        @lmx: unsigned_integer
-        @lmx: long_integer
-        @lmx: real
-        @lmx: characters
-        @lmx: absent_size
-        @lmx: message
-        @lmx: thread_type
-        return: @lmx
-        build:
-            if: item_family_bytes_alignment_target\fill(meta meta sizeof(lmx) sys\alignof(lmx) 0) != 0
-                return: 0
-            if: item_family_bytes_alignment_target\fill(size size sizeof(size_t) sys\alignof(size_t) 0) != 0
-                return: 0
-            if: item_family_bytes_alignment_target\fill(pointer pointer sizeof(@) sys\alignof(@) 0) != 0
-                return: 0
-            if: item_family_bytes_alignment_target\fill(structure structure sizeof(lmx) sys\alignof(lmx) 0) != 0
-                return: 0
-            if: item_family_bytes_alignment_target\fill(character character sizeof(char) 1U 0) != 0
-                return: 0
-            if: item_family_bytes_alignment_target\fill(integer integer sizeof(int) sys\alignof(int) 0) != 0
-                return: 0
-            if: item_family_bytes_alignment_target\fill(unsigned_integer unsigned_integer sizeof(uint) sys\alignof(uint) 0) != 0
-                return: 0
-            if: item_family_bytes_alignment_target\fill(long_integer long_integer sizeof(ulong) sys\alignof(ulong) 0) != 0
-                return: 0
-            if: item_family_bytes_alignment_target\fill(real real sizeof(double) sys\alignof(double) 0) != 0
-                return: 0
-            if: item_family_bytes_alignment_target\fill(characters characters sizeof(lmx) sys\alignof(lmx) character) != 0
-                return: 0
-            if: item_family_bytes_alignment_target\fill(absent_size absent_size 0U 1U size) != 0
-                return: 0
-            if: item_family_bytes_alignment_target\fill(message structure sizeof(lmx) sys\alignof(lmx) 0) != 0
-                return: 0
-            if: item_family_bytes_alignment_target\fill(thread_type structure sizeof(lmx) sys\alignof(lmx) 0) != 0
-                return: 0
-            @lmx: root (cast: (@lmx) Records\arena_description_bytes_alignment_source\write(arena structure sizeof(lmx) sys\alignof(lmx) 0))
-            @byte: root_storage Arena\arena_count_alignment\allocate(arena sizeof(KernelRootFields) sys\alignof(@))
-            if: root = 0 || root_storage = 0
-                return: 0
-            root\parent := 0
-            root\length := sizeof(KernelRootFields) / sizeof(@)
-            root\storage := root_storage
-            Memory\destination_value_count\fill(root_storage 0 sizeof(KernelRootFields))
-            @KernelRootFields: roots (cast: (@KernelRootFields) root_storage)
-            roots\meta := meta
-            meta\parent := root
-            roots\size := size
-            size\parent := root
-            roots\pointer := pointer
-            pointer\parent := root
-            roots\structure := structure
-            structure\parent := root
-            roots\character := character
-            character\parent := root
-            roots\integer := integer
-            integer\parent := root
-            roots\unsigned_integer := unsigned_integer
-            unsigned_integer\parent := root
-            roots\long_integer := long_integer
-            long_integer\parent := root
-            roots\real := real
-            real\parent := root
-            roots\characters := characters
-            characters\parent := root
-            roots\absent_size := absent_size
-            absent_size\parent := root
-            roots\message := message
-            message\parent := root
-            roots\thread_type := thread_type
-            thread_type\parent := root
-            @: empty 0
-            roots\type_rows := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
-            if: roots\type_rows = 0
-                return: 0
-            roots\names := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
-            if: roots\names = 0
-                return: 0
-            roots\slot_names := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
-            if: roots\slot_names = 0
-                return: 0
-            roots\declarations := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
-            if: roots\declarations = 0
-                return: 0
-            roots\native := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
-            if: roots\native = 0
-                return: 0
-            roots\reserves := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
-            if: roots\reserves = 0
-                return: 0
-            roots\comments := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
-            if: roots\comments = 0
-                return: 0
-            roots\absents := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
-            if: roots\absents = 0
-                return: 0
-            roots\execution_roots := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
-            if: roots\execution_roots = 0
-                return: 0
-            roots\owner := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
-            if: roots\owner = 0
-                return: 0
-            roots\thread := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
-            if: roots\thread = 0
-                return: 0
-            @: own_address arena
-            int: zero 0
-            roots\canonical := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @own_address))
-            roots\opened := (cast: (@int) Records\arena_description_bytes_alignment_source\write(arena integer sizeof(int) sys\alignof(int) @zero))
-            if: roots\canonical = 0 || roots\opened = 0
-                return: 0
-            @lmx: axes (cast: (@lmx) Records\arena_description_bytes_alignment_source\write(arena structure sizeof(lmx) sys\alignof(lmx) 0))
-            @byte: axis_slots Arena\arena_count_alignment\allocate(arena sizeof(@) sys\alignof(@))
-            @byte: absent Records\arena_description_bytes_alignment_source\write(arena absent_size 0U 1U 0)
-            if: axes = 0 || axis_slots = 0 || absent = 0
-                return: 0
-            axes\parent := characters
-            axes\length := 1U
-            axes\storage := axis_slots
-            @@: axis_values (cast: (@@) axis_slots)
-            axis_values[0] := absent
-            @KernelTypeFields: character_fields (cast: (@KernelTypeFields) characters\storage)
-            \character_fields\axes := axes
-            []@lmx: primary [meta size pointer structure character integer unsigned_integer long_integer real characters absent_size message thread_type]
-            size_t: index 0U
-            @lmx: previous 0
-            while: index < length(primary)
-                @lmx: item primary[index]
-                if: Records\value\type_of((cast: (@byte) item)) != meta || item\length != sizeof(KernelTypeFields) / sizeof(@)
-                    return: 0
-                @lmx: row (cast: (@lmx) Records\arena_description_bytes_alignment_source\write(arena structure sizeof(lmx) sys\alignof(lmx) 0))
-                @byte: storage Arena\arena_count_alignment\allocate(arena sizeof(KernelLinkFields) sys\alignof(@))
-                @: previous_address previous
-                @byte: next_place Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @previous_address)
-                if: row = 0 || storage = 0 || next_place = 0
-                    return: 0
-                row\parent := root
-                row\length := sizeof(KernelLinkFields) / sizeof(@)
-                row\storage := storage
-                @KernelLinkFields: values (cast: (@KernelLinkFields) storage)
-                values\value := item
-                values\next := (cast: (@@) next_place)
-                previous := row
-                index += 1U
-            \roots\type_rows := previous
-            return: root
-        item_family_bytes_alignment_target:
-            @lmx: item
-            @lmx: family
-            size_t: bytes
-            size_t: alignment
-            @lmx: target
-            return: int
-            fill:
-                @@: prefix (cast: (@@) ((cast: (@byte) item) - sizeof(@)))
-                \prefix := meta
-                @byte: storage Arena\arena_count_alignment\allocate(arena sizeof(KernelTypeFields) sys\alignof(@))
-                if: storage = 0
-                    return: 1
-                item\parent := 0
-                item\length := sizeof(KernelTypeFields) / sizeof(@)
-                item\storage := storage
-                @KernelTypeFields: fields (cast: (@KernelTypeFields) storage)
-                fields\family := family
-                fields\bytes := (cast: (@size_t) Records\arena_description_bytes_alignment_source\write(arena size sizeof(size_t) sys\alignof(size_t) @bytes))
-                fields\alignment := (cast: (@size_t) Records\arena_description_bytes_alignment_source\write(arena size sizeof(size_t) sys\alignof(size_t) @alignment))
-                @: target_address target
-                @: empty 0
-                fields\target := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @target_address))
-                fields\axes := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
-                fields\requirements := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
-                if: fields\bytes = 0 || fields\alignment = 0 || fields\target = 0 || fields\axes = 0 || fields\requirements = 0
-                    return: 1
-                return: 0
-            ---
         ---
     arena_canonical:
         @KernelArena: arena
@@ -396,55 +396,6 @@ Types:
         intern:
             return: arena_family_bytes_alignment_target_shape_requirements\intern(arena arena_to_ref_lmx\characters(arena) sizeof(lmx) sys\alignof(lmx) element axes 0)
         ---
-    left_right:
-        @lmx: left
-        @lmx: right
-        return: int
-        equal:
-            if: left = right
-                return: 1
-            if: left = 0 || right = 0 || left\length != right\length
-                return: 0
-            @@: a (cast: (@@) left\storage)
-            @@: b (cast: (@@) right\storage)
-            size_t: i 0U
-            while: i < left\length
-                @lmx: at Records\value\type_of((cast: (@byte) a[i]))
-                @lmx: bt Records\value\type_of((cast: (@byte) b[i]))
-                if: at != bt
-                    return: 0
-                size_t: count item\bytes(at)
-                if: count != 0U && Memory\left_right_count\compare(a[i] b[i] count) != 0
-                    return: 0
-                i += 1U
-            return: 1
-        ---
-    arena_source_parent:
-        @KernelArena: arena
-        @lmx: source
-        @lmx: parent
-        return: @lmx
-        preserve:
-            if: source = 0
-                return: 0
-            @KernelArena: local_arena arena
-            @lmx: local_source source
-            @lmx: result Records\arena_description_parent_count\create(local_arena arena_to_ref_lmx\structure(local_arena) parent local_source\length)
-            if: result = 0
-                return: 0
-            @@: from (cast: (@@) local_source\storage)
-            @@: into (cast: (@@) result\storage)
-            size_t: i 0U
-            while: i < local_source\length
-                @lmx: actual Records\value\type_of((cast: (@byte) from[i]))
-                if: actual != arena_to_ref_lmx\size(local_arena) && actual != arena_to_ref_lmx\absent_size(local_arena)
-                    return: 0
-                into[i] := Records\arena_description_source\write(local_arena actual from[i])
-                if: into[i] = 0
-                    return: 0
-                i += 1U
-            return: result
-        ---
     arena_family_bytes_alignment_target_shape_requirements:
         @KernelArena: arena
         @lmx: family
@@ -454,6 +405,55 @@ Types:
         @lmx: shape
         @lmx: requirements
         return: @lmx
+        left_right:
+            @lmx: left
+            @lmx: right
+            return: int
+            equal:
+                if: left = right
+                    return: 1
+                if: left = 0 || right = 0 || left\length != right\length
+                    return: 0
+                @@: a (cast: (@@) left\storage)
+                @@: b (cast: (@@) right\storage)
+                size_t: i 0U
+                while: i < left\length
+                    @lmx: at Records\value\type_of((cast: (@byte) a[i]))
+                    @lmx: bt Records\value\type_of((cast: (@byte) b[i]))
+                    if: at != bt
+                        return: 0
+                    size_t: count item\bytes(at)
+                    if: count != 0U && Memory\left_right_count\compare(a[i] b[i] count) != 0
+                        return: 0
+                    i += 1U
+                return: 1
+            ---
+        arena_source_parent:
+            @KernelArena: arena
+            @lmx: source
+            @lmx: parent
+            return: @lmx
+            preserve:
+                if: source = 0
+                    return: 0
+                @KernelArena: local_arena arena
+                @lmx: local_source source
+                @lmx: result Records\arena_description_parent_count\create(local_arena arena_to_ref_lmx\structure(local_arena) parent local_source\length)
+                if: result = 0
+                    return: 0
+                @@: from (cast: (@@) local_source\storage)
+                @@: into (cast: (@@) result\storage)
+                size_t: i 0U
+                while: i < local_source\length
+                    @lmx: actual Records\value\type_of((cast: (@byte) from[i]))
+                    if: actual != arena_to_ref_lmx\size(local_arena) && actual != arena_to_ref_lmx\absent_size(local_arena)
+                        return: 0
+                    into[i] := Records\arena_description_source\write(local_arena actual from[i])
+                    if: into[i] = 0
+                        return: 0
+                    i += 1U
+                return: result
+            ---
         intern:
             if: arena = 0 || arena\ready = 0
                 return: 0

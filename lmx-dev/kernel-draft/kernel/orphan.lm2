@@ -93,41 +93,41 @@ Orphan:
             \thread\orphan_limit := limit
             return: status\ok
         ---
-    owner_child:
-        @lmx: owner
-        @lmx: child
-        return: int
-        reclaim:
-            @ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(child)
-            if: thread = 0 || \thread\orphaned = 0
-                return: status\invalid
-            if: Thread\item_to_size_t\count(child) != 0U || Thread\item_to_int\lane_ended(child) = 0
-                return: status\invalid
-            @KernelArena: arena Thread\item_to_ref_KernelArena\arena(child)
-            if: arena = 0
-                return: status\invalid
-            # the checks of every step come first and change nothing: the membership and registration to remove, the release of the arena
-            if: Thread\parent_child\removable(owner child) = 0 || Ownership\arena\releasable(arena) != 0
-                return: status\invalid
-            # the changes: the lane exits first, the mail closes next (it refuses before it changes anything), then only forms without checks
-            @lmx: schedule (cast: (@lmx) \thread\slot)
-            if: RunningLane\schedule\join(schedule) != 0
-                return: status\invalid
-            if: \thread\mail != 0
-                if: ThreadMail\arena_item\close(arena child) != 0
-                    return: status\invalid
-                ---
-            Thread\parent_child\remove(owner child)
-            \thread\orphaned := 0
-            \thread\orphan_started := 0U
-            \thread\orphan_limit := 0U
-            Arena\arena\release(arena)
-            return: status\ok
-        ---
     owner_now:
         @lmx: owner
         ulong: now
         return: int
+        owner_child:
+            @lmx: owner
+            @lmx: child
+            return: int
+            reclaim:
+                @ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(child)
+                if: thread = 0 || \thread\orphaned = 0
+                    return: status\invalid
+                if: Thread\item_to_size_t\count(child) != 0U || Thread\item_to_int\lane_ended(child) = 0
+                    return: status\invalid
+                @KernelArena: arena Thread\item_to_ref_KernelArena\arena(child)
+                if: arena = 0
+                    return: status\invalid
+                # the checks of every step come first and change nothing: the membership and registration to remove, the release of the arena
+                if: Thread\parent_child\removable(owner child) = 0 || Ownership\arena\releasable(arena) != 0
+                    return: status\invalid
+                # the changes: the lane exits first, the mail closes next (it refuses before it changes anything), then only forms without checks
+                @lmx: schedule (cast: (@lmx) \thread\slot)
+                if: RunningLane\schedule\join(schedule) != 0
+                    return: status\invalid
+                if: \thread\mail != 0
+                    if: ThreadMail\arena_item\close(arena child) != 0
+                        return: status\invalid
+                    ---
+                Thread\parent_child\remove(owner child)
+                \thread\orphaned := 0
+                \thread\orphan_started := 0U
+                \thread\orphan_limit := 0U
+                Arena\arena\release(arena)
+                return: status\ok
+            ---
         maintain:
             size_t: index 0U
             while: index < Thread\item_to_size_t\count(owner)

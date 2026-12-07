@@ -611,98 +611,98 @@ Post:
             \fields\open := 0
             return: status\ok
         ---
-    source_destination:
-        @lmx: source
-        @lmx: destination
-        return: int
-        enter:
-            if: source = 0 || destination = 0 || source = destination
-                return: status\invalid
-            @lmx: first source
-            @lmx: second destination
-            if: (cast: (uintptr_t) source) > (cast: (uintptr_t) destination)
-                first := destination
-                second := source
-            int: entered box_to_int\enter(first)
-            if: entered != status\ok
-                return: entered
-            entered := box_to_int\enter(second)
-            if: entered != status\ok
-                box_to_int\leave(first)
-            return: entered
-        leave:
-            if: source = 0 || destination = 0 || source = destination
-                return: status\invalid
-            @lmx: first source
-            @lmx: second destination
-            if: (cast: (uintptr_t) source) > (cast: (uintptr_t) destination)
-                first := destination
-                second := source
-            int: result box_to_int\leave(second)
-            int: other box_to_int\leave(first)
-            if: result != status\ok
-                return: result
-            return: other
-        ---
-    source_arena_source_destination_arena_destination_index:
-        @KernelArena: source_arena
-        @lmx: source
-        @KernelArena: destination_arena
-        @lmx: destination
-        size_t: index
-        return: int
-        send:
-            if: source_arena = 0 || destination_arena = 0 || source_destination\enter(source destination) != status\ok
-                return: status\invalid
-            @PostFields: fields box_to_ref_PostFields\fields(source)
-            @lmx: inbox (cast: (@lmx) \fields\inbox)
-            if: inbox = 0 || inbox\length = 0U || inbox\storage = 0 || index >= \fields\inbox_count
-                source_destination\leave(source destination)
-                return: status\invalid
-            @@: slots (cast: (@@) inbox\storage)
-            size_t: at (\fields\inbox_head + index) % inbox\length
-            @lmx: row (cast: (@lmx) slots[at])
-            @PostInboxSlotFields: slot (cast: (@PostInboxSlotFields) row\storage)
-            @lmx: target (cast: (@lmx) \slot\target)
-            @KernelArena: donor (cast: (@KernelArena) \slot\source_arena)
-            if: donor = 0 && source_arena != destination_arena
-                source_destination\leave(source destination)
-                return: status\refused
-            int: accepted arena_box_target_donor\accept(destination_arena destination target donor)
-            if: accepted != status\ok
-                source_destination\leave(source destination)
-                return: accepted
-            size_t: position index
-            while: position + 1U < \fields\inbox_count
-                size_t: to (\fields\inbox_head + position) % inbox\length
-                size_t: from (\fields\inbox_head + position + 1U) % inbox\length
-                @lmx: into_row (cast: (@lmx) slots[to])
-                @lmx: from_row (cast: (@lmx) slots[from])
-                @PostInboxSlotFields: into (cast: (@PostInboxSlotFields) into_row\storage)
-                @PostInboxSlotFields: previous (cast: (@PostInboxSlotFields) from_row\storage)
-                \into\target := \previous\target
-                \into\source_arena := \previous\source_arena
-                position += 1U
-            size_t: tail (\fields\inbox_head + \fields\inbox_count - 1U) % inbox\length
-            @lmx: tail_row (cast: (@lmx) slots[tail])
-            @PostInboxSlotFields: last (cast: (@PostInboxSlotFields) tail_row\storage)
-            \last\target := 0
-            \last\source_arena := 0
-            \fields\inbox_count := \fields\inbox_count - 1U
-            if: \fields\inbox_count = 0U
-                \fields\inbox_head := 0U
-                \fields\inbox_tail := 0U
-            else:
-                \fields\inbox_tail := (\fields\inbox_head + \fields\inbox_count) % inbox\length
-            source_destination\leave(source destination)
-            return: status\ok
-        ---
     source_arena_cursor_destination_arena_destination:
         @KernelArena: source_arena
         @lmx: cursor
         @KernelArena: destination_arena
         @lmx: destination
         return: int
+        source_arena_source_destination_arena_destination_index:
+            @KernelArena: source_arena
+            @lmx: source
+            @KernelArena: destination_arena
+            @lmx: destination
+            size_t: index
+            return: int
+            source_destination:
+                @lmx: source
+                @lmx: destination
+                return: int
+                enter:
+                    if: source = 0 || destination = 0 || source = destination
+                        return: status\invalid
+                    @lmx: first source
+                    @lmx: second destination
+                    if: (cast: (uintptr_t) source) > (cast: (uintptr_t) destination)
+                        first := destination
+                        second := source
+                    int: entered box_to_int\enter(first)
+                    if: entered != status\ok
+                        return: entered
+                    entered := box_to_int\enter(second)
+                    if: entered != status\ok
+                        box_to_int\leave(first)
+                    return: entered
+                leave:
+                    if: source = 0 || destination = 0 || source = destination
+                        return: status\invalid
+                    @lmx: first source
+                    @lmx: second destination
+                    if: (cast: (uintptr_t) source) > (cast: (uintptr_t) destination)
+                        first := destination
+                        second := source
+                    int: result box_to_int\leave(second)
+                    int: other box_to_int\leave(first)
+                    if: result != status\ok
+                        return: result
+                    return: other
+                ---
+            send:
+                if: source_arena = 0 || destination_arena = 0 || source_destination\enter(source destination) != status\ok
+                    return: status\invalid
+                @PostFields: fields box_to_ref_PostFields\fields(source)
+                @lmx: inbox (cast: (@lmx) \fields\inbox)
+                if: inbox = 0 || inbox\length = 0U || inbox\storage = 0 || index >= \fields\inbox_count
+                    source_destination\leave(source destination)
+                    return: status\invalid
+                @@: slots (cast: (@@) inbox\storage)
+                size_t: at (\fields\inbox_head + index) % inbox\length
+                @lmx: row (cast: (@lmx) slots[at])
+                @PostInboxSlotFields: slot (cast: (@PostInboxSlotFields) row\storage)
+                @lmx: target (cast: (@lmx) \slot\target)
+                @KernelArena: donor (cast: (@KernelArena) \slot\source_arena)
+                if: donor = 0 && source_arena != destination_arena
+                    source_destination\leave(source destination)
+                    return: status\refused
+                int: accepted arena_box_target_donor\accept(destination_arena destination target donor)
+                if: accepted != status\ok
+                    source_destination\leave(source destination)
+                    return: accepted
+                size_t: position index
+                while: position + 1U < \fields\inbox_count
+                    size_t: to (\fields\inbox_head + position) % inbox\length
+                    size_t: from (\fields\inbox_head + position + 1U) % inbox\length
+                    @lmx: into_row (cast: (@lmx) slots[to])
+                    @lmx: from_row (cast: (@lmx) slots[from])
+                    @PostInboxSlotFields: into (cast: (@PostInboxSlotFields) into_row\storage)
+                    @PostInboxSlotFields: previous (cast: (@PostInboxSlotFields) from_row\storage)
+                    \into\target := \previous\target
+                    \into\source_arena := \previous\source_arena
+                    position += 1U
+                size_t: tail (\fields\inbox_head + \fields\inbox_count - 1U) % inbox\length
+                @lmx: tail_row (cast: (@lmx) slots[tail])
+                @PostInboxSlotFields: last (cast: (@PostInboxSlotFields) tail_row\storage)
+                \last\target := 0
+                \last\source_arena := 0
+                \fields\inbox_count := \fields\inbox_count - 1U
+                if: \fields\inbox_count = 0U
+                    \fields\inbox_head := 0U
+                    \fields\inbox_tail := 0U
+                else:
+                    \fields\inbox_tail := (\fields\inbox_head + \fields\inbox_count) % inbox\length
+                source_destination\leave(source destination)
+                return: status\ok
+            ---
         send:
             if: cursor = 0
                 return: status\invalid

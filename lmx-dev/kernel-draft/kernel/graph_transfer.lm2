@@ -29,30 +29,6 @@ GraphTransfer:
                 return: canonical
             return: 0
         ---
-    scratch_view_eternal_roots:
-        @KernelArena: scratch
-        @KernelArena: view
-        @lmx: eternal_roots
-        return: @lmx
-        expand:
-            @lmx: sets RuntimeRecords\arena_parent_count\create_array(scratch scratch\root 0U)
-            if: sets = 0 || eternal_roots = 0
-                return: sets
-            @@: roots (cast: (@@) eternal_roots\storage)
-            size_t: index 0U
-            while: index < eternal_roots\length
-                @lmx: root (cast: (@lmx) roots[index])
-                @KernelArena: owner arena_address\find(view, (cast: (@byte) root))
-                if: owner = 0
-                    return: 0
-                @lmx: records Retention\scratch_owner_branch\collect(scratch owner root)
-                if: records = 0 || Arrays\arena_item_count\resize(scratch, sets, sets\length + 1U) != 0
-                    return: 0
-                @@: into (cast: (@@) sets\storage)
-                into[sets\length - 1U] := records
-                index += 1U
-            return: sets
-        ---
     sets_value:
         @lmx: sets
         @byte: value
@@ -81,6 +57,30 @@ GraphTransfer:
         @KernelArena: destination
         @lmx: eternal_roots
         return: @lmx
+        scratch_view_eternal_roots:
+            @KernelArena: scratch
+            @KernelArena: view
+            @lmx: eternal_roots
+            return: @lmx
+            expand:
+                @lmx: sets RuntimeRecords\arena_parent_count\create_array(scratch scratch\root 0U)
+                if: sets = 0 || eternal_roots = 0
+                    return: sets
+                @@: roots (cast: (@@) eternal_roots\storage)
+                size_t: index 0U
+                while: index < eternal_roots\length
+                    @lmx: root (cast: (@lmx) roots[index])
+                    @KernelArena: owner arena_address\find(view, (cast: (@byte) root))
+                    if: owner = 0
+                        return: 0
+                    @lmx: records Retention\scratch_owner_branch\collect(scratch owner root)
+                    if: records = 0 || Arrays\arena_item_count\resize(scratch, sets, sets\length + 1U) != 0
+                        return: 0
+                    @@: into (cast: (@@) sets\storage)
+                    into[sets\length - 1U] := records
+                    index += 1U
+                return: sets
+            ---
         create:
             if: scratch = 0 || source = 0 || destination = 0 || source = destination
                 return: 0
@@ -126,38 +126,77 @@ GraphTransfer:
                 index += 1U
             return: 0
         ---
-    context_source_value_description_bytes:
-        @lmx: context
-        @byte: source
-        @byte: value
-        @lmx: description
-        size_t: bytes
-        return: int
-        append:
-            @TransferFields: fields (cast: (@TransferFields) context\storage)
-            @KernelArena: scratch (cast: (@KernelArena) \fields\scratch)
-            @lmx: pairs (cast: (@lmx) \fields\pairs)
-            if: source = 0 || value = 0
-                return: 1
-            @lmx: row RuntimeRecords\arena_parent_count\create_shape(scratch, pairs, sizeof(TransferPairFields) / sizeof(@))
-            if: row = 0
-                return: 1
-            @TransferPairFields: pair (cast: (@TransferPairFields) row\storage)
-            pair\source := RuntimeRecords\arena_value_to_ref_ref\make(scratch source)
-            pair\value := RuntimeRecords\arena_value_to_ref_ref\make(scratch value)
-            pair\description := RuntimeRecords\arena_value_to_ref_ref\make(scratch description)
-            pair\bytes := RuntimeRecords\arena_value_to_ref_size_t\make(scratch bytes)
-            size_t: index pairs\length
-            if: RuntimeRecords\item\complete(row) = 0 || Arrays\arena_item_count\resize(scratch, pairs, index + 1U) != 0
-                return: 1
-            @@: rows (cast: (@@) pairs\storage)
-            rows[index] := row
-            return: 0
-        ---
     context_value:
         @lmx: context
         @byte: value
         return: @byte
+        context_source_value_description_bytes:
+            @lmx: context
+            @byte: source
+            @byte: value
+            @lmx: description
+            size_t: bytes
+            return: int
+            append:
+                @TransferFields: fields (cast: (@TransferFields) context\storage)
+                @KernelArena: scratch (cast: (@KernelArena) \fields\scratch)
+                @lmx: pairs (cast: (@lmx) \fields\pairs)
+                if: source = 0 || value = 0
+                    return: 1
+                @lmx: row RuntimeRecords\arena_parent_count\create_shape(scratch, pairs, sizeof(TransferPairFields) / sizeof(@))
+                if: row = 0
+                    return: 1
+                @TransferPairFields: pair (cast: (@TransferPairFields) row\storage)
+                pair\source := RuntimeRecords\arena_value_to_ref_ref\make(scratch source)
+                pair\value := RuntimeRecords\arena_value_to_ref_ref\make(scratch value)
+                pair\description := RuntimeRecords\arena_value_to_ref_ref\make(scratch description)
+                pair\bytes := RuntimeRecords\arena_value_to_ref_size_t\make(scratch bytes)
+                size_t: index pairs\length
+                if: RuntimeRecords\item\complete(row) = 0 || Arrays\arena_item_count\resize(scratch, pairs, index + 1U) != 0
+                    return: 1
+                @@: rows (cast: (@@) pairs\storage)
+                rows[index] := row
+                return: 0
+            ---
+        context_copied_body:
+            @lmx: context
+            @lmx: copied
+            @: body
+            return: int
+            carry:
+                @TransferFields: fields (cast: (@TransferFields) context\storage)
+                if: \fields\external != 0 || body = 0
+                    return: 1
+                @KernelArena: arena (cast: (@KernelArena) \fields\destination)
+                @lmx: native RuntimeRecords\arena_parent_count\create_shape(arena, copied, sizeof(NativeEntryFields) / sizeof(@))
+                if: native = 0
+                    return: 1
+                @NativeEntryFields: entry (cast: (@NativeEntryFields) native\storage)
+                entry\body := RuntimeRecords\arena_value_to_ref_ref\make(arena body)
+                if: entry\body = 0
+                    return: 1
+                return: Tables\arena_key_value\native(arena copied native)
+            ---
+        context_target:
+            @lmx: context
+            @byte: target
+            return: @byte
+            copy:
+                if: target = 0
+                    return: 0
+                @byte: mapped context_source\find(context target)
+                if: mapped != 0
+                    return: mapped
+                @TransferFields: fields (cast: (@TransferFields) context\storage)
+                @KernelArena: source (cast: (@KernelArena) \fields\source)
+                @KernelArena: owner arena_address\find(source target)
+                if: owner = 0
+                    \fields\error := 3
+                    return: 0
+                if: GraphTransfer\owner_value\description(owner target) != 0
+                    return: context_value\copy(context target)
+                return: target
+            ---
         copy:
             @byte: source value
             @lmx: session context
@@ -288,48 +327,34 @@ GraphTransfer:
                 \after := context_target\copy(session, (cast: (@byte) \before))
             return: copied
         ---
-    context_copied_body:
-        @lmx: context
-        @lmx: copied
-        @: body
-        return: int
-        carry:
-            @TransferFields: fields (cast: (@TransferFields) context\storage)
-            if: \fields\external != 0 || body = 0
-                return: 1
-            @KernelArena: arena (cast: (@KernelArena) \fields\destination)
-            @lmx: native RuntimeRecords\arena_parent_count\create_shape(arena, copied, sizeof(NativeEntryFields) / sizeof(@))
-            if: native = 0
-                return: 1
-            @NativeEntryFields: entry (cast: (@NativeEntryFields) native\storage)
-            entry\body := RuntimeRecords\arena_value_to_ref_ref\make(arena body)
-            if: entry\body = 0
-                return: 1
-            return: Tables\arena_key_value\native(arena copied native)
-        ---
-    context_target:
-        @lmx: context
-        @byte: target
-        return: @byte
-        copy:
-            if: target = 0
-                return: 0
-            @byte: mapped context_source\find(context target)
-            if: mapped != 0
-                return: mapped
-            @TransferFields: fields (cast: (@TransferFields) context\storage)
-            @KernelArena: source (cast: (@KernelArena) \fields\source)
-            @KernelArena: owner arena_address\find(source target)
-            if: owner = 0
-                \fields\error := 3
-                return: 0
-            if: GraphTransfer\owner_value\description(owner target) != 0
-                return: context_value\copy(context target)
-            return: target
-        ---
     context:
         @lmx: context
         return: int
+        context_source_destination:
+            @lmx: context
+            @@: source
+            @@: destination
+            return: int
+            repair:
+                @byte: old (cast: (@byte) \source)
+                if: old = 0
+                    return: 0
+                @byte: relocated context_source\find(context old)
+                if: relocated != 0
+                    \destination := relocated
+                    return: 0
+                @TransferFields: fields (cast: (@TransferFields) context\storage)
+                @KernelArena: owner arena_address\find((cast: (@KernelArena) \fields\source) old)
+                if: Retention\arena_value\type((cast: (@KernelArena) \fields\source) old) != 0
+                    return: 0
+                if: owner != 0
+                    if: \fields\external != 0 || \fields\materialize != 0 || (owner = (cast: (@KernelArena) \fields\source) && sets_value\eternal((cast: (@lmx) \fields\eternal_records) old) = 0)
+                        return: 1
+                    ---
+                else:
+                    return: 3
+                return: 0
+            ---
         pointers:
             @TransferFields: fields (cast: (@TransferFields) context\storage)
             @KernelArena: source (cast: (@KernelArena) \fields\source)
@@ -370,31 +395,6 @@ GraphTransfer:
                     ---
                 index += 1U
             return: \fields\error
-        ---
-    context_source_destination:
-        @lmx: context
-        @@: source
-        @@: destination
-        return: int
-        repair:
-            @byte: old (cast: (@byte) \source)
-            if: old = 0
-                return: 0
-            @byte: relocated context_source\find(context old)
-            if: relocated != 0
-                \destination := relocated
-                return: 0
-            @TransferFields: fields (cast: (@TransferFields) context\storage)
-            @KernelArena: owner arena_address\find((cast: (@KernelArena) \fields\source) old)
-            if: Retention\arena_value\type((cast: (@KernelArena) \fields\source) old) != 0
-                return: 0
-            if: owner != 0
-                if: \fields\external != 0 || \fields\materialize != 0 || (owner = (cast: (@KernelArena) \fields\source) && sets_value\eternal((cast: (@lmx) \fields\eternal_records) old) = 0)
-                    return: 1
-                ---
-            else:
-                return: 3
-            return: 0
         ---
     source_destination_graph_eternal_roots:
         @KernelArena: source

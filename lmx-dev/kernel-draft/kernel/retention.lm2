@@ -119,6 +119,26 @@ Retention:
         @KernelArena: owner
         @lmx: branch
         return: @lmx
+        scratch_owner_records_pointers_target:
+            @KernelArena: scratch
+            @KernelArena: owner
+            @lmx: records
+            @lmx: pointers
+            @byte: target
+            return: int
+            admit:
+                if: target = 0 || arena_value\type(owner target) != 0
+                    return: 0
+                @lmx: description owner_value\read(owner target)
+                if: description != 0
+                    return: scratch_owner_records_value\record(scratch owner records target)
+                size_t: index pointers\length
+                if: Arrays\arena_item_count\resize(scratch, pointers, index + 1U) != 0
+                    return: 1
+                @@: into (cast: (@@) pointers\storage)
+                into[index] := target
+                return: 0
+            ---
         collect:
             if: scratch = 0 || owner = 0 || branch = 0
                 return: 0
@@ -185,39 +205,6 @@ Retention:
                 index += 1U
             return: records
         ---
-    scratch_owner_records_pointers_target:
-        @KernelArena: scratch
-        @KernelArena: owner
-        @lmx: records
-        @lmx: pointers
-        @byte: target
-        return: int
-        admit:
-            if: target = 0 || arena_value\type(owner target) != 0
-                return: 0
-            @lmx: description owner_value\read(owner target)
-            if: description != 0
-                return: scratch_owner_records_value\record(scratch owner records target)
-            size_t: index pointers\length
-            if: Arrays\arena_item_count\resize(scratch, pointers, index + 1U) != 0
-                return: 1
-            @@: into (cast: (@@) pointers\storage)
-            into[index] := target
-            return: 0
-        ---
-    arena_to_ref_KernelArena:
-        @KernelArena: arena
-        return: @KernelArena
-        open:
-            @KernelArena: scratch Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
-            if: scratch = 0
-                return: 0
-            @lmx: root Graph\arena_parent_count\create(scratch 0 0U)
-            if: root = 0 || Message\arena_graph\plain(scratch root) = 0
-                Ownership\arena\release(scratch)
-                return: 0
-            return: scratch
-        ---
     arena_to_int:
         @KernelArena: arena
         return: int
@@ -237,6 +224,23 @@ Retention:
         @lmx: record
         int: passed
         return: int
+        arena_subject:
+            @KernelArena: arena
+            @lmx: subject
+            return: int
+            of:
+                @@: slot Names\arena_structure\find(arena subject)
+                if: slot = 0
+                    return: 0
+                @lmx: spelling Names\arena_slot\lookup(arena slot)
+                if: spelling = 0
+                    return: 0
+                if: spelling\length = 11U && Memory\left_right_count\compare(spelling\storage "independent" 11U) = 0
+                    return: 1
+                if: spelling\length = 9U && Memory\left_right_count\compare(spelling\storage "immutable" 9U) = 0
+                    return: 2
+                return: 0
+            ---
         words:
             if: arena = 0 || record = 0
                 return: passed
@@ -255,27 +259,42 @@ Retention:
                 ---
             return: found
         ---
-    arena_subject:
-        @KernelArena: arena
-        @lmx: subject
-        return: int
-        of:
-            @@: slot Names\arena_structure\find(arena subject)
-            if: slot = 0
-                return: 0
-            @lmx: spelling Names\arena_slot\lookup(arena slot)
-            if: spelling = 0
-                return: 0
-            if: spelling\length = 11U && Memory\left_right_count\compare(spelling\storage "independent" 11U) = 0
-                return: 1
-            if: spelling\length = 9U && Memory\left_right_count\compare(spelling\storage "immutable" 9U) = 0
-                return: 2
-            return: 0
-        ---
     arena_branch:
         @KernelArena: arena
         @lmx: branch
         return: int
+        arena_to_ref_KernelArena:
+            @KernelArena: arena
+            return: @KernelArena
+            open:
+                @KernelArena: scratch Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
+                if: scratch = 0
+                    return: 0
+                @lmx: root Graph\arena_parent_count\create(scratch 0 0U)
+                if: root = 0 || Message\arena_graph\plain(scratch root) = 0
+                    Ownership\arena\release(scratch)
+                    return: 0
+                return: scratch
+            ---
+        arena_records:
+            @KernelArena: arena
+            @lmx: records
+            return: int
+            memory:
+                @@: rows (cast: (@@) records\storage)
+                size_t: index 0U
+                while: index < records\length
+                    @lmx: row (cast: (@lmx) rows[index])
+                    @RetentionVisitFields: fields (cast: (@RetentionVisitFields) row\storage)
+                    @lmx: description (cast: (@lmx) \fields\description)
+                    int: absent 0
+                    if: description != 0
+                        @KernelTypeFields: type (cast: (@KernelTypeFields) description\storage)
+                        absent := (cast: (int) (type\family = Types\arena_to_ref_lmx\absent_size(arena)))
+                    if: absent = 0 && Collection\arena_address_count\find(arena, (cast: (@byte) \fields\value), 1U) != 0
+                        return: 1
+                    index += 1U
+                return: 0
         check:
             if: arena = 0 || arena\root = 0 || branch = 0
                 return: 1
@@ -289,22 +308,3 @@ Retention:
             Ownership\arena\release(scratch)
             return: outcome
         ---
-    arena_records:
-        @KernelArena: arena
-        @lmx: records
-        return: int
-        memory:
-            @@: rows (cast: (@@) records\storage)
-            size_t: index 0U
-            while: index < records\length
-                @lmx: row (cast: (@lmx) rows[index])
-                @RetentionVisitFields: fields (cast: (@RetentionVisitFields) row\storage)
-                @lmx: description (cast: (@lmx) \fields\description)
-                int: absent 0
-                if: description != 0
-                    @KernelTypeFields: type (cast: (@KernelTypeFields) description\storage)
-                    absent := (cast: (int) (type\family = Types\arena_to_ref_lmx\absent_size(arena)))
-                if: absent = 0 && Collection\arena_address_count\find(arena, (cast: (@byte) \fields\value), 1U) != 0
-                    return: 1
-                index += 1U
-            return: 0

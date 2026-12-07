@@ -1,9 +1,4 @@
 Clock:
-    uint64_t:
-        return: uint64_t
-        now:
-            return: Platform\uint64_t\read()
-        ---
     ulong:
         return: ulong
         now:
@@ -29,6 +24,11 @@ Clock:
     start:
         uint64_t: start
         return: uint64_t
+        uint64_t:
+            return: uint64_t
+            now:
+                return: Platform\uint64_t\read()
+            ---
         read:
             return: start_now\between(start uint64_t\now())
         ---

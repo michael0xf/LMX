@@ -122,30 +122,30 @@ Arena:
         @byte: address
         size_t: count
         return: int
+        head_address_count:
+            @KernelChunk: head
+            @byte: address
+            size_t: count
+            return: int
+            holds:
+                uintptr_t: candidate (cast: (uintptr_t) address)
+                @KernelChunk: chunk head
+                while: chunk != 0
+                    uintptr_t: beginning (cast: (uintptr_t) chunk\bytes)
+                    if: candidate >= beginning
+                        size_t: offset (cast: (size_t) (candidate - beginning))
+                        if: offset <= chunk\capacity && count <= chunk\capacity - offset
+                            return: 1
+                        ---
+                    chunk := Memory\cell\acquire(@chunk\next)
+                return: 0
+            ---
         owns:
             if: arena = 0 || address = 0
                 return: 0
             if: head_address_count\holds(Memory\cell\acquire(@arena\first) address count) != 0
                 return: 1
             return: head_address_count\holds(Memory\cell\acquire(@arena\eternal_first) address count)
-        ---
-    head_address_count:
-        @KernelChunk: head
-        @byte: address
-        size_t: count
-        return: int
-        holds:
-            uintptr_t: candidate (cast: (uintptr_t) address)
-            @KernelChunk: chunk head
-            while: chunk != 0
-                uintptr_t: beginning (cast: (uintptr_t) chunk\bytes)
-                if: candidate >= beginning
-                    size_t: offset (cast: (size_t) (candidate - beginning))
-                    if: offset <= chunk\capacity && count <= chunk\capacity - offset
-                        return: 1
-                    ---
-                chunk := Memory\cell\acquire(@chunk\next)
-            return: 0
         ---
     arena_address:
         @KernelArena: arena

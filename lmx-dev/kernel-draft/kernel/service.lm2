@@ -35,17 +35,6 @@ Service:
                 return: 0
             return: service
         ---
-    left_right:
-        @: left
-        @: right
-        return: int
-        order:
-            if: left = right
-                return: 0
-            if: (cast: (uintptr_t) left) < (cast: (uintptr_t) right)
-                return: -1
-            return: 1
-        ---
     arena_service_need:
         @KernelArena: arena
         @lmx: service
@@ -121,6 +110,17 @@ Service:
         @lmx: service
         @: address
         return: size_t
+        left_right:
+            @: left
+            @: right
+            return: int
+            order:
+                if: left = right
+                    return: 0
+                if: (cast: (uintptr_t) left) < (cast: (uintptr_t) right)
+                    return: -1
+                return: 1
+            ---
         lower:
             @ServiceFields: fields service_to_ref_ServiceFields\fields(service)
             if: fields = 0
@@ -240,34 +240,34 @@ Service:
             slots[\fields\count] := 0
             return: status\ok
         ---
-    letter_arena:
-        @KernelArena: letter_arena
-        return: int
-        release:
-            if: letter_arena != 0 && Ownership\arena\release(letter_arena) != 0
-                return: status\invalid
-            return: status\missing
-        ---
     service_address_letter_letter_arena:
         @lmx: service
         @: address
         @lmx: letter
         @KernelArena: letter_arena
         return: int
+        letter_arena_to_int:
+            @KernelArena: letter_arena
+            return: int
+            release:
+                if: letter_arena != 0 && Ownership\arena\release(letter_arena) != 0
+                    return: status\invalid
+                return: status\missing
+            ---
         post:
             if: service = 0 || address = 0 || letter = 0
                 return: status\invalid
             @lmx: row service_address_to_ref_lmx\row(service address)
             if: row = 0
-                return: Service\letter_arena\release(letter_arena)
+                return: letter_arena_to_int\release(letter_arena)
             @ServiceEntryFields: entry (cast: (@ServiceEntryFields) row\storage)
             @lmx: target (cast: (@lmx) \entry\target)
             @KernelArena: home (cast: (@KernelArena) \entry\arena)
             if: target = 0 || home = 0
-                return: Service\letter_arena\release(letter_arena)
+                return: letter_arena_to_int\release(letter_arena)
             @ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(target)
             if: thread = 0 || \thread\mail = 0
-                return: Service\letter_arena\release(letter_arena)
+                return: letter_arena_to_int\release(letter_arena)
             @lmx: box (cast: (@lmx) \thread\mail)
             if: Post\arena_box_target_donor\accept(home box letter letter_arena) != Post\status\ok
                 return: status\invalid

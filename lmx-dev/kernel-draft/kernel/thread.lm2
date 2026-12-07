@@ -99,6 +99,33 @@ Thread:
         ulong: limit
         @KernelArena: view
         return: @lmx
+        arena_item:
+            @KernelArena: arena
+            @lmx: item
+            return: int
+            children_open:
+                @ThreadFields: fields item_to_ref_ThreadFields\fields(item)
+                if: fields = 0 || arena = 0 || \fields\children != 0
+                    return: status\invalid
+                if: Arena\arena_address\owns_value(arena, (cast: (@byte) item)) = 0
+                    return: status\invalid
+                @lmx: children RuntimeRecords\arena_parent_count\create_array(arena item 0U)
+                if: children = 0
+                    return: status\invalid
+                \fields\children := children
+                return: status\ok
+            scheduler_open:
+                @ThreadFields: fields item_to_ref_ThreadFields\fields(item)
+                if: fields = 0 || arena = 0 || \fields\manager != 0
+                    return: status\invalid
+                if: Arena\arena_address\owns_value(arena, (cast: (@byte) item)) = 0
+                    return: status\invalid
+                @lmx: manager Manager\arena_owner\create(arena item)
+                if: manager = 0
+                    return: status\invalid
+                \fields\manager := manager
+                return: status\ok
+            ---
         create:
             if: graph = 0 || limit = 0U
                 return: 0
@@ -161,33 +188,6 @@ Thread:
             \fields\mail := mail
             \fields\slot := schedule
             \fields\api := @API
-            return: status\ok
-        ---
-    arena_item:
-        @KernelArena: arena
-        @lmx: item
-        return: int
-        children_open:
-            @ThreadFields: fields item_to_ref_ThreadFields\fields(item)
-            if: fields = 0 || arena = 0 || \fields\children != 0
-                return: status\invalid
-            if: Arena\arena_address\owns_value(arena, (cast: (@byte) item)) = 0
-                return: status\invalid
-            @lmx: children RuntimeRecords\arena_parent_count\create_array(arena item 0U)
-            if: children = 0
-                return: status\invalid
-            \fields\children := children
-            return: status\ok
-        scheduler_open:
-            @ThreadFields: fields item_to_ref_ThreadFields\fields(item)
-            if: fields = 0 || arena = 0 || \fields\manager != 0
-                return: status\invalid
-            if: Arena\arena_address\owns_value(arena, (cast: (@byte) item)) = 0
-                return: status\invalid
-            @lmx: manager Manager\arena_owner\create(arena item)
-            if: manager = 0
-                return: status\invalid
-            \fields\manager := manager
             return: status\ok
         ---
     item_to_size_t:
@@ -397,24 +397,24 @@ Thread:
                 return: 0
             return: RunningLane\schedule\ended((cast: (@lmx) \fields\slot))
         ---
-    item_deadline:
-        @lmx: item
-        size_t: deadline
-        return: int
-        publish:
-            @ThreadFields: fields item_to_ref_ThreadFields\fields(item)
-            if: fields = 0 || deadline = 0U
-                return: 0
-            if: Memory\counter\load(fields\close_deadline) != 0U
-                return: 0
-            Memory\counter_value\store(fields\close_deadline deadline)
-            return: 1
-        ---
     item_now_deadline:
         @lmx: item
         ulong: now
         size_t: deadline
         return: int
+        item_deadline:
+            @lmx: item
+            size_t: deadline
+            return: int
+            publish:
+                @ThreadFields: fields item_to_ref_ThreadFields\fields(item)
+                if: fields = 0 || deadline = 0U
+                    return: 0
+                if: Memory\counter\load(fields\close_deadline) != 0U
+                    return: 0
+                Memory\counter_value\store(fields\close_deadline deadline)
+                return: 1
+            ---
         request:
             @ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             if: fields = 0

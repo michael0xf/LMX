@@ -20,6 +20,38 @@ Executor:
         ulong: turn_limit
         size_t: close_limit
         return: @lmx
+        canonical_parent_arena_arena:
+            @KernelArena: canonical
+            @KernelArena: parent_arena
+            @KernelArena: arena
+            allocation:
+                @lmx: parent 0
+                if: parent_arena != 0 && parent_arena\root != 0
+                    @KernelRootFields: roots (cast: (@KernelRootFields) parent_arena\root\storage)
+                    parent := (cast: (@lmx) \roots\thread)
+                if: arena != 0 && arena\root != 0
+                    @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+                    @lmx: thread (cast: (@lmx) \roots\thread)
+                    if: thread != 0
+                        @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(thread)
+                        if: fields != 0
+                            # leaving the stub also takes R0 out of the stub's registry
+                            if: \fields\parent = parent && parent != 0
+                                Thread\parent_child\remove(parent thread)
+                            if: \fields\mail != 0
+                                ThreadMail\arena_item\close(arena thread)
+                            ---
+                        ---
+                    ---
+                if: parent != 0
+                    @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(parent)
+                    if: fields != 0 && \fields\mail != 0
+                        ThreadMail\arena_item\close(parent_arena parent)
+                    ---
+                Ownership\arena\release(arena)
+                Ownership\arena\release(parent_arena)
+                Ownership\arena\release(canonical)
+            ---
         open:
             if: turn_limit = 0U || close_limit = 0U || close_limit >= Clock\size_t\half()
                 return: 0
@@ -83,38 +115,6 @@ Executor:
             \fields\state := state\opened
             return: item
         ---
-    canonical_parent_arena_arena:
-        @KernelArena: canonical
-        @KernelArena: parent_arena
-        @KernelArena: arena
-        allocation:
-            @lmx: parent 0
-            if: parent_arena != 0 && parent_arena\root != 0
-                @KernelRootFields: roots (cast: (@KernelRootFields) parent_arena\root\storage)
-                parent := (cast: (@lmx) \roots\thread)
-            if: arena != 0 && arena\root != 0
-                @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
-                @lmx: thread (cast: (@lmx) \roots\thread)
-                if: thread != 0
-                    @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(thread)
-                    if: fields != 0
-                        # leaving the stub also takes R0 out of the stub's registry
-                        if: \fields\parent = parent && parent != 0
-                            Thread\parent_child\remove(parent thread)
-                        if: \fields\mail != 0
-                            ThreadMail\arena_item\close(arena thread)
-                        ---
-                    ---
-                ---
-            if: parent != 0
-                @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(parent)
-                if: fields != 0 && \fields\mail != 0
-                    ThreadMail\arena_item\close(parent_arena parent)
-                ---
-            Ownership\arena\release(arena)
-            Ownership\arena\release(parent_arena)
-            Ownership\arena\release(canonical)
-        ---
     item_entry_ticks_now:
         @lmx: item
         @Calls\Host: entry
@@ -172,6 +172,42 @@ Executor:
     item_to_int:
         @lmx: item
         return: int
+        item_deadline:
+            @lmx: item
+            size_t: deadline
+            return: int
+            finish:
+                @ExecutorFields: fields item_to_ref_ExecutorFields\fields(item)
+                @KernelArena: arena (cast: (@KernelArena) \fields\arena)
+                @KernelArena: parent_arena (cast: (@KernelArena) \fields\parent_arena)
+                @lmx: thread (cast: (@lmx) \fields\thread)
+                @lmx: parent (cast: (@lmx) \fields\parent)
+                @ThreadFields: thread_fields Thread\item_to_ref_ThreadFields\fields(thread)
+                @ThreadFields: parent_fields Thread\item_to_ref_ThreadFields\fields(parent)
+                # checks, nothing changes: R0 is a child of the stub and listed in the stub's registry, and both mailboxes can close
+                if: Thread\parent_child\removable(parent thread) = 0
+                    return: 1
+                if: \parent_fields\mail != 0 && ThreadMail\arena_item\closable(parent_arena parent) != 0
+                    return: 1
+                if: \thread_fields\mail != 0 && ThreadMail\arena_item\closable(arena thread) != 0
+                    return: 1
+                # changes: R0 stops, then the refusable per-child pass (resumable, R8), which ends the orphan marks at every level
+                Memory\flag_value\store(thread_fields\running 0)
+                if: Settle\item_arena_deadline\one_level(thread arena deadline) != 0
+                    return: 1
+                # the mailbox closes are checked above: only the forms without checks run here, and a mailbox that is already closed
+                # (mail = 0) is not closed again
+                if: \parent_fields\mail != 0
+                    ThreadMail\arena_item\shut(parent_arena parent)
+                if: \thread_fields\mail != 0
+                    ThreadMail\arena_item\shut(arena thread)
+                # leaving the stub also takes R0 out of the stub's registry
+                Thread\parent_child\remove(parent thread)
+                @lmx: token (cast: (@lmx) \fields\root_token)
+                if: token != 0
+                    ExecutionRoots\arena_token\release(arena token)
+                \fields\root_token := 0
+                return: 0
         close:
             @ExecutorFields: fields item_to_ref_ExecutorFields\fields(item)
             if: fields = 0 || \fields\state != state\opened
@@ -215,39 +251,3 @@ Executor:
             Arena\arena\release(canonical)
             return: 0
         ---
-    item_deadline:
-        @lmx: item
-        size_t: deadline
-        return: int
-        finish:
-            @ExecutorFields: fields item_to_ref_ExecutorFields\fields(item)
-            @KernelArena: arena (cast: (@KernelArena) \fields\arena)
-            @KernelArena: parent_arena (cast: (@KernelArena) \fields\parent_arena)
-            @lmx: thread (cast: (@lmx) \fields\thread)
-            @lmx: parent (cast: (@lmx) \fields\parent)
-            @ThreadFields: thread_fields Thread\item_to_ref_ThreadFields\fields(thread)
-            @ThreadFields: parent_fields Thread\item_to_ref_ThreadFields\fields(parent)
-            # checks, nothing changes: R0 is a child of the stub and listed in the stub's registry, and both mailboxes can close
-            if: Thread\parent_child\removable(parent thread) = 0
-                return: 1
-            if: \parent_fields\mail != 0 && ThreadMail\arena_item\closable(parent_arena parent) != 0
-                return: 1
-            if: \thread_fields\mail != 0 && ThreadMail\arena_item\closable(arena thread) != 0
-                return: 1
-            # changes: R0 stops, then the refusable per-child pass (resumable, R8), which ends the orphan marks at every level
-            Memory\flag_value\store(thread_fields\running 0)
-            if: Settle\item_arena_deadline\one_level(thread arena deadline) != 0
-                return: 1
-            # the mailbox closes are checked above: only the forms without checks run here, and a mailbox that is already closed
-            # (mail = 0) is not closed again
-            if: \parent_fields\mail != 0
-                ThreadMail\arena_item\shut(parent_arena parent)
-            if: \thread_fields\mail != 0
-                ThreadMail\arena_item\shut(arena thread)
-            # leaving the stub also takes R0 out of the stub's registry
-            Thread\parent_child\remove(parent thread)
-            @lmx: token (cast: (@lmx) \fields\root_token)
-            if: token != 0
-                ExecutionRoots\arena_token\release(arena token)
-            \fields\root_token := 0
-            return: 0

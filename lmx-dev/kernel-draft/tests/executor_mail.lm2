@@ -65,6 +65,10 @@ ExecutorMailCheck:
         @c.lmx: graph (cast: (@c.lmx) \r0\graph)
         if: graph\length != 0U || graph\parent != 0
             return: 2
+        # an envelope and its settings take a payload of their own arena: the message is published and freed with it
+        @c.lmx: foreign RuntimeRecords\shape\create(parent_arena; 0; 1U)
+        if: foreign = 0 || ExecutorMail\envelope\create(arena; thread; foreign) != 0
+            return: 23
         @Calls\Body: action @body\run
         if: Calls\registration\put(arena; graph; action) != 0
             return: 3

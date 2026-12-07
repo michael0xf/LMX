@@ -44,7 +44,7 @@ ExecutorMail:
         @c.lmx: payload
         return: @c.lmx
         create:
-            if: arena = 0 || Message\value\is_message(sender) = 0 || payload = 0
+            if: arena = 0 || Message\value\is_message(sender) = 0 || payload = 0 || Arena\value\owns(arena; (cast: (@byte) payload)) = 0
                 return: 0
             @c.lmx: graph RuntimeRecords\shape\create(arena; 0; c.sizeof(c.ExecutorEnvelopeFields) / c.sizeof(@))
             if: graph = 0

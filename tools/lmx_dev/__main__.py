@@ -98,7 +98,7 @@ def main() -> int:
     try:
         if args.command == "serve":
             from .server import create_server
-            create_server(index, runner).run(transport="stdio", show_banner=False)
+            create_server(runner).run(transport="stdio", show_banner=False)
             return 0
         if args.command == "spec":
             result = index.search(args.topic, args.max_chars, args.include_history)
@@ -109,7 +109,7 @@ def main() -> int:
             result = accepted_w3(root, config)
         elif args.command == "status":
             from .server import create_server
-            result = asyncio.run(create_server(index, runner).call_tool("service_status", {})).structured_content
+            result = asyncio.run(create_server(runner).call_tool("service_status", {})).structured_content
             result["server"]["session"] = "one-shot CLI process; query MCP for an already running server"
         elif args.command == "check-docs-edit":
             from .docs_audit import DocsAudit

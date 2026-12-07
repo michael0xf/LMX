@@ -383,7 +383,7 @@ class StaticCase(unittest.TestCase):
         self.window()
 
         async def call():
-            server = create_server(SpecIndex(ROOT, CATALOGUE), self.runner)
+            server = create_server(self.runner)
             async with Client(server) as client:
                 tool = next(t for t in await client.list_tools() if t.name == "check_file")
                 self.assertIn('"static"', json.dumps(tool.inputSchema))

@@ -2,6 +2,9 @@
 
 Ежедневный порядок для агентов: [инструкция использования](USAGE.md).
 
+Разработка службы `tools/lmx_dev` и затравки `lmx-dev/bootstrap` ведётся в отдельном worktree, а не в общей
+рабочей копии: общую копию читают проверки и работающие серверы.
+
 По поручению автора от 6 декабря 2026 действующий сервер временно работает на
 Python. Прежняя LMX-реализация сохранена в
 [previous-lmx-implementation/](previous-lmx-implementation/README.md).
@@ -126,18 +129,16 @@ Git и validator-процессы получают `GIT_NO_LAZY_FETCH=1` и `GIT
 <a id="server-identity"></a>
 ## Как узнать, какой сервер отвечает
 
-`service_status.server` содержит `implementation`, `startedAt`,
-`startedFromRevision`, хеш `mcp.json` и набор `loadedModules`: Python-модули службы
-под `tools/lmx_dev`, которые процесс импортировал при старте (`sys.modules`).
-Файлы `*_worker.py` работают только дочерними процессами и в набор не входят.
-Добавление, удаление и изменение файла набора или `mcp.json` дают `stale=true`;
-`action` говорит, достаточно ли Reconnect или нужен перезапуск сессии. Набор полный:
-`server.py` импортирует при старте все модули, которые инструменты загружают позже
-(`graph_tools`, `new_sources`, `source_catalogue`, а также ленивые импорты внутри
-`runner.py`). Тест `test_start_snapshot_covers_every_module_the_server_can_import`
-проверяет это по графу импортов службы. Runtime-конфигурация (`build2/lmx_dev/config.json`) и
-затравка (`lmx-dev/bootstrap`) читаются на каждый вызов или работают дочерними
-процессами: их хеши и флаги `runtimeConfigChangedSinceStart` и
+`service_status.server` содержит `implementation`, `startedAt`, `startedFromRevision`, хеш `mcp.json`,
+набор `loadedModules` и `stale`. С H10 `loadedModules` — оболочка службы: `server.py`, `server_state.py`,
+`incidents.py`, `worker_client.py`, `entry.py`, `__main__.py`. Каждый вызов инструмента выполняет отдельный
+процесс-воркер (`worker.py`) на коде текущего дерева, поэтому изменение модулей реализации (`runner.py`,
+`graph_tools.py` и другие) действует со следующего вызова без переподключения. Ответ `service_status.worker`
+содержит pid и `codeSha256` воркера этого вызова. `stale=true` дают изменение оболочки и `mcp.json`;
+`action` говорит, достаточно ли Reconnect или нужен перезапуск сессии. Тест
+`test_shell_snapshot_covers_every_module_the_server_can_import` проверяет, что оболочка не импортирует модули
+реализации. Runtime-конфигурация (`build2/lmx_dev/config.json`) и затравка (`lmx-dev/bootstrap`) читаются на каждый
+вызов или работают дочерними процессами: их хеши и флаги `runtimeConfigChangedSinceStart` и
 `bootstrapChangedSinceStart` только информируют, переподключение для них не нужно.
 Остальные ответы MCP получают `_meta.serverStale=true` и тот же `action`.
 

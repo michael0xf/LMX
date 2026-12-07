@@ -1,8 +1,9 @@
-"""MCP facade for rule lookup, source-only bootstrap checks and legacy jobs."""
-import asyncio
-import anyio
+"""MCP facade for rule lookup, source-only bootstrap checks and legacy jobs.
+
+The shell keeps the tool declarations, the middleware and the start snapshot. Every tool body runs in a fresh
+worker process (worker.py) on the code of the current checkout, so implementation changes need no reconnect.
+"""
 import json
-from threading import Event
 from typing import Literal
 
 from fastmcp import FastMCP
@@ -12,17 +13,18 @@ from fastmcp.tools.base import ToolResult
 from mcp.types import TextContent
 
 from .incidents import record
-from .runner import Runner, public_result
-from .spec import SpecIndex
 from .server_state import ServerState, declared_tools, relative_paths
-from .docs_audit import DocsAudit
-# Imported at start, not inside tool bodies: runner.py and graph_tools.py reach new_sources and
-# source_catalogue lazily, and the start snapshot (server_state.loaded_modules) must cover them.
-from . import new_sources, source_catalogue
-from .graph_tools import GraphTools
+from .worker_client import WorkerError, call_worker
 
 
-def create_server(index: SpecIndex, runner: Runner) -> FastMCP:
+def _raise_worker_error(error: WorkerError):
+    """Keep the request/server split of the middleware: a ValueError in the worker is a request error."""
+    if error.kind == "ValueError":
+        raise ValueError(str(error)) from None
+    raise RuntimeError(f"{error.kind}: {error}") from None
+
+
+def create_server(runner) -> FastMCP:
     mcp = FastMCP("LMX local development (Python)")
     state = ServerState(runner.root, runner.config)
 
@@ -62,24 +64,22 @@ def create_server(index: SpecIndex, runner: Runner) -> FastMCP:
 
     mcp.add_middleware(Incidents())
 
+    async def worker(tool: str, args: dict):
+        try:
+            return await call_worker(runner.root, runner.config, tool, args)
+        except WorkerError as error:
+            _raise_worker_error(error)
+
     @mcp.tool(annotations={"readOnlyHint": True, "openWorldHint": False})
-    def get_spec_rule(topic: str, max_chars: int = 2600, include_history: bool = False) -> dict:
+    async def get_spec_rule(topic: str, max_chars: int = 2600, include_history: bool = False) -> dict:
         """Read an exact current Markdown rule with its working-tree hash and source lines.
 
         Ambiguous queries return candidates. Large sections require an explicit larger budget.
         """
-        return index.search(topic, max_chars, include_history)
+        return await worker("spec", {"topic": topic, "max_chars": max_chars, "include_history": include_history})
 
     async def run(operation: str, file: str | None = None, closure: str = "", entry: str = "") -> dict:
-        stop = Event()
-        task = asyncio.create_task(asyncio.to_thread(runner.run, operation, file, stop, closure, entry))
-        try:
-            return public_result(await asyncio.shield(task))
-        except asyncio.CancelledError:
-            stop.set()
-            with anyio.CancelScope(shield=True):
-                await task
-            raise
+        return await worker("run", {"operation": operation, "file": file, "closure": closure, "entry": entry})
 
     @mcp.tool(annotations={"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False})
     async def check_file(file: str, phase: Literal["syntax", "static", "translate"] = "syntax",
@@ -109,30 +109,6 @@ def create_server(index: SpecIndex, runner: Runner) -> FastMCP:
         """
         return await run("bootstrap:" + profile)
 
-    async def document_check(files, budget, offset, limit, report_id):
-        stop = Event()
-        task = asyncio.create_task(asyncio.to_thread(DocsAudit(runner.root, index.catalogue).run,
-                                  files, budget, offset, limit, report_id, stop))
-        try:
-            return await asyncio.shield(task)
-        except asyncio.CancelledError:
-            stop.set()
-            with anyio.CancelScope(shield=True):
-                await task
-            raise
-
-    async def graph_operation(name, *arguments):
-        stop = Event()
-        method = getattr(GraphTools(runner.root, runner.config, cancel=stop), name)
-        task = asyncio.create_task(asyncio.to_thread(method, *arguments))
-        try:
-            return await asyncio.shield(task)
-        except asyncio.CancelledError:
-            stop.set()
-            with anyio.CancelScope(shield=True):
-                await task
-            raise
-
     @mcp.tool(annotations={"readOnlyHint": True, "openWorldHint": False})
     async def check_docs_edit(files: list[str] | None = None, budget: int = 2600,
                               offset: int = 0, limit: int = 100, report_id: str = "") -> dict:
@@ -142,7 +118,11 @@ def create_server(index: SpecIndex, runner: Runner) -> FastMCP:
         compiler lock. Reports and logs go only to build2/lmx_dev. Each check reports its own result;
         findings include the source to edit. Use report_id and nextOffset to continue the saved report.
         """
-        return await document_check(files, budget, offset, limit, report_id)
+        return await worker("docs_check", {"files": files, "budget": budget, "offset": offset, "limit": limit,
+                                           "report_id": report_id})
+
+    async def graph_operation(name, *arguments):
+        return await worker("graph", {"name": name, "arguments": list(arguments)})
 
     @mcp.tool(annotations={"readOnlyHint": True, "openWorldHint": False})
     async def catalogue_build(scope: list[str] | str, phase: Literal["syntax", "static", "translate"] = "syntax",
@@ -164,8 +144,8 @@ def create_server(index: SpecIndex, runner: Runner) -> FastMCP:
         read-only connection with a read authorizer and a time limit. INSERT, ATTACH and PRAGMA are
         refused. Results report stale-file counts and explicit pagination.
         """
-        return await asyncio.to_thread(GraphTools(runner.root, runner.config).query_catalogue,
-                                       query, parameters, sql, offset, limit, timeout_ms)
+        return await worker("query", {"query": query, "parameters": parameters, "sql": sql, "offset": offset,
+                                      "limit": limit, "timeout_ms": timeout_ms})
 
     @mcp.tool(annotations={"readOnlyHint": True, "openWorldHint": False})
     async def check_doc_examples(files: list[str], offset: int = 0, limit: int = 100) -> dict:
@@ -194,7 +174,7 @@ def create_server(index: SpecIndex, runner: Runner) -> FastMCP:
         A stale server must be reconnected; restart the client session if it retains its old command
         or tool schema. This status never opens a compiler window or executes a program.
         """
-        result = runner.status()
+        result = await worker("status", {})
         result["server"] = state.status(await declared_tools(mcp))
         return relative_paths(result, runner.root)
 

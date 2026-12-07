@@ -202,7 +202,7 @@ class ProtocolTests(unittest.IsolatedAsyncioTestCase):
         fixture.setUp()
         try:
             fixture.configure("tree", timeout=15)
-            server = create_server(SpecIndex(ROOT, CATALOGUE), fixture.runner)
+            server = create_server(fixture.runner)
             async with Client(server) as client:
                 # asyncio task cancellation alone is not an MCP cancellation notification.
                 # The SDK allocates this monotonically increasing ID to the next request.

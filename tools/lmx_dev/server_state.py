@@ -6,7 +6,6 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
-import sys
 
 
 RECONNECT_ACTION = "reconnect: /mcp → lmx-dev → Reconnect; if still stale, restart the session"
@@ -34,17 +33,17 @@ def code_snapshot(root: Path, directory: str) -> dict:
     return files_snapshot(root, names)
 
 
+SHELL_MODULES = ("tools/lmx_dev/server.py", "tools/lmx_dev/server_state.py", "tools/lmx_dev/incidents.py",
+                 "tools/lmx_dev/worker_client.py", "tools/lmx_dev/entry.py", "tools/lmx_dev/__main__.py")
+
+
 def loaded_modules(root: Path) -> list[str]:
-    """Service modules imported into this process; *_worker.py files run only as child processes."""
-    base = (root / "tools/lmx_dev").resolve()
-    names = set()
-    for module in list(sys.modules.values()):
-        file = getattr(module, "__file__", None)
-        if file and file.endswith(".py"):
-            path = Path(file).resolve()
-            if path.is_relative_to(base) and not path.name.endswith("_worker.py"):
-                names.add(path.relative_to(root).as_posix())
-    return sorted(names)
+    """The shell: the modules whose code the running server process itself executes (H10).
+
+    Every tool body runs in a fresh worker process (worker.py) on the current checkout, so implementation
+    modules are not part of the shell and changing them does not make the server stale.
+    """
+    return [name for name in SHELL_MODULES if (root / name).is_file()]
 
 
 def action_for(config_changed: bool, modules_changed: bool) -> str | None:

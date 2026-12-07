@@ -458,7 +458,7 @@ class ClosureCase(unittest.TestCase):
         from fastmcp import Client
         from tools.lmx_dev.server import create_server
         self.admitted([CANDIDATE])
-        server = create_server(SpecIndex(ROOT, CATALOGUE), self.runner)
+        server = create_server(self.runner)
 
         async def scenario():
             async with Client(server) as client:

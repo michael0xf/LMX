@@ -80,12 +80,12 @@ class ServerIdentity(unittest.IsolatedAsyncioTestCase):
         self.assertNotEqual(status["bootstrapSha256AtStart"], status["bootstrapSha256Now"])
         self.assertIn("no reconnect needed", status["note"])
 
-    def test_changed_loaded_module_is_stale_and_says_reconnect(self):
-        path = self.load_module("tools/lmx_dev/fixture_loaded.py", "lmx_fixture_loaded")
+    def test_changed_shell_module_is_stale_and_says_reconnect(self):
+        path = self.root / "tools/lmx_dev/server.py"
         state = ServerState(self.root)
-        self.assertIn("tools/lmx_dev/fixture_loaded.py", state.status()["loadedModules"])
+        self.assertIn("tools/lmx_dev/server.py", state.status()["loadedModules"])
         self.assertFalse(state.status()["stale"])
-        path.write_text(path.read_text() + "VALUE = 2\n")
+        path.write_text(path.read_text() + "\n# shell change\n")
         status = state.status()
         self.assertTrue(status["stale"])
         self.assertTrue(status["loadedModulesChangedSinceStart"])
@@ -102,14 +102,16 @@ class ServerIdentity(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(status["stale"])
         self.assertIsNone(status["action"])
 
-    def test_start_snapshot_covers_every_module_the_server_can_import(self):
-        import tools.lmx_dev.server  # noqa: F401  (imports the modules tools use at start)
+    def test_shell_snapshot_covers_every_module_the_server_can_import(self):
+        import tools.lmx_dev.server  # noqa: F401  (imports the shell modules at start)
         closure = package_closure()
-        # The lazily imported modules must be reached by the walk, or the check below proves nothing.
-        self.assertTrue({"graph_tools", "new_sources", "source_catalogue"} <= closure, closure)
+        # The walk must reach the shell modules, or the check below proves nothing.
+        self.assertTrue({"incidents", "server_state", "worker_client"} <= closure, closure)
         for name in sorted(closure):
             self.assertIn(f"tools.lmx_dev.{name}", sys.modules, name)
         self.assertTrue({f"tools/lmx_dev/{name}.py" for name in closure} <= set(loaded_modules(ROOT)))
+        # Implementation modules run in the worker: the shell must not import them (H10).
+        self.assertFalse({"runner", "graph_tools", "new_sources", "source_catalogue", "spec", "docs_audit"} & closure)
 
     def test_changed_mcp_json_says_restart_the_session(self):
         state = ServerState(self.root)

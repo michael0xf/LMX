@@ -76,6 +76,142 @@ class Exit:
     value: Value = field(default_factory=Value)
 
 
+class _NoMatch(Exception):
+    """A recorded footprint does not match the current state, so the memo cannot be used."""
+
+
+MEMO_REPORT: dict = {}
+
+
+@dataclass
+class _Recorder:
+    """The footprint of one callee region being analysed: pre-states at first touch and the callees it executes."""
+
+    target: Scope
+    serial0: int
+    table: dict
+    callbacks: int
+    pre: dict = field(default_factory=dict)
+    owners: dict = field(default_factory=dict)
+    guard: set = field(default_factory=set)
+    invalid: bool = False
+    snapshot: dict = field(default_factory=dict)
+    active_snapshot: dict = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class _Memo:
+    """A region outcome in symbolic form: the footprint to check, the effects to replay, and the returned value."""
+
+    footprint: tuple
+    owners: tuple
+    effects: tuple
+    owner_effects: tuple
+    returned: tuple
+    had_exits: bool
+    width: int
+    guard: frozenset
+
+
+def _number_table(state: State, context: Context) -> dict:
+    table = {number: ("act", owner) for owner, number in state.active.items()}
+    table[context.invocation] = ("self",)
+    for owner, (space, number) in context.bindings.items():
+        if space == "fallback":
+            table[number] = ("fb", owner)
+    return table
+
+
+def _sym_number(number: int, table: dict, serial0=None, serial_end=None) -> tuple:
+    symbol = table.get(number)
+    if symbol is not None:
+        return symbol
+    if serial0 is not None and serial0 < number <= serial_end:
+        return ("new", number - serial0)
+    return ("raw", number)
+
+
+def _sym_place(place: Place, table: dict, serial0=None, serial_end=None) -> tuple:
+    parent = None if place.parent is None else _sym_place(place.parent, table, serial0, serial_end)
+    return ("P", place.space, place.field, _sym_number(place.activation, table, serial0, serial_end), parent)
+
+
+def _sym_value(value: Value, table: dict, serial0=None, serial_end=None) -> tuple:
+    target = value.target
+    if target is None:
+        symbol = None
+    elif isinstance(target, Scope):
+        symbol = ("S", target)
+    else:
+        symbol = _sym_place(target, table, serial0, serial_end)
+    return (symbol, value.type)
+
+
+def _sym_cell(cell: Cell, table: dict, serial0=None, serial_end=None) -> tuple:
+    bindings = None
+    if cell.bindings is not None:
+        bindings = frozenset((owner, (space, _sym_number(number, table, serial0, serial_end)))
+                             for owner, (space, number) in cell.bindings.items())
+    return (cell.ready, cell.pending, cell.origin, _sym_value(cell.value, table, serial0, serial_end), bindings)
+
+
+def _has_new(symbol) -> bool:
+    if symbol is None:
+        return False
+    if symbol[0] == "new":
+        return True
+    if symbol[0] == "P":
+        return _has_new(symbol[3]) or _has_new(symbol[4])
+    return False
+
+
+def _concrete_number(symbol, state: State, context: Context, base):
+    kind = symbol[0]
+    if kind == "act":
+        number = state.active.get(symbol[1])
+        if number is None:
+            raise _NoMatch()
+        return number
+    if kind == "self":
+        return context.invocation
+    if kind == "fb":
+        binding = context.bindings.get(symbol[1])
+        if binding is None or binding[0] != "fallback":
+            raise _NoMatch()
+        return binding[1]
+    if kind == "new":
+        if base is None:
+            raise _NoMatch()
+        return base + symbol[1]
+    return symbol[1]
+
+
+def _concrete_place(symbol, state: State, context: Context, base) -> Place:
+    _, space, field_, number, parent = symbol
+    return Place(space, field_, _concrete_number(number, state, context, base),
+                 None if parent is None else _concrete_place(parent, state, context, base))
+
+
+def _concrete_value(symbol, state: State, context: Context, base) -> Value:
+    target, typ = symbol
+    if target is None:
+        concrete = None
+    elif target[0] == "S":
+        concrete = target[1]
+    else:
+        concrete = _concrete_place(target, state, context, base)
+    return Value(concrete, typ)
+
+
+def _concrete_cell(symbol, state: State, context: Context, base) -> Cell:
+    ready, pending, origin, value, bindings = symbol
+    concrete_bindings = None
+    if bindings is not None:
+        concrete_bindings = {owner: (space, _concrete_number(number, state, context, base))
+                             for owner, (space, number) in bindings}
+    return Cell(ready, pending, origin, _concrete_value(value, state, context, base), concrete_bindings)
+
+
 def _unwrap(expr: Expr) -> Expr:
     while expr.kind == "group" and len(expr.args) == 1:
         expr = expr.args[0]
@@ -168,6 +304,162 @@ class _Analysis:
         self.max_cells = self.max_depth = 0
         self.started = time.monotonic() if diagnostics else 0.0
         self.next_progress = self.started
+        self.recorders: list[_Recorder] = []
+        self.memo: dict[Scope, list[_Memo]] = {}
+        self.memo_enabled = os.environ.get("LMX_BOOTSTRAP_FLOW_MEMO", "1") != "0"
+        self.memo_verify = self.memo_enabled and os.environ.get("LMX_BOOTSTRAP_FLOW_MEMO_VERIFY") == "1"
+        self.callback_touches = 0
+        self.backedges = 0
+        self.memo_stats = {"regions": 0, "stored": 0, "hits": 0, "refused": 0, "invalid": 0,
+                           "verified": 0, "mismatches": 0, "unrecorded": 0}
+        self.memo_mismatch_log: list[dict] = []
+
+    def _touch(self, place: Place, state: State) -> None:
+        for recorder in self.recorders:
+            if place not in recorder.pre:
+                recorder.pre[place] = state.cells.get(place)
+
+    def _touch_owner(self, owner: Scope, state: State) -> None:
+        for recorder in self.recorders:
+            if owner not in recorder.owners:
+                recorder.owners[owner] = state.active.get(owner)
+
+    def _mark_backedge(self) -> None:
+        self.backedges += 1
+        for recorder in self.recorders:
+            recorder.invalid = True
+
+    def _memo_begin(self, target: Scope, context: Context, state: State) -> _Recorder:
+        return _Recorder(target, self.serial, _number_table(state, context), self.callback_touches,
+                         snapshot=dict(state.cells), active_snapshot=dict(state.active))
+
+    def _memo_find(self, target: Scope, context: Context, state: State):
+        entries = self.memo.get(target)
+        if not entries:
+            return None
+        table = _number_table(state, context)
+        stack = {frame[0] for frame in self.calls}
+        for memo in entries:
+            if not memo.guard.isdisjoint(stack):
+                continue
+            if self._memo_matches(memo, state, context, table):
+                return memo
+        return None
+
+    def _memo_matches(self, memo: _Memo, state: State, context: Context, table: dict) -> bool:
+        for owner, symbol in memo.owners:
+            current = state.active.get(owner)
+            now = None if current is None else table.get(current, ("raw", current))
+            if now != symbol:
+                return False
+        for place_symbol, cell_symbol in memo.footprint:
+            try:
+                place = _concrete_place(place_symbol, state, context, None)
+            except _NoMatch:
+                return False
+            cell = state.cells.get(place)
+            if cell_symbol is None:
+                if cell is not None:
+                    return False
+            elif cell is None or _sym_cell(cell, table) != cell_symbol:
+                return False
+        return True
+
+    def _memo_apply(self, memo: _Memo, context: Context, state: State, advance: bool):
+        base = self.serial
+        places = [(_concrete_place(place_symbol, state, context, base), cell_symbol)
+                  for place_symbol, cell_symbol in memo.effects]
+        if self.recorders:
+            for place_symbol, _ in memo.footprint:
+                self._touch(_concrete_place(place_symbol, state, context, base), state)
+            for place, _ in places:
+                self._touch(place, state)
+            for owner, _ in memo.owners:
+                self._touch_owner(owner, state)
+            for owner, _ in memo.owner_effects:
+                self._touch_owner(owner, state)
+        for owner, symbol in memo.owner_effects:
+            state.active[owner] = _concrete_number(symbol, state, context, base)
+        for place, cell_symbol in places:
+            state.cells[place] = _concrete_cell(cell_symbol, state, context, base)
+        returned = _concrete_value(memo.returned, state, context, base)
+        if advance:
+            self.serial = base + memo.width
+        return returned, memo.had_exits
+
+    def _memo_note(self, memo: _Memo) -> None:
+        self.memo_stats["hits"] += 1
+        for recorder in self.recorders:
+            recorder.guard.update(memo.guard)
+
+    def _memo_store(self, recorder: _Recorder, state: State, returned: Value, had_exits: bool) -> None:
+        self.memo_stats["regions"] += 1
+        if recorder.invalid or recorder.callbacks != self.callback_touches:
+            self.memo_stats["invalid"] += 1
+            return
+        for place in set(recorder.snapshot) | set(state.cells):
+            if recorder.snapshot.get(place) is not state.cells.get(place) and place not in recorder.pre:
+                self.memo_stats["unrecorded"] += 1
+                return
+        for owner in set(recorder.active_snapshot) | set(state.active):
+            if recorder.active_snapshot.get(owner) != state.active.get(owner) and owner not in recorder.owners:
+                self.memo_stats["unrecorded"] += 1
+                return
+        table, serial0, serial_end = recorder.table, recorder.serial0, self.serial
+        footprint = []
+        effects = []
+        for place, pre in recorder.pre.items():
+            post = state.cells.get(place)
+            if pre is not None and post is None:
+                self.memo_stats["refused"] += 1
+                return
+            symbol_place = _sym_place(place, table, serial0, serial_end)
+            if post is not None:
+                effects.append((symbol_place, _sym_cell(post, table, serial0, serial_end)))
+            if pre is not None:
+                footprint.append((symbol_place, _sym_cell(pre, table, serial0, serial_end)))
+            elif not _has_new(symbol_place):
+                footprint.append((symbol_place, None))
+        owner_footprint = []
+        owner_effects = []
+        for owner, pre in recorder.owners.items():
+            post = state.active.get(owner)
+            if pre is not None and post is None:
+                self.memo_stats["refused"] += 1
+                return
+            owner_footprint.append((owner, None if pre is None else _sym_number(pre, table, serial0, serial_end)))
+            if post is not None:
+                owner_effects.append((owner, _sym_number(post, table, serial0, serial_end)))
+        self.memo.setdefault(recorder.target, []).append(_Memo(
+            tuple(footprint), tuple(owner_footprint), tuple(effects), tuple(owner_effects),
+            _sym_value(returned, table, serial0, serial_end), had_exits, serial_end - serial0,
+            frozenset(recorder.guard)))
+        self.memo_stats["stored"] += 1
+
+    def _memo_verify(self, target: Scope, shadow: State, shadow_returned: Value, shadow_exits: bool,
+                     state: State, returned: Value, had_exits: bool) -> None:
+        self.memo_stats["verified"] += 1
+        left = State(dict(state.active), dict(state.cells))
+        right = State(dict(shadow.active), dict(shadow.cells))
+        self.retire(left, returned, touch=False)
+        self.retire(right, shadow_returned, touch=False)
+        parts = {
+            "exits": had_exits == shadow_exits,
+            "returned": returned == shadow_returned,
+            "active": left.active == right.active,
+            "cells": left.cells == right.cells,
+        }
+        if all(parts.values()):
+            return
+        self.memo_stats["mismatches"] += 1
+        if len(self.memo_mismatch_log) < 20:
+            differing = sorted(str(place.field.name) for place in set(left.cells) ^ set(right.cells)
+                               if place.field is not None)
+            self.memo_mismatch_log.append({
+                "target": ".".join(target.path),
+                "parts": [name for name, same in parts.items() if not same],
+                "differingPlaces": differing[:12],
+            })
 
     def report_progress(self, target: Scope, state: State, status="running") -> None:
         now = time.monotonic()
@@ -195,6 +487,7 @@ class _Analysis:
         callback edges revisit the same entry contract and promise no writes
         to the creator's analyzer state.
         """
+        self.callback_touches += 1
         key = (target, argument.type)
         if key in self.callback_complete or key in self.callback_pending:
             if self.diagnostics:
@@ -346,6 +639,7 @@ class _Analysis:
                 return False
             space, activation = binding
             place = Place(space, item, activation)
+            self._touch(place, state)
             if place not in state.cells:
                 created.add(place)
             cell = self.cell(place, state)
@@ -361,6 +655,7 @@ class _Analysis:
         bindings: dict[Scope, tuple[str, int]] = {}
         owner = scope.parent if scope.is_method else scope
         while owner is not None:
+            self._touch_owner(owner, state)
             bindings[owner] = ("data", state.active[owner]) if owner in state.active else ("fallback", self.fresh())
             owner = owner.parent
         return Context(scope, self.fresh(), [{}] if scope.is_method else [], bindings)
@@ -392,7 +687,7 @@ class _Analysis:
     def graph_place(self, item: Field) -> Place:
         return Place("graph", item)
 
-    def retire(self, state: State, returned: Value) -> None:
+    def retire(self, state: State, returned: Value, touch: bool = True) -> None:
         """Drop facts for unreachable completed activations, retaining aliases.
 
         These are analyzer facts, not runtime objects. Keeping dead call locals
@@ -429,14 +724,23 @@ class _Analysis:
                     for candidate in state.cells:
                         bound.setdefault((candidate.field.scope, candidate.space, candidate.activation), []).append(candidate)
                 roots.extend(bound.get((owner, space, activation), ()))
+        if touch and self.recorders:
+            for place in state.cells:
+                if place not in live:
+                    self._touch(place, state)
         state.cells = {place: cell for place, cell in state.cells.items() if place in live}
 
     def cell(self, place: Place, state: State) -> Cell:
+        self._touch(place, state)
         if place in state.cells:
             return state.cells[place]
         item = place.field
         graph = place.space in {"graph", "member"}
-        source = state.cells.get(self.graph_place(item)) if place.space in {"data", "fallback"} else None
+        source = None
+        if place.space in {"data", "fallback"}:
+            source_place = self.graph_place(item)
+            self._touch(source_place, state)
+            source = state.cells.get(source_place)
         if source is not None and source.ready and item.type.kind in {"scalar", "pointer"}:
             # A new activation sees a terminal source value as it exists now.
             # The early return above preserves an already-active DATA place.
@@ -757,6 +1061,7 @@ class _Analysis:
         created_places: set[Place] = set()
         created: list[Scope] = []
         for owner in ([target.parent] if target.parent is not None else []):
+            self._touch_owner(owner, state)
             if owner not in state.active:
                 state.active[owner] = self.fresh()
                 created.append(owner)
@@ -767,48 +1072,77 @@ class _Analysis:
         try:
             for index, (parameter, expression) in enumerate(mapping):
                 value = supplied[index] if supplied is not None else self.expression(expression, caller, state)
+                self._touch_owner(parameter.scope, state)
                 self.write(Place("data", parameter, state.active[parameter.scope]), value, state, expression)
             context = self.context(target, state)
             leaf_inputs = self.native_leaf_inputs(target)
-            cacheable = (leaf_inputs is not None
-                         and not self.leaf_owners[target].intersection(state.active)
-                         and self.leaf_ready(
-                leaf_inputs | set(method_parameters(target)), context, state, created_places)
-                         )
+            cacheable = False
+            if leaf_inputs is not None:
+                for owner in self.leaf_owners[target]:
+                    self._touch_owner(owner, state)
+                cacheable = (not self.leaf_owners[target].intersection(state.active)
+                             and self.leaf_ready(leaf_inputs | set(method_parameters(target)), context, state,
+                                                 created_places))
             if cacheable and target in self.leaf_summaries:
                 if self.diagnostics:
                     self.leaf_cache_hits += 1
                 returned = self.leaf_summaries[target]
                 cached = True
                 return returned
+            recording = self.memo_enabled and not self.initializing
+            shadow = None
+            if recording:
+                match = self._memo_find(target, context, state)
+                if match is not None:
+                    if not self.memo_verify:
+                        returned, had_exits = self._memo_apply(match, context, state, advance=True)
+                        self._memo_note(match)
+                        if had_exits and cacheable and returned.target is None:
+                            self.leaf_summaries[target] = returned
+                        return returned
+                    shadow_state = State(dict(state.active), dict(state.cells))
+                    shadow_returned, shadow_exits = self._memo_apply(match, context, shadow_state, advance=False)
+                    shadow = (shadow_state, shadow_returned, shadow_exits)
             call_state = self.call_state(target, state)
             if call_state in self.calls:
-                # The current traversal checks every reachable written read in
-                # the recursive body. The back edge promises no extra writes.
+                self._mark_backedge()
                 return Value()
-            self.calls.append(call_state)
-            self.contexts.append(context)
+            recorder = self._memo_begin(target, context, state) if recording else None
+            if recorder is not None:
+                self.recorders.append(recorder)
+            for active in self.recorders:
+                active.guard.add(target)
             try:
-                exits = self.block(target.statements, self.contexts[-1], state)
+                self.calls.append(call_state)
+                self.contexts.append(context)
+                try:
+                    exits = self.block(target.statements, self.contexts[-1], state)
+                finally:
+                    self.contexts.pop()
+                    self.calls.pop()
+                if any(out.kind in {"break", "continue"} for out in exits):
+                    raise BootstrapError("loop control outside a loop", target.node.tokens[0])
+                if not exits:
+                    returned = Value()
+                else:
+                    self.overwrite(state, self.meet([out.state for out in exits]))
+                    values = [out.value for out in exits]
+                    returned = values[0] if all(value == values[0] for value in values) else Value()
+                    if cacheable and returned.target is None:
+                        self.leaf_summaries[target] = returned
+                if shadow is not None:
+                    self._memo_verify(target, shadow[0], shadow[1], shadow[2], state, returned, bool(exits))
+                if recorder is not None:
+                    self._memo_store(recorder, state, returned, bool(exits))
             finally:
-                self.contexts.pop()
-                self.calls.pop()
-            if any(out.kind in {"break", "continue"} for out in exits):
-                raise BootstrapError("loop control outside a loop", target.node.tokens[0])
-            if not exits:
-                return Value()
-            self.overwrite(state, self.meet([out.state for out in exits]))
-            values = [out.value for out in exits]
-            returned = values[0] if all(value == values[0] for value in values) else Value()
-            if cacheable and returned.target is None:
-                self.leaf_summaries[target] = returned
+                if recorder is not None:
+                    self.recorders.pop()
             return returned
         finally:
             for owner in created:
+                self._touch_owner(owner, state)
                 state.active.pop(owner, None)
             if cached:
-                # No body was entered and this proven leaf cannot export any
-                # tracked alias. Only its newly created input facts are dead.
                 for place in created_places:
                     state.cells.pop(place, None)
             else:
@@ -865,6 +1199,7 @@ class _Analysis:
                     descriptor = item.type.kind in {"record", "array"}
                     if descriptor:
                         value = Value(place, item.type)
+                    self._touch(place, current)
                     current.cells[place] = Cell(item.init is not None or descriptor,
                                                 value=Value(value.target, item.type))
                     context.blocks[-1][item.name] = place
@@ -922,5 +1257,8 @@ def validate_entry(program: Program, entry: Scope) -> None:
         analysis.call(entry, [], None, Context(entry), state)
         complete = True
     finally:
+        MEMO_REPORT.clear()
+        MEMO_REPORT.update(analysis.memo_stats, mismatches=analysis.memo_stats["mismatches"],
+                           mismatchLog=analysis.memo_mismatch_log, backedges=analysis.backedges)
         if diagnostics:
             analysis.report_progress(entry, state, "complete" if complete else "stopped")

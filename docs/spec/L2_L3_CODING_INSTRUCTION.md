@@ -468,6 +468,19 @@ Use the same expression mechanism in an actual, initializer, return, field, and
 nested receiver. A consumer's contract determines what it requires; it does not
 supply a second parser for a familiar receiver spelling.
 
+<a id="one-analysis-every-operator"></a>
+**One analysis for every operator, logical operators and assignment included.** Every operator expression goes
+through the same analysis: the operator's `PRIORITY` groups it, and the `left` and `right` arguments of its
+operator template ([operator shapes](../../html/LMX_semantics.en.md#operand-receiver)) receive its operands. The
+result is computed once, stored at the node, and every consumer reads it. `&&`, `||` and `:=` are operators like
+the rest, and nothing is a reason to exclude them. What is particular to them lies in the sides of their template
+and in the context conversion after the common analysis: the operands of `&&` and `||` are converted to a
+condition, and the right side of `:=` to the type of its place, which the assignment keeps
+([assignment in an expression](../../html/LMX_semantics.en.md#assignment-inside-expression)). In the same way an
+index is
+analysed as any expression and only then converted to `size_t`. A different refusal text is only a different
+admission of that node, never a separate path. The author, 7 December 2026: «запиши это правило в инструкцию по коду, нетвообще никаких причин их исключать, там все решается приоритетами и left right аргументами шаблона оператора».
+
 The existing canonical-name/address information identifies a written receiver.
 Prepared native calls use the admitted addresses and machine contracts. Do not
 replace these with an independent opcode graph, a second source AST, or a

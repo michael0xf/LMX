@@ -71,7 +71,7 @@ Ownership:
             destination_source\append_absents(into\absents from\absents)
             Arena\arena\release_attached(source)
             @lmx: owner (cast: (@lmx) \from\owner)
-            if: \from\thread = owner
+            if: owner != 0 && \from\thread = owner
                 @ThreadFields: thread (cast: (@ThreadFields) owner\storage)
                 @lmx: schedule (cast: (@lmx) \thread\slot)
                 if: schedule != 0

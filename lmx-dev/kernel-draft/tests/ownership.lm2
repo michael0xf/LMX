@@ -152,6 +152,20 @@ OwnershipCheck:
             if: Ownership\arena\release(destination) != 0 || Ownership\arena\release(source) != 0
                 return: 113
             return: 0
+        run_free:
+            # an arena not yet given to a Thread has neither owner nor Thread: attaching it moves its records only
+            @KernelArena: free_arena Message\canonical_chunk_size\open(canonical 8192U)
+            @KernelArena: destination canonical_to_ref_KernelArena\plain(canonical)
+            if: free_arena = 0 || destination = 0
+                return: 401
+            @int: value RuntimeRecords\arena_value_to_ref_int\make(free_arena 21)
+            if: value = 0 || Ownership\destination_source_to_int\attach(destination free_arena) != 0
+                return: 402
+            if: \value != 21 || Arena\arena_address\owns_value(destination, (cast: (@byte) value)) = 0
+                return: 403
+            if: Ownership\arena\release(free_arena) != 0 || Ownership\arena\release(destination) != 0
+                return: 404
+            return: 0
         run_retained:
             @KernelArena: source canonical_to_ref_KernelArena\plain(canonical)
             @KernelArena: destination canonical_to_ref_KernelArena\plain(canonical)
@@ -705,6 +719,8 @@ OwnershipCheck:
         if: canonical = 0
             return: 1
         int: result canonical_to_int\run_merge(canonical)
+        if: result = 0
+            result := canonical_to_int\run_free(canonical)
         if: result = 0
             result := canonical_to_int\run_retained(canonical)
         if: result = 0

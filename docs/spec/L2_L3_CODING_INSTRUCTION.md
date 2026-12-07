@@ -302,13 +302,14 @@ The draft adds the existing C-declaration receiver pattern to the implemented su
 registry consumed by `sys\c\layout`. Field facts generate C declarations, including recursive pointer
 fields and alignment wrappers. A native record is addressed as `@c.Name`;
 `c.sizeof(c.Name)` and `c.offsetof(c.Name; field)` provide physical layout facts. These records describe
-the native boundary; they do not replace ordinary LMX Structures or move semantic tables out of the graph.
-The implementation and tests of this subset live in the Python bootstrap. No authored C header is added
-to the draft.
+the native boundary; they do not replace LMX Structures or move semantic tables out of the graph.
+No authored C header is added to the draft.
 
-Four more native forms are in the list with their [bootstrap translation](../../lmx-dev/bootstrap/README.md):
+Five more forms are listed with their [bootstrap translation](../../lmx-dev/bootstrap/README.md):
 `sys\c\zero(c.Layout)` (a zeroed local C object), `sys\c\callback(reference; argument)` (a callback carrier),
-`sys\c\tls:` (OS-thread-local places read as `c.name`) and the doors `c.__atomic_*` with `c.__ATOMIC_*`.
+`sys\c\tls:` (OS-thread-local places read as `c.name`), the doors `c.__atomic_*` with `c.__ATOMIC_*`, and `os:`
+with `win:` and `default:` branches ([L2 §20](L2_spec_en.md#lowlevel-abi)); only the explicit target's branch
+is translated.
 
 <a id="door-paths"></a>
 A field of a native record that an LMX place addresses is selected by the path `p\field`: the ABI of the

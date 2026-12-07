@@ -350,15 +350,15 @@ UNARY: dict[str, Operator] = {
 CONST_WRITE = "a const place is not written"
 
 
-def _side_refusal(operator: Operator, role: str, node: Expr, side: Result) -> BootstrapError | None:
-    """A side's own refusal, else what its role requires of it."""
+def _side_refusal(role: str, node: Expr, side: Result, writes: bool = False) -> BootstrapError | None:
+    """A side's own refusal, else what its role requires of it; `writes`: the operator writes its PLACE side."""
     if side.refusal is not None or side.type is None:
         return side.refusal
     if role == PLACE:
         # `@` and the updates name their requirement in their admission
         if node.kind == "binary" and not side.place:
             return BootstrapError("assignment requires a writable place", node.token)
-        if operator.writes and side.const:
+        if writes and side.const:
             return BootstrapError(CONST_WRITE, node.token)
         return None
     if side.type.kind == "void":
@@ -372,7 +372,7 @@ def _side_refusal(operator: Operator, role: str, node: Expr, side: Result) -> Bo
 def _apply(env, operator: Operator, node: Expr, sides: list[Result]) -> Result:
     refusal = None
     for role, side in zip(operator.sides, sides):
-        refusal = _side_refusal(operator, role, node, side)
+        refusal = _side_refusal(role, node, side, operator.writes)
         if refusal is not None:
             break
     type_ = message = None

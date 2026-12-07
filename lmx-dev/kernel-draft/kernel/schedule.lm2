@@ -52,7 +52,7 @@ Schedule:
             if: fields = 0 || \fields\limit = 0U
                 return: 1
             if: \fields\state = state\waiting
-                if: now - \fields\started >= \fields\limit
+                if: Clock\stamp_now\read(\fields\started now) >= \fields\limit
                     \fields\state := state\overdue
                 ---
             return: \fields\state

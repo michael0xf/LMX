@@ -52,7 +52,8 @@ RunningCheck:
             if: child = 0
                 return: 2
             isolation := 37
-            if: Thread\item_entry_now\turn(child 0 Clock\ulong\now()) != 0
+            # the parent's turn read the clock at 100: the child reads it later, as on a lane of its own
+            if: Thread\item_entry_now\turn(child 0 105U) != 0
                 return: 3
             if: Thread\ref_lmx\current() != current || isolation != 37
                 return: 4
@@ -78,7 +79,7 @@ RunningCheck:
             @KernelArena: mine arena
             @int: answer result
             isolation := 41
-            if: Manager\item_ticks_now\round(Thread\item_to_ref_lmx\manager(current) 1U Clock\ulong\now()) != Manager\status\ok
+            if: Manager\item_ticks_now\round(Thread\item_to_ref_lmx\manager(current) 1U 110U) != Manager\status\ok
                 return: 3
             if: Thread\ref_lmx\current() != current || arena != mine || result != answer || isolation != 41
                 return: 4
@@ -139,7 +140,7 @@ RunningCheck:
             return: 4
         if: Clock\deadline_now_to_size_t\milliseconds(before - 1U, before) != 0U
             return: 5
-        if: Clock\stamp_now\read(1U 0U) != 0U || Clock\stamp_now\read((cast: (ulong) -1) 0U) != 1U || Clock\stamp_now\read(100U 120U) != 20U
+        if: Clock\stamp_now\read(1U 0U) != 0U || Clock\stamp_now\read((cast: (ulong) -1) 0U) != 1U || Clock\stamp_now\read(100U 120U) != 20U || Clock\stamp_now\read(105U 100U) != 0U
             return: 18
         if: Clock\stamp_now\read(1U 0U) >= 100U || Clock\stamp_now\read(1U 1U) >= 100U
             return: 28
@@ -213,14 +214,17 @@ RunningCheck:
         if: Calls\arena_graph_body\put(parent_arena parent_graph @arena_lexical_result\parent) != 0 || Calls\arena_graph_body\put(child_arena child_graph @arena_lexical_result\child) != 0
             return: 23
         isolation := 11
-        if: Thread\item_entry_now\turn(parent 0 Clock\ulong\now()) != 0
+        if: Thread\item_entry_now\turn(parent 0 100U) != 0
             return: 24
         if: Thread\ref_lmx\current() != 0 || isolation != 11 || \parent_value != 37 || \child_value != 5
             return: 25
+        # the child's later reading left the parent's check of its children no age to judge
+        if: Thread\item_to_int\running(child) != 1
+            return: 43
         \child_value := 0
         if: Calls\arena_graph_body\put(parent_arena parent_graph @arena_lexical_result\parent_manages) != 0
             return: 40
-        if: Thread\item_entry_now\turn(parent 0 Clock\ulong\now()) != 0
+        if: Thread\item_entry_now\turn(parent 0 100U) != 0
             return: 41
         if: Thread\ref_lmx\current() != 0 || isolation != 11 || \parent_value != 41 || \child_value != 5
             return: 42
@@ -292,7 +296,7 @@ RunningCheck:
             return: 54
         size_t: taken Memory\statistics\context_allocations()
         size_t: searched Memory\statistics\table_searches()
-        if: Thread\item_ticks_now\step(parent 2U Clock\ulong\now()) != 0
+        if: Thread\item_ticks_now\step(parent 2U 100U) != 0
             return: 55
         if: Memory\statistics\context_allocations() = taken || Memory\statistics\table_searches() = searched
             return: 56
@@ -300,7 +304,7 @@ RunningCheck:
         searched := Memory\statistics\table_searches()
         uint: index 0U
         while: index < 8U
-            if: Thread\item_ticks_now\step(parent 2U Clock\ulong\now()) != 0
+            if: Thread\item_ticks_now\step(parent 2U 101U + index) != 0
                 return: 57
             index += 1U
         if: Memory\statistics\context_allocations() != taken || Memory\statistics\table_searches() != searched

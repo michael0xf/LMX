@@ -140,13 +140,13 @@ Orphan:
                     if: Message\item_to_ref_MessageFields\fields(child) = 0 || \thread\orphan_limit = 0U
                         return: status\invalid
                     if: Settle\item\ready(child) != 0
-                        if: Memory\flag\load(thread\success) != 0 || now - \thread\orphan_started >= \thread\orphan_limit
+                        if: Memory\flag\load(thread\success) != 0 || Clock\stamp_now\read(\thread\orphan_started now) >= \thread\orphan_limit
                             if: owner_child\reclaim(owner child) != 0
                                 return: status\invalid
                             reclaimed := 1
                         ---
                     else:
-                        if: now - \thread\orphan_started >= \thread\orphan_limit
+                        if: Clock\stamp_now\read(\thread\orphan_started now) >= \thread\orphan_limit
                             if: Thread\item_now_deadline\request(child now 0U) != 0 || Thread\item_now\close(child now) != 0
                                 return: status\invalid
                             ---

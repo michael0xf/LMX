@@ -6,7 +6,7 @@
 `python -I -B lmx-dev/redesign/haiku/stage-0/freeze_inventory.py` (воспроизводит все числа ниже).
 
 Заморозка: `493f3d277` (fable, 6 декабря 2026, 07:05), «The kernel redesign of 6 Dec»; раздел 1 [плана](../../../../design/stage-0/PLAN.md).
-Проверки выполнены на `af9be74f7` (журнал H30 и решений Opus, последний коммит, который я отправил до этой проверки).
+Проверки выполнены на HEAD между `af9be74f7` (журнал решений Opus и Haiku) и `874979b4e` (VERIFICATION Opus); между ними меняется только `lmx-dev/kernel-draft/VERIFICATION.md`, вне путей заморозки и наложения.
 
 ## 1. Запись заморозки
 

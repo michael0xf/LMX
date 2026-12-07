@@ -36,6 +36,10 @@ class DomNode {
     return this.parentNode?.nodeType === Node.ELEMENT_NODE ? this.parentNode : null;
   }
 
+  get children() {
+    return this.childNodes.filter(node => node.nodeType === Node.ELEMENT_NODE);
+  }
+
   get classList() {
     const node = this;
     const values = () => node.className.split(/\s+/).filter(Boolean);
@@ -84,6 +88,17 @@ class DomNode {
     }
   }
 
+  prepend(...items) {
+    const fragment = new DomNode(Node.DOCUMENT_FRAGMENT_NODE, '#document-fragment');
+    fragment.append(...items);
+    let index = 0;
+    for (const node of [...fragment.childNodes]) {
+      node.detach();
+      node.parentNode = this;
+      this.childNodes.splice(index++, 0, node);
+    }
+  }
+
   replaceChildren(...items) {
     for (const node of this.childNodes) node.parentNode = null;
     this.childNodes = [];
@@ -106,6 +121,10 @@ class DomNode {
     this.attributes[name] = String(value);
   }
 
+  getAttribute(name) {
+    return this.attributes[name] ?? null;
+  }
+
   addEventListener(type, callback) {
     const listeners = this.listeners.get(type) || [];
     listeners.push(callback);
@@ -118,8 +137,11 @@ class DomNode {
 
   matches(selector) {
     if (this.nodeType !== Node.ELEMENT_NODE) return false;
-    if (selector.startsWith('.')) return this.classList.contains(selector.slice(1));
-    return this.tagName === selector.toUpperCase();
+    return selector.split(',').some(part => {
+      part = part.trim();
+      if (part.startsWith('.')) return this.classList.contains(part.slice(1));
+      return this.tagName === part.toUpperCase();
+    });
   }
 
   querySelectorAll(selector) {
@@ -161,8 +183,15 @@ function documentAdapter() {
     createElement: name => new DomNode(Node.ELEMENT_NODE, name.toUpperCase()),
     createDocumentFragment: () => new DomNode(Node.DOCUMENT_FRAGMENT_NODE, '#document-fragment'),
     createComment: value => new DomNode(Node.COMMENT_NODE, '#comment', value),
-    createTreeWalker(root) {
-      const nodes = textNodes(root);
+    createTreeWalker(root, whatToShow = 0xFFFFFFFF) {
+      const nodes = [];
+      const visit = parent => {
+        for (const node of parent.childNodes) {
+          if (whatToShow & (1 << (node.nodeType - 1))) nodes.push(node);
+          visit(node);
+        }
+      };
+      visit(root);
       let index = 0;
       return { nextNode: () => nodes[index++] || null };
     },
@@ -235,6 +264,30 @@ function readerFixture() {
     return element;
   };
   return { ...api, document, section, pre, frames: () => frames, navigationCalls: () => navigationCalls };
+}
+
+function element(document, name, ...children) {
+  const node = document.createElement(name);
+  node.append(...children);
+  return node;
+}
+
+function tableRow(document, cellTag, ...contents) {
+  return element(document, 'tr', ...contents.map(content => element(document, cellTag, content)));
+}
+
+function assertNumberedRow(row, number, id = `line-${number}`) {
+  assert.ok(row.classList.contains('line-row'));
+  assert.equal(row.id, id);
+  assert.equal(Number(row.dataset.line), number);
+  assert.deepEqual([...row.classList].filter(name => name.startsWith('line-row-color-')),
+    [`line-row-color-${number % 6}`]);
+  const gutters = row.querySelectorAll('.line-number')
+    .filter(gutter => gutter.closest('.line-row') === row);
+  assert.equal(gutters.length, 1);
+  assert.equal(gutters[0].getAttribute('aria-hidden'), 'true');
+  assert.equal(Number(gutters[0].dataset.line), number);
+  assert.equal(gutters[0].textContent, '');
 }
 
 test('DOM adapter: sourceLine preserves a token crossing CRLF, CR, LF and Unicode', () => {
@@ -358,6 +411,187 @@ test('DOM adapter: plain-text markers and untagged blocks keep ordinary renderin
   await fixture.numberRows();
   assert.equal(paragraph.textContent, 'An ordinary paragraph.');
   assert.ok(paragraph.querySelector('.line-row').classList.contains('line-row-color-1'));
+});
+
+test('DOM adapter: table rows keep one original table and share the six-color prose sequence', async () => {
+  const fixture = readerFixture();
+  const { document, section } = fixture;
+  const before = element(document, 'p', 'Before the table.');
+  const after = element(document, 'p', 'After the table.');
+  const caption = element(document, 'caption', 'Original caption');
+  const columns = element(document, 'colgroup', element(document, 'col'), element(document, 'col'));
+  columns.children[0].setAttribute('span', '1');
+  const heading = tableRow(document, 'th', 'Name', 'Description');
+  heading.children[0].setAttribute('scope', 'col');
+  const bodyRows = Array.from({ length: 5 }, (_, i) => tableRow(document, 'td', `item-${i}`, `detail-${i}`));
+  bodyRows[1].id = 'existing-row-anchor';
+  bodyRows[1].className = 'original-row';
+  const link = element(document, 'a', 'SDL_sqrt');
+  link.setAttribute('href', 'read.html?doc=help.md&lang=ru#method-sqrt');
+  bodyRows[0].children[1].append(' ', link);
+  const foot = tableRow(document, 'td', 'Total', '5');
+  const head = element(document, 'thead', heading);
+  const body = element(document, 'tbody', ...bodyRows);
+  const footer = element(document, 'tfoot', foot);
+  const table = element(document, 'table', caption, columns, head, body, footer);
+  table.id = 'original-table';
+  table.setAttribute('aria-label', 'Arguments');
+  section.append(before, table, after);
+
+  const originalText = section.textContent;
+  const rows = [heading, ...bodyRows, foot];
+  const originalCells = rows.map(row => [...row.children]);
+  const contents = originalCells.flat().map(cell => [cell, [...cell.childNodes]]);
+  await fixture.numberRows();
+
+  assert.deepEqual(section.querySelectorAll('table'), [table]);
+  assert.equal(table.id, 'original-table');
+  assert.equal(table.getAttribute('aria-label'), 'Arguments');
+  assert.equal(table.parentElement.tagName, 'DIV');
+  assert.ok(table.parentElement.classList.contains('table-scroll'));
+  assert.deepEqual(section.querySelectorAll('.table-scroll'), [table.parentElement]);
+  assert.deepEqual(table.children, [caption, columns, head, body, footer]);
+  assert.equal(columns.children[0].getAttribute('span'), '1');
+  assert.equal(heading.children[0].getAttribute('scope'), 'col');
+  assert.deepEqual(table.querySelectorAll('tr'), rows);
+  rows.forEach((row, index) => {
+    assert.deepEqual(row.children, originalCells[index]);
+    assertNumberedRow(row, index + 3, row === bodyRows[1] ? 'existing-row-anchor' : `line-${index + 3}`);
+    assert.equal(row.querySelector('.line-number').parentElement, row.children[0]);
+  });
+  assert.ok(bodyRows[1].classList.contains('original-row'));
+  for (const [cell, nodes] of contents) {
+    const content = cell.children.find(node => node.classList.contains('line-content'));
+    assert.equal(content.tagName, 'DIV');
+    assert.deepEqual(content.childNodes, nodes);
+  }
+  assert.deepEqual(section.querySelectorAll('.line-row'), [before.querySelector('.line-row'), caption, ...rows, after.querySelector('.line-row')]);
+  assertNumberedRow(before.querySelector('.line-row'), 1);
+  assertNumberedRow(caption, 2);
+  assertNumberedRow(after.querySelector('.line-row'), 10);
+  assert.equal(link.closest('td'), bodyRows[0].children[1]);
+  assert.equal(link.getAttribute('href'), 'read.html?doc=help.md&lang=ru#method-sqrt');
+  assert.equal(section.textContent, originalText);
+  const search = navigationFixture(document, section);
+  const captions = [...search.matches('Original caption')];
+  assert.equal(captions.length, 1);
+  assert.equal(captions[0].line.content.parentElement, caption);
+  assert.equal(search.makeRange(captions[0]).toString(), 'Original caption');
+});
+
+test('DOM adapter: table numbering preserves rowspan, colspan and the original cells', async () => {
+  const fixture = readerFixture();
+  const { document, section } = fixture;
+  const group = element(document, 'th', 'Coordinates');
+  group.setAttribute('colspan', '2');
+  group.setAttribute('scope', 'colgroup');
+  const fixed = element(document, 'th', 'Units');
+  fixed.setAttribute('rowspan', '2');
+  const headRows = [element(document, 'tr', group, fixed), tableRow(document, 'th', 'x', 'y')];
+  const shared = element(document, 'td', 'Shared label');
+  shared.setAttribute('rowspan', '2');
+  const bodyRows = [
+    element(document, 'tr', shared, element(document, 'td', '10'), element(document, 'td', 'px')),
+    tableRow(document, 'td', '20', 'px'),
+  ];
+  const summary = element(document, 'td', 'Summary');
+  summary.setAttribute('colspan', '3');
+  const foot = element(document, 'tr', summary);
+  const table = element(document, 'table', element(document, 'thead', ...headRows),
+    element(document, 'tbody', ...bodyRows), element(document, 'tfoot', foot));
+  section.append(table);
+  const rows = [...headRows, ...bodyRows, foot];
+  const originalCells = rows.map(row => [...row.children]);
+  const originalText = table.textContent;
+
+  await fixture.numberRows();
+
+  assert.deepEqual(section.querySelectorAll('table'), [table]);
+  assert.deepEqual(table.querySelectorAll('td,th'), originalCells.flat());
+  rows.forEach((row, index) => {
+    assert.deepEqual(row.children, originalCells[index], 'The gutter must not introduce another table cell');
+    assertNumberedRow(row, index + 1);
+  });
+  assert.equal(group.getAttribute('colspan'), '2');
+  assert.equal(group.getAttribute('scope'), 'colgroup');
+  assert.equal(fixed.getAttribute('rowspan'), '2');
+  assert.equal(shared.getAttribute('rowspan'), '2');
+  assert.equal(summary.getAttribute('colspan'), '3');
+  assert.equal(table.textContent, originalText);
+});
+
+test('DOM adapter: nested table rows are numbered once in document order without numbering cell prose', async () => {
+  const fixture = readerFixture();
+  const { document, section } = fixture;
+  const innerRows = [tableRow(document, 'th', 'Inner heading'), tableRow(document, 'td', 'Inner value')];
+  const inner = element(document, 'table', element(document, 'tbody', ...innerRows));
+  const heading = element(document, 'h3', 'Cell heading');
+  const paragraph = element(document, 'p', 'Cell paragraph');
+  const item = element(document, 'li', 'Cell list item');
+  const first = element(document, 'tr', element(document, 'td', heading, paragraph,
+    element(document, 'ul', item), inner), element(document, 'td', 'Outer value'));
+  const last = tableRow(document, 'td', 'Last outer row', 'End');
+  const outer = element(document, 'table', element(document, 'tbody', first, last));
+  const after = element(document, 'p', 'After both tables.');
+  section.append(outer, after);
+  const originalText = section.textContent;
+
+  await fixture.numberRows();
+
+  assert.deepEqual(section.querySelectorAll('table'), [outer, inner]);
+  assert.deepEqual(section.querySelectorAll('.table-scroll'), [outer.parentElement, inner.parentElement]);
+  assert.equal(inner.parentElement.closest('table'), outer);
+  const expected = [first, ...innerRows, last, after.querySelector('.line-row')];
+  assert.deepEqual(section.querySelectorAll('.line-row'), expected);
+  expected.forEach((row, index) => assertNumberedRow(row, index + 1));
+  assert.equal(new Set(expected.map(row => row.id)).size, expected.length);
+  assert.equal(first.closest('table'), outer);
+  assert.equal(last.closest('table'), outer);
+  innerRows.forEach(row => assert.equal(row.closest('table'), inner));
+  for (const prose of [heading, paragraph, item]) assert.equal(prose.querySelector('.line-row'), null);
+  assert.equal(section.textContent, originalText);
+});
+
+test('DOM adapter: source blocks inside table cells retain highlighting, source text and global line numbers', async () => {
+  const fixture = readerFixture();
+  const { document, section } = fixture;
+  const lmxText = 'root:\r\n\treturn: c.f(42) # note\r\n';
+  const cText = 'const char *s = "<script>literal</script>";\n\treturn 0;\n';
+  const lmx = fixture.pre(lmxText, 'LM2', true);
+  const c = fixture.pre(cText, 'c', true);
+  const first = element(document, 'tr', element(document, 'td', lmx), element(document, 'td', c));
+  const last = tableRow(document, 'td', 'After the code', 'Value');
+  const table = element(document, 'table', element(document, 'tbody', first, last));
+  const after = element(document, 'p', 'After the table.');
+  section.append(table, after);
+  const originalText = section.textContent;
+
+  await fixture.numberRows();
+
+  assert.deepEqual(section.querySelectorAll('table'), [table]);
+  assert.deepEqual(table.querySelectorAll('tr'), [first, last]);
+  assert.equal(lmx.closest('table'), table);
+  assert.equal(c.closest('table'), table);
+  assert.equal(lmx.textContent, lmxText);
+  assert.equal(c.textContent, cText);
+  assert.ok(lmx.classList.contains('lmx-highlight'));
+  assert.ok(lmx.querySelector('.lmx-token-head'));
+  assert.ok(lmx.querySelector('.lmx-token-number'));
+  assert.ok(lmx.querySelector('.lmx-token-comment'));
+  assert.ok(c.classList.contains('terminal-source'));
+  assert.equal(c.querySelector('.lmx-token'), null);
+  assert.equal(section.querySelector('script'), null);
+  const sourceRows = [...lmx.querySelectorAll('.line-row'), ...c.querySelectorAll('.line-row')];
+  assert.deepEqual(section.querySelectorAll('.line-row'), [first, ...sourceRows, last, after.querySelector('.line-row')]);
+  assert.deepEqual(sourceRows.map(row => Number(row.dataset.line)), [2, 3, 4, 5]);
+  for (const row of sourceRows) {
+    assert.equal([...row.classList].some(name => name.startsWith('line-row-color-')), false);
+    assert.equal(row.querySelector('.line-number').textContent, '');
+  }
+  assertNumberedRow(first, 1);
+  assertNumberedRow(last, 6);
+  assertNumberedRow(after.querySelector('.line-row'), 7);
+  assert.equal(section.textContent, originalText);
 });
 
 test('DOM adapter: local file selection determines the source language from file.name', async () => {
@@ -558,6 +792,12 @@ function searchFixture() {
     row.append(gutter, content);
     root.append(row);
   });
+  const api = navigationFixture(document, root);
+  return { ...api, results: query => [...api.matches(query)]
+    .map(match => [match.line.content.index, api.makeRange(match).toString()]) };
+}
+
+function navigationFixture(document, root) {
   const normalization = navigationSource.match(/^\s*const normalize = .*;$/m)?.[0];
   assert.ok(normalization, 'Navigation normalization changed');
   const api = runInNewContext(
@@ -565,13 +805,90 @@ function searchFixture() {
       + between(navigationSource, '  const textLines =', '  const centerTarget =')
       + between(navigationSource, '  const findFirst =', '  const runFind =')
       + `\n({ matches, makeRange, findFirst, findLast, findAfterLast, findBeforeLast, findFromViewport,
-        remember(match) { lastMatch = { content: match.line.content, start: match.start, end: match.end }; }
+        remember(match) { lastMatch = { content: match.line.content, key: match.line.key, start: match.start, end: match.end }; }
       });`,
-    { root, document, NodeFilter: { SHOW_TEXT: 4 } },
+    { root, document, Node, NodeFilter: { SHOW_ELEMENT: 1, SHOW_TEXT: 4 } },
   );
-  return { ...api, results: query => [...api.matches(query)]
-    .map(match => [match.line.content.index, api.makeRange(match).toString()]) };
+  return api;
 }
+
+test('DOM adapter: table search stays within a cell and visits nested cell text only once', async () => {
+  const fixture = readerFixture();
+  const { document, section } = fixture;
+  const link = element(document, 'a', 'SDL_sqrt');
+  link.setAttribute('href', '#method-sqrt');
+  const call = element(document, 'td', 'call ', element(document, 'code', link, '(', element(document, 'span', 'x'), ')'));
+  const innerCell = element(document, 'td', 'unique needle');
+  const inner = element(document, 'table', element(document, 'tbody', element(document, 'tr', innerCell)));
+  const table = element(document, 'table', element(document, 'tbody',
+    element(document, 'tr', call, element(document, 'td', 'cross'), element(document, 'td', 'cell')),
+    element(document, 'tr', element(document, 'td', 'Outer text ', inner, ' after'))));
+  section.append(table);
+  const originalText = section.textContent;
+  await fixture.numberRows();
+  const search = navigationFixture(document, section);
+
+  const calls = [...search.matches('call SDL_sqrt(x)')];
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].line.content.parentElement, call);
+  assert.equal(search.makeRange(calls[0]).toString(), 'call SDL_sqrt(x)');
+  assert.deepEqual([...search.matches('crosscell')], []);
+  const nested = [...search.matches('unique needle')];
+  assert.equal(nested.length, 1);
+  assert.equal(nested[0].line.content.parentElement, innerCell);
+  assert.equal(search.makeRange(nested[0]).toString(), 'unique needle');
+  assert.equal(call.querySelector('a'), link);
+  assert.equal(link.getAttribute('href'), '#method-sqrt');
+  assert.equal(section.textContent, originalText);
+});
+
+test('DOM adapter: nested table search does not join outer text across populated or empty tables', async () => {
+  for (const nestedText of ['inside', '']) {
+    const fixture = readerFixture();
+    const { document, section } = fixture;
+    const innerCell = element(document, 'td', nestedText);
+    const inner = element(document, 'table', element(document, 'tbody', element(document, 'tr', innerCell)));
+    const outerCell = element(document, 'td', 'alpha', inner, 'omega');
+    section.append(element(document, 'table', element(document, 'tbody', element(document, 'tr', outerCell))));
+    await fixture.numberRows();
+    const search = navigationFixture(document, section);
+
+    assert.deepEqual([...search.matches('alphaomega')], []);
+    for (const query of ['alpha', 'omega', ...(nestedText ? [nestedText] : [])]) {
+      const matches = [...search.matches(query)];
+      assert.equal(matches.length, 1);
+      assert.equal(search.makeRange(matches[0]).toString(), query);
+    }
+  }
+});
+
+test('DOM adapter: repeated search around a nested table follows document order in both directions', async () => {
+  const fixture = readerFixture();
+  const { document, section } = fixture;
+  const innerCell = element(document, 'td', 'inside repeat');
+  const inner = element(document, 'table', element(document, 'tbody', element(document, 'tr', innerCell)));
+  const outerCell = element(document, 'td', 'alpha repeat', inner, 'omega repeat');
+  const expectedChunks = [outerCell.childNodes[0], innerCell.childNodes[0], outerCell.childNodes[2]];
+  section.append(element(document, 'table', element(document, 'tbody', element(document, 'tr', outerCell))));
+  await fixture.numberRows();
+  const search = navigationFixture(document, section);
+  const matches = [...search.matches('repeat')];
+
+  assert.equal(matches.length, 3);
+  assert.deepEqual(matches.map(match => match.line.nodes[0].node), expectedChunks);
+  assert.deepEqual(matches.map(match => search.makeRange(match).toString()), ['repeat', 'repeat', 'repeat']);
+  assert.equal(matches[0].line.content, matches[2].line.content);
+  assert.equal(matches[0].start, matches[2].start, 'Outer chunks deliberately have equal match offsets');
+  for (let index = 0; index < matches.length; index++) {
+    search.remember(matches[index]);
+    const next = search.findAfterLast('repeat');
+    const previous = search.findBeforeLast('repeat');
+    assert.equal(next.line.nodes[0].node, expectedChunks[(index + 1) % matches.length]);
+    assert.equal(previous.line.nodes[0].node, expectedChunks[(index + matches.length - 1) % matches.length]);
+    assert.equal(search.makeRange(next).toString(), 'repeat');
+    assert.equal(search.makeRange(previous).toString(), 'repeat');
+  }
+});
 
 test('DOM adapter: search spans token boundaries and whitespace, but excludes gutters and other lines', () => {
   const search = searchFixture();

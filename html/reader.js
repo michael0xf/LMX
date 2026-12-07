@@ -68,10 +68,10 @@
         <button type="button" data-next-page>⎘</button>
       </form></div>
       <div class="document-scroll">
-        <nav class="site-footer">${footerLinks}<span class="viewer-version">v42</span></nav>
+        <nav class="site-footer">${footerLinks}<span class="viewer-version">v43</span></nav>
         <main data-pages-root><section class="doc-page" id="page-1" data-page="1" aria-busy="true"></section></main>
         <time class="document-modified" hidden></time>
-        <nav class="site-footer site-footer-bottom">${footerLinks}<span class="viewer-version">v42</span></nav>
+        <nav class="site-footer site-footer-bottom">${footerLinks}<span class="viewer-version">v43</span></nav>
       </div>
     </div>`);
   for (const link of document.querySelectorAll(".catalog-link")) {
@@ -399,24 +399,29 @@
 
   async function numberRows() {
     let n = 0;
-    function row(content, syntax = false) {
-      const el = document.createElement("span");
+    function number(el, syntax = false) {
       const num = document.createElement("span");
-      const body = document.createElement("span");
       n++;
-      el.className = "line-row" + (syntax ? "" : " line-row-color-" + n % 7);
-      el.id = "line-" + n;
+      el.classList.toggle("line-row", true);
+      if (!syntax) el.classList.toggle("line-row-color-" + n % 6, true);
+      if (!el.id) el.id = "line-" + n;
       el.dataset.line = n;
       num.className = "line-number";
       num.setAttribute("aria-hidden", "true");
       // The gutter is decoration; keep its digits out of copied source text.
       num.dataset.line = n;
+      return num;
+    }
+    function row(content, syntax = false) {
+      const el = document.createElement("span");
+      const num = number(el, syntax);
+      const body = document.createElement("span");
       body.className = "line-content";
       body.append(...content);
       el.append(num, body);
       return el;
     }
-    const blocks = section.querySelectorAll("h1,h2,h3,h4,h5,h6,p,li,pre,table");
+    const blocks = section.querySelectorAll("h1,h2,h3,h4,h5,h6,p,li,pre,table,caption,tr");
     for (const el of blocks) {
       if (el.tagName === "PRE") {
         const language = codeLanguage(el);
@@ -448,25 +453,30 @@
         if (!lineCount) rows.append(row([""], syntax || terminal));
         el.append(rows);
       } else if (el.tagName === "TABLE") {
-        // One line-row per <tr>, continuing the same global n % 7 cycle as prose.
         const wrap = document.createElement("div");
-        const trs = [...el.querySelectorAll("tr")];
+        wrap.className = "table-scroll";
         el.replaceWith(wrap);
-        for (const tr of trs) {
-          const table = document.createElement("table");
-          for (const attr of el.attributes) table.setAttribute(attr.name, attr.value);
-          const parent = tr.parentElement;
-          if (parent && parent !== el && /^(THEAD|TBODY|TFOOT)$/.test(parent.tagName)) {
-            const section = document.createElement(parent.tagName.toLowerCase());
-            section.append(tr);
-            table.append(section);
-          } else {
-            table.append(tr);
-          }
-          wrap.append(row([table]));
+        wrap.append(el);
+      } else if (el.tagName === "CAPTION") {
+        const num = number(el);
+        const content = document.createElement("div");
+        content.className = "line-content";
+        content.append(...el.childNodes);
+        el.append(num, content);
+      } else if (el.tagName === "TR") {
+        // Keep native table layout, including shared columns and spanning cells.
+        const num = number(el);
+        const cells = [...el.children].filter(cell => /^(TD|TH)$/.test(cell.tagName));
+        for (const cell of cells) {
+          const content = document.createElement("div");
+          content.className = "line-content";
+          content.append(...cell.childNodes);
+          cell.append(content);
         }
-        if (!trs.length) wrap.append(row([el]));
+        if (cells.length) cells[0].prepend(num);
       } else {
+        // Prose inside a cell keeps the colour and number of its table row.
+        if (el.closest("td,th,caption")) continue;
         // Tight list items have inline content and may also contain nested block lists.
         const nodes = [...el.childNodes].filter(node =>
           node.nodeType === Node.TEXT_NODE || !/^(UL|OL|P|PRE|BLOCKQUOTE|TABLE|DIV|H[1-6])$/.test(node.tagName));

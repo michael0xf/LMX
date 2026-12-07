@@ -94,22 +94,14 @@ function startNavigation(root) {
 
   const textLines = () => {
     const lines = [];
-    for (const content of root.querySelectorAll(".line-content")) {
-      const nodes = [];
-      const parts = [];
-      const walker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT);
-      let node;
-      let length = 0;
-      while ((node = walker.nextNode())) {
-        if (node.parentElement.closest(".line-number")
-            || node.parentElement.closest(".line-content") !== content) continue;
-        // Spaces between coloured spans belong to the searchable source too.
-        if (!node.nodeValue.length) continue;
-        nodes.push({ node, start: length, end: length + node.nodeValue.length });
-        parts.push(node.nodeValue);
-        length += node.nodeValue.length;
-      }
-      if (!nodes.length) continue;
+    const boundaries = ".line-content,.line-number,br,hr,div,p,li,ul,ol,blockquote,pre,table,tr,td,th,caption,h1,h2,h3,h4,h5,h6";
+    let content = null;
+    let block = null;
+    let nodes = [];
+    let parts = [];
+    let length = 0;
+    const flush = () => {
+      if (!nodes.length) return;
       const text = parts.join("");
       const folded = normalize(text);
       let starts = null;
@@ -129,8 +121,37 @@ function startNavigation(root) {
           offset += character.length;
         }
       }
-      lines.push({ content, nodes, folded, starts, ends });
+      lines.push({ content, key: nodes[0].node, nodes, folded, starts, ends });
+      nodes = [];
+      parts = [];
+      length = 0;
+      content = null;
+      block = null;
+    };
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeType === Node.ELEMENT_NODE) {
+        // Empty blocks also separate text on their two sides.
+        if (node.matches(boundaries)) flush();
+        continue;
+      }
+      const owner = node.parentElement.closest(".line-content");
+      if (!owner || node.parentElement.closest(".line-number")) {
+        flush();
+        continue;
+      }
+      const scope = node.parentElement.closest(boundaries);
+      if (content !== owner || block !== scope) flush();
+      // Spaces between coloured spans belong to the searchable source too.
+      if (!node.nodeValue.length) continue;
+      content = owner;
+      block = scope;
+      nodes.push({ node, start: length, end: length + node.nodeValue.length });
+      parts.push(node.nodeValue);
+      length += node.nodeValue.length;
     }
+    flush();
     return lines;
   };
 
@@ -195,6 +216,7 @@ function startNavigation(root) {
     lastMatch = {
       query: normalize(query),
       content,
+      key: match.line.key,
       start: match.start,
       end: match.end
     };
@@ -250,7 +272,7 @@ function startNavigation(root) {
     for (const line of textLines()) {
       let start = 0;
       if (!afterLast) {
-        if (!lastMatch || line.content !== lastMatch.content) continue;
+        if (!lastMatch || line.key !== lastMatch.key) continue;
         afterLast = true;
         start = lastMatch.end;
       }
@@ -263,7 +285,7 @@ function startNavigation(root) {
     let previous = null;
 
     for (const match of matches(query)) {
-      if (lastMatch && match.line.content === lastMatch.content && match.start >= lastMatch.start) {
+      if (lastMatch && match.line.key === lastMatch.key && match.start >= lastMatch.start) {
         return previous || findLast(query);
       }
       previous = match;

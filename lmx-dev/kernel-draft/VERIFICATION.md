@@ -41,6 +41,7 @@
 | `2bc1817ed` | пункты журнала приёмки: `sizeof`, `c.sizeof`, `sys\alignof`, `sys\offsetof` распознаёт анализ по цели вызова, а не парсер по имени (`3449e7904`); проверки модели выхода в `executor_mail`, которую пишет только ядро, сняты по R1 (`2bc1817ed`); копия внешней подготовки — в очереди (`HANDOFF.md#external-copy`) | PASS 14/14 (цель `linux`, `lp64`) | 526 | 1: намеренный `-Wint-to-pointer-cast` в `PhysicalCheck` |
 | `c1637eca7` (голова `60b0df1a1`) | А2: пять `@c.` в методах ядра (`process_deadline` arm и disarm, `running_work` launch, join и prepare) убраны за обёртки `Platform`; `@c.` остались только в шести строках `platform.lm2` | PASS 14/14 (цель `linux`, `lp64`); `measure_c.py`: 395 606 строк, 23 151 209 байт C; `lm_find`, `lm_bound`, `get_` — 0; 251 поиск TYPE по имени, все при старте | 532 | 1: намеренный `-Wint-to-pointer-cast` в `PhysicalCheck` |
 | `dfd7cee8f` (голова `e608c4629`) | этап 0: ворота форм `lmx-dev/gate/`; `Platform` получил чтение каталога (`path\open_directory`, `directory\close`, `directory_to_ref_char\next_name`) и отчёт строки; затравка выдаёт runtime обратного вызова для объявленного TYPE | PASS 14/14 (цель `linux`, `lp64`); тесты ворот `tests.test_gate` на WSL на `1673b853f` — 6 из 6 | 536 | 1: намеренный `-Wint-to-pointer-cast` в `PhysicalCheck` |
+| `ebe182531` (с `1673b853f`) | затравка: `(` и `[` относятся к элементу перед ними, только когда касаются его; через пробел — своя группа (грамматика: «`[]Model: arr [Model Model]` — The first body's two fields are the name `arr` and a square group»); C черновика и ворот побайтно тот же на обеих целях | PASS 14/14 (цель `linux`, `lp64`); полный набор затравки на WSL на `a0224843c` — 332 из 332 | 489 | 1: намеренный `-Wint-to-pointer-cast` в `PhysicalCheck` |
 
 Отчёты в клоне WSL: `build2/kernel-draft/verification-20261206-234420-e5408d704333/` (FAIL),
 `build2/kernel-draft/verification-20261207-004708-864059e0cef9/` (PASS),
@@ -64,7 +65,8 @@
 `build2/kernel-draft/verification-20261207-192413-06182e5bc0be/` (PASS, цикл исполнителя),
 `build2/kernel-draft/verification-20261207-195344-559224e1c889/` (PASS, пункты журнала приёмки),
 `build2/kernel-draft/verification-20261207-201606-56936227faff/` (PASS, А2),
-`build2/kernel-draft/verification-20261207-210224-af2326a51e00/` (PASS, ворота форм). Время 2358 и 1855 с
+`build2/kernel-draft/verification-20261207-210224-af2326a51e00/` (PASS, ворота форм),
+`build2/kernel-draft/verification-20261207-211347-94f0945e8550/` (PASS, группы через пробел). Время 2358 и 1855 с
 получено при параллельной нагрузке на машину. Во всех прогонах PASS входы
 до и после совпали, `stale=false`.
 

@@ -367,11 +367,12 @@ class GraphEmitter:
         self.line('lm_names_init(e);')
         self.line(f'e->root = lm_structure(e, e->structure_type, NULL, {len(self.backend.top_statements)});')
         for scope in self.program.scopes:
-            parent = self.backend.scope_ref(scope.parent) if scope.parent else 'e->root'
+            parent = self.backend.scope_walk(scope.parent) if scope.parent else 'e->root'
             index = scope.index if scope.parent else self.backend.root_indices[id(scope)]
             target = f'{parent}->storage[{index}]'
             self.line(f'{target} = lm_structure(e, e->structure_type, {parent}, {len(scope.node.children)});')
             self.name(target, scope.name)
+        self.line('lm_owners_init(e);')
         self.line('lm_prepare_requirements(e);')
         for scope in self.program.scopes:
             parent = self.backend.scope_ref(scope.parent) if scope.parent else 'e->root'

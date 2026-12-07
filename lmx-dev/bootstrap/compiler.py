@@ -126,6 +126,7 @@ class Backend:
         # TYPE descriptions and canonical strings of the closure: construction -> C static, filled once at the start.
         self.static_types: dict[str, str] = {}
         self.static_names: dict[str, str] = {}
+        self.owner_names: dict[int, tuple[Scope, str]] = {}
         for method in program.methods:
             result = self.method_result(method)
             if result.kind == "c" and result.name in program.c_layouts:
@@ -309,6 +310,22 @@ class Backend:
         return "\n".join(lines)
 
     def scope_ref(self, scope: Scope) -> str:
+        """The C static holding the owner Structure of `scope`, filled once the graph's Structures are made."""
+        entry = self.owner_names.get(id(scope))
+        if entry is None:
+            entry = self.owner_names[id(scope)] = (scope, f"lm_o_{len(self.owner_names)}")
+        return entry[1]
+
+    def owners(self) -> str:
+        """The statics of the owner Structures and their one filling."""
+        lines = [f"static Lmx *{name};" for _, name in self.owner_names.values()]
+        lines += ["static void lm_owners_init(LmContext *e) {", "    (void)e;"]
+        lines += [f"    {name} = {self.scope_walk(scope)};" for scope, name in self.owner_names.values()]
+        lines.append("}")
+        return "\n".join(lines)
+
+    def scope_walk(self, scope: Scope) -> str:
+        """The path from the root to the owner Structure of `scope`: for the construction of the graph."""
         chain = []
         current = scope
         while current.parent is not None:
@@ -823,6 +840,7 @@ class Backend:
             generated.append("#include " + (header if header.startswith("<") else quote(header)))
         generated.append(self.c_declarations())
         generated.extend(self.layout_checks())
+        owners_at = len(generated)
         generated.append(self.frames())
         statics_at = len(generated)
         generated.append(self.requirement_graph())
@@ -871,6 +889,7 @@ class Backend:
         generated.append("\n".join(emitter.lines))
         # every section has registered the statics it reads; their declarations and filling stand before the first of them
         generated.insert(statics_at, self.statics())
+        generated.insert(owners_at, self.owners())
         return "\n\n".join(generated) + "\n"
 
     def empty_call(self, method: Scope) -> str:

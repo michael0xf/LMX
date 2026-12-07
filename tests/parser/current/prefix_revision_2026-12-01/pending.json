@@ -1858,7 +1858,8 @@
       "build_execution": "NOT_RUN",
       "runtime_execution": "NOT_RUN",
       "intent": "A signature-typed reference admits the selected callable and passes named actuals by name; its declared formal order does not replace Backend DATA order.",
-      "expected_property": "With the written named actuals the selected encode CODE computes 7 * 10 + 2."
+      "expected_property": "With the written named actuals the selected encode CODE computes 7 * 10 + 2.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed. The semicolon on line 14 delimits anonymous Structures: two anonymous Structures (lead's decision 1; §2.3 line 332, graph rule line 1441)."
     },
     {
       "source": "tests/parser/current/t233_f07_glued_both_sides.lmx",

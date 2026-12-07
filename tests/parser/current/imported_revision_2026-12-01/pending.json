@@ -105,7 +105,8 @@
       "ordinary_call": null,
       "dependencies": "Written predef/include, native ABI/table receivers and source fixtures remain integration requirements; these source checks are not a claim those dependencies are implemented in this documentation snapshot.",
       "preserved_failure_conditions": [],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed."
     },
     {
       "original": "tests/parser/imported/01-old-worked/tests/t1.lmx",
@@ -148,7 +149,8 @@
         "attempt < 2",
         "i = 2 && j = 2"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed."
     },
     {
       "original": "tests/parser/imported/01-old-worked/tests/tail_multilevel_cutters.lmx",
@@ -1367,7 +1369,8 @@
         "G 2.4 l.360 (levels by indentation)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (accept). Former P0 (run 20261207-151409-5ec14e00a24d) printed its index or C-field heads as frames: known divergence of the second check."
     },
     {
       "case": "01-old-worked__tests__trans_c_surface_compact.lmx",
@@ -1428,7 +1431,8 @@
         "G 2.4 l.360 (levels by indentation)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (accept). Former P0 (run 20261207-151433-2dcbac5c2a62) printed its index or C-field heads as frames: known divergence of the second check. A suffixed item prints as its atoms, as r: T[5] does (prefix_type_and_index_roles)."
     },
     {
       "case": "01-old-worked__tests__trans_index_semantic_nested.lmx",
@@ -1445,7 +1449,8 @@
         "G 2.4 l.360 (levels by indentation)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (accept). Former P0 (run 20261207-151438-b75be590b3d8) printed frame head=result for the left name: known divergence of the second check. A suffixed item prints as its atoms, as r: T[5] does (prefix_type_and_index_roles)."
     },
     {
       "case": "01-old-worked__tests__trans_l2_table_module_c_surface_prefix_collision.lmx",
@@ -1510,7 +1515,8 @@
         "G 2.4 l.360 (levels by indentation)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (accept). Former P0 (run 20261207-151505-2638d7053ae7) printed frame head=arena_count,document,dump,foreign_thread,mutable_root,root,structure,trailer for the left name: known divergence of the second check."
     },
     {
       "case": "01-old-worked__tests__trans_parser_thread_registry_isolation.lmx",
@@ -1528,7 +1534,8 @@
         "G 2.4 l.360 (levels by indentation)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (accept). Former P0 (run 20261207-151511-99d60f2b298a) printed frame head=arenaA,arenaB,documentA,documentB,dumpB,kindName,registryA,registryB,reusable,reusableDocument,status,threadA,threadB for the left name: known divergence of the second check."
     },
     {
       "case": "01-old-worked__tests__trans_value_field_dot.lmx",
@@ -1543,7 +1550,8 @@
         "G 2.4 l.360 (levels by indentation)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (accept). Former P0 (run 20261207-151517-eea5b1baf836) printed its index or C-field heads as frames: known divergence of the second check."
     },
     {
       "case": "02-lingvamyxa__l1src__make.lmx",
@@ -1561,7 +1569,8 @@
         "G 2.4 l.360 (levels by indentation)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (accept). Former P0 (run 20261207-151532-e38911eddd55) printed frame head=ar,cc,cmake,count,index,length,output,ranlib,source,status,thread_provider,used,value for the left name: known divergence of the second check. A suffixed item prints as its atoms, as r: T[5] does (prefix_type_and_index_roles)."
     },
     {
       "case": "02-lingvamyxa__tests__l1__expr_arg_segments.lmx",
@@ -1578,7 +1587,8 @@
         "G 2.4 l.360 (levels by indentation)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (accept). Former P0 (run 20261207-151539-efccd21c7ee3) printed frame head=result for the left name: known divergence of the second check. A suffixed item prints as its atoms, as r: T[5] does (prefix_type_and_index_roles)."
     },
     {
       "case": "02-lingvamyxa__tests__l1__expr_binop_unary_arg.lmx",
@@ -1613,7 +1623,8 @@
         "G 2.4 l.360 (levels by indentation)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (accept). Former P0 (run 20261207-151551-180fc38edd8f) printed its index or C-field heads as frames: known divergence of the second check. A plain path item prints as a frame head with an empty body (blank_01_factory, line 35: product\\read)."
     },
     {
       "case": "02-lingvamyxa__tests__l1__expr_cast.lmx",
@@ -1666,7 +1677,8 @@
         "G 2.4 l.360 (levels by indentation)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (accept). Former P0 (run 20261207-151609-74e80392a86e) printed frame head=p for the left name: known divergence of the second check."
     },
     {
       "case": "02-lingvamyxa__tests__l1__expr_deref_assign.lmx",
@@ -1683,7 +1695,8 @@
         "G 2.4 l.360 (levels by indentation)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (accept). Former P0 (run 20261207-151617-75b1f6bf9c90) printed frame head=p,pp for the left name: known divergence of the second check. A backslash-prefix item has no record in the set; its print is to be confirmed."
     },
     {
       "case": "02-lingvamyxa__tests__l1__expr_deref_call.lmx",
@@ -1700,7 +1713,8 @@
         "G 2.4 l.360 (levels by indentation)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (accept). Former P0 (run 20261207-151623-d86d3ab21566) printed frame head=gp,hits for the left name: known divergence of the second check."
     },
     {
       "case": "02-lingvamyxa__tests__l1__expr_deref_mix.lmx",
@@ -1718,7 +1732,8 @@
         "G EBNF atom_or_value l.1142-1158 (symbolic_head); path_step l.1357-1362 (attached form only)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "H26 flags, lead's item 3, reversing 'undecided': accepted. The spaced backslash on lines 32, 34 and 36 is a symbolic_head atom each (`\\ @ \\ p` is four fields). Meaning belongs to stage 3. Former P0 passed (run 20261207-151311-add80e3d9359): no divergence. Verdict only; no exact tree."
+      "note": "H26 flags, lead's item 3, reversing 'undecided': accepted. The spaced backslash on lines 32, 34 and 36 is a symbolic_head atom each (`\\ @ \\ p` is four fields). Meaning belongs to stage 3. Former P0 passed (run 20261207-151311-add80e3d9359): no divergence. Verdict only; no exact tree.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (accept). Former P0 (run 20261207-151311-add80e3d9359) printed frame head=gp,hits,p for the left name: known divergence of the second check."
     },
     {
       "case": "02-lingvamyxa__tests__l1__expr_deref_read.lmx",
@@ -1734,7 +1749,8 @@
         "G 2.4 l.360 (levels by indentation)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (accept). Former P0 (run 20261207-151630-6ec543d5e2f3) printed frame head=p,pp for the left name: known divergence of the second check."
     },
     {
       "case": "02-lingvamyxa__tests__l1__expr_field_arg.lmx",
@@ -1752,7 +1768,8 @@
         "G 2.4 l.360 (levels by indentation)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (accept). Former P0 (run 20261207-151636-e65ec8c5a1f4) printed frame head=p for the left name: known divergence of the second check. A plain path item prints as a frame head with an empty body (blank_01_factory, line 35: product\\read)."
     },
     {
       "case": "02-lingvamyxa__tests__l1__expr_inc_arg.lmx",
@@ -1769,7 +1786,8 @@
         "G 2.4 l.360 (levels by indentation)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (accept). Former P0 (run 20261207-151642-05ad8f3ccd8d) printed frame head=i,r for the left name: known divergence of the second check."
     },
     {
       "case": "02-lingvamyxa__tests__l1__expr_index_arg.lmx",
@@ -1786,7 +1804,8 @@
         "G 2.4 l.360 (levels by indentation)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (accept). Former P0 (run 20261207-151648-705f5b600311) printed its index or C-field heads as frames: known divergence of the second check. A suffixed item prints as its atoms, as r: T[5] does (prefix_type_and_index_roles)."
     },
     {
       "case": "02-lingvamyxa__tests__l1__expr_index_call.lmx",
@@ -1803,7 +1822,8 @@
         "G 2.4 l.360 (levels by indentation)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (accept). Former P0 (run 20261207-151655-cfb5d2ffd3a9) printed frame head=hits for the left name: known divergence of the second check. A suffixed item prints as its atoms, as r: T[5] does (prefix_type_and_index_roles)."
     },
     {
       "case": "02-lingvamyxa__tests__l1__expr_index_deref.lmx",
@@ -1820,7 +1840,8 @@
         "G 2.4 l.360 (levels by indentation)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (accept). Former P0 (run 20261207-151701-f5e6f772a6cc) printed frame head=p for the left name: known divergence of the second check. A suffixed item prints as its atoms, as r: T[5] does (prefix_type_and_index_roles)."
     },
     {
       "case": "02-lingvamyxa__tests__l1__expr_index_inc.lmx",
@@ -1837,7 +1858,8 @@
         "G 2.4 l.360 (levels by indentation)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (accept). Former P0 (run 20261207-151707-8d322d42c1a6) printed its index or C-field heads as frames: known divergence of the second check. A suffixed item prints as its atoms, as r: T[5] does (prefix_type_and_index_roles)."
     },
     {
       "case": "02-lingvamyxa__tests__l1__expr_mix_anchor.lmx",
@@ -1855,7 +1877,8 @@
         "G 2.4 l.360 (levels by indentation)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (accept). Former P0 (run 20261207-151714-ba56fbb0152a) printed frame head=i for the left name: known divergence of the second check."
     },
     {
       "case": "02-lingvamyxa__tests__l1__expr_nested_call.lmx",
@@ -1872,7 +1895,8 @@
         "G 2.4 l.360 (levels by indentation)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (accept). Former P0 (run 20261207-151720-1c00eba20953) printed frame head=hits for the left name: known divergence of the second check."
     },
     {
       "case": "02-lingvamyxa__tests__l1__expr_parens.lmx",
@@ -1910,7 +1934,7 @@
         "G 6.1 l.929-931 (path steps)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "H26 flags, lead's item 2: refused at 91:5, no code assigned. Recorded in expectations.json (index 557) with diagnostic 'no code assigned@91:5'. Former P0 refused it at 17@91:5 (run 20261207-151326-bc73623821cf): the position agrees, the code differs, and the set has no code for this dedent. The earlier 'accept' (H26 decision 6) is withdrawn.",
+      "note": "H26 flags, lead's item 2 (7 Dec): refused at 91:5 with code 17 (P0 diagnostic table: selfbuild/src/l2src/p0_parser.lm2:1163 and :3160). Recorded in expectations.json (index 557). Former P0 run 20261207-151326-bc73623821cf printed 17@91:5 (agrees). The earlier 'accept' (H26 decision 6) is withdrawn. H27: its two := lines (10 and 26) change tree only; this refusal does not depend on them.",
       "recorded_in": "tests/parser/current/expectations.json (index 557)"
     },
     {
@@ -1948,7 +1972,8 @@
         "G 2.4 l.360 (levels by indentation)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (accept). Former P0 (run 20261207-151738-adca32d4e1f0) printed frame head=i for the left name: known divergence of the second check."
     },
     {
       "case": "02-lingvamyxa__tests__l1__expr_str_triple_double.lmx",
@@ -1967,7 +1992,8 @@
         "G 2.4 l.360 (levels by indentation)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (accept). Former P0 (run 20261207-151751-4d2219211edb) printed frame head=i for the left name: known divergence of the second check."
     },
     {
       "case": "02-lingvamyxa__tests__l1__expr_str_triple_single.lmx",
@@ -1986,7 +2012,8 @@
         "G 2.4 l.360 (levels by indentation)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (accept). Former P0 (run 20261207-151757-82b3dfb2e720) printed frame head=i for the left name: known divergence of the second check."
     },
     {
       "case": "02-lingvamyxa__tests__l1__expr_strict_slash.lmx",
@@ -2004,7 +2031,8 @@
         "G 2.4 l.360 (levels by indentation)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (accept). Former P0 (run 20261207-151804-55878df7efd1) printed frame head=p,pi,pp,pv for the left name: known divergence of the second check. A backslash-prefix item has no record in the set; its print is to be confirmed. A plain path item prints as a frame head with an empty body (blank_01_factory, line 35: product\\read)."
     },
     {
       "case": "02-lingvamyxa__tests__l1__integer_add.lmx",
@@ -2019,7 +2047,8 @@
         "G 2.4 l.360 (levels by indentation)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (accept). Former P0 (run 20261207-151811-16d7c9fe7938) printed frame head=value for the left name: known divergence of the second check."
     },
     {
       "case": "02-lingvamyxa__tests__l1__invalid_deref_target.lmx",
@@ -2034,7 +2063,7 @@
         "G EBNF atom_or_value l.1142-1158 (symbolic_head); path_step l.1357-1362 (attached form only)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "H26 flags, lead's item 3, reversing decision 7: accepted. `\\: 1` is a Frame with the symbolic head `\\` (Head ::= SymbolicHead, EBNF l.1467). The refusal, if any, belongs to stage 3: the operator table decides prefix `\\` and `@` (G 3.2 l.637-653: spaces around operator symbols may be omitted), and 'invalid deref target' is a semantic refusal. Former P0 passed (run 20261207-151319-f6ba53de93d3): no divergence. Verdict only; no exact tree."
+      "note": "H26 flags, lead's item 3, reversing decision 7: accepted. `\\: 1` is a Frame with the symbolic head `\\` (Head ::= SymbolicHead, EBNF l.1467). The refusal, if any, belongs to stage 3: the operator table decides prefix `\\` and `@` (G 3.2 l.637-653: spaces around operator symbols may be omitted), and 'invalid deref target' is a semantic refusal. Former P0 passed (run 20261207-151319-f6ba53de93d3) but printed `end: external` as a tail-cutter trailer: a known divergence (section 2.6.2, line 472). Exact tree recorded by hand in expectations.json (7 Dec, flags true)."
     },
     {
       "case": "02-lingvamyxa__tests__l1__quote_run.lmx",
@@ -2066,7 +2095,8 @@
         "G 2.4 l.360 (levels by indentation)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places.",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (accept). Former P0 (run 20261207-151823-52260007f056) printed frame head=v for the left name: known divergence of the second check."
     }
   ]
 }

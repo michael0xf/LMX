@@ -96,7 +96,8 @@
       "coverage_note": "Written DATA/parent and CODE structure replaces the removed executable wrapper. Prefix type syntax replaces old postfix/internal declaration spellings; no old fn-aware lowering or trailer receipt is reused. This is a P0 input, not a standalone executable or a claimed semantic success.",
       "historical_expectation_sha256": "65f92fde72e65b404c61c655aa8686359e0f47f9aacf5bddf8b27e1958c0828c",
       "removed_historical_source": "tests/parser/history/call_data_revision_2026-11-30/else_then_bare_return.lmx",
-      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed."
     },
     {
       "original_source": "tests/parser/current/empty_parenthesized_trailer.lmx",

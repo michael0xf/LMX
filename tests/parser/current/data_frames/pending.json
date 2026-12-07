@@ -52,7 +52,8 @@
       "structural_checks": [],
       "parser_execution": "NOT_RUN",
       "build_execution": "NOT_RUN",
-      "runtime_execution": "NOT_RUN"
+      "runtime_execution": "NOT_RUN",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed."
     },
     {
       "id": "002_multiple_depths",
@@ -78,7 +79,8 @@
       "structural_checks": [],
       "parser_execution": "NOT_RUN",
       "build_execution": "NOT_RUN",
-      "runtime_execution": "NOT_RUN"
+      "runtime_execution": "NOT_RUN",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed."
     },
     {
       "id": "003_sibling_branches",
@@ -104,7 +106,8 @@
       "structural_checks": [],
       "parser_execution": "NOT_RUN",
       "build_execution": "NOT_RUN",
-      "runtime_execution": "NOT_RUN"
+      "runtime_execution": "NOT_RUN",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed."
     },
     {
       "id": "004_recursive_own_data",
@@ -130,7 +133,8 @@
       "structural_checks": [],
       "parser_execution": "NOT_RUN",
       "build_execution": "NOT_RUN",
-      "runtime_execution": "NOT_RUN"
+      "runtime_execution": "NOT_RUN",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed."
     },
     {
       "id": "005_independent_activations",
@@ -160,7 +164,8 @@
       "structural_checks": [],
       "parser_execution": "NOT_RUN",
       "build_execution": "NOT_RUN",
-      "runtime_execution": "NOT_RUN"
+      "runtime_execution": "NOT_RUN",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed."
     },
     {
       "id": "006_inactive_intermediate",
@@ -192,7 +197,8 @@
       ],
       "parser_execution": "NOT_RUN",
       "build_execution": "NOT_RUN",
-      "runtime_execution": "NOT_RUN"
+      "runtime_execution": "NOT_RUN",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed. A plain path item prints as a frame head with an empty body (blank_01_factory, line 35: product\\read)."
     },
     {
       "id": "007_code_local_isolation",
@@ -229,7 +235,8 @@
       "structural_checks": [],
       "parser_execution": "NOT_RUN",
       "build_execution": "NOT_RUN",
-      "runtime_execution": "NOT_RUN"
+      "runtime_execution": "NOT_RUN",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed. A plain path item prints as a frame head with an empty body (blank_01_factory, line 35: product\\read)."
     },
     {
       "id": "008_raw_graph_modifiers",
@@ -262,7 +269,8 @@
       ],
       "parser_execution": "NOT_RUN",
       "build_execution": "NOT_RUN",
-      "runtime_execution": "NOT_RUN"
+      "runtime_execution": "NOT_RUN",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed. A plain path item prints as a frame head with an empty body (blank_01_factory, line 35: product\\read)."
     },
     {
       "id": "009_primitive_graph_records",
@@ -313,7 +321,8 @@
       ],
       "parser_execution": "NOT_RUN",
       "build_execution": "NOT_RUN",
-      "runtime_execution": "NOT_RUN"
+      "runtime_execution": "NOT_RUN",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed."
     },
     {
       "id": "011_repeated_argument_binding",
@@ -356,7 +365,8 @@
       ],
       "parser_execution": "NOT_RUN",
       "build_execution": "NOT_RUN",
-      "runtime_execution": "NOT_RUN"
+      "runtime_execution": "NOT_RUN",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed."
     },
     {
       "id": "012_code_local_and_raw_record",
@@ -385,7 +395,8 @@
       ],
       "parser_execution": "NOT_RUN",
       "build_execution": "NOT_RUN",
-      "runtime_execution": "NOT_RUN"
+      "runtime_execution": "NOT_RUN",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed."
     }
   ],
   "kind": "pending_production_parser_inputs",

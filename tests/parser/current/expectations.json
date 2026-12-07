@@ -789,7 +789,7 @@
   },
   {
     "path": "tests/parser/current/blank_01_factory.lmx",
-    "authority": "TZ 2026-11-20 blank line closes the whole block (section 6: three root declarations)",
+    "authority": "TZ 2026-11-20 blank line closes the whole block (section 6: three root declarations) H27 (lead, 7 Dec): the tree is the one §2.3 gives (line 351) with §6.2 (lines 960-968): the name before := is one item and := is one operator token, so the three fields replace the former tree. Known divergence of the former P0 (second check): it printed frame head=\"node\\payload\" body=structure fields=1 (twice, with the 10 and 20 as body) for the name (the historical output of this record).",
     "exit": 0,
     "stdout_file": "tests/parser/current/blank_01_factory.tree"
   },
@@ -1006,8 +1006,8 @@
   {
     "path": "tests/parser/current/double_colon_assign_kept.lmx",
     "exit": 0,
-    "authority": "Ledger R143, the book #prepared-operands: `::` is one atom token of an expression, never a Frame; `Name :: A B` has two right occurrences, `Name :: (A B)` one unnamed Structure (the count of fields).",
-    "stdout_exact": "structure fields=4\n  atom \"Name\"\n  atom \"::\"\n  atom \"A\"\n  frame head=\"a\" body=structure fields=1\n    atom \"5\"\n"
+    "authority": "Ledger R143, the book #prepared-operands: `::` is one atom token of an expression, never a Frame; `Name :: A B` has two right occurrences, `Name :: (A B)` one unnamed Structure (the count of fields). H27 (lead, 7 Dec): the tree is the one §2.3 gives (line 351) with §6.2 (lines 960-968): the name before := is one item and := is one operator token, so the three fields replace the former tree. Known divergence of the former P0 (second check): it printed frame head=\"a\" with no mark for the name (the historical output of this record).",
+    "stdout_exact": "structure fields=6\n  atom \"Name\"\n  atom \"::\"\n  atom \"A\"\n  atom \"a\"\n  atom \":=\"\n  atom \"5\"\n"
   },
   {
     "path": "tests/parser/current/value_return_second_is_item.lmx",
@@ -1580,8 +1580,8 @@
     "path": "tests/parser/current/t237_a03_flags_assign.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "Step 23.7a: the operator `:=` is a Frame of its left side with the assignment flag (ASSIGN), no colon; its body is on the head's line (INLINE)",
-    "stdout_exact": "structure fields=1 ##\n  frame head=\"x\" body=structure fields=1 ## {INLINE ASSIGN}\n    atom \"5\" ##\n"
+    "authority": "Step 23.7a: the operator `:=` is a Frame of its left side with the assignment flag (ASSIGN), no colon; its body is on the head's line (INLINE) H27 (lead, 7 Dec): the tree is the one §2.3 gives (line 351) with §6.2 (lines 960-968): the name before := is one item and := is one operator token, so the three fields replace the former tree. Known divergence of the former P0 (second check): it printed frame head=\"x\" {INLINE ASSIGN} for the name (the historical output of this record).",
+    "stdout_exact": "structure fields=3 ##\n  atom \"x\" ##\n  atom \":=\" ##\n  atom \"5\" ##\n"
   },
   {
     "path": "tests/parser/current/t237_a07_flags_square_group.lmx",
@@ -1802,10 +1802,10 @@
   },
   {
     "path": "tests/parser/current/prefix_type_and_index_roles.lmx",
-    "authority": "v3 §29.9: sized TYPE, physical index, indexed field occurrence, call head and assignment have distinct P0 roles",
+    "authority": "v3 §29.9: sized TYPE, physical index, indexed field occurrence, call head and assignment have distinct P0 roles H27 (lead, 7 Dec): the tree is the one §2.3 gives (line 351) with §6.2 (lines 960-968): the name before := is one item and := is one operator token, so the three fields replace the former tree. Known divergence of the former P0 (second check): it printed frame head=\"T[5]\" {INLINE ASSIGN} for the name (the historical output of this record).",
     "exit": 0,
     "flags": true,
-    "stdout_exact": "structure fields=5 ##\n  frame head=\"[5]T\" body=structure fields=1 ## {COLON INLINE}\n    atom \"items\" ##\n  frame head=\"r\" body=structure fields=4 ## {COLON INLINE}\n    atom \"T\" ##\n    atom \"[\" ##\n    atom \"5\" ##\n    atom \"]\" ##\n  frame head=\"r\" body=structure fields=6 ## {COLON INLINE}\n    atom \"S\" ##\n    atom \"\\\" ##\n    atom \"[\" ##\n    atom \"5\" ##\n    atom \"]\" ##\n    atom \"name\" ##\n  frame head=\"T[5]\" body=structure fields=1 ## {COLON INLINE}\n    atom \"args\" ##\n  frame head=\"T[5]\" body=structure fields=1 ## {INLINE ASSIGN}\n    atom \"value\" ##\n"
+    "stdout_exact": "structure fields=10 ##\n  frame head=\"[5]T\" body=structure fields=1 ## {COLON INLINE}\n    atom \"items\" ##\n  frame head=\"r\" body=structure fields=4 ## {COLON INLINE}\n    atom \"T\" ##\n    atom \"[\" ##\n    atom \"5\" ##\n    atom \"]\" ##\n  frame head=\"r\" body=structure fields=6 ## {COLON INLINE}\n    atom \"S\" ##\n    atom \"\\\" ##\n    atom \"[\" ##\n    atom \"5\" ##\n    atom \"]\" ##\n    atom \"name\" ##\n  frame head=\"T[5]\" body=structure fields=1 ## {COLON INLINE}\n    atom \"args\" ##\n  atom \"T\" ##\n  atom \"[\" ##\n  atom \"5\" ##\n  atom \"]\" ##\n  atom \":=\" ##\n  atom \"value\" ##\n"
   },
   {
     "path": "tests/parser/current/semicolon_anonymous_segments.lmx",
@@ -2524,50 +2524,50 @@
     "path": "tests/parser/current/assign_kept_frame_spaced.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "`:=` at the start of a field (coder, 2026-11-28; DESIGN-ASSIGN-1 D2): the form is outside the condition (the ASSIGN Frame with a non-empty head, the separators of a slice, the token `::`, the head of a colon Frame) and keeps the tree of the accepted P0 before the slice (coder-depth02), reviewed against the input",
-    "stdout_exact": "structure fields=1 ##\n  frame head=\"a\" body=structure fields=1 ## {INLINE ASSIGN}\n    atom \"b\" ##\n"
+    "authority": "`:=` at the start of a field (coder, 2026-11-28; DESIGN-ASSIGN-1 D2): the form is outside the condition (the ASSIGN Frame with a non-empty head, the separators of a slice, the token `::`, the head of a colon Frame) and keeps the tree of the accepted P0 before the slice (coder-depth02), reviewed against the input H27 (lead, 7 Dec): the tree is the one §2.3 gives (line 351) with §6.2 (lines 960-968): the name before := is one item and := is one operator token, so the three fields replace the former tree. Known divergence of the former P0 (second check): it printed frame head=\"a\" {INLINE ASSIGN} for the name (the historical output of this record).",
+    "stdout_exact": "structure fields=3 ##\n  atom \"a\" ##\n  atom \":=\" ##\n  atom \"b\" ##\n"
   },
   {
     "path": "tests/parser/current/assign_kept_frame_glued.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "`:=` at the start of a field (coder, 2026-11-28; DESIGN-ASSIGN-1 D2): the form is outside the condition (the ASSIGN Frame with a non-empty head, the separators of a slice, the token `::`, the head of a colon Frame) and keeps the tree of the accepted P0 before the slice (coder-depth02), reviewed against the input",
-    "stdout_exact": "structure fields=1 ##\n  frame head=\"a\" body=structure fields=1 ## {INLINE ASSIGN}\n    atom \"b\" ##\n"
+    "authority": "`:=` at the start of a field (coder, 2026-11-28; DESIGN-ASSIGN-1 D2): the form is outside the condition (the ASSIGN Frame with a non-empty head, the separators of a slice, the token `::`, the head of a colon Frame) and keeps the tree of the accepted P0 before the slice (coder-depth02), reviewed against the input H27 (lead, 7 Dec): the tree is the one §2.3 gives (line 351) with §6.2 (lines 960-968): the name before := is one item and := is one operator token, so the three fields replace the former tree. Known divergence of the former P0 (second check): it printed frame head=\"a\" {INLINE ASSIGN} for the name (the historical output of this record).",
+    "stdout_exact": "structure fields=3 ##\n  atom \"a\" ##\n  atom \":=\" ##\n  atom \"b\" ##\n"
   },
   {
     "path": "tests/parser/current/assign_kept_in_call.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "`:=` at the start of a field (coder, 2026-11-28; DESIGN-ASSIGN-1 D2): the form is outside the condition (the ASSIGN Frame with a non-empty head, the separators of a slice, the token `::`, the head of a colon Frame) and keeps the tree of the accepted P0 before the slice (coder-depth02), reviewed against the input",
-    "stdout_exact": "structure fields=1 ##\n  frame head=\"f\" body=structure fields=1 ## {COMPACT}\n    frame head=\"x\" body=structure fields=1 ## {INLINE ASSIGN}\n      atom \"y\" ##\n"
+    "authority": "`:=` at the start of a field (coder, 2026-11-28; DESIGN-ASSIGN-1 D2): the form is outside the condition (the ASSIGN Frame with a non-empty head, the separators of a slice, the token `::`, the head of a colon Frame) and keeps the tree of the accepted P0 before the slice (coder-depth02), reviewed against the input H27 (lead, 7 Dec): the tree is the one §2.3 gives (line 351) with §6.2 (lines 960-968): the name before := is one item and := is one operator token, so the three fields replace the former tree. Known divergence of the former P0 (second check): it printed frame head=\"x\" {INLINE ASSIGN} inside f for the name (the historical output of this record).",
+    "stdout_exact": "structure fields=1 ##\n  frame head=\"f\" body=structure fields=3 ## {COMPACT}\n    atom \"x\" ##\n    atom \":=\" ##\n    atom \"y\" ##\n"
   },
   {
     "path": "tests/parser/current/assign_kept_in_group.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "`:=` at the start of a field (coder, 2026-11-28; DESIGN-ASSIGN-1 D2): the form is outside the condition (the ASSIGN Frame with a non-empty head, the separators of a slice, the token `::`, the head of a colon Frame) and keeps the tree of the accepted P0 before the slice (coder-depth02), reviewed against the input",
-    "stdout_exact": "structure fields=1 ##\n  structure fields=1 ##\n    frame head=\"a\" body=structure fields=1 ## {INLINE ASSIGN}\n      atom \"b\" ##\n"
+    "authority": "`:=` at the start of a field (coder, 2026-11-28; DESIGN-ASSIGN-1 D2): the form is outside the condition (the ASSIGN Frame with a non-empty head, the separators of a slice, the token `::`, the head of a colon Frame) and keeps the tree of the accepted P0 before the slice (coder-depth02), reviewed against the input H27 (lead, 7 Dec): the tree is the one §2.3 gives (line 351) with §6.2 (lines 960-968): the name before := is one item and := is one operator token, so the three fields replace the former tree. Known divergence of the former P0 (second check): it printed frame head=\"a\" {INLINE ASSIGN} for the name (the historical output of this record).",
+    "stdout_exact": "structure fields=1 ##\n  structure fields=3 ##\n    atom \"a\" ##\n    atom \":=\" ##\n    atom \"b\" ##\n"
   },
   {
     "path": "tests/parser/current/assign_kept_in_index.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "`:=` at the start of a field (coder, 2026-11-28; DESIGN-ASSIGN-1 D2): the form is outside the condition (the ASSIGN Frame with a non-empty head, the separators of a slice, the token `::`, the head of a colon Frame) and keeps the tree of the accepted P0 before the slice (coder-depth02), reviewed against the input",
-    "stdout_exact": "structure fields=4 ##\n  atom \"x\" ##\n  atom \"[\" ##\n  structure fields=1 ##\n    frame head=\"a\" body=structure fields=1 ## {INLINE ASSIGN}\n      atom \"b\" ##\n  atom \"]\" ##\n"
+    "authority": "`:=` at the start of a field (coder, 2026-11-28; DESIGN-ASSIGN-1 D2): the form is outside the condition (the ASSIGN Frame with a non-empty head, the separators of a slice, the token `::`, the head of a colon Frame) and keeps the tree of the accepted P0 before the slice (coder-depth02), reviewed against the input H27 (lead, 7 Dec): the tree is the one §2.3 gives (line 351) with §6.2 (lines 960-968): the name before := is one item and := is one operator token, so the three fields replace the former tree. Known divergence of the former P0 (second check): it printed frame head=\"a\" {INLINE ASSIGN} for the name (the historical output of this record).",
+    "stdout_exact": "structure fields=4 ##\n  atom \"x\" ##\n  atom \"[\" ##\n  structure fields=3 ##\n    atom \"a\" ##\n    atom \":=\" ##\n    atom \"b\" ##\n  atom \"]\" ##\n"
   },
   {
     "path": "tests/parser/current/assign_kept_two_names.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "`:=` at the start of a field (coder, 2026-11-28; DESIGN-ASSIGN-1 D2): the form is outside the condition (the ASSIGN Frame with a non-empty head, the separators of a slice, the token `::`, the head of a colon Frame) and keeps the tree of the accepted P0 before the slice (coder-depth02), reviewed against the input",
-    "stdout_exact": "structure fields=2 ##\n  atom \"a\" ##\n  frame head=\"b\" body=structure fields=1 ## {INLINE ASSIGN}\n    atom \"c\" ##\n"
+    "authority": "`:=` at the start of a field (coder, 2026-11-28; DESIGN-ASSIGN-1 D2): the form is outside the condition (the ASSIGN Frame with a non-empty head, the separators of a slice, the token `::`, the head of a colon Frame) and keeps the tree of the accepted P0 before the slice (coder-depth02), reviewed against the input H27 (lead, 7 Dec): the tree is the one §2.3 gives (line 351) with §6.2 (lines 960-968): the name before := is one item and := is one operator token, so the three fields replace the former tree. Known divergence of the former P0 (second check): it printed frame head=\"b\" {INLINE ASSIGN} for the name (the historical output of this record).",
+    "stdout_exact": "structure fields=4 ##\n  atom \"a\" ##\n  atom \"b\" ##\n  atom \":=\" ##\n  atom \"c\" ##\n"
   },
   {
     "path": "tests/parser/current/assign_kept_no_value.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "`:=` at the start of a field (coder, 2026-11-28; DESIGN-ASSIGN-1 D2): the form is outside the condition (the ASSIGN Frame with a non-empty head, the separators of a slice, the token `::`, the head of a colon Frame) and keeps the tree of the accepted P0 before the slice (coder-depth02), reviewed against the input",
-    "stdout_exact": "structure fields=1 ##\n  frame head=\"a\" body=structure fields=0 ## {ASSIGN}\n"
+    "authority": "`:=` at the start of a field (coder, 2026-11-28; DESIGN-ASSIGN-1 D2): the form is outside the condition (the ASSIGN Frame with a non-empty head, the separators of a slice, the token `::`, the head of a colon Frame) and keeps the tree of the accepted P0 before the slice (coder-depth02), reviewed against the input H27 (lead, 7 Dec): the tree is the one §2.3 gives (line 351) with §6.2 (lines 960-968): the name before := is one item and := is one operator token, so the three fields replace the former tree. Known divergence of the former P0 (second check): it printed frame head=\"a\" {ASSIGN} for the name (the historical output of this record).",
+    "stdout_exact": "structure fields=2 ##\n  atom \"a\" ##\n  atom \":=\" ##\n"
   },
   {
     "path": "tests/parser/current/assign_kept_head_group_colon.lmx",
@@ -2601,8 +2601,8 @@
     "path": "tests/parser/current/assign_kept_index_group_assign.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "`:=` at the start of a field (coder, 2026-11-28; DESIGN-ASSIGN-1 D2): the form is outside the condition (the ASSIGN Frame with a non-empty head, the separators of a slice, the token `::`, the head of a colon Frame) and keeps the tree of the accepted P0 before the slice (coder-depth02), reviewed against the input",
-    "stdout_exact": "structure fields=4 ##\n  atom \"x\" ##\n  atom \"[\" ##\n  structure fields=3 ##\n    structure fields=1 ##\n      frame head=\"a\" body=structure fields=1 ## {INLINE ASSIGN}\n        atom \"b\" ##\n    SliceSeparator atom \":\" ## [SLICE_SEPARATOR]\n    atom \"c\" ##\n  atom \"]\" ##\n"
+    "authority": "`:=` at the start of a field (coder, 2026-11-28; DESIGN-ASSIGN-1 D2): the form is outside the condition (the ASSIGN Frame with a non-empty head, the separators of a slice, the token `::`, the head of a colon Frame) and keeps the tree of the accepted P0 before the slice (coder-depth02), reviewed against the input H27 (lead, 7 Dec): the tree is the one §2.3 gives (line 351) with §6.2 (lines 960-968): the name before := is one item and := is one operator token, so the three fields replace the former tree. Known divergence of the former P0 (second check): it printed frame head=\"a\" {INLINE ASSIGN} for the name (the historical output of this record).",
+    "stdout_exact": "structure fields=4 ##\n  atom \"x\" ##\n  atom \"[\" ##\n  structure fields=3 ##\n    structure fields=3 ##\n      atom \"a\" ##\n      atom \":=\" ##\n      atom \"b\" ##\n    SliceSeparator atom \":\" ## [SLICE_SEPARATOR]\n    atom \"c\" ##\n  atom \"]\" ##\n"
   },
   {
     "path": "tests/parser/current/assign_colon_space_equal_refused.lmx",
@@ -3571,7 +3571,35 @@
   {
     "path": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_str_fence.lmx",
     "exit": 1,
-    "authority": "H26 flags, lead's item 2: refused at line 91, column 5. `end: main` at column 4 follows a line at column 8 (line 90), and no open block has column 4: the fence at line 34 closed main, so the open blocks are at columns 0 and 8 (G 2.4 l.360: a dedent returns to one of the established levels; the fence rule is G 2.6.1 l.441). The same shape as group_shallow_line_refused.lmx (case 32). The former P0 refused it at 17@91:5 (run 20261207-151326-bc73623821cf). The set defines no code for a vertical dedent to a column no open block has (code 13 covers a two-level drop without a tail cutter and a line outside a bounded form), so no code is assigned.",
-    "diagnostic": "no code assigned@91:5"
+    "authority": "H26 flags, lead's item 2 (7 Dec): refused at line 91, column 5, code 17. The code is the P0 diagnostic table entry for 'unindent does not match any outer indentation level': lm_p0_set_diagnostic(document, 17, ..., \"unindent does not match any outer indentation level\") at selfbuild/src/l2src/p0_parser.lm2:1163 and :3160. The `end: main` line at column 4 follows a line at column 8 (line 90), and no open block has column 4: the fence at line 34 closed main (G 2.4 line 360: a dedent returns to an established level; fences: G 2.6, line 441). The same shape as group_shallow_line_refused.lmx (case 32). Former P0 run 20261207-151326-bc73623821cf printed 17@91:5 (agrees). H27: the two := lines (10 and 26) change tree only; this refusal does not depend on them.",
+    "diagnostic": "17@91:5"
+  },
+  {
+    "path": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__invalid_deref_target.lmx",
+    "exit": 0,
+    "flags": true,
+    "authority": "H26 flags, lead's item 3 (7 Dec): accepted. A backslash followed by a space is a complete symbolic token (EBNF atom_or_value and symbolic_head, lines 1142-1158), and `\\: 1` is a Frame with the symbolic head `\\` and body `1` (EBNF Head, line 1467). Any refusal ('invalid deref target') belongs to stage 3. Lead's decision (7 Dec): the tree is derived by hand. Known divergence of the former P0 (run 20261207-151319-f6ba53de93d3): it printed `end: external` as 'Tail cutter trailer spelling=\\\"end\\\" fields=1' under external; section 2.6.2, line 472, keeps `end: head` as an ordinary Frame at the line's level, so this tree has frame head=\"end\" at root level. The rest of the former output agrees with this tree.",
+    "stdout_exact": "structure fields=2 ##\n  frame head=\"external\" body=structure fields=1 ##\n    frame head=\"main\" body=structure fields=2 ##\n      frame head=\"return\" body=structure fields=1 ##\n        atom \"int\" ##\n      frame head=\"run\" body=structure fields=2 ##\n        frame head=\"\\\" body=structure fields=1 ##\n          atom \"1\" ##\n        frame head=\"return\" body=structure fields=1 ##\n          atom \"0\" ##\n  frame head=\"end\" body=structure fields=1 ##\n    atom \"external\" ##\n"
+  },
+  {
+    "path": "tests/parser/current/assign_call_spaced_fields.lmx",
+    "exit": 0,
+    "flags": true,
+    "authority": "H27 (lead, item 4, 7 Dec): tree by hand from §2.3 (line 351) and §6.2 (lines 960-968). Former P0 not run (compiler window closed). Expected divergence of the former P0 (second check): it prints a Frame for each name before := (as in assign_kept_two_names). f(a := 1 b := 2): six fields a, :=, 1, b, :=, 2 in one call; spaces separate fields, no separator mark.",
+    "stdout_exact": "structure fields=1 ##\n  frame head=\"f\" body=structure fields=6 ## {COMPACT}\n    atom \"a\" ##\n    atom \":=\" ##\n    atom \"1\" ##\n    atom \"b\" ##\n    atom \":=\" ##\n    atom \"2\" ##\n"
+  },
+  {
+    "path": "tests/parser/current/assign_call_comma_fields.lmx",
+    "exit": 0,
+    "flags": true,
+    "authority": "H27 (lead, item 4, 7 Dec): tree by hand from §2.3 (line 351) and §6.2 (lines 960-968). Former P0 not run (compiler window closed). Expected divergence of the former P0 (second check): it prints a Frame for each name before := (as in assign_kept_two_names). f(a := 1, b := 2): the same six fields; the comma is a separator and marks the 1 with [SEP] as in f(1,2) of semicolon_call_groups.",
+    "stdout_exact": "structure fields=1 ##\n  frame head=\"f\" body=structure fields=6 ## {COMPACT}\n    atom \"a\" ##\n    atom \":=\" ##\n    atom \"1\" ## [SEP]\n    atom \"b\" ##\n    atom \":=\" ##\n    atom \"2\" ##\n"
+  },
+  {
+    "path": "tests/parser/current/assign_call_semicolon_segments.lmx",
+    "exit": 0,
+    "flags": true,
+    "authority": "H27 (lead, item 4, 7 Dec): tree by hand from §2.3 (line 351) and §6.2 (lines 960-968). Former P0 not run (compiler window closed). Expected divergence of the former P0 (second check): it prints a Frame for each name before := (as in assign_kept_two_names). f(a := 1; b := 2): two anonymous Structures of three fields each (§2.3 line 332; graph rule line 1441), the first marked [SEMICOLON] as in f(1;2) of semicolon_call_groups. Lead's decision: this is the P0 tree; 'named actuals' is the semantic reading.",
+    "stdout_exact": "structure fields=1 ##\n  frame head=\"f\" body=structure fields=2 ## {COMPACT}\n    structure fields=3 ## [SEMICOLON]\n      atom \"a\" ##\n      atom \":=\" ##\n      atom \"1\" ## [SEP]\n    structure fields=3 ##\n      atom \"b\" ##\n      atom \":=\" ##\n      atom \"2\" ##\n"
   }
 ]

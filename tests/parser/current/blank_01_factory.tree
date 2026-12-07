@@ -10,16 +10,18 @@ structure fields=3
     frame head="create" body=structure fields=3
       frame head="return" body=structure fields=1
         atom "Product"
-      frame head="small" body=structure fields=2
-        frame head="node\payload" body=structure fields=1
-          atom "10"
+      frame head="small" body=structure fields=4
+        frame head="node\payload" body=structure fields=0
+        atom ":="
+        atom "10"
         frame head="return" body=structure fields=1
           structure fields=1
             frame head="copy" body=structure fields=1
               atom "Product"
-      frame head="large" body=structure fields=2
-        frame head="node\payload" body=structure fields=1
-          atom "20"
+      frame head="large" body=structure fields=4
+        frame head="node\payload" body=structure fields=0
+        atom ":="
+        atom "20"
         frame head="return" body=structure fields=1
           structure fields=1
             frame head="copy" body=structure fields=1

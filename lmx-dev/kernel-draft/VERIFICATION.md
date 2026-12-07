@@ -28,6 +28,7 @@
 | `bb0b52d17` | операторы `sys\alignof` и `sys\offsetof`, `sys\alignof` во всех местах (82 приёма и 7 записей ушли); косвенный вызов только по взятой ссылке (H16) | PASS 14/14 (цель `linux`, `lp64`) | 1208 | 1: намеренный `-Wint-to-pointer-cast` в `PhysicalCheck` |
 | `b995ab85f` | П1 проекта исправлений (`efecf7341`): затравка без блокировки — описания типов и строки при старте, после старта таблицы только читаются; в C нет `lm_gate`, `pthread_mutex`, `CRITICAL_SECTION` | PASS 14/14 (цель `linux`, `lp64`) | 888 | 1: намеренный `-Wint-to-pointer-cast` в `PhysicalCheck` |
 | `8c5001769` | П4 проекта исправлений: один результат анализа на узел выражения (тип, место, допуск, цель вызова, сопоставление фактических, статическое значение), одна таблица операторов, присваивание привязано к месту слева, `sizeof`/`sys\alignof`/`sys\offsetof` — узлы-операторы; C замыкания `038db18f…` тот же у `b307f944e` (запись или дерево) | PASS 14/14 (цель `linux`, `lp64`) | 557 | 1: намеренный `-Wint-to-pointer-cast` в `PhysicalCheck` |
+| `0c5fad2de` | вложенные помощники по каталогу (59 групп, 224 вызова путём от вызывающего, правило 8 для трёх имён); строковый литерал в месте-указателе остаётся деревом (`cff36c1ca`) | PASS 14/14 (цель `linux`, `lp64`) | 563 | 1: намеренный `-Wint-to-pointer-cast` в `PhysicalCheck` |
 
 Отчёты в клоне WSL: `build2/kernel-draft/verification-20261206-234420-e5408d704333/` (FAIL),
 `build2/kernel-draft/verification-20261207-004708-864059e0cef9/` (PASS),
@@ -39,7 +40,8 @@
 `build2/kernel-draft/verification-20261207-121723-2a1a6c342dbe/` (PASS, П2 и П7),
 `build2/kernel-draft/verification-20261207-123425-a5e6b785f548/` (PASS, `sys\alignof` и H16),
 `build2/kernel-draft/verification-20261207-125511-d5a350480420/` (PASS, П1),
-`build2/kernel-draft/verification-20261207-152739-d0e4b8cf0ff4/` (PASS, П4). Время 2358 и 1855 с
+`build2/kernel-draft/verification-20261207-152739-d0e4b8cf0ff4/` (PASS, П4),
+`build2/kernel-draft/verification-20261207-154915-4256b899644a/` (PASS, вложения). Время 2358 и 1855 с
 получено при параллельной нагрузке на машину. Во всех прогонах PASS входы
 до и после совпали, `stale=false`.
 

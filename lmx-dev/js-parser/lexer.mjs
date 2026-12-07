@@ -104,17 +104,97 @@ function utf8Length(text) {
   return count;
 }
 
-/** Return exact-spelling tokens and optionally append retained line comments. */
-export function lex(text, source = "<input>", { comments = null } = {}) {
+const PUNCTUATION = new Set(["(", ")", "[", "]", "{", "}", ":", ";", ",", "\\", "."]);
+
+// These boundary readers only shield display text that the strict bootstrap
+// subset rejects. They neither decode the contents nor construct syntax trees.
+function quoteRunEnd(text, start, quote) {
+  let end = start;
+  while (end < text.length && text[end] === quote) end += 1;
+  return end;
+}
+
+function rawQuoteEnd(text, start, quote, count) {
+  let end = start;
+  while (end < text.length) {
+    if (text[end] !== quote) {
+      end += 1;
+      continue;
+    }
+    const next = quoteRunEnd(text, end, quote);
+    // A longer run stays content; its value loses one quote, but the source
+    // spelling must stay untouched in a highlighter.
+    if (next - end === count) return next;
+    end = next;
+  }
+  return end;
+}
+
+function pureFence(text, start, marker) {
+  let end = start;
+  while (text[end] === marker) end += 1;
+  const count = end - start;
+  if (count < 3 || count > 80) return null;
+  while (text[end] === " " || text[end] === "\t") end += 1;
+  if (end < text.length && text[end] !== "\r" && text[end] !== "\n") return null;
+  return { count, end };
+}
+
+function afterLineEnding(text, end) {
+  if (text.startsWith("\r\n", end)) return end + 2;
+  return end < text.length ? end + 1 : end;
+}
+
+function rawBlockEnd(text, openingEnd, marker, count) {
+  let start = afterLineEnding(text, openingEnd);
+  while (start < text.length) {
+    let end = start;
+    while (end < text.length && text[end] !== "\r" && text[end] !== "\n") end += 1;
+    let runEnd = start;
+    while (runEnd < end && text[runEnd] === marker) runEnd += 1;
+    let trailing = runEnd;
+    while (trailing < end && (text[trailing] === " " || text[trailing] === "\t")) trailing += 1;
+    if (runEnd - start === count && trailing === end) return end;
+    start = afterLineEnding(text, end);
+  }
+  return text.length;
+}
+
+function scan(text, source, comments, display) {
   const result = [];
   let pos = 0;
   let line = 1;
   let column = 1;
   let byteOffset = 0;
   let lineStart = 0;
+  let mixDepth = 0;
+
+  function span(piece, kind) {
+    if (!display || !piece.length) return;
+    const previous = result[result.length - 1];
+    if ((kind === "plain" || kind === "comment" || kind === "string")
+        && previous?.kind === kind && previous.end === pos) {
+      previous.end += piece.length;
+    } else {
+      result.push({ start: pos, end: pos + piece.length, kind });
+    }
+  }
+
+  function token(kind, piece, number = null, displayKind = kind) {
+    if (display) {
+      span(piece, displayKind);
+    } else {
+      result.push(new Token(kind, piece, line, column, source, number));
+    }
+  }
 
   function advance(piece) {
     pos += piece.length;
+    if (display) {
+      const lastEnding = Math.max(piece.lastIndexOf("\n"), piece.lastIndexOf("\r"));
+      if (lastEnding !== -1) lineStart = pos - piece.length + lastEnding + 1;
+      return;
+    }
     byteOffset += utf8Length(piece);
     const physicalLines = piece.split(/\r\n|\r|\n/);
     if (physicalLines.length > 1) {
@@ -127,39 +207,73 @@ export function lex(text, source = "<input>", { comments = null } = {}) {
     }
   }
 
+  function consumePlain(end) {
+    const piece = text.slice(pos, end);
+    span(piece, "plain");
+    advance(piece);
+  }
+
+  function recoverNumber() {
+    let end = pos + characterAt(text, pos).length;
+    while (end < text.length) {
+      const next = characterAt(text, end);
+      if (!ALNUM.test(next) && next !== "_") break;
+      end += next.length;
+    }
+    consumePlain(end);
+  }
+
   while (pos < text.length) {
     const ch = characterAt(text, pos);
     if (SPACE.test(ch)) {
-      advance(text.startsWith("\r\n", pos) ? "\r\n" : ch);
+      let end = pos + ch.length;
+      while (end < text.length) {
+        const next = characterAt(text, end);
+        if (!SPACE.test(next)) break;
+        end += next.length;
+      }
+      const piece = text.slice(pos, end);
+      span(piece, "plain");
+      advance(piece);
       continue;
     }
     if (ch === "#") {
       let end = pos;
-      while (end < text.length && text[end] !== "\r" && text[end] !== "\n") end += 1;
+      while (end < text.length && text[end] !== "\r" && text[end] !== "\n"
+             && !(display && mixDepth > 0 && text[end] === "}")) end += 1;
       if (comments !== null) {
         comments.push(new SourceComment(text.slice(pos, end), source, line, column, byteOffset));
       }
+      span(text.slice(pos, end), "comment");
       advance(text.slice(pos, end));
       continue;
     }
     const start = pos;
-    const startLine = line;
-    const startColumn = column;
-    const location = new Token("op", ch, line, column, source);
-    if (column === 1 && ch === "*" && RAW_FILE_COMMENT.test(text.slice(pos))) {
+    const location = display ? null : new Token("op", ch, line, column, source);
+    if (display && pos === lineStart && (ch === "*" || ch === "=")) {
+      const fence = pureFence(text, pos, ch);
+      if (fence !== null) {
+        const end = rawBlockEnd(text, fence.end, ch, fence.count);
+        const piece = text.slice(pos, end);
+        span(piece, ch === "*" ? "comment" : "string");
+        advance(piece);
+        continue;
+      }
+    }
+    if (!display && column === 1 && ch === "*" && RAW_FILE_COMMENT.test(text.slice(pos))) {
       throw new LMXParseError("raw file comments are outside the bootstrap subset", location);
     }
-    if (ch === "%" && /^[ \t]*$/.test(text.slice(lineStart, pos))) {
+    if (!display && ch === "%" && /^[ \t]*$/.test(text.slice(lineStart, pos))) {
       throw new LMXParseError("disabled source with % is outside the bootstrap subset", location);
     }
-    if (ch === "\0") {
+    if (!display && ch === "\0") {
       throw new LMXParseError("NUL outside a text literal", location);
     }
     if (ch === "`") {
       let end = pos + 1;
       let closed = false;
       while (end < text.length) {
-        if (text[end] === "\0") {
+        if (!display && text[end] === "\0") {
           throw new LMXParseError("NUL in an exact identifier", location);
         }
         if (text[end] === "`") {
@@ -173,9 +287,9 @@ export function lex(text, source = "<input>", { comments = null } = {}) {
         }
         end += 1;
       }
-      if (!closed) throw new LMXParseError("unterminated exact identifier", location);
+      if (!closed && !display) throw new LMXParseError("unterminated exact identifier", location);
       const piece = text.slice(start, end);
-      result.push(new Token("name", piece, startLine, startColumn, source));
+      token("name", piece);
       advance(piece);
       continue;
     }
@@ -184,7 +298,18 @@ export function lex(text, source = "<input>", { comments = null } = {}) {
       const quotePos = pos + Number(wide);
       const quote = text[quotePos];
       if (text.startsWith(quote.repeat(3), quotePos)) {
-        throw new LMXParseError("raw quoted text is outside the bootstrap subset", location);
+        if (!display) throw new LMXParseError("raw quoted text is outside the bootstrap subset", location);
+        const openingEnd = quoteRunEnd(text, quotePos, quote);
+        const count = openingEnd - quotePos;
+        if (count > 80) {
+          consumePlain(openingEnd);
+          continue;
+        }
+        const end = rawQuoteEnd(text, openingEnd, quote, count);
+        const piece = text.slice(start, end);
+        span(piece, "string");
+        advance(piece);
+        continue;
       }
       let end = quotePos + 1;
       let closed = false;
@@ -196,24 +321,26 @@ export function lex(text, source = "<input>", { comments = null } = {}) {
           break;
         }
         if (current === "\r" || current === "\n") {
-          throw new LMXParseError("unescaped physical newline in an ordinary literal", location);
+          if (!display) throw new LMXParseError("unescaped physical newline in an ordinary literal", location);
+          break;
         }
         if (current === "\\") {
           end += 1;
           if (end >= text.length) {
-            throw new LMXParseError("unterminated escape in a literal", location);
+            if (!display) throw new LMXParseError("unterminated escape in a literal", location);
+            break;
           }
           if (text[end] === "\r" && end + 1 < text.length && text[end + 1] === "\n") end += 1;
         }
         end += 1;
       }
-      if (!closed) throw new LMXParseError("unterminated ordinary literal", location);
+      if (!closed && !display) throw new LMXParseError("unterminated ordinary literal", location);
       const following = characterAt(text, end);
-      if (end < text.length && (ALNUM.test(following) || "_`\"'".includes(following))) {
+      if (!display && end < text.length && (ALNUM.test(following) || "_`\"'".includes(following))) {
         throw new LMXParseError("an ordinary literal needs a field boundary", location);
       }
       const piece = text.slice(start, end);
-      result.push(new Token(quote === '"' ? "string" : "char", piece, startLine, startColumn, source));
+      token(quote === '"' ? "string" : "char", piece, null, "string");
       advance(piece);
       continue;
     }
@@ -221,7 +348,11 @@ export function lex(text, source = "<input>", { comments = null } = {}) {
     if (digit(ch) || (ch === "." && pos + 1 < text.length && digit(following))) {
       NUMBER.lastIndex = pos;
       const match = NUMBER.exec(text);
-      if (match === null) throw new LMXParseError("invalid C99 numeric literal", location);
+      if (match === null) {
+        if (!display) throw new LMXParseError("invalid C99 numeric literal", location);
+        recoverNumber();
+        continue;
+      }
       let piece = match[0];
       if (piece.endsWith(".") && text.startsWith("(", pos + piece.length)) {
         piece = piece.slice(0, -1);
@@ -229,16 +360,22 @@ export function lex(text, source = "<input>", { comments = null } = {}) {
       const end = pos + piece.length;
       const next = characterAt(text, end);
       if (end < text.length && (ALNUM.test(next) || next === "_")) {
-        throw new LMXParseError("invalid C99 numeric literal or missing field boundary", location);
+        if (!display) throw new LMXParseError("invalid C99 numeric literal or missing field boundary", location);
+        recoverNumber();
+        continue;
       }
       let fact;
       try {
         fact = readNumber(piece);
       } catch (error) {
+        if (display) {
+          consumePlain(end);
+          continue;
+        }
         if (!(error instanceof LMXParseError)) throw error;
         throw new LMXParseError(error.message, location);
       }
-      result.push(new Token("number", piece, line, column, source, fact));
+      token("number", piece, fact);
       advance(piece);
       continue;
     }
@@ -247,7 +384,7 @@ export function lex(text, source = "<input>", { comments = null } = {}) {
       const door = DOOR.exec(text);
       if (door !== null) {
         const piece = door[0];
-        result.push(new Token("name", piece, line, column, source));
+        token("name", piece, null, "door");
         advance(piece);
         continue;
       }
@@ -258,21 +395,35 @@ export function lex(text, source = "<input>", { comments = null } = {}) {
         end += next.length;
       }
       const piece = text.slice(pos, end);
-      result.push(new Token("name", piece, line, column, source));
+      token("name", piece);
       advance(piece);
       continue;
     }
-    if (ch === "." && DOT_DESIGNATOR.test(text.slice(pos))) {
+    if (!display && ch === "." && DOT_DESIGNATOR.test(text.slice(pos))) {
       throw new LMXParseError("unexpected dot before a designator; native fields use a backslash", location);
     }
     const op = OPERATORS.find((candidate) => text.startsWith(candidate, pos));
     if (op === undefined) {
-      throw new LMXParseError(`unsupported source character ${pythonRepr(ch)}`, location);
+      if (!display) throw new LMXParseError(`unsupported source character ${pythonRepr(ch)}`, location);
+      consumePlain(pos + ch.length);
+      continue;
     }
-    result.push(new Token("op", op, line, column, source));
+    token("op", op, null, PUNCTUATION.has(op) ? "punctuation" : "operator");
+    if (display && op === "{") mixDepth += 1;
+    if (display && op === "}") mixDepth = Math.max(0, mixDepth - 1);
     advance(op);
   }
   return result;
+}
+
+/** Return exact-spelling tokens and optionally append retained line comments. */
+export function lex(text, source = "<input>", { comments = null } = {}) {
+  return scan(text, source, comments, false);
+}
+
+/** Source-covering UTF-16 ranges for display, without syntax acceptance. */
+export function scanHighlight(text) {
+  return scan(text, "<highlight>", null, true);
 }
 
 /** Collect every line comment, including comments after the last statement. */

@@ -18,11 +18,23 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 SITEMAP = "http://www.sitemaps.org/schemas/sitemap/0.9"
 XHTML = "http://www.w3.org/1999/xhtml"
-DOCUMENT_SUFFIXES = {".md", ".txt", ".lmx", ".lm3", ".lm2", ".lm1"}
+LMX_SUFFIXES = {".lmx", ".lm3", ".lm2", ".lm1"}
+SOURCE_SUFFIXES = LMX_SUFFIXES | {
+    ".c", ".h", ".cc", ".cpp", ".cxx", ".hh", ".hpp", ".hxx", ".cs",
+    ".erl", ".hrl", ".go", ".hs", ".lhs", ".java", ".js", ".mjs", ".cjs",
+    ".jsx", ".json", ".jl", ".lisp", ".cl", ".lsp", ".pl", ".pm", ".py",
+    ".py3", ".rs", ".scala", ".sc", ".sh", ".bash", ".zsh", ".ts", ".mts",
+    ".cts", ".tsx", ".ebnf", ".bnf",
+}
+DOCUMENT_SUFFIXES = {".md", ".txt"} | SOURCE_SUFFIXES
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".avif"}
 DOWNLOAD_SUFFIXES = {".pdf", ".xlsx"}
 PUBLISHED_SUFFIXES = DOCUMENT_SUFFIXES | IMAGE_SUFFIXES | DOWNLOAD_SUFFIXES
+# Bulk-copy readable bindings, while other source files require a public link.
+BINDING_SUFFIXES = {".md", ".txt"} | LMX_SUFFIXES | IMAGE_SUFFIXES | DOWNLOAD_SUFFIXES
 BOOKS = {"grammar": "grammar", "semantics": "semantics", "guide": "semantics_guide"}
+READER_MODULES = tuple(Path("lmx-dev/js-parser") / name
+                       for name in ("highlight.mjs", "lexer.mjs", "model.mjs"))
 
 
 def markdown_targets(text):
@@ -150,6 +162,21 @@ def check_jekyll_links(base, sources=None):
     return len(checked)
 
 
+def check_reader_modules():
+    """Check the reader's canonical JS dependencies outside html/."""
+    filters = jekyll_filters()
+    errors = {}
+    for relative in READER_MODULES:
+        if not (ROOT / relative).is_file():
+            errors[relative] = "module does not exist"
+        elif blocked := jekyll_blocked_at(relative, filters):
+            errors[relative] = f"_config.yml excludes {blocked}"
+    if errors:
+        details = "\n".join(f"  {name}: {reason}" for name, reason in sorted(errors.items()))
+        raise ValueError("GitHub Pages cannot publish the reader modules:\n" + details)
+    return len(READER_MODULES)
+
+
 def check_examples_index(base):
     """Keep both example indexes complete, including their documentation copies."""
     directory = ROOT / "docs/spec/examples"
@@ -180,8 +207,7 @@ def check_examples_index(base):
                     linked.add(Path(unquote(urlsplit(href).path.removeprefix(strip))))
                     break
             else:
-                # Relative companions such as run.py are listed like sibling examples;
-                # local_document rejects .py because it is not a Pages-published suffix.
+                # Count relative corpus companions independently of reader routing.
                 url = urlsplit(href)
                 if href.startswith("#") or url.scheme or url.netloc:
                     continue
@@ -602,7 +628,7 @@ def refresh_adapter_help(base):
 
 
 def linked_documents(seeds, base, filters=None):
-    """Include reachable public files; LMX source and downloads remain literal."""
+    """Include reachable public files; only Markdown is scanned for links."""
     published = {Path(name) for name in seeds
                  if filters is None or jekyll_blocked_at(Path(name), filters) is None}
     pending = list(published)
@@ -644,6 +670,7 @@ def main():
     if args.check_examples:
         print(f"PASS: both source-example indexes are complete; {example_count} linked files exist and are allowed by _config.yml")
         return
+    module_count = check_reader_modules()
     adapter_help = refresh_adapter_help(base) if args.refresh_adapter_help else None
     adapter_links = adapter_source_links(base, refresh=args.refresh_adapter_links or args.refresh_adapter_help)
     # Sync also regenerates sitemap.xml on bb/gitlab mirrors without --publish-to.
@@ -651,6 +678,7 @@ def main():
     count = check_jekyll_links(base)
     if args.check or args.refresh_adapter_links or args.refresh_adapter_help:
         print(f"PASS: {count} linked files exist and are allowed by _config.yml")
+        print(f"PASS: {module_count} reader modules exist and are allowed by _config.yml")
         print(json.dumps(adapter_links, ensure_ascii=False))
         if adapter_help is not None:
             print(json.dumps(adapter_help, ensure_ascii=False))
@@ -705,7 +733,7 @@ def main():
         if not source.is_file():
             raise FileNotFoundError(source)
     if output:
-        # Site tree only: html/, allowed linked documents, and catalog bindings.
+        # Site tree only: html/, linked documents, bindings, and reader modules.
         seeds = [*docs, *(p.relative_to(ROOT) for p in (ROOT / "html").rglob("*.md"))]
         filters = jekyll_filters()
         published = set()
@@ -717,7 +745,7 @@ def main():
         bindings = ROOT / "docs/core_catalog/bindings"
         if bindings.is_dir():
             for path in bindings.rglob("*"):
-                if not path.is_file() or path.suffix.lower() not in PUBLISHED_SUFFIXES:
+                if not path.is_file() or path.suffix.lower() not in BINDING_SUFFIXES:
                     continue
                 name = path.relative_to(ROOT)
                 if name in published or jekyll_blocked_at(name, filters) is not None:
@@ -725,6 +753,10 @@ def main():
                 dest = target / name
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(path, dest)
+        for name in READER_MODULES:
+            dest = target / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ROOT / name, dest)
         for name in ("index.html", "404.html", "robots.txt"):
             shutil.copy2(ROOT / name, target / name)
         shutil.copytree(ROOT / "html", target / "html", dirs_exist_ok=True, ignore=shutil.ignore_patterns(".DS_Store"))

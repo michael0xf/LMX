@@ -6,6 +6,12 @@
   const site = new URL("../", htmlDir);
   const patternsDir = new URL("docs/spec/patterns/", site);
   const operatorsDir = new URL("operators/", htmlDir);
+  const sourceExtensions = new Set([
+    "lmx", "lm2", "lm3", "lm1", "c", "h", "cc", "cpp", "cxx", "hh", "hpp", "hxx",
+    "cs", "erl", "hrl", "go", "hs", "lhs", "java", "js", "mjs", "cjs", "jsx", "json",
+    "jl", "lisp", "cl", "lsp", "pl", "pm", "py", "py3", "rs", "scala", "sc",
+    "sh", "bash", "zsh", "ts", "mts", "cts", "tsx", "ebnf", "bnf"
+  ]);
   let patternDocuments = new Set();
   const address = new URL(location.href);
   const page = document.body.dataset.page;
@@ -61,10 +67,10 @@
         <button type="button" data-next-page>⎘</button>
       </form></div>
       <div class="document-scroll">
-        <nav class="site-footer">${footerLinks}<span class="viewer-version">v40</span></nav>
+        <nav class="site-footer">${footerLinks}<span class="viewer-version">v41</span></nav>
         <main data-pages-root><section class="doc-page" id="page-1" data-page="1" aria-busy="true"></section></main>
         <time class="document-modified" hidden></time>
-        <nav class="site-footer site-footer-bottom">${footerLinks}<span class="viewer-version">v40</span></nav>
+        <nav class="site-footer site-footer-bottom">${footerLinks}<span class="viewer-version">v41</span></nav>
       </div>
     </div>`);
   for (const link of document.querySelectorAll(".catalog-link")) {
@@ -185,15 +191,18 @@
   }
 
   function projectText(url) {
+    const extension = /\.([a-z0-9]+)$/i.exec(url.pathname)?.[1].toLowerCase();
     return url.origin === site.origin && url.pathname.startsWith(site.pathname)
-      && /\.(md|txt|lmx|lm3|lm2|lm1)$/i.test(url.pathname);
+      && (extension === "md" || extension === "txt" || sourceExtensions.has(extension));
   }
 
   function textReaderUrl(source, language) {
     const url = new URL("read.html", htmlDir);
     const path = source.pathname.startsWith(htmlDir.pathname)
       ? source.pathname.slice(htmlDir.pathname.length)
-      : source.pathname.slice(site.pathname.length);
+      : source.pathname.startsWith(new URL("docs/", site).pathname)
+        ? source.pathname.slice(site.pathname.length)
+        : source.pathname;
     url.searchParams.set("doc", path);
     url.searchParams.set("lang", language);
     // Repository-style source references use the same numbered lines in the reader.
@@ -300,14 +309,58 @@
     return "https://github.com/michael0xf/LMX/blob/main/" + url.href.slice(site.href.length);
   }
 
-  function numberRows() {
+  let highlighting;
+  function loadHighlighting() {
+    if (!highlighting) {
+      highlighting = import(new URL("../lmx-dev/js-parser/highlight.mjs", htmlDir).href).catch(error => {
+        console.warn("LMX highlighting could not be loaded", error);
+        return null;
+      });
+    }
+    return highlighting;
+  }
+
+  function codeLanguage(pre) {
+    if (pre.dataset.language) return pre.dataset.language.trim().toLowerCase().replace(/^\./, "");
+    const code = pre.querySelector("code");
+    const language = code && [...code.classList].find(name => name.startsWith("language-"));
+    return language ? language.slice("language-".length).toLowerCase().replace(/^\./, "") : "";
+  }
+
+  function sourceLine(text, start, end, spans, cursor) {
+    const fragment = document.createDocumentFragment();
+    let position = start;
+    let plain = "";
+    while (position < end) {
+      while (cursor.index < spans.length && spans[cursor.index].end <= position) cursor.index++;
+      const span = spans[cursor.index];
+      const stop = span ? Math.min(end, span.start > position ? span.start : span.end) : end;
+      const piece = text.slice(position, stop);
+      if (!span || span.start > position || span.kind === "plain" || span.kind === "name") plain += piece;
+      else {
+        if (plain) {
+          fragment.append(plain);
+          plain = "";
+        }
+        const token = document.createElement("span");
+        token.className = "lmx-token lmx-token-" + span.kind;
+        token.textContent = piece;
+        fragment.append(token);
+      }
+      position = stop;
+    }
+    if (plain) fragment.append(plain);
+    return fragment;
+  }
+
+  async function numberRows() {
     let n = 0;
-    function row(content) {
+    function row(content, syntax = false) {
       const el = document.createElement("span");
       const num = document.createElement("span");
       const body = document.createElement("span");
       n++;
-      el.className = "line-row line-row-color-" + n % 7;
+      el.className = "line-row" + (syntax ? "" : " line-row-color-" + n % 7);
       el.id = "line-" + n;
       el.dataset.line = n;
       num.className = "line-number";
@@ -322,12 +375,34 @@
     const blocks = section.querySelectorAll("h1,h2,h3,h4,h5,h6,p,li,pre,table");
     for (const el of blocks) {
       if (el.tagName === "PRE") {
+        const language = codeLanguage(el);
+        const syntax = /^(lmx|lm2|lm3)$/.test(language);
+        const terminal = !!language && !syntax && !/^(text|txt|plain|plaintext|text\/plain|unparsed)$/.test(language);
+        const text = el.textContent;
+        const highlighter = syntax ? await loadHighlighting() : null;
+        const spans = highlighter ? highlighter.highlightSource(text) : [];
+        el.classList.toggle("lmx-highlight", syntax);
+        el.classList.toggle("terminal-source", terminal);
+        if (language) el.dataset.language = language;
         // Keep the actual separators, including blank lines and a final LF.
         // Grid rows alone do not supply reliable plain-text clipboard breaks.
-        const lines = el.textContent.match(/[^\n]*\n|[^\n]+$/g) || [""];
-        const rows = document.createDocumentFragment();
-        for (const line of lines) rows.append(row([line]));
-        el.replaceChildren(rows);
+        const lines = text.matchAll(/[^\r\n]*(?:\r\n|\r|\n)|[^\r\n]+$/g);
+        let rows = document.createDocumentFragment();
+        const cursor = { index: 0 };
+        let lineCount = 0;
+        el.replaceChildren();
+        for (const line of lines) {
+          const content = syntax ? sourceLine(text, line.index, line.index + line[0].length, spans, cursor) : line[0];
+          rows.append(row([content], syntax || terminal));
+          lineCount++;
+          if (lineCount % 1000 === 0) {
+            el.append(rows);
+            rows = document.createDocumentFragment();
+            await new Promise(resolve => window.requestAnimationFrame(resolve));
+          }
+        }
+        if (!lineCount) rows.append(row([""], syntax || terminal));
+        el.append(rows);
       } else if (el.tagName === "TABLE") {
         const wrap = document.createElement("div");
         el.replaceWith(wrap);
@@ -346,7 +421,7 @@
     }
   }
 
-  function show(text, source, modified, markdown = true, pattern = null, operator = null) {
+  async function show(text, source, modified, markdown = true, pattern = null, operator = null, sourceName = source.pathname) {
     if (markdown) {
       section.innerHTML = md.render(text);
       for (const link of section.querySelectorAll("a[href]")) link.href = linkUrl(link.getAttribute("href"), source);
@@ -360,10 +435,11 @@
     } else {
       const pre = document.createElement("pre");
       pre.textContent = text;
+      pre.dataset.language = /\.([a-z0-9]+)$/i.exec(sourceName)?.[1].toLowerCase() || "";
       section.replaceChildren(pre);
     }
     updateSearchMetadata(pattern, operator);
-    numberRows();
+    await numberRows();
     const date = new Date(modified || NaN);
     if (!Number.isNaN(date.getTime())) {
       time.hidden = false;
@@ -385,12 +461,12 @@
     label.textContent = message || t("Open a document or LMX source file", "Открыть документ или исходный файл LMX");
     const input = document.createElement("input");
     input.type = "file";
-    input.accept = ".md,.txt,.lmx,.lm3,.lm2,.lm1";
+    input.accept = [".md", ".txt", ...[...sourceExtensions].map(extension => "." + extension)].join(",");
     input.addEventListener("change", async () => {
       const file = input.files[0];
       if (!file) return;
       document.title = file.name + " · LMX";
-      show(await file.text(), htmlDir, file.lastModified, /\.md$/i.test(file.name));
+      await show(await file.text(), htmlDir, file.lastModified, /\.md$/i.test(file.name), null, null, file.name);
     });
     label.append(input);
     section.append(label);
@@ -424,7 +500,7 @@
     const response = await fetch(source, {cache: "no-cache"});
     if (!response.ok) throw new Error("HTTP " + response.status);
     if (!known) document.title = decodeURIComponent(source.pathname.split("/").pop()) + " · LMX";
-    show(await response.text(), source, response.headers.get("last-modified"), /\.md$/i.test(source.pathname), pattern, operator);
+    await show(await response.text(), source, response.headers.get("last-modified"), /\.md$/i.test(source.pathname), pattern, operator);
   }
   load().catch(error => filePicker(t("Could not load the document. Open a local file", "Не удалось загрузить документ. Откройте локальный файл") + " (" + error.message + ")"));
 })();

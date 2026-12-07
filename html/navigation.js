@@ -20,7 +20,7 @@ function startNavigation(root) {
   let scrollHashTimer = 0;
   let searchNoticeTimer = 0;
 
-  const normalize = (value) => value.toLocaleLowerCase();
+  const normalize = (value) => value.toLowerCase();
   const toolbarOffset = () => Math.ceil(document.querySelector(".toolbar-row").getBoundingClientRect().height) + 4;
   const viewportHeight = () => Math.floor(window.visualViewport?.height || document.documentElement.clientHeight || window.innerHeight);
   const screenPageHeight = () => Math.max(1, viewportHeight());
@@ -92,21 +92,71 @@ function startNavigation(root) {
     if (url.href !== location.href) history.replaceState(history.state, "", url.href);
   };
 
-  const textNodes = () => {
-    const nodes = [];
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    let node;
-    while ((node = walker.nextNode())) {
-      if (node.nodeValue.trim() && !node.parentElement.closest(".line-number")) nodes.push(node);
+  const textLines = () => {
+    const lines = [];
+    for (const content of root.querySelectorAll(".line-content")) {
+      const nodes = [];
+      const parts = [];
+      const walker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT);
+      let node;
+      let length = 0;
+      while ((node = walker.nextNode())) {
+        if (node.parentElement.closest(".line-number")
+            || node.parentElement.closest(".line-content") !== content) continue;
+        // Spaces between coloured spans belong to the searchable source too.
+        if (!node.nodeValue.length) continue;
+        nodes.push({ node, start: length, end: length + node.nodeValue.length });
+        parts.push(node.nodeValue);
+        length += node.nodeValue.length;
+      }
+      if (!nodes.length) continue;
+      const text = parts.join("");
+      const folded = normalize(text);
+      let starts = null;
+      let ends = null;
+      if (folded.length !== text.length) {
+        // Unicode lowercasing can expand a character (İ becomes i + dot).
+        // Match in the folded text, but select the original UTF-16 positions.
+        starts = [];
+        ends = [];
+        let offset = 0;
+        for (const character of text) {
+          const lower = normalize(character);
+          for (let i = 0; i < lower.length; i++) {
+            starts.push(offset + (lower.length === character.length ? i : 0));
+            ends.push(offset + (lower.length === character.length ? i + 1 : character.length));
+          }
+          offset += character.length;
+        }
+      }
+      lines.push({ content, nodes, folded, starts, ends });
     }
-    return nodes;
+    return lines;
   };
 
-  const makeRange = (node, start, length) => {
+  const makeRange = ({ line, start, end }) => {
+    const position = (offset) => {
+      const part = line.nodes.find(({ end }) => offset <= end) || line.nodes.at(-1);
+      return [part.node, offset - part.start];
+    };
+    const first = position(line.starts ? line.starts[start] : start);
+    const last = position(line.ends ? line.ends[end - 1] : end);
     const range = document.createRange();
-    range.setStart(node, start);
-    range.setEnd(node, start + length);
+    range.setStart(...first);
+    range.setEnd(...last);
     return range;
+  };
+
+  const lineMatches = function* (line, needle, start = 0) {
+    while ((start = line.folded.indexOf(needle, start)) !== -1) {
+      yield { line, start, end: start + needle.length };
+      start += needle.length;
+    }
+  };
+
+  const matches = function* (query) {
+    const needle = normalize(query);
+    for (const line of textLines()) yield* lineMatches(line, needle);
   };
 
   const centerTarget = (target, behavior = "auto") => {
@@ -139,75 +189,55 @@ function startNavigation(root) {
     searchNoticeTimer = window.setTimeout(hideSearchNotice, 3000);
   };
 
-  const selectMatch = (query, node, start) => {
-    const range = makeRange(node, start, query.length);
+  const selectMatch = (query, match) => {
+    const range = makeRange(match);
+    const content = match.line.content;
     lastMatch = {
       query: normalize(query),
-      node,
-      start,
-      end: start + query.length
+      content,
+      start: match.start,
+      end: match.end
     };
-    replacePageHash(pageForNode(node), lineNumberForNode(node));
-    selectRange(range, lineRowForNode(node) || range);
+    replacePageHash(pageForNode(content), lineNumberForNode(content));
+    selectRange(range, lineRowForNode(content) || range);
     return true;
   };
 
   const findFirst = (query) => {
-    const needle = normalize(query);
-    for (const node of textNodes()) {
-      const haystack = node.nodeValue.toLocaleLowerCase();
-      const start = haystack.indexOf(needle);
-      if (start !== -1) return { node, start };
-    }
+    for (const match of matches(query)) return match;
     return false;
   };
 
   const findLast = (query) => {
-    const needle = normalize(query);
     let last = null;
-    for (const node of textNodes()) {
-      const haystack = node.nodeValue.toLocaleLowerCase();
-      let start = 0;
-      while ((start = haystack.indexOf(needle, start)) !== -1) {
-        last = { node, start };
-        start += Math.max(query.length, 1);
-      }
-    }
+    for (const match of matches(query)) last = match;
     return last;
   };
 
-  const rangeTop = (node, start, length) => {
-    return makeRange(node, start, length).getBoundingClientRect().top;
+  const rangeTop = (match) => {
+    return makeRange(match).getBoundingClientRect().top;
   };
 
   const findFromViewport = (query, direction) => {
-    const needle = normalize(query);
     const viewportTop = toolbarOffset() + 2;
     let first = null;
     let previous = null;
     let last = null;
 
-    for (const node of textNodes()) {
-      const haystack = node.nodeValue.toLocaleLowerCase();
-      let start = 0;
-      while ((start = haystack.indexOf(needle, start)) !== -1) {
-        const match = { node, start };
-        const top = rangeTop(node, start, query.length);
-        if (!first) first = match;
-        last = match;
+    for (const match of matches(query)) {
+      const top = rangeTop(match);
+      if (!first) first = match;
+      last = match;
 
-        if (direction === "down" && top >= viewportTop) {
-          return match;
+      if (direction === "down" && top >= viewportTop) {
+        return match;
+      }
+      if (direction === "up") {
+        if (top < viewportTop) {
+          previous = match;
+        } else if (previous) {
+          return previous;
         }
-        if (direction === "up") {
-          if (top < viewportTop) {
-            previous = match;
-          } else if (previous) {
-            return previous;
-          }
-        }
-
-        start += Math.max(query.length, 1);
       }
     }
     return direction === "down" ? first : (previous || last);
@@ -217,35 +247,26 @@ function startNavigation(root) {
     const needle = normalize(query);
     let afterLast = false;
 
-    for (const node of textNodes()) {
+    for (const line of textLines()) {
       let start = 0;
       if (!afterLast) {
-        if (!lastMatch || node !== lastMatch.node) continue;
+        if (!lastMatch || line.content !== lastMatch.content) continue;
         afterLast = true;
         start = lastMatch.end;
       }
-      const haystack = node.nodeValue.toLocaleLowerCase();
-      while ((start = haystack.indexOf(needle, start)) !== -1) {
-        return { node, start };
-      }
+      for (const match of lineMatches(line, needle, start)) return match;
     }
     return afterLast ? findFirst(query) : findFromViewport(query, "down");
   };
 
   const findBeforeLast = (query) => {
-    const needle = normalize(query);
     let previous = null;
 
-    for (const node of textNodes()) {
-      const haystack = node.nodeValue.toLocaleLowerCase();
-      let start = 0;
-      while ((start = haystack.indexOf(needle, start)) !== -1) {
-        if (lastMatch && node === lastMatch.node && start >= lastMatch.start) {
-          return previous || findLast(query);
-        }
-        previous = { node, start };
-        start += Math.max(query.length, 1);
+    for (const match of matches(query)) {
+      if (lastMatch && match.line.content === lastMatch.content && match.start >= lastMatch.start) {
+        return previous || findLast(query);
       }
+      previous = match;
     }
     return lastMatch ? previous : findFromViewport(query, "up");
   };
@@ -263,7 +284,7 @@ function startNavigation(root) {
     lastQuery = normalizedQuery;
     if (match) {
       hideSearchNotice();
-      selectMatch(query, match.node, match.start);
+      selectMatch(query, match);
     } else {
       lastMatch = null;
       showSearchNotice(query);

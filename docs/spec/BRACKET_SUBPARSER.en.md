@@ -14,7 +14,7 @@ The common P0 delegates every structural `[` to one square subparser. This cover
 
 The subparser owns the separators of its current production and its `]`.
 Common P0 reads every full expression and Mix region; nested structural `[` uses
-the same entry. The grouper receives the clean graph with spans and contexts.
+the same entry. The grouper receives the clean graph and its contexts; source positions are facts of the parse, not stored beside the graph ([kernel, §1a](kernel-implementation.en.md#contract)).
 Structural bracket contents remain ordinary graph regions, including inside an
 Expression. Being represented by an LMX node does not give an anonymous group
 the value type `lmx`. Nested calls, expressions and comments survive

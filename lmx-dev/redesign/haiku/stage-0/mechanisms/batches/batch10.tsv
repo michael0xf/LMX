@@ -1,0 +1,129 @@
+module	group	items	purpose	component	draft	disposition	basis
+src/l2src/l1_backend_platform_posix.lm2	G1	M1	включение C-заголовков платформенных тел бэкенда L1	cdoor	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l1_backend_platform_posix.lm2	G2	M2-M4	файловые и путевые помощники бэкенда L1: замена файла, текущий каталог, абсолютный путь	l1	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l1_backend_state_helpers.lm2	G1	M1-M3	predef-строки адресных псевдонимов ячеек прежнего состояния бэкенда	l1	-	discarded	GATE predef:
+src/l2src/l1_backend_state_helpers.lm2	G2	M4	включение C-заголовков	cdoor	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l1_backend_state_helpers.lm2	G3	M5-M6	распознавание имени типа и головы неизвестного типа в L1	l1	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l1_backend_state_helpers.lm2	G4	M7-M20	реестр функций и перехватов: throw, арность, рамки, поиск, push/pop catch	l1	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l1_backend_state_helpers.lm2	G5	M21-M23	признаки блочной и сырой строки, вывод узла-атома	l1	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l1_backend_state_helpers.lm2	G6	M24-M27	вывод типа, параметра и списка параметров в C	l1	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l1_backend_state_helpers.lm2	G7	M28-M32	канал throw, глубина finally, регистрация catch, запись throw, код catch	l1	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l1_backend_state_helpers.lm2	G8	M33-M38	проверки L1: повторяемая рамка, элемент единицы, внешнее тело, switch, неявная Structure	l1	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l1_backend_state_helpers.lm2	G9	M39-M41	стек неявных Structure: вталкивание, снятие, сброс	l1	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l1_backend_state_helpers.lm2	G10	M42-M56	таблица типов заголовка: готовность зависимостей, указатели на функции, диагностика циклов	cdoor	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l1_backend_text.lm2	G1	M1-M2	predef-строки заголовков P0 и автоматических сырых буферов	l1	-	discarded	GATE predef:
+src/l2src/l1_backend_text.lm2	G2	M3	включение C-заголовков	cdoor	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l1_backend_text.lm2	G3	M4-M12	текстовые помощники L1: равенство, начало, зарезервированные слова, ключевые слова	l1	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l1_backend_text.lm2	G4	M13-M19	запись текста, имён и ошибок бэкенда, игнорируемые узлы	l1	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l1_backend_text.lm2	G5	M20-M30	активные поля, склейка узлов, глубина указателя, вывод звёздочек и путей с префиксом	l1	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l1_backend_text.lm2	G6	M31-M35	C-идентификатор из атома, вложенный приёмник, байты C99	l1	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l1_backend_text.lm2	G7	M36-M41	вывод блочных строк: тройные кавычки, ограждение и длина серии	l1	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l1_backend_text.lm2	G8	M42-M48	закрытие индекса присваивания, активные поля, классы атомов	l1	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l1_backend_text.lm2	G9	M49-M52	вывод include, протяжённости скобок, goto и параметров catch	l1	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l1_backend_text.lm2	G10	M53-M58	копирование цитат, разрешение путей импорта и текст пути	l1	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l1_backend_text.lm2	G11	M59-M60	условие ifdef и сравнение идентификаторов	l1	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l1_backend_text.lm2	G12	M61-M62	проверка закрытия fn и трейлера end при закрытии по отступам	open	-	open	Q5
+src/l2src/l1_backend_text.lm2	G13	M63	вывод define как замены Structure	cdoor	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l1_backend_text.lm2	G14	M64-M67	суффиксы путей .lm1 и .lm2, приёмник, поиск импорта	l1	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l1_backend_text.lm2	G15	M68-M81	вывод C-заголовка: виды, списки имён, ограждения, struct, enum, указатели на функции, typedef	cdoor	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l2_frontend_useplan.lm2	G1	M1-M11	predef-строки заголовков прежнего фронтенда	translator	-	discarded	GATE predef:
+src/l2src/l2_frontend_useplan.lm2	G2	M12	включение C-заголовков	cdoor	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l2_frontend_useplan.lm2	G3	M13	смещение ребра в матрице таблиц использования	open	-	open	Q2
+src/l2src/l2_frontend_useplan.lm2	G4	M14	дескриптор ссылки	translator	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l2_frontend_useplan.lm2	G5	M15-M17	ключи плана использований: поле, пространство имён	open	-	open	Q2
+src/l2src/l2_frontend_useplan.lm2	G6	M18-M23	источник ссылки: ядро, связанный путь и корень, запись, проекция пути	translator	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l2_frontend_useplan.lm2	G7	M24-M35	собственные ячейки: значение из выражения, типизированный null, статус, охраны записи	translator	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l2_frontend_useplan.lm2	G8	M36-M39	вывод: резерв отступа, живое место кода, значение поля графа, сдвиг отступа	translator	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l2_frontend_useplan.lm2	G9	M40-M52	implements дескриптора и план использований: выбор, привязка, проекция, допуск	open	-	open	Q2
+src/l2src/l2_frontend_useplan.lm2	G10	M53-M58	экземпляр типа и модели при выводе: дочерняя модель, значение типа	translator	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l2_frontend_useplan.lm2	G11	M59-M61	площадка блока, вывод доставки письма, неявный throw	translator	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l2_frontend_useplan.lm2	G12	M62-M63	поиск факта запроса и приёмник использования	open	-	open	Q2
+src/l2src/l2_frontend_useplan.lm2	G13	M64-M69	C-имена собственных ячеек, имя адреса, добавление выражений вхождения	translator	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l2_frontend_useplan.lm2	G14	M70-M75	заметки использований: узел, дочерняя единица, модель, ячейка, типы при записи	open	-	open	Q2
+src/l2src/l2_frontend_useplan.lm2	G15	M76-M90	таблицы плана допуска d105: рост, ячейки, разрешение поля, каталог требований	open	-	open	Q2
+src/l2src/l2_frontend_useplan.lm2	G16	M91-M94	вывод в C ячеек каталога, ссылок, областей и покрытия	open	-	open	Q3
+src/l2src/l2_frontend_useplan.lm2	G17	M95-M107	режим приёма, таблицы d105, рёбра, пары, заметки, подготовка пары	open	-	open	Q2
+src/l2src/l2_frontend_useplan.lm2	G18	M108-M131	план использований и областей приёма: уровни, путь, построение, ячейки	open	-	open	Q2
+src/l2src/l2_frontend_useplan.lm2	G19	M132-M148	поток приёма d105: вместимость, возможность, отказ, захват источников, закрытие	open	-	open	Q2
+src/l2src/l2_frontend_useplan.lm2	G20	M149-M166	таблицы мест d105a/d105x, замыкания, якоря, вычисление и резерв тождеств	open	-	open	Q2
+src/l2src/l2_frontend_useplan.lm2	G21	M167-M172	вывод записей допуска источника, затравки и слотов, таблиц d105 в C	open	-	open	Q3
+src/l2src/l2_frontend_useplan.lm2	G22	M173-M175	достижимость вложенных методов и слияние аргументов вызываемого	open	-	open	Q4
+src/l2src/l2_frontend_useplan.lm2	G23	M176	значение собственной ячейки модели при выводе	translator	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_implements.lm2	G1	M1-M12	predef-строки заголовков прежнего слоя implements	binding	-	discarded	GATE predef:
+src/l2src/lmx_implements.lm2	G2	M13	включение C-заголовков	cdoor	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_implements.lm2	G3	M14-M19	тип и вид значения по адресу, регистрация области, implements по диапазону арены	types	-	discarded	CORE 0.2 #3
+src/l2src/lmx_implements.lm2	G4	M20-M27	вид соответствия, проверка ожидающей строки, подготовка вида, маски	open	-	open	Q1
+src/l2src/lmx_implements.lm2	G5	M28-M31	имя места как код его написания	names	-	discarded	CORE 0.2 #1
+src/l2src/lmx_implements.lm2	G6	M32-M52	именованный вид, заполнение дыр, разрешённый вид, контракт ссылок, кеш контрактов	open	-	open	Q1
+src/l2src/lmx_implements.lm2	G7	M53-M73	разбор вызываемого: фактические, позиции, именованные формальные, привязка записанных	binding	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_implements.lm2	G8	M74-M99	проекция и составление видов соответствия, запись по (value, req), источник	open	-	open	Q1
+src/l2src/lmx_implements.lm2	G9	M100-M113	головы и места вызываемого, именованные места, открытие мест вызова, приём в поле	binding	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_implements.lm2	G10	M114-M131	карты и виды: совпадение, обоснование, join, публикация доказанных	open	-	open	Q1
+src/l2src/lmx_implements.lm2	G11	M132-M148	допуск операции и приёма: шаблоны, заголовки, контекст, требования, интерфейс	binding	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_implements.lm2	G12	M149-M159	дренаж, регистрация и клон карт, сохранение исполнения, координаты и слот	open	-	open	Q1
+src/l2src/lmx_implements.lm2	G13	M160-M161	связанные операнды вызываемого	binding	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_implements.lm2	G14	M162-M172	слот и индекс кода, цепочка, допуск ребра, достижимость, составление копии	open	-	open	Q1
+src/l2src/lmx_implements.lm2	G15	M173-M175	часть вызываемого, сравнение throws, место вызываемого	binding	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_pool.lm2	G1	M1-M2	predef-строки заголовков пула и индекса	arena	-	discarded	GATE predef:
+src/l2src/lmx_pool.lm2	G2	M3	включение C-заголовков	cdoor	-	queued	PORTING PARTIAL/MAPPED
+src/l2src/lmx_pool.lm2	G3	M4-M8	пересчёт байтов чанка в клетки по шагу типизированного пула	arena	-	discarded	CORE 0.2 #3
+src/l2src/lmx_pool.lm2	G4	M9	добавление чанка в арену и запись его интервала	arena	arena.lm2:Arena\arena_chunk\add	partial	PORTING PARTIAL/MAPPED
+src/l2src/lmx_pool.lm2	G5	M10-M14	типизированный пул: открытие, освобождение, выдача клетки и n клеток	arena	-	discarded	CORE 0.2 #3
+src/l2src/lmx_pool.lm2	G6	M15-M22	полезная нагрузка записи, создание хранилища, записи Array и Structure, лист, пул над интервалом	open	-	open	Q6
+src/l2src/lmx_pool.lm2	G7	M23-M25	запечатывание пула профиля и счётчик выданных клеток	arena	-	discarded	CORE 0.2 #3
+src/l2src/lmx_pool.lm2	G8	M26	описание Array со встроенным VoidArray в заголовке	records	-	discarded	CORE 0.2 #4
+src/l2src/lmx_pool.lm2	G9	M27-M29	цепочка чанков массива: голова, чанк по адресу, исключение чанка	arena	-	queued	PORTING PARTIAL/MAPPED
+tools/build.lm2	G1	M1-M4	запуск шагов сборки: компилятор, журнал команды, шаг с тайм-аутом	tool	-	queued	CORE 0.3
+tools/build.lm2	G2	M5-M7	запуск фронтенда, слова argv, флаги компиляции	tool	-	queued	CORE 0.3
+tools/build.lm2	G3	M8-M10	сборка и запуск программы: bld_program, bld_program_k, bld_run	tool	-	queued	CORE 0.3
+tools/build.lm2	G4	M11	число строк файла, равных заданной	tool	-	queued	CORE 0.3
+tools/build.lm2	G5	M12-M13	проверка кода имени l2_ids и native-привязки по дескриптору l2_nsp	tool	-	discarded	BANNED l2_ids
+tools/build.lm2	G6	M14-M19	свидетель обхода, SHA-256 файла, дочерняя сборка, сравнение образов exe	tool	-	queued	CORE 0.3
+tools/build.lm2	G7	M20	запись заголовков сборки	tool	-	queued	CORE 0.3
+tools/build.lm2	G8	M21-M33	сборка фронтенда: выбранные заголовки, манифест, части P0 и бэкенда, libc, машинный модуль	tool	-	queued	CORE 0.3
+tools/build.lm2	G9	M34	декларации lmx: активация, LmxOp, VoidArray, lmx_ids	cdoor	-	discarded	BANNED LmxOp
+tools/build.lm2	G10	M35	декларации блоков арены	cdoor	-	queued	-
+tools/build.lm2	G11	M36	декларации арены с fncall	cdoor	-	discarded	BANNED fncall
+tools/build.lm2	G12	M37	декларации scratch	cdoor	-	queued	-
+tools/build.lm2	G13	M38	декларации имён источника LmxSourceName	cdoor	-	discarded	BANNED LmxSourceName
+tools/build.lm2	G14	M39	декларации кодов идентификаторов LMX_ID_*	cdoor	-	discarded	BANNED LMX_ID_*
+tools/build.lm2	G15	M40	состояние таблиц lmx_ids	cdoor	-	discarded	BANNED lmx_ids
+tools/build.lm2	G16	M41-M44	декларации состояния графа, типов и сборщика	cdoor	-	queued	-
+tools/build.lm2	G17	M45-M46	декларации implements и его разрешения	cdoor	-	queued	-
+tools/build.lm2	G18	M47-M61	декларации копирования графа, merge, post, call, часов, расписания, менеджера, ребёнка	cdoor	-	queued	-
+tools/build.lm2	G19	M62	декларации Thread со слоем VoidArray	cdoor	-	discarded	BANNED VoidArray
+tools/build.lm2	G20	M63-M69	декларации обхода, состояния, корня, сообщения, значения, примитива	cdoor	-	queued	-
+tools/build.lm2	G21	M70	декларации обхода с кодами операций LMX_WALK_OP_*	cdoor	-	discarded	BANNED LMX_WALK_OP_*
+tools/build.lm2	G22	M71-M77	декларации Win32, POSIX, роста массива, десятичных, доставки, интерпретатора	cdoor	-	queued	-
+tools/build.lm2	G23	M78-M79	общая запись файлов деклараций и запись всех деклараций	open	-	open	Q7
+tools/build.lm2	G24	M80	профиль примитивов для сборки	tool	-	queued	CORE 0.3
+tools/build.lm2	G25	M81	сборка ядра L2 из списка машинных модулей прежнего ядра	open	-	open	Q8
+tools/build.lm2	G26	M82-M84	декларации драйвера запуска и сборка драйвера L2	open	-	open	Q9
+tools/build.lm2	G27	M85-M93	сборка рантайма, графа, объектов и линковка фронтенда, проверка и самосборка	tool	-	queued	CORE 0.3
+tools/build.lm2	G28	M94-M100	декларации P0, состояния и описаний машинных типов, приёма источника	cdoor	-	queued	-
+tools/build.lm2	G29	M101	декларации состояния прежнего фронтенда (ячейки l2_*)	translator	-	discarded	CORE 0.2 #13
+tools/build.lm2	G30	M102-M104	агрегат, корень и хост фронтенда: тонкий main	tool	-	queued	CORE 0.3
+tools/build.lm2	G31	M105-M110	декларации иммутабельного запроса, портов парсера, libc ABI	cdoor	-	queued	-
+tools/build.lm2	G32	M111	шаг сборки P0 L2	tool	-	queued	CORE 0.3
+tools/build.lm2	G33	M112	выбранная сборка P0 L2 из списков машинных модулей	open	-	open	Q8
+tools/build.lm2	G34	M113	сборка бэкенда: затравочный спутник	tool	-	queued	CORE 0.3
+tools/build.lm2	G35	M114	декларации scratch бэкенда L1	cdoor	-	queued	-
+tools/build.lm2	G36	M115-M116	сборка бэкенда, выбранные машинные модули	tool	-	queued	CORE 0.3
+tools/build.lm2	G37	M117-M118	декларации состояния и корня бэкенда L1	cdoor	-	queued	-
+tools/docs_matcher.lm2	G1	M1-M6	сопоставление строк документов: цепочки, самая длинная, слияние, коды изменений	open	-	open	Q10
+tools/docs_pairs.lm2	G1	M1-M8	проверка пар документов на двух языках: маркеры, ссылки, абзацы, языки	open	-	open	Q10
+tools/l2trans.lm2	G1	M1	включение C-заголовков и вход графа	cdoor	-	queued	-
+tools/l2trans.lm2	G2	M2	predef-строка	tool	-	discarded	GATE predef:
+tools/l2trans.lm2	G3	M3-M11	вход l2trans: письмо MainLetter и main со списком аргументов	tool	-	queued	CORE 0.3
+tools/lmxtool_methods.lm2	G1	M1-M3	включения частей text, winargs, sha256	cdoor	-	queued	-
+tools/lmxtool_methods.lm2	G2	M4	ветка os: платформенные приёмники инструмента	tool	-	queued	CORE 0.3
+tools/lmxtool_methods.lm2	G3	M5-M9	хеш файла, сумма проверок, поиск строки, запуск себя дочерним	tool	-	queued	CORE 0.3
+tools/lmxtool_methods.lm2	G4	M10-M16	самопроверки: аргументы, выходы, потоки, cwd, тайм-аут, отказ запуска, поток хеша	tool	-	queued	CORE 0.3
+tools/lmxtool_methods.lm2	G5	M17-M20	проверки хеша, свидетельств, копии исполняемого и записи	tool	-	queued	CORE 0.3
+tools/lmxtool_methods.lm2	G6	M21-M23	схема набора проверок, воспроизведение строк, списки проверок	tool	-	queued	CORE 0.3
+tools/lmxtool_methods.lm2	G7	M24-M27	самотест, дочерние команды, запуск проверок и главный вход	tool	-	queued	CORE 0.3
+tools/os_filesystem.lm2	G1	M1	включение C-заголовков	cdoor	-	queued	-
+tools/os_filesystem.lm2	G2	M2-M3	список записей каталога: освобождение и добавление	tool	-	queued	CORE 0.3
+tools/os_filesystem.lm2	G3	M4	ветка os: обход каталогов платформы	tool	-	queued	CORE 0.3
+tools/text.lm2	G1	M1-M10	текстовые помощники инструмента: копия, склейка, сравнение, число, путь, hex	tool	-	queued	CORE 0.3
+tools/text.lm2	G2	M11-M15	чтение и запись файла целиком, предел размера, существование, равенство файлов	tool	-	queued	CORE 0.3

@@ -1,0 +1,181 @@
+module	group	items	purpose	component	draft	disposition	basis
+src/l2src/l2_driver.lm2	G1	M1-M14	predef-строки объявлений, импортируемых носителем	tool	-	discarded	GATE predef:
+src/l2src/l2_driver.lm2	G2	M15	включения C-заголовков (stdio, stdlib, string, limits, stdint)	cdoor	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/l2_driver.lm2	G3	M16-M23	define: псевдонимы C-имён входов драйвера (driver_program и другие)	open	-	open	Q1
+src/l2src/l2_driver.lm2	G4	M24-M26	слова командной строки в код типа, проверка числа в ячейке, ширина merge-факта	open	-	open	Q2
+src/l2src/l2_driver.lm2	G5	M27	слова формы -> коды операций LMX_WALK_OP_*	tool	-	discarded	BANNED LMX_WALK_OP_*
+src/l2src/l2_driver.lm2	G6	M28-M29	разбор целого и сравнение написания слова в наблюдателе формы	open	-	open	Q2
+src/l2src/l2_driver.lm2	G7	M30-M31	профиль корня по диапазону и признак запечатанного пула	tool	-	discarded	CORE 0.2 #3
+src/l2src/l2_driver.lm2	G8	M32-M33	операция узла и роль источника по голове LmxOp	tool	-	discarded	BANNED LmxOp
+src/l2src/l2_driver.lm2	G9	M34	печать имени источника по таблице код->имя	tool	-	discarded	BANNED lmx_ids
+src/l2src/l2_driver.lm2	G10	M35	печать владельческого узла через VoidArray	tool	-	discarded	BANNED VoidArray
+src/l2src/l2_driver.lm2	G11	M36	вывод событий графа в файл из переменной среды	open	-	open	Q2
+src/l2src/l2_driver.lm2	G12	M37-M47	наблюдатель формы: поиск операции, тела, значений, владельцев на VoidArray	tool	-	discarded	BANNED VoidArray
+src/l2src/l2_driver.lm2	G13	M48	ячейки арены по пулам для наблюдения	tool	-	discarded	CORE 0.2 #3
+src/l2src/l2_driver.lm2	G14	M49-M50	обёртка проверки формы и счётчик проверок с печатью FAIL	open	-	open	Q2
+src/l2src/l2_driver.lm2	G15	M51-M52	проверки таблицы идентификаторных кодов и цепочки активаций	tool	-	discarded	BANNED lmx_ids
+src/l2src/l2_driver.lm2	G16	M53-M55	зонды и установка подмены диспетча на LmxOp, VoidArray, пулах	tool	-	discarded	BANNED LmxOp
+src/l2src/l2_driver.lm2	G17	M56	целый аргумент командной строки по номеру	open	-	open	Q2
+src/l2src/l2_driver.lm2	G18	M57-M59	осмотр диапазонов профилей, merge и графа на VoidArray	tool	-	discarded	BANNED VoidArray
+src/l2src/l2_driver.lm2	G19	M60-M64	пути, мутации и проверки формы графа по кодам операций	tool	-	discarded	BANNED LmxOp
+src/l2src/l2_driver.lm2	G20	M65-M71	зонды остановки хода (stop_*) для проверки исполнителя	open	-	open	Q2
+src/l2src/l2_driver.lm2	G21	M72-M74	слияние гнёзд и копия native-вызова на VoidArray и таблице имён	tool	-	discarded	BANNED VoidArray
+src/l2src/l2_driver.lm2	G22	M75-M86	драйвер запуска и наблюдения: программа, ход, почта, запуск корня, main	open	-	open	Q2
+src/l2src/lmx_arena.lm2	G1	M1-M10	predef-строки интерфейса менеджера арены	arena	-	discarded	GATE predef:
+src/l2src/lmx_arena.lm2	G2	M11-M13	включения C-заголовков	cdoor	-	queued	PORTING PARTIAL/MAPPED
+src/l2src/lmx_arena.lm2	G3	M14-M19	доступ к индексу арены как к встроенному динамическому массиву в заголовке	arena	-	discarded	CORE 0.2 #4
+src/l2src/lmx_arena.lm2	G4	M20-M22	открыть арену (полную, вид источника, простую); набросок создаёт полную арену	arena	arena.lm2:Arena\chunk_size\create	partial	PORTING PARTIAL/MAPPED
+src/l2src/lmx_arena.lm2	G5	M23-M29	поиск и списки массивов по виду и профилю в типизированных пулах	arena	-	discarded	CORE 0.2 #3
+src/l2src/lmx_arena.lm2	G6	M30-M31	интервал блока входит в индекс и выходит из него; набросок индексирует chunk целиком	arena	arena.lm2:Arena\arena_to_ref_KernelPages\index | arena.lm2:Arena\chunk\release	partial	PORTING PARTIAL/MAPPED
+src/l2src/lmx_arena.lm2	G7	M32-M33	точка отката арены и откат хвоста	arena	checkpoint.lm2:Checkpoint\scratch_arena\mark | checkpoint.lm2:Checkpoint\arena_point\revert | arena.lm2:Arena\arena\mark | arena.lm2:Arena\arena\rewind	carried	PORTING PARTIAL/MAPPED
+src/l2src/lmx_arena.lm2	G8	M34-M53	выдача ячеек и записей из типизированных пулов по профилю, чтение указательных ячеек	arena	-	discarded	CORE 0.2 #3
+src/l2src/lmx_arena.lm2	G9	M54	присоединение арены-донора к арене: цепочки, имена, резервы переходят без копирования	arena	ownership.lm2:Ownership\destination_source_to_int\preflight | ownership.lm2:Ownership\destination_source_to_int\splice | ownership.lm2:Ownership\destination_source_to_int\attach	carried	PORTING PARTIAL/MAPPED
+src/l2src/lmx_arena.lm2	G10	M55	освобождение всего, чем владеет арена	arena	arena.lm2:Arena\arena\release | ownership.lm2:Ownership\arena\release	carried	PORTING PARTIAL/MAPPED
+src/l2src/lmx_arena.lm2	G11	M56	следующее поколение метки прохода сборки	arena	-	discarded	CORE 0.2 #6
+src/l2src/lmx_arena.lm2	G12	M57-M61	таблица соответствий implements: место, усечение, подрезка, счёт владельцев контракта	binding	-	queued	PORTING PARTIAL/MAPPED
+src/l2src/lmx_arena_blocks.lm2	G1	M1	predef-строка заголовка списка блоков	arena	-	discarded	GATE predef:
+src/l2src/lmx_arena_blocks.lm2	G2	M2	включение stdlib	cdoor	-	queued	PORTING PARTIAL/MAPPED
+src/l2src/lmx_arena_blocks.lm2	G3	M3-M8	список блоков арены: хвост, вставка, снятие, перенос, освобождение; набросок держит цепочку chunk	arena	arena.lm2:Arena\arena_chunk\add | arena.lm2:Arena\chunk\release | ownership.lm2:Ownership\destination_source_to_int\splice	partial	PORTING PARTIAL/MAPPED
+src/l2src/lmx_ids.lm2	G1	M1-M3	predef-строки заголовка и состояния таблицы идентификаторов	names	-	discarded	GATE predef:
+src/l2src/lmx_ids.lm2	G2	M4-M5	включения string и stdlib	cdoor	-	queued	PORTING OPEN/MAPPED
+src/l2src/lmx_ids.lm2	G3	M6-M7	затвор таблиц кодов: взять и отдать	names	-	discarded	BANNED lmx_ids
+src/l2src/lmx_ids.lm2	G4	M8-M9	порядок сравнения написаний и признак головы ссылки из одних @	open	-	open	Q3
+src/l2src/lmx_ids.lm2	G5	M10-M20	числовые коды идентификаторов: рост, выдача, засев, код<->имя, публикация таблицы единицы	names	-	discarded	BANNED lmx_ids
+src/l2src/lmx_reparent.lm2	G1	M1-M6	predef-строки заголовков reparent и смежных модулей	graph	-	discarded	GATE predef:
+src/l2src/lmx_reparent.lm2	G2	M7	включения string и stdlib	cdoor	-	queued	PORTING PARTIAL/MAPPED
+src/l2src/lmx_reparent.lm2	G3	M8	поиск корней запечатанных профилей по диапазону	graph	-	discarded	CORE 0.2 #3
+src/l2src/lmx_reparent.lm2	G4	M9	проверка, что удерживаемая ветвь не ссылается на старый адрес	graph	retention.lm2:Retention\arena_branch\check	partial	PORTING PARTIAL/MAPPED
+src/l2src/lmx_reparent.lm2	G5	M10	видимость владельца из предложенной цепочки родителей	graph	reparent.lm2:Reparent\home_moved_view_proposed_external_prepare\context\context_subject\context_subject_todo_value_place\context_item_value\find	carried	PORTING PARTIAL/MAPPED
+src/l2src/lmx_reparent.lm2	G6	M11-M12	очередь рёбер правки и их освобождение; рёбра лежат в scratch-арене наброска	graph	reparent.lm2:Reparent\arena_items_value\append | reparent.lm2:Reparent\home_moved_view_proposed_external_prepare\scratch_moved_proposed_home_view_external\create	carried	PORTING PARTIAL/MAPPED
+src/l2src/lmx_reparent.lm2	G7	M13-M18	чтение и запись companion-ячеек и носителей слота по типу пула	graph	-	discarded	CORE 0.2 #3
+src/l2src/lmx_reparent.lm2	G8	M19	носитель слота и проверка принадлежности домашнему интервалу	graph	retention.lm2:Retention\arena_address_count\inside | reparent.lm2:Reparent\home_moved_view_proposed_external_prepare\context\context_subject\scan	carried	PORTING PARTIAL/MAPPED
+src/l2src/lmx_reparent.lm2	G9	M20-M21	запись ребра правки (место, до, после, владелец) без дубликатов	graph	reparent.lm2:Reparent\home_moved_view_proposed_external_prepare\context\context_subject\context_subject_todo_value_place\context_owner_place_before\append	carried	PORTING PARTIAL/MAPPED
+src/l2src/lmx_reparent.lm2	G10	M22	предпроверка графа перед переносом: чужая ветвь выбирается по владельцу	graph	reparent.lm2:Reparent\home_moved_view_proposed_external_prepare\context\context_subject\scan | reparent.lm2:Reparent\home_moved_view_proposed_external_prepare\context\context_subject\context_subject_todo_value_place\follow	carried	PORTING PARTIAL/MAPPED
+src/l2src/lmx_reparent.lm2	G11	M23	обход переносимого поддерева и отказы цикла, корня исполнения	graph	reparent.lm2:Reparent\home_moved_view_proposed_external_prepare\context\context_subject\scan	carried	PORTING PARTIAL/MAPPED
+src/l2src/lmx_reparent.lm2	G12	M24-M25	потерянные профили и расширение носителей до неподвижной точки профилей	graph	-	discarded	CORE 0.2 #3
+src/l2src/lmx_reparent.lm2	G13	M26	расширение набора копирования: значение с владельцем вне цепочки копируется	graph	reparent.lm2:Reparent\home_moved_view_proposed_external_prepare\context\context_subject\context_subject_todo_value_place\follow	carried	PORTING PARTIAL/MAPPED
+src/l2src/lmx_reparent.lm2	G14	M27	выбор корней копирования из набора	open	-	open	Q4
+src/l2src/lmx_reparent.lm2	G15	M28	импорт профилей в вид источника	graph	-	discarded	CORE 0.2 #3
+src/l2src/lmx_reparent.lm2	G16	M29	вид источника как аргумент с проверкой канонического контекста	graph	reparent.lm2:Reparent\home_moved_view_proposed_external_prepare\run	carried	PORTING PARTIAL/MAPPED
+src/l2src/lmx_reparent.lm2	G17	M30	маршрут недостающего профиля	graph	-	discarded	CORE 0.2 #3
+src/l2src/lmx_reparent.lm2	G18	M31-M32	копия набора в scratch и её освобождение вместе с ареной	graph	reparent.lm2:Reparent\home_moved_view_proposed_external_prepare\context\context_arena_transfer\build | reparent.lm2:Reparent\home_moved_view_proposed_external_prepare\scratch_moved_proposed_home_view_external\create	carried	PORTING PARTIAL/MAPPED
+src/l2src/lmx_reparent.lm2	G19	M33	квалификация копии: порядок и запечатывание профилей	graph	-	discarded	CORE 0.2 #3
+src/l2src/lmx_reparent.lm2	G20	M34-M35	правки слотов копии и освобождение записей правок	graph	reparent.lm2:Reparent\home_moved_view_proposed_external_prepare\context\context_subject\context_subject_todo_value_place\context_owner_place_before\append | reparent.lm2:Reparent\home_moved_view_proposed_external_prepare\context\context_arena_transfer\build	carried	PORTING PARTIAL/MAPPED
+src/l2src/lmx_reparent.lm2	G21	M36	снятие временных импортов профилей	graph	-	discarded	CORE 0.2 #3
+src/l2src/lmx_reparent.lm2	G22	M37	публикация копии: присоединение арены и запись слотов	graph	reparent.lm2:Reparent\home_moved_view_proposed_external_prepare\context\context_arena_transfer\publish | ownership.lm2:Ownership\destination_source_to_int\attach	carried	PORTING PARTIAL/MAPPED
+src/l2src/lmx_reparent.lm2	G23	M38	пробный проход набора копирования для повтора с профилями	graph	-	discarded	CORE 0.2 #3
+src/l2src/lmx_reparent.lm2	G24	M39	подготовка переноса: все-или-ничего, эффекты только при публикации	graph	reparent.lm2:Reparent\home_moved_view_proposed_external_prepare\context\perform | reparent.lm2:Reparent\child_proposed\prepare | reparent.lm2:Reparent\home_moved_view_proposed_external_prepare\run	carried	PORTING PARTIAL/MAPPED
+src/l2src/lmx_reparent.lm2	G25	M40	закрытие набора копирования циклом недостающих профилей	graph	-	discarded	CORE 0.2 #3
+src/l2src/lmx_reparent.lm2	G26	M41	предпроверка переноса дочернего Thread	graph	reparent.lm2:Reparent\child_proposed\preflight | reparent.lm2:Reparent\home_moved_view_proposed_external_prepare\context\subjects	carried	PORTING PARTIAL/MAPPED
+src/l2src/lmx_turn.lm2	G1	M1-M5	predef-строки заголовков хода, почты, потомков, сборки, часов	thread	-	discarded	GATE predef:
+src/l2src/lmx_turn.lm2	G2	M6	исход конца хода: успех, провал, недействителен	thread	turn.lm2:Turn\item_now_body_status\item_to_int\successful	carried	PORTING PARTIAL/MAPPED
+src/l2src/lmx_turn.lm2	G3	M7-M9	тонкие обёртки хода: чтение цикла, конец хода, отказ границы	open	-	open	Q5
+src/l2src/lmx_turn.lm2	G4	M10	конец хода: публикация или сброс подготовленного до смены почтового ящика	thread	turn.lm2:Turn\item_now_body_status\finish	carried	PORTING PARTIAL/MAPPED
+src/l2src/lmx_types.lm2	G1	M1-M8	predef-строки заголовков типов, арены, графа	types	-	discarded	GATE predef:
+src/l2src/lmx_types.lm2	G2	M9-M12	включения C-заголовков	cdoor	-	queued	PORTING PARTIAL/MAPPED
+src/l2src/lmx_types.lm2	G3	M13-M14	затвор таблицы типов: взять и отдать	open	-	open	Q6
+src/l2src/lmx_types.lm2	G4	M15-M38	таблица типов по целым кодам: хеши, строки, поиск, выдача кода, откат	types	-	discarded	CORE 0.2 #1
+src/l2src/lmx_types.lm2	G5	M39-M41	общая голова описания: размер, выравнивание, вид полезной нагрузки, описания фиксированных типов	types	types.lm2:Types\arena_to_int\arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type\build | types.lm2:Types\item\bytes | types.lm2:Types\item\alignment	partial	PORTING PARTIAL/MAPPED
+src/l2src/lmx_types.lm2	G6	M42-M48	строки примитивного профиля: имя, размер, выравнивание, равные поля, ширина	types	-	queued	PORTING PARTIAL/MAPPED
+src/l2src/lmx_types.lm2	G7	M49-M52	текстовое, системное и отсутствующее описание, строки начальной загрузки семейства	types	types.lm2:Types\arena_to_int\arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type\build | types.lm2:Types\arena_item\absent	partial	PORTING PARTIAL/MAPPED
+src/l2src/lmx_types.lm2	G8	M53-M58	описания C-двери (c.X): имя, каноническое описание, строки, ссылки начальной загрузки	open	-	open	Q7
+src/l2src/lmx_types.lm2	G9	M59-M60	готовность семейства при первом запросе и каноническая строка описания	types	types.lm2:Types\arena_to_int\start | types.lm2:Types\arena_canonical\start	partial	PORTING PARTIAL/MAPPED
+src/l2src/lmx_types.lm2	G10	M61-M62	таблица преобразований направленных пар TYPE и поиск пары	types	-	queued	PORTING PARTIAL/MAPPED
+src/l2src/lmx_types.lm2	G11	M63-M67	описание по целому коду типа, видимость строки, поле по строке, c-описание	types	-	discarded	CORE 0.2 #1
+src/l2src/lmx_types.lm2	G12	M68	описание отсутствия (uninit) строки как одного TypeRef	records	-	queued	PORTING PARTIAL/MAPPED
+src/l2src/lmx_types.lm2	G13	M69	номер строки по описанию	types	-	discarded	CORE 0.2 #1
+src/l2src/lmx_types.lm2	G14	M70-M73	чтение интернированных описаний: элемент, строка ссылки, плоская база, видимость	types	-	queued	PORTING PARTIAL/MAPPED
+src/l2src/lmx_types.lm2	G15	M74-M75	описание и интернирование полного требования: конструктор, глубина, оси, элемент	types	types.lm2:Types\arena_family_bytes_alignment_target_shape_requirements\intern | types.lm2:Types\arena_family_bytes_alignment_target_shape_requirements\canonical\intern | types.lm2:Types\arena_element_axes\intern	partial	PORTING PARTIAL/MAPPED
+src/l2src/lmx_types.lm2	G16	M76-M79	описания указателя и массива над элементом	types	types.lm2:Types\arena_element_axes\intern | types.lm2:Types\arena_item\pointer	partial	PORTING PARTIAL/MAPPED
+src/l2src/lmx_types.lm2	G17	M80	описание модели-Структуры как полного требования	types	-	queued	PORTING PARTIAL/MAPPED
+src/l2src/lmx_types.lm2	G18	M81-M82	разбор описания на конструктор, счёт, оси и элемент	types	-	queued	PORTING PARTIAL/MAPPED
+src/l2src/lmx_types.lm2	G19	M83-M92	чтение головы описания: размер, выравнивание, вид, элемент массива, отсутствие	types	types.lm2:Types\item\bytes | types.lm2:Types\item\alignment | types.lm2:Types\arena_item\absent | types.lm2:Types\arena_item\pointer	partial	PORTING PARTIAL/MAPPED
+src/l2src/lmx_types.lm2	G20	M93-M97	описания видов записи, ссылки-связи, вычисляемого TYPE, квадратного массива, массива адресов	types	-	queued	PORTING PARTIAL/MAPPED
+src/l2src/lmx_types.lm2	G21	M98	допуск описания требованием по рангу и осям	open	-	open	Q8
+src/l2src/lmx_types.lm2	G22	M99-M100	описание объявления над головой и разыменование описания указателя	types	-	queued	PORTING PARTIAL/MAPPED
+src/l2src/lmx_types.lm2	G23	M101-M103	строки над снятой моделью в проходе и обход моделей арены	types	-	queued	PORTING PARTIAL/MAPPED
+src/l2src/lmx_types.lm2	G24	M104-M107	плоские части описания через базовый код и тип по диапазону	types	-	discarded	CORE 0.2 #3
+src/l2src/lmx_types.lm2	G25	M108	объявленное место указателя или модели без значения как запись TypeRef	records	-	queued	PORTING PARTIAL/MAPPED
+src/l2src/lmx_types.lm2	G26	M109	чтение TypeRef-префикса точной записи типизированного пула	types	-	discarded	CORE 0.2 #3
+src/l2src/lmx_types.lm2	G27	M110-M120	целые коды типов: интернирование, свойства строки, контрольная точка, откат, забывание, присоединение, обход	types	-	discarded	CORE 0.2 #1
+src/l2src/lmx_walk_values.lm2	G1	M1-M14	predef-строки заголовков значений, пулов, имён, исполнителя	interpreter	-	discarded	GATE predef:
+src/l2src/lmx_walk_values.lm2	G2	M15	включение C-заголовка	cdoor	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G3	M16-M17	временные векторы значений и ссылок на метке scratch	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G4	M18-M20	запись числа в слот кадра через профиль диапазона	interpreter	-	discarded	CORE 0.2 #3
+src/l2src/lmx_walk_values.lm2	G5	M21-M22	запись и чтение селектора места по имени (OF, PUT_OF)	interpreter	-	discarded	CORE 0.2 #2
+src/l2src/lmx_walk_values.lm2	G6	M23-M25	запись char, unsigned, ulong в слот кадра через профиль диапазона	interpreter	-	discarded	CORE 0.2 #3
+src/l2src/lmx_walk_values.lm2	G7	M26-M29	числовой тип и загрузка-запись числа по типу ячейки в области	interpreter	-	discarded	CORE 0.2 #3
+src/l2src/lmx_walk_values.lm2	G8	M30-M33	строки Value: очистка, ссылка с контекстом и частями	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G9	M34	допуск значения по общему принимающему описанию и паре модель/ссылки	binding	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G10	M35-M37	хранение значения, проекция значений, чужое значение с точным C-хранилищем	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G11	M38-M40	описание, размер и признак листа по пулу	interpreter	-	discarded	CORE 0.2 #3
+src/l2src/lmx_walk_values.lm2	G12	M41-M45	взять, установить, записать и выдать лист; ABI свидетеля листа	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G13	M46-M52	чужое значение: захват, владение, снимок и отделение скаляра	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G14	M53-M58	значения активации, место и чтение скалярного аргумента, результат вызова	binding	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G15	M59-M69	числовые значения: литерал, число, истина, величина, повышение, принятие, вмещение	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G16	M70-M71	приём значения принимающим контрактом и по графу	binding	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G17	M72	нулевой литерал против указателя	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G18	M73	унарная операция значения по кодам операций	interpreter	-	discarded	BANNED LMX_WALK_OP_*
+src/l2src/lmx_walk_values.lm2	G19	M74-M76	загрузка значения, ячейка значения, ссылка значения графа	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G20	M77-M83	слот-Структура, модель слота, чтение поля через карту пары, привязка и перепривязка слота	binding	-	discarded	CORE 0.2 #5
+src/l2src/lmx_walk_values.lm2	G21	M84-M89	нативный литерал, ширина типа, целые бинарные операции по кодам операций	interpreter	-	discarded	BANNED LMX_WALK_OP_*
+src/l2src/lmx_walk_values.lm2	G22	M90-M93	тип свидетеля, указательные ячейки, схожесть пулов, запись слота	interpreter	-	discarded	CORE 0.2 #3
+src/l2src/lmx_walk_values.lm2	G23	M94-M110	чтение узлов ходока по кодам операций и ролям: вид, код, бросок, ключ, голова, операция	interpreter	-	discarded	BANNED LmxOp
+src/l2src/lmx_walk_values.lm2	G24	M111-M115	источник PRIM и его фактические: поиск, значение, проверка, порядок	binding	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G25	M116-M118	ширина входа активации и открытие входных ячеек	binding	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G26	M119	тип, на который указывает указатель	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G27	M120-M124	место аргумента и свидетель листа аргумента	binding	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G28	M125-M128	атомарный операнд, знак атома, запись атома в место	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G29	M129	место аргумента по свидетелю	binding	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G30	M130	место скалярной ячейки	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G31	M131	место поля по имени и префиксу [] через lmx_code_*	interpreter	-	discarded	BANNED lmx_code_*
+src/l2src/lmx_walk_values.lm2	G32	M132-M133	именованное место и место ячейки графа	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G33	M134-M137	доступ к указателю, ABI ячейки, копирование и чтение места по ABI пула	interpreter	-	discarded	CORE 0.2 #3
+src/l2src/lmx_walk_values.lm2	G34	M138-M148	запись, загрузка, контекст, разыменование, адрес и приём указателя в местах	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G35	M149-M155	запись значения в место и поле: подготовка, писатель, объявленная модель	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G36	M156-M165	индекс, массив, размер, приведение и длина значения	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G37	M166-M168	запись аргумента и скалярное место по умолчанию	binding	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G38	M169-M173	результат нативного вызова: контекст, хранилище, назначение	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G39	M174-M186	рабочие ячейки активации: таблицы, поиск и создание рабочих рядов, держатели	interpreter	-	discarded	CORE 0.2 #7
+src/l2src/lmx_walk_values.lm2	G40	M187-M191	вход в тело и узел ходока по кодам операций	interpreter	-	discarded	BANNED LMX_WALK_OP_*
+src/l2src/lmx_walk_values.lm2	G41	M192-M205	открытие кадра, приём, разрешение входов, вход и активация кадра	binding	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G42	M206-M207	унарные данные вызова и запуск тела	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G43	M208-M212	допуск против принимающей модели, проекция модели, закрытая модель	binding	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G44	M213-M216	сравнение написанной головы с кодами слов языка и модель принимающего источника	binding	-	discarded	BANNED LMX_ID_*
+src/l2src/lmx_walk_values.lm2	G45	M217-M223	принимающий дом, модель заголовка, пара, допуск тела	binding	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G46	M224-M231	минимальная форма, режим места и проекция по кодам операций	interpreter	-	discarded	BANNED LMX_WALK_OP_*
+src/l2src/lmx_walk_values.lm2	G47	M232	привязка catch	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G48	M233-M236	форма операции, вызова и фактических по кодам операций; написанные имена	interpreter	-	discarded	BANNED LMX_WALK_OP_*
+src/l2src/lmx_walk_values.lm2	G49	M237-M246	выбранные входы, приём формальных и написанных фактических, раскладка, хранилище аргументов	binding	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G50	M247-M248	исполнение данных и индекс	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G51	M249-M252	throw, площадка обработчика блока и обязательство вызова	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G52	M253-M254	тело блока и его выполнение по кодам операций	interpreter	-	discarded	BANNED LMX_WALK_OP_*
+src/l2src/lmx_walk_values.lm2	G53	M255-M256	копия ячейки и захват	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G54	M257-M260	кадр, роль и неизменяемость по типизированным операционным ячейкам	interpreter	-	discarded	BANNED LMX_WALK_OP_*
+src/l2src/lmx_walk_values.lm2	G55	M261-M263	выбор вызываемого и подача значений диспетчу	binding	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G56	M264-M267	захват принимающих фактов, текущее значение и формальный по умолчанию	binding	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G57	M268-M280	связыватель вызова: форма, приём, завершение, целое, маршруты, готовые и выбранные значения, происхождение входов	binding	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G58	M281-M284	корень по имени, приём в корень и поле данных, scratch запуска	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G59	M285-M289	значения, запись, строки, результат и вход запуска кода	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G60	M290-M293	вызов, прим и приём результата	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G61	M294-M295	селектор поля и цель записи по имени	interpreter	-	discarded	CORE 0.2 #2
+src/l2src/lmx_walk_values.lm2	G62	M296-M297	вычисление результата по кодам операций	interpreter	-	discarded	BANNED LMX_WALK_OP_*
+src/l2src/lmx_walk_values.lm2	G63	M298-M299	отсутствие nil и сравнение с nil	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G64	M300	обёртка вычисления по кодам операций	interpreter	-	discarded	BANNED LMX_WALK_OP_*
+src/l2src/lmx_walk_values.lm2	G65	M301-M302	допуск значения и письма	binding	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G66	M303-M304	наблюдение тела с печатью имён по кодам и загрузка тела	interpreter	-	discarded	BANNED lmx_ids
+src/l2src/lmx_walk_values.lm2	G67	M305-M309	запуск корня программы: диспетч вызова, привязка и квалификация	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G68	M310-M315	вход активации по номеру: ячейка, имя, формальный, поиск входов, корень данных	binding	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G69	M316	поиск записи активации по имени	binding	-	discarded	BANNED LmxActivationBinding
+src/l2src/lmx_walk_values.lm2	G70	M317-M319	значение запуска и разрешение имени по цепочке активаций	binding	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G71	M320-M323	отметка свободного имени, удержанный захват, строки вызова	binding	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G72	M324-M329	запуск кода: форма, приём, запуск, захват и значения удержанных входов	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G73	M330	разрешение свободного входа активации по коду слова	binding	-	discarded	BANNED LMX_ID_*
+src/l2src/lmx_walk_values.lm2	G74	M331-M335	форма и маршруты именованных фактических, приём выбранного	binding	-	queued	PORTING OPEN/NEEDS_MAP
+src/l2src/lmx_walk_values.lm2	G75	M336-M337	значение args вызываемого и карта значений для merge	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
+tools/docs_check_fences.lm2	G1	M1-M3	поиск и вырезание ограждений кода для проверки ссылок документов	open	-	open	Q9
+tools/docs_control.lm2	G1	M1-M4	сборка семантики документов: архив, путь, сохранённый источник, docs_semantics_build	open	-	open	Q10
+tools/graph_trans.lm2	G1	M1	включения C-заголовков	cdoor	-	queued	-
+tools/graph_trans.lm2	G2	M2-M4	predef-строки модулей графа, переписывания, инструмента	tool	-	discarded	GATE predef:
+tools/graph_trans.lm2	G3	M5-M13	входы и main инструмента графа: parser, builder, интерпретатор и эмиттер одной программой	tool	-	queued	CORE 0.3
+tools/migrate.lm2	G1	M1-M7	миграция записей с двоеточием по переписи транслятора: места, пути, отчёт, запись	open	-	open	Q11

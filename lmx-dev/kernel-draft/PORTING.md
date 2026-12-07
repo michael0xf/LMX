@@ -252,8 +252,10 @@ rollback отказа, staged publication, stable service row, selective receive
 все входные байты принадлежат арене письма. Пользовательский граф R0 и его аргументы этим
 не заполняются. Поля нативного `ExecutorSettingsFields` именуют только этот интерфейс данных.
 
-`ExecutorMail\item_out_err_code\arena_model_graph_sender\exit` проверяет три используемых поля `{code, stdout, stderr}`:
-int и два Array<char>, а также typed sender и ожидаемый адрес R0. Прямой Message в sender
+`ExecutorMail\item_out_err_code\arena_graph_sender\exit` проверяет три используемых поля `{code, stdout, stderr}`:
+int и два Array<char>, а также typed sender и ожидаемый адрес R0. Это проверки письма, которое пишет R0; своей
+модели ядро не строит и не проверяет ([R1](../../design/plan-first-item/RECONCILIATION-RULINGS.md#r1)), общий
+`implements` с моделью выхода — этап 4. Прямой Message в sender
 slot, другой отправитель и другой тип code не принимаются. Host читает inbox по порядку,
 передаёт принятые байты в FILE handles и снимает временный execution token после записи.
 При отсутствии подходящего письма действует ответ по независимому success R0.

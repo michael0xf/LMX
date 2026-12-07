@@ -197,6 +197,8 @@ GraphTransfer:
                     return: context_value\copy(context target)
                 return: target
             ---
+        # with materialize set, a copy may read a source whose Thread runs (an external preparation, queued:
+        # HANDOFF.md#external-copy)
         copy:
             @byte: source value
             @lmx: session context

@@ -39,8 +39,6 @@ ExecutorMail:
             if: fields\workingDirectory = 0
                 return: 0
             return: branch
-        exit:
-            return: ExecutorMail\arena_code_output_output_count_error_error_count\create(arena 0 0 0U 0 0U)
         ---
     arena_sender_payload:
         @KernelArena: arena
@@ -173,9 +171,8 @@ ExecutorMail:
         @: err
         @int: code
         return: int
-        arena_model_graph_sender:
+        arena_graph_sender:
             @KernelArena: arena
-            @lmx: model
             @lmx: graph
             @lmx: sender
             return: @lmx
@@ -209,8 +206,7 @@ ExecutorMail:
                     return: Collection\arena_address_count\find(arena, (cast: (@byte) item\storage), length(item)) != 0
                 ---
             exit:
-                size_t: count sizeof(ExecutorExitFields) / sizeof(@)
-                if: arena_item_count\structure(arena, graph, sizeof(ExecutorEnvelopeFields) / sizeof(@)) = 0 || arena_item_count\structure(arena model count) = 0
+                if: arena_item_count\structure(arena, graph, sizeof(ExecutorEnvelopeFields) / sizeof(@)) = 0
                     return: 0
                 @ExecutorEnvelopeFields: envelope (cast: (@ExecutorEnvelopeFields) graph\storage)
                 @lmx: sender_type Retention\owner_value\read(arena, (cast: (@byte) envelope\sender))
@@ -220,13 +216,13 @@ ExecutorMail:
                 if: sender_shape\family != Types\arena_to_ref_lmx\pointer(arena) || \sender_shape\target != Types\arena_to_ref_lmx\message(arena) || \envelope\sender != sender
                     return: 0
                 @lmx: payload envelope\payload
-                if: arena_item_count\structure(arena payload count) = 0
+                if: arena_item_count\structure(arena, payload, sizeof(ExecutorExitFields) / sizeof(@)) = 0
                     return: 0
                 @ExecutorExitFields: actual (cast: (@ExecutorExitFields) payload\storage)
-                @ExecutorExitFields: expected (cast: (@ExecutorExitFields) model\storage)
-                if: Retention\owner_value\read(arena, (cast: (@byte) actual\code)) != Types\arena_to_ref_lmx\integer(arena) || Retention\owner_value\read(arena, (cast: (@byte) expected\code)) != Types\arena_to_ref_lmx\integer(arena)
+                # the letter is R0's own data: what its three fields hold decides whether it is the exit Message
+                if: Retention\owner_value\read(arena, (cast: (@byte) actual\code)) != Types\arena_to_ref_lmx\integer(arena)
                     return: 0
-                if: arena_item\valid(arena actual\standard_output) = 0 || arena_item\valid(arena actual\standard_error) = 0 || arena_item\valid(arena expected\standard_output) = 0 || arena_item\valid(arena expected\standard_error) = 0
+                if: arena_item\valid(arena actual\standard_output) = 0 || arena_item\valid(arena actual\standard_error) = 0
                     return: 0
                 return: payload
             ---
@@ -256,13 +252,10 @@ ExecutorMail:
             @KernelArena: arena (cast: (@KernelArena) \fields\parent_arena)
             @lmx: parent (cast: (@lmx) \fields\parent)
             @lmx: thread (cast: (@lmx) \fields\thread)
-            @lmx: model ExecutorMail\arena\exit(arena)
-            if: model = 0
-                return: 1
             while: ThreadMail\item_queue_to_size_t\count(parent Post\lane\inbox) != 0U
                 @lmx: letter ThreadMail\item_queue_to_ref_lmx\take(parent Post\lane\inbox)
                 @MessageFields: message Message\item_to_ref_MessageFields\fields(letter)
-                @lmx: payload arena_model_graph_sender\exit(arena, model, (cast: (@lmx) \message\graph), thread)
+                @lmx: payload arena_graph_sender\exit(arena, (cast: (@lmx) \message\graph), thread)
                 if: payload != 0
                     @lmx: token ExecutionRoots\arena_value\retain(arena, (cast: (@byte) letter))
                     if: token = 0

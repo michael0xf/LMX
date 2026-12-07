@@ -411,6 +411,8 @@ Reparent:
                 if: length(branches) != 0U
                     return: status\owner_refused
                 return: status\ok
+            # queued (HANDOFF.md#external-copy): an external preparation copies from an arena whose Thread may run; the source
+            # owner will copy, and the result will come by message
             perform:
                 int: result Reparent\home_moved_view_proposed_external_prepare\context\subjects(context)
                 if: result != status\owner_refused

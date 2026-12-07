@@ -41,6 +41,13 @@
 получено при параллельной нагрузке на машину. Во всех прогонах PASS входы
 до и после совпали, `stale=false`.
 
+ThreadSanitizer по П1 (WSL, gcc 11.4, тот же C прогона `verification-20261207-125511-d5a350480420`, сборка
+`-O1 -g -fsanitize=thread`): случаи `running`, `thread`, `executor`, `executor_mail`, `mail` завершились с кодом 0,
+предупреждений ThreadSanitizer нет; тест затравки `CallbackContexts.test_forks_share_canonical_records_and_keep_private_allocations`
+под ThreadSanitizer проходит. Среда исполнения TSan из gcc 11 не размещает теневую память при случайном размещении
+адресов ядра WSL2 («FATAL: ThreadSanitizer: unexpected memory mapping»), поэтому программы запускаются через
+`setarch $(uname -m) -R`.
+
 <a id="part-b2-windows-build"></a>
 ### Короткая проверка Б2 на цели Windows
 

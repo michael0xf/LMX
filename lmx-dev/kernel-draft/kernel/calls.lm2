@@ -19,6 +19,9 @@ Calls:
                 return: 1
             if: Arena\arena_address\owns_value(arena, (cast: (@byte) graph)) = 0
                 return: 1
+            return: install()
+        install:
+            # the native entry of this graph in the table of this arena
             @lmx: entry RuntimeRecords\arena_parent_count\create_shape(arena, graph, sizeof(NativeEntryFields) / sizeof(@))
             if: entry = 0
                 return: 1
@@ -27,20 +30,6 @@ Calls:
             if: fields\body = 0
                 return: 1
             return: Tables\arena_key_value\native(arena graph entry)
-        ---
-    arena_graph:
-        @KernelArena: arena
-        @lmx: graph
-        return: @lmx
-        row:
-            # the row of the native entry of this graph: in this arena, then in the arena that owns the graph
-            @lmx: found Tables\arena_key\native_row(arena graph)
-            if: found = 0
-                @KernelArena: owner GraphTransfer\arena_address\find(arena, (cast: (@byte) graph))
-                if: owner != 0 && owner != arena
-                    found := Tables\arena_key\native_row(owner graph)
-                ---
-            return: found
         ---
     arena_graph_row_result:
         @KernelArena: arena
@@ -72,7 +61,7 @@ Calls:
         invoke:
             if: arena = 0 || arena\root = 0 || graph = 0 || result = 0
                 return: 1
-            return: arena_graph_row_result\call(arena graph Calls\arena_graph\row(arena graph) result)
+            return: arena_graph_row_result\call(arena graph Tables\arena_key\native_row(arena graph) result)
         ---
     entry_lexical:
         @Host: entry

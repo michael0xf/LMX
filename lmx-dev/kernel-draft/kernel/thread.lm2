@@ -186,6 +186,14 @@ Thread:
                 return: status\invalid
             if: \fields\mail != 0 || \fields\slot != 0 || \fields\graph != graph
                 return: status\invalid
+            # a graph of another arena brings the body its binder has for it: the Thread never reads that arena's table
+            if: Arena\arena_address\owns_value(arena, (cast: (@byte) graph)) = 0
+                @: body 0
+                if: Tables\arena_key_body\read(view graph @body) != 0
+                    return: status\invalid
+                if: body != 0 && Calls\arena_graph_body\install(arena, graph, (cast: (@Calls\Body) body)) != 0
+                    return: status\invalid
+                ---
             \fields\mail := mail
             \fields\slot := schedule
             \fields\api := @API
@@ -635,20 +643,16 @@ Thread:
         @lmx: graph
         return: @lmx
         body_row:
-            # the turn body is searched once: again for a graph not seen before, or, while the graph has no row, once the
-            # table of its arena changes
+            # A Thread reads only the table of its own arena; a graph of another arena brought its body at the binding.
+            # The row is searched once, for a new graph or, while there is no row, once the table changes.
             @KernelContext: context arena\context
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             if: context\graph = graph && (context\row != 0 || context\table = \roots\native)
                 return: context\row
-            @lmx: row Calls\arena_graph\row(arena graph)
             context\graph := graph
-            context\row := row
+            context\row := Tables\arena_key\native_row(arena graph)
             context\table := \roots\native
-            # a body of a graph of another arena may appear in that arena's table, so its absence is not remembered
-            if: row = 0 && Arena\arena_address\owns_value(arena, (cast: (@byte) graph)) = 0
-                context\graph := 0
-            return: row
+            return: context\row
         ---
     item_entry:
         @lmx: item

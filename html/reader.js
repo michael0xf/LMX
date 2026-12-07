@@ -15,6 +15,7 @@
     introduction: ["index.html", "html/introduction", "Introduction", "Введение"],
     catalog: ["html/catalog.html", "html/catalog", "Catalog", "Каталог"],
     patterns: ["html/patterns.html", "html/patterns", "Design pattern comparisons", "Сравнительные примеры шаблонов проектирования"],
+    examples: ["html/examples.html", "html/examples", "Source code examples", "Примеры исходного кода"],
     operators: ["html/operators.html", "html/operators", "Language operators", "Операторы языка"],
     semantics: ["html/read.html", "html/LMX_semantics", "Semantics", "Семантика"],
     grammar: ["html/read.html", "html/LMX_grammar", "Grammar", "Грамматика"],
@@ -213,6 +214,10 @@
     "patterns": [
       "Compare implementations of 131 design patterns and algorithms in Lingvamyxa (LMX) and other languages, with code listings and comparison tables.",
       "Сравнение 131 примера реализации шаблонов и алгоритмов на Lingvamyxa (LMX) и других языках. Исходные тексты, условия сравнения и таблицы размеров."
+    ],
+    "examples": [
+      "LMX source code examples grouped by topic: calls, binding, assignment, arrays, expressions and failure handling, with comments and complete source files.",
+      "Примеры исходного кода LMX по темам: вызовы, связывание, присваивание, массивы, выражения и обработка отказов. Комментарии и полные исходные файлы."
     ],
     "operators": [
       "Lingvamyxa (LMX) operators organized by group, with short descriptions, examples and links to the language and adapter documentation.",

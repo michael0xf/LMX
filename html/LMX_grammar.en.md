@@ -5,14 +5,14 @@ Lingvamyxa (LMX) uses one notation for data, programs, type descriptions and mar
 
 The **pure graph** is the grammatical representation of the written Structures and their links. Parsing preserves field order, nesting and the boundaries of source forms. The graph can contain any grammatically valid data, including repeated names, literals and Structures.
 
-The entire grammar describes Structures. For example, `f(1)` is a Structure with head `f` and one atom, `1`, in its body. The parser does not mark it as a call or declaration. Treating that Structure as executable code—the CODE role—is described in [semantics](LMX_semantics.en.md#data-code-roles). In other contexts it remains data even while the program is running.
+`f(1)` is a Structure with head `f` and one atom, `1`, in its body. The parser retains this form without marking it as a call or declaration. When executed in CODE, it calls `f` under the [semantic rules](LMX_semantics.en.md#data-code-roles); in other contexts it remains data, including while the program is running.
 
 <a id="parser-semantic-boundary"></a>
 ## Source levels and semantic roles
 
-P0 builds the source tree from indentation and the common structural boundaries. A decrease to any established level completes the intervening vertical blocks and selects the next field's parent. This rule applies equally to DATA and CODE, including decreases through several levels. Indentation is sufficient to complete a block; an explicit closing word or fence is optional.
+The source parser P0 builds the tree from indentation and the common structural boundaries. A decrease to any established level completes the intervening vertical blocks and selects the next field's parent. This rule applies equally to DATA and CODE, including decreases through several levels. Indentation is sufficient to complete a block; an explicit closing word or fence is optional.
 
-`return`, `end` and `until` use ordinary atom and Frame forms. Every occurrence stays at its written level. In DATA, `return` describes the result contract. In CODE, it performs the return from the enclosing callable. A written `end` receives its optional completion meaning from the semantic handler for its context.
+`return`, `end` and `until` are parsed as ordinary atoms and Frames and remain at their written levels. When the program is processed, `return` in DATA describes the result, while `return` in CODE returns from the current method. The use of `end` for a Structure or a Mix mark is explained [below](#close).
 
 In this method-body fragment, `if`, `else` and the last `return` are siblings:
 
@@ -25,9 +25,9 @@ else:
 return: 0
 ```
 
-Both branches continue to `return: 0` in the enclosing method. A headed Structure in CODE calls its target; the following sibling return belongs to that enclosing CODE. [Return and end](#close).
+After either branch, `return: 0` returns from the enclosing method. It is at the same level as `if` and `else`, so it belongs to the method body rather than the last branch.
 
-The same indentation rule applies to stored data. The following root has three fields: Document, end and return. The end and return fields keep their written data:
+Stored data uses the same indentation rule. The following root has three fields headed by `Document`, `end` and `return`. The last two contain `heading` and `"label"` respectively:
 
 ```lmx
 Document:
@@ -37,7 +37,7 @@ end: heading
 return: "label"
 ```
 
-A fence of 3–80 dashes remains an explicit structural boundary. Blank physical lines, paired delimiters and protected literals follow their own structural rules. A local Mix document uses the same parser; the Mix consumer interprets its end occurrences.
+A fence of 3–80 dashes explicitly sets a structural boundary. The rules for [blank lines](#blank-line-boundary), [brackets](#bounded) and [literals](#c-strings) are described separately. Each Mix mark is parsed as a local document by the same parser; the Mix handler reads its fields under the [markup rules](#mix).
 
 ## One notation for data and marks
 
@@ -207,7 +207,7 @@ A backslash immediately followed by a physical line ending splices that ending o
 line break"
 ```
 
-A closing ordinary quote must be followed by a field boundary. Adjacent ordinary string literals are separated by a space and remain distinct fields. Only their consumer can combine them:
+A closing ordinary quote must be followed by a field boundary. Adjacent ordinary string literals are separated by a space and remain distinct fields. Combining their values is an operation on already parsed data:
 
 ```lmx
 str := "должен" "стоять" "пробел" ",не как в Си"
@@ -359,6 +359,8 @@ A **level** is depth in the tree being written, specified by leading dots or ind
 
 In dotted notation, leading dots set the level; spaces and tabs between them do not change it. In indented notation, each new, deeper indentation opens one level regardless of the number of spaces. A dedent returns to one of the established levels. Dotted delimiters can also be used with indented notation.
 
+A dot after indentation spaces is an ordinary `.` atom; leading dots in canonical notation set levels. The adjacent pair `.(` starts a [modifier](#operation-depth).
+
 ```lmx
 Point:
 . int: x 4
@@ -418,7 +420,7 @@ D: (
 )
 ```
 
-The body has four fields: `a`, `b`, an anonymous Structure containing `c`, and `d`. The line containing `c` creates a nested Structure because it is one level deeper. A dot after indentation spaces is an ordinary `.` atom; leading dots in canonical notation set levels. The pair `.(` is recognized as a modifier.
+The body has four fields: `a`, `b`, an anonymous Structure with the single field `c`, then `d`. The line containing `c` creates a nested Structure because it is one level deeper. The line containing `d` returns to the level of `a` and `b`.
 
 Empty `()` is a bounded Structure. `(): value` instead has the distinct head `()` and a body containing `value`, just as `[]: value` has a symbolic head. A nonempty bounded group can also be a complete head before a colon, as in `(Model): p`; the group is retained as the complete head.
 
@@ -429,7 +431,7 @@ A square region can stand alone, precede a head or follow another item. Parsing 
 <a id="trailers"></a>
 ### 2.6 Structural boundaries
 
-A structural boundary completes a parsed region. A decrease to an established level is sufficient in DATA and CODE. Written end and return forms are ordinary fields with roles supplied by their own context.
+A structural boundary determines where a body ends. A decrease to an established level is sufficient in DATA and CODE. The parser retains written `end` and `return` forms as fields; the following subsections describe how they are processed when executing code or reading data.
 
 | Boundary | What it completes |
 |---|---|
@@ -462,12 +464,12 @@ match: value
 
 The indented fences delimit two anonymous child sections within `match`. The final fence is at level 0 and completes `match` as a whole.
 
-An anonymous section ends structurally at the applicable lower level, another marker, a bounded delimiter, a blank line or EOF. The same boundaries complete it in DATA and CODE; a written end is optional and handled semantically. A blank line closes to the document root without opening a new anonymous sibling.
+An anonymous section ends at the applicable lower level, another marker, a bounded delimiter, a blank line or EOF. These boundaries are sufficient in DATA and CODE. A blank line closes blocks to the document root without opening a new anonymous sibling.
 
 <a id="close"></a>
 #### 2.6.2 Optional semantic end
 
-A written `end: head` is an ordinary Frame at its source level. Its optional completion role belongs to the semantic handler of the consuming context. That handler matches the complete written head and source position of the corresponding Structure. For `dataset: harvest`, the head is dataset; for `[]: matrix`, it is []. Exact-identifier spelling is retained.
+In `end: head`, the parser retains an ordinary Frame at the level of that line. If a semantic handler uses it to complete a Structure, the handler matches `head` against the target Frame’s complete written head and checks its source position. For example, the head of `dataset: harvest` is `dataset`, and the head of `[]: matrix` is `[]`. An exact identifier is matched by its full spelling, including backticks.
 
 ```lmx
 D:
@@ -478,13 +480,13 @@ D:
     int: y 2
 ```
 
-P0 gives D the sibling fields Point, end and int. The semantic handler refers to the existing Point while every source parent stays unchanged. The same nesting is valid with the end field omitted: the dedent itself completes the intervening blocks, in DATA and in CODE. If end is written with a completion meaning, the handler checks its target and applicable context. In ordinary stored data, end may be an ordinary field.
+`D` has three sibling fields headed by `Point`, `end` and `int`. The dedent before `end` has already completed the body of `Point`. If `end: Point` is used to indicate completion, the handler checks that its target is the existing `Point` Frame and that this completion is valid in the given context. Every field keeps its original parent. The nesting is also valid without the `end` field. In stored data, `end` can simply name a field.
 
-A `Name :: description` form has the head and operands of its ordinary expression. An optional completion by head addresses an actual written Frame. Paired `)` and `]` retain their own required parser boundaries. Mix gives its end occurrences the completion meaning of the mark profile.
+`Name :: description` remains an ordinary expression with its operands and the `::` token; when checking `end`, the handler matches it to an actual written Frame. The parser requires the matching `)` or `]` to complete a round or square form. In Mix, the marks `{end: value}` and `{end}` close markup ranges under the [Mix rules](#mix-overlay).
 
 #### 2.6.3 Return in DATA and CODE
 
-The role of return follows its written DATA or CODE context:
+`return` in DATA describes a method’s result. In CODE, it returns from the method:
 
 ```lmx
 SquareData:
@@ -494,9 +496,11 @@ SquareData:
         return: x * x
 ```
 
-`return: int` belongs to SquareData and describes the result of methods using that DATA. `return: x * x` is inside square's CODE and performs square's return. The two occurrences have separate source positions and roles. A return written alongside square belongs to SquareData and has the result-description role there. A return after a call, if or else at the same body level acts in the enclosing callable, as in the [indentation example](#parser-semantic-boundary).
+`return: int` is in `SquareData` and specifies the result type of methods that use `SquareData` as their DATA. `return: x * x` is in the CODE of `square` and returns the product. The first `return` is alongside the declaration of `square` and belongs to `SquareData`; the second is nested in the body of `square`.
 
-`until: condition` is an ordinary form whose postcondition-loop meaning is supplied by its consuming semantic contract. Its written occurrence remains at its source level. Completion by indentation, a fence, a blank line or EOF creates no return value. [Return](LMX_semantics.en.md#return-in-data) · [control flow](LMX_semantics.en.md#branches).
+A `return` written after a call, `if` or `else` at the same body level executes in the method containing them, as in the [indentation example](#parser-semantic-boundary).
+
+`until: condition` also remains at its written level. When processing a loop, this field supplies its postcondition; see [control flow](LMX_semantics.en.md#branches). Completion by indentation, a fence, a blank line or EOF only bounds the body and supplies no return value. Result descriptions and executable returns are covered in [return semantics](LMX_semantics.en.md#return-in-data).
 
 <a id="blank-line-boundary"></a>
 #### 2.6.4 Blank physical lines
@@ -514,6 +518,8 @@ Next:
 ```
 
 `Root` and `Next` are separate root fields. The blank line completes all three nested blocks before `Next`. A separate, unindented `---` line can replace it while retaining the same boundary.
+
+The [factory example](LMX_semantics_guide.en.md#factory-result) also shows block ownership: `Product`, `Factory` and `Demo` remain three root Structures separated by blank lines. Replacing each such boundary with a `---` fence at level 0 preserves the tree.
 
 A blank line adds no graph field. Leading and repeated blank lines leave the level at 0. A later line with the old indentation is read relative to the new root; it does not continue the closed Structure. A single newline between two nonempty lines, or a single final newline at the end of a file, does not by itself form a blank line.
 
@@ -554,7 +560,7 @@ Within a Mix document, the closing `}` ends a line comment. Consequently `{#)}` 
 
 Mix adds marks alongside ordinary fields. Levels inside braces begin at zero regardless of the opening brace’s position. Quotes, comments and nested forms follow the common rules.
 
-Each `{...}` form is parsed as a separate document. In `{end: blue}`, the parser retains a separate Structure headed by `end` with the field `blue`. Mix semantics then connects such documents into markup and uses `blue` as the range's closing value.
+Each `{...}` form is parsed as a separate document. In `{end: blue}`, the parser retains a Frame headed by `end` with the field `blue`. The Mix handler reads this document as a mark that closes the latest active range with value `blue`.
 
 ```lmx
 item: {color: red} value
@@ -581,7 +587,7 @@ text
 {end: green}
 ```
 
-Closing `red` leaves `green` active, so the intervals intersect. Marks with the same value close latest-first. All intervals are retained in the markup. Their display and the handling of an unfinished interval are described in [Mix semantics](LMX_semantics.en.md#mix). The form `{end}` has its own braces; a written `end: head` is an ordinary Frame at its source level; its optional completion role belongs to the semantic handler.
+Closing `red` leaves `green` active, so the intervals intersect. Marks with the same value close latest-first. All intervals are retained in the markup. Their display and the handling of an unfinished interval are described in [Mix semantics](LMX_semantics.en.md#mix). The braces `{...}` bound the source of one mark; the opening and closing marks set the range’s boundaries.
 
 #### 2.8.3 Marks inside strings
 
@@ -663,7 +669,7 @@ Spaces around `::` are optional: `SumSignature::(int: a; int: b; return: int)` r
 <a id="postfix-pattern-grammar"></a>
 ### 3.4 Names use the common form
 
-`linear(2 + 3 * 4)` is a Frame with head `linear` and fields `2`, `+`, `3`, `*`, `4`. `P times 3` contains the names `P` and `times` and the number `3`. Both use the common grammar. Their meanings are described in the semantics of [`linear`](LMX_semantics.en.md#expression-notation) and [sequence operations](LMX_semantics.en.md#functional-receivers).
+`linear(2 + 3 * 4)` is a Frame with head `linear` and fields `2`, `+`, `3`, `*`, `4`. `P times 3` contains three neighboring fields: the names `P` and `times` and the number `3`. The parser retains this distinction between a nested body and a sequence of atoms. Evaluation of these forms is described in the semantics of [`linear`](LMX_semantics.en.md#expression-notation) and [sequence operations](LMX_semantics.en.md#functional-receivers).
 
 <a id="conditional-slice-grammar"></a>
 ### 3.5 The `?` and `:` form
@@ -981,7 +987,7 @@ The first two lines have a separately bounded group on each side. In the remaini
 <a id="positions"></a>
 ### 7.1 Unicode and line endings
 
-Unicode is accepted. CRLF is not normalized; both LF and CRLF are accepted.
+Source text accepts Unicode. LF, CRLF and CR line endings are retained as written; a CRLF pair counts as one line ending and is not converted to LF.
 
 <a id="automaton"></a>
 ### 7.2 Common nesting rules
@@ -1053,12 +1059,6 @@ end: doc
 
 All text between the fences forms one field of `doc`. Although the fences are unindented, the value remains inside `doc`.
 
-The [factory example](LMX_semantics_guide.en.md#factory-result) also shows block ownership: `Product`, `Factory` and `Demo` remain three root Structures separated by blank lines. Replacing each such boundary with a `---` fence at level 0 preserves the tree.
-
-### Reading further
-
-[Semantics](LMX_semantics.en.md) describes values, methods, execution and ownership; the [guide](LMX_semantics_guide.en.md) shows them in complete examples. The source specification is in the [canonical grammar](https://github.com/michael0xf/lmx/blob/main/docs/spec/LMX_grammar.en.md). Further details: [square-form parsing](../docs/spec/BRACKET_SUBPARSER.en.md), [type declarations](../docs/spec/TYPE_DECLARATION_FORMS.md), [Array storage](../docs/spec/ARRAY_STORAGE.en.md) and [Expression grouping](../docs/spec/EXPRESSION_ALGORITHM.md).
-
 <a id="ebnf"></a>
 ## 8. Formal grammar (EBNF)
 
@@ -1068,7 +1068,7 @@ The EBNF records the forms described above. `::=` introduces a rule, `|` separat
 
 Lexical classes follow the rules for [names](#identifiers), [literals](#c-strings), [raw blocks](#raw-quotes) and [comments](#comments). Line endings outside protected forms follow the common [level rules](#levels): a blank physical line completes blocks to the local root and resets the level to 0.
 
-The graph retains every written group. Empty `f()`, `f:` and vertical forms have the same empty body; `f: ()` contains one field, an empty Structure. Rule labels PREFIX, GROUP and INDEX identify source positions, not execution roles. The rule `expression ::= source_region` names the same LMX Structure. Removing single-element wrappers during evaluation is described in [Expression semantics](LMX_semantics.en.md#expression-structural-grouping); this grammatical projection unwraps nothing.
+The graph retains every written group. Empty `f()`, `f:` and vertical forms have the same empty body; `f: ()` contains one field, an empty Structure. The parameters `PREFIX`, `GROUP` and `INDEX` distinguish a square prefix, a standalone group and an index suffix. The rule `expression ::= source_region` uses the same content rules. Single-element wrappers are removed during evaluation under the [Expression rules](LMX_semantics.en.md#expression-structural-grouping); the source graph retains every group.
 
 ```ebnf
     program             ::= { empty_line | physical_item }
@@ -1158,7 +1158,8 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     symbolic_head       ::= ? a complete symbolic token under the lexical rules ?
     name                ::= bare_identifier | exact_identifier
 
-    // These lexical classes do not reserve names or decide method roles.
+    // These lexical classes reserve no names.
+    // The call target is selected during semantic processing.
     // Adjacent ordinary string literals require a separator and remain
     // distinct fields; combining their values belongs to their consumer.
     // Raw quote runs are recognized as complete runs, before ordinary quotes.
@@ -1200,8 +1201,8 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
                             whitespace, comment and attached Mix markup ?
 
     // return, end and until use ordinary atom/Frame productions.
-    // Their semantic roles follow their written DATA/CODE context.
-    // An optional end is handled semantically; return stays in its own context.
+    // P0 retains their fields at the written levels; the semantic handler
+    // reads them in DATA, CODE or Mix. An explicit end is optional.
 
     comment_body        ::= "#" ignored_until_newline_or_document_end
 
@@ -1435,7 +1436,9 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
 <a id="normal-form"></a>
 ### 8.2 Structural result
 
-In this projection, `Structure(...)` and `Frame(...)` describe the parse result. A Frame retains its head, body and completion reason separately. A comma separates fields; `;` closes a short form at its depth or, with no such form open, delimits anonymous Structures. Brackets, level changes, fences, blank lines and EOF retain their structural completion reasons. This describes the stored Structure; semantics determines its later use.
+In the following schema, `Structure(...)` and `Frame(...)` describe the parse result. A Frame separately retains its head, body and the boundary at which the body ended. `FrameBoundary` identifies that boundary: a semicolon, a matching bracket, a level decrease, a marker, a blank line or the end of input.
+
+A comma separates fields. A semicolon closes a short form at its depth or, with no such form open, delimits anonymous Structures. These boundaries govern graph construction; method execution and expression evaluation are described by semantics.
 
 ```ebnf
     SourceFile
@@ -1506,3 +1509,7 @@ In this projection, `Structure(...)` and `Frame(...)` describe the parse result.
     // All Structures and literal spellings remain as written; evaluating
     // an Expression later does not modify this grammatical result.
 ```
+
+### Reading further
+
+[Semantics](LMX_semantics.en.md) describes values, methods, execution and ownership; the [guide](LMX_semantics_guide.en.md) shows them in complete examples. The source specification is in the [canonical grammar](https://github.com/michael0xf/lmx/blob/main/docs/spec/LMX_grammar.en.md). Further details: [square-form parsing](../docs/spec/BRACKET_SUBPARSER.en.md), [type declarations](../docs/spec/TYPE_DECLARATION_FORMS.md), [Array storage](../docs/spec/ARRAY_STORAGE.en.md) and [Expression grouping](../docs/spec/EXPRESSION_ALGORITHM.md).

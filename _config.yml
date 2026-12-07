@@ -29,6 +29,16 @@ include:
   - '[e]xpression_slices'
   - '[a]ssignment_forms'
   - '[d]ynamic_binding'
+  # Source-example index: include each nested directory and the linked README.
+  # LMX suffixes below also cover new files inside these directories.
+  - '[a]rray_storage'
+  - '[d]ata_frames'
+  - '[l]mx_expression_revision'
+  - '[o]perator_depth'
+  - '[e]xternal_gpl_operators'
+  - '[d]oc_examples'
+  - '[n]egative'
+  - '[R]EADME.md'
   - '[L]MX_Fn_Receivers'
   - '[s]rc'
   - '[r]egex'

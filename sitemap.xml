@@ -31,6 +31,16 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/patterns.html?lang=ru" />
   </url>
   <url>
+    <loc>https://michael0xf.github.io/LMX/html/examples.html?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/examples.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/examples.html?lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/examples.html?lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/examples.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/examples.html?lang=ru" />
+  </url>
+  <url>
     <loc>https://michael0xf.github.io/LMX/html/operators.html?lang=en</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/operators.html?lang=en" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/operators.html?lang=ru" />

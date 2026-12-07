@@ -123,12 +123,13 @@ def jekyll_blocked_at(relative, filters):
     return None
 
 
-def check_jekyll_links(base):
+def check_jekyll_links(base, sources=None):
     """Reject direct reader links that Pages would omit despite a successful copy."""
     filters = jekyll_filters()
     errors = {}
     checked = set()
-    for source in (ROOT / "html").rglob("*.md"):
+    sources = sources if sources is not None else (ROOT / "html").rglob("*.md")
+    for source in sources:
         for href in markdown_targets(source.read_text(encoding="utf-8")):
             relative = local_document(href, source.relative_to(ROOT), base, reader=True)
             if not relative:
@@ -147,6 +148,32 @@ def check_jekyll_links(base):
             + details
         )
     return len(checked)
+
+
+def check_examples_index(base):
+    """Keep both example indexes complete, including their documentation copies."""
+    directory = ROOT / "docs/spec/examples"
+    expected = {path.relative_to(ROOT) for path in directory.rglob("*")
+                if path.is_file() and path.suffix.lower() in {".lmx", ".lm3", ".lm2", ".lm1"}}
+    if not expected:
+        raise ValueError("The source-example corpus is missing: docs/spec/examples/")
+    # This runnable Python example accompanies the two LMX listings in its README.
+    expected.update(Path("docs/spec/examples/external_gpl_operators") / name
+                    for name in ("README.md", "run.py"))
+    if missing := {path for path in expected if not (ROOT / path).is_file()}:
+        raise ValueError(f"Source-example files are missing: {', '.join(map(str, sorted(missing)))}")
+    pages = [ROOT / f"html/examples.{lang}.md" for lang in ("en", "ru")]
+    for page in pages:
+        targets = list(markdown_targets(page.read_text(encoding="utf-8")))
+        linked = {local_document(href, page.relative_to(ROOT), base, reader=True)
+                  for href in targets}
+        repository = "https://github.com/michael0xf/LMX/blob/main/"
+        linked.update(Path(unquote(urlsplit(href).path.removeprefix("/michael0xf/LMX/blob/main/")))
+                      for href in targets if href.startswith(repository))
+        if missing := expected - linked:
+            details = "\n".join(f"  {name}" for name in sorted(missing))
+            raise ValueError(f"{page.relative_to(ROOT)} omits source examples:\n{details}")
+    return check_jekyll_links(base, pages)
 
 
 def adapter_index_routes(index):
@@ -585,6 +612,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--publish-to", type=Path)
     mode.add_argument("--check", action="store_true", help="check linked files against Pages include/exclude rules without writing output")
+    mode.add_argument("--check-examples", action="store_true", help="check both source-example indexes and their Pages publication without loading the adapter catalog")
     mode.add_argument("--refresh-adapter-links", action="store_true", help="refresh method and library source anchors from the current grouped adapter index")
     mode.add_argument("--refresh-adapter-help", action="store_true", help="refresh sourced method help after argument blocks and source links")
     args = parser.parse_args()
@@ -592,6 +620,10 @@ def main():
     sitemap_url, = [line.split(None, 1)[1] for line in (ROOT / "robots.txt").read_text().splitlines()
                     if line.startswith("Sitemap: ")]
     base = urljoin(sitemap_url, "./")
+    example_count = check_examples_index(base)
+    if args.check_examples:
+        print(f"PASS: both source-example indexes are complete; {example_count} linked files exist and are allowed by _config.yml")
+        return
     adapter_help = refresh_adapter_help(base) if args.refresh_adapter_help else None
     adapter_links = adapter_source_links(base, refresh=args.refresh_adapter_links or args.refresh_adapter_help)
     # Sync also regenerates sitemap.xml on bb/gitlab mirrors without --publish-to.
@@ -621,7 +653,7 @@ def main():
 
     languages = ("en", "ru")
     add_pair({"en": "./", "ru": "?lang=ru"})
-    for name in ("catalog", "patterns", "operators"):
+    for name in ("catalog", "patterns", "examples", "operators"):
         add_pair({lang: f"html/{name}.html?lang={lang}" for lang in languages})
 
     docs = []

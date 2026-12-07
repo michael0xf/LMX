@@ -37,6 +37,7 @@
 | `1e092dfda` (голова `d14c1e640`) | П5, шаг 2: одна ячейка на владельца DATA в контексте активаций; кадр ставится только в пустую ячейку и восстанавливается тем, кто его поставил | PASS 14/14 (цель `linux`, `lp64`) | 501 | 1: намеренный `-Wint-to-pointer-cast` в `PhysicalCheck` |
 | `a3a725900` | П5, шаги 3–5: тело берёт на входе по указателю C на лексического владельца; значения по умолчанию заполняют функции поля по лексической цепочке владельца; принимающий кадр 6.1.3 заполняется цепочкой своего владельца; `e->bindings`, `lm_bound`, `frame_*` и `get_*` убраны | PASS 14/14 (цель `linux`, `lp64`) | 473 | 1: намеренный `-Wint-to-pointer-cast` в `PhysicalCheck` |
 | `151a0e04f` | проход операторов: 214 чтений `length` и 29 чтений `parent` — запросы `length(S)` и `parent(S)`, 23 записи заголовка — `sys\changeParent(S P)`; места найдены анализом самой затравки; 27 чтений остались там, где видимое объявление `parent` затеняет запрос; `parent` и `length` — обычные имена, `node` не переопределяется (семантика 13.2) | PASS 14/14 (цель `linux`, `lp64`) | 499 | 1: намеренный `-Wint-to-pointer-cast` в `PhysicalCheck` |
+| `8b6ca84f7` | цикл исполнителя `Executor\item_entry\run` ждёт слот между ходами R0, а не крутится; отказ хода R0 даёт `invalid`; случаи `driven`, `refused`, `renewed` в `tests/executor.lm2` | PASS 14/14 (цель `linux`, `lp64`); `executor` повторён 50 раз — 50 из 50 | 495 | 1: намеренный `-Wint-to-pointer-cast` в `PhysicalCheck` |
 
 Отчёты в клоне WSL: `build2/kernel-draft/verification-20261206-234420-e5408d704333/` (FAIL),
 `build2/kernel-draft/verification-20261207-004708-864059e0cef9/` (PASS),
@@ -56,7 +57,8 @@
 `build2/kernel-draft/verification-20261207-182922-6f82f9b697df/` (PASS, П5 шаг 1),
 `build2/kernel-draft/verification-20261207-183921-3f66f7d658e0/` (PASS, П5 шаг 2),
 `build2/kernel-draft/verification-20261207-184809-dd58eb5b1c87/` (PASS, П5 шаги 3–5),
-`build2/kernel-draft/verification-20261207-190352-f78e1311bbda/` (PASS, проход операторов). Время 2358 и 1855 с
+`build2/kernel-draft/verification-20261207-190352-f78e1311bbda/` (PASS, проход операторов),
+`build2/kernel-draft/verification-20261207-192413-06182e5bc0be/` (PASS, цикл исполнителя). Время 2358 и 1855 с
 получено при параллельной нагрузке на машину. Во всех прогонах PASS входы
 до и после совпали, `stale=false`.
 

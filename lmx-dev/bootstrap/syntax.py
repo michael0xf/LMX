@@ -635,13 +635,14 @@ class _ExpressionParser:
         while (following := self.peek()) is not None:
             op = following.text
             if op in {"(", "[", "\\", ".", "++", "--"}:
-                if op in {"(", "["} and left.kind in {"group", "array", "call", "index"}:
+                if op == "(" or op == "[" and left.kind in {"group", "array", "call", "index"}:
                     previous = self.tokens[self.pos - 1]
                     attached = (previous.line == following.line and
                                 previous.column + len(previous.text) == following.column)
                     if not attached:
-                        # Two adjacent written anonymous fields are not a call
-                        # or an index merely because their delimiters match.
+                        # Only an attached round group belongs to the item before it (grammar 2.2: bare f remains one
+                        # atom); across a space it is the next field.  Two written anonymous fields are not an index
+                        # merely because their delimiters match.
                         break
                 if 150 < minimum:
                     break

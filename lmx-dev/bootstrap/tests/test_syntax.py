@@ -253,6 +253,19 @@ class ExpressionTests(unittest.TestCase):
         with self.assertRaisesRegex(BootstrapError, 'unexpected token'):
             self.expr('sizeof(int) (x)')
 
+    def test_only_an_attached_group_belongs_to_the_item_before_it(self):
+        # grammar 2.2: f(a (1 2 3) b) has three fields, the middle one a Structure; a(1 2 3) is one Frame
+        spaced = self.expr('f(a (1 2 3) b)').args[1:]
+        self.assertEqual([field.kind for field in spaced], ['name', 'group', 'name'])
+        self.assertEqual(len(spaced[1].args), 3)
+        attached = self.expr('f(a(1 2 3) b)').args[1:]
+        self.assertEqual([field.kind for field in attached], ['call', 'name'])
+        self.assertEqual(len(attached[0].args), 4)
+        # a number or a string is no more a head across a space
+        for text in ('f(1 (a))', 'f("x" (a))'):
+            with self.subTest(text=text):
+                self.assertEqual(len(self.expr(text).args), 3)
+
     @staticmethod
     def shape(expression):
         """The tree of an expression without positions: kind, written value, and the shapes of its operands."""

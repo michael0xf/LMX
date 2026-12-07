@@ -1,6 +1,33 @@
 include: "<stdio.h>"
 
 ExecutorCheck:
+    Host :: @lexical
+    Body :: @arena_lexical_result
+    bindings:
+        @Host: awaited @ExecutorCheck\lexical\awaited
+        @Body: refusing @ExecutorCheck\arena_lexical_result\refusing
+    lexical:
+        @lmx: lexical
+        return: int
+        awaited:
+            # R0 has nothing to do until 50 ms of its wait have passed: its turns before that change nothing
+            @lmx: item Thread\ref_lmx\current()
+            @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(item)
+            @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule(item))
+            if: lexical != 0 || fields = 0 || slot = 0
+                return: 1
+            if: Clock\stamp_now\read(\slot\started, Clock\ulong\now()) >= 50U
+                Memory\flag_value\store(fields\success 1)
+            return: 0
+        ---
+    arena_lexical_result:
+        @KernelArena: arena
+        @lmx: lexical
+        @int: result
+        return: int
+        refusing:
+            return: 17
+        ---
     R0:
         @lmx: launch Executor\chunk_size_turn_limit_close_limit\open(8192U 1000U 10000U)
         if: launch = 0
@@ -118,6 +145,9 @@ ExecutorCheck:
         tree()
         orphaned()
         unanswered()
+        driven()
+        refused()
+        renewed()
         Platform\text\line("kernel executor: PASS")
     tree:
         # R0 -> child -> grandchild without own lanes: the grandchild gets turns in the ordinary work of the tree, and its parent
@@ -221,3 +251,57 @@ ExecutorCheck:
             Platform\code\exit(124)
         if: Executor\item_to_int\close(launch) != 0
             Platform\code\exit(125)
+        ---
+    driven:
+        # run drives R0 to completion, one step a millisecond slot: R0 waits 50 ms, so a paced run makes at most one turn a
+        # millisecond, and a tight loop would make thousands
+        @lmx: launch Executor\chunk_size_turn_limit_close_limit\open(8192U 100000U 10000U)
+        if: launch = 0
+            Platform\code\exit(126)
+        @ExecutorFields: fields Executor\item_to_ref_ExecutorFields\fields(launch)
+        @ThreadFields: root Thread\item_to_ref_ThreadFields\fields((cast: (@lmx) \fields\thread))
+        if: Executor\item_entry\run(launch ExecutorCheck\bindings\awaited) != Executor\status\ok
+            Platform\code\exit(127)
+        if: Memory\flag\load(root\success) != 1 || \root\turn < 2U || \root\turn > 100U
+            Platform\code\exit(128)
+        if: Executor\item_to_int\close(launch) != 0
+            Platform\code\exit(129)
+        ---
+    refused:
+        # a body that refuses fails the turn of R0, and run answers with the refusal after that one turn
+        @lmx: launch Executor\chunk_size_turn_limit_close_limit\open(8192U 100000U 10000U)
+        if: launch = 0
+            Platform\code\exit(130)
+        @ExecutorFields: fields Executor\item_to_ref_ExecutorFields\fields(launch)
+        @KernelArena: arena (cast: (@KernelArena) \fields\arena)
+        @ThreadFields: root Thread\item_to_ref_ThreadFields\fields((cast: (@lmx) \fields\thread))
+        if: Calls\arena_graph_body\put(arena, (cast: (@lmx) \root\graph), ExecutorCheck\bindings\refusing) != 0
+            Platform\code\exit(131)
+        if: Executor\item_entry\run(launch 0) != Executor\status\invalid || \root\body_status != 17 || \root\turn != 1U
+            Platform\code\exit(132)
+        if: Executor\item_to_int\close(launch) != 0
+            Platform\code\exit(133)
+        ---
+    renewed:
+        # renew starts the wait of R0 again at the reading it is given; it refuses an executor that is not opened, as run does
+        @lmx: launch Executor\chunk_size_turn_limit_close_limit\open(8192U 1000U 10000U)
+        if: launch = 0
+            Platform\code\exit(134)
+        @ExecutorFields: fields Executor\item_to_ref_ExecutorFields\fields(launch)
+        @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule((cast: (@lmx) \fields\thread)))
+        ulong: base \slot\started
+        \fields\state := Executor\state\preparing
+        if: Executor\item_now\renew(launch, base + 900U) != 1 || \slot\started != base || Executor\item_entry\run(launch 0) != Executor\status\invalid
+            Platform\code\exit(135)
+        \fields\state := Executor\state\opened
+        if: Executor\item_now\renew(0 base) != 1
+            Platform\code\exit(136)
+        if: Executor\item_now\renew(launch, base + 900U) != 0 || \slot\started != base + 900U || \slot\state != Schedule\state\waiting
+            Platform\code\exit(137)
+        # a step at open + turn_limit is no longer overdue; the one at the new start + turn_limit is
+        if: Executor\item_entry_ticks_now\step(launch 0 1U base + 1000U) != Executor\status\ok
+            Platform\code\exit(138)
+        if: Executor\item_entry_ticks_now\step(launch 0 1U base + 1900U) != Executor\status\done
+            Platform\code\exit(139)
+        if: Executor\item_to_int\close(launch) != 0
+            Platform\code\exit(140)
